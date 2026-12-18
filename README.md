@@ -1,12 +1,18 @@
-# Cryptography, Volume I
+# Cryptography, Volume I · v1.0.0
 
-Information and Computation: Classical and Quantum · **CRY-01**
+[Information and Computation: Classical and Quantum](https://github.com/yangyangguang1991-tech/information-and-computation-classical-and-quantum) · **CRY-01** · [Research index](https://yangyangguang1991-tech.github.io/information-and-computation-classical-and-quantum/)
 
 **Yang-Guang Yang** · [ORCID 0000-0001-9236-7544](https://orcid.org/0000-0001-9236-7544) · First edition v1.0.0
 
-This collection contains 118 individually citable entries on quantum and classical cryptography. Every entry includes an article, a reading copy with all its supporting manuscripts, TeX sources, references, computational evidence and directions for checking the claims.
+The volume contains 118 individually citable entries in seven subjects. Each entry includes an article, a complete reading copy with its supporting manuscripts, editable TeX sources, references and instructions for reproducing the calculations.
 
 [PDF guide](Guide.pdf) · [Full catalog](CATALOG.md) · [Offline search](index.html) · [Offline mathematical reader](reader.html#README.md) · [Editorial scope](EDITION.md) · [Verification](CHECKS.md) · [Review by identifier](review-index.csv) · [Citation](CITATION.cff) · [Licensing](LICENSE)
+
+## Reading the volume
+
+For a single entry, open its folder from the catalog and select the complete PDF. The evidence map identifies the pages containing each proof and links to the sources. For offline search and typeset mathematics, extract the volume archive and open `index.html`.
+
+[First edition](https://github.com/yangyangguang1991-tech/cryptography-01/releases/tag/v1.0.0) · [Volume archive](https://github.com/yangyangguang1991-tech/cryptography-01/releases/download/v1.0.0/cry-01-v1.0.0.zip) · [Standalone entries](https://github.com/yangyangguang1991-tech/cryptography-01/releases/download/v1.0.0/cry-01-individual-entries-v1.0.0.zip) · [SHA-256 checksums](https://github.com/yangyangguang1991-tech/cryptography-01/releases/download/v1.0.0/SHA256SUMS.txt)
 
 ## Identifiers
 

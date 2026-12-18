@@ -111,7 +111,7 @@
     },
     {
       "path": "PUBLISHING.md",
-      "sha256": "166c5a0abef476d0f3cf375788c49c93dba7bbdf64b7b477d88e46e988f9f259",
+      "sha256": "e74e6ede6e12a83efd640a2dd19ac9cf20a8941352ec014a6b5f777c32c62dfa",
       "license": "CC-BY-4.0"
     },
     {
@@ -121,7 +121,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "276f2d5a42b44dd69c2e79f9482c962a8a927db06c0c70a63d84368448a6d0ae",
+      "sha256": "309b338cc232bcc67cc64746ae920c8ac427795b92becccd684de53d9b0d41e9",
       "license": "CC-BY-4.0"
     },
     {
@@ -231,7 +231,7 @@
     },
     {
       "path": "reader.html",
-      "sha256": "bade33f2c6a79f7f46791bc9af09c984a926010788f73ba6ea0a9d8ede0c63a3",
+      "sha256": "936c2851dd17df7ccbad2c0f06fc42902f0fe755bebab308a77fab0b80cf3cfa",
       "license": "CC-BY-4.0 AND MIT"
     },
     {
@@ -276,7 +276,7 @@
     },
     {
       "path": "volume.json",
-      "sha256": "9c60a494314b3ccfdbecd3a881b904dd768f37232571caad0970e6d96f1a7715",
+      "sha256": "45b1f2fc58d2fca319db82be8645e444132f12398cc123f288a15076fc104f9d",
       "license": "CC-BY-4.0"
     }
   ]
