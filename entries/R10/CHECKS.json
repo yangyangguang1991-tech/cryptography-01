@@ -1,0 +1,41 @@
+{
+  "identifier": "CRY-01-R10",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C222",
+      "argv": [
+        "verify-restrictions.py"
+      ],
+      "suite": "project",
+      "extended": false,
+      "output": "repro/receipts/project/verify-restrictions.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:57:50Z",
+      "end": "2026-12-18T20:57:58Z",
+      "code": 0,
+      "seconds": 7.547,
+      "program_sha256": "4d02508f6061f251c447ed5abe046a491e218dbd7dcf65affa8957434b252654",
+      "generated": [
+        "restriction-checks.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "b70a6a08d36406f46d7cc90624bae899c117732a40ef2f6d166332f29c9001ce",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/project/verify-restrictions.py.txt",
+      "replay_sha256": "657624e8def1f498f880cf1eb44761c88fb8508a8e07412e338e8c19b60f953a",
+      "published_log_sha256": "657624e8def1f498f880cf1eb44761c88fb8508a8e07412e338e8c19b60f953a"
+    }
+  ],
+  "supplementary": []
+}

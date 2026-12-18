@@ -1,0 +1,81 @@
+{
+  "id": "Q17",
+  "title": "Partial transpose and entanglement needed for violations",
+  "topic": "Quantum guessing, encryption and moment bounds",
+  "category": "Bounds",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "correlation-tests",
+    "entanglement",
+    "spectral-stability"
+  ],
+  "check_suites": [
+    "rains",
+    "partial",
+    "stability"
+  ],
+  "commands": [
+    {
+      "suite": "rains",
+      "argv": [
+        "verify-frontier.py",
+        "--write",
+        "frontier.json"
+      ],
+      "extended": false,
+      "output": "repro/receipts/rains/verify-frontier.py.txt"
+    },
+    {
+      "suite": "rains",
+      "argv": [
+        "verify-resource-rates.py",
+        "--write",
+        "resources.json"
+      ],
+      "extended": false,
+      "output": "repro/receipts/rains/verify-resource-rates.py.txt"
+    },
+    {
+      "suite": "partial",
+      "argv": [
+        "partial.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/partial/partial.py.txt"
+    },
+    {
+      "suite": "stability",
+      "argv": [
+        "verify-clifford-stability.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/stability/verify-clifford-stability.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. Towards Unconditional Uncloneable Encryption. Quantum 10, 2157 (2026)",
+      "url": "https://doi.org/10.22331/q-2026-07-08-2157"
+    },
+    {
+      "title": "Asher Peres. Separability Criterion for Density Matrices. Physical Review Letters 77 (1996), 1413–1415",
+      "url": "https://arxiv.org/abs/quant-ph/9604005"
+    },
+    {
+      "title": "Botteron et al., Quantum 10, 2157, page 12",
+      "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    }
+  ],
+  "scope": "The converse implication from two negative partial transposes to a winning strategy is unavailable. Entanglement of formation, relative entropy and regularized Rains quantities are separate measures with separate hypotheses. The fourth-power inequality holds without a prior. Uniformity enters when deducing a bound in terms of the uniform joint score. No corresponding fourth-power bound for the regularized Rains quantity is asserted.",
+  "dependencies": [
+    "NumPy"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-Q17",
+  "collection_id": "CRY-01",
+  "statement": "If either specified referee-receiver marginal has positive partial transpose, the weighted joint score cannot exceed $(1+\\|\\pi\\|_2)/2$. A violation therefore needs negative partial transpose across both such cuts.",
+  "relation_to_prior_work": "The joint guessing problem follows Botteron et al. The partial transpose is taken on a specified marginal. Conclusions about entanglement depend on this choice of cut. The partial-transpose criterion is due to Peres."
+}

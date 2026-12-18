@@ -1,0 +1,105 @@
+{
+  "id": "H01",
+  "title": "Optimal finite interaction for families of hidden anomaly sets",
+  "topic": "Hidden ports and finite verification games",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "hidden-chains",
+    "sequential-experiments"
+  ],
+  "check_suites": [
+    "chains",
+    "asymptotic"
+  ],
+  "commands": [
+    {
+      "suite": "chains",
+      "argv": [
+        "verify-chains.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/chains/verify-chains.py.txt"
+    },
+    {
+      "suite": "chains",
+      "argv": [
+        "verify-minimax.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/chains/verify-minimax.py.txt"
+    },
+    {
+      "suite": "chains",
+      "argv": [
+        "verify-nested.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/chains/verify-nested.py.txt"
+    },
+    {
+      "suite": "asymptotic",
+      "argv": [
+        "verify-program.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/asymptotic/verify-program.py.txt"
+    },
+    {
+      "suite": "asymptotic",
+      "argv": [
+        "tail-chains.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/asymptotic/tail-chains.py.txt"
+    },
+    {
+      "suite": "asymptotic",
+      "argv": [
+        "verify-infinite-faces.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/asymptotic/verify-infinite-faces.py.txt"
+    },
+    {
+      "suite": "asymptotic",
+      "argv": [
+        "regularized.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/asymptotic/regularized.py.txt"
+    },
+    {
+      "suite": "asymptotic",
+      "argv": [
+        "coefficient-game.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/asymptotic/coefficient-game.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. Verification of Statistical Properties: Redefining the Possible. arXiv:2611.26951v1 (2026)",
+      "url": "https://arxiv.org/abs/2611.26951v1"
+    },
+    {
+      "title": "arXiv 2611.26951v1, page 22",
+      "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+    }
+  ],
+  "scope": "Timing, port identities and private queries are hidden unless explicitly communicated. The infimum ranges over all finite caps, which may increase with the required accuracy. Several maximal members can still permit attainment. For $\\{1,2\\}$ and $\\{1,3\\}$ at common $q$, querying port one $v$ times and accepting only all ones gives a constant honest view and null acceptance $q^v$. This is optimal by the likelihood of the all-ones path, and simulation needs no calls. The bounded-simulation infimum ranges over all finite caps. A single prescribed cap can give a different value.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-H01",
+  "collection_id": "CRY-01",
+  "statement": "A positive instance forces all ports in one member of a finite nonempty family of nonempty sets to return one. The null ports are independent with success probabilities $0<q_i<1$. With one prover, perfect completeness and exact honest full-view simulation, the minimum worst-case null acceptance at $v$ queries is the maximum of the survival game values over the maximal members. A simulator with an exponential tail attains this value. The infimum over protocols with finite deterministic simulation caps is the same. The cap may grow as the target accuracy increases.",
+  "relation_to_prior_work": "Sample-based verification in Canonne et al. motivates the privacy constraint. The forced-one set family and its null distribution specify a separate finite decision problem.",
+  "additional_check": "S033",
+  "additional_checks": [
+    "S033"
+  ]
+}

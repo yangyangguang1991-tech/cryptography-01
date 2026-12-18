@@ -1,0 +1,54 @@
+{
+  "identifier": "CRY-01-Q21",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C192",
+      "argv": [
+        "q21.py"
+      ],
+      "suite": "example",
+      "extended": false,
+      "output": "repro/receipts/example/q21.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T21:00:11Z",
+      "end": "2026-12-18T21:00:11Z",
+      "code": 0,
+      "seconds": 0.843,
+      "program_sha256": "298247b5f28f69214b98136f2ac53a46125c228cac1f310914e0d76dfbabacec",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "2f29fd6dcb5af5a8d0202421e8f0ee6b06a3bbf67cf92a8c61cd921ac8ce5539",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/example/q21.py.txt",
+      "replay_sha256": "e4ccb951f8ae34e3cf214c6fe6a40ef4d9a5e2fa6f2062cb424e71c5d19cc4b1",
+      "published_log_sha256": "e4ccb951f8ae34e3cf214c6fe6a40ef4d9a5e2fa6f2062cb424e71c5d19cc4b1"
+    }
+  ],
+  "supplementary": [
+    {
+      "id": "Q21",
+      "check_id": "S012",
+      "command": "proofs/quadratic.py",
+      "source": "98866d308b429eb2de506e1105dcf4e8518218bc7fe1f557ddec61347ff3076d",
+      "passed": true,
+      "code": 0,
+      "start": "2026-12-18T20:13:56Z",
+      "end": "2026-12-18T20:14:02Z",
+      "output": "repro/receipts/Q21-quadratic.txt",
+      "log_sha256": "e38881a44aa56ce56707415c016b70c4f2bf8e1597dd100de492bd66a67087ec",
+      "replay_output": "repro/receipts/Q21-quadratic.txt",
+      "replay_sha256": "e38881a44aa56ce56707415c016b70c4f2bf8e1597dd100de492bd66a67087ec"
+    }
+  ]
+}

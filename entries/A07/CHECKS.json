@@ -1,0 +1,91 @@
+{
+  "identifier": "CRY-01-A07",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C013",
+      "argv": [
+        "verify-radii.py"
+      ],
+      "suite": "radii",
+      "extended": false,
+      "output": "repro/receipts/radii/verify-radii.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:43Z",
+      "end": "2026-12-18T20:59:45Z",
+      "code": 0,
+      "seconds": 1.297,
+      "program_sha256": "c0e0e0bacc2f4d54fd8b668da96b3344813bacb8acd378080fcff38abbee6481",
+      "generated": [
+        "radius-evidence.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "58ab19b4188c215457bbe75b41541449ae92950446485dd1af0bd59788f44416",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/radii/verify-radii.py.txt",
+      "replay_sha256": "b55b9b8f16f76ce684576f3e019464ec072fbdced593799eafb0715257649dfc",
+      "published_log_sha256": "b55b9b8f16f76ce684576f3e019464ec072fbdced593799eafb0715257649dfc"
+    },
+    {
+      "id": "C014",
+      "argv": [
+        "verify-margins.py"
+      ],
+      "suite": "radii",
+      "extended": false,
+      "output": "repro/receipts/radii/verify-margins.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:53Z",
+      "end": "2026-12-18T20:59:55Z",
+      "code": 0,
+      "seconds": 2.0,
+      "program_sha256": "539cee0365f389b9e9b107ce14091fea16627210937c964adf85ac76d06c169c",
+      "generated": [
+        "margin-evidence.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "2345ecf580cd4533ef3ebbbabe679ebdc905347a7eef9d534c5d8fd8f3bc2eda",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/radii/verify-margins.py.txt",
+      "replay_sha256": "9aeb4baf28df78eed0a2082aacfba92182ee45904bd78349f5dc437834e1b3ac",
+      "published_log_sha256": "9aeb4baf28df78eed0a2082aacfba92182ee45904bd78349f5dc437834e1b3ac"
+    },
+    {
+      "id": "C015",
+      "argv": [
+        "verify-examples.py"
+      ],
+      "suite": "radii",
+      "extended": false,
+      "output": "repro/receipts/radii/verify-examples.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:57Z",
+      "end": "2026-12-18T20:59:59Z",
+      "code": 0,
+      "seconds": 1.344,
+      "program_sha256": "665eae8294cf31ab012fab7f2626e3201e0f657255e5cd7cfd070262f7d1712c",
+      "generated": [
+        "example-evidence.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "c2609a46456d43835f64e2d1376a53ff6b01bb353fe643acb5b0940970c57f7b",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/radii/verify-examples.py.txt",
+      "replay_sha256": "04f22325ea651258158bad914954a56b10baf35446c5c18b579e33acb1c57764",
+      "published_log_sha256": "04f22325ea651258158bad914954a56b10baf35446c5c18b579e33acb1c57764"
+    }
+  ],
+  "supplementary": []
+}

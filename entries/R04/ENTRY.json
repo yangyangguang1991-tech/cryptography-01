@@ -1,0 +1,93 @@
+{
+  "id": "R04",
+  "title": "Reducing the high-noise zero-rate question to a uniform 14-cell source",
+  "field": "Secret-key rates, source models and quantum side information",
+  "classification": "Reduction",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "Write $S_q(x)$ for the unrestricted two-way rate. For $0\\le x\\le y$, $(1+y)S_q(y)\\le(1+x)S_q(x)$. In the four-letter model zero rate for every $x\\ge\\sqrt2$ is equivalent to zero rate on a single uniform fourteen-cell source.",
+  "status": "The reduction preserves the quantifier over all finite blocklengths. Monotonicity gives an initial interval of positivity. It does not by itself decide membership at a boundary or the uniform source's rate.",
+  "focus": "Public simulation implies that positive rate at $y$ gives positive rate at $x$ when $x\\le y$. The reverse implication can fail. The two local filters separately prove equivalence of positivity between the critical four-letter source and the uniform fourteen-cell source.",
+  "start_page": 2,
+  "start_heading": "From positive rate to finite rectangles",
+  "primary": "papers/positive-rectangles/main.pdf",
+  "reading_copy": "R04.pdf",
+  "pages": 3,
+  "papers": [
+    {
+      "path": "papers/positive-rectangles/main.pdf",
+      "title": "From positive rate to finite rectangles",
+      "start": 2,
+      "end": 3,
+      "document": "positive-rectangles"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/positive-rectangles/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/2607.25838v2#page=14",
+    "https://arxiv.org/abs/2607.25838v2",
+    "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+  ],
+  "associated_identifiers": [
+    "R03",
+    "R05",
+    "R06",
+    "R07"
+  ],
+  "source_sha256": "68e3a60f62ca7253fef09b16a306fb08a65fbde14926a24427c5200135fa1a4b",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-R04",
+  "scope": "The reduction preserves the quantifier over all finite blocklengths. Monotonicity gives an initial interval of positivity. It does not by itself decide membership at a boundary or the uniform source's rate.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "Renner and Wolf introduced the four-letter example. The four-letter setting follows Pauwels, Gisin and Renner. The proposed reduction preserves the unrestricted zero-rate question and leaves the value at the critical source undecided. Pauwels, Gisin and Renner, Appendix H, give the positive-rate regime below the transition.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/R04/papers/positive-rectangles/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "R04.pdf",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/positive-rectangles/main.pdf",
+    "papers/positive-rectangles/main.tex",
+    "proofs/edge_cases.json",
+    "proofs/edge_cases.py",
+    "reader.html",
+    "record.json",
+    "repro/receipts/two-copy/verify-symmetric-two.py.txt",
+    "repro/two-copy/verify-symmetric-two.py",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "Public mixing transfers a lower-noise construction with coefficient $(1+x)/(1+y)$. The threshold normalization gives equal cell weights after filtering. This transfer alone does not decide the critical point.",
+  "checks": "CHECKS.json",
+  "read_sha256": "3a2dd81cedffd3f85a5807320fc3269999f1048b0f0a22e444adaa5ddccd1f0e",
+  "article_source_sha256": "e292e754caf19ac39be2b62cf62efd7a69d82b86b26c0992bfe8859bb44056ce",
+  "article_pdf_sha256": "9bb5652c92a2dc63c860146077e6f28543332ae854bce93e303d3497546bdba9",
+  "build_report": "BUILD-REPORT.json"
+}

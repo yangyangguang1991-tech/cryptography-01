@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite CRY-01-F03 in Cryptography, Volume I. Cite the underlying papers separately."
+type: dataset
+title: "CRY-01-F03 — Sample regimes for malicious verifiers with comparable budgets"
+version: "1.0.0"
+authors:
+  - family-names: "Yang"
+    given-names: "Yang-Guang"
+    orcid: "https://orcid.org/0000-0001-9236-7544"
+license:
+  - CC-BY-4.0
+  - MIT
+abstract: "Minimizing the larger of two sample budgets gives the two-thirds power in the interior and the square root at disjointness. Under exact simulation, identical numerical caps imply an ordinary two-sample test."
+url: "https://github.com/yangyangguang1991-tech/cryptography-01/tree/main/entries/F03"

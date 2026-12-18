@@ -1,0 +1,357 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={One simultaneous round for private farness verification with commuting-operator soundness},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{quantum-soundness-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 123}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\I}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{One simultaneous round for private farness verification with commuting-operator soundness}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+Two noncommunicating provers know one distribution each. A verifier may only draw ordinary samples. We give a simultaneous-question, simultaneous-answer protocol for the general-distribution problem of Canonne et al.~\cite{cpsty}, with full honest-verifier statistical zero knowledge and perfect individual honest-prover privacy. Honest strategies are classical. Soundness includes arbitrary commuting measurements on a shared state. For fixed accuracy, communication beyond sending the sample names is $(\log(2k))^{o(1)}$ bits on a domain of size $k$. We also give a finite, potentially much larger, implementation of any privately indexed finite table of tests. The main estimate is a matrix version of the degree-two Fourier bound, proved by projecting onto a set of contractions and averaging the resulting tests of the commutant.
+\end{abstract}
+
+\section{Model and results}
+Take $0\le a<e\le1$ and two distributions $p_0,p_1$ on $[k]$ of distance $d=\TV(p_0,p_1)$. The inputs are far for $d\ge e$ and near for $d\le a$. The provers know $p_0$ and $p_1$, respectively, and have an input-independent shared random tape. The verifier has private randomness and independent sample access. This is the information pattern of Definitions 1.4, 1.6 and 1.7 in~\cite{cpsty}. There is no bound on local computation. All messages are classical.
+
+\begin{theorem}\label{main}
+Fix an integer $m\ge1$, a nondecreasing $b:\{0,\ldots,m\}\to[0,1]$, and $\epsilon>0$. Write $B(z)=\E_{\operatorname{Bin}(m,(1+z)/2)} b$. There is one simultaneous round, with $m$ total verifier samples, having the following properties.
+\begin{itemize}
+\item Honest acceptance is at least $B(e)-\epsilon$ on every far pair. Every commuting-operator strategy has acceptance at most $B(a)+\epsilon$ on every near pair.
+\item A single sample-only simulator using $m$ draws approximates the full honest verifier view on every far pair to variation distance at most $1-B(e)+\epsilon$. Each individual honest prover view is perfectly simulable from its own distribution and the same sampling access.
+\item Communication is $2m\lceil\log_2 k\rceil+(\log(2k))^{o(1)}$ bits as $k\to\infty$ with other parameters fixed.
+\end{itemize}
+\end{theorem}
+For any fixed error budget, take a threshold midway between $(1+a)/2$ and $(1+e)/2$. Hoeffding's bound makes both binomial errors at most $\exp[-m(e-a)^2/8]$. This answers the question about replacing the privacy condition in Theorem 5.2 of~\cite{cpsty} by honest-verifier statistical zero knowledge, in particular for $a>0$. Each prover receives one question and sends one response before receiving any further information.
+
+\section{A test using signed strings}
+We first give the statistical test. Its input is a hidden classical random variable $H$ and $N$ publicly specified predicates $L_j(H)$ taking values zero or one. Public data known to both provers may be conditioned on throughout. Set
+\[
+                     b_*=\max_{j\le N}\Pr[L_j(H)=1].
+\]
+The priors and all subsequent estimates can depend on the public data. No encoding of $H$ is given to the provers other than the two questions below.
+
+Choose a small reciprocal integer $\rho>0$, an integer $n$ divisible by $4/\rho$, and a repetition count $T$. Use the group of sign strings of length $n$ and product $+1$. For each $t=1,\ldots,T$ choose a fresh fair sign $C_t$. Independently across $j,t$ given $H,C$, draw $X_{jt}$ uniformly in the group and put
+\[
+ Y_{jt}=X_{jt} Z_{jt},\qquad Z_{jt}\ \text{uniform with}\quad
+     n^{-1}\sum_i (Z_{jt})_i=C_t\rho L_j(H).
+\]
+Multiplication is coordinatewise. All three layers have even parity. Send the $X$ array to one prover and $Y$ to the other. Each question alone is uniform independently of $H,C$. We analyze the ideal uniform layers first.
+
+Each answer has a selector taking at most $2^A$ values and a list of slots. Each slot contains a unit real vector for each $t$ (a sign string divided by $\sqrt n$ suffices). Invalid answers can be locally mapped to fixed valid ones in soundness upper bounds, or given zero acceptance. Depending only on the two selectors $\alpha,\beta$, the verifier rejects or chooses slots $i,j$ on the respective sides. Write $u_{it},v_{jt}$ for the returned vectors. Accept if
+\begin{equation}\label{score}
+                  S_{ij}=T^{-1}\sum_t C_t\ip{u_{it},v_{jt}}\ge (1-\xi)\rho ,
+                  \qquad 0<\xi<1.
+\end{equation}
+
+\paragraph{Majorizing the selector.}
+Use nonnegative functions $W_{ij}(\alpha,\beta)$ with $\sum_{ij} W_{ij}\le1$ pointwise and $W_{ij}=1$ when that pair is selected. The functions may be nonzero on rejected pairs. For each $i,j$ suppose $W_{ij}=\ip{l_{ij}(\alpha),r_{ij}(\beta)}$ with real vectors and define
+\[
+      K_0=\sum_{ij}\sup_\alpha\|l_{ij}(\alpha)\|\sup_\beta\|r_{ij}(\beta)\|.
+\]
+We need a small factorization cost only to control higher degrees. On rejected pairs we can retain the nonnegative weighted sum of squares in the upper bound
+\[
+        \Pr[\text{accept}]\le
+        \frac{\E\sum_{ij} W_{ij}S_{ij}^2}{(1-\xi)^2\rho^2}.
+\]
+
+\paragraph{Fourier calculation.}
+Characters on one even group are subsets of $[n]$ up to complementation. Use minimum cardinality as degree, picking one representative at ties. For a layer of signed mean $\mu$ the correlation operator is diagonal on characters, with eigenvalue $\lambda_j(\mu)$ equal to the expectation of the product of $j$ positions under sampling without replacement. We have
+\[
+ \lambda_0=1,\qquad \lambda_1=\mu,\qquad
+ (n-j)\lambda_{j+1}=n\mu\lambda_j-j\lambda_{j-1}.
+\]
+Multiply the product of $j$ signs by their full population sum to see the recurrence. We will use $n=64 A\rho^{-2}$ with integer $A\ge2$, and may increase $A$. For $\rho\le1/8$ and $j\le16A$, induction gives $|\lambda_j|\le(2\rho)^j$. Indeed $n\rho(2\rho)+j\le(n-j)4\rho^2$ for the induction step. For $16A<j\le n/2$,
+\[
+              |\lambda_j|\le (n+1)\exp(-j/4).
+\]
+Pair opposite signs in at least $n/4$ disjoint pairs. Subsets splitting a pair cancel by the first such swap. Under independent inclusion of probability $j/n$, the chance of no split is at most $\exp(-j/4)$. Conditioning on size $j$, a binomial mode, costs at most $n+1$.
+
+The product group uses total degree. For $t\ne u$, the multiplier of the input correlation averaged with $C_t C_u$ vanishes unless those two time blocks have odd degrees, and all others even. This follows by sign reversal. No degree below two remains. At degree two there is one position from each of $t,u$, giving
+\[
+        \rho^2 \E[L_j(H)L_{j'}(H)]\ \in [0,\rho^2 b_*].
+\]
+The remaining multipliers have absolute value at most
+\begin{equation}\label{tail}
+           \omega=\max\{(2\rho)^3,(n+1)e^{-4A}\}.
+\end{equation}
+The Fourier basis and means here are always those of the uniform marginal input arrays.
+
+\section{A dimension-free estimate for the leading term}
+We use two commuting von Neumann algebras on a Hilbert space and a unit vector $\psi$. A vector state suffices by purification or the cyclic representation of a state. For each question there is a finite positive operator-valued measure for the whole response. Denote the effects summed over responses with given selector by $M_\alpha(X),N_\beta(Y)$, and their uniform means by $M_\alpha,N_\beta$. The two collections commute across parties. The correlations of the questions do not enter these means.
+
+\begin{lemma}[Nearest contraction]\label{nearest}
+Let $\mathcal D$ be a von Neumann algebra on a Hilbert space and let $\Omega,\Xi$ be vectors. There is a contraction $U\in\mathcal D$ and a projection $E\in\mathcal D'$ such that
+\[
+         \|\Xi-U\Omega\|^2
+              \le\ip{\Xi,E\Xi}-\ip{\Omega,E\Omega}.
+\]
+\end{lemma}
+\begin{proof}
+Choose a nearest $U\Omega$ to $\Xi$ in the image of the operator unit ball, a weakly compact convex set. Put $R=\Xi-U\Omega$, and let $E$ project onto $\overline{\mathcal D R}$, a reducing subspace for $\mathcal D$. Scaling $U$ towards zero gives $\operatorname{Re}\ip{R,U\Omega}\ge0$. For any contraction $D\in\mathcal D$ and real $s$,
+\[
+        (U+sD\sqrt{I-U^*U})/\sqrt{1+s^2}
+\]
+is contractive by factoring it into a block row and an isometric column. Differentiating the squared distance at zero, also with $iD$, shows $\ip{R,D\sqrt{I-U^*U}\,\Omega}=0$. Consequently $E\sqrt{I-U^*U}\,\Omega=0$ and $\|EU\Omega\|=\|E\Omega\|$. Expand $\|E\Xi\|^2$ and use $ER=R$.
+\end{proof}
+
+Fix $\alpha,\beta$ and temporarily suppress their indices. Put $p=\ip{\psi,MN\psi}$. If $p=0$ every pair of questions has zero probability of these selectors since their product law has full support and all effects commute across parties. Otherwise put $\phi=M^{1/2}N^{1/2}\psi/\sqrt p$. Work in the joint support of the two means in the sense explained next. On Alice's support normalize her effects for this selector by
+\[
+    D_{X,a}=M^{-1/2}M_{X,a}M^{-1/2},\quad
+    D_X=\sum_a D_{X,a},\quad \E_X D_X=I,
+\]
+where $a$ runs over her answers with this selector. Define Bob's normalized effects similarly. Every formula denotes bounded operators on the supports. Indeed $M_{X,a}\le |\mathcal X| M$ for the finite question set $\mathcal X$. The induced form on the range of $M^{1/2}$ is bounded and extends to the support. Equivalently take weak limits using $M+\varepsilon I$ and restrict to the support. The support projections commute across parties. We compress both local algebras to their joint support by taking the corresponding local corners and restricting to the other party's support. This preserves cross commutation. In expectations of products of normalized effects in $\phi$ one recovers the original joint probabilities divided by $p$.
+
+\paragraph{Testing the opposite algebra.}
+Let $\A$ be Alice's resulting von Neumann algebra on this joint support. For every positive $B\in\A'$ we have the domination
+\begin{equation}\label{dom}
+  0\le \ip{\phi,D_X B\phi}\le p^{-1}\nu(B)
+\end{equation}
+for a positive functional $\nu$ of norm at most one independent of $X$. Indeed take $\nu$ to be the vector functional of $N^{1/2}\psi$ projected onto the joint support. Moving $M^{1/2}$ through $B$ leaves the original $M_\alpha(X)\le I$. The same reasoning holds with the roles reversed.
+
+Write $X_t$ for the $N$ sign strings at time $t$ concatenated into one vector. Here and below $N$ as a count is distinguished from the mean effect $N_\beta$. For $t\ne u$ put $y=X_t\otimes X_u\in\mathbb R^D$ with $D=(Nn)^2$. The entries are distinct orthonormal characters. Define
+\[
+          K=\E_X[yy^{\mathsf T}\otimes D_X].
+\]
+Let $\Omega=\sum_s |s\rangle |s\rangle\phi$, using two copies of $\mathbb C^D$, and let $\Xi=\sqrt K\,\Omega$, with $K$ acting on the first copy and the strategy space. Apply Lemma~\ref{nearest} with $\mathcal D=M_D(\A)$ acting there and trivially on the second copy. The projection $E$ thus acts on the second copy and the strategy space with entries in $\A'$. Define the positive contraction
+$B_{tu}(X_t,X_u)=\langle y|E|y\rangle/D$ on that space. Expanding the two vector functionals in the lemma gives
+\begin{equation}\label{test}
+ \|\Xi-U\Omega\|^2
+     \le D\,\E_X\ip{\phi,(D_X-I)B_{tu}(X_t,X_u)\phi}.
+\end{equation}
+Here $y$ is real, $\|y\|^2=D$ and $\E yy^{\mathsf T}=I$.
+
+\begin{lemma}[Averaging the tests]\label{avg}
+For integer $q\ge1$ and $T\ge2$, uniformly over the choice of these positive contractions,
+\[
+ \E_{t\ne u}\|\Xi-U\Omega\|^2
+ \le 16D\,p^{-1/(2q)}\sqrt{q/(T-1)} .
+\]
+The average is over ordered pairs of distinct times.
+\end{lemma}
+\begin{proof}
+Set $Z(X)=\E_{t\ne u}(B_{tu}(X_t,X_u)-\E B_{tu})$. It is a self-adjoint contraction in $\A'$. In the ordered expansion of $\E_X Z^{2q}$ any term whose time pair is disjoint from all the other pairs vanishes by independence and centering, without changing the order of factors. Otherwise every connected component of the multigraph of pairs has at least two edges. The $4q$ endpoints then use at most $3q$ distinct indices. At least $q$ are repeats. Exposing the endpoints in order, the conditional probability of a repeat is at most $4q/(T-1)$, so
+\[
+       \|\E_X Z^{2q}\|\le \binom{4q}{q}\big(4q/(T-1)\big)^q .
+\]
+On the product of the finite question set and the opposite algebra, averaging the functionals $\ip{\phi,D_X(\cdot)\phi}$ gives a state. Apply the scalar moment inequality by spectral calculus for $Z$ in this state, then use \eqref{dom}. The averaged right side of \eqref{test} is bounded by
+$D(p^{-1}\|\E_X Z^{2q}\|)^{1/(2q)}$. The displayed estimate follows.
+\end{proof}
+
+\paragraph{From the test to Fourier coefficients.}
+For fixed slots and a pair $t,u$ let $v_a$ denote the tensor product of the two returned unit vectors on Alice's side in that slot, given complete answer $a$. Use real coordinates. Define the operator matrices
+\[
+ F_{sl}=\E_X\sum_a y_s(v_a)_l D_{X,a},\qquad
+ L=\E_X\sum_a v_av_a^{\mathsf T}\otimes D_{X,a}.
+\]
+Here $F$ is rectangular, with entries self-adjoint. We have $0\le L\le I$, $\sum_l L_{ll}\le I$, and
+\[
+                  \begin{pmatrix}K&F\\F^*&L\end{pmatrix}\ge0.
+\]
+The block matrix is an average of positive outer products tensored with effects. Thus $F=\sqrt K\,V\sqrt L$ for a contraction $V$ with entries in $\A$. To see this, add a positive scalar to both diagonal blocks and use the Schur complement to obtain a contraction by normalizing $F$ on the left and right. Take a weak operator cluster point as the scalar goes to zero.
+
+Put $F'=U^* V\sqrt L$ with $U$ from Lemma~\ref{nearest}. The following three estimates use the two different multiplication orders:
+\begin{align}
+ \sum_{s,l} (F'_{sl})^*F'_{sl} &\le I,\label{good}\\
+ \sum_{s,l} F'_{sl}(F'_{sl})^*,\quad \sum_{s,l} F_{sl}F_{sl}^* &\le D I,\label{rough}\\
+ \sum_{s,l}\|(F_{sl}-F'_{sl})^*\phi\|^2 &\le \|\Xi-U\Omega\|^2.\label{err}
+\end{align}
+For \eqref{good} sum the diagonal blocks of $(F')^*F'\le L$. For \eqref{rough} use $F'(F')^*\le I$, $FF^*\le K$ and $\sum_s K_{ss}=D I$. The left side of \eqref{err} is the squared norm of $(F-F')^*\Omega$ with the second index left alone. The expression equals $\|\sqrt L\,V^*(\sqrt K-U)\Omega\|^2$ with the same convention.
+
+Construct $G,G'$ on Bob's side in the identical manner. Set $c_s=\E[L_j(H)L_{j'}(H)]$ for the two predicate coordinates indexed by $s$. The degree-two contribution at these selectors divided by $p\rho^2$ is
+\[
+                \sum_{s,l} c_s\ip{\phi,F_{sl}G_{sl}\phi}.
+\]
+Replace $F_{sl}$ by $F'_{sl}$ and then $G_{sl}$ by $(G'_{sl})^*$. The absolute error in this expression is bounded by $\sqrt D$ times the sum of the two residual norms in \eqref{err}. For the first replacement apply Cauchy--Schwarz with the self-adjoint $G_{sl}$ on the right. For the second use \eqref{rough} for $F'$ on the left. After both replacements, commutation gives
+\[
+ \left|\sum_{s,l}c_s\ip{G'_{sl}\phi,F'_{sl}\phi}\right|\le b_*
+\]
+by \eqref{good} on both sides. This reversal of the adjoint order is important for general states.
+
+Average over $t\ne u$ using Lemma~\ref{avg} and Jensen. Each selector pair gets weight $p W_{ij}(\alpha,\beta)$, with total over the slots at most $p$. Since $\sum_{\alpha,\beta}p=1$ and there are at most $2^{2A}$ selector pairs,
+\[
+ \sum_{\alpha,\beta}p^{1-1/(4q)}\le 2^{A/(2q)}.
+\]
+Taking $q=A$, the total leading term is at most
+\begin{equation}\label{lead}
+       \rho^2\left(b_*+12D(A/(T-1))^{1/4}\right).
+\end{equation}
+No spatial tensor product of the two provers' Hilbert spaces has been assumed.
+
+\paragraph{Higher degrees.}
+For each slot pair, attach $l_{ij}(\alpha)$ and $r_{ij}(\beta)$ to the respective returned tensor vectors by tensor product. Sum each new vector over the whole local outcome measure, thereby incorporating the selector weights without conditioning on either selector. The resulting operator columns applied to $\psi$ have norm at most the corresponding factor norms. In detail, for a POVM $(E_a)$ and real vectors $v_a$ the map $\zeta\mapsto\sum_a v_a\otimes E_a\zeta$ is the compression of the map appending $v_a$ in each summand of the isometry $\zeta\mapsto(\sqrt{E_a}\zeta)_a$. Its norm is at most $\max_a\|v_a\|$. The entries are self-adjoint. Parseval on the input arrays, Cauchy--Schwarz and \eqref{tail} bound the sum of the higher degrees in absolute value by $K_0\omega$. This argument puts no restriction on how the whole list of answers depends on the whole question.
+
+Including the $T$ diagonal terms bounded by one proves the bound
+\begin{equation}\label{bound}
+ \boxed{\displaystyle
+ \Pr[\text{accept}]\le
+ \frac{b_*+12D(A/(T-1))^{1/4}+(T^{-1}+K_0\omega)/\rho^2}
+ {(1-\xi)^2}.}
+\end{equation}
+
+\section{Implementing the honest comparison}
+We specify the slots, selectors and parameter sizes for Theorem~\ref{main}. The first-difference lists and polynomial weights are also analyzed in the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F01/papers/common-label/main.pdf}{companion note} \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F01/papers/common-label/main.pdf}{\emph{Private index selection with one common label and a bound on higher Fourier degrees}}. We give the details to make the proof self-contained.
+
+\paragraph{Predicates.}
+The verifier draws $m$ independent fair bits $B_i$ and samples $x_i\sim p_{B_i}$ independently. Both provers receive $x=(x_i)$, along with their respective signed arrays. Conditional on $x$, there are $N=2^m$ possible strings $d'$ guessing the origins. Choose a private independent uniform dyadic coin $U_0$. The predicate for $d'$ tests whether $U_0$ is below the value of $b$ at the number of correct guesses, using a common dyadic rounding down of $b$ with loss at most $\epsilon_0$. Use the same coin for all guesses. The hidden variable is $(B,U_0)$. Given $x$ the origins remain independent. Hence the largest conditional pass probability $b_*(x)$ is obtained by guessing the more likely origin separately at each position, since $b$ is nondecreasing. Before conditioning, the optimal guess indicators are independent with common mean $(1+d)/2$, as $\sum_z\max(p_0(z),p_1(z))/2=(1+d)/2$. On a near pair $\E_x b_*(x)\le B(a)$.
+
+\paragraph{Private slots.}
+Each prover rounds its probabilities below $\alpha_0/k$ to zero and all others down to a grid $\alpha_0(1+\alpha_0)^j/k$ with $j\ge0$. Here $\alpha_0>0$ is a small fixed number. The total loss per distribution is at most $2\alpha_0$. Using the order of rounded buckets to guess the more likely origin loses at most $2\alpha_0$ in one-position success probability. On each reversed ordering the difference of the two original masses is at most the sum of rounding losses there. Coupling the independent guess correctness indicators thus loses at most $2m\alpha_0$ in the expected test. Let $l\ge2$ bits suffice to encode a bucket, so $l=O_{\alpha_0}(1+\log\log(4k))$. Set $J=2^{\lceil\log_2(l+1)\rceil}$.
+
+For each sample, with local bucket strings $x',y'$ in most significant bit order, form two lists of keys:
+\[
+ \begin{array}{c|cc}
+       &\text{Alice}&\text{Bob}\\\hline
+ 0\le j<l&(j,x'_{<j},x'_j,1-x'_j)&(j,y'_{<j},1-y'_j,y'_j)\\
+ j=l&(l,x')&(l,y').
+ \end{array}
+\]
+Pad to $J$ with disjoint dummy keys. There is exactly one common key, at the first different bit or the tie position. It determines the ordering for both parties. Each other key can still be assigned its indicated local guess, using arbitrary guesses on dummy keys.
+
+For every position and possible key assign a fresh shared random label from a set of size $H_0$, the smallest power of two at least $4mJ^2/\tau$ for a small $\tau>0$. Randomly shift the two lists by independent uniform XOR offsets for each sample. The selectors are precisely the ordered lists of these labels. Reject any list having a repeated label and require one common label per sample. Select the matching two $m$-tuples of positions. The chance of any collision of distinct keys in use is at most $\tau$.
+
+There is a vector slot for each tuple of positions. Use an independent common random signed permutation at each tuple of actual keys and each time, with an even sign mask. Apply it to the local question string for the guess specified by those keys. The two parties agree on exactly one tuple of actual keys. All other transforms are independent on the entries actually used, even when the same question string is used in several slots. For the matching tuple the uniform signed permutation transforms the pair into a uniform pair on its given layer, since coordinate permutations act transitively on difference strings of fixed weight and the sign mask acts transitively on first strings. Each question string is divided by $\sqrt n$ to obtain the answer vector, encoded by its signs. With no label collision, \eqref{score} equals $\rho$ if the honest guess passes and zero otherwise.
+
+\paragraph{Selector weights.}
+Write $z$ for the intersection size of two local lists at a single sample, and use zero weight for local repeats. Put
+\[
+ r=\lceil\sqrt J\ln(4J)\rceil,\qquad
+ w(z)=\left[\frac{T_r((J+2-2z)/(J-2))}{T_r(J/(J-2))}\right]^2
+\]
+with $T_r$ the Chebyshev polynomial. For each possible pair of positions use their label equality indicator times $w(z)$. For $m$ positions take products. As $T_r(\cosh t)=\cosh(rt)$ and $\cosh(1/\sqrt J)\le 1+1/J\le J/(J-2)$, the denominator before squaring is at least $2J$. Thus $w(1)=1$ and $z w(z)\le1$ for $2\le z\le J$. At zero intersection the equality indicators vanish. The weights therefore have the required pointwise sum bound.
+
+For a matrix of the two selectors, the least factorization cost $\sup\|l\|\sup\|r\|$ is subadditive by balanced direct sums and submultiplicative under entrywise products by tensoring. Each equality matrix has cost at most one, as does a local validity indicator. The intersection count on valid lists is a sum of $J^2$ equality matrices. Use that sum as $z$ everywhere before multiplying by local validity. Thus $(J+2-2z)/(J-2)$ has cost at most $5J$. The Chebyshev recurrence gives cost at most $(11J)^r$ at degree $r$. We may take
+\[
+                  K_0=J^{2m}(11J)^{2rm}.
+\]
+
+\paragraph{Parameters and accuracy.}
+Set $A=\max(A_0,mJ\log_2 H_0)$ for integer $A_0$ large enough and choose
+\[
+      \rho=(A^5 K_0^2)^{-1},\qquad n=64A\rho^{-2},\qquad
+      T=(Nn)^{12} A^6.
+\]
+The integrality conditions hold. In \eqref{bound}, $D=(Nn)^2$, the leading error is $O((Nn)^{-1} A^{-5/4})$, and $K_0(2\rho)^3/\rho^2=8/(A^5K_0)$. The remaining exponential term tends to zero uniformly as $A_0$ increases since $\log K_0=O_m(\sqrt J\log^2 J)=o(A)$ for growing $J$, and $K_0$ is bounded for bounded $J$. Also $T^{-1}/\rho^2$ tends to zero. For fixed $m,\tau,A_0$, $\log K_0=o(l)$ and $\log(nT)=o(l)$ as $l$ grows. The additional communication is at most $2A+2(N+J^m)nT$ bits, therefore $(\log(2k))^{o(1)}$ when $l$ is the minimum sufficient length with the stated lower limit. Choose $\xi$ small, then $A_0$ large to control the soundness loss.
+
+\paragraph{Simulation and finite coins.}
+The verifier simulator generates the same $B,x$, coin and entire question-generating randomness. For each sample it puts a common label at two independent uniform positions, and draws all labels independently except for that prescribed equality. It draws the matching responses uniformly on the passing layers with means $C_t\rho$, and all other responses independently uniformly. It follows the verification rule including rejection on collisions. Conditional on the actual verifier coins, the honest answer law agrees with this description whenever the rounded guess passes. This includes the actual (unobserved) matching locations even on spurious label collisions. The coupling error on a far pair is at most $1-B(e)+\epsilon_0+2m\alpha_0$. Honest acceptance is at least $B(e)-\epsilon_0-2m\alpha_0-\tau$.
+
+All finite uniform choices whose set sizes are not powers of two can be approximated to any prescribed aggregate variation error by finite fair tapes. Use exact even uniform first strings. Approximating the difference-string law still leaves both question marginals exactly uniform given $H,C$ since each difference is independent of the first string. Thus each honest prover view, including the actual shared tape, is simulated perfectly using its local distribution, freshly drawn samples of the same mixture and a uniform local question array. For the verifier simulator use the actual law of its private tape. Conditional on that tape the orbit argument with ideal shared transforms is unchanged, since the difference strings stay on the prescribed layers. Approximate the shared transforms and the simulator's answer draws within the remaining variation budget. Soundness changes by at most the joint question and coin approximation error by data processing. For example, allocate less than $\epsilon/8$ to each of the dyadic table loss, the coupling loss $2m\alpha_0$, the collision bound, the three aggregate tape approximations, the multiplicative inflation $(1-\xi)^{-2}-1$ and the inflated additive terms in \eqref{bound}. This proves Theorem~\ref{main}.
+
+\section{An arbitrary hidden catalogue in one round}
+There is a useful second implementation. It gives up the preceding communication bound but can hide even the samples themselves from the two provers. The following statement is independent of the binomial analysis.
+
+\begin{theorem}\label{hidden}
+Suppose a verifier privately obtains a finite record $H_0$ before interaction. For each pair of indices $a,b$ in two finite sets there is a table $F_{ab}(H_0)\in[0,1]$. The honest parties can compute their own indices locally from their inputs. For every $\epsilon>0$ there is one simultaneous finite round with the following properties.
+\begin{enumerate}
+\item The honest joint law of $H_0$ and acceptance is within $\epsilon$ of that obtained by flipping a coin of probability $F_{ab}(H_0)$. The full honest verifier view can be generated to the same arbitrarily small error by a common kernel from the record and that coin outcome alone. Any randomness producing the record that is part of the verifier view is included in $H_0$.
+\item For each distribution of $H_0$, every commuting-operator strategy independent of the realized hidden record has success at most $\max_{ab}\E F_{ab}(H_0)+\epsilon$, even if the strategy knows the distribution.
+\item Each honest prover sees an exactly simulable view given its local input. No further oracle calls are required.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Round the tables down to a common dyadic grid of denominator $2^h$. Enlarge Alice's index by an independent uniform shared $h$-bit string $s$. Let $u$ be an independent private uniform $h$-bit string of the verifier. Use one predicate for every expanded pair $((a,s),b)$:
+\[
+         L_{(a,s),b}=\I\{\operatorname{int}(u\oplus s)<2^h F_{ab}(H_0)\}
+\]
+where the rounded value is used. The verifier generates the questions for all expanded candidates simultaneously, without using the actual shared value of $s$. For each fixed expanded pair the mean is exactly the rounded table mean. Conditional on the original record and all verifier coins, averaging over the hidden $s$ gives the required Bernoulli law as well.
+
+Pad the two index sets to powers of two with zero tables. Mask each actual index by a separate shared uniform XOR pad. Send the two masked indices as selectors. Each prover gives a slot for every possible masked opposite index. Knowing both pads and its own index it can compute the candidate pair for each such slot. Use the transform of Section 4 keyed by this pair and time, independently of the index mask and $s$. The two lists of candidate pairs have exactly one common pair, selected by the opposite selectors. The selected slot pair is on the pass or fail layer according to the actual predicate. All other answers have independent uniform sign strings. The selectors are uniform independently of $s$ and the hidden record. A common simulation kernel therefore creates the private $u$, signs and questions, masks the addresses uniformly, and generates the selected slot pair according to the supplied coin outcome. Its other slot responses are independent. This reproduces the conditional view even including $u$.
+
+Here the weights are the actual indicators of the selected slot pair, each a product of two local functions and thus of cost at most one. Their total factorization cost bound is finite at fixed catalogue size. Increase $A$ and use the parameter choices of Section 4 with that bound and the expanded predicate count. Equation~\eqref{bound} applies with no public conditioning. Taking small $\xi$ and sufficiently accurate finite coins proves all claims. The marginal uniformity argument of Section 4 now requires no sample names.
+\end{proof}
+
+\paragraph{Consequence for simulation optima.}
+We record precisely the link to the variational formula in~\cite{h74}. Fix $0\le a<e<1$, $0<s<c<1$, and $m\ge1$ such that some binomial test has strict slack in $B(a)<s$ and $B(e)>c$. Allow any finite communication at each $k$. Take the simulation error uniformly over alphabet sizes and all far inputs. In the comparison with arbitrary rounds use a single simulator per alphabet size with worst-case budget $o(\sqrt{k})$ as $k$ grows for fixed $m$, and at most $m$ verifier calls. For a law $\mu$ of finite support in $[0,1]$ of mean at least $e$, put $P_b(t)=2^{-m}\prod_i(1+b_it_i)$ for sign strings $b$ and real vectors $t$. Choose a table $\theta(t,b)\in[0,1]$ on $(\operatorname{supp}\mu)^m$ and the signs, subject to
+\begin{align*}
+ \E_{\mu^m}\sum_b P_b(t)\theta(t,b)&\ge c,\\
+ \E_{\nu^m}\sum_b P_b(\sigma(t))\theta(t,b)&\le s
+  &&\text{for all $\nu,\sigma$ with $\E_\nu|\sigma|\le a$}.
+\end{align*}
+Here $\nu$ is any law on the same type set and $\sigma$ is any function from it to $[-1,1]$ applied coordinatewise. Write $\mathcal V$ for the minimum over all single distributions $z$ of a sign string $\epsilon'$ and bit $A'$ of the supremum over $\mu$ of the minimum over feasible tables of
+\[
+ \tfrac12 \E_{\mu^m}\sum_{b,A'}
+ \left| P_b(t)\operatorname{Bern}_{\theta(t,b)}(A')
+           -\sum_{\epsilon'} z_{\epsilon',A'}P_{\epsilon' b}(t)\right|.
+\]
+
+\begin{corollary}\label{var}
+One simultaneous round with commuting-operator soundness, classical honest provers, perfect individual privacy and exactly $m$ verifier and simulator calls attains simulation error arbitrarily close to $\mathcal V$ from above while meeting $c,s$. Together with the converse in~\cite{h74}, this gives the same infimum as for unrestricted finite rounds in that model.
+\end{corollary}
+\begin{proof}
+Choose a common near-minimizing $z$. At each far pair write $w=(p_0+p_1)/2$, $t(x)=|p_0(x)-p_1(x)|/(2w(x))$ at positive mass, orient each symbol toward its more likely source, and take $\mu$ the law of $t(x)$ under $w$. At zero mass assign any type in its support and any orientation. The record consists of the $m$ independent fair origins and their samples. With $b_i=1$ for an origin matching its assigned orientation and $-1$ otherwise, use the table value $\theta(t(x),b)$. The conditional sign law is $P_b(t(x))$.
+
+Fixing this entire table, type map and orientation and changing the input to any near pair gives some type law $\nu$ and conditional mean sign $\sigma$ given the type, with $\E_\nu|\sigma|\le a$ by conditional Jensen. Independence gives the second constraint above. Thus every such table is safe against every near input. One can take the strictly feasible binomial test to be a randomized upper tail. Indeed, at its original size at $a$, moving acceptance mass to larger counts can only increase power at $e$, since the likelihood ratio of the two binomial laws is strictly increasing. Randomize at the boundary to retain the size. Under a near law the number of positive signs has binomial parameter $(1+\E_\nu\sigma)/2\le(1+a)/2$, and under a far law the parameter is $(1+\E_\mu t)/2\ge(1+e)/2$. Coupling the trials by common uniform random variables therefore gives the same two strict margins for all these laws. Mixing this test into every table with a common weight $\lambda>0$ gives at least $\lambda$ times those margins. It changes the joint law of signs and decision by at most $\lambda$ in total variation, so increases the loss by at most $\lambda$.
+
+At each finite $k$ partition each probability simplex into finitely many cells of variation diameter $\delta$. Use one far representative for every cell pair containing one and the zero table elsewhere. Each prover knows its own cell. The difference in the laws of any $m$ samples from the actual and representative inputs is at most $m\delta$ by coupling. Use Theorem~\ref{hidden} with errors sufficiently small compared with the slack.
+
+The simulator draws $(\epsilon',A')$ from $z$ and reports fair independent origins, actually sampling the opposite origin at positions with $\epsilon'_i=-1$. Apply the common kernel to the reported record and $A'$. At a representative point the sample law is $w^m$ in every branch, and the displayed expression defining $\mathcal V$ is exactly the distance between the real and simulated record-and-bit laws. The kernel cannot increase it. The representative approximation on the two experiments costs at most $2m\delta$ in total. All errors, including approximation of $z$ by dyadic probabilities, may be made arbitrarily small. The converse uses the randomized hidden support in the local companion proof.
+\end{proof}
+
+\paragraph{Scope.}
+The first theorem keeps logarithmic communication. The last corollary may require a very large finite catalogue. No claim of nonsignalling soundness is made. For instance, in the first theorem with a deterministic reachable count threshold, some guess always passes. The two full questions jointly reveal each hidden sign by locating a nonzero layer. A nonsignalling box can return one uniform common answer vector on the first side and its multiple by the inferred sign on the other, independently for each time, reusing the vector across slots and fixing valid selectors. Each marginal is independent of the other question, yet the signed score is one. This illustrates why the distinction matters.
+
+\begin{thebibliography}{9}
+\bibitem{cpsty}
+C. Canonne, S. Polgar, A. V. Singh, S. A. Thyagarajan and J. Q. Yang.
+\emph{Verification of Statistical Properties: Redefining the Possible}.
+\href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1}, Definitions 1.4, 1.6, 1.7, Theorem 5.2 and Open Problem 4. See also
+\href{https://eccc.weizmann.ac.il/report/2025/199/revision/2/download/}{ECCC TR25-199, revision 2}, Open Problem 3.
+\bibitem{h74} Yang-Guang Yang. \emph{A variational formula and certified linear programs for optimal finite-sample zero-knowledge error}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F06/papers/variational-formula/main.pdf}{CRY-01-F06}.
+
+\end{thebibliography}
+\end{document}

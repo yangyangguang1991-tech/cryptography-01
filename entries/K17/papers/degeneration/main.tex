@@ -1,0 +1,413 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Where must a dual witness degenerate? Threshold intervals and exponential blocklength bounds for the four-letter source},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{degeneration-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 034}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\err}{\mathcal E}
+\title{Where must a dual witness degenerate? Threshold intervals and exponential blocklength bounds for the four-letter source}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+For the four-letter source we derive an obstruction to conditional dependence certificates at every blocklength. We expose the inactive light signs at a variable noise level. The residual covariance is bounded by a finite difference of two polynomials with nonnegative coefficients. A positive certificate forces repeated quadratic growth of their sum. This localises the required degeneracy to pairs of conditional means that actually occur, measured over a continuum of exposures. The localisation requires no conditioning assumption on the test curve. When its increasing function is bi-Lipschitz and the normalised weight has a positive lower bound, we obtain a blocklength lower bound exponential in the square of the source noise, with no dependence on the oscillation of the weight. We also give an abstract example showing why the earlier second-moment bounds alone cannot suffice.
+\end{abstract}
+
+\section*{Relation to prior work}
+Renner and Wolf proposed the four-letter distribution. Khesin, Tung and Vedula developed the binarization questions for this source in Section 7. The hypotheses on the local rules and on the processing of the side information are specified here for each result~\cite{prior1,prior2}.
+
+\section{Problem and statement}
+We use \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{Khesin, Tung and Vedula, Conjecture 7.1}, with $x=8a$. Entries give unnormalised mass and the label observed by Eve.
+\[
+\begin{array}{c|cccc}
+ X\backslash Y&0&1&2&3\\\hline
+ 0&1(0)&1(1)&x[02]&x[03]\\
+ 1&1(1)&1(0)&x[12]&x[13]\\
+ 2&x[20]&x[21]&2(0)&0\\
+ 3&x[30]&x[31]&0&2(1)
+\end{array}
+\]
+Write $X,Y,Z$ for entire words of $n\ge1$ independent copies. Alice and Bob return binary outputs with respective probabilities $f=f(X)$ and $g=g(Y)$ of one using independent private randomness. Eve can apply arbitrary joint stochastic processing to her word, chosen separately for each pair of rules.
+
+For continuous $w:[0,1]\to(0,1]$ with $\max w=1$ and an increasing homeomorphism $T$ of $[0,1]$, the dual score is
+\[
+ \D=\E_Z\min_{0\le t\le1} w(t)\E[(f-t)(g-T(t))\mid Z].
+\]
+If an erasing channel exists, the choice of $t$ equal to the conditional mean of $f$ at its output gives expected score zero. Hence $\D>0$ precludes erasure. For positive unconditional covariance the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K05/papers/polynomial-dual/main.pdf}{CRY-01-K05} article \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K05/papers/polynomial-dual/main.pdf}{\emph{A monotone polynomial dual for two stochastic bits}} proves that failure of erasure gives such a positive witness with polynomial $w,T$. Negative covariance is handled by complementing Bob's bit, and zero covariance needs no observation. The estimates below do not use the converse.
+
+The first conclusion illustrates the blocklength scale. We give the more general localisation result in Section~\ref{local}.
+\begin{theorem}\label{exp}
+Let $x>1$, $w_0=\min w$, and suppose $m|s-t|\le|T(s)-T(t)|\le M|s-t|$ for all $s,t$, where $0<m\le 1\le M$. Put
+\[
+ c=\frac{w_0}{4}\min(m,1/M),\qquad H=\left\lfloor\frac{(x-1)^2}{4}\right\rfloor .
+\]
+If $\D>0$, then
+\[
+          n\ \ge\ 2^{\,H-\lceil 3/c^2\rceil}.
+\]
+The same lower bound holds for the highest light contrast order of the two rules, defined below. No derivative or modulus of continuity of $w$ enters the bound.
+\end{theorem}
+This theorem allows the weight to oscillate arbitrarily rapidly. For a witness of bounded blocklength relative to $2^H$, a single exceptional point of small weight or poor slope need not suffice. Section~\ref{local} addresses the actual threshold intervals.
+
+\section{A noisy refinement of the mask}
+In each position mark all parenthesised labels active and mark each bracketed label active independently with probability $1/x$. The record $R$ contains the active set $A$, signs $h_i$ on $A$, and the light side at every inactive position. Letters 0 and 1 are light and 2 and 3 heavy. Active signs are $+1,-1$ on shared labels 0 and 1 respectively. On an active bracketed label use the sign of the heavy letter, positive for 2. Denote the sets of inactive positions where Alice or Bob is light by $I$ and $J$, respectively. At each position the corresponding probabilities are
+\[
+ r=\Pr(i\in A)=\frac2{x+1},\quad q=\Pr(i\in I)=\Pr(i\in J)=\frac{1-r}{2},\quad
+ \rho=\frac{r}{4q}=\frac1{x-1}.
+\]
+Conditional on $R$ the positions remain independent. At inactive positions the letters are independent and uniform in their respective classes. Each active coordinate has conditional joint matrix
+\[
+ m_hm_h^{\mathsf T}+\frac h4\ell\ell^{\mathsf T},\qquad
+ m_h=(1,1,1+h,1-h)^{\mathsf T}/4,\qquad
+ \ell=(1,-1,0,0)^{\mathsf T}/2 .
+\]
+This follows by adding the masses in the table. The signs on $A$ are conditionally independent and fair given $A,I,J$.
+
+Write $m_i^X,m_i^Y$ for the conditional marginals given $R$. For $U\subseteq[n]$, put
+\[
+ F_U=\sum_{y\in\{0,1,2,3\}^n}f(y)
+     \prod_{i\in U}\ell(y_i)\prod_{i\notin U}m_i^X(y_i)
+\]
+and define $G_U$ similarly from $g,m^Y$. They are independent of the record on $U$. Write $a=F_\varnothing$ and $b=G_\varnothing$, the two conditional means. In these formulas $a$ denotes a conditional mean, unrelated to the parameter in the original source. Define the polynomials
+\[
+ P_f(u)=\sum_{U\ne\varnothing}(qu)^{|U|}\E F_U^2,\qquad
+ P_g(u)=\sum_{U\ne\varnothing}(qu)^{|U|}\E G_U^2,\qquad P=P_f+P_g .
+\]
+The highest light contrast order is $\deg P$ when $P$ is nonzero. Equivalently this is the largest number of light sign factors in a nonzero coefficient of either rule in the tensor basis from $(1,1,1,1),(1,1,-1,-1),(1,-1,0,0),(0,0,1,-1)$. Indeed the available marginals span all vectors constant on the two light entries. Contracting with $\ell$ on $U$ retains exactly the light sign factor in those positions. Every record has positive probability.
+
+For any $u\in[0,1]$, Eve can refine $R$ by reading Alice's light signs on $I$ through independent binary symmetric noise of correlation $\sqrt u$. Write $\sigma_i$ for the reported signs, independent and fair given $R$, and $\sigma_V$ for their product on $V$. We call this the $X$ experiment. Given the refined record, Alice's light conditional distribution on $i\in I$ is the uniform light law plus $\sqrt u\,\sigma_i\ell$. The conditional means are $a_u,b$ where
+\[
+ a_u=a+\sum_{\varnothing\ne V\subseteq I}u^{|V|/2}\sigma_V F_V,\qquad
+ \E[a_u\mid R]=a,\quad \E(a_u-a)^2=P_f(u).
+\]
+Here orthogonality gives the conditional second moment, then independence from $R$ on $V$ supplies $q^{|V|}$. The $Y$ experiment reveals Bob's noisy signs on $J$ instead and has means $a,b_u$ with $\E[b_u\mid R]=b$ and $\E(b_u-b)^2=P_g(u)$. Use the names $D_X(u),D_Y(u)$ for the two conditional covariances.
+
+\section{A finite difference controls the residual}
+\begin{lemma}\label{diff}
+For any $u\in[0,1]$ and any $v>0$,
+\begin{align*}
+ \E|D_X(u)|&\le\sqrt{P_g(v)\,[P_f(u+\rho^2/v)-P_f(u)]},\\
+ \E|D_Y(u)|&\le\sqrt{P_f(v)\,[P_g(u+\rho^2/v)-P_g(u)]}.
+\end{align*}
+The polynomials can be evaluated outside $[0,1]$ in these expressions.
+\end{lemma}
+\begin{proof}
+For $h_S=\prod_{i\in S}h_i$, expanding the conditional product gives
+\[
+ D_X(u)=\sum_{\varnothing\ne S\subseteq A}4^{-|S|}h_S G_S
+             \sum_{V\subseteq I}u^{|V|/2}\sigma_V F_{S\cup V}.
+\]
+The empty $V$ is included. For each $S$ the inner sum has conditional mean square $\sum_{V\subseteq I}u^{|V|}F_{S\cup V}^2$. Take the triangle inequality over $S$, then Cauchy--Schwarz over the records and $S$ with first factor
+\[
+ \left(\E\sum_{\varnothing\ne S\subseteq A}(qv/r)^{|S|}G_S^2\right)^{1/2}=\sqrt{P_g(v)}.
+\]
+The square of the second factor is
+\[
+ \E\sum_{\varnothing\ne S\subseteq A}\left(\frac r{16qv}\right)^{|S|}
+              \sum_{V\subseteq I}u^{|V|}F_{S\cup V}^2.
+\]
+For fixed disjoint $S,V$ the indicator of these two inclusions is independent of $F_{S\cup V}$ and has expectation $r^{|S|}q^{|V|}$. For $W=S\cup V$, all nonempty $S\subseteq W$ therefore contribute in total
+\[
+ q^{|W|}\E F_W^2
+ \sum_{\varnothing\ne S\subseteq W}(\rho^2/v)^{|S|}u^{|W|-|S|}
+  =q^{|W|}\E F_W^2\left[(u+\rho^2/v)^{|W|}-u^{|W|}\right].
+\]
+Summing gives the first claim. The other follows by exchanging the two parties.
+\end{proof}
+
+\section{Localisation on observed threshold intervals}\label{local}
+For $A_0,B_0\in[0,1]$ let
+\[
+ d(A_0,B_0)=\max_{t\in[0,1]} w(t)(A_0-t)(T(t)-B_0).
+\]
+This is nonnegative. The maximum may be taken on the closed interval with endpoints $A_0,T^{-1}(B_0)$, since outside that interval the two factors have opposite signs. Given any record with means $A_0,B_0$ and conditional covariance $D$, choosing a maximiser provides a trial score at most $|D|-d(A_0,B_0)$. The refinements above are available to Eve by stochastic processing. Hence
+\begin{equation}\label{trial}
+ \D\le \E|D_X(u)|-\E d(a_u,b),\qquad
+ \D\le \E|D_Y(u)|-\E d(a,b_u).
+\end{equation}
+In particular if $\D>0$, neither $P_f$ nor $P_g$ can vanish identically, by Lemma~\ref{diff}. Assume $\D>0$ in the remainder of this section.
+
+At each $0<u\le1$ weight the $X$ record law proportionally to $(a_u-s)^2$ with $s=T^{-1}(b)$ and call the resulting probability law $\mu_X^u$. Weight the $Y$ record law by $(b_u-T(a))^2$ and denote the resulting law by $\mu_Y^u$. Their normalisers satisfy
+\[
+ \E(a_u-s)^2=P_f(u)+\E(a-s)^2,\qquad
+ \E(b_u-T(a))^2=P_g(u)+\E(b-T(a))^2,
+\]
+and are both strictly positive. On these two spaces define respective local scores
+\[
+ L_X=\frac{d(a_u,b)}{(a_u-s)^2},\qquad
+ L_Y=\frac{d(a,b_u)}{(b_u-T(a))^2}.
+\]
+Assign zero at zero denominators, which are null under the weighted laws. Given $0<\kappa\le1$, call $u$ good if both $\E_{\mu_X^u} L_X$ and $\E_{\mu_Y^u} L_Y$ are at least $\kappa$. The set is measurable by continuity of the maxima and the finiteness of each record alphabet.
+
+\begin{theorem}\label{loc}
+Let $\Delta=2\rho^2$, $d_*=\deg P$ and $C=\lceil 3/\kappa^2\rceil$. At most $C+\log_2 d_*$ good points of $[1/2,1-\Delta]$ can be chosen with mutual distance at least $\Delta$. The good subset of this interval has Lebesgue measure at most $\Delta(C+\log_2 d_*)$.
+
+At each other point $u$ of the interval, one of the following holds on a set of weighted probability greater than one half under the indicated law:
+\begin{itemize}
+\item Under $\mu_X^u$, every $t$ between $a_u$ and $s$ satisfies
+$w(t)|a_u-t||T(t)-b|<2\kappa(a_u-s)^2$.
+In particular $w(t)|T(t)-b|/|t-s|<8\kappa$ at $t=(a_u+s)/2$.
+\item Under $\mu_Y^u$, every $t$ between $a$ and $T^{-1}(b_u)$ satisfies
+$w(t)|a-t||T(t)-b_u|<2\kappa(b_u-T(a))^2$.
+In particular $w(t)|a-t|/|T(a)-T(t)|<8\kappa$ at $T(t)=(T(a)+b_u)/2$.
+\end{itemize}
+These necessary conditions impose no modulus of continuity on either $w$ or $T$.
+\end{theorem}
+\begin{proof}
+At a good point, summing \eqref{trial} and applying Lemma~\ref{diff} followed by Cauchy--Schwarz gives, for every $v>0$,
+\[
+ \kappa P(u)\le\E d(a_u,b)+\E d(a,b_u)
+ < \sqrt{P(v)[P(u+\rho^2/v)-P(u)]}.
+\]
+Take $v=1/2$ and put $y(u)=\kappa^2 P(u)/P(1/2)$. Then
+\[
+ y(u+\Delta)>y(u)+y(u)^2 .
+\]
+The function $y$ is increasing and $y(1/2)=\kappa^2$. If there are $h$ separated good points, iterate this inequality for $h$ steps in their increasing order, ending at the last point plus $\Delta$. While $y<2$, each step reduces $1/y$ by at least $1/(1+y)\ge1/3$. Thus if $h\ge C$, the value after $C$ steps is at least two. Each further step at least squares it. Consequently
+\[
+ 2^{2^{h-C}}\le y(1)\le P(1)/P(1/2)\le2^{d_*},
+\]
+where the last bound uses nonnegative coefficients. This proves the count, which is automatic for $h<C$. Integrating the count over the starting offset of a $\Delta$-spaced mesh in $[0,\Delta)$ proves the measure assertion. At each point failing goodness, Markov's inequality for the smaller mean gives weighted probability greater than one half that the corresponding local score is below $2\kappa$. The interval and midpoint inequalities follow.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{exp}]
+The two midpoint choices in Theorem~\ref{loc} give $L_X\ge w_0m/4$ and $L_Y\ge w_0/(4M)$ on the respective supports. Every point is good with $\kappa=c$. There are $H$ separated points $1/2+j\Delta$ for $0\le j<H$ in $[1/2,1-\Delta]$. Thus $H\le\lceil 3/c^2\rceil+\log_2 d_*$, proving the assertion since $d_*\le n$.
+\end{proof}
+
+\section{A limitation of bounds using only second moments}
+Here is an abstract posterior experiment on eight labels. It satisfies several bounds used in the earlier Lipschitz argument while admitting a positive score. It does not arise from the four-letter construction and is not a counterexample to Conjecture 7.1.
+
+Choose $0<\rho\le1$ and put
+\[
+ x=1+1/\rho,\qquad \beta=\sqrt{\rho}/8,\qquad
+ \eta=\rho/1024,\qquad d_0=\rho\eta^2/8 .
+\]
+Eve sees three independent fair signs $h,s,j$. Set $b_h=1/2+h/4$. Conditional on the signs take two bits of means $A_0=b_h+\eta s$ and $B_0=b_h+\eta j$ with covariance
+\[
+ D=h[d_0+\beta\eta(s+j)].
+\]
+These specifications define a joint binary law. All four cell masses under independence exceed $0.05$ and $|D|<0.001$, so adding $D$ on the diagonal and subtracting it off the diagonal is feasible. The unconditional covariance is $1/16$. For the coarse record $h$ the means agree and the conditional covariance is $D_R=h d_0$. Refining only by $s$ or only by $j$ gives mean increments $\eta s$ or $\eta j$ on the corresponding side and covariance increments $B_X=h\beta\eta s$ or $B_Y=h\beta\eta j$. Thus with $E_f=E_g=\eta^2$,
+\begin{align*}
+ &\E D_R=0,\qquad \E|D_R|\le \rho(E_f+E_g)/2,\qquad
+ 2x\E |D_R|\le\E\var(A_0+B_0\mid h)=2\eta^2,\\
+ &\E B_X^2\le \rho E_g/2,\qquad \E B_Y^2\le\rho E_f/2.
+\end{align*}
+
+Take $T(t)=t$, $w_+=1/2$, $w_-=1/4$. On $|v|\le\beta/2$ define
+\[
+             w(b_h+v)=w_h/(1-hv/\beta).
+\]
+Linearly interpolate across the gap between these disjoint intervals and extend constantly to the ends of $[0,1]$. This gives $1/6\le w\le1$. With $t=b_h+v$, the unweighted conditional score for a full label is
+\[
+ Q(t)=h\beta\eta(s+j)+Q_0-\eta(s+j)v+v^2,\qquad
+ Q_0=h d_0+\eta^2 sj .
+\]
+On $|v|\le\beta/2$ we have
+\begin{align*}
+ w(t)Q(t)
+ &= w_h\left[h\beta\eta(s+j)+Q_0+
+       \frac{v^2+hvQ_0/\beta}{1-hv/\beta}\right]\\
+ &\ge w_h[h\beta\eta(s+j)+Q_0]-4\eta^4/\beta^2 ,
+\end{align*}
+by completing the square and $|Q_0|\le 9\eta^2/8$. On $|v|>\beta/2$ the inequality $\eta/\beta\le1/128$ gives
+\[
+ Q(t)\ge v^2-2\eta|v|-2\beta\eta-9\eta^2/8\ge 3v^2/4 .
+\]
+Hence $w(t)Q(t)\ge\beta^2/32>\beta\eta+9\eta^2/16$ and the preceding lower bound still holds. Taking the expected minimum now gives
+\[
+ \D\ge d_0/8-4\eta^4/\beta^2
+       =\rho\eta^2(1/64-1/4096)>0.
+\]
+Uniformly approximating $w$ by positive Bernstein polynomials and renormalising preserves positivity since $|Q|\le1$.
+
+The example violates the stronger finite-difference estimates. Under independent binary symmetric refinement of either sign with correlation $\sqrt u$, both variance polynomials equal $\eta^2u$. At full exposure the first bound of Lemma~\ref{diff} would require $\beta\eta=\E|D_X(1)|\le\rho\eta^2$, which fails. Thus replacing the actual source by the displayed second moments alone loses essential information even with bounded weight ratio and identity $T$.
+
+
+\paragraph{Scope.}
+The blocklength obstruction still permits arbitrarily ill-conditioned witnesses or blocklengths above the exponential bound. The localisation theorem supplies necessary conditions in the remaining regime. A common finite erasure threshold as required by Conjecture 7.1 remains open in this analysis.
+
+\paragraph{Independent arithmetic checks.}
+The embedded JavaScript builds conditional tables from raw source cells, computes the two noisy refinements and separately evaluates the tensor formulas. For $n=1,2,3$, five noise parameters and three exposure pairs it checks conditional means, covariances, the two second factors in Lemma~\ref{diff}, and midpoint trials with piecewise linear $T$ and an oscillatory weight. It also samples the eight-label inequalities. The suite made $40656$ numerical comparisons over $1260$ mask records and the auxiliary example. The largest identity discrepancy was below $5\cdot10^{-15}$. To replay, keep lines beginning with \texttt{\% KX }, strip the first five characters, and run the result with Node.js. These finite checks supplement the general arguments.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Andrey Boris Khesin, Andrew Tung, Karthik Vedula. \emph{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. \href{https://arxiv.org/abs/2308.09031v2}{arXiv:2308.09031v2 (2023)}. \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{p. 16}.
+\bibitem{prior2} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\end{thebibliography}
+\end{document}
+
+% KX "use strict";
+% KX // All raw cells are built here, independently of the tensor formulas.
+% KX function assert(x,s){if(!x)throw Error(s)}
+% KX let seed=98281,checks=0,masks=0,worst=0,sharp=0;
+% KX function uniform(){seed=(Math.imul(seed,1103515245)+12345)>>>0;return seed/4294967296}
+% KX function eq(x,y){checks++;worst=Math.max(worst,Math.abs(x-y));assert(Math.abs(x-y)<1e-9,"identity "+x+" vs "+y)}
+% KX function le(x,y){checks++;assert(x<y+1e-9,"inequality "+x+" vs "+y)}
+% KX const range=n=>Array.from({length:n},(_,i)=>i),sum=a=>a.reduce((x,y)=>x+y,0),zero=n=>range(n).map(()=>0);
+% KX const L=[1,-1,0,0],pos=(v,i)=>Math.floor(v/4**i)%4;
+% KX const pop=n=>n?n%2+pop(n>>1):0;
+% KX function subs(M){let a=[];for(let u=M;u;u=(u-1)&M)a.push(u);return a}
+% KX const coins=t=>t===0?1:t===1?-1:0;
+% KX function source(x,n){
+% KX  let list=[{i:0,j:0,r:0,z:0,m:1}];
+% KX  for(let k=0;k<n;k++){
+% KX    let out=[];
+% KX    function ins(p,i,j,r,z,m){if(m>0)out.push({i:p.i*4+i,j:p.j*4+j,r:p.r*4+r,z:p.z*20+z,m:p.m*m/(8+8*x)})}
+% KX    for(let p of list)for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+% KX      if(i<2&&j<2)ins(p,i,j,i^j,i^j,1);
+% KX      else if(i===j)ins(p,i,j,i-2,i-2,2);
+% KX      else if((i<2)!==(j<2)){
+% KX        ins(p,i,j,Math.max(i,j)-2,4+i*4+j,1);
+% KX        ins(p,i,j,i<2?2:3,4+i*4+j,x-1);
+% KX      }
+% KX    }
+% KX    list=out;
+% KX  }
+% KX  const grids=range(4**n).map(()=>[]);for(let z of list)grids[z.r].push(z);
+% KX  return grids;
+% KX }
+% KX 
+% KX function run(x,n,trials){
+% KX  const L0=[1,-1,0,0],grids=source(x,n),N=4**n,q=(x-1)/(2*(x+1)),r=2/(x+1),rho=1/(x-1);
+% KX  const u=[.25,.5,1][trials%3],v=[1,.7,.5][trials%3],z=u+rho*rho/v;
+% KX  const f=range(N).map(()=>uniform()),g=range(N).map(()=>uniform());
+% KX  // Piecewise linear increasing curve and highly oscillating continuous weight.
+% KX  const T=t=>t<.25?2*t:(1+2*t)/3,S=b=>b<.5?b/2:(3*b-1)/2,w=t=>.55+.45*Math.cos(20000*t);
+% KX  let wp=0;
+% KX  let P=[zero(n+1),zero(n+1)];
+% KX  let L=[0,0],F2=[0,0],G2=[0,0],W=[0,0],B=[0,0],D=[0,0],R=[0,0];
+% KX  for(let k=0;k<N;k++){
+% KX    let cells=grids[k],p=sum(cells.map(l=>l.m));if(!p)continue;masks++;wp+=p;
+% KX    const E=b=>sum(cells.map(l=>l.m*b(l.i,l.j)/p));
+% KX    let a=E(i=>f[i]),b=E((i,j)=>g[j]),d=E((i,j)=>f[i]*g[j])-a*b;
+% KX    let I=0,J=0,A=0;
+% KX    for(let i=0;i<n;i++){let v=pos(k,i);if(v===2)I|=1<<i;else if(v===3)J|=1<<i;else A|=1<<i}
+% KX    function tensor(h,y){
+% KX      return range(1<<n).map(U=>sum(range(N).map(x=>{
+% KX        let m=h[x];
+% KX        for(let i=0;i<n;i++){
+% KX         let t=pos(k,i),a=pos(x,i);
+% KX         if((U>>i)&1)m*=L0[a]/2;
+% KX         else if(t<2)m*=a<2?1/4:a===t+2?1/2:0;
+% KX         else m*=((t===2)!==y)===(a<2)?1/2:0;
+% KX        }
+% KX        return m;
+% KX      })));
+% KX    }
+% KX    let F=tensor(f,false),G=tensor(g,true);
+% KX    eq(a,F[0]);eq(b,G[0]);
+% KX    function sign(U){let s=1;for(let i=0;i<n;i++)if((U>>i)&1)s*=pos(k,i)===1?-1:1;return s}
+% KX    eq(d,sum(subs(A).map(U=>sign(U)*4**(-pop(U))*F[U]*G[U])));
+% KX    for(let side of [0,1]){
+% KX      let M=side?J:I,H=side?G:F,K=side?F:G;
+% KX      for(let U=1;U<1<<n;U++)P[side][pop(U)]+=p*q**pop(U)*H[U]**2;
+% KX      for(let C of subs(A)){
+% KX        F2[side]+=p*(r/(16*q*v))**pop(C)*sum([0,...subs(M)].map(V=>u**pop(V)*H[C|V]**2));
+% KX        G2[side]+=p*(q*v/r)**pop(C)*K[C]**2;
+% KX      }
+% KX      for(let sig of [0,...subs(M)]){
+% KX        function weight(i,j){
+% KX          let w=1;
+% KX          for(let k=0;k<n;k++)if((M>>k)&1)
+% KX            w*=1+Math.sqrt(u)*coins(pos(side?j:i,k))*(((sig>>k)&1)?1:-1);
+% KX          return w;
+% KX        }
+% KX        function mod(U){return (-1)**pop(U&~sig)*u**(pop(U)/2)}
+% KX        let p0=p/2**pop(M);
+% KX        let ha=E((i,j)=>weight(i,j)*f[i]);
+% KX        let hb=E((i,j)=>weight(i,j)*g[j]);
+% KX        let hd=E((i,j)=>weight(i,j)*f[i]*g[j])-ha*hb;
+% KX        eq(1,E(weight));eq(side?ha:hb,side?a:b);
+% KX        eq((side?hb-b:ha-a),sum(subs(M).map(V=>H[V]*mod(V))));
+% KX        let c=sum(subs(A).map(C=>sign(C)*4**(-pop(C))*K[C]*
+% KX            sum([0,...subs(M)].map(V=>mod(V)*H[C|V]))));
+% KX        eq(hd,c);
+% KX        let t=side?S((T(ha)+hb)/2):(ha+S(hb))/2;
+% KX        let dist=(side?hb-T(ha):ha-S(hb))**2;
+% KX        let gain=w(t)*(ha-t)*(T(t)-hb);
+% KX        le(.1*.5*dist/4,gain);
+% KX        let score=E((i,j)=>weight(i,j)*w(t)*(f[i]-t)*(g[j]-T(t)));
+% KX        eq(score,w(t)*c-gain);
+% KX        L[side]+=p0*Math.abs(hd);
+% KX        W[side]+=p0*((side?hb-b:ha-a)**2);
+% KX        B[side]+=p0*score;D[side]+=p0*gain;R[side]+=p0*dist;
+% KX      }
+% KX    }
+% KX  }
+% KX  eq(1,wp);
+% KX  let evalP=(s,y)=>sum(P[s].map((a,i)=>a*y**i));
+% KX  for(let s of [0,1]){
+% KX    eq(evalP(s,z)-evalP(s,u),F2[s]);eq(evalP(1-s,v),G2[s]);
+% KX    eq(evalP(s,u),W[s]);le(W[s],R[s]);le(L[s]**2,F2[s]*G2[s]);
+% KX    le(B[s],L[s]-D[s]);le(.1*.5*W[s]/4,D[s]);
+% KX  }
+% KX  le(sum(L)**2,sum(F2)*sum(G2));
+% KX }
+% KX for(let x of [1.5,2,3,8,1000])for(let n of [1,2,3])for(let trial=0;trial<3;trial++)run(x,n,trial);
+% KX for(let t0 of [1,.5,.25,.125]){
+% KX  let rho=t0*t0,beta=t0/8,eta=rho/1024,d0=rho*eta*eta/8;
+% KX  assert(d0/8>4*eta**4/beta**2,"gap");
+% KX  assert(beta*eta>rho*eta*eta,"finite difference fails");
+% KX  for(let h of [-1,1])for(let s of [-1,1])for(let j of [-1,1]){
+% KX   let b=.5+h/4,w=h===1?.5:.25,C=h*(d0+beta*eta*(s+j));
+% KX   let A=b+s*eta,B=b+j*eta;
+% KX   le(.05,Math.min(A,1-A)*Math.min(B,1-B)-Math.abs(C));
+% KX   for(let k=-128;k<=128;k++){
+% KX     let v=beta*k/128,z=b+v;
+% KX     let Q=(A-z)*(B-z)+C;
+% KX     let lb=w*(h*beta*eta*(s+j)+h*d0+eta*eta*s*j)-4*eta**4/beta**2;
+% KX     if(Math.abs(v)<=beta/2)le(lb,w*Q/(1-h*v/beta));
+% KX     else le(lb,Q/6);
+% KX   }
+% KX  }
+% KX }
+% KX console.log(JSON.stringify({checks,masks,worst}));
+% KX

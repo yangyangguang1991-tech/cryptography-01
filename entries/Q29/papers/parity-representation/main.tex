@@ -1,0 +1,230 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={An exact parity representation of the Pauli guessing game and a constant gap for bounded-degree Majorana products},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{parity-representation-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 108}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{An exact parity representation of the Pauli guessing game and a constant gap for bounded-degree Majorana products}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+For a family of binary observables that commute or anticommute in pairs, we give two isometries between the monogamy game and a game of guessing two parities. This yields an explicit splitting channel for any strategy in the latter game. A coherent block of four labels yields a positive advantage for every bounded row weight in a binary incidence representation of the commutation pattern. In particular, uniformly bounded-degree products of Majorana generators cannot give weakly uncloneable eigenspace encryption, even with arbitrary key distributions.
+\end{abstract}
+
+\section{Exact transfer}
+Let $G_1,\ldots,G_K$ be Hermitian unitaries on a finite-dimensional space with
+\[
+              G_iG_j=(-1)^{c_{ij}}G_jG_i .
+\]
+The matrix $c$ over $\F_2$ is symmetric with zero diagonal. In a monogamy game the referee measures $G_i$ and both separated players try to guess the sign. In the encryption game of \cite{bb,bdf} use traceless $G_i$, uniform bit $m$ and ciphertext $(I+(-1)^mG_i)/d$ in dimension $d$. A single channel distributes the state before the players learn the key. Allow any key prior. Throughout, an optimal value is the supremum over finite-dimensional strategies.
+
+Choose sets $S_i,T_i$ in a common finite set $V$ satisfying
+\[
+                  |S_i\cap T_j|\equiv c_{ij}\pmod2 .
+\]
+Such sets always exist, for instance by using the support of row $i$ for $S_i$ and $\{i\}$ for $T_i$. On one qubit per element of $V$ let $A_i=Z_{S_i}$ and $B_i=X_{T_i}$, using products of standard Pauli matrices. The two operators for a given $i$ commute. A parity strategy consists of a state on these qubits and two local memories and reflections $P_i,Q_i$ on the respective memories. Its score at label $i$ is
+\[
+ \langle\Pi_i\rangle,\qquad \Pi_i=\tfrac14(I+A_iP_i)(I+B_iQ_i).
+\]
+The two players guess different signs here. They have no access to the parity qubits.
+
+\begin{theorem}\label{equiv}
+The three games have equal optimal average success probabilities, including the encryption game when defined as above. Every parity strategy gives a channel with success $\langle\Pi_i\rangle$ for each key and either bit separately. Every monogamy strategy gives a parity strategy with the same success for every key. In particular, the optimum is invariant under changing the dimension or the representation of the original tuple with the commutation matrix fixed.
+\end{theorem}
+\begin{proof}
+Binary measurements can be made projective simultaneously on a common enlarged local space. For a Hermitian contraction $H$ use the reflection with diagonal blocks $H,-H$ and other blocks $\sqrt{I-H^2}$, initializing the extra flag to zero. We suppress identity factors.
+
+\paragraph{Parity to splitting.}
+On the input and parity qubits put $D_i=G_i A_i$ and $E_i=G_i B_i$. Each family has commutation matrix $c$, while $[D_i,E_j]=0$ for all $i,j$. For ordered words with increasing indices use
+\[
+ W\phi=2^{-K}\sum_{a,b\in\F_2^K}\ket{a,b}\otimes D^a E^b\phi,
+ \qquad
+ L_i\ket a=(-1)^{\sum_{j>i}c_{ij}a_j}\ket{a+e_i}.
+\]
+Here $e_i$ denotes the unit vector. The map is isometric by orthogonality of the control basis. Signed shifts are reflections. Right multiplication of the words gives
+$WD_i=L_i^{(1)}W$ and $WE_i=L_i^{(2)}W$. Initialize the parity strategy, apply $W$, and discard its last factor. Send each player one control register and the corresponding local memory. Their local measurements are $L_i^{(1)}P_i$ and $L_i^{(2)}Q_i$. Pulling back both correct projections to the $(-1)^m$ eigenspace gives precisely $\Pi_i$. This calculation works for every supported input and does not require word independence.
+
+\paragraph{Monogamy to parity.}
+Let $M_i,N_i$ be the original guessing observables. On the referee space only, append a fixed unit vector $\xi$ of the parity qubits and use the isometry
+\[
+ V_0\phi=2^{-K}\sum_{a,b\in\F_2^K}\ket{a,b}\otimes
+                    B^b A^a\xi\otimes G^aG^b\phi .
+\]
+Now keep the parity qubits, giving the two controls to the respective players and discarding the last factor. The order $B^b A^a$ is important. Acting by $A_i L_i^{(1)}$ on the output produces the sign $\sum_{j>i}c_{ij}a_j+\sum_j c_{ij}b_j$ in the exponent, just as in $G^aG^bG_i$ when inserted in the first word. Acting by $B_i L_i^{(2)}$ produces $\sum_{j>i}c_{ij}b_j$, as for insertion into the second word. Thus
+\[
+            A_i L_i^{(1)} V_0=V_0G_i,\qquad
+            B_i L_i^{(2)} V_0=V_0G_i .
+\]
+Take $P_i=L_i^{(1)}M_i$ and $Q_i=L_i^{(2)}N_i$. The pullback of $\Pi_i$ is $(I+G_i M_i)(I+G_i N_i)/4$, the original event that both signs are correct.
+
+\paragraph{Closing the comparisons.}
+A parity strategy also gives a monogamy strategy directly by applying the first construction using $\overline{G_i}$ on half of a maximally entangled pair, with $G_i$ on the other half. Conditioned on the referee outcome the input is supported on the matching eigenspace of $\overline{G_i}$. This works without the trace assumption, ignoring zero-probability outcomes. Conversely an actual splitting channel gives a monogamy strategy for the transposed family by applying the channel to half of a maximally entangled pair. Tracelessness makes the outcomes uniform and the conditional input states are the actual ciphertexts. The transposed family has the same $c$ and hence the same parity formulation. This proves the theorem.
+\end{proof}
+
+\paragraph{Relation to the standard representation.}
+The graph invariance of the monogamy value alone also follows from Xu, Schwonnek and Winter \cite[Theorem~10]{xsw}. Up to unitary conjugation each tuple is a standard tuple tensored with commuting reflections. Dephasing their common eigenspaces does not affect any score. The standard game can simulate the resulting mixture by sharing the block index and flipping both guesses according to its signs. In the opposite direction one can fix any nonempty block. The explicit transfers above additionally relate the two different parity questions to the original game and implement the channel with a pointwise guarantee. For comparison, \cite{mfp} treats a single parent measurement and \cite[Theorem~5.1]{rag} bounds joint guessing using a spectral estimate.
+
+The signed cross relations go back to \cite[Definition~6 and Proposition~5]{bb} for pairwise anticommuting generators. See also \cite[Section~5.4.2]{bdf} for general Pauli signs and a level-one relaxation. In fact the commuting-algebra argument already suggests the forward channel: the two families $G_i A_i P_i$ and $G_j B_j Q_j$ commute across families. A finite-dimensional direct-sum tensor decomposition therefore suffices, with the block index given to both players. The signed shifts above avoid computing that decomposition. The incidence and Majorana commutation rules themselves are familiar, see \cite[Eq.~(34) and Appendix~B]{mcn}. We use them below to obtain a simultaneous lower bound for separated guesses.
+
+\section{Sparse incidence representations}
+Suppose now $S_i=T_i=E_i$ in the set notation of Section 1, and put $r_i=|E_i|$. Each $r_i$ is even. Equivalently, the binary incidence matrix $F$ of these sets satisfies $c=FF^{\mathsf T}$ over $\F_2$.
+\begin{theorem}\label{gap}
+One fixed channel attains joint success at every key and bit of at least
+\[
+ \frac12+\Delta(r_i),\qquad
+ \Delta(0)=\frac12,\qquad
+ \Delta(r)=\frac{2^{-2r-1}}{1+2^{1-r/2}}\quad(r\ge2\text{ even}).
+\]
+The same scores are available in the monogamy game.
+\end{theorem}
+\begin{proof}
+For each vertex independently prepare the three-party state
+\[
+ \tfrac12\sum_{b\in\{X,Z\},\,s\in\{0,1\}} |b_s\rangle|b,s\rangle|b,s\rangle ,
+\]
+where $|Z_s\rangle=|s\rangle$ and $|X_s\rangle=(|0\rangle+(-1)^s|1\rangle)/\sqrt2$. The first register is the parity qubit. At label $i$ act only on the $r=r_i$ copies it uses. If $r=0$, guess both signs positive. Otherwise the two memories have identical coherent labels $(b,s)$ where $b$ is a string of bases and $s$ a binary string. Each ordered local label has probability $4^{-r}$. We specify the two reflections by common blocks.
+
+\paragraph{Mixed bases.}
+When both bases occur, use the bitwise complement permutation $s\mapsto\bar s$ on the first side. On the second side attach the sign $(-1)^{|s|+\# Z(b)}$ to that permutation, using Hamming weight for $|s|$. This sign is unchanged by complementation. Acting on the parity qubits, $(ZX)^{\otimes r}$ effects exactly this signed flip of the indicated vectors. The two single moments vanish and the joint product moment equals one. Thus the score conditioned on mixed bases is $1/2$.
+
+\paragraph{Uniform bases.}
+For every pair $\{a,\bar a\}$ of signs in the all-$X$ part, combine it with the corresponding pair in the all-$Z$ part. Choose one representative $a$. Put $e=(-1)^{|a|}$ and $\delta=2^{-r/2}$. In the order $X_a,X_{\bar a},Z_a,Z_{\bar a}$ the matrix of overlaps $\langle b_s|(ZX)^{\otimes r}|b'_{s'}\rangle$ has both diagonal blocks equal to $e\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ and cross blocks equal to
+\[
+           \delta\begin{pmatrix}e&1\\1&e\end{pmatrix}.
+\]
+Indeed the cross entry for an $X$ word $x$ and $Z$ word $z$ is $(-1)^{|z|+x\cdot\bar z}\delta$. The labels remain orthogonal in each memory even though the qubit vectors overlap.
+
+For $0\le t\le1$ put
+\[
+ u=2^{-1/2}(\sqrt{1-t},\sqrt{1-t},\sqrt t,\sqrt t)^{\mathsf T},
+ \qquad
+ v=2^{-1/2}(\sqrt t,e\sqrt t,e\sqrt{1-t},\sqrt{1-t})^{\mathsf T}.
+\]
+Use $P=e(I-2uu^{\mathsf T})$ and $Q=e(I-2vv^{\mathsf T})$. The label of the unmeasured memory forces the single moments to use only the diagonal. Each gives $(1-t)/2$, from the two $Z$ labels for $A_iP$ and from the two $X$ labels for $B_iQ$. For the joint product moment, multiply each overlap entry by the corresponding entries of $P$ and $Q$, sum and divide by four. The four same-basis contributions sum after division to $t(1-t)$ and the eight cross entries give $2\delta t(1-t)$. The sum of the three moments is
+\[
+      1-t+(1+2\delta)t(1-t)
+      =1+2\delta t-(1+2\delta)t^2 .
+\]
+Taking $t=\delta/(1+2\delta)$ gives a conditional score of $1/2+\delta^2/[4(1+2\delta)]$. Uniform bases have probability $2^{1-r}$. Averaging proves the formula. The blocks can be used for each label separately since only one label is queried.
+\end{proof}
+
+\section{Consequences and limits}
+\begin{corollary}
+Suppose $\gamma_1,\ldots,\gamma_v$ are pairwise anticommuting Hermitian unitaries. For any family of subsets $J_i$ let $G_i$ be the ordered product of the corresponding $\gamma_j$, multiplied by a phase making it Hermitian. Suppose each $G_i$ is traceless. If a uniformly positive key mass has bounded word length, the normalized eigenspace encryption cannot have joint success tending to $1/2$ against unrestricted receivers.
+\end{corollary}
+\begin{proof}
+Writing $k_i=|J_i|$, the commutator sign has exponent $k_i k_j-|J_i\cap J_j|$ modulo two, by moving each distinct pair past one another. Append the same extra vertex to every odd word and none to any even word. The extended sets have even sizes $r_i=2\lceil k_i/2\rceil$ and pairwise intersection parity equal to $c_{ij}$. Apply Theorem~\ref{gap} and average. The rest of the labels still have score at least $1/2$ under this one channel.
+\end{proof}
+In particular, for arbitrary mixtures of words of degrees one and two the same construction gives $33/64$ for every bit and key. Degree three or four gives $1/2+1/768$. The phases can be taken to be $i^{k_i(k_i-1)/2}$, where here $i$ in the base denotes the imaginary unit. Tracelessness is a hypothesis since central products in an odd irreducible representation can be scalar.
+
+More generally, if the mean extended size is $\bar r$, Theorem~\ref{gap} and Jensen give an advantage at least $4^{-\bar r}/4$. Indeed this holds pointwise with $r_i$ in place of $\bar r$. Consequently a necessary condition for an advantage of at most $\varepsilon$ is $\bar r\ge\log_4(1/(4\varepsilon))$ for every such representation. The choice of generators matters. Bounded degree in this statement refers to the number of anticommuting generators in a word, regardless of the physical Pauli weight of the resulting string.
+
+\paragraph{Control registers independent of the number of words.}
+For $v$ generators the forward isometry needs only $v$ control qubits per player, even if there are exponentially many labels. Use vertex $0$ for the extra vertex and apply the isometry of Theorem~\ref{equiv} just to
+\[
+    \widehat D_j=\gamma_j Z_j Z_0,\qquad \widehat E_j=\gamma_j X_j X_0
+    \quad(1\le j\le v).
+\]
+The two families commute across families. For a word $G_i=\phi_i\gamma^{J_i}$ with its Hermitian phase, one has
+$\phi_i \widehat D^{J_i}=G_i Z_{E_i}$ and $\phi_i \widehat E^{J_i}=G_i X_{E_i}$ for the extended vertex set $E_i$. Use $\phi_i L^{J_i}$ on each control, multiplied by the corresponding memory reflection. The phase makes both ordered shift products Hermitian. Iterating the intertwining identities in order proves the same pointwise guarantee. Each memory uses two qubits per vertex for the four labels. For bounded word length, given efficient controlled generators and a label specifying the word and its phase, this realization has polynomial circuit size with ideal fixed-size gates. Indeed the isometry is a superposition of ordered products implemented with $2v$ controlled factors, the signed shifts use Pauli operators, and the remaining measurements act on a bounded number of qubits. With a finite universal gate set, any fixed fraction of the constant gap can be retained by approximating each gate to inverse polynomial accuracy and summing the errors.
+
+\paragraph{Edges.}
+For edges of a loopless graph on the vertices, use the two endpoints as $E_i$. The commutation rule is anticommutation for pairs sharing exactly one endpoint. Disjoint and parallel edges commute. If the graph is bipartite, put the first source of the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/complementary-labels/main.pdf}{companion paper} \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/complementary-labels/main.pdf}{\emph{Two complementary sources give a joint guessing probability of $17/32$ for Clifford encryption}} at each vertex of one class and the second source at each vertex of the other. Use its two local edge measurements. Each marginal needed is exactly that two-source product, so the same channel achieves $17/32$ at every edge. A star gives the original anticommuting family. This product strategy on a star also uses only a linear number of controlled generators and fixed-size source preparations. The symmetric finite-size improvement for a star in the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/complementary-labels/main.pdf}{companion paper} need not transfer to a general graph.
+
+
+\section{A limit on sparse representations}
+Here is a check against the full Pauli ensemble. Put $H_{ij}=(-1)^{c_{ij}}$ and let $\|\cdot\|$ denote the Euclidean operator norm. For any incidence realization in Theorem~\ref{gap},
+\begin{equation}\label{sparsity}
+                         \sum_i 3^{-r_i}\le \|H\|.
+\end{equation}
+Indeed write $H_{ij}=\sum_{U\subseteq E_i\cap E_j}(-2)^{|U|}$. Use vectors indexed by all subsets $U$ of vertices with entries $u_i(U)=\mathbf{1}_{U\subseteq E_i}2^{|U|/2}3^{-r_i/2}$ and $v_i(U)=(-1)^{|U|}u_i(U)$. Both vectors have norm one and their inner product across $i,j$ is $H_{ij}3^{-(r_i+r_j)/2}$. For any real $\lambda_i$, Cauchy--Schwarz applied to $H\otimes I$ gives
+\[
+     \left(\sum_i\lambda_i 3^{-r_i/2}\right)^2
+      =\sum_{i,j}H_{ij}\lambda_i\lambda_j\langle u_i,v_j\rangle
+      \le\|H\|\sum_i\lambda_i^2.
+\]
+Take $\lambda_i=3^{-r_i/2}$.
+
+On $n$ qubits label all phase-free Pauli matrices by $\F_2^{2n}$. The full sign matrix is the character matrix of a nondegenerate symplectic form. Its rows are orthogonal by cancellation under translation, and its norm is $2^n$. Restricting to a subset of $K$ labels can only decrease that norm. Thus for the uniform prior,
+\[
+               \bar r\ \ge\ \log_3(K/2^n).
+\]
+In particular, for all $4^n-1$ nonidentity Paulis the mean incidence size must grow linearly in $n$. This is consistent with the exponentially small upper bound for the full ensemble in \cite[Main Theorem~1]{rag}. The argument here uses the sign matrix directly and does not require that security theorem.
+
+\paragraph{A failed phase convention.}
+In an earlier calculation the last two components of $v$ had relative pattern $(1,e)$ instead of $(e,1)$. For odd $|a|$ this reverses the useful cross-block term. The exact checks in \texttt{check.py} retain this negative control. They also verify the reverse isometry for a three-generator example with a nonconstant commutation pattern and a complex matrix.
+
+\paragraph{Scope and provenance.}
+The basic forward isometry and the two-vertex $33/64$ real construction appeared in an earlier version of this argument. Here the reverse transfer and arbitrary even incidence sets give a representation-independent statement. We have not proved that every family has a bounded-weight representation, or that these advantages are optimal. In comparing structured Pauli encodings, one must distinguish joint guessing from security against bounded local dimensions and from ordinary indistinguishability, as in \cite{bdf}. The results are mathematical claims in the stated games. There is no assertion of priority or external verification.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{bb} P. Botteron, A. Broadbent, E. Culf, I. Nechita, C. Pellegrini and D. Rochette.
+\emph{Towards Unconditional Uncloneable Encryption}.
+\href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}.
+\bibitem{bdf} P. Botteron, S. Designolle and O. Fawzi.
+\emph{Pauli Encodings \& Unclonable Encryption}.
+\href{https://arxiv.org/abs/2607.28602v2}{arXiv:2607.28602v2}.
+\bibitem{rag} S. Ragavan.
+\emph{Efficient Unclonable Encryption from Pauli Eigenstates}.
+\href{https://arxiv.org/abs/2607.21811v2}{arXiv:2607.21811v2}.
+\bibitem{xsw} Z.-P. Xu, R. Schwonnek and A. Winter.
+\emph{Bounding the joint numerical range of Pauli strings by graph parameters}.
+\href{https://arxiv.org/abs/2308.00753v2}{arXiv:2308.00753v2}.
+\bibitem{mfp} D. McNulty, P. Facchi and S. Pascazio.
+\emph{Compatibility of Pauli Observables}.
+\href{https://arxiv.org/abs/2611.06592}{arXiv:2611.06592}.
+\bibitem{mcn} D. McNulty.
+\emph{A Graph-Theoretic Approach to Quantum Measurement Incompatibility}.
+\href{https://arxiv.org/abs/2511.15954}{arXiv:2511.15954}.
+\end{thebibliography}
+\end{document}

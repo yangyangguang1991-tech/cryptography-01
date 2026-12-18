@@ -1,0 +1,294 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Coherence between tail sectors in the anticommuting guessing game},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{coherence-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 017}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newtheorem{cor}{Corollary}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\Alg}{\mathcal A}
+\newcommand{\one}{\mathbf1}
+\newcommand{\av}{\mathop{\mathrm{s\!-\!lim}}\limits_{n\to\infty}\frac1n\sum_{i=1}^n}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\ran}{\operatorname{ran}}
+\title{Coherence between tail sectors in the anticommuting guessing game}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+For an atomic type I one-sided tail we represent the three scoring moments by a coherent sum of products of two source vectors. We give a sufficient condition for replacing the sector-dependent peripheral vectors by one common source. A joint spectral constraint on sector transitions follows from a cubic inequality for anticommuting contractions. An exact example passes even a two-sided family of variance tests yet violates this constraint. Its failure of exchangeable extension is witnessed by finitely many moments and persists if extra invariant vectors are allowed. This separates two tests on representations and leaves the unrestricted optimal score open.
+\end{abstract}
+
+\section{Setting and averaging}
+Use the star convention for the anticommuting guessing game of \cite{bb,bdf}. Reflections $B_i,C_i$ on a separable Hilbert space $\HH$ obey
+\[
+        \{B_i,C_i\}=0,\qquad [B_i,C_j]=0\quad(i\ne j).
+\]
+Finite permutations act by unitaries $U_\pi$ permuting the labels. Finite words on invariant vectors have dense linear span. For finite $T$ let $P_T$ project onto the vectors fixed by every permutation fixing $T$ pointwise. Put $P_0=P_\varnothing$ and $\HH_0=\ran P_0$.
+
+For any uniformly bounded covariant family $X_i$, write $\bar X=\av X_i$. We recall why this strong average exists. The identity $P_TP_U=P_{T\cap U}$ follows by moving $U\setminus T$ to fresh labels tending to infinity while fixing $T$. For a vector in $\ran P_U$ every weak cluster point of the translates is fixed by permutations fixing $T\cap U$, and its inner products with vectors in $\ran P_T$ are unchanged. This gives the projection identity. For $v\in\ran P_T$ the vectors $X_i v$ with $i\notin T$ have the same projection onto $\ran P_T$ and pairwise orthogonal remainders in $\ran(P_{T\cup\{i\}}-P_T)$. Thus averaging converges on a dense span and hence strongly. The limit is invariant and $\bar X P_0=P_0 X_1 P_0$.
+
+Set
+\[
+ A=\av B_i,\qquad E=\av C_i,\qquad G=\av \ii B_i C_i .
+\]
+For the Pauli matrices $ZX=\ii Y$, a qubit $R$ and a unit vector $\Psi\in R\otimes\HH_0$, the simultaneous positive outcomes of $Z_R B_i$ and $X_R C_i$ have probability
+\[
+      \frac14\langle\Psi,(I+Z_R A+X_R E+Y_R G)\Psi\rangle .
+\]
+The two conventions for the signed relations are related by $b_i=Z_R B_i$, $c_i=X_R C_i$. Conversely one may adjoin a qubit $D$, use $B_i=Z_D b_i$, $C_i=X_D c_i$ and set $R,D$ in a Bell pair to preserve the three moments.
+
+Let $\MM_B=W^*(B_i:i\ge1)$, $\MM_C=W^*(C_i:i\ge1)$, and $\MM=\MM_B\vee\MM_C$. Define the tails
+\[
+   \LL=\bigcap_{n\ge1}W^*(B_i:i\ge n),\qquad
+   \RR=\bigcap_{n\ge1}W^*(C_i:i\ge n).
+\]
+They are fixed pointwise by permutations and commute with the opposite full family. In particular $A\in\LL$, $E\in\RR$. For $X\in W^*(\LL,B_1)$ let $X_i$ be the operator obtained by relabelling $1$ as $i$. Then
+\begin{equation}\label{basic}
+           P_0 X P_0=\bar X P_0,\qquad \bar X\in\LL ,
+\end{equation}
+since $X_i\in W^*(\LL,B_i)$ and any finite initial segment may be omitted in its average. The tails here are intersections of von Neumann algebras. An arbitrary permutation-invariant element of $\MM_B$ need not commute with $C_i$.
+
+\section{A coherent source representation}
+\begin{thm}\label{directsum}
+Suppose that the restriction of $\LL$ to $\HH_0$ is atomic type I, in the form
+\[
+ \HH_0=\bigoplus_x K_x\otimes M_{0x},\qquad
+       \LL|_{\HH_0}=\bigoplus_x \BB(K_x)\otimes I_{M_{0x}}.
+\]
+Write $K=\bigoplus_x K_x$, $M_0=\bigoplus_x M_{0x}$. For $\Psi=\sum_x\Psi_x$ with $\Psi_x\in R\otimes K_x\otimes M_{0x}$, its three scoring moments admit the following representation:
+\begin{equation}\label{coherent}
+      \widetilde\Psi=\sum_x \Psi_x\otimes\Omega_x,\qquad
+      B_1\longmapsto Z_F P,\qquad C_1\longmapsto X_F Q .
+\end{equation}
+Here $F$ is a qubit, the $\Omega_x\in F\otimes N$ are unit vectors, and
+\[
+ P\in\BB(K)\bar\otimes\mathcal D,\qquad
+ Q\in\mathcal D'\bar\otimes\BB(M_0)
+\]
+are Hermitian contractions for a von Neumann algebra $\mathcal D$ on $N$. If $\ran P_{\{1\}}$ is finite dimensional, the contractions $P,Q$ can be represented on separate tensor factors, with the qubit $F$ still common to $Z_F P$ and $X_F Q$. In general the peripheral algebras in this conclusion commute. The conclusion is a representation of the three moments, with no assertion of a converse for arbitrary data in \eqref{coherent}.
+\end{thm}
+
+\begin{proof}
+Let $z$ be the central support of the representation of $\LL$ on $\HH_0$, so the kernel of that representation is $(I-z)\LL$. Since $z$ commutes with $C_1$, compressing to $z\HH$ preserves the moments of $B_1,C_1,B_1 C_1$, and $zB_1z$ still anticommutes with the restricted $C_1$. By the matrix units of $z\LL$ we may write
+\[
+ z\HH=\bigoplus_x K_x\otimes M_x,\quad
+ z\LL=\bigoplus_x\BB(K_x)\otimes I_{M_x},\quad
+ C_1|_{z\HH}=\bigoplus_x I_{K_x}\otimes c_x ,
+\]
+where $M_{0x}\subseteq M_x$. Embed the first space diagonally into $K\otimes M$ with $M=\bigoplus_x M_x$. Extend $zB_1z$ by zero to an operator $B$ on $K\otimes M$, and set $c=\bigoplus_x c_x$.
+
+In bases of $K_x$ write $B=[b_{xu,yv}]$, with $b_{xu,yv}:M_y\to M_x$ viewed as an operator on $M$ by extending by zero. Let $\BB_1$ be the algebra generated in the von Neumann sense by these entries and the coordinate projections $p_x$ on $M$. Then
+\begin{equation}\label{diag}
+         P_{M_0} b|_{M_0}=\bigoplus_x\varphi_x(b) I_{M_{0x}}
+          \quad (b\in\BB_1)
+\end{equation}
+for normal states $\varphi_x$.
+Indeed, for every $b\in\BB_1$ and matrix unit $e_{xu,yv}$ on $K$, the operator $e_{xu,yv}\otimes p_x b p_y$ restricted to $z\HH$, extended by zero on $(I-z)\HH$, belongs to $W^*(\LL,B_1)$. For a generating entry this follows by multiplying $zB_1z$ by matrix units within $K_x$ and $K_y$. For a product of entries use matching intermediate matrix indices. Projections $p_x$ require only the matrix units within $K_x$. The assertion extends by linearity and weak closure. Equation \eqref{basic} makes its compression zero for $x\ne y$, and gives a scalar in each $M_{0x}$ for $x=y$. This proves \eqref{diag}.
+
+Use the Bell vector $\beta=(\ket{00}+\ket{11})/\sqrt2$ on $F,D$ and put
+\[
+ \Alg=\BB(F)\bar\otimes W^*(I_D\otimes p_x, Z_D\otimes b_{xu,yv}:x,u,y,v),
+ \quad
+ \widehat C=I_F\otimes X_D\otimes c,\qquad
+ V\eta=\beta\otimes\eta\quad(\eta\in M_0).
+\]
+The block anticommutation means that $\widehat C$ commutes with $\Alg$. Equation \eqref{diag} gives
+$V^* X V=\bigoplus_x\chi_x(X)I_{M_{0x}}$ for normal states $\chi_x$ on $\Alg$. In the cyclic representation $(H_x,\pi_x,\Omega_x)$ of $\chi_x$, the maps
+\[
+         X V\eta\ \longmapsto\ \pi_x(X)\Omega_x\otimes\eta,\qquad
+                     \eta\in M_{0x}
+\]
+jointly identify the closed span $\mathcal T=[\Alg V M_0]$ with
+$\bigoplus_x H_x\otimes M_{0x}$. This follows from the inner products, which vanish between distinct summands by the compression formula. The space $\mathcal T$ reduces $\Alg$, and the compression of $\widehat C$ to it commutes with the restricted representation.
+
+Decompose $H_x=F\otimes N_x$ by the matrix units of $\BB(F)$, set $N=\bigoplus_x N_x$, and write $\pi=\bigoplus_x\pi_x$. The representation is normal and $\pi(\Alg)=\BB(F)\bar\otimes\mathcal D$. Realise $\mathcal T$ as the diagonal sum of $F\otimes N_x\otimes M_{0x}$ inside $F\otimes N\otimes M_0$. That sum reduces $\pi(\Alg)\otimes I_{M_0}$. Consequently the compression of $\widehat C$, extended by zero to the whole tensor product, is $I_F\otimes Q$ with $Q$ as claimed. The matrix $[Z_D\otimes b_{xu,yv}]$ is a Hermitian contraction, with the identity on $F$ implicit. Applying the representation to its entries gives $P$ with the stated properties, as can also be seen by restriction to $K\otimes\mathcal T$.
+
+The Bell vector is fixed by $Z_F Z_D$ and $X_F X_D$, hence introducing these two factors preserves the two individual moments and their ordered product. The first replaced operator reduces $K\otimes\mathcal T$, so compression of the product equals the product of the compressions. The image of the initial vector is precisely \eqref{coherent}. Its squared norm is $\sum_x\|\Psi_x\|^2=1$.
+
+In the finite-dimensional case specified in the theorem, first restrict to $z\ran P_{\{1\}}$, which reduces $z\LL$, $z B_1 z$ and $C_1|_{z\HH}$. The representation of $z\LL$ there is still faithful since the space contains $\HH_0$. Formula \eqref{diag} holds by restricting the same entries. All new spaces may thus be finite dimensional. A finite-dimensional algebra and its commutant are direct sums of matching pairs of full matrix factors. Embedding their joint space into the tensor product of the two sums by duplicating the common block label gives the claimed separate factors.
+\end{proof}
+
+\paragraph{When the peripheral vector can be fixed.}
+If there is a single unit vector $\Omega\in F\otimes N$ and unitaries $V_x\in\mathcal D$, $W_x\in\mathcal D'$ with
+$\Omega_x=(I_F\otimes V_x W_x)\Omega$, then \eqref{coherent} can be realised on $\Psi\otimes\Omega$. Apply $V_x$ controlled by $K_x$ and $W_x$ controlled by $M_{0x}$, and absorb these two commuting local unitaries into the respective measurements by conjugation. A single sector always satisfies this condition. The construction of Theorem~\ref{directsum} alone gives no such unitaries. In particular deleting the cross terms between sectors in a joint moment is unjustified.
+
+\section{The two tails and spectral transitions}
+\begin{lem}\label{rectangle}
+For projections $p\in\LL$, $q\in\RR$, if $pq=0$ then $p\MM q=0$. In particular $pGq\ne0$ implies $pq\ne0$.
+\end{lem}
+\begin{proof}
+Let $z_p$ be the central support of $p$ in $\MM_B$. Each $C_i$ normalises $\MM_B$ and fixes $p$, so it fixes $z_p$. Thus $z_p$ is central in $\MM$ and is also permutation invariant. Since $q$ commutes with $\MM_B$, the condition $pq=0$ implies $U p U^*q=0$ for every unitary in $\MM_B$. Taking the supremum yields $z_p q=0$, as required.
+\end{proof}
+
+If the permutation-invariant centre of $\MM$ is trivial, any nonzero $p,q$ as above have $pq\ne0$. The product may vanish on $\HH_0$ but must be visible on $\ran P_T$ for some finite $T$, by density. Any finite collection of such nonzero products may be seen on one common $\ran P_T$ by taking a union.
+
+There is also a description of the algebras available when finitely many labels are reserved. Let
+\[
+ \mathcal N_T=\{C_j:j\notin T,\ \ U_\pi:\pi\text{ fixes }T\text{ pointwise}\}' ,
+\]
+where the commutant is taken of the union of the two indicated families. Then
+\begin{equation}\label{reserve}
+                    \left(\bigcup_{T\ {\rm finite}}\mathcal N_T\right)''=\RR'.
+\end{equation}
+Indeed $\RR\subseteq\mathcal N_T'$ for every $T$. Conversely, for $X$ in the intersection of all $\mathcal N_T'$, the compression of $X$ to $\ran P_T$ belongs to $\RR|_{\ran P_T}$. To see this, first consider a finite word in the generators of $\mathcal N_T'$. Moving the permutation unitaries to the right leaves a pure $C$ word outside $T$ when acting on $\ran P_T$. Move all its labels, preserving their equality pattern, to fresh sets tending to infinity by permutations fixing $T$. Every weak cluster point of the resulting operators belongs to $\RR$ and has unchanged compression. Weak closure proves the assertion for $X$, since the restriction of $\RR$ to the reducing subspace $\ran P_T$ is a von Neumann algebra. Choose a lift in $\RR$ with norm at most $\|X\|$ using the central support of this restriction. For $T=\{1,\ldots,n\}$ these lifts converge weakly to $X$ as $P_T$ increases strongly to $I$. This proves \eqref{reserve}.
+
+\begin{thm}\label{cubic}
+Suppose $D_i,F_i$ are covariant selfadjoint contractions in $W^*(\LL,B_i)$ and $W^*(\RR,C_i)$, respectively, and anticommute at the same label. Define
+\[
+      D_{[k]}=\av D_i^k,\qquad
+      H=I+\tfrac85 D_{[2]}-\tfrac{12}5 D_{[3]},\qquad
+      J=\av F_i .
+\]
+Then $\pm J\preceq H$ and, for every real $\lambda$,
+\begin{equation}\label{zero}
+        \one_{\{H\le\lambda\}}\,G\,\one_{\{J>\lambda\}}=0 .
+\end{equation}
+For arbitrary vectors $\eta,\xi$ and scalars $h<\lambda<q$,
+\begin{equation}\label{robust}
+ |\langle\eta,G\xi\rangle|
+ \le \frac{\|(H-h)\eta\|\|\xi\|}{\lambda-h}
+       +\frac{\|\eta\|\|(J-q)\xi\|}{q-\lambda}.
+\end{equation}
+\end{thm}
+\begin{proof}
+Since $(12D_i\pm5F_i)^2\preceq169I$, we have $13I-12D_i\mp5F_i\succeq0$. Multiply by the commuting positive operator $D_i^2$ and add $5(I-D_i^2)(I\mp F_i)\succeq0$. This gives
+\[
+               5I+8D_i^2-12D_i^3\mp5F_i\succeq0 .
+\]
+Averaging proves the comparison. The operators $H\in\LL$ and $J\in\RR$ commute, so the two displayed spectral projections have product zero. Lemma~\ref{rectangle} proves \eqref{zero}. Splitting the matrix element by these projections and using $\|G\|\le1$ gives \eqref{robust} via the spectral theorem.
+\end{proof}
+
+More generally $12/13$ and $5/13$ may be replaced by $a,b$ with $a^2+b^2=1$, $b>0$. Multiplying $I-aD_i\mp bF_i$ by $D_i^2$ and adding $b(I-D_i^2)(I\mp F_i)$ gives the upper operator $I+(1/b-1)D_{[2]}-(a/b)D_{[3]}$ in place of $H$. For example, if $D_{[2]}\eta=D_{[3]}\eta=p\eta$, $J\xi=q\xi$ and $\langle\eta,G\xi\rangle\ne0$, then $p+|q|\le1$. This follows by letting $a$ increase to $1$ and applying \eqref{zero} for both signs of $J$.
+
+\section{A one-label model and a strict separation of tests}
+Use five qubits $x,y,f,h,j$, with $Z_f,X_f$ Pauli matrices. Put
+\[
+ r=\tfrac12,\quad p=\tfrac12,\quad q=\tfrac58,\quad
+ a=pr=\tfrac14,\quad e=qr=\tfrac5{16},\qquad
+ T=\begin{pmatrix}-r&\sqrt{1-r^2}\\\sqrt{1-r^2}&r\end{pmatrix}.
+\]
+Let $P_x,P_y$ be the projections onto bit value one of $x,y$. Set
+\[
+ \begin{split}
+ A&=aP_x,\quad E=eP_y,\\
+ B&=Z_f\big(\one_{\{h=1\}}T_x+\one_{\{h=0\}}X_x\big),
+       \qquad C=X_f T_y .
+ \end{split}
+\]
+These are anticommuting reflections $B,C$, and $[A,C]=[E,B]=[A,E]=0$. The spaces carrying the two diagonal algebras are the $x$ and $y$ registers. For readability use the order $x,y,h,f,j$ in the following vectors, with $\ket\pm=(\ket0\pm\ket1)/\sqrt2$:
+\[
+\begin{split}
+ \eta&=\ket{10}_{xy}\left(\sqrt p\ket1_h\ket{00}_{fj}
+                  +\sqrt{1-p}\ket0_h\frac{\ket{00}+\ket{11}}{\sqrt2}_{fj}\right),\\
+ \xi&=\ket{01}_{xy}\ket1_h\left(
+        \sqrt{\tfrac{1+q}2}\ket+_f\ket0_j+
+        \sqrt{\tfrac{1-q}2}\ket-_f\ket1_j\right).
+\end{split}
+\]
+Write $P_0$ for the projection onto their span in this one-label model and $[X]_0$ for compression to that span. We have
+\[
+ [B]_0=A|_{\ran P_0},\quad [C]_0=E|_{\ran P_0},\qquad
+ \langle\eta,\ii BC\xi\rangle
+       =\ii(1-r^2)\sqrt{p(1+q)/4}=\frac{3\ii\sqrt{13}}{32}.
+\]
+Thus taking a coherent sum instead of dephasing in the two labels can change the joint moment. For example, in the scoring convention put $R$ in the positive $Y$ eigenstate and use $(\eta-\ii\xi)/\sqrt2$. The joint term equals $3\sqrt{13}/32$ and would vanish after dephasing. The model has the form of a conditional peripheral source, with central sector indices $x,y$, peripheral qubit $f$, and the extra peripheral registers $h,j$ held by Bob.
+
+\paragraph{The tests it passes.}
+Put $\LL_0=W^*(P_x)$, $\RR_0=W^*(P_y)$. The compression of $W^*(\LL_0,B)$ belongs to $\LL_0|_{\ran P_0}$, since the $y$ bit separates the two vectors. The opposite statement holds by the $x$ bit. For the first algebra call a word odd if it contains an odd number of occurrences of $B$, and likewise for $C$ in the other algebra. Use linear spans of these words. For every odd operator $D$ in the first span and $F$ in the second,
+\begin{equation}\label{variance}
+     [D]_0^*[D]_0\preceq p[D^*D]_0,\qquad
+     [F]_0^*[F]_0\preceq q^2[F^*F]_0 .
+\end{equation}
+Indeed $D=Z_f D_{xh}$ with $D_{xh}$ diagonal in the flag $h$. The expectation on $\xi$ vanishes. On $\eta$ only $h=1$ contributes to the expectation, giving $p$ times the diagonal entry at $x=1,h=1$. Its squared modulus is bounded by $p$ times the expectation of $D^*D$. For $F=X_f F_y$ the expectation on $\eta$ vanishes, and on $\xi$ it is $q$ times the diagonal entry at $y=1$. The same reasoning works with matrix coefficients, using the operator Cauchy--Schwarz inequality for a compression.
+
+For selfadjoint odd $D,F$, even if one evaluates the two scalar diagonal coordinates on independently chosen $x,y$ sectors, the two ratios of squared mean to second moment sum to at most $p+q^2=57/64$, with zero numerator assigned ratio zero. In particular for all real $u,v$ the second moment test
+\[
+          (u\mu_D+v\mu_F)^2\le u^2 m_D+v^2 m_F
+\]
+holds for these independently chosen means $\mu$ and second moments $m$, by Cauchy--Schwarz. The next test fails despite all these inequalities.
+
+\paragraph{Finite moments forbidding extension.}
+Use the rational polynomials
+\[
+     f(t)=3t-4t^3,\qquad
+     g_b(t)=f\left(\frac{t(1-t^2)}{2b(1-b^2)}\right)
+           \quad(b=a,e).
+\]
+Both $g_b$ send $0$ to zero and $b$ to one. They map $[-1,1]$ into $[-1,1]$ because $\max |t(1-t^2)|=2/(3\sqrt3)$ there, $b(1-b^2)>1/(3\sqrt3)$ for both parameters, and $|f(t)|\le1$ there. In the one-label model put
+\[
+         D=f(g_a(A) B g_a(A)),\qquad
+         F=f(g_e(E) C g_e(E)).
+\]
+The two operators are $Z_f P_x\one_{\{h=1\}}$ and $X_f P_y$, respectively, since $f(r)=1$. Consequently $[D^2]_0\eta=[D^3]_0\eta=p\eta$ and $[F]_0\xi=q\xi$.
+
+In any proposed exchangeable extension define $D_i,F_i$ by the same polynomials, with $A,E$ the actual strong averages. The two families are covariant selfadjoint contractions. The middle factors anticommute at equal labels since $[A,C_i]=[E,B_i]=[A,E]=0$, and the odd polynomial $f$ preserves anticommutation. They meet the hypotheses of Theorem~\ref{cubic}. Thus no invariant unit vectors can reproduce the following three conditions simultaneously:
+\begin{equation}\label{three}
+    \|(H-3/5)\eta\|^2=0,\qquad
+    \|(J-5/8)\xi\|^2=0,\qquad
+    \langle\eta,G\xi\rangle=3\ii\sqrt{13}/32 .
+\end{equation}
+Indeed \eqref{robust} with $\lambda=49/80$ bounds the last absolute value by $80(\|(H-3/5)\eta\|+\|(J-5/8)\xi\|)$. The one-label predictions use the compressed powers just calculated in place of $D_{[2]},D_{[3]},J$, and $[\ii BC]_0$ in place of $G$.
+
+The tests also use only one starting vector if desired. In the model take $\psi=(\eta+\xi)/\sqrt2$, and in all three expressions substitute $\sqrt2 g_a(A)\psi$ and $\sqrt2 g_e(E)\psi$ for the two vectors. These substitutions recover $\eta,\xi$ in the model. In an extension the vectors need not have unit norm for the contradiction with \eqref{robust}. Products of the averages in these tests are finite moment requirements. To expand them in the original operators, approximate each occurrence of an average by a separate arithmetic mean and use bounded strong convergence. For a fixed product the fraction of assignments having an accidental collision among the finitely many averaging indices tends to zero. With invariant starting vectors the remaining terms are identical after relabelling. This argument can be applied to the nested averages one level at a time. Thus adding further invariant vectors cannot repair the specified moments. This does not exclude a representation of only the three scoring moments by a different strategy.
+
+\paragraph{Verification.}
+The accompanying \texttt{check.py} verifies the one-label example, the moments, the rational filter identities, and the polynomial identity used in the spectral bound by exact arithmetic. The separation is about extension of the stated moments. It gives neither a separation in optimal scores between model classes nor a numerical improvement to the general upper bound.
+\begin{thebibliography}{9}
+\bibitem{bb} P.~Botteron, A.~Broadbent, E.~Culf, I.~Nechita, C.~Pellegrini and D.~Rochette.
+\emph{Towards Unconditional Uncloneable Encryption}.
+\href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}.
+\bibitem{bdf} P.~Botteron, S.~Designolle and O.~Fawzi.
+\emph{Pauli Encodings \& Unclonable Encryption}.
+\href{https://arxiv.org/abs/2607.28602v2}{arXiv:2607.28602v2}, Section~5.4.
+\end{thebibliography}
+\end{document}

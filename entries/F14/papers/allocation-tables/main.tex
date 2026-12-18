@@ -1,0 +1,260 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Logarithmic communication for contextual allocations in statistical zero-knowledge farness verification},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{allocation-tables-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 004}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Ber}{\mathrm{Ber}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Logarithmic communication for contextual allocations in statistical zero-knowledge farness verification}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We give an elementary classical implementation of private allocation tables for farness verification. It uses two exchanges, a constant sample budget, logarithmic communication in the alphabet size and perfect individual honest-prover simulation. A counting argument on the first prover's reply replaces the need for an operator inequality in this classical setting. We identify the exact soundness condition when a cheating party can choose each reported reliability type after seeing the entire sample tuple. The condition suffices for the binomial upper bounds and the zero-threshold strict improvement of \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F05/papers/zero-distance/main.pdf}{CRY-01-F05}. A two-sample example shows why the unrestricted \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F06/papers/variational-formula/main.pdf}{CRY-01-F06} variational formula needs a further argument for logarithmic communication.
+\end{abstract}
+
+\section{Setup}
+The verifier has independent sample access to two distributions $p_0,p_1$ on $[k]$. The two honest provers know only their respective distributions and have an independent shared random tape. They communicate with the verifier, without direct communication between them. Cheating strategies in this paper are classical. The verifier should accept pairs at distance at least $e$ and reject pairs at distance at most $a$, where $0\le a<e<1$. We count the full view of the honest verifier as in Definition 1.6 of~\cite{cpsty}. All thresholds, precisions and the positive integer sample budget $m$ are fixed independently of $k$.
+
+Choose independent fair origin bits $B_i$ and draw $X_i$ from $p_{B_i}$ for $1\le i\le m$. Put
+\[
+  w(x)=\tfrac12(p_0(x)+p_1(x)),\qquad
+  t(x)=\frac{|p_0(x)-p_1(x)|}{p_0(x)+p_1(x)}
+       \quad(w(x)>0).
+\]
+An orientation at $x$ is a preferred origin bit. Use the more likely origin in the honest ideal case. Write $b_i=+1$ if $B_i$ equals that bit and $b_i=-1$ otherwise. Given the samples and with these ideal orientations, the conditional origin probabilities are
+\[
+            P_b(t)=2^{-m}\prod_{i=1}^m(1+b_it_i),
+      \qquad b\in\{-1,1\}^m,\quad t_i=t(X_i).
+\]
+The $t_i$ are independent with common law $\mu$ on $[0,1]$ of mean $\TV(p_0,p_1)$.
+
+A single allocation rule $\theta(v,b)\in[0,1]$ is fixed on $v\in[0,1]^m$ and sign strings $b$. Its interpretation is the probability of choosing a winning token. An assignment of types $v_i$ and orientations to the $m$ symbols specifies the rule on actual origin strings. This assignment may depend arbitrarily on the entire observed sample tuple. Define
+\[
+ C_\mu(\theta)=\E_{v\sim\mu^m}\sum_b P_b(v)\theta(v,b).
+\]
+For a fixed probability vector $z=(z_{\epsilon,A})$ indexed by sign strings $\epsilon$ and $A\in\{0,1\}$ define
+\[
+ D_\mu(\theta,z)=\frac12\E_{v\sim\mu^m}\sum_{b,A}
+       \left|P_b(v)\Ber_{\theta(v,b)}(A)
+           -\sum_\epsilon z_{\epsilon,A}P_{\epsilon b}(v)\right|.
+\]
+Here $\epsilon b$ is the coordinatewise product. The simulator samples from the opposite oracle on positions with $\epsilon_i=-1$, reporting the original origin, and $A$ specifies the simulated token.
+
+\section{The exact contextual size constraint}
+For $I\subseteq[m]$ write
+\[
+ h_I=\sup_{v\in[0,1]^m,\ d\in\{-1,1\}^I}
+       2^{-|I^c|}\sum_{b:\,b_I=d}\theta(v,b),\qquad
+ \chi_a(\theta)=\sum_{I\subseteq[m]}
+       a^{|I|}(1-a)^{m-|I|}h_I .
+\]
+Use the natural Bernoulli weights at $a=0$.
+
+\begin{lemma}\label{ctx}
+The supremum of the expected allocation over all near inputs and all assignments of types and orientations depending on the entire sample tuple, with the origin bits hidden, is $\chi_a(\theta)$ on alphabets of size at least three. For a smaller alphabet this is still an upper bound.
+\end{lemma}
+\begin{proof}
+For each vector $t$ of true conditional bias magnitudes the optimal assignment gives expected score
+\[
+       G(t)=\sup_{v,\epsilon}\sum_b P_{\epsilon b}(t)\theta(v,b).
+\]
+As a function of any coordinate extended to $[-1,1]$, it is a supremum of affine functions and is even, since orientations can be reversed. It is convex and nondecreasing on $[0,1]$ in each coordinate. The chord between zero and one bounds it from above. Apply this bound successively in all coordinates and use independence of the $t_i$. If their mean is $d\le a$, the result is at most the expectation of $G$ on independent Bernoulli coordinates of mean $d$, and hence at most the same expectation at $a$. For the vector with ones exactly on $I$, $G$ equals $h_I$.
+
+For equality take a common symbol of mass $1-a$ and give each distribution its own private symbol of mass $a$. The private positions have deterministic origins and the others have fair independent origins. The private positions and the corresponding origins are identifiable from the samples. The assignment can approach the displayed supremum separately for each such subset.
+\end{proof}
+
+\paragraph{Why an iid constraint alone does not suffice.}
+The unrestricted variational formula in \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F06/papers/variational-formula/main.pdf}{CRY-01-F06} tests a fixed type map under every independent identically distributed near law. Consider $m=2$ and two available types. Take $0<\lambda<1$ and let
+\[
+ \theta(v,b)=(1-\lambda)\ind_{\{b_1=b_2=1\}}
+                          +\lambda\ind_{\{v_1\ne v_2\}}.
+\]
+Here and in this example only those two types are allowed. For an iid type law $\nu$ and conditional sign means $\sigma(v)$ with $\E_\nu|\sigma|\le a$, the first event has probability at most $p^2$, $p=(1+a)/2$, and the second at most $1/2$. Both bounds hold with equality at the balanced law with $\sigma\equiv a$. A contextual assignment can instead always pick unequal types and use the correct modes on a pair at distance $a$, giving $(1-\lambda)p^2+\lambda$. On a balanced far law of mean $e$, for example types $e\pm u$ for sufficiently small $u>0$, the honest score is $(1-\lambda)((1+e)/2)^2+\lambda/2$. Thus this defect can occur with a positive completeness gap. The example rules out a direct inference between the two size constraints. It does not prove that their optimised simulation errors differ.
+
+\section{An implementation theorem}
+\begin{theorem}\label{implementation}
+Suppose one rule $\theta$ and one probability vector $z$ satisfy, for every finite law $\mu$ on $[0,1]$ of mean at least $e$,
+\[
+       C_\mu(\theta)\ge c,\qquad
+       D_\mu(\theta,z)\le\eta,\qquad
+       \chi_a(\theta)\le s .
+\]
+For each fixed $\delta>0$ a classical two-prover protocol has completeness at least $c-\delta$, soundness at most $s+\delta$ and honest-view simulation error at most $\eta+\delta$. It has exact individual honest-prover simulation, two exchanges, $m$ total sample calls for the verifier and each simulator, and $O(\log(2k))$ total communication. The constants may depend on $m,e,\delta$. No bound polynomial in these parameters is claimed.
+\end{theorem}
+
+\subsection{A finite set of local labels}
+Choose a small $\alpha>0$. Each prover rounds its probabilities to zero below $\alpha/k$ and otherwise down on the grid $\alpha(1+\alpha)^j/k$, $j\ge0$. There are $G=O_\alpha(\log(2k))$ possible local indices, including zero. Each input law loses at most $2\alpha$ in total mass. For two probabilities $u,v$ with rounded values $u',v'$, the error in their posterior ratio $u/(u+v)$ times $u+v$ is at most $(u-u')+(v-v')$, even if an arbitrary posterior is used when $u'+v'=0$. This follows by first scaling the denominator from $u'+v'$ to $u+v$ and comparing the numerators, or by expanding $uv'-u'v$.
+
+For two positive rounded probabilities the posterior depends only on their index difference. If the absolute index difference exceeds a fixed cutoff $D$ with $(1+\alpha)^{-D}\le\alpha$, set the posterior to the nearer endpoint zero or one. A single zero gives a deterministic posterior, and a double zero gives the fair posterior. The resulting approximation $\widehat\rho$ to $\rho=\Pr(B_i=0\mid X_i)$ therefore uses a constant number of labels independent of $k$, and
+\[
+              \E_{X_i\sim w}|\widehat\rho-\rho|\le3\alpha .
+\]
+Each label encodes a type $\widehat t=|2\widehat\rho-1|$ and its indicated orientation, with deterministic ties. Take $\ell$ bits to encode the full tuple of labels by concatenating the fixed length individual encodings. For invalid strings use the zero allocation. Round the entries of $\theta$ on this finite set down to multiples of $2^{-h}$. Call the rounded rule $\theta'$. Only this fixed finite catalogue is needed by the verifier.
+
+\subsection{A private masked comparison}
+Each of the $\ell$ label bits is a Boolean function $g(i,j)$ of two local bin indices for one position. It has an inner-product representation over $\F_2$ with $G$ coordinates. The first vector $u$ is the indicator of index $i$ and the second $v$ lists $g(i',j)$ over all $i'$. For this bit let the provers share fresh independent uniform $r,s'\in\F_2^G$ and bits $d,w_0$. They send respectively
+\[
+     \big(u+r,\ \langle u,s'\rangle+d+w_0\big),
+      \qquad
+     \big(v+s',\ \langle r,v\rangle+\langle r,s'\rangle+d\big).
+\]
+The inner product of the two transmitted vectors plus the transmitted bits equals $g(i,j)+w_0$. For fixed inputs all the transmitted bits and vectors are jointly uniform, since the two masks hide the vectors and the two fresh bits hide the two scalar messages. Use independent randomness across all label bits. Write $w$ for the string of $w_0$ bits and $J$ for the decoded masked string. For the honest label string $a_0$, $J=a_0+w$. In particular the entire comparison communication is $O(\ell G)$, with no enumeration of tuples of bin indices. In what follows all bit-string addition is XOR.
+
+\subsection{A masked token for one of finitely many paths}
+Use paths $\beta=(w,w')$ consisting of the $\ell$ comparison masks and an independent shared uniform $h$-bit selector $w'$. There are $K=2^{\ell+h}$ possible paths. Choose a token length $t_0$ and an integer $M\ge t_0$ to be fixed below. The parties also share an independent uniform $M$-bit mask $R$.
+
+In the first exchange the verifier sends the samples $X$ to both provers, keeping the origins $B$ secret. It sends the first prover additional independent uniform $M$-bit keys $X_\gamma^*$ for all $K$ paths. Both parties send their comparison messages. The first prover also sends
+\[
+                              Y=X_\beta^*+R .
+\]
+Use fixed message lengths and reject invalid lengths. After the first replies the verifier chooses an independent uniform $h$-bit string $\Lambda$ and independent uniform $t_0$-bit tokens $W_0,W_1$. For every candidate path $\gamma=(v,v')$ compute the bit $P_\gamma$ as follows. Decode $J+v$ as the proposed labels, orient the true origin bits $B$ according to those labels and take the entry $d_\gamma$ of $\theta'$ for that tuple and sign pattern. Put
+\[
+                     P_\gamma=\ind_{\{\operatorname{int}(v'+\Lambda)
+                                                  <2^h d_\gamma\}} .
+\]
+Here $\operatorname{int}$ is the binary integer representation.
+
+In the second exchange send only to the second prover a list of independent random linear hashes $H_\gamma:\F_2^M\to\F_2^{t_0}$ and ciphertexts
+\[
+                  C_\gamma=H_\gamma(X_\gamma^*+Y)+W_{P_\gamma}.
+\]
+Each matrix is $[I_{t_0}\mid A_\gamma]$ for an independent uniform binary matrix $A_\gamma$. It is surjective, and on any two unequal inputs its collision probability is at most $2^{-t_0}$, by considering whether the inputs differ in their last $M-t_0$ coordinates. The honest reply is $C_\beta+H_\beta(R)=W_{P_\beta}$. The verifier accepts exactly on receiving $W_1$.
+
+\subsection{Classical soundness}
+Condition on the observed sample tuple and fix all private and common cheating randomness, which suffices by averaging. The first prover's reply consists of $Y$ and at most $L=O(\ell G)$ further bits. The second prover's first message is fixed by the samples and these tapes. We now show that except for a small statistical error, at most one ciphertext can inform the second prover about the tokens. The index of that possible exception is selected without the origin bits or $\Lambda$.
+
+\begin{lemma}\label{hash}
+Fix the verifier's sample tuple and the cheating tapes as above. Let $r_0\ge1$ and choose $M$ a multiple of six with $L+r_0\le M/3$. Except for total variation and exceptional mass at most
+\[
+    \epsilon_{\rm key}
+       =2^{-r_0}+(K+1)2^{-M/6}
+                        +\tfrac12\sqrt{2^{Kt_0}K\,2^{-M/6}},
+\]
+one may choose an exceptional path $\gamma_*$ or no exceptional path, using only the first keys and replies, and replace all the other hash values by jointly independent uniform strings. This comparison includes the first replies, the hash seeds, the exceptional path and its hash value when present. It continues to hold with the hidden origins, selector shift and tokens included.
+\end{lemma}
+\begin{proof}
+The first reply partitions the uniform key space into at most $2^{M+L}$ fibres. Discard those of size below $2^{(K-1)M-L-r_0}$, at total cost at most $2^{-r_0}$. Condition on a remaining fibre. For each path call a key value heavy if its conditional marginal probability exceeds $2^{-M/3}$. There are at most $2^{M/3}$ such values per path.
+
+Partition the fibre by the first path with a heavy value, recording both that path and its exact key value, or by the event of no heavy value. Discard heavy pieces of conditional probability less than $2^{-M/2}$ each and the no-heavy piece if its probability is below $2^{-M/6}$. This costs at most $(K+1)2^{-M/6}$. In a retained no-heavy piece every key marginal atom is at most $2^{-M/6}$ after conditioning. In a retained heavy piece one key is fixed and the piece has size at least
+$2^{(K-1)M-L-r_0-M/2}$. Fixing any other key leaves at most $2^{(K-2)M}$ choices. Each remaining marginal atom is therefore at most $2^{-M/2+L+r_0}\le2^{-M/6}$. If no other key exists this assertion is vacuous. Adding the fixed $Y$ to each input preserves these bounds.
+
+For $k'$ remaining blocks take two independent draws from the piece. The probability of any coordinate equality is at most $K2^{-M/6}$. On the complementary event, independence of the hash seeds bounds the probability of simultaneous hash equality by $2^{-k't_0}$. Thus the expected squared $\ell_2$ distance of the conditional output law from uniform, averaged over the seeds, is at most $K2^{-M/6}$. Cauchy--Schwarz gives the claimed variation bound, with the seeds included. A heavy piece fixes its exceptional key, so its exceptional hash value is known given its seed. All partitions are formed without $B,\Lambda$ or the tokens, conditionally on the transmitted samples. This proves the asserted joint comparison.
+\end{proof}
+
+After replacement, the nonexceptional ciphertexts are independent uniforms even given both tokens and all origin bits. On a losing exceptional path, the remaining ciphertext uses $W_0$, which is independent of $W_1$. Without an exceptional path all ciphertexts are uniform. In both cases guessing $W_1$ succeeds with probability at most $2^{-t_0}$. On a winning exceptional path bound success by one. Conditional on the samples, first replies and piece, the exceptional path gives a fixed assignment of types and orientations, possibly depending on all samples. Averaging over $\Lambda$ makes its winning probability equal to the corresponding rounded allocation entry. The hidden origins still have their ordinary independent posterior given the samples. Lemma~\ref{ctx} therefore bounds the total soundness by
+\[
+                        s+2^{-t_0}+\epsilon_{\rm key}.
+\]
+This is a classical argument. It does not condition a quantum strategy on a deterministic first reply function.
+
+\subsection{Honesty and simulation}
+Conditional on the samples, hidden origins and all verifier data through formation of the second question, the honest selector $w'$ remains uniform. Indeed $Y$ is uniform given the raw keys, the comparison randomness and the path, by the independent mask $R$. All subsequent verifier messages use only the first replies and verifier data. Consequently the probability of selecting $W_1$ as the token is exactly the rounded allocation entry. Accidental equality of the tokens can only increase acceptance.
+
+For the verifier simulator draw $(\epsilon,A)$ from $z$, to arbitrarily small dyadic approximation error, and draw uniform reported origins. Take one sample per position, from the opposite oracle when $\epsilon_i=-1$ and the reported oracle otherwise. Generate all verifier coins, independent uniform comparison messages and independent uniform $Y$. Compute the second question from the prescribed verifier rule and supply $W_A$ as the reply. In the real and simulated views, given the samples, reported origins and chosen token index, the remaining data have the same generation kernel. This follows from the exact first-message uniformity and the independent hidden selector. Accidental token coincidences and the final decision are only postprocessing.
+
+The sample tuple has the same marginal $w^m$ on every reversal branch. Given the tuple, the posterior law of reported origins on a reversal branch is obtained by reversing the corresponding conditional origin bits. With the indicated approximate labels, the conditional joint masses of the origin signs and token index in the rounded posterior calculation are
+\[
+         P_b(\widehat t)\Ber_{\theta'(\widehat t,b)}(A)
+          \quad\text{and}\quad
+         \sum_\epsilon z_{\epsilon,A}P_{\epsilon b}(\widehat t).
+\]
+Changing the true conditional posterior to the rounded one costs at most $3m\alpha$ on average in each experiment by product coupling, even when an indicated orientation differs from the true mode. The honest score costs at most $3m\alpha$ for this same replacement.
+
+On a far input the law $\widehat\mu$ of the approximate type has mean at least $e-6\alpha$. If its mean $d$ is below $e$, mix it with a point mass at one of weight $(e-d)/(1-d)\le6\alpha/(1-e)$ to obtain a finite law of mean $e$. This changes each expectation of a bounded $[0,1]$-valued tuple function by at most $6m\alpha/(1-e)$. Entry rounding costs at most $2^{-h}$. It follows that honest acceptance is at least
+\[
+             c-3m\alpha-6m\alpha/(1-e)-2^{-h}
+\]
+and the simulation error is at most
+\[
+             \eta+6m\alpha+6m\alpha/(1-e)+2^{-h}
+\]
+plus the dyadic approximation error for $z$.
+
+Each individual honest prover also has an exact simulator using only its own input and the same $m$ sample calls. Generate the shared tape and the sample tuple as in the protocol. The first prover sees the independently generated keys and no further message. For the second prover generate the hash seeds and independent uniform ciphertexts. Indeed conditional on the shared tape and sample tuple, the chosen ciphertext is uniform because its token is uniform. The other inputs $X_\gamma^*+X_\beta^*+R$ are independent uniform given $X_\beta^*$ and all the token and predicate data. Surjectivity makes their hash outputs independent uniform given the seeds, even after adding the tokens. Thus the second prover's entire view, including its own reply, is simulated exactly. As usual the verifier's private decision is not announced to the provers.
+
+\subsection{Budget}
+Choose $\alpha$ small and $h,t_0,r_0$ large at the fixed parameters. With $K$ then constant take $M$ a multiple of six large enough for Lemma~\ref{hash} and the desired error, with
+\[
+                 M=O(L+r_0+Kt_0+\log(K/\delta)+1).
+\]
+The samples cost $O(m\log(2k))$ bits, the two comparison messages $O(\ell G)$, the raw keys $KM$, the masked reply $M$, the seeds $Kt_0(M-t_0)$, the ciphertexts $Kt_0$ and the last answer $t_0$ bits. This totals $O(\log(2k))$ at fixed parameters. All codes and tables needed from $\theta$ are finite and independent of the domain size. The verifier can implement the remaining operations in polynomial time in $k$ for fixed parameters. This completes the proof of Theorem~\ref{implementation}.
+
+\section{Consequences and the remaining optimisation question}
+\paragraph{An independent classical solution of Open Problem 4.}
+Put $p=(1+a)/2$ and $q=(1+e)/2$. Choose a fraction between $p$ and $q$ and let $\theta(v,b)$ accept precisely above that fraction of plus signs. The rule is independent of $v$. In the formula for $h_I$ it is optimal to fix all the deterministic positions to plus. Averaging over $I$ makes each position a plus independently with probability $a+(1-a)/2=p$. For a far law the number of plus signs is binomial with parameter at least $q$. With $z$ concentrated on the all-plus reversal string and token one, $D_\mu=1-C_\mu$. The two binomial error probabilities tend to zero by concentration. Taking strict slack before applying Theorem~\ref{implementation} gives arbitrarily small rejection, soundness and simulation errors with $O(1)$ samples and $O(\log(2k))$ communication. At $e=1$ use any fixed far threshold strictly between $a$ and one. This covers general distributions, including the flat subcase. It gives a second proof for the classical model, without the stronger quantum soundness result of \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04}.
+
+\paragraph{Public thinning.}
+Let $R_m(u)$ be the minimum miss probability at size $u$ for the binomial test at $p$ versus $q$. Suppose $0<s<c<1$ and $R_m(s)<1-c$. Define
+\[
+            d_*=\inf\{d\in[c,1]:d[1-R_m(s/d)]>c\}.
+\]
+For $d$ with strict power slack choose a nondecreasing split upper-tail test $B$ of size just below $s/d$ retaining power above $c/d$. Use $\theta(v,b)=dB(\#\{i:b_i=1\})$ and simulate with no reversals, choosing token one with probability $d$. The same calculation gives $\chi_a<s$ and $C_\mu>c$ uniformly. Since the entries never exceed $d$, $D_\mu=d-C_\mu$. Approaching $d_*$ therefore gives infimum error at most $d_*-c$ with logarithmic communication, with the coefficient allowed to depend on the desired precision. For fixed $0<a<e<1$ and sufficiently large $m$, the matching lower bound is given in \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F06/papers/optimum-error/main.pdf}{CRY-01-F06}. When $a=0$ and $s/c>1/2$, the corresponding equality for sufficiently large $m$ follows from \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F05/papers/zero-distance/main.pdf}{CRY-01-F05}. Both regimes therefore have the same optimal infimum under the stated communication restriction.
+
+\paragraph{Private allocation at zero near threshold.}
+When $a=0$, $\chi_0$ is just the largest uniform row average of $\theta$. The \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F05/papers/zero-distance/main.pdf}{CRY-01-F05} strict-improvement construction for $s/c\le1/2$ and large fixed $m$ uses a single rule. It averages a count allocation with a probability-ranked allocation subject to the same cap and uniform row budget. Its reversal simulator is fixed across all far inputs. The \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F05/papers/zero-distance/main.pdf}{CRY-01-F05} compactness proof gives strict slack in completeness, soundness and the improved error for some fixed precision, using these row constraints. Its argument ranges over all finite reliability laws, equivalently realised by a pair of symbols of total mass $\mu(v)$ and opposite orientations for each type $v$. Theorem~\ref{implementation} therefore retains that strict improvement with $O(\log(2k))$ communication. This implication uses the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F05/papers/zero-distance/main.pdf}{CRY-01-F05} improvement proof and does not evaluate the exact optimum in that regime.
+
+\paragraph{Limit of this reduction.}
+The sufficient condition in Theorem~\ref{implementation} uses one table across all far laws and a contextual size constraint. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F06/papers/variational-formula/main.pdf}{CRY-01-F06}'s full variational game permits a table depending on the far law and only requires soundness of a fixed type map under iid near laws. In its unrestricted communication construction the entire map is privately selected before any samples are sent. The example in Section 2 shows one risk of trying to postpone that choice. We have not proved that the full variational value for every strictly feasible finite $m$ is attainable at logarithmic communication. The protocol here also makes no claim of soundness against entangled or nonsignalling provers.
+
+\paragraph{Related results.} For the polynomial communication construction and the corresponding variational formulation, see~\cite{h70,h74}.
+
+\begin{thebibliography}{9}
+\bibitem{cpsty}
+C. Canonne, S. Polgar, A. V. Singh, S. A. Thyagarajan and J. Q. Yang.
+\href{https://arxiv.org/pdf/2611.26951v1}{Verification of Statistical Properties: Redefining the Possible}.
+arXiv:2611.26951v1, 2026. See Definitions 1.4, 1.6, 1.7, Theorem 5.2 and Open Problem 4.
+\bibitem{h70} Yang-Guang Yang. \emph{Polynomial communication for private verification of distribution farness with entangled soundness}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04}.
+
+\bibitem{h74} Yang-Guang Yang. \emph{Optimal simulation error, the zero-distance case and the variational formula}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F06/papers/optimum-error/main.pdf}{CRY-01-F06 (optimum error)}, \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F05/papers/zero-distance/main.pdf}{CRY-01-F05 (zero distance)}, \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F06/papers/variational-formula/main.pdf}{CRY-01-F06 (variational formula)}.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,98 @@
+{
+  "id": "Q20",
+  "title": "Finite groups, alternating groups and matrix cubes",
+  "topic": "Quantum guessing, encryption and moment bounds",
+  "category": "Reduction",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "finite-models",
+    "spinor"
+  ],
+  "check_suites": [
+    "matrix-cube",
+    "pauli",
+    "exterior"
+  ],
+  "commands": [
+    {
+      "suite": "matrix-cube",
+      "argv": [
+        "verify-cube.py",
+        "--write",
+        "cube.json"
+      ],
+      "extended": false,
+      "output": "repro/receipts/matrix-cube/verify-cube.py.txt"
+    },
+    {
+      "suite": "matrix-cube",
+      "argv": [
+        "verify-polar.py",
+        "--write",
+        "polar.json"
+      ],
+      "extended": false,
+      "output": "repro/receipts/matrix-cube/verify-polar.py.txt"
+    },
+    {
+      "suite": "matrix-cube",
+      "argv": [
+        "verify-spin.py",
+        "--write",
+        "spin.json"
+      ],
+      "extended": false,
+      "output": "repro/receipts/matrix-cube/verify-spin.py.txt"
+    },
+    {
+      "suite": "matrix-cube",
+      "argv": [
+        "verify-volume.py",
+        "--write",
+        "volume.json"
+      ],
+      "extended": false,
+      "output": "repro/receipts/matrix-cube/verify-volume.py.txt"
+    },
+    {
+      "suite": "pauli",
+      "argv": [
+        "check-spins.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/pauli/check-spins.py.txt"
+    },
+    {
+      "suite": "exterior",
+      "argv": [
+        "exterior.py",
+        "--write",
+        "exterior.json"
+      ],
+      "extended": false,
+      "output": "repro/receipts/exterior/exterior.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. Towards Unconditional Uncloneable Encryption. Quantum 10, 2157 (2026)",
+      "url": "https://doi.org/10.22331/q-2026-07-08-2157"
+    },
+    {
+      "title": "Botteron et al., Quantum 10, 2157, page 12",
+      "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    }
+  ],
+  "scope": "The optimization remains a supremum over growing representations. No uniform finite dimension, convergence rate for all strategies or finite stopping algorithm is inferred. The bits range over the full cube and are independent under uniform counting. Optimized vertex weights can correlate them. For odd $K$ the induced signs have product one at every vertex. The exterior-square map intertwines the winning operator.",
+  "dependencies": [
+    "NumPy"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-Q20",
+  "collection_id": "CRY-01",
+  "statement": "The operator supremum has equivalent formulations through finite groups of arbitrarily large girth, a second exterior power of the standard alternating-group representation and an operator-valued cube.",
+  "relation_to_prior_work": "We use the operator formulation of Botteron et al. The equivalences concern suprema over the indicated representations and do not assume a fixed dimension at which the supremum is attained."
+}

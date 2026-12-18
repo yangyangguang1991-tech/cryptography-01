@@ -1,0 +1,59 @@
+{
+  "id": "A09",
+  "title": "Biased-seed extraction with quantum side information of arbitrary dimension",
+  "topic": "Boolean functions, secret sharing and prediction",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "extraction"
+  ],
+  "check_suites": [
+    "example"
+  ],
+  "commands": [
+    {
+      "suite": "example",
+      "argv": [
+        "a09.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/example/a09.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Marco Tomamichel, Christian Schaffner, Adam Smith, Renato Renner. Leftover Hashing Against Quantum Side Information. arXiv:1002.2436v1 (2010)",
+      "url": "https://arxiv.org/abs/1002.2436v1"
+    },
+    {
+      "title": "Asker Friis Bach, Isabel Moreno Babuglia, Jonatan Bohr Brask. On the Failure Probability of Quantum Leftover Hashing with Bad Seeds. arXiv:2611.03484v1 (2026)",
+      "url": "https://arxiv.org/abs/2611.03484v1"
+    },
+    {
+      "title": "Masahito Hayashi, Toyohiro Tsurumaru. More Efficient Privacy Amplification With Less Random Seeds via Dual Universal Hash Function. IEEE Transactions on Information Theory 62 (2016), 2213–2232",
+      "url": "https://doi.org/10.1109/TIT.2016.2526018"
+    },
+    {
+      "title": "Jack Doerner, Lawrence Roy. Tighter Bounds for the Oblivious Bit-Fixing Inner Product Extractor on Biased Seeds. ITC 2026, LIPIcs 385, 1:1–1:23",
+      "url": "https://doi.org/10.4230/LIPIcs.ITC.2026.1"
+    },
+    {
+      "title": "arXiv 1002.2436",
+      "url": "https://arxiv.org/abs/1002.2436"
+    },
+    {
+      "title": "arXiv 2611.03484",
+      "url": "https://arxiv.org/abs/2611.03484"
+    }
+  ],
+  "scope": "Uniform seeds give $1/(2\\sqrt{2^n-1})$. The three-bit instance is $1/(2\\sqrt7)$. The entropy assumption varies with dimension. Fixed entropy two for an unassisted source defines a different optimization. The upper bound holds in every finite dimension. Its optimum allows the dimension to vary and need not be attained in a prescribed dimension.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "Illustration of a proof step",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-A09",
+  "collection_id": "CRY-01",
+  "statement": "For an $n$-bit classical $X$ with $n\\ge2$ and quantum side information $E$ of arbitrary finite dimension, assume unsmoothed $H_{\\min}(X\\mid E)\\ge n-1$ and an independent public nonzero binary seed with law $q$. When the optimization ranges over all finite dimensions of $E$, the largest trace distance of the inner product from a fair bit given the seed and side system is $\\|q\\|_2/2$.",
+  "relation_to_prior_work": "Tomamichel et al. and Hayashi and Tsurumaru treat privacy amplification. Bach, Moreno Babuglia and Brask study bad-seed probabilities. Doerner and Roy consider oblivious bit fixing. Our functional averages trace distance over a prescribed independent seed law under a guessing constraint."
+}

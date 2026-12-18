@@ -1,0 +1,90 @@
+{
+  "id": "H03",
+  "title": "Hit counts and fractional covers of hidden sets",
+  "field": "Hidden ports and finite verification games",
+  "classification": "Scoped result",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "For a common background probability $0\\le q<1$ and $0<s<1$, let $t(s)$ be the least null audit budget such that each fixed member is missed with probability at most $s$. With isolated holders, shared coins and exact simulation the minimum sum $N$ of the two caps for error at most $s$ satisfies $t(s)\\le N\\le2(t(s)+1)$ and has order $\\tau_f/(1-q)$ at fixed error. Here $\\tau_f$ is minimum fractional hitting weight.",
+  "status": "The cap formula concerns a single informed prover. One prover knows the entire member and sees only ordered messages, with the calls and their timing private. For $0<q<1$ and $\\tau\\ge2$, the minimum simulator cap achieving some worst-case null acceptance strictly below one is $\\lceil\\tau/2\\rceil$. At $\\tau=1$ it is zero. For two singleton alternatives with $q=1/2$, simulator cap one forces worst-case null acceptance at least $1/2$. Splitting the simulator law according to its query and applying weighted Cauchy--Schwarz yields this bound in the supporting paper. For a separate comparison, take three singleton alternatives at background probability one half. Strict soundness requires a simulator cap of two calls in the informed model. Isolation allows a simulator cap of one with worst null acceptance eleven twelfths. The budget is the minimum sum of caps at specified error. The separate strict comparison uses three singleton alternatives and counts simulator calls.",
+  "focus": "For one informed prover the cap guarantees some error strictly below one. With two singleton alternatives, $q=1/2$ and simulator cap one, weighted Cauchy–Schwarz gives worst-case null acceptance at least $1/2$. Three isolated holders have a different information structure.",
+  "start_page": 2,
+  "start_heading": "Audits with isolated holders and with one prover",
+  "primary": "papers/private-audits/main.pdf",
+  "reading_copy": "H03.pdf",
+  "pages": 5,
+  "papers": [
+    {
+      "path": "papers/private-audits/main.pdf",
+      "title": "Audits with isolated holders and with one prover",
+      "start": 2,
+      "end": 5,
+      "document": "private-audits"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/private-audits/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay",
+    "python -B verify.py --supplementary"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/2611.26951v1#page=22",
+    "https://arxiv.org/abs/2611.26951v1"
+  ],
+  "associated_identifiers": [],
+  "source_sha256": "585a8581edc2a5840f5c865a4b1004f6081fe84e5f005ff610b4c74a2e77f473",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-H03",
+  "scope": "The cap formula concerns a single informed prover. One prover knows the entire member and sees only ordered messages, with the calls and their timing private. For $0<q<1$ and $\\tau\\ge2$, the minimum simulator cap achieving some worst-case null acceptance strictly below one is $\\lceil\\tau/2\\rceil$. At $\\tau=1$ it is zero. For two singleton alternatives with $q=1/2$, simulator cap one forces worst-case null acceptance at least $1/2$. Splitting the simulator law according to its query and applying weighted Cauchy--Schwarz yields this bound in the supporting paper. For a separate comparison, take three singleton alternatives at background probability one half. Strict soundness requires a simulator cap of two calls in the informed model. Isolation allows a simulator cap of one with worst null acceptance eleven twelfths. The budget is the minimum sum of caps at specified error. The separate strict comparison uses three singleton alternatives and counts simulator calls.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "We use a hidden-set formulation of the verification question. The fractional cover is the standard relaxation of a hitting-set problem. The sampling bound depends on the assumed null law.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/H03/papers/private-audits/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "H03.pdf",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/private-audits/main.pdf",
+    "papers/private-audits/main.tex",
+    "proofs/edge_cases.json",
+    "proofs/edge_cases.py",
+    "proofs/masked.py",
+    "reader.html",
+    "record.json",
+    "repro/example/h03.py",
+    "repro/receipts/S021-recalculation.txt",
+    "repro/receipts/example/h03.py.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "The comparison with two singleton alternatives and the separate one with three use different families. The strict comparison uses simulator caps. The general fixed-error estimate counts the sum of both budgets.",
+  "checks": "CHECKS.json",
+  "read_sha256": "591d05447817b0dc497434a36691061fb25b8b9306e6ee12c00821dfde1d9556",
+  "article_source_sha256": "643386c411bc84187ffe2680aee14996389e39ac28a3eb4f2b9558b2a95a9eed",
+  "article_pdf_sha256": "9c5cf1b78739a005470192f89020156a6bb79f40fdef3d6caf05ffa1ca5f7539",
+  "build_report": "BUILD-REPORT.json"
+}

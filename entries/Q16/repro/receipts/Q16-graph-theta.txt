@@ -1,0 +1,38 @@
+{
+  "all_passed": true,
+  "observables": 45,
+  "theta": "18/5",
+  "edge_orbit_counts": [
+    36,
+    90,
+    270,
+    216,
+    18
+  ],
+  "dual_weights": [
+    "6/5",
+    "12/5",
+    "6/5",
+    "3/2",
+    "3/2"
+  ],
+  "primal_PSD": {
+    "rank": 27,
+    "zero_pivots": 18
+  },
+  "dual_PSD": {
+    "rank": 18,
+    "zero_pivots": 27
+  },
+  "primal": "(5I + commuting adjacency)/180 on first 36 vertices; zero on last 9",
+  "largest_pairwise_commuting_subset": 3,
+  "commuting_witness": [
+    "XIIXI",
+    "YIIYI",
+    "ZXIZI"
+  ],
+  "exhaustive_nodes": 439,
+  "complementarity_trace": "0",
+  "scope": "Exact graph relaxation; does not prove or refute the physical squared-correlation candidate bound 3",
+  "checker_sha256": "7821a4855ed1f08b9012156546fb283d31ff95b50bcb0049d6ba519ede0b504b"
+}

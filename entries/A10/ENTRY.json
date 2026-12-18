@@ -1,0 +1,93 @@
+{
+  "id": "A10",
+  "title": "The constant-field conjecture in the secret-sharing appendix",
+  "field": "Boolean functions, secret sharing and prediction",
+  "classification": "Independent rederivation",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "We reprove a consequence of Proposition 6.1 of Adams and Hyde. Let $q$ be prime, $d\\ge1$ divide $q-1$, and $T$ be transcendental over $\\mathbb F_q$. For every monic $f\\in\\mathbb F_q[X]$ of degree $d$, the splitting field of $f(X)-T$ over $\\mathbb F_q(T)$ has constant field $\\mathbb F_q$.",
+  "status": "This deduction uses Adams and Hyde, Proposition 6.1, and Micheli, Propositions 3.1 and 3.3. The weighted bound applies to sufficiently large primes at fixed degree. We claim no priority.",
+  "focus": "After the Laurent substitution the constant derivative at each residue root is nonzero because the degree divides q minus one. Frobenius fixes no nonconstant algebraic Laurent series over the ground field. Keep the separate counting estimate independent of this constant-field argument.",
+  "start_page": 3,
+  "start_heading": "Constant fields and the weighted splitting probability in the conjectures of Bogdanov and Chen",
+  "primary": "papers/constant-fields/main.pdf",
+  "reading_copy": "A10.pdf",
+  "pages": 7,
+  "papers": [
+    {
+      "path": "papers/constant-fields/main.pdf",
+      "title": "Constant fields and the weighted splitting probability in the conjectures of Bogdanov and Chen",
+      "start": 3,
+      "end": 7,
+      "document": "constant-fields"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/constant-fields/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://link.springer.com/chapter/10.1007/978-3-032-43588-0_2",
+    "https://arxiv.org/pdf/2504.13028v1#page=50",
+    "https://doi.org/10.1007/978-3-032-43588-0_2",
+    "https://arxiv.org/abs/2504.13028v1",
+    "https://arxiv.org/abs/1806.11492v2",
+    "https://arxiv.org/abs/2103.15443v3",
+    "https://eprint.iacr.org/2026/2008",
+    "https://opencryptology.org/2026/2008.pdf#page=5",
+    "https://opencryptology.org/2026/2008.pdf#page=6",
+    "https://opencryptology.org/2026/2008.pdf#page=16"
+  ],
+  "associated_identifiers": [],
+  "source_sha256": "7d98e925bf8f62f073f4b86b72ec829cb29bb79c598e04c7bafd01ee768e9e36",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-A10",
+  "scope": "This deduction uses Adams and Hyde, Proposition 6.1, and Micheli, Propositions 3.1 and 3.3. The weighted bound applies to sufficiently large primes at fixed degree. We claim no priority.",
+  "article_pages": 2,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "The geometric assertion is Conjecture 23 of Bogdanov and Chen in IACR ePrint 2026/2008. Adams and Hyde, Proposition 6.1, imply it at the first iterate. Micheli, Propositions 3.1 and 3.3, supplies the split-fibre and genus estimates. Chen and Mesnager give a related Laurent-series argument. We spell out the conversion to the weighted probability in Conjecture 12. No priority is claimed.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/A10/papers/constant-fields/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "A10.pdf",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/constant-fields/main.pdf",
+    "papers/constant-fields/main.tex",
+    "reader.html",
+    "record.json",
+    "repro/example/a10.py",
+    "repro/receipts/example/a10.py.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "Simple roots after the substitution allow a local Laurent-series expansion. The resulting embedding gives no bound of degree $d$ for the global splitting field. The finite-field estimate is an independent reproof with the prior result identified.",
+  "checks": "CHECKS.json",
+  "read_sha256": "4d745c9f4e59e0adafc7544271fa39a181784d52ed244db60578c4d221f32d1c",
+  "article_source_sha256": "2db2f8f33a3dddd0d2ffae44d49acab24de393409a7870f684ce02de594500f2",
+  "article_pdf_sha256": "717ef30c94a93db47e3a6ffa82bca0ceb8784e356729c5a70d3c9196f068a8f3",
+  "build_report": "BUILD-REPORT.json"
+}

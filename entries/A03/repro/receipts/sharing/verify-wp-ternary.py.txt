@@ -1,0 +1,1 @@
+{"verified": true, "status": "UNSAT", "cnf_clauses": 1703, "visited_nodes": 329, "closed_by_unit_propagation": 165, "positive_controls_verified": true, "certificate_sha256": "b34d9fceb827cd1ead1c1c1e7c1b91fb43b73b0a56587203e73ffc095849973f"}

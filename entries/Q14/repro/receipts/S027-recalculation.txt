@@ -1,0 +1,1 @@
+{"entry": "Q14", "example": {"constant": "1/2", "copied_sign": "6/7"}, "verified": true}

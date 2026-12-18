@@ -1,0 +1,111 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Two disagreement bounds and a partial-transpose test},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{correlation-tests-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 031}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\title{Two disagreement bounds and a partial-transpose test}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We establish sufficient conditions for the reference guessing bound in a monogamy game with anticommuting measurements. We treat restrictions on Schmidt number separately from the positive partial transpose condition on either referee--receiver marginal.
+\end{abstract}
+
+\section*{Relation to prior work}
+The benchmark is from Botteron et al. The hypotheses below distinguish a Schmidt-number condition across a specified cut from a local dimension bound~\cite{prior1}.
+
+\section{The game}
+On input $i$ of probability $p_i>0$ a referee uses a Hermitian reflection $\Gamma_i$ and two separated receivers use binary Hermitian contractions $B_i,C_i$ on their own tensor factors. The referee reflections anticommute pairwise. Let $w$ be the probability of three equal outcomes, $r=\|p\|_2$. Constant equal answers on an extremal eigenstate of $\sum p_i\Gamma_i$ attain $(1+r)/2$ because the square is $r^2 I$. For one key use any available eigenvalue and predict that sign.
+\section{Referee support and local dimensions}
+Put $D_i=(B_i+C_i)/2$, $E_i=(B_i-C_i)/2$, $q_i=(1-\langle B_iC_i\rangle)/2$, $d=\sum p_iq_i$, $d_2=\sum p_i^2 q_i$. For $S=\sum p_i\Gamma_iD_i$ and $T=\sum p_i\Gamma_iE_i$ we have
+\[
+ 2w-1=\langle S\rangle-d,\quad
+ \langle S^2-T^2\rangle=r^2-2d_2,\quad E_i^2\preceq(I-B_iC_i)/2.
+\]
+The first identity is the equal-outcome indicator. The mixed terms in the second cancel since $[D_i,D_j]=[E_i,E_j]$. The last uses the contraction property.
+
+Write a pure state as $\xi=\sum_{a=1}^s\sqrt{\lambda_a}v_a\otimes w_a$ in Schmidt form across the referee cut and let $P$ project onto the referee support. Applying the matrix with columns $\Gamma_i v_a$ tensored with the identity to the list $\sqrt{\lambda_a}p_i E_iw_a$ gives $T\xi$. The latter list has squared norm at most $d_2$ by orthonormality on the referee side. The column matrix has squared norm $\|\sum_i\Gamma_i P\Gamma_i\|\le\min(K,2s)$ because $\Gamma_i u$ for a unit $u$ are orthonormal in the real inner product and the real rank of $P$ is $2s$. Consequently
+\[
+ 2w-1\le\sqrt{r^2+(\min(K,2s)-2)d_2}-d.
+\]
+At uniform weights $d_2=d/K$ and a strict violation would require $d>0$ and $s>1+\sqrt K+Kd/2$ by squaring. Thus $s\le1+\sqrt K$ suffices.
+
+For arbitrary priors scale each column by $\sqrt{\eta_i}$ and each corresponding input by its reciprocal, where $\eta_i=p_i/[2(r+p_i)]$. Now the input norm squared is bounded by $2rd+2d_2$. The squared matrix norm is bounded by the sum of the largest $l=\min(K,2s)$ values of $\eta_i$, since the projection weights lie in $[0,1]$ and sum to at most $l$. The function $\sqrt y/(1+\sqrt y)$ is increasing concave. Applying Jensen to $(p_i/r)^2$ on these $l$ indices bounds this sum by $l/[2(1+\sqrt l)]$, at most one for $l\le7$. Hence for $s\le3$, $2w-1\le\sqrt{r^2+2rd}-d\le r$. A mixed state of Schmidt number at most $s$ has a decomposition into pure states obeying the bound. Average their scores with the measurements fixed.
+
+A second argument uses the real span dimension $b$ of $p_i E_i\xi$. Apply a real orthogonal matrix diagonalizing their real Gram matrix to the vectors and simultaneously to the $\Gamma_i$. The sum defining $T\xi$ is unchanged and each rotated generator is still a reflection. Only $b$ vectors remain nonzero, hence $\|T\xi\|^2\le b\sum p_i^2\|E_i\xi\|^2\le b d_2$ by the triangle inequality and Cauchy--Schwarz. The real map $(B,C)\mapsto(B-C)\xi$ has a scalar pair in its kernel, so $b\le d_B^2+d_C^2-1$. For uniform keys the preceding square argument now suffices if $b-2\le2\sqrt K$. Two receivers of dimension at most three have $b\le17$, giving all $K\ge57$. The unrestricted certificates for $K\le56$ in \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q11/article.pdf}{CRY-01-Q11} supply the remaining cases for that entry. Those certificates are unnecessary for the following independent partial-transpose statement.
+
+\section{A positive partial transpose on either marginal}
+For the referee and Bob let $X=\sum_i p_i\Gamma_i B_i$, $X'=X^{T_B}$, and $A=\sum_i p_i^2 B_i^2\preceq r^2I$. Distinct terms in $X^2$ pair into $\Gamma_i\Gamma_j[B_i,B_j]$. The commutator changes sign on reversing the transpose order, so $X^2+((X')^2)^{T_B}=2A$. Expanding gives
+\[
+ rI-X=\frac{(rI-X)^2+[(rI-X')^2]^{T_B}}{4r}+\frac{r^2I-A}{2r}.
+\]
+The right hand side has nonnegative expectation on any state positive under Bob's partial transpose. The joint success event is contained in Bob's success event, whose probability is $(1+\langle X\rangle)/2$. This proves the bound. Swapping receivers proves the other case. Thus strict violation requires negative partial transpose on both referee-receiver marginals. This statement is about the marginals themselves, in contrast to bounds which use only local dimensions.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. \emph{Towards Unconditional Uncloneable Encryption}. \href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}. \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=12}{p. 12}.
+\end{thebibliography}
+\end{document}

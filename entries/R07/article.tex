@@ -1,0 +1,80 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Computability of the critical noise for a fixed number of words},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{R07-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-R07}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.055}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Computability of the critical noise\\ for a fixed number of words}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+For the four-letter XOR source and nonnegative local filter weights, fix $m\ge2$ and bound the number of distinct words used on a specified side across its two logical filters by $m$. The restricted positivity set is $[0,\xi_m)$, with a computable threshold, real algebraic when finite. In particular $\xi_2=\xi_3=\sqrt2$.
+\end{abstract}
+
+\section{Mathematical setting}
+In the basic source each side has $q$ light and $q$ heavy letters. A light pair has weight one and a shared Eve label from a Latin square. A matched heavy pair of index $j$ has weight $q$ and the same label $j$. Other heavy pairs are absent. Each ordered light-heavy or heavy-light pair has weight $x$ and its own Eve label. Divide by $2q^2(1+x)$. For four letters the light indices are $0,1$, the heavy letters $2,3$, the Latin square is XOR and $x=8a$. Intrinsic information minimizes $I(X;Y\mid W)$ over channels from Eve's record $Z$ to $W$.
+
+\section{Argument}
+A strict filtered witness persists on an open neighborhood by continuity. Public cross-cell thinning gives downward closure without increasing the word count. For $0\le x<\sqrt 2$ choose the light and heavy symbols of index zero on both sides. Their common matched label gives overlap $\sqrt2$ against crossed cost $x$, so one coordinate suffices even if $S(m,4)=0$. For $x\ge\sqrt 2$ apply the deletion argument. The remaining coordinates induce distinct surjective partitions into four parts on at most $m$ words. Their number is bounded by the Stirling number $S(m,4)$. For each length introduce nonnegative local weights and variables $s_z\ge0$ with $s_z^2=p_{00}(z)p_{11}(z)$. Test $(\sum_z s_z)^2>p_{01}p_{10}$ using the unnormalized polynomial masses. Elimination over the reals gives a semialgebraic set for each finite support list. The two-symbol filter attains the lower interval. The restricted support exclusions control its opposite endpoint.
+
+\ifnum\value{page}=1\relax\newpage\fi
+\section{Scope and limitations}
+The finite reduction is needed before elimination. The unrestricted endpoint is $\sup_m\xi_m$, since any finite witness uses finitely many words. Computability or algebraicity of the supremum does not follow.
+
+\section{Relation to prior work}
+Renner and Wolf introduced the four-letter example. We use the finite-block positivity question of Gohari, Günlü and Kramer. Bounding the support of the filters on one side gives the parameter in the decision procedure~\cite{prior1,prior2,prior3}.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Word supports, exact column bounds and finite reductions}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/R07/papers/word-filters/main.pdf}{CRY-01-R07}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{From positive rate to finite rectangles}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/R07/papers/positive-rectangles/main.pdf}{CRY-01-R07}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Amin Gohari, Onur Günlü, Gerhard Kramer. \emph{Coding for Positive Rate in the Source Model Key Agreement Problem}. \href{https://arxiv.org/abs/1709.05174v7}{arXiv:1709.05174v7 (2020)}. \href{https://arxiv.org/pdf/1709.05174\#page=9}{p. 9}.
+\bibitem{prior2} Jef Pauwels, Nicolas Gisin, Renato Renner. \emph{Bipartite Bound Information Exists}. \href{https://arxiv.org/abs/2607.25838v2}{arXiv:2607.25838v2 (2026)}. \href{https://arxiv.org/pdf/2607.25838v2\#page=14}{p. 14}.
+\bibitem{prior3} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite CRY-01-Q06 in Cryptography, Volume I. Cite the underlying papers separately."
+type: dataset
+title: "CRY-01-Q06 — Infinite-key limits of the second and third relaxations"
+version: "1.0.0"
+authors:
+  - family-names: "Yang"
+    given-names: "Yang-Guang"
+    orcid: "https://orcid.org/0000-0001-9236-7544"
+license:
+  - CC-BY-4.0
+  - MIT
+abstract: "We enclose the limits of the second and third moment relaxations as the number of keys grows. Inclusion and exclusion over shared labels reconstruct finite Gram matrices from limiting blocks."
+url: "https://github.com/yangyangguang1991-tech/cryptography-01/tree/main/entries/Q06"

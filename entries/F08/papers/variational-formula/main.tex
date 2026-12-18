@@ -1,0 +1,261 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={A variational formula and certified linear programs for optimal finite-sample zero-knowledge error},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{variational-formula-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 174}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Ber}{\operatorname{Ber}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A variational formula and certified linear programs for optimal finite-sample zero-knowledge error}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+For two separated provers verifying total variation farness, we characterize the infimum simulation error at each strictly feasible finite sample budget. The formula is a game over a simulator's distribution of source reversals and a verifier's allocation of acceptance probabilities. We give finite linear programs converging to the value with explicit additive error bounds. The converse permits adaptive oracle choices, arbitrarily many rounds and any sub-birthday sample budget for the simulator. The construction privately selects a whole acceptance table before revealing any samples. It uses the masked path protocol of \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04} and may have very large communication. The result includes zero near distance. It is a variational characterization, not a closed elementary formula.
+\end{abstract}
+
+\section{Scope and notation}
+Consider the distribution-farness problem in the honest-verifier sampling model of Canonne et al.~\cite{cpsty}. Fix
+\[
+                 0\le a<e<1,\qquad 0<s<c<1,\qquad m\ge1 .
+\]
+The verifier uses at most $m$ total independent sample calls to two distributions, possibly choosing the next oracle adaptively. The two separated honest provers know their respective distributions and share randomness. On every pair at total variation distance at least $e$ the verifier must accept with probability at least $c$. On every pair at distance at most $a$ any separated cheating strategy is accepted with probability at most $s$. A single sampling simulator for each alphabet size $k$ must approximate the full verifier view on \emph{every} far pair to total variation error at most $\eta$. In particular the view specifies the coins, calls, sample values, transcript and decision. The worst-case budget of the simulator is $o(\sqrt k)$ for each fixed $m$, with arbitrary additional draws within this bound. A uniform expected budget of the same order gives the same lower bound by truncation and Markov's inequality.
+
+Write $\eta_m^*(c,s)$ for the infimum error uniform over all domain sizes. Communication is finite at each $k$, without a uniform efficiency requirement. The lower bound only requires that any honest prover strategy for a different pair of inputs can be used as a cheating strategy. The upper bound admits commuting-operator soundness and perfect privacy of each honest prover individually, using the companion \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04} protocols~\cite{h70}. It does not give nonsignalling soundness.
+
+For $t=(t_1,\ldots,t_m)\in[-1,1]^m$ and $b\in\mathcal B=\{-1,1\}^m$, let
+\[
+              P_b(t)=2^{-m}\prod_{i=1}^m(1+b_i t_i).
+\]
+Write $\epsilon b$ for componentwise multiplication, and
+$\Ber_\theta(1)=\theta$, $\Ber_\theta(0)=1-\theta$.
+
+\paragraph{Strict feasibility.}
+Suppose there is a nondecreasing test $B:\{0,\ldots,m\}\to[0,1]$ and a number $\beta>0$ such that
+\begin{equation}\label{slack}
+ \E_{\operatorname{Bin}(m,(1+e)/2)} B\ge c+\beta,\qquad
+ \E_{\operatorname{Bin}(m,(1+a)/2)} B\le s-\beta .
+\end{equation}
+This is equivalent to $R_m(s)<1-c$ in the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F06/papers/simulation-exponents/main.pdf}{CRY-01-F06} binomial notation: the optimal upper-tail test admits a small reduction of size by continuity. It holds at all sufficiently large $m$ for fixed parameters, by choosing a cutoff fraction strictly between $(1+a)/2$ and $(1+e)/2$.
+
+\section{The game}
+Choose one probability vector
+\[
+               z=(z_{\epsilon,A})_{\epsilon\in\mathcal B,\ A\in\{0,1\}} .
+\]
+It is chosen before the reliability law and is common to all such laws. Let $\mu$ range over finitely supported probability laws on $[0,1]$ of mean at least $e$, and write $D_\mu=\supp\mu$. Given $\mu$, choose a table
+\[
+                 \theta:D_\mu^m\times\mathcal B\longrightarrow[0,1].
+\]
+For each probability law $\nu$ on $D_\mu$ and function $\sigma:D_\mu\to[-1,1]$, write $\sigma(t)=(\sigma(t_1),\ldots,\sigma(t_m))$. The feasible set $\mathcal A_\mu$ consists of the tables satisfying
+\begin{align}
+ &\E_{t\sim\mu^m}\sum_b P_b(t)\theta(t,b)\ge c, \label{complete}\\
+ &\E_{t\sim\nu^m}\sum_b P_b(\sigma(t))\theta(t,b)\le s
+             \quad\text{for every }(\nu,\sigma)
+             \text{ with }\E_\nu|\sigma|\le a . \label{sound}
+\end{align}
+The table $\theta_0(t,b)=B(\#\{i:b_i=1\})$ satisfies both constraints with slack $\beta$. In fact the average success bias of the independent signs is at least $e$ in~\eqref{complete} and at most $a$ in~\eqref{sound}.
+
+Define the loss
+\begin{align}
+ \mathcal L_\mu(\theta,z)
+   &=\frac12\E_{t\sim\mu^m}
+       \sum_{b,A}\left|
+          P_b(t)\Ber_{\theta(t,b)}(A)
+           -\sum_{\epsilon\in\mathcal B}z_{\epsilon,A}P_{\epsilon b}(t)
+                      \right|, \label{loss}\\
+ \mathcal V&=\min_z\ \sup_{\mu}\ \min_{\theta\in\mathcal A_\mu}
+                         \mathcal L_\mu(\theta,z). \label{value}
+\end{align}
+All inner minima exist by compactness. For fixed $\mu,\theta$, changing $z$ changes the loss by at most the total variation distance between the two vectors $z$. Thus the outer objective is continuous and the minimum exists.
+
+\begin{theorem}\label{formula}
+Under~\eqref{slack}, $\eta_m^*(c,s)=\mathcal V$. The same infimum holds with commuting-operator soundness and perfect individual honest-prover privacy. For rational parameters the value can be enclosed to any prescribed additive accuracy by finite rational linear programs.
+\end{theorem}
+
+\paragraph{An exact one-sample value.}
+Let $m=1$, $a=0$, $e=c=1/2$ and $s=3/8$. Strict feasibility follows by accepting only on a positive sign with probability slightly below $3/4$. Write the common simulator vector in the order $(+,1),(-,1),(+,0),(-,0)$ as $(u,v,w,r)$. For the far law concentrated at $1/2$ let the acceptance probabilities at signs $+,-$ be $x,y$. Then $x+y\le3/4$ and $3x+y\ge2$, so $x\ge5/8$ and $y\le1/8$. The event of positive acceptance or negative rejection gives a real-minus-simulated difference
+\[
+ (3x-y)/4-(u+r)/2\ \ge\ 7/16-(u+r)/2.
+\]
+For the equally weighted law on $0,1$, consider acceptance at type zero or a negative sign at type one. The real probability is at most $3/16$ by the near constraint at type zero. The simulator gives $(u+r)/2+v$. These two tests share the same $z$ even though their tables may differ. Averaging the two lower bounds gives $\mathcal V\ge1/8$.
+
+Conversely take $z=(5/8,0,3/8,0)$ and use $x=5/8,y=1/8$ for all types. The acceptance mean is $3/8$ plus one quarter of the mean reliability, meeting both constraints. At type $t$ only the negative sign incurs a discrepancy, giving loss $(1-t)/4$. Its far average is at most $1/8$. This determines the infimum without requiring finite attainment.
+
+\section{Lower bound from a hidden finite population}
+Fix a sequence of protocols with the stated uniform guarantee. Pad the real verifier to exactly $m$ draws and append the same fresh padding rule to the simulated view. This does not increase total variation and adds at most $m$ simulator calls. Use domain $[N]\times\{-1,1\}$ and let $b_N$ be the padded simulator budget there. Choose integers $n=n_N$ with
+\[
+         b_N^2/n\to0,\qquad n/N\to0,\qquad n\to\infty .
+\]
+For example take $n=\lceil (1+b_N)\sqrt N\rceil$ for all sufficiently large $N$.
+
+Choose a uniform subset $L\subset[N]$ of size $n$ and independent fair orientations $T_j$ on $L$. For a fixed finite law $\mu$ as above, choose a probability vector $\mu_N$ on $D_\mu$ with positive counts $n\mu_N(v)$ integral, mean at least $e$, and $\mu_N\to\mu$. One may round all but the largest reliability downward and place the remainder there. Assign the multiset of reliabilities to $L$ by a uniform permutation, writing the assigned values as $t_j$. The far pair has probabilities
+\[
+                \frac{1\pm z T_jt_j}{2n}
+             \quad\text{at }(j,z),\ j\in L ,
+\]
+and zero off $L$. Here and below the local symbol sign $z$ in a sample formula is unrelated to the simulator vector in~\eqref{value}. The distance is the mean of $\mu_N$.
+
+\paragraph{A common acceptance table.}
+Run the honest strategy for this far pair, including its prover inputs throughout. Supply to the verifier an external list of types $t\in D_\mu^m$ and signs $b\in\mathcal B$. At call $i$ draw an independent uniform index among the indices of type $t_i$, with replacement. Return the sign $b_i T_j$ for a first-oracle call and $-b_i T_j$ for a second-oracle call. Define $\theta_N(t,b)$ as the acceptance probability, averaging over the hidden population, the verifier and the prover randomness. This procedure works for arbitrary interaction and oracle choices. On drawing $t\sim\mu_N^m$ and $b$ with probabilities $P_b(t)$, it exactly reproduces the far experiment. The argument includes repeated indices.
+
+For any $(\nu,\sigma)$ in~\eqref{sound} use on the same population the alternative input probabilities
+\[
+        \frac{\nu(t_j)}{2n\mu_N(t_j)}
+                    (1\pm z T_j\sigma(t_j)) \quad(j\in L).
+\]
+They are distributions at distance $\E_\nu|\sigma|\le a$. The same strategy of the far provers is permitted on this input. The external list now has law $\nu^m$ followed by the conditional sign probabilities $P_b(\sigma(t))$, with the \emph{same} acceptance table. Thus $\theta_N$ obeys~\eqref{complete} with $\mu_N$ and~\eqref{sound} on the whole fixed support $D_\mu$.
+
+\paragraph{The simulator's universal reversal vector.}
+In an actual call write $u$ for the returned sign if the first oracle was queried and its negative otherwise. A fresh index has a fair adjusted sign after averaging its orientation, independently of its assigned reliability. On the event that actual simulator indices are distinct, the record of its calls, coins and output therefore has the same subprobability law for every reliability population. This assertion follows by exposing each new signed call along its realised history and applies also to adaptive stopping.
+
+Call a simulator record good if the actual indices are distinct and its reported view is well formed with $m$ distinct reported indices drawn from the actual ones. For a good record let $\epsilon_i$ be the sign relating the reported adjusted value at position $i$ to the actual adjusted value at that index. Let $A$ be the reported verifier decision. Define $z_N$ by the masses of these good-record patterns $(\epsilon,A)$, assigning all remaining mass to the all-plus vector and $A=0$. This vector is independent of $\mu$.
+
+Project a verifier view, using also the hidden population, to its list $(t,b,A)$ of reported types, adjusted signs times the corresponding orientations, and decision. For a malformed report, an unsupported index or a repeated reported index, output instead a random list of law $\mu_N^m$ followed by $P_b(t)$ and decision zero. This is a common randomised postprocessing of both laws for the fixed population model. On the real experiment its use changes the desired table law by at most $\binom m2/n$.
+
+On a good simulator record the posterior type list is sampling without replacement from the multiset, because the averaged likelihood of the actual distinct record is independent of the type assignment. It differs from $\mu_N^m$ by at most $\binom m2/n$ in total variation. Given the types, the orientations at the actual indices are independent with the corresponding adjusted-sign posterior biases. The reported sign list therefore has conditional mass $P_{\epsilon b}(t)$. Actual simulator collisions cost at most $\binom{b_N}2/n$. If there is a reported index not among the actual indices, then conditional on the distinct actual record the first such index belongs to the hidden support with probability at most $n/(N-b_N)$. This follows from uniformity of the support conditional on containing the actual indices. Thus on nongood records the projected law is the designated replacement up to these vanishing costs.
+
+Averaging the simulation guarantee jointly with the hidden population and using contraction under the projection gives
+\[
+    \mathcal L_{\mu_N}(\theta_N,z_N)\le
+              \eta+\frac{2\binom m2+\binom{b_N}2}{n}
+                         +\frac{n}{N-b_N}.
+\]
+Choose a convergent subsequence $z_N\to z$ once, independently of $\mu$. For each fixed finite $\mu$ take a further subsequence of its tables $\theta_N$ converging on the finite support. Its limit is feasible by the two acceptance constraints, with loss at most $\eta$. This proves $\mathcal V\le\eta$. No simultaneous convergence of the tables for uncountably many choices of $\mu$ is needed.
+
+\section{Upper bound by a privately chosen table}
+Fix a minimising simulator vector $z$. For a far input pair $p_0,p_1$ write
+\[
+      w(x)=\frac{p_0(x)+p_1(x)}2,\qquad
+      t(x)=\frac{|p_0(x)-p_1(x)|}{p_0(x)+p_1(x)}
+                       \quad\text{when }w(x)>0 .
+\]
+Choose the more likely origin at each such symbol, resolving ties deterministically. Let $\mu$ be the law of $t(x)$ for $x\sim w$. Its mean is the input distance. At symbols of zero mass choose any value in $D_\mu$ and any orientation. Thus $t(x)$ and the orientation now define a map on the whole domain.
+
+The verifier chooses independent uniform origin bits $B_1,\ldots,B_m$, drawing one symbol $X_i$ from the selected distribution in each position. Write $b_i=1$ if $B_i$ agrees with the chosen orientation at $X_i$, and $b_i=-1$ otherwise. Conditional on $X=x$ the probability of a sign vector $b$ is $P_b(t(x))$, with $t(x)$ applied componentwise. A feasible table $\theta$ gives a verifier allocation
+\[
+                     F(x,B)=\theta(t(x),b)
+\]
+defined for every possible sample and origin list. Its expected score on the far input is the left side of~\eqref{complete}.
+
+\paragraph{Why a whole table is safe.}
+For any \emph{different} input pair $p'_0,p'_1$ of distance at most $a$ keep the table, type map and orientations fixed. Under this input let $\nu$ be the one-coordinate law of the assigned type and $\sigma(v)$ the conditional mean of the sign $b_i$ given type $v$, assigning zero on null types. The conditional mean of that sign given the full symbol has mean absolute value equal to the distance of $p'_0,p'_1$. Jensen's inequality gives $\E_\nu|\sigma|\le a$. Independence shows that the expected score of this same allocation on the near pair is exactly the left side of~\eqref{sound}. Thus the entire allocation is valid against every near pair. This part does not require a pointwise size constraint at each sample tuple.
+
+\paragraph{A finite catalogue.}
+For each $\mu$ choose a minimising table in~\eqref{value} and mix it with a fraction $\delta>0$ of $\theta_0$. This gives uniform slack $\delta\beta$ in both constraints and increases the loss by at most $\delta$. At each fixed alphabet size partition the probability simplex into finitely many cells of arbitrarily small total variation diameter $\xi$. Each party can identify its own cell. For each pair of cells containing a far pair choose one such representative pair and the associated mixed allocation. Other cell pairs may use the zero allocation. The resulting finite catalogue consists entirely of valid allocations against every near input, with strict slack. Round its entries down to dyadic numbers of a common denominator $2^h$, at arbitrarily small further cost. For any actual far pair the representative is within $\xi$ per oracle. The $m$ selected samples can be coupled to the representative's with error at most $m\xi$, as can samples taken with any fixed pattern of reversed sources. These costs and the dyadic rounding are chosen much smaller than the slack. The catalogue is an existence construction for each $k$. Its size can be very large.
+
+\paragraph{Hiding the table choice.}
+The first questions contain only the independent raw keys of the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04} primitive and fixed public information. Neither prover is told the sample tuple, origin bits, or any function of them. Encode the candidate table index as an $l$-bit string $v$, decoding unused strings as the zero allocation. The honest provers have a shared uniform mask $w$ of length $l$. They send a masked private simultaneous computation of $j=v+w$ over $\F_2$.
+
+Here is a finite implementation. Give each possible pair of input cells a slot and pad the slot list to a power of two. In a slot the first prover uses key zero if its candidate cell matches its own and key one otherwise. The second uses zero on a match and key two otherwise. Dummy slots always use unequal keys. Each slot and key has an independent shared tag and an independent shared uniform $l$-bit pad. Both provers send their tag and pad, with the first adding the candidate index plus $w$ to its pad. The slot order is masked by a common fresh uniform XOR shift of the addresses. Exactly one slot uses equal keys. Except for an arbitrarily small probability of an accidental tag match, the verifier recovers $j$ from the unique matching slot. On ambiguity, flag rejection and finish the prescribed interaction with a default index. The slot messages themselves have an exact simulator: select one uniform slot with a common random tag, use independent uniform tags elsewhere and independent uniform string messages everywhere. The matched sum is uniform through the fresh mask $w$.
+
+\paragraph{Encoding the private decision.}
+Use $n_0=l+h$ positions of the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04} masked path protocol. The honest path is $(w,w')$, where $w'$ is an independent shared uniform $h$-bit string. Choose a fresh verifier string $\Lambda$ of $h$ uniform bits after the first replies. For each candidate path $(u,u')$ use the winning predicate
+\[
+       \operatorname{int}(u'+\Lambda)
+                    <2^h F_{j+u}(X,B).
+\]
+Here $\operatorname{int}$ denotes binary interpretation and the sums of bit strings are XOR. All encoded tables are from the approved finite catalogue, including the zero defaults.
+
+For clarity the group word of \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04} implements any such predicate at finite cost. Set the cyclic register length to $2^{n_0}$ and shift by the binary weight of each selected bit. At the resulting path index store the token for the predicate result. Recompute the entry and key lengths for this register size and charge the full first-message length in the hash security bound. The randomised product, final pads and masks are otherwise unchanged. In particular entries missing a position give no information on the target, a losing full path has an independent uniform target, and a winning path has the universal joint law. The \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04} Fourier argument now has universal coefficients independent of $X,B,\Lambda$, since none of these enter the first questions. For any fixed first reply and full path the expected winning predicate on a near input is the mean of one fixed catalogue allocation, at most $s-\delta\beta$ for nonzero entries. The bound is also valid for zero defaults when $\delta$ is sufficiently small. Averaging the full-path bound and taking hash error sufficiently small proves soundness. The same argument uses the commuting-operator version of \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04} if desired.
+
+On the honest path the hidden selector $w'+\Lambda$ is uniform even given the verifier's coins and first replies. The \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04} first key replies are masked by fresh independent prover pads, and $w'$ is independent of the slot comparison. Thus the winning-token probability given the samples and origin bits is the chosen allocation, except for the comparison flag. The winning token is always accepted on an unflagged execution. Chance equality of winning and losing tokens only increases honest acceptance. The single-path marginal and unchosen-key masking arguments of \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04} give perfect individual honest-prover simulation. The approved catalogue and all integer encodings are common to all inputs at a fixed $k$.
+
+\paragraph{The view simulator.}
+Draw $(\epsilon,A)$ from the common vector $z$ and choose independent uniform reported origin bits. At position $i$ use the reported oracle when $\epsilon_i=1$ and the opposite one when $\epsilon_i=-1$, reporting the resulting symbol with the original bit. Generate the coins, slot messages and masked key replies as in the honest-view simulator of \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04}, form the verifier's second question, and supply token $A$ as the last answer. Here $A$ is a desired token index, not an instruction to overwrite the verifier's decision. The latter is computed from the simulated transcript. An arbitrarily close dyadic approximation to $z$ is sufficient.
+
+At the representative far input, the ordinary and reversed branches all have the same marginal symbol-list law $w^m$. Given that list, the real joint mass of $(b,A)$ for the origin signs and selected token index before accidental flags is
+\[
+                    P_b(t)\Ber_{\theta(t,b)}(A),
+\]
+with the mixed and rounded table understood. The simulated mass is
+$\sum_\epsilon z_{\epsilon,A}P_{\epsilon b}(t)$. This uses no knowledge of the orientations in the simulator itself. Conditional on the symbols, reported bits and token index, all remaining visible data can be generated by the same kernel. One may first use the true matched slot regardless of accidental tags, which costs at most the flag probability in either experiment. The selector is uniform given all visible pre-response data. Coincidence of tokens or any further processing cannot increase variation distance. Consequently~\eqref{loss} bounds the simulation error, up to rounding and flag errors. Passing from the representative to the actual input costs at most $2m\xi$ by the two couplings above.
+
+Choosing all precision parameters within the strict slack, then letting $\delta$ tend to zero, proves $\eta_m^*(c,s)\le\mathcal V$. The simulator needs just $m$ oracle draws.
+
+\section{Certified finite linear programs}
+Here are explicit approximations for fixed rational data satisfying~\eqref{slack}. Choose a positive integer $L$, a weight denominator $M$ and a rational tolerance $\varepsilon>0$. Use the reliability grid
+$\mathcal D=\{0,1/L,\ldots,1\}$ and all laws of denominator $M$ on this grid of mean at least $e$. In~\eqref{value} restrict the outer supremum to these finitely many laws. For each such law replace the near constraints by a finite net as follows.
+
+On its support write $w(v,\pm)=\nu(v)(1\pm\sigma(v))/2$. The near pairs correspond exactly to the polytope
+\[
+ w\ge0,\qquad \sum_{v,b}w(v,b)=1,\qquad
+                 \sum_v|w(v,+)-w(v,-)|\le a .
+\]
+Use any finite rational total variation $\varepsilon$-net within this polytope, available for instance by enumerating the vertices and rounding their convex mixing weights. The near acceptance is linear in $\theta$ at a fixed $w$, by using the product law $w^m$. Hence the restricted game is a linear program: use a common $z$, a separate table for each grid law, auxiliary variables for the absolute values in~\eqref{loss}, and minimise a common upper bound $V_{L,M,\varepsilon}$ on the finitely many losses. Here $V_{L,M,\varepsilon}$ denotes the optimum. Put
+\[
+ h_0=\frac{m}{2L}+\frac{mL}{M},\qquad
+ h_1=\frac{m}{L}+\frac{mL}{M},\qquad
+ \rho=\max(h_0,m\varepsilon).
+\]
+Then
+\begin{equation}\label{cert}
+ V_{L,M,\varepsilon}\ \le\ \eta_m^*(c,s)\
+ \le\ V_{L,M,\varepsilon}+h_1+\frac{\rho}{\beta+\rho}.
+\end{equation}
+
+Indeed the restrictions only decrease the optimum. For the other direction, given any finite $\mu$ round its reliability values upward to $\mathcal D$. The mean cannot fall, and changing each conditional sign probability by at most $1/(2L)$ costs at most $m/(2L)$ for the real sign list and the same for each reversed sign list. Round the grid-law weights down to multiples of $1/M$ except at the largest supported grid value, where all remaining mass is placed. The mean still cannot fall. This changes the grid law by at most $L/M$ in total variation and its $m$-fold product by at most $mL/M$. Use the linear program's table for the resulting grid law, extending it at missing grid types by mapping each to any retained type, and pull it back to the original types by the rounding map.
+
+For the completeness comparison first replace the sign probabilities by those at the upward-rounded types, then change the type law. On retained types the extended table agrees with the selected one. This costs at most $h_0$. For the loss the two sign distributions cost at most $m/L$ together, and the changed type law costs only $mL/M$ since the conditional total variation is in $[0,1]$. Thus the loss increases by at most $h_1$. In a near constraint, deterministic coarsening of the type preserves a product type-and-sign law and cannot increase the expected absolute conditional bias. The near polytope condition is therefore still satisfied after coarsening. Passing to the net costs at most $m\varepsilon$ by the product coupling bound.
+
+Mix the pulled-back table with $\theta_0$ at weight $\rho/(\beta+\rho)$ to restore exact feasibility. This increases the loss by at most the mixing weight. The common simulator vector did not change. This proves~\eqref{cert} and hence Theorem~\ref{formula}. For fixed $m$ the gap in~\eqref{cert} tends to zero as $L\to\infty$, $L/M\to0$ and $\varepsilon\to0$.
+
+\paragraph{Limitations.}
+The argument does not bound the communication by a polynomial or even by a practical function of the sample budget. It does not address equality in the ordinary testing feasibility condition without slack. It gives a convergent optimization and exact variational value, not a closed evaluation in every parameter range. In particular it does not resolve the one-round nonsignalling threshold with both arbitrary questions and arbitrary simulator surplus.
+
+\paragraph{Related results.} The companion analysis~\cite{h73} treats the optimal simulation error for the underlying farness problem.
+
+\begin{thebibliography}{9}
+\bibitem{cpsty} C. L. Canonne, S. Polgar, A. V. Singh, S. A. Thyagarajan and J. Q. Yang.
+\href{https://arxiv.org/pdf/2611.26951v1}{Verification of Statistical Properties: Redefining the Possible}. arXiv:2611.26951v1, 20 November 2026.
+\bibitem{h70} Yang-Guang Yang. \emph{Polynomial communication for private verification of distribution farness with entangled soundness}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04}.
+\bibitem{h73} Yang-Guang Yang. \emph{Optimal simulation error for statistical zero knowledge in distribution farness verification}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F06/papers/simulation-exponents/main.pdf}{CRY-01-F06}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,290 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Hiding a comparison tree in one round of distribution verification},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{hidden-tree-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 080}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\I}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\title{Hiding a comparison tree in one round of distribution verification}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+Two separated provers know one distribution each. A verifier with sample access wants to distinguish large from small total variation distance. We show how to use an interactive public-randomness algorithm for the honest choice of a test while sending all answers simultaneously. Masks hide the whole decision tree, and the sets of selectors leading to its leaves are rectangles even for cheating answers. At fixed accuracy the extra communication beyond the two copies of each sample name is polynomial in $\log\log(4k)$ on $k$ letters. This sharpens the previous $(\log(2k))^{o(1)}$ overhead in \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F01/papers/quantum-soundness/main.pdf}{CRY-01-F01}. The full honest verifier view admits statistical simulation and the individual honest prover views admit perfect simulation. Soundness permits commuting-operator strategies.
+\end{abstract}
+
+\section{Verification task and bound}
+Let $0\le a<e\le1$, $p_0,p_1$ be distributions on $[k]$, and $z=\TV(p_0,p_1)$. Far instances satisfy $z\ge e$, near instances $z\le a$. Each prover has its own distribution and an input-independent shared random tape. The verifier uses only private randomness and samples. This is the setting of Canonne et al.~\cite{orig}, Definitions 1.4, 1.6, 1.7 and Open Problem 4. Computation time is unbounded.
+
+\begin{theorem}\label{main}
+Fix $m\ge1$, a nondecreasing $b:\{0,\ldots,m\}\to[0,1]$ and accuracy $0<\epsilon<1$. Put
+\[
+            B(z)=\E_{R\sim{\rm Bin}(m,(1+z)/2)} b(R).
+\]
+There is one simultaneous question and answer round with $m$ samples in total and communication at most
+\[
+ \boxed{\displaystyle
+ 2m\lceil\log_2 k\rceil+
+   O_{m,\epsilon}\big((1+\log_2\log_2(4k))^{C m}\big)}
+\]
+for an absolute constant $C$. Honest classical acceptance is at least $B(e)-\epsilon$ on far instances. Any commuting-operator strategy has acceptance at most $B(a)+\epsilon$ on near instances. On far instances the full honest verifier view is simulable to total variation error at most $1-B(e)+\epsilon$ using $m$ samples. Each individual honest prover view is perfectly simulable from its distribution and $m$ samples.
+\end{theorem}
+
+For a threshold at the midpoint of the two binomial means both ideal tail errors are at most $\exp[-m(e-a)^2/8]$. This covers arbitrary fixed positive gaps, including positive near thresholds, with constant sample size for fixed error. The improvement here concerns the additive cost of choosing the test. We do not prove that this additive cost is optimal.
+
+\section{A hidden decision tree}
+Fix the public data. A private verifier record $H$ defines $N$ predicates $L_j(H)$, $1\le j\le N$. Let $b_*=\max_j\Pr[L_j(H)=1]$. The parties' honest inputs and shared tape determine a desired index. Suppose a binary communication tree of depth $d$ can find it. At each step one designated party speaks a bit computed from local input, shared tape and past bits. The leaf index depends only on the tape, public data and transcript. The speaker schedule is fixed at each depth. A variable schedule can be replaced by two steps with a dummy bit, and a local output can be appended to the transcript. These hypothetical messages are never sent between provers.
+
+\begin{lemma}[Masked selectors]\label{tree}
+Use a full depth-$d$ tree with $R=2^d$ leaves. Each internal node has one transmitted bit in the designated party's selector. The full selectors together are independent uniform bits conditional on the honest inputs and the hypothetical algorithm's tape. Each leaf is assigned a local candidate index and a local key on each side. Both selectors determine a unique public leaf. Only there do the keys match, and the two indices there equal the output of the hypothetical algorithm. For every pair of selectors, honest or otherwise, the public leaf events form a rectangular partition of the answer spaces.
+\end{lemma}
+\begin{proof}
+At every public node generate a fresh shared pad bit. Decode the public path to a node by XOR with the pads of its ancestors. The designated party evaluates its hypothetical message at that decoded history and sends the bit masked with the node pad. Define messages arbitrarily on inconsistent local histories. In breadth-first order, conditional on earlier pads each new bit is fair, proving the claimed joint law. Following the sent bits from the root therefore yields a random public path whose decoded history is the real hypothetical transcript.
+
+At every leaf both sides decode the path with their shared pads, and use its leaf index, with a fixed default on undefined histories. Each party checks only its own sent bits along this path. Use key $(\text{leaf},0)$ if the check passes, and $(\text{leaf},1)$ or $(\text{leaf},2)$ on a failure by Alice or Bob respectively. Exactly one leaf passes both checks. Distinct leaf labels prevent any further coincidences. Finally, each path condition is a conjunction of single-party bit constraints. This proves rectangularity without any honesty assumption.
+\end{proof}
+
+\paragraph{Why the tree is useful.}
+The verifier will check only the selected pair of response strings. Even with entanglement and selectors depending on all the questions, the $R$ selected events admit separate local effects with product-law weights summing to one. Merely providing a list with one honestly matching key does not give this property for dishonest answers. This is the step that avoids the polynomial approximation of intersection multiplicity used in \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F01/papers/quantum-soundness/main.pdf}{CRY-01-F01}~\cite{old}.
+
+\section{The signed test}
+Choose $\rho$ reciprocal to an integer, $\rho\le1/8$, and $n=64A\rho^{-2}$ with integer $A\ge2$. Take $T\ge2$ repetitions. For each time $t$ the verifier chooses an independent fair sign $C_t$. On the group of length-$n$ sign strings of product $+1$, generate independent uniform $X_{jt}$. Given $H,C$, independently generate $Z_{jt}$ uniform on the layer with coordinate mean $C_t\rho L_j(H)$. The three possible layers have even parity. Send $X$ to Alice and $Y=XZ$ to Bob, with coordinatewise multiplication. Each question alone is uniform conditional on $H,C$.
+
+The answers consist of the selectors and one slot per public leaf, each slot containing $T$ normalized sign strings of length $n$ on each side. Let $u_t,v_t$ be the vectors at the selected leaf. Accept if
+\[
+                          S=T^{-1}\sum_t C_t\ip{u_t,v_t}\ge\rho.
+\]
+All answer strings can be parsed by fixed positions. Invalid lengths may be mapped to a fixed response. The honest provers at each leaf use the array row indexed by their local candidate. At each key and time they apply a fresh common random coordinate permutation and a uniform even sign mask, from a tape independent of the tree. Divide the output by $\sqrt n$. Transforms at unequal keys are independent.
+
+Conditional on all verifier coins and the selected predicate value, the answer law is obtained by drawing the independent selector bits, following the chosen path and putting a uniform pair with the prescribed inner product at that leaf at each time. Indeed permutations act transitively on difference strings of fixed weight, and the sign mask randomizes the first member of the pair. All other strings are independent uniform even strings. Here the hypothetical tape and inputs may be fixed first, since selection of the actual predicate is independent of the tree pads. In particular the ideal honest decision is exactly that predicate. A simulator assuming its value is one incurs error at most the probability that it is zero.
+
+\begin{prop}[Soundness for a rectangular partition]\label{sound}
+Put $D=(Nn)^2$ and $\omega=\max((2\rho)^3,(n+1)e^{-4A})$. With ideal sampling, the acceptance probability of any commuting strategy is at most
+\[
+ b_*+2\sqrt2 D\left(\frac R{T-1}\right)^{1/4}
+          +\frac{T^{-1}+R\omega}{\rho^2}.
+\]
+\end{prop}
+The proof in Section~\ref{proof} specializes the operator argument of \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F01/papers/quantum-soundness/main.pdf}{CRY-01-F01}. Here only a second moment is needed for averaging, and the higher degrees use one ordinary Parseval estimate per rectangle.
+
+For any $0<\delta<1$ the excess is at most $\delta$ with $\rho^{-1},n,T$ polynomial in $N,R,1/\delta$. For example take $M=\lceil64NR/\delta\rceil$, $\rho=1/M$, $A=M$, $n=64M^3$, $T=1+(16DM)^4R$. The leading error is at most $2\sqrt2/(16M)$ and $8R/M\le\delta/8$. For $M\ge64$, $(64M^3+1)e^{-4M}\le 8/M^3$ by monotonicity and evaluation at 64. Also $T^{-1}M^2\le1/M$. The test sends at most $2(N+R)nT+R-1$ bits.
+
+\section{Farness and the cost of comparison}
+The verifier chooses $m$ independent fair bits $B_i$ and draws $x_i\sim p_{B_i}$ independently. The sample names $x$ go to both provers. There are $N=2^m$ candidate guesses $v$ for the hidden string $B$. Round all values of $b$ down to one dyadic grid with loss at most $\delta$, preserving monotonicity. The predicate for $v$ tests whether an independent dyadic private coin is below the rounded value for the number of matches with $B$. Use the same coin for all guesses and let $H$ include the origins and this coin.
+
+Conditional on the names, the origin bits are independent. Guessing the more likely origin at each position maximizes the conditional pass probability by monotonicity. Before conditioning, the ideal match indicators are independent, with mean $\sum_x\max(p_0(x),p_1(x))/2=(1+z)/2$. Thus the average of $b_*$ is at most $B(z)$ and at least $B(z)-\delta$.
+
+\paragraph{Bucket comparison.}
+The honest provers round probabilities below $\alpha/k$ to zero, and round the rest down on the grid $\alpha(1+\alpha)^j/k$ with $j\ge0$. For $0<\alpha<1$ the total mass lost on each side is at most $2\alpha$. When the rounded comparison changes the winner the difference of masses is bounded by the sum of the losses at that letter. Thus the one-position match probability drops by at most $2\alpha$. Coupling the independent Bernoulli experiments loses at most $2m\alpha$ on any test. Choose $\alpha=\delta/(2m)$. A bucket number uses $\ell=O_\alpha(1+\log\log(4k))$ bits. Use a fixed tie rule.
+
+\begin{lemma}\label{binary}
+There is a public-randomness protocol of fixed speaker schedule comparing two $\ell$-bit strings with error at most $\eta$ on every input pair, using $O(\log(2+\ell)+\log(1/\eta))$ bits. The output is a function of the tape and transcript.
+\end{lemma}
+\begin{proof}
+Here are details of the noisy search argument~\cite{noisy}. Let $j$ be the first differing position, with $j=\ell+1$ for equality. A test of $j>q$ checks equality of the first $q$ bits. Alice sends the inner products modulo two of her prefix with five independent uniform binary vectors. Bob sends the comparison bit after checking the five parities. A false equality has probability $1/32$, and equal prefixes always test equal. Pad trivial comparisons with dummy messages. Fresh vectors are used for every call.
+
+Take the complete tree of height $h=\lceil\log_2(\ell+1)\rceil$ on positions $1,\ldots,2^h$ in order. Append unary chains to the leaves, of at least the number of steps to be taken. At a node with interval $[L,R]$ test $j>L-1$, $j>R$, and the midpoint split. On an indicated outside position go to the parent, staying at the root if necessary. Otherwise go to the indicated child, or down the unary chain of a singleton. Use trivial answers outside the meaningful prefix range, and run exactly three tests per step.
+
+Measure progress by the depth of the last common node with the target ray minus the distance back to that common node. Correct tests increase progress by one. Other steps decrease it by at most one. Conditional on the past, all tests are correct with probability at least $1-3/32$. Consequently $\E(2^{-\Delta}\mid\text{past})\le 1/2+3(3/32)/2<3/4$ for the progress increment $\Delta$. Starting at the root, the chance that progress after $q$ steps is below $h$ is at most $2^h(3/4)^q$. Take $q=4(h+\lceil\log_2(1/\eta)\rceil+1)$. Progress at least $h$ identifies the correct leaf. Report a default on an unfinished or invalid path. One last bit from Alice at the identified position, with a dummy in case of equality, gives the order whenever the leaf is correct.
+\end{proof}
+
+\paragraph{Parameters and simulation.}
+Perform the $m$ comparisons within the hypothetical protocol with error $\eta=\delta/m$ each. The probability of any error is at most $\delta$. The resulting tree has
+\[
+        R=2^{O(m(\log(2+\ell)+\log(m/\delta)))} .
+\]
+In particular for fixed $m,\delta$ this is a polynomial in $1+\log\log(4k)$ with degree at most an absolute constant times $m$. Apply Lemma~\ref{tree} and Proposition~\ref{sound}. The only additional messages are two copies of the names. The honest decision loses at most $3\delta$ from rounding $b$, rounding masses and noisy comparison. For the verifier simulator reproduce the entire honest private record, including origins, named samples, all question-generation coins and the private test coin. Use the passing answer law of Section 3 and compute the decision. Conditional on the record the honest law agrees on a pass, with all unselected responses hidden. Thus the error on a far pair is at most $1-B(e)+3\delta$ in the ideal model.
+
+For bounded fair tapes approximate each uniform draw on a non-dyadic set by rounding a sufficiently fine dyadic distribution on that same set. For a set of size $q$ the error is at most $q2^{-h}$ with $h$ bits. Each of the verifier layer draws, the shared permutations and the simulator's response draws can be approximated with aggregate error at most $\delta$ per group. First strings, tree pads, parity tests and masks have exact fair-bit implementations. The layer draws always remain on their prescribed layers, so honest inner products do not change. Soundness changes by at most $\delta$ by data processing. Use the actual verifier tape law in simulation. The ideal-transform orbit argument holds conditional on any such tape, and the two response approximations add at most $2\delta$. For an individual honest prover, the local question array is exactly uniform given the names even for approximated difference strings, because the first string remains independent and uniform. Generate names from the same fair mixture, use a fresh shared tape with its actual law and run the local answer procedure. This gives perfect individual simulation. Taking $\delta=\epsilon/8$ gives Theorem~\ref{main}. \hfill$\square$
+
+\paragraph{Scope.}
+No protection against arbitrary malicious verifier questions is asserted here. A nonsignalling box could exploit a hidden sign identified from both questions jointly. Our proof uses commuting measurements. The algorithm of Lemma~\ref{binary} is only used to choose honest answers. The physical protocol has no communication between provers. The constants and degrees are large, and the statement does not promise a practical improvement at moderate alphabet sizes.
+
+\section{Proof of Proposition~\ref{sound}}\label{proof}
+Use $\Pr[S\ge\rho]\le\E S^2/\rho^2$. Diagonal times contribute at most $1/T$ to the second moment. We treat ordered pairs $t\ne u$ in the remainder.
+
+\paragraph{Fourier calculation.}
+Characters on one even group are subsets of $[n]$ up to complementation. Use minimum cardinality as degree, picking one representative at ties. For a layer of signed mean $\mu$ the correlation operator is diagonal on characters, with eigenvalue $\lambda_j(\mu)$ equal to the expectation of the product of $j$ positions under sampling without replacement. We have
+\[
+ \lambda_0=1,\qquad \lambda_1=\mu,\qquad
+ (n-j)\lambda_{j+1}=n\mu\lambda_j-j\lambda_{j-1}.
+\]
+Multiply the product of $j$ signs by their full population sum to see the recurrence. We will use the stated choices of $n,A$. For $\rho\le1/8$ and $j\le16A$, induction gives $|\lambda_j|\le(2\rho)^j$. Indeed $n\rho(2\rho)+j\le(n-j)4\rho^2$ for the induction step. For $16A<j\le n/2$,
+\[
+              |\lambda_j|\le (n+1)\exp(-j/4).
+\]
+Pair opposite signs in at least $n/4$ disjoint pairs. Subsets splitting a pair cancel by the first such swap. Under independent inclusion of probability $j/n$, the chance of no split is at most $\exp(-j/4)$. Conditioning on size $j$, a binomial mode, costs at most $n+1$.
+
+The product group uses total degree. For $t\ne u$, the multiplier of the input correlation averaged with $C_t C_u$ vanishes unless those two time blocks have odd degrees, and all others even. This follows by sign reversal. No degree below two remains. At degree two there is one position from each of $t,u$, giving
+\[
+        \rho^2 \E[L_j(H)L_{j'}(H)]\ \in [0,\rho^2 b_*].
+\]
+The remaining multipliers have absolute value at most
+\begin{equation}\label{tail}
+           \omega=\max\{(2\rho)^3,(n+1)e^{-4A}\}.
+\end{equation}
+The Fourier basis and means here are always those of the uniform marginal input arrays.
+
+\paragraph{Local effects.}
+We use two commuting von Neumann algebras on a Hilbert space and a unit vector $\psi$. A vector state suffices by the cyclic representation. For each question there is a finite positive operator-valued measure for the whole response. Fix a leaf. Denote by $M(X),N(Y)$ the respective sums of effects over responses satisfying the local path conditions for that leaf. Denote their uniform means by $M,N$, reusing the letter $N$ locally for an effect. Over all leaves the numbers $p=\ip{\psi,MN\psi}$ sum to one by the rectangular partition under the independent product law of questions. The actual questions may be correlated.
+
+\begin{lemma}[Nearest contraction]\label{nearest}
+Let $\mathcal D$ be a von Neumann algebra on a Hilbert space and let $\Omega,\Xi$ be vectors. There is a contraction $U\in\mathcal D$ and a projection $E\in\mathcal D'$ such that
+\[
+         \|\Xi-U\Omega\|^2
+              \le\ip{\Xi,E\Xi}-\ip{\Omega,E\Omega}.
+\]
+\end{lemma}
+\begin{proof}
+Choose a nearest $U\Omega$ to $\Xi$ in the image of the operator unit ball, a weakly compact convex set. Put $R=\Xi-U\Omega$, and let $E$ project onto $\overline{\mathcal D R}$, a reducing subspace for $\mathcal D$. Scaling $U$ towards zero gives $\operatorname{Re}\ip{R,U\Omega}\ge0$. For any contraction $D\in\mathcal D$ and real $s$,
+\[
+        (U+sD\sqrt{I-U^*U})/\sqrt{1+s^2}
+\]
+is contractive by factoring it into a block row and an isometric column. Differentiating the squared distance at zero, also with $iD$, shows $\ip{R,D\sqrt{I-U^*U}\,\Omega}=0$. Consequently $E\sqrt{I-U^*U}\,\Omega=0$ and $\|EU\Omega\|=\|E\Omega\|$. Expand $\|E\Xi\|^2$ and use $ER=R$.
+\end{proof}
+
+If $p=0$ this rectangle has zero probability for every pair of questions by positivity and full support of the independent law. Otherwise put $\phi=M^{1/2}N^{1/2}\psi/\sqrt p$. Work in the joint support of the two means in the sense explained next. On Alice's support normalize her effects for this path condition by
+\[
+    D_{X,a}=M^{-1/2}M_{X,a}M^{-1/2},\quad
+    D_X=\sum_a D_{X,a},\quad \E_X D_X=I,
+\]
+where $a$ runs over her answers with this path condition. Define Bob's normalized effects similarly. Every formula denotes bounded operators on the supports. Indeed $M_{X,a}\le |\mathcal X| M$ for the finite question set $\mathcal X$. The induced form on the range of $M^{1/2}$ is bounded and extends to the support. Equivalently take weak limits using $M+\varepsilon I$ and restrict to the support. The support projections commute across parties. We compress both local algebras to their joint support by taking the corresponding local corners and restricting to the other party's support. This preserves cross commutation. In expectations of products of normalized effects in $\phi$ one recovers the original joint probabilities divided by $p$.
+
+\paragraph{Testing the opposite algebra.}
+Let $\A$ be Alice's resulting von Neumann algebra on this joint support. For every positive $B\in\A'$ we have the domination
+\begin{equation}\label{dom}
+  0\le \ip{\phi,D_X B\phi}\le p^{-1}\nu(B)
+\end{equation}
+for a positive functional $\nu$ of norm at most one independent of $X$. Indeed take $\nu$ to be the vector functional of $N^{1/2}\psi$ projected onto the joint support. Moving $M^{1/2}$ through $B$ leaves the original $M(X)\le I$. The same reasoning holds with the roles reversed.
+
+Write $X_t$ for the $N$ sign strings at time $t$ concatenated into one vector. Here and below $N$ as a count is distinguished from the mean effect $N$. For $t\ne u$ put $y=X_t\otimes X_u\in\mathbb R^D$ with $D=(Nn)^2$. The entries are distinct orthonormal characters. Define
+\[
+          K=\E_X[yy^{\mathsf T}\otimes D_X].
+\]
+Let $\Omega=\sum_s |s\rangle |s\rangle\phi$, using two copies of $\mathbb C^D$, and let $\Xi=\sqrt K\,\Omega$, with $K$ acting on the first copy and the strategy space. Apply Lemma~\ref{nearest} with $\mathcal D=M_D(\A)$ acting there and trivially on the second copy. The projection $E$ thus acts on the second copy and the strategy space with entries in $\A'$. Define the positive contraction
+$B_{tu}(X_t,X_u)=\langle y|E|y\rangle/D$ on that space. Expanding the two vector functionals in the lemma gives
+\begin{equation}\label{test}
+ \|\Xi-U\Omega\|^2
+     \le D\,\E_X\ip{\phi,(D_X-I)B_{tu}(X_t,X_u)\phi}.
+\end{equation}
+Here $y$ is real, $\|y\|^2=D$ and $\E yy^{\mathsf T}=I$.
+
+\paragraph{A second moment.}
+Write $Z(X)=\E_{t\ne u}(B_{tu}(X_t,X_u)-\E B_{tu})$. Each centered summand has norm at most one and lies in $\A'$. Under the uniform independent input blocks, disjoint ordered pairs contribute zero to $\E_X Z^2$ by independence and centering. The chance of an intersection of two independent ordered pairs is at most $4/T$, by a union bound. Hence $\|\E_X Z^2\|\le4/T$ without needing commutation among the summands. Averaging \eqref{test}, using $\E_X D_X=I$ and the state $B(\cdot)\mapsto\E_X\ip{\phi,D_X B(X)\phi}$ on functions with values in the opposite algebra, gives
+\[
+ \E_{t\ne u}\|\Xi-U\Omega\|^2
+ \le D\,\E_X\ip{\phi,D_X Z(X)\phi}
+ \le D\sqrt{\E_X\ip{\phi,D_X Z(X)^2\phi}}
+ \le \frac{2D}{\sqrt{pT}}.
+\]
+The last step uses \eqref{dom} with the same functional at every input.
+
+\paragraph{From the test to Fourier coefficients.}
+For the selected leaf and a pair $t,u$ let $v_a$ denote the tensor product of the two returned unit vectors on Alice's side in that slot, given complete answer $a$. Use real coordinates. Define the operator matrices
+\[
+ F_{sl}=\E_X\sum_a y_s(v_a)_l D_{X,a},\qquad
+ L=\E_X\sum_a v_av_a^{\mathsf T}\otimes D_{X,a}.
+\]
+Here $F$ is rectangular, with entries self-adjoint. We have $0\le L\le I$, $\sum_l L_{ll}\le I$, and
+\[
+                  \begin{pmatrix}K&F\\F^*&L\end{pmatrix}\ge0.
+\]
+The block matrix is an average of positive outer products tensored with effects. Thus $F=\sqrt K\,V\sqrt L$ for a contraction $V$ with entries in $\A$. To see this, add a positive scalar to both diagonal blocks and use the Schur complement to obtain a contraction by normalizing $F$ on the left and right. Take a weak operator cluster point as the scalar goes to zero.
+
+Put $F'=U^* V\sqrt L$ with $U$ from Lemma~\ref{nearest}. The following three estimates use the two different multiplication orders:
+\begin{align}
+ \sum_{s,l} (F'_{sl})^*F'_{sl} &\le I,\label{good}\\
+ \sum_{s,l} F'_{sl}(F'_{sl})^*,\quad \sum_{s,l} F_{sl}F_{sl}^* &\le D I,\label{rough}\\
+ \sum_{s,l}\|(F_{sl}-F'_{sl})^*\phi\|^2 &\le \|\Xi-U\Omega\|^2.\label{err}
+\end{align}
+For \eqref{good} sum the diagonal blocks of $(F')^*F'\le L$. For \eqref{rough} use $F'(F')^*\le I$, $FF^*\le K$ and $\sum_s K_{ss}=D I$. The left side of \eqref{err} is the squared norm of $(F-F')^*\Omega$ with the second index left alone. The expression equals $\|\sqrt L\,V^*(\sqrt K-U)\Omega\|^2$ with the same convention.
+
+Construct $G,G'$ on Bob's side in the identical manner. Set $c_s=\E[L_j(H)L_{j'}(H)]$ for the two predicate coordinates indexed by $s$. The degree-two contribution on this rectangle divided by $p\rho^2$ is
+\[
+                \sum_{s,l} c_s\ip{\phi,F_{sl}G_{sl}\phi}.
+\]
+Replace $F_{sl}$ by $F'_{sl}$ and then $G_{sl}$ by $(G'_{sl})^*$. The absolute error in this expression is bounded by $\sqrt D$ times the sum of the two residual norms in \eqref{err}. For the first replacement apply Cauchy--Schwarz with the self-adjoint $G_{sl}$ on the right. For the second use \eqref{rough} for $F'$ on the left. After both replacements, commutation gives
+\[
+ \left|\sum_{s,l}c_s\ip{G'_{sl}\phi,F'_{sl}\phi}\right|\le b_*
+\]
+by \eqref{good} on both sides. This reversal of the adjoint order is important for general states.
+
+Averaging the two errors over ordered pairs gives at most $2\sqrt2 D(pT)^{-1/4}$ by Cauchy--Schwarz. Multiplying back by $p\rho^2$ and summing over the leaves uses $\sum p=1$ and $\sum p^{3/4}\le R^{1/4}$. This proves the first two terms of the bound, even with $T$ in place of $T-1$.
+
+\newpage
+\paragraph{Remaining degrees.}
+For a fixed leaf and ordered pair $t,u$, assign to each local answer its tensor of returned unit vectors in that leaf if the local path check passes, or zero otherwise. Given a local POVM $(E_a)$ the column $\sum_a v_a\otimes E_a$ has norm at most one. It is a compression by the isometry with components $\sqrt{E_a}$ of the map appending $v_a$ in each summand. Its entries are self-adjoint. Apply the two operator columns to $\psi$ and use Parseval on the uniform marginal question spaces. Each sum of squared Fourier coefficient norms is at most one. Cauchy--Schwarz and \eqref{tail} bound the absolute contribution of higher degrees by $\omega$ per leaf, hence $R\omega$ in total. Combining the three estimates proves the proposition. \hfill$\square$
+
+\section{Checks and comparison with related work}
+The finite test in \texttt{tree/check.py} enumerates 2,048 choices of inputs and masks for a depth-three protocol. It checks the distribution of the entire selector, unique agreement of keys, decoding of the original transcript and all eight rectangles. A separate calculation propagates integer masses through the noisy search for 75 first-difference positions across seven string lengths. Further checks enumerate the orbits of 64 pairs of short strings and compare 968 layer multipliers with direct combinatorial sums. These tests concern finite identities. The argument for unrestricted commuting operators is analytic.
+
+Ordinary private simultaneous messages can hide the inputs while revealing an output to a referee. For example, Ball, Podolskii and Prior~\cite{psm} study communication for all Boolean functions in the one-bit-per-party model. Here the chosen predicate index must stay hidden and the upper bound must hold for dishonest responses to correlated questions. Revealing an unmasked first-difference location in a binary search would already leak information even on a passing predicate. Masking just the path, while reusing the same transform on inactive leaves, can leave multiple correlations in the transcript. The two kinds of randomness in Lemma~\ref{tree} and Section 3 address these distinct issues.
+
+\begin{thebibliography}{9}
+\bibitem{orig} C. Canonne, S. Polgar, A. V. Singh, S. A. Thyagarajan and J. Q. Yang.
+\emph{Verification of Statistical Properties: Redefining the Possible}.
+\href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1}, especially pp.~8--9, 20 and 22. Compare \href{https://eccc.weizmann.ac.il/report/2025/199/}{ECCC TR25-199}, second revision, Open Problem 3.
+\bibitem{noisy} U. Feige, P. Raghavan, D. Peleg and E. Upfal.
+\emph{Computing with Noisy Information}. \href{https://doi.org/10.1137/S0097539791195877}{SIAM J. Comput. 23 (1994)}, 1001--1018.
+\bibitem{old} Yang-Guang Yang. \emph{One simultaneous round for private farness verification with commuting-operator soundness}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F01/papers/quantum-soundness/main.pdf}{CRY-01-F01}.
+\bibitem{psm} M. Ball, V. Podolskii and M. Prior.
+\emph{Quasipolynomial-size Private Simultaneous Messages, Improved PIR and LDC}.
+\href{https://arxiv.org/abs/2612.15483v1}{arXiv:2612.15483v1}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "scope": "Exact finite verification; general validity is proved analytically in flat-szk-proof.tex.",
+  "checks": {
+    "PSM_all_inputs_and_all_seeds": 2120,
+    "quantized_pointwise_bounds": 5880,
+    "flat_risk_inequalities": 196,
+    "complete_private_sample_transcript_laws": 9,
+    "centralized_joint_decoder_optima": 27,
+    "security_parameter_choices": 25,
+    "one_round_tolerant_parameter_bounds": 30,
+    "nonflat_dyadic_tensor_risk_bounds": 2025
+  },
+  "arithmetic": "stdlib fractions.Fraction; all seeds and indicated inputs enumerated exactly",
+  "independent_of": "Does not import flat_szk_check.py or its functions.",
+  "script_sha256": "1056d1b847dc7194091b090772088436891b282e04f7f6fcc56b364895e494d8",
+  "seconds": 9.205
+}

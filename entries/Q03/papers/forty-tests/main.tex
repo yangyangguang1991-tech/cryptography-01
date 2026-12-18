@@ -1,0 +1,172 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Exact monogamy values through forty anticommuting tests via a level-three certificate},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{forty-tests-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 069}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathfrak F}
+\title{Exact monogamy values through forty anticommuting tests via a level-three certificate}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We certify the conjectured value for each of the first forty positive key counts. For key counts eight through forty this uses small positive definite matrices on an exposed face of the third moment relaxation. An explicit right inverse estimate removes every rounding error, including for nonsquare key counts. Together with the companion primal witnesses this determines for every key count when the third relaxation is tight at the elementary strategy. The physical optimum above forty is a separate question.
+\end{abstract}
+
+\section*{Relation to prior work}
+Botteron et al. prove the noiseless bound for $2\le K\le7$ in \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=17}{Section 4.2} and give the first-level value in \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=21}{Theorem 9}. Botteron, Designolle and Fawzi report numerical comparisons through $K=17$ at level two and $K=40$ at level three in \href{https://arxiv.org/pdf/2607.28602v2\#page=24}{their analysis of Pauli encodings}. The moment method builds on the hierarchy of Navascués, Pironio and Acín~\cite{prior1}.
+
+\section{Statement and relation to the physical games}
+Let $\Gamma_i$ be $K$ pairwise anticommuting Hermitian unitaries in a common finite dimension $N$. In the monogamy game, after preparing a tripartite state, the referee measures one uniformly random $\Gamma_i$. Two separated players receive $i$ and must both correctly guess the sign. Let $p_K=(1+1/\sqrt K)/2$. Denote by $\omega_t(K)$ the value of the signed moment relaxation of \cite[Defs.~5.11--5.12]{bdf}. It has Hermitian generators with relations
+\[
+ b_i^2=c_i^2=1,\qquad b_i c_j=(-1)^{[i\ne j]}c_j b_i.
+\]
+One optimizes $(1+K^{-1}\sum_i L(b_i+c_i+b_ic_i))/4$ over normalized adjoint-respecting moments through length $2t$ satisfying those relations and positivity of $L(u^*v)$ for the word list through length $t$.
+\begin{thm}
+For $2\le K\le40$, the physical monogamy optimum, the splitting optimum for a fair bit encoded by $(I\pm\Gamma_i)/N$, and $\omega_t(K)$ for every $t\ge3$ all equal $p_K$. The monogamy and moment statements hold trivially for $K=1$. The third relaxation equals $p_K$ precisely for $K\le40$.
+\end{thm}
+The final exclusion for $K\ge41$ is proved in the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q03/papers/level-three-gap/main.pdf}{CRY-01-Q03} companion on the strict gap at level three. The numerical agreement to forty was reported in \cite[Sec.~5.4.3, PDF p.~24]{bdf}. The small-key analytic proof for $2\le K\le7$ is already in \cite[Sec.~4.2]{bb}, with the exact level-one formula also in \cite[Prop.~5.14]{bdf}. Our contribution here is an exact lift of the upper bounds to forty. The explicit physical violation at every $K\ge218$ in \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/complementary-labels/main.pdf}{CRY-01-Q01} is compatible with this result.
+
+To see the game reductions, dilate the players' binary observables to reflections $M_i,N_i$ on common extensions by adjoining a qubit locally and using diagonal blocks $M_i,-M_i$ and off-diagonal block $\sqrt{I-M_i^2}$, and similarly for $N_i$. Then $b_i=\Gamma_i M_i,c_i=\Gamma_i N_i$ obey the relations and $(I+b_i)(I+c_i)/4$ is the win projection. The splitting score is bounded by monogamy with the transposed family by preparing a maximally entangled pair, measuring one half and applying the channel to the other. Each sign is fair because $K\ge2$ implies tracelessness. Finally $A=\sum_i\Gamma_i/\sqrt K$ squares to the identity. Preparing $(I+A)/N$ on the referee and always guessing plus attains $p_K$ by trace orthogonality. For splitting, measure $A$ on the ciphertext before the key is supplied and give the outcome to both receivers. This attains $p_K$ for each sign and key. Since higher levels can only decrease, it remains to prove $\omega_3(K)\le p_K$ for $8\le K\le40$.
+
+\section{Positive matrices from the moment constraints}
+Average the moments over permutations, exchange of the two families and complex conjugation. Encode $b_i$ by $i$ and $c_i$ by $-i$. Move positive letters left, recording a minus for every crossing of different labels, then cancel adjacent equal letters in each family. Canonical moment names are the lexicographically least reduced words after optional reversal, family exchange and numbering by first occurrence. An orbit with both signs is zero. Denote the resulting vector by $m$, with empty coordinate one. The objective times four is $c^{\mathsf T}m=L(1+b_1+c_1+b_1c_1)$.
+
+Take the reduced patterns of length at most three up to relabelling. Mark any ordered $d$ distinct occupied labels as slots $1,\ldots,d$, and give the others private slots, using first occurrence. Include unused private slots to reach three slots overall. Give each mark two distinct possible names, disjoint across marks. For each choice of names take the uniform average of the word over injections of the $3-d$ private slots. Form the alternating sum over the choices, normalized by $2^{-d/2}$. Two rules for the pool of private names will be useful.
+\begin{itemize}
+\item For $8\le K\le37$ exclude all $2d$ possible marked names.
+\item For $38\le K\le40$ exclude only the $d$ names currently chosen.
+\end{itemize}
+In each case the real Gram matrix of these averages under $L$ is positive semidefinite. Its entries are computed as follows. Write $(n)_s$ for the falling factorial. Match equal names between the left and right triples using a partial bijection $\pi$ of their slots. Marks can match marks only in the same position. Write $s$ for their number of agreements and $q=6-|\pi|-2d+s$. Each matching contributes the moment of the reversed left word followed by the right word, identifying precisely these slots, with coefficient
+\[
+ (-1)^{d-s}
+ \begin{cases}
+    (K-2d)_q/(K-2d)_{3-d}^2 &\text{under the first rule},\\
+    (K-2d+s)_q/(K-d)_{3-d}^2 &\text{under the second rule}.
+ \end{cases}
+\]
+Under the first rule forbid matches between marks and private slots as well. Indeed there are $2^d$ pairs of orientations with the specified agreements, cancelling the normalization, and $q$ distinct fresh names remain to be chosen. Equivalently under the first rule fix the left private slots and average only the right ones.
+
+Use the character sums of the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q02/papers/sixteen-observables/main.pdf}{CRY-01-Q02} row selection, here at degree three. For each orbit of rows under family exchange and the marked transposition $(1\,2)$ if $d\ge2$, sum translates of one representative against each character, including reduction signs. Renumber private slots by first appearance. Divide by the common nonzero absolute coefficient, discarding zero sums. Use separate Gram blocks per character and order $d$. All these changes are linear and require only positivity. The block sizes in the order fixed by \texttt{mobius.setup(3)} are
+\[
+                 9,8,\quad17,16,\quad10,11,11,10,\quad6,6,6,6.
+\]
+
+\section{Working on the face of the elementary strategy}
+A dual certificate must add positive squares whose expectations vanish on a strategy attaining $p_K$. Set both families to the same Clifford generators in the left regular representation with trace vanishing on nonempty square-free words. This representation can be obtained on subsets by toggling the indexed element with sign given by the parity of smaller present elements. Give the state density $(I+A)/2^K$ in this regular representation. For a word $w$, forget the family, count the strict inversions and let $\sigma$ be their parity sign. Write $h$ for the number of names of odd multiplicity. Its moment is
+\[
+           m^*_w=u_w+v_w/\sqrt K,\qquad
+           u_w=\sigma [h=0],\quad v_w=\sigma[h=1].
+\]
+Thus $c^{\mathsf T}m^*=2+2/\sqrt K$.
+
+For specificity we give the row restrictions used by the verifier. In each block form columns $a,b$ by counting each signed summand in each row with its additional inversion sign. Count it in $a$ if its odd set consists of exactly the marks, in $b$ if it consists of the marks and one private slot, and otherwise in neither. With the first rule for $d>0$ use the common kernel of $a^{\mathsf T},b^{\mathsf T}$, and for $d=0$ use the kernel of $(a+b/\sqrt K)^{\mathsf T}$. With the second rule use the kernel of
+\[
+             \big(a+(\sqrt K b-e)/(K-d)\big)^{\mathsf T}.
+\]
+Here $e$ is zero except in the third block (size 17), where zero-based entries $2,6,9$ are $2,-2,2$. These corrections account for the newly allowed coincidences. For instance a missing odd mark can now affect the private average. These prescriptions merely select combinations of the rows. The annihilation needed below is checked by exact substitution for every coefficient row independently of how the combinations were found.
+
+To form a basis $U$ of each indicated kernel, use all free coordinates as the identity and solve for the pivot coordinates. For the first rule take the first maximal absolute entry in each nonzero $a,b$ as the corresponding pivot, using just $a$ at $d=0$. The two supports are disjoint when both are used. Under the second rule take the first maximal absolute entry of $a$ when nonzero. The code uses integer pairs with $U=(P+Q/\sqrt K)/2$ under the first rule and an additional divisor $K-d$ under the second. Let $G_j(m)$ be the resulting congruences $U^{\mathsf T} B_j(m)U$ of the Gram blocks above.
+
+\section{Removing the final error exactly}
+Write $x$ for the concatenated lower triangles of symmetric multipliers $X_j$. Let $F$ have one row per lower-triangular entry, recording the coefficients of the corresponding $G_j(m)$ entry, doubled off the diagonal. Then
+\[
+      \sum_j\langle X_j,G_j(m)\rangle=x^{\mathsf T}Fm,\qquad
+      F=(S+\sqrt K T)/D
+\]
+for integer $S,T,D$ with $D>0$. There are 176 columns including the constant and respectively 627 or 653 rows. The verifier checks
+\[
+                     Su+Tv=0,\qquad Sv+KTu=0 .
+\]
+Consequently $Fm^*=0$. Let $A_0$ be $F^{\mathsf T}$ without its constant row, and $c_0$ the nonconstant objective vector.
+
+\begin{lemma}
+The supplied multipliers, scaled by $10^{-12}$, satisfy
+\[
+ X_j\succ 4\cdot10^{-7}I,\qquad \|r\|_1<2\cdot10^{-9},
+                  \qquad r=A_0x+c_0 .
+\]
+The map $A_0$ has a right inverse of Euclidean operator norm at most 40.
+\end{lemma}
+\begin{proof}
+For each $K$ the file \texttt{E}$K$\texttt{.json} contains the integer matrices. Check symmetry and apply fraction-free elimination to each matrix minus $400000 I$, requiring every leading principal minor positive. For the residual use $H=10^{18}$, $l=\lfloor\sqrt{K H^2}\rfloor$. Replace $\sqrt K$ by $l/H$ and add $1/H$ times the absolute coefficient of $\sqrt K$ in each entry. This gives the stated strict bound by integer arithmetic.
+
+For the last claim put $M=10^6$ and let $B$ be the integer matrix obtained from $M A_0$ by this substitution and rounding down. The check $M\max |T_{ij}|<DH$ ensures $\max|(B/M-A_0)_{ij}|<2/M$. A numerical matrix solve proposes an integer matrix $R$ by rounding $M$ times a right inverse of $B/M$. Check directly
+\[
+   \sum_{ij} R_{ij}^2<(20 M)^2,\qquad
+      \max_{ij}|(BR-M^2 I)_{ij}|<M^2/1000 .
+\]
+The integer product uses signed 64-bit arithmetic only after checking that the inner dimension times the product of the two maximal absolute entries plus $M^2$ is below $2^{63}$. Since $\sqrt{175\cdot653}<339$, the Frobenius estimates give
+\[
+        \|I-A_0 R/M\|_{\rm op}
+             < 175/1000 + (2/M)\,339\cdot20 < 1/2 .
+\]
+The geometric series gives the right inverse $(R/M)(A_0 R/M)^{-1}$ with the claimed bound. The numerical proposal has no role beyond supplying integers satisfying the two tests.
+\end{proof}
+
+Apply this right inverse to $-r$. The correction has Euclidean norm below $8\cdot10^{-8}$. Filling the symmetric matrices costs at most a factor $\sqrt2$ in Frobenius norm, less than the positive margin. The corrected multipliers are therefore positive definite and $c+F^{\mathsf T}x_{\rm corrected}$ has only a constant term. Pairing with $m^*$ fixes that term to $2+2/\sqrt K$. For every feasible $m$ the added squares have nonnegative expectation. Dividing by four proves the theorem.
+
+\paragraph{Reproduction.}
+Run \texttt{python -B exact.py} in \path{repro/forty} and \texttt{python -B face\_alt.py} in \path{repro/face-audit}, with assertions enabled. The first uses NumPy and performs all acceptance tests on integers. The latter independently expands the alternations and private choices, checks definiteness and bounds the uncorrected residual using a different normal form for words. The right inverse estimate is implemented in the first program. Douglas--Rachford iteration suggested the multipliers. Failure of a search at a larger key count gives no lower bound for that count.
+
+\section*{Comparison for the noiseless game}
+C. Conway, \emph{Exact Operator-Valued NPA Bounds and the 3-dB Unheralded Loss Cliff for Pauli Unclonable Encryption, with Typicality-Sliced Shortened-Hamming Thresholds for Noisy Certified Deletion}, 13 December 2026, Theorem 1(1), p.~8, DOI 10.5281/zenodo.25157931 (record 10.5281/zenodo.25157930).
+At zero noise the sign condition on the second square is $K-2\le 2\sqrt K$.
+For integer $K\ge2$ this is $2\le K\le7$. The author credits an earlier noiseless identity.
+This argument does not supply the interval from eight to seventy or the three level thresholds. The cutoff of a relaxation is distinct from a cutoff for physical strategies.
+\begin{thebibliography}{9}
+\bibitem{bb} P. Botteron, A. Broadbent, E. Culf, I. Nechita, C. Pellegrini and D. Rochette.
+\emph{Towards Unconditional Uncloneable Encryption}.
+\href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}.
+\bibitem{bdf} P. Botteron, S. Designolle and O. Fawzi.
+\emph{Pauli Encodings \& Unclonable Encryption}.
+\href{https://arxiv.org/abs/2607.28602v2}{arXiv:2607.28602v2}, revised 31 July 2026.
+\bibitem{prior1} Miguel Navascués, Stefano Pironio, Antonio Acín. \emph{A convergent hierarchy of semidefinite programs characterizing the set of quantum correlations}. \href{https://arxiv.org/abs/0803.4290}{arXiv:0803.4290 (2008)}.
+\end{thebibliography}
+\end{document}

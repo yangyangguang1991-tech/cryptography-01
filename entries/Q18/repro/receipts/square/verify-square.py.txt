@@ -1,0 +1,1 @@
+{"verified": true, "integer_compression_keys": [2, 3, 5, 8, 9], "integer_compression_dimensions": [4, 6, 20, 128, 144], "exact_nine_key_witness": "(9801/10201)^2 * 72 > 64", "weighted_operator_identities": 96, "game_matrices_inside_criterion": 92, "game_matrices_outside_criterion": 4, "uniform_integer_comparisons": 2000, "additional_square_weights": 384}

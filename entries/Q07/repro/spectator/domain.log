@@ -1,0 +1,4 @@
+Maximum 4 4 2 3 ceil(1e15 times upper bound) 537312762906904
+Certified score <= 0.5373127629069037
+max absolute coefficient error 1.5543122344752192e-15
+PASS

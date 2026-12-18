@@ -1,0 +1,167 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Sharp distances from majority for noise stability},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{majority-radii-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 094}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{0.96}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-1.5ex plus -1ex minus -.2ex}{0.65ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\title{Sharp distances from majority for noise stability}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We investigate the effect of editing an odd-dimensional majority function on its noise stability. Spectral margins and counting inequalities give bounds on the number of permitted changes, with separate results for monotone edits and for erasures.
+\end{abstract}
+
+\section*{Relation to prior work}
+Kamath, Kumar and Manurangsi study both majority conjectures and the relevant correlation regimes. We impose an additional constraint on the distance of a Boolean function from majority~\cite{prior1,prior2}. The least-stability question goes back to Benjamini, Kalai and Schramm, Remark 3.7~\cite{extlit1}.
+
+Let $n=2h+1$, $m(x)=\sgn\sum x_i$ on uniform signs, $Z=n^{-1/2}\sum X_i$. In each coordinate the uniform signs $(X_i,Y_i)$ have correlation $\rho$ and pairs are independent. Set $T_\rho f(x)=\E[f(Y)|X=x]$, $S_f(\rho)=\langle f,T_\rho f\rangle$, $g(\rho)=2\arcsin(\rho)/\pi$. Let $R_n(\rho)$ be the smallest uniform distance from $m$ among signs with $S_f(\rho)<g(\rho)$, with empty minimum infinite. Write $R_n=\inf_{0<\rho<1}R_n(\rho)$. Superscripts $B,M$ mean arbitrary and coordinatewise increasing signs.
+
+\begin{thm}
+Along odd dimensions, with fixed $0<\rho<1$ in the second line,
+\[
+\begin{aligned}
+ n\sqrt{\log n}\,R_n^B&\to1/(8\sqrt\pi),& nR_n^M&\to1/8,\\
+ nR_n^B(\rho)&\to\frac{\rho}{4\pi\sqrt{1-\rho^2}},&
+ nR_n^M(\rho)&\to\frac{\rho}{8\sqrt{1-\rho^2}\arcsin\rho}.
+\end{aligned}
+\]
+The upper constructions are odd, hence balanced. For erasures, retain each coordinate independently with probability $p$, independently of the input. Every balanced sign at distance at most $1/(200n)$ has erasure bias $\Phi_p=\E|\E[f|\mathrm{view}]|<(2/\pi)\arcsin\sqrt p$ for $0<p<1/2$. For fixed $0<\epsilon<1/8$ the latter radius can be replaced by $(1/8-\epsilon)/n$ for all sufficiently large odd $n$.
+\end{thm}
+
+\section{Spectral margin}
+Set $b_j=4^{-j}\binom{2j}j$, $v_n=\E|Z|=\sqrt n\,b_h$ and $a_j=2b_j/(\pi(2j+1))$. Walsh characters diagonalize $T_\rho$ with eigenvalues $\rho^{|A|}$ by independence. The discrete derivative of majority in one coordinate indicates a tie of the remaining $2h$ signs. On that layer the mean product of $2j$ specified signs is $(-1)^j\binom hj/\binom{2h}{2j}$, by expanding $(1-t^2)^h$. Multiplying by the tie probability, squaring and counting coefficients gives
+\[
+ S_m=\sum_{j=0}^h\frac{nb_h b_j b_{h-j}}{2j+1}\rho^{2j+1},\qquad
+ g=\sum_{j\ge0}a_j\rho^{2j+1}.
+\]
+The singleton coefficient also gives the formula for $v_n$. Set $r_{jh}=(\pi/2)nb_h b_{h-j}\ge r_{0h}>1$. Indeed $(h+1/\pi)b_h^2\ge1/\pi$ since successive ratios, using $b_{h+1}/b_h=(2h+1)/(2h+2)$, exceed one at $h=0$ and are below one thereafter with limit of the sequence $1/\pi$. Thus $v_n^2\ge a_0/[1-(1-a_0)/n]>a_0+1/(5n)$. Both spectra have total mass one. Moving the tail of $g$ above degree $n$ down to $n+2$ yields
+\[
+ \Delta=S_m-g\ge\sum_{j\le h}a_j(r_{jh}-1)(\rho^{2j+1}-\rho^{n+2})
+ \ge(v_n^2-a_0)\rho(1-\rho^{n+1}).
+\]
+Also $\Delta\ge(2\sqrt2/\pi)\sqrt{1-\rho}-\sqrt n(1-\rho)$ since total influence $nb_h\le\sqrt n$ bounds $(1-S_m)/(1-\rho)$ and $\arccos\rho\ge\sqrt{2(1-\rho)}$.
+
+Stirling gives $r_{0h}=1+1/(2n)+O(n^{-2})$. The product $b_{h-j}/b_h=\prod_{l=h-j+1}^h(2l)/(2l-1)$ gives $n(r_{jh}-1)\to j+1/2$ for fixed $j$ and an upper bound $C(j+1)$ for $j\le h/2$ by taking logarithms. The higher terms have exponentially small weight on compact subintervals of $(0,1)$. Therefore
+$n\Delta\to \rho g'(\rho)/2=\rho/(\pi\sqrt{1-\rho^2})$
+locally uniformly. If $\rho\to1$ while $n(1-\rho)$ stays bounded below by a positive constant, the first $J$ terms in the lower bound give $\liminf n\Delta\ge c\sum_{j<J}(j+1/2)a_j$ with $c>0$ independent of $J$. This diverges with $J$.
+
+\section{Editing inequalities}
+Let $D=\{f\ne m\}$ have mass $\mu$, $e=m\ind_D$. Then
+\[
+ S_f=S_m-4\langle e,T_\rho m\rangle+4\langle e,T_\rho e\rangle.
+\]
+For positive correlation the last term is nonnegative. For either sign of correlation coupling gives $|S_f-S_m|\le4\mu$. We use the classical two-point Bonami--Beckner estimate
+$\|T_{\sqrt\rho}h\|_2\le\|h\|_{1+\rho}$. For completeness put $p=1+\rho$. On two points it says
+$(u^2+(p-1)v^2)^{p/2}\le(|u+v|^p+|u-v|^p)/2$.
+For $|v|\le|u|$ divide by $|u|^p$ and expand the right side. All even coefficients from degree two onward are nonnegative and the quadratic term is $p(p-1)/2$. Concavity bounds the left side by the same quadratic truncation. At the boundary use continuity. If $|v|>|u|$ swap them, which increases the left side. Tensorize by applying the scalar inequality on the last bit after applying the remaining noise operators and using Minkowski to bound the mixed $L^2(L^p)$ norm by $L^p(L^2)$, then induct. Cauchy--Schwarz, reflecting one input for negative correlation, gives $|\langle e,T_{\pm\rho}e\rangle|\le\mu^{2/(1+\rho)}$.
+
+For a unit vector $u$, independence gives $\E e^{t|u\cdot X|}\le2e^{t^2/2}$. Jensen on $D$ and optimization give $\E |u\cdot X|\ind_D\le\mu\sqrt{2\log(2/\mu)}$. Also
+\[
+ |T_\rho m(x)|\le v_n\rho |Z(x)|/(1-\rho^2).
+\]
+Flipping a negative input coordinate to positive changes the conditional mean by $2\rho$ times the tie probability for the other bits. Fourier inversion bounds that probability by the average of $(\cos^2 t+\rho^2\sin^2 t)^h$ over a period, which by the beta integral is $\sum_{j=0}^h b_j b_{h-j}\rho^{2j}\le b_h/(1-\rho^2)$. Here $b_jb_{h-j}/b_h=\binom hj^2/\binom{2h}{2j}\le1$. Start at the two central layers, opposite by oddness, and add increments.
+
+\section{Unrestricted radii}
+For $\mu\le c/(n\sqrt{\log n})$ and $\rho\to0$ the loss is at most
+$4v_n\rho\mu\sqrt{2\log(2/\mu)}/(1-\rho^2)\le(8c/\sqrt\pi+o(1))\rho/n$.
+The margin is at least $(1/\pi+o(1))\rho/n$. For $c<1/(8\sqrt\pi)$ this excludes a violation. For correlations tending to an interior point use $4\mu=o(1/n)$. For $\rho\to1$ with $\liminf n(1-\rho)>0$ use divergence of $n\Delta$. On the remaining subsequences take $n(1-\rho)\to0$. Each coordinate influence increases by at most $2\mu$ by comparing the two endpoints of a cube edge. Thus
+$1-S_f\le(\sqrt n+2n\mu)(1-\rho)<1-g$
+eventually. Subsequence extraction covers all choices of correlation. At a fixed interior correlation the $4\mu$ bound gives the stated fixed lower constant.
+
+For sharpness reverse the two tails $|Z|\ge t_n$. For the variable and fixed correlation claims respectively choose $t_n^2=2\log n+\gamma$ and $2\log n-\log\log n+\gamma$, with $\gamma=-2\log(c\sqrt\pi)$. The masses are asymptotic to $c/(n\sqrt{\log n})$ and $c/n$, and the conditional mean of $|Z|$ on either two-sided tail is asymptotic to $\sqrt{2\log n}$. Indeed Stirling uniformly on $|Z|\le3\sqrt{\log n}$ gives lattice masses $(2/\sqrt n)\phi(Z)(1+O((1+Z^4)/n))$ for standard normal density $\phi$. The spacing is $o(1/t_n)$, so summation differs from integration by $o(1)$ relatively by monotonicity and the normal tail estimate. The omitted tail and its first moment are negligible by the exponential bound.
+
+Permutation symmetry gives $W_1(f)=(v_n-2\E|Z|\ind_D)^2$. The first choice gives $W_1(f)<2/\pi$ eventually for $c>1/(8\sqrt\pi)$. Oddness and the power series then give a violating positive correlation. For fixed $\rho$, conditional mean $\rho\sqrt n Z$ and variance $n(1-\rho^2)$ of the second sum imply $\langle e,T_\rho m\rangle\sim\mu$ by Chebyshev. The quadratic term is $o(\mu)$ by the two-point estimate. Taking $c$ just above the fixed lower constant proves sharpness.
+
+\section{Monotonicity and erasure}
+For increasing $f$ its positive-majority errors are downward closed within that half and negative-majority errors upward closed within the other. Coupling successive layers by a random permutation shows the error fraction conditional on $|Z|$ decreases. The quantity $mT_\rho m$ is nonnegative and increases with $|Z|$ by the coordinate increment calculation. The reversed covariance inequality gives $0\le\langle e,T_\rho m\rangle\le\mu S_m$.
+
+For balanced $f$ and erasure probability $1-p$, reflect all hidden bits on each face. The absolute face mean is at most the probability of equal signs in this pair since mixed pairs cancel. Thus $2\Phi_p\le1+S_f(-\rho)$ for $\rho=1-2p$. Since $\E e=0$, only positive even levels of degree at least two can increase $\langle e,T_{-\rho}e\rangle$. For increasing balanced $f$ this gives
+\[
+ -S_f(-\rho)\ge(1-4\mu)S_m(\rho)-4\min(\rho^2\mu,\mu^{2/(1+\rho)}).
+\]
+To reduce general balanced $f$ to this case sort each coordinate fiber in increasing order. This preserves earlier sorted directions by pointwise minimum and maximum, and cannot increase distance from the already sorted majority. If the sorted coordinate is hidden the face sums are unchanged. Otherwise each pair of exposed face sums keeps its total and increases its absolute difference by the triangle inequality. Hence $\Phi_p$ cannot decrease.
+
+If $p<1/(4n^2)$ balance gives $\Phi_p\le np<\sqrt p/2$. If $n(1-\rho)\ge1/4$, the first margin exceeds $\rho/(25n)$ by $1-e^{-1/4}>1/5$, and the edit cost is at most $8\mu\rho$ since $S_m\le\rho$. Otherwise for $p\ge1/(4n^2)$ the square-root margin is at least $(2\sqrt2/\pi-1/2)/(\sqrt2 n)>1/(4n)$. Use the direct $4\mu$ bound. Together these prove the explicit radius since $(1-g(1-2p))/2=(2/\pi)\arcsin\sqrt p$.
+
+For $n\mu\le1/8-\epsilon$ and $\rho\to\rho_*<1$, the ratio $r_{jh}\ge r_{0h}$ gives $\Delta/S_m\ge(1/2-o(1))/n$, since the power series tail relative to $g$ is $O(\rho^{n+1})$. The extra even-level error is $o(S_m/n)$ by $\rho^2\mu$ near zero and the two-point estimate on compact interior intervals. The positive stability bound discards the quadratic term and needs no balance. At fixed $\rho$ using $4\mu S_m$ and the exact margin gives the stated monotone lower constant. When $\rho\to1$ with $\liminf n(1-\rho)>0$ use divergence again. When $n(1-\rho)\to0$ use the influence estimate for stability. For erasure with $p\ge1/(4n^2)$ the square-root margin is at least $(2/\pi-o(1))/n>4\mu$, and smaller $p$ was handled above.
+
+\section{Sharp monotone constructions}
+On the first $k=\lceil2\log_2 n\rceil$ bits take the top $\lfloor c2^k/n\rfloor$ binary numbers as an upset $U$. Force the output positive there and negative on $-U$, retaining majority elsewhere. The two sets are disjoint eventually, and this rule is increasing and odd. The fixed prefix shifts normalized sums by at most $k/\sqrt n=o(1)$. The central limit theorem and uniform integrability from bounded second moments thus give $\mu\sim c/n$ and $\E|Z|\ind_D\sim\sqrt{2/\pi}\,\mu$, uniformly across such prefixes. Duality and the exponential estimate give $\sum_i\widehat e_i^2\le2\mu^2\log(2/\mu)=o(1/n)$. Hence
+\[
+ W_1(f)=v_n^2-4v_n\E|Z|\ind_D+4\sum_i\widehat e_i^2,\qquad
+ n(W_1(f)-2/\pi)\to(1-8c)/\pi.
+\]
+This proves sharpness at small correlation. For fixed $\rho$ apply the bivariate central limit theorem to the remaining bits of both inputs. The Gaussian sign product has mean $g(\rho)$ by the angle between two normal projections of an isotropic planar Gaussian. On the half where the first sign opposes the forced value its unnormalized expectation is $g(\rho)/2$ by central symmetry. Both boundaries have zero Gaussian mass and prefix shifts vanish uniformly. Thus $\langle e,T_\rho m\rangle\sim\mu g(\rho)$ and the quadratic term is $o(\mu)$. Comparing $4c g(\rho)$ with $\rho/(\pi\sqrt{1-\rho^2})$ gives the matching fixed constant. This completes the proof.
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\small
+\bibitem{prior1} Pritish Kamath, Ravi Kumar, Pasin Manurangsi. \emph{When Majority Fails: Tight Bounds for Correlation Distillation Conjectures}. \href{https://eccc.weizmann.ac.il/report/2026/063/}{ECCC TR26-063 (2026)}.
+\bibitem{prior2} Paata Ivanisvili, Xinyuan Xie. \emph{Counterexample to majority optimality in NICD with erasures}. \href{https://arxiv.org/abs/2510.20013v1}{arXiv:2510.20013v1 (2025)}.
+\bibitem{extlit1} Itai Benjamini, Gil Kalai, Oded Schramm. \emph{Noise Sensitivity of Boolean Functions and Applications to Percolation}. \href{https://arxiv.org/abs/math/9811157v2}{arXiv:math/9811157v2, Remark 3.7}.
+\end{thebibliography}
+\end{document}

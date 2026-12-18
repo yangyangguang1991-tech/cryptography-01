@@ -1,0 +1,155 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={A limit of transferring the full simulator law in one-round verification},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{transfer-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 162}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\TV}{d_{\rm TV}}
+\newtheorem{theorem}{Theorem}
+\title{A limit of transferring the full simulator law in one-round verification}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+The extra oracle draws of a statistical simulator can carry information that the verifier cannot use. We construct a one-question experiment on the paired family in which the full verifier view is simulable to exponentially small error on every far input. The simulator has exactly one extra draw per $3800$ real draws. Evaluating its matched, multilinear answer law on the erasure prior gives a target whose expected total variation distance from every question-based predictor tends to one. The example separates transfer of a law from transfer of an acceptance probability. It is not a farness protocol.
+\end{abstract}
+
+\section*{Relation to prior work}
+The verification problem of Canonne et al. motivates the statistical experiment. The conclusions depend on the access model, the sample budget and the privacy criterion specified in the statement~\cite{prior1}.
+
+\section{The experiment}
+On $[N]\times\{-1,1\}$ take
+\[
+ p_t(j,z)=(1+zt_j)/(2N),\qquad
+ q_t(j,z)=(1-zt_j)/(2N),\qquad t\in[-1,1]^N.
+\]
+Their distance is $\E_j|t_j|$ for uniform $j$. Call an input far if this is at least $1/2$. The single answering party knows $p_t$ and hence $t$. A second party can be silent. The verifier uses $p_t$ alone. We consider simulation of his honest view on this family. We impose no universal completeness or soundness requirement.
+
+For an integer $b$ tending to infinity take
+\[
+  \ell=19b,\qquad r=25b,\qquad n=19000b,\qquad m=5n.
+\]
+In particular $\ell/r=0.76$, $\ell/n=0.001$ and $r/m=1/3800$. Suppose $N/b^2\to\infty$. The verifier samples $m$ symbols from $p_t$, giving an index list $I$ and signs. Represent a positive sign by $0$ and a negative sign by $1$. Form a bit vector $B\in\F_2^n$ by taking the parity in each consecutive block of five signs. Draw independent uniform objects
+\[
+ U\in\F_2^\ell,\quad C\in\F_2^{n\times\ell},\quad
+ E\in[N]^r,\quad H\in\F_2^{\ell\times r}.
+\]
+Send the question $Q=(I,C,W,E,H)$ with $W=CU+B$. The full private record $S$ consists of the actual samples and the four uniform objects. The reply is an $\ell$-bit string. The verifier may use a constant decision. All additions of bits in this paper are modulo two.
+
+The simulator uses the same first $m$ draws, the same independent choices of $U,C,H$, and $r$ additional independent samples from $p_t$. Their indices supply $E$ and their sign bits give $V\in\F_2^r$. It reports this private record, question and answer
+\[
+                              HV+U .
+\]
+In particular every reported sample is matched to an actual call. The extra indices have exactly the right law. Define $h_s(t)$ as the probability vector of $HV+U$ when $s$ is fixed and the bits $V_i$ are independent with $\Pr(V_i=0)=(1+t_{E_i})/2$. When $I,E$ are all distinct, this is a nonnegative multilinear law involving only the unobserved coordinates. It is the simulator's matched answer law on such records.
+
+In the erasure experiment $Z_j$ are independent with probabilities $1/8,1/8,3/4$ for $1,-1,0$, respectively. Draw $S,Q$ as above on input $Z$.
+\begin{theorem}
+There is an honest strategy depending only on $Q,t$ for which the simulator's full-view error is at most $\exp(-\Omega(b))$ uniformly on every far paired input. Nevertheless every probability kernel $K(Q,Z)$ satisfies
+\[
+             \E_{Z,S}\TV\bigl(K(Q,Z),h_S(Z)\bigr)=1-o(1).
+\]
+The latter holds also conditional on all indices in $I,E$ being distinct.
+\end{theorem}
+
+\section{Uniform simulation on the far family}
+Write $h_2$ for binary entropy in bits and
+\[
+ J(x)=1-h_2((1-x)/2),\qquad j(t)=\E_j J(|t_j|).
+\]
+Two elementary estimates give the needed separation. On $[0,1]$,
+\[
+ J(x)\le J(1/2)+J'(1/2)(x-1/2)+2(x-1/2)^2 .
+\]
+Indeed $J''(x)=1/((1-x^2)\ln 2)$ increases on this interval. The quotient of the first-order Taylor remainder by $(x-1/2)^2$ is an increasing function, by the integral remainder formula. Its limiting value at $1$ is $4(1-J(1/2)-J'(1/2)/2)<2$. Also $J'(1/2)<2$, so for far $t$ this yields
+\[
+ j(t)\le J(1/2)+2(\E_j t_j^2-1/4).
+\]
+As $J(1/2)<0.189$, the inequality $j(t)\ge0.23$ implies $\E_j t_j^2>0.27$. Conditional on its five indices a parity bit has signed bias equal to the product of the five corresponding $t_j$. By $J(x)\ge x^2/(2\ln2)$ the average information of the parity channel, in bits per block, is at least
+\[
+ \frac{(\E_j t_j^2)^5}{2\ln 2}>
+                 \frac{0.27^5}{2\ln 2}>0.00103 .
+\]
+
+We use uniform exponential concentration for sums of independent binary conditional surprisals $L=-\log_2\Pr(D\mid A)$, with $D$ binary and any side information $A$. For $s_0=(\ln 2)/2$, conditioning on $A$ gives
+\[
+ \E[L^2\exp(s_0L)\mid A]\le
+ 2\max_{0\le u\le1}\sqrt{u}(\log_2 u)^2<16
+\]
+with the continuous value at zero. The elementary bound
+$\exp(x)\le 1+x+x^2\exp(|x|)/2$ thus gives
+$\E\exp(s(L-\E L))\le\exp(8s^2)$ for $|s|\le s_0$.
+The exponential Markov inequality proves both tails at every fixed positive deviation of the empirical mean, uniformly in the binary laws. The independent blocks used here have this property for fixed $t$, including when some indices happen to coincide.
+
+\paragraph{Small $j(t)$.}
+If $j(t)<0.23$, the honest party returns a uniform independent string. The extra sign bits conditioned on the dummy indices have average conditional entropy $1-j(t)>0.77$. Except with probability $\exp(-\Omega(r))$ the conditional mass of the realised sign list is at most $2^{-0.765r}$. To see the effect of hashing, for each fixed $E$ retain only the point masses at or below this bound, obtaining a subprobability vector $\nu$ of mass $v$. For distinct lists the random binary matrix $H$ maps them to the same string with probability $2^{-\ell}$. Thus the expected squared Euclidean distance between the image of $\nu$ and $v$ times the uniform law is at most $\sum_x\nu_x^2\le2^{-0.765r}$. Cauchy--Schwarz gives a mean total variation cost at most $2^{(\ell-0.765r)/2}/2$, plus the mean omitted mass when restoring the full list. Both are exponentially small. Translation by the private $U$ preserves this estimate even given the other verifier coins.
+
+\paragraph{Large $j(t)$.}
+If $j(t)\ge0.23$ on a far input, the party tries to recover $U$. Conditional on $I$, let $P_I$ denote the law of $B$ computed using $t$. Select the unique candidate $u$ with
+\[
+              2^n P_I(W+Cu)\ge 2^{0.00101n},
+\]
+using a default if there is no unique candidate. The true $U$ passes except with probability $\exp(-\Omega(n))$ by the parity information lower bound and the concentration estimate for $-\log_2 P_I(B)$. For every wrong candidate, conditional on $I,B,U$, the string $B+C(U+u)$ is uniform over the random $C$. Its expected likelihood ratio is one. A union bound over all wrong candidates gives probability at most $2^{\ell-0.00101n}$. With its decoded value in place of $U$, the party samples $V$ privately according to the known $t,E$ and returns the indicated hash plus that value. Coupling the draws of $V$ with the simulator proves the full-view claim.
+
+\section{Failure of full-law prediction}
+Condition on the indices being distinct. Their collision probability is $O((m+r)^2/N)=o(1)$. For given $I,C,Z$, each block parity is known if every index in that block is marked, meaning $Z_j\ne0$. Otherwise the parity is fair and independent of the other blocks. Hence given $Q,Z$ the posterior on $U$ is uniform on an affine solution space of dimension at least $\ell-D_0$, where $D_0$ is the number of fully marked blocks. This posterior does not depend on $H$. With probability $1-o(1)$,
+\[
+          D_0\le0.00099n,\qquad
+          D_1\le0.755r,
+\]
+where $D_1$ is the number of unmarked dummy indices. Indeed their respective means are $(1/4)^5 n$ and $0.75 r$, with independent trials within each count.
+
+Fix such indices and marks. The law $h_s(Z)$ is uniform on a coset determined by $U$ and the known signs, of the linear space generated by the $D_1$ columns of $H$ at unmarked dummy positions. Take two independent draws of $U$ from its posterior. The probability that they coincide is at most $2^{-(\ell-D_0)}$. Given their nonzero difference, its probability over $H$ of belonging to that column span is at most $2^{D_1-\ell}$, by a union bound over nonzero linear combinations. Consequently the expected collision probability of the posterior on cosets tends to zero. So does the expected largest mass of a coset, by Cauchy--Schwarz. For any probability vector $K(Q,Z)$ its conditional expected overlap with the target is at most the largest posterior mass of a coset, since distinct cosets are disjoint. This proves the stated total variation bound.
+
+The near prior here is a comparison experiment. If one requires a supported near input at threshold $1/4$, clip excess marks to zero, as in the one-round transfer argument. An independent verifier index list of length $m+r$ then encounters a changed position with probability $O((m+r)/\sqrt N)=o(1)$. A predictor given the original $Z$ can compute the clipped version, so clipping cannot restore the approximation.
+
+\paragraph{Scope.}
+The observed index set in this example is public. With distinct indices, averaging the unused biases under the independent symmetric prior gives independent fair extra bits. For fixed $U,H$ their answer is uniform on $U+\operatorname{im}H$. This is the full uniform law except when $H$ lacks row rank. The latter event has probability at most $(2^\ell-1)2^{-r}$ by a union bound over nonzero left null vectors. Thus even the expected cost of replacing this averaged answer by a full uniform string vanishes. This is precisely why failure to predict the full target law does not imply failure to transfer a verification score. The experiment only establishes uniform simulation on the paired family and makes no claim about honest-prover privacy or an extension to general inputs.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}.
+\end{thebibliography}
+\end{document}

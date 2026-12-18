@@ -1,0 +1,82 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Joint processing versus block products},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{K14-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-K14}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-1.7ex plus -1ex minus -.2ex}{0.8ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Joint processing versus block products}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\linespread{0.954}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+In the four-letter XOR model ($q=2$), for each $n\ge26$ there is a fixed pair of stochastic bit rules admitting erasure by a product of thirteen disjoint two-site channels with any remaining sites ignored for every $x\ge1$ but by no product of one-site channels for $x>1$. More generally, let $t$ be a positive integer with $\lceil n/t\rceil\ge10t+8$. A second construction admits joint erasure for $x\ge1$ and rules out every product over blocks of size at most $t$ for $x>1$.
+\end{abstract}
+
+\section{Mathematical setting}
+In the basic source each side has $q$ light and $q$ heavy letters. A light pair has weight one and a shared Eve label from a Latin square. A matched heavy pair of index $j$ has weight $q$ and the same label $j$. Other heavy pairs are absent. Each ordered light-heavy or heavy-light pair has weight $x$ and its own Eve label. Divide by $2q^2(1+x)$. For four letters the light indices are $0,1$, the heavy letters $2,3$, the Latin square is XOR and $x=8a$. Intrinsic information minimizes $I(X;Y\mid W)$ over channels from Eve's record $Z$ to $W$.
+
+\section{Argument}
+The obstruction uses a rule whose dependence spans the proposed blocks. The rank constraints imposed by separate block outputs preclude the joint cancellation available after pooling the relevant coordinates. The attached constructions give the explicit rules and distinguish class disclosure from a jointly chosen Eve channel. Length 26 is sufficient for this construction. Each unused site may be sent to a constant channel.
+
+\section{Scope and limitations}
+The product obstruction uses $x>1$. Joint processing in the examples works already for $x\ge1$. The length 26 is a sufficient construction length. The general estimate alone does not make it minimal.
+
+\section{Relation to prior work}
+We use the Renner--Wolf source as formulated by Khesin, Tung and Vedula to compare product processing and joint processing. The class of partitions available to the eavesdropper is an explicit parameter~\cite{prior1,prior2}.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2,cry3,cry4}.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Joint Eve channels strictly outperform product channels for two stochastic bits on the four-letter source}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K14/papers/joint-channel/main.pdf}{CRY-01-K14}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{Growing block size is necessary for products of Eve channels on the four-letter Renner--Wolf source}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K14/papers/growing-blocks/main.pdf}{CRY-01-K14}, \emph{Cryptography, Volume I}.
+\bibitem{cry3} Yang-Guang Yang. \emph{Adaptive class information and spectral erasure at all lengths}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K14/papers/adaptive-class/main.pdf}{CRY-01-K14}, \emph{Cryptography, Volume I}.
+\bibitem{cry4} Yang-Guang Yang. \emph{A necessary and sufficient parity test against the full opposite word}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K14/papers/parity-test/main.pdf}{CRY-01-K14}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Andrey Boris Khesin, Andrew Tung, Karthik Vedula. \emph{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. \href{https://arxiv.org/abs/2308.09031v2}{arXiv:2308.09031v2 (2023)}. \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{p. 16}.
+\bibitem{prior2} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\end{thebibliography}
+\end{document}

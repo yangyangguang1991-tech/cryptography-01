@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite CRY-01-Q30 in Cryptography, Volume I. Cite the underlying papers separately."
+type: dataset
+title: "CRY-01-Q30 — Error tolerance for repeated anticommuting measurements"
+version: "1.0.0"
+authors:
+  - family-names: "Yang"
+    given-names: "Yang-Guang"
+    orcid: "https://orcid.org/0000-0001-9236-7544"
+license:
+  - CC-BY-4.0
+  - MIT
+abstract: "A subset success estimate yields a relative-entropy tail bound for repeated ideal measurements with an allowed fraction of errors. It requires independent questions but permits correlated outcomes."
+url: "https://github.com/yangyangguang1991-tech/cryptography-01/tree/main/entries/Q30"

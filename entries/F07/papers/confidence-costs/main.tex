@@ -1,0 +1,143 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Joint dependence on simulation and decision errors},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{confidence-costs-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 028}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\title{Joint dependence on simulation and decision errors}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We study the joint dependence of sample complexity on decision error and simulation error in distribution farness verification. We analyze a common budget for the honest verifier and the simulator and give reductions to ordinary testing and to testing on flat distributions.
+\end{abstract}
+
+\section*{Relation to prior work}
+The verification problem of Canonne et al. motivates the statistical experiment. The conclusions depend on the access model, the sample budget and the privacy criterion specified in the statement~\cite{prior1}. For the high-confidence exponent in ordinary closeness testing see Diakonikolas et al., Theorem 1.2~\cite{extlit1}.
+
+\section{Model and upper bounds}
+Fix $0\le a<b<1$, $0<\delta\le\delta_0<1/2$, $0\le\eta\le1$. The promise is total variation at most $a$ versus at least $b$ on $k\ge2$ symbols. Use worst-case total call caps $s,T$ for the honest verifier and a common sample-only simulator, $B=\max(s,T)$. Require soundness and completeness errors at most $\delta$ and variation error at most $\eta$ for the complete verifier view on every far pair. There are two classical isolated provers with shared randomness. Honest provers know their respective inputs. The verifier has sample access only and its view includes all oracle replies. Soundness applies to arbitrary hardcoded strategies on near instances. The protocol does not require privacy against a deviating verifier. Set $L=1+\log(1/\delta)$ and $H=1+\log(1/\eta)$, with $H=\infty$ for perfect simulation. Counting only samples, the optimal orders are
+\[\begin{gathered}
+ L+\min(H,k^{2/3}L^{1/3})\quad\text{for general distributions},\\
+ L+\min(H,\sqrt{kL})\quad\text{for uniform laws on unknown supports}.
+\end{gathered}\]
+All implicit constants may depend on the fixed thresholds and $\delta_0$.
+
+The local polynomial-table construction with both errors set to $\min(\delta,\eta,1/4)$ gives $O(L+H)$ when $\eta>0$. For general inputs the farness version of the local reference-table proof gives perfect simulation with $O(L+k^{2/3}L^{1/3})$ samples by the high-confidence closeness testing theorem cited there. The term $\sqrt{kL}$ is absorbed by the other two terms by splitting at $L=k$.
+
+For flat inputs let supports $A,C$ have sizes $N,M$. Draw $n=\lceil c(\sqrt{kL}+L)\rceil$ training samples from the first, with distinct set $D$ of size $d$. Estimate $x=d/N$ and $y=|D\cap C|/M$ by fresh frequencies of membership in $D$ from $n$ draws per port. Repeat with roles reversed. Compare the smaller estimated ratio $y/x$ to $1-(a+b)/2$ with arbitrary default on zero denominator. The target minimum is $|A\cap C|/\max(N,M)=1-\TV$.
+
+For each fixed tolerance $\xi>0$, with failure $O_\xi(e^{-c_\xi n})$ one has $d\ge c'\min(n,N)$ and $||D\cap C|/d-|A\cap C|/N|\le\xi$. For $N\ge n/2$ the first $\lfloor n/4\rfloor$ draws have conditional new-letter probability at least $1/2$, giving the size claim by binomial domination. Otherwise the probability of confinement to a subset of size $N/4$ or less is at most $2^N4^{-n}$. Given $d$ the set is uniform, so hypergeometric concentration proves the frequency claim if $N$ is at least a sufficiently small multiple of $n$. For smaller $N$ the probability of missing at least $\xi N/2$ letters is at most $2^N e^{-\xi n/2}$ by the union bound. Otherwise deleting them changes any frequency by at most $\xi$. On near inputs both directions have $N/M\le1/(1-a)$. On far inputs it suffices to use the direction training on the smaller support. Thus in the required directions $y\le C_1 x$, and training error in the ratio is at most $C_1\xi$. Bernstein bounds the probability of either estimate missing by more than $c''(b-a)x$ by $4e^{-c'''nx}$, where $nx\gtrsim\min(n^2/k,n)$. Choose $\xi,c''$ small and $c$ large. The decision errors are at most $\delta$, and a sample-only test simulates itself.
+
+\section{A common lower bound and repair of the sample marginal}
+A far pair of distinct point masses and an identical near pair uniform on those two letters give $\delta\ge (1-\delta)2^{-s}$ by hardcoding the far strategy on the near pair and following the same samples. Thus $B=\Omega(L)$ even for flat inputs.
+
+For general inputs pad the verifier to $s$ samples per port, recording the arrays $Y$ and acceptance. The same randomized postprocessing, with a default on malformed records, preserves simulation accuracy. Prefetch $M=T+s$ samples per port for the simulator including padding. Shuffle each bag uniformly. For a fixed pair of unordered bags $x$, write $N_x$ for the simulated sample-array law and $H_x$ for an ordered subsample of $s$ from each bag without replacement. We claim
+$\TV(N_x,H_x)\le C^B\eta$ uniformly for a constant $C$.
+
+Indeed for any array event the expected difference is a polynomial of degree at most $M$ in each port law. Replace $P,Q$ by $(1-z)P+z\delta_1,(1-z)Q+z\delta_2$. On $h=(1+b)/2\le z\le1$ the pair is far since its variation is at least $2z-1$. The absolute difference is at most $\eta$. The Chebyshev extrapolation bound at zero is $[(1+\sqrt h)/(1-\sqrt h)]^{2M}\eta$ by mapping this interval to $[-1,1]$. The extremal inequality follows from the alternating extrema of the Chebyshev polynomial, since a larger exterior value would after scaling give more roots of the difference than its degree. Apply polarization separately to the two symmetric bag kernels. For a symmetric $M$-linear form with diagonal $F$ its value at $v_1,\ldots,v_M$ is
+\[
+ \frac1{M!}\sum_{\varnothing\ne A\subseteq[M]}(-1)^{M-|A|}|A|^M
+ F\left(|A|^{-1}\sum_{j\in A}v_j\right).
+\]
+Expansion cancels every term missing an index. Taking each $v_j$ to be a point mass in the given bag costs at most $2^M M^M/M!\le(2e)^M$ per port, proving the claim.
+
+Replace $N_x$ by $H_x$, retaining the simulated conditional decision rule, arbitrary on null events. This changes the joint law by at most the marginal error. Generating $Y$ first and adding independent remaining arrays $Z$ of $T$ per port is equivalent to ordered subsampling. Hence there is a common kernel $g(Y,Z)\in[0,1]$ with
+\[
+ \E_Y|\E_Z g(Y,Z)-f(Y)|\le C_2^B\eta
+\]
+on each far pair. Here $f$ is the true acceptance probability conditional on $Y$ using that pair's honest strategy. The formula follows because joint laws with the same $Y$ marginal and binary decision have distance equal to this mean absolute discrepancy. Once hardcoded, $f$ is the same kernel when the samples change.
+
+\section{Turning simulation into ordinary testing}
+Test equality versus variation at least a fixed $b'\in(b,1)$. Mix each port with a small fixed probability of sampling the other so equality is preserved, far inputs stay at least $b$ apart and the two mixed laws $P,Q$ have bounded density ratios on their common support. For each of $2s$ slots independently draw a pair from $P\times Q$. Build $Y_*$ by choosing the first entry in the first $s$ slots and the second thereafter. Draw independent $Z$ as above. Let $h$ be the average of $g(Y,Z)$ over all independent fair choices from the pairs. Under equality this is the conditional expectation of $g(Y_*,Z)$ given the unordered pairs and $Z$. Under the far hypothesis $\E g(Y_*,Z)\ge1-u$ and $\E h\le u$ with $u=\delta+C_3^B\eta$. Indeed fair choices give the common law $(P+Q)/2$ on every slot. Its density ratio costs only a constant per slot, and hardcoded soundness bounds $\E f$ there by $\delta$. Declare far if $g(Y_*,Z)\ge1/2$ and $h\le\sqrt u$. Conditional Markov gives false positive probability at most $2\sqrt u$, and the false negative probability is at most $2u+\sqrt u$. Majority of three independent repetitions gives errors $O(u)$ with $O(B)$ samples. For bounded $L$ where this estimate may exceed $1/2$, instead use repeated averages of the bounded difference $g(Y_*,Z)-h$, whose mean is zero under equality and at least $1-2\delta_0-2C_3^B\eta$ under the alternative. A fixed number of repetitions gives errors below $1/5$ whenever the last term is sufficiently small.
+
+For completeness we give the ordinary testing lower bound even for $b'$ close to one. With $m=\lfloor k/2\rfloor$ binary blocks and $t\le m$, mark each block independently heavy with probability $q_0=\beta t/m$. Both ports have unnormalized mass $1/t$ per heavy block and $1/m$ per light one. Under equality all bits are fair. Under the alternative heavy bits remain fair, but in each light block an independent fair sign determines opposite deterministic bits at the two ports. If at most $2\beta t$ blocks are heavy, light mass after normalization is at least $(1-2\beta)/(1+2\beta)>b'$ for small fixed $\beta$. The exceptional probability is $O(e^{-ct})$.
+
+Poissonize independently per block and port at intensity $t$ times the unnormalized mass. The two-port total count laws in a block have probabilities $h_j,l_j$ from means $2,2t/m$. Conditional on the count, port labels have identical fair laws. After flipping second-port bits, the light alternative likelihood is $2^{j-1}\ind_{\rm all\ equal}$ for $j\ge1$, one at zero. Its centered second moment vanishes below two and is at most $2^j$ otherwise. The common heavy component gives a lower density $q_0 h_j$ relative to the fair conditional law. Rationalizing the square-root difference therefore bounds the one-block loss in Hellinger affinity by
+\[
+ (2q_0)^{-1}\sum_{j\ge2}2^j l_j^2/h_j
+ \le C q_0^{-1}(t/m)^4
+\]
+by the exponential series. Product affinity is at least $\exp(-C't^3/m^2)$ for sufficiently small $t/m$. Cauchy--Schwarz gives equal-prior error at least one quarter its square. The total unnormalized mass is at least one. Shuffling each port's records thus supplies $t/4$ genuine samples except with probability $O(e^{-c't})$, since conditional on counts per port the ordered observations are independent draws from the normalized laws given the latent parameters.
+
+Take $t=c_0m^{2/3}L^{1/3}$ with $c_0$ small enough that the error exponent is below $L/4$, then restrict $L\le c_4 k$ with $c_4$ small enough that both exceptional costs are negligible compared with $e^{-L}$ for large $L$. This precludes $O(\delta)$ error at smaller order of samples. For bounded $L$ choose $t$ a small multiple of $m^{2/3}$ so product affinity is close to one and variation is below $1/5$, precluding both errors below $1/5$. For larger $L$ the baseline already suffices.
+
+\section{Flat lower bound}
+Use $m=\lfloor k/b_0\rfloor$ equal blocks of fixed size $b_0$. In a thin prior take distinct uniform singleton supports per block for the two ports. In a thick prior choose uniform size-$n$ supports intersecting in $j>0$ letters per block, independently between blocks, with $1-j/n\ge b$. Take $b_0\ge2n$ and at least three. Give each block equal mass and each supported letter within it equal mass. Both priors are far and flat. Prefetch $T$ simulator inputs per port. On the event $D$ that all $2T$ input block numbers are distinct, their mixture under either prior agrees with draws uniform on the whole block domain. Under the thin prior simulated acceptance with valid records fails with probability at most $\delta+\eta$. If an output sample lacks a same-port matching input letter, the first such claim on $D$ violates the true support with posterior probability at least $1-1/(b_0-1)$, since that block contains at most one observed letter. Real reports never violate support. Consequently under uniform input the mass on $D$ of accepted records with every reported letter matched to its port is at least $\Pr(D)-\delta-3\eta$.
+
+For the thick prior change the real sample law to the common uniform law on the per-block intersections, keeping the honest far strategy hardcoded. For each reported draw the change factor is $n/j$ on the intersection and zero outside. The product is bounded by $(n/j)^s$. Soundness gives expectation at most $\delta$ for this product times real acceptance. Substituting the simulator costs at most $(n/j)^s\eta$. On a good fixed uniform input record each unused prefetched slot has mean thick input density one. A slot used $l\ge1$ times has mean product of input density and change factors $(b_0/n)(j/b_0)(n/j)^l=(n/j)^{l-1}\ge1$. Distinct blocks give independence. Thus
+\[
+ (m)_{2T}/m^{2T}\le2\delta+[3+(n/j)^s]\eta.
+\]
+If $2T>m/2$ we already have order $k$. Otherwise the left side is at least $\exp(-C T^2/m)$ by $\log(1-z)\ge-2z$ for $0\le z\le1/2$. This gives the stated $\sqrt{kL}$ lower branch when the leakage term is sufficiently small relative to $\delta$, using $2\delta_0<1$ for bounded $L$.
+
+In both lower bounds, if $H$ is at most a sufficiently large constant times $L$, the baseline suffices. Otherwise either $B\ge cH$, which gives the desired minimum, or choose $c$ small so every exponential multiple $C^B\eta$ used above is at most a sufficiently small multiple of $\delta$. This includes $\eta=0$. The two lower branches and baseline now give the formulas. At $b=1$ the same baseline is sharp. For the disjoint-support protocol (see also \href{https://arxiv.org/abs/2611.26951}{Canonne et al.}), choose $n$ independent fair source bits, draw from the indicated sources and send only the ordered letters to the first prover. Accept precisely when all returned origin bits are correct. On disjoint inputs membership in the first support identifies every origin, so a simulator reproduces all replies from its source bits. On a near pair the posterior factors over coordinates. The most likely string is obtained by coordinatewise maximization and its average success is $[(1+\TV(P,Q))/2]^n$. Taking $n=\lceil\log(1/\delta)/\log(2/(1-a))\rceil$ suffices. This argument uses ordinary decision errors, with no computation bound on the honest support test.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}.
+\bibitem{extlit1} Ilias Diakonikolas, Themis Gouleakis, Daniel M. Kane, John Peebles, Eric Price. \emph{Optimal Testing of Discrete Distributions with High Probability}. \href{https://arxiv.org/abs/2009.06540v1}{arXiv:2009.06540v1, Theorem 1.2}.
+\end{thebibliography}
+\end{document}

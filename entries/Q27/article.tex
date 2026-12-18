@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Design measurements and balanced bits},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{Q27-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-Q27}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Design measurements and balanced bits}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+Given a fair sign conditional on each key, suppose both receivers obtain only the classical outcome of a weighted rank-one projective two-design measured before disclosure. Then the joint guessing value for balanced reflection bits is at most $1/2+1/(2\sqrt{d+1})$. For one balanced bit a finite weighted measurement attains equality in every even dimension.
+\end{abstract}
+
+\section{Argument}
+Write the effects as $d\mu_s P_s$. The two outcome laws for key $i$ are $\mu_s(1\pm\operatorname{Tr}P_s\Gamma_i)$. A common posterior mode attains half plus half the prior average absolute expectation. The second-design identity makes each mean square $1/(d+1)$. Cauchy-Schwarz gives equality exactly at constant absolute expectation on every positive-weight outcome for each key of positive prior.
+
+For one bit split into its two equal eigenspaces. Mix independent unit directions in these spaces with squared first weight $(1\pm1/\sqrt{d+1})/2$ equiprobably and a uniform fourth-root relative phase. In a space of dimension $r$ use a random basis vector with probability $1/(r+1)$ and a flat vector with independent fourth-root phases otherwise. Its diagonal and mixed fourth moments are $2/[r(r+1)]$ and $1/[r(r+1)]$. The two weight moments and phase cancellation give the full projective two-design tensor. Every vector attains the required absolute bias.
+
+\section{Scope and limitations}
+This is a finite weighted construction for a single prescribed bit. It does not establish existence of symmetric informationally complete measurements in general dimensions.
+
+\section{Relation to prior work}
+The guessing objective follows Botteron et al. We apply the weighted projective two-design identity discussed by Scott. Our measurement precedes the key, and the equality statement concerns one balanced bit~\cite{prior1,prior2}.
+
+\paragraph{Supporting manuscript.} See~\cite{cry1} for details and the scope of the argument.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{A finite projective design attaining the balanced-bit bound}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q27/papers/finite-design/main.pdf}{CRY-01-Q27}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. \emph{Towards Unconditional Uncloneable Encryption}. \href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}. \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=12}{p. 12}.
+\bibitem{prior2} A. J. Scott. \emph{Tight informationally complete quantum measurements}. \href{https://arxiv.org/abs/quant-ph/0604049}{arXiv:quant-ph/0604049}.
+\end{thebibliography}
+\end{document}

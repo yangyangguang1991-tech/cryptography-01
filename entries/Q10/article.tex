@@ -1,0 +1,80 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Asymptotically optimal bounds with a dimension constraint on one side},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{Q10-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-Q10}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\linespread{0.965}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-1.7ex plus -1ex minus -.2ex}{0.8ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Asymptotically optimal bounds\\ with a dimension constraint on one side}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+In the fair encryption game, let one receiver have total dimension at most $b$, including readable classical records, and leave the other unrestricted. If $b\ge2$ eventually and $b^2\log b=o(\sqrt K)$, the optimal uniform joint bias $2\omega_K-1$ is $(1+o(1))/\sqrt K$. At $b=1$ it is exactly zero for every $K$.
+\end{abstract}
+
+\section{Mathematical setting}
+For the base game let $\Gamma_1,\ldots,\Gamma_K$ be pairwise anticommuting Hermitian involutions on a $d$-dimensional space. They are traceless by conjugation when $K\ge2$. For a one-key encoding we require $\operatorname{Tr}\Gamma_1=0$. A uniform sign $s$ is encoded as $(I+s\Gamma_i)/d$. Before the key $i$ is disclosed, a channel distributes two registers. After learning it, both noncommunicating receivers must output $s$. With uniform keys the reference probability is $p_K=(1+1/\sqrt K)/2$. With prior $\pi$ it is $(1+\|\pi\|_2)/2$. A relaxation can give an upper bound without giving a realizable strategy.
+
+\section{Argument}
+At dimension one the small receiver has only the key and independent randomness. Its success is $1/2$, and common fixed answers attain this upper bound on joint success. For $b\ge2$ measure $A=K^{-1/2}\sum_i\Gamma_i$ before disclosure and distribute its sign in two orthogonal states at each output. We have $A^2=I$ and $\operatorname{Tr}(\Gamma_i\Gamma_j)=d\delta_{ij}$, so both answer correctly with probability $p_K$. The sequential measurement bound with $h=1/K$ and $r=1/\sqrt K$ gives relative error $O((b^2\log b/\sqrt K)^{1/3}+b/\sqrt K)=o(1)$.
+
+\section{Scope and limitations}
+The upper bound also holds with a free referee state. In that model a top eigenstate and constant answers attain the benchmark even at dimension one. In encryption, any input-dependent classical flag contributes to the dimension.
+
+\section{Relation to prior work}
+We consider the joint guessing problem of Botteron et al. with an explicit restriction on one receiver's dimension. This restriction must be retained when taking limits~\cite{prior1}.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2,cry3,cry4}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Clifford sums controlled by the trace of their coefficient squares}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q10/papers/trace-control/main.pdf}{CRY-01-Q10}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{A gap-free estimate for anticommuting monogamy with one finite-dimensional receiver}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q10/papers/dimension-bound/main.pdf}{CRY-01-Q10}, \emph{Cryptography, Volume I}.
+\bibitem{cry3} Yang-Guang Yang. \emph{Entropy along a random unitary semigroup and a cubic logarithmic dimension bound for monogamy}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q10/papers/entropy-bound/main.pdf}{CRY-01-Q10}, \emph{Cryptography, Volume I}.
+\bibitem{cry4} Yang-Guang Yang. \emph{Sequential measurements and sharp leading bounds for the Clifford monogamy game}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q10/papers/sequential-entropy/main.pdf}{CRY-01-Q10}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. \emph{Towards Unconditional Uncloneable Encryption}. \href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}. \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=12}{p. 12}.
+\end{thebibliography}
+\end{document}

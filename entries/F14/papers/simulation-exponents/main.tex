@@ -1,0 +1,257 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Optimal simulation error for statistical zero knowledge in distribution farness verification},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{simulation-exponents-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 145}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\title{Optimal simulation error for statistical zero knowledge in distribution farness verification}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+Suppose an honest verifier uses $m$ independent sample calls to certify that the total variation distance of two unknown distributions is at least $e$, against the promise that it is at most $a$. Put $p=(1+a)/2$ and $q=(1+e)/2$. We obtain a finite lower bound on the statistical error of simulating the verifier's view, valid for any number of rounds, including hidden sample positions and extra simulator draws. At fixed completeness $c$ and soundness error $s<c$, the optimal simulation error for separated provers is asymptotic, with relative error tending to zero, to $c$ times the minimum rejection probability under $\mathrm{Bin}(m,q)$ for tests accepting under $\mathrm{Bin}(m,p)$ with probability at most $s/c$. This gives the first three terms of the negative logarithm up to a bounded remainder. We also determine the simultaneous error exponents. The construction uses the masked threshold protocol of \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04}, with a modified decision rule. The converse uses the ordering of the hidden sign score conditional on any record of a sampling simulator.
+\end{abstract}
+
+\section*{Relation to prior work}
+The verification problem of Canonne et al. motivates the statistical experiment. The conclusions depend on the access model, the sample budget and the privacy criterion specified in the statement~\cite{prior1}.
+
+\section{Experiment and statements}
+We use the honest-view convention of Canonne, Polgar, Singh, Thyagarajan and Yang, Definitions 1.4, 1.6 and 1.7 and Open Problem 4 in \href{https://arxiv.org/pdf/2611.26951v1}{arXiv:2611.26951v1}. The two honest provers know the respective distributions, have shared randomness, and exchange classical messages only with the verifier. The verifier has only independent sampling access. On every far input the same simulator, using only sampling access, must simulate the verifier's coins, samples and transcript to within total variation $\eta$. In particular the view determines the decision. The constructions also simulate each honest prover's local view perfectly, given its own distribution and sampling access.
+
+We count each call to either distribution once, for a total of $m$. Oracle choices may be adaptive. We give a separate version with equal fixed counts. For each $m$ the protocol and errors are uniform over all domain sizes $k$. The simulator may make extra draws, with a worst-case bound $o(\sqrt k)$ as $k\to\infty$ for each fixed $m$. This includes every domain-independent bound. The same converse holds with a uniform expected simulator budget $b_k=o(\sqrt k)$, by truncating at $\lceil\sqrt{(1+b_k)\sqrt k}\rceil$ and using Markov's inequality. The converse imposes no communication limit or individual prover privacy requirement. Any number of rounds is allowed. The soundness model need only allow the provers, on a near input, to follow the honest strategy for an agreed different pair of distributions. This includes the usual separated classical model. The achievability proof works also against commuting-operator provers as in the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{companion note} on \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04}. No nonsignalling soundness claim is made for the construction.
+
+Fix $0\le a<e<1$ until the final section. A far pair has distance at least $e$ and is accepted with probability at least $c$. A near pair has distance at most $a$ and any cheating strategy is accepted with probability at most $s$. Write $P=\mathrm{Bin}(m,p)$ and $Q=\mathrm{Bin}(m,q)$ with $p,q$ as in the abstract. For $0\le u\le1$ define
+\[
+ R_m(u)=\min_{0\le b\le1,\ \E_P b\le u}\E_Q(1-b),
+\]
+where $b$ is a function on $\{0,\ldots,m\}$. Since $Q_i/P_i$ increases strictly in $i$, the optimum accepts the largest scores first, splitting a boundary atom if necessary. This follows by exchanging equal $P$-mass at two scores.
+\begin{theorem}\label{exp}
+For $0\le s<c\le1$, any protocol in this model satisfies
+\[
+              1-c\ \ge R_m(s),\qquad
+              \eta\ \ge cR_m(s/c).
+\]
+For fixed $0<s<c<1$ the infimum $\eta_m^*(c,s)$ for separated provers satisfies
+\[
+              \eta_m^*(c,s)=(1+o(1))\,cR_m(s/c).
+\]
+The same asymptotic holds if stronger commuting-operator soundness is required. It holds with polynomial communication in $m$ and $\log(2k)$, logarithmic in $k$ for each fixed $m$.
+\end{theorem}
+Use natural logarithms. Define $D(t\|v)=t\log(t/v)+(1-t)\log((1-t)/(1-v))$ with the usual endpoint limits, and put
+\[
+ V=p(1-p)\left(\log\frac{q(1-p)}{p(1-q)}\right)^2 .
+\]
+For fixed $0<s<c<1$ the theorem implies, with $\Phi$ the standard Gaussian distribution function,
+\[
+ -\log \eta_m^*(c,s)=mD(p\|q)+\sqrt{mV}\,\Phi^{-1}(s/c)
+                           +\tfrac12\log m+O(1).
+\]
+In particular perfect honest-verifier simulation is impossible for a positive gap at finite sample budget when $e<1$. This includes protocols without public positions. The theorem concerns a uniform guarantee over domain sizes, not a lower bound with $k$ held fixed.
+
+\section{Converse by monotonicity of the simulator's score}
+For $k=2N$, use pairs $(j,z)$ with $z=\pm1$ and hidden independent uniform signs $T_j$. For a parameter $v\in\{a,e\}$ the two distributions have probabilities
+\[
+    \frac{1+zv T_j}{2N},\qquad \frac{1-zv T_j}{2N}.
+\]
+Their distance is $v$. In both experiments run the honest provers for parameter $e$ and signs $T$. For $v=a$ this is a permitted cheating strategy, even if $a=0$, since each fixed choice of $T$ gives a strategy to which soundness applies.
+
+Pad the verifier to $m$ calls if necessary. A simulator can append the unused samples with the same oracle rule, increasing its budget by at most $m$ and preserving its distance guarantee. In a reported view let $u_i$ be the returned sign for a call to the first distribution and its negative for a call to the second. Write $J_i$ for the pair index and let
+\[
+          K=\sum_{i=1}^m {\bf1}_{u_i=T_{J_i}},\qquad
+          A={\bf1}_{\rm accept}.
+\]
+The statistic uses the latent signs only in the comparison of laws. Conditional on fixed signs each fresh success has probability $(1+v)/2$ whatever the previous history or next choice of oracle. Thus $K$ has laws $Q,P$ respectively. Moreover the ratio of probabilities of an entire real execution in the two experiments is $Q_K/P_K$. Indeed the prover strategies and all coin laws agree and just the sample factors change. Equivalently one can supply the success bits externally and generate the uniform pair indices, observed signs, interaction and coins by the same kernel in both cases. This argument covers adaptive verifier decisions and repeated indices. The conditional acceptance function $b(i)=\Pr(A=1\mid K=i)$ is therefore common. As $\E_P b\le s$ and $\E_Q b\ge c$, the first inequality follows.
+
+For any nonincreasing $f:\{0,\ldots,m\}\to[0,1]$, set $r=\E_Q f$. Compare the real and simulated joint laws of $(T,\mathrm{view})$ on the far family. Their distance is at most $\eta$ by averaging the pointwise guarantee. The following statistic has range of length at most one:
+\[
+  {\bf1}_{\rm distinct}\, A\big(f(K)-r\big),
+\]
+where the indicator requires a well-formed reported list of distinct pair indices. Assign zero on a malformed view. The real expectation differs from $\E_Q[b(f-r)]$ by at most $\binom m2/N$.
+
+Condition on the simulator's randomness and actual sample record. Except for probability at most $\binom{m_s}2/N$, with $m_s$ its padded budget, all actual pair indices are distinct. Conditional on such a record the latent signs remain independent. Each actual observation biases its sign toward the corresponding adjusted value with probability $q$, by the likelihood factor $1+eu_iT_{J_i}$. Unobserved signs are fair. For any distinct reported list the individual matches are therefore independent with probabilities in $\{q,1-q,1/2\}$, all at most $q$. This is true for adaptively chosen calls and for arbitrary processing of extra samples. The reported acceptance and list are fixed on the record. By monotonicity the conditional expected statistic is nonnegative. Consequently
+\[
+ \eta+\frac{\binom m2+\binom{m_s}2}{N}
+       \ \ge\ c\,\E_Q f-\E_Q(b f).
+\]
+For $\lambda\ge0$ use $f(i)=\min(1,\lambda P_i/Q_i)$. Then $\E_Q(b f)\le\lambda s$. Taking $N$ arbitrarily large gives
+\[
+ \eta\ge c\max_{\lambda\ge0}
+ \left[\sum_i\min(Q_i,\lambda P_i)-\lambda s/c\right]=cR_m(s/c).
+\]
+For the last equality each feasible test gives the stated lower bound by splitting each term into accepted and rejected mass. Equality holds at the upper-tail test with $\lambda$ equal to the likelihood ratio at the split atom. The finite collision estimate also specifies the additive loss at a prescribed domain size. Taking the domain limit first avoids comparing a fixed collision error with an exponentially small target.
+
+\section{Attaining the bound to relative error tending to zero}
+We record precisely which properties of \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04} are used. The construction and the Fourier proof are in the accompanying manuscript, \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04}, Sections 2--5, and the commuting-operator extension. It is useful to allow an arbitrary public upper-tail cutoff. Choose $m$ fair, independent, private origin bits $B_i$, drawing just one sample $X_i$ per bit from the selected oracle. This gives the same transmitted data as discarding the unused member of each pair in \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04}. For any fixed $X$, the origin bits have independent posteriors. A guess of the more likely origin in every coordinate maximises the chance of reaching any fixed score threshold, by monotonicity in each success parameter. Its unconditional score is binomial with success probability $(1+\TV)/2$, with $\TV$ here denoting the distance of the input pair.
+
+For clarity let $b$ be any upper-tail test split at one integer. Set $b(i)$ equal to its conditional acceptance probability. We can use a public random cutoff between the two adjacent thresholds and average over it. Dyadic rounding error can be made at most $\exp(-m^2)$ with polynomially many coins. Let $\tau_m=\exp(-m^2)$. Use bin resolution $\rho_m\le \tau_m$ in the comparison of \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04}, e.g. $2^{-2m^2}$. The honest per-coordinate success probability on far inputs is at least $q-\rho_m$, since ties below the cutoff $\rho_m/k$ and ties in geometric bins of ratio $1+\rho_m$ each cost at most $\rho_m/2$. Thus the ideal honest rejection is at most $\E_Q(1-b)+m\tau_m$ by coupling the independent bits.
+
+Use tag length at least $\lceil\log_2(m L_0/\tau_m)\rceil$, where $L_0$ is the padded comparison slot count of \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04}, and security parameter $\sigma$ with $2^{-\sigma}\le\tau_m$. Each parameter can be rounded to a polynomial integer upper bound. In the group word of \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04} set the table entry at score $i$ to the token indexed by the chosen cutoff decision. No other change to the masking or hashing is required. A path meeting that cutoff has the universal joint law with the target token. For a failed path, or entries missing a position, the target is independent uniform. The honest simulator produces the exact first transcript and substitutes the target token at the end. Its distance and honest rejection are each bounded by the probability of a tag error or a failed cutoff. The individual simulators use the fact that a single path has the same marginal for either token.
+
+The Fourier bound at fixed questions and cutoff is
+\[
+  2^{-m-\sigma}+\mu(X)(1+2^{1-\sigma})+2^{-\sigma},
+\]
+where $\mu(X)$ is the maximum conditional chance to meet the cutoff. It uses only the path laws above, the count $2^m$ of paths, the full first reply length $mL+A$ and $L=(m+1)D+A+2\sigma$ in the notation of \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04}. In particular the threshold need not be midway between the promises. Averaging the mode bound on near inputs gives $\E_P b$ plus the rounding error. Hence the parameters, before any preliminary rejection, satisfy
+\[
+  \text{near acceptance}\le \E_P b+\epsilon_m,\qquad
+  \max(\text{far rejection},\text{simulation error})
+       \le \E_Q(1-b)+\epsilon_m.
+\]\[
+       \epsilon_m=(m+10)\tau_m.
+\]
+The number of bits in a bin index is $O(m^2+1+\log\log(2k))$, so the communication statement follows from the explicit lengths in \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04}.
+
+Now enter this protocol with independent public probability $d_m$ in $[c+m^{-2},c+2m^{-2}]$, and reject without further interaction otherwise. Use a dyadic probability in this interval for sufficiently large $m$. The simulator makes the same choice. Set $u_m=s/d_m-2\epsilon_m$ and take the optimal upper-tail test for $R_m(u_m)$. Soundness is at most $s$. Far acceptance is at least $d_m(1-R_m(u_m)-\epsilon_m)$ and simulation error is at most $d_m(R_m(u_m)+\epsilon_m)$.
+
+\paragraph{Binomial estimates.}
+Write $u=s/c$. For any sequence $u_m=u+O(m^{-2})$ the split point $j$ has
+\[
+       j=mp+\sqrt{mp(1-p)}\,\Phi^{-1}(1-u)+O(1).
+\]
+Indeed the Berry--Esseen bound for Bernoulli sums is $O_p(m^{-1/2})$, the largest atom has this same order as an upper bound by Stirling's formula, and the Gaussian density is positive at the limiting quantile. At this and any boundedly displaced index the $P$-mass is $\Theta(m^{-1/2})$. The $Q$-mass is $\Theta(m^{-1/2}\exp(-mD(j/m\|q)))$. The ratio $Q_{j-1}/Q_j$ tends to $p(1-q)/(q(1-p))$ in $(0,1)$ and the successive ratios going left are no larger. Even if the split atom is fully accepted, the preceding atom is rejected. Hence $R_m(u_m)=\Theta(Q_j)$, giving the three-term expansion by Taylor's formula. In particular it is exponentially small and $d_m(1-R_m(u_m)-\epsilon_m)\ge c$ eventually.
+
+The absolute slope of $R_m$ between successive breakpoints is $Q_j/P_j$. Throughout the interval from $u$ to $u_m$ it is $O(\sqrt m\,R_m(u))$, since all split indices differ by a bounded amount. Thus $R_m(u_m)/R_m(u)\to1$. This proves the relative statement of Theorem~\ref{exp}.
+
+
+\paragraph{A uniform sharpening for strictly feasible errors.}
+We can also quantify how closely the two finite bounds agree. Let $c\ge c_0>0$, $0<s/c\le u_0<1$, and $R_m(s)<1-c$. Set $r=R_m(s)$. For sufficiently large $m$,
+\[
+  1\le \frac{\eta_m^*(c,s)}{cR_m(s/c)}
+  \le \exp\!\big(C_{p,q,c_0,u_0}\,m^2 r\big).
+\]
+Here the infimum permits arbitrarily high precision for each fixed $m$. The geometric bins, tags and hash lengths can implement any strictly feasible test to arbitrary accuracy. To see this, allow a preliminary probability $d$ of running a test of size $s/d$, as above. Its limiting honest acceptance is bounded below by $G(d)=d[1-R_m(s/d)]$, and its limiting simulation error is at most $dR_m(s/d)$. We have $G(c)<c<G(1)$. Continuity gives $d_*\in(c,1)$ with $G(d_*)=c$ approached by $d$ with $G(d)>c$ (use the left endpoint of the component containing 1). Slightly reduce the test size on these trials and then take sufficiently precise implementations. This yields
+\[
+ \eta_m^*(c,s)\le d_*R_m(s/d_*),\qquad d_*-c\le r.
+\]
+In fact $d_*-c=d_*R_m(s/d_*)\le R_m(s)$.
+
+For $0<u\le u_0$ and a split at $j$, we have $j\ge mp-O_{p,u_0}(\sqrt m)$, by the variance bound on the lower tail. Thus $P_i/P_j$ for $i\ge j$ is bounded by a constant, using monotonicity beyond the mode and Stirling's estimate within $O(\sqrt m)$ of it. Therefore $u/P_j=O(m)$. Also $j\ge1$ for large $m$ and $Q_j/R_m(u)\le Q_j/Q_{j-1}=O(m)$. These facts give
+\[
+                u\,|R'_m(u)|/R_m(u)=O(m^2)
+\]
+on each linear piece. Integrating in $\log u$ and using $\log(d_*/c)\le r/c_0$ proves the displayed ratio bound. For fixed $s,c$ the relative excess is exponentially small. This also holds uniformly for $s=\delta,\ c=1-\delta$ with $0<\delta\le\delta_0<1/2$ and $R_m(\delta)<\delta$. Indeed fix any cutoff fraction strictly between $p,q$. Both binomial errors are at most $\exp(-\kappa m)$ for some $\kappa>0$ and all large $m$. If $\delta$ is at least this quantity use that cutoff to bound $r$. Otherwise use $r<\delta$. This precision argument makes no assertion of a uniform polynomial cost arbitrarily close to finite feasibility.
+
+\section{Joint exponents}
+For clarity, a pair $(\alpha,\beta)$ with $\alpha>0,\ \beta\ge0$ is achievable if the larger $\delta_m$ of honest rejection and soundness error and the simulation error $\eta_m$ have lower limits of their negative logarithms divided by $m$ at least $\alpha,\beta$, respectively. Zero error has infinite exponent. No preliminary rejection is required in this regime.
+
+\begin{theorem}
+The achievable pairs in the stated range are exactly those for which some $t\in(p,q)$ satisfies
+\[
+    \alpha\le\min\{D(t\|p),D(t\|q)\},\qquad
+    \beta\le D(t\|q).
+\]
+\end{theorem}
+\begin{proof}
+Use the cutoff $\lceil mt\rceil$ in the preceding construction. The two binomial tails have exponents $D(t\|p)$ and $D(t\|q)$ by the Chernoff bounds and the matching single-atom lower estimates from Stirling's formula. Superexponentially small implementation errors do not change the achievable bounds.
+
+For the converse fix $0<\alpha'<\alpha$, with $\alpha'<D(q\|p)$. For large $m$ both $\delta_m$ and $\delta_m/(1-\delta_m)$ are at most $\exp(-m\alpha')$. Let $t'$ solve $D(t'\|p)=\alpha'$ in $(p,q)$. The upper-tail split index for size $\exp(-m\alpha')$ divided by $m$ tends to $t'$, by comparing tails at $t'\pm\varepsilon$. The preceding-atom and upper-tail estimates for the rejection probability give
+\[
+    \lim_{m\to\infty}-m^{-1}\log R_m(\exp(-m\alpha'))=D(t'\|q).
+\]
+The two finite inequalities give $\max(\alpha,\beta)\le D(t'\|q)$. In particular $\alpha$ cannot reach $D(q\|p)$, since the right hand side would tend to zero. Letting $\alpha'$ increase to $\alpha$ proves necessity.
+\end{proof}
+
+\paragraph{Exactly equal oracle counts.}
+For even $m$, condition the origin bits on having exactly $m/2$ ones. Each oracle is now called exactly $m/2$ times. The probability of this conditioning event is $\Theta(m^{-1/2})$. For any fixed near strategy its acceptance probability conditional on balance is bounded by its unconditioned acceptance divided by that probability. Strategies designed for the balanced experiment are legal in the unconditioned one. The same argument bounds honest failure and the coupling error for the simulator. Individual simulation stays exact by generating the balanced questions. Thus the joint exponents and the leading fixed-gap exponent survive this constraint. For the latter, take a cutoff fraction $p+m^{-1/4}$ so near acceptance tends to zero even with the polynomial loss. We do not claim the relative-error formula or its lower-order terms for this constrained version.
+
+\paragraph{Disjointness at the far endpoint.}
+When $e=1$ there is a one-round protocol with perfect honest acceptance, perfect simulation and central soundness $p^m$. Send $X$ to both parties, suppressing the origin bits. Merlin predicts the first oracle exactly on the support of the first distribution, and returns the prediction vector. Nimue sends a constant. Accept only if all origins are correct. On far inputs the vector is exactly the origin string almost surely. Each honest prover can simulate its local data. On near inputs even a joint guess succeeds with probability at most $p^m$ by the mode calculation. With honest acceptance at least $c$ every protocol has soundness error at least $cp^m$, by the paired family and its all-success event under the near law. Public thinning attains this lower bound up to arbitrary coin precision. Thus the infimum of the larger of the two testing errors is $p^m/(1+p^m)$, with zero simulation error.
+
+\paragraph{Scope of the converse.}
+The score argument uses an upper bound on actual simulator calls and the complete verifier view. It compares the same honest strategy on the far and near experiments. It neither assumes that prover responses are independent of the latent signs nor conditions the simulator on information unavailable to it. In particular this result does not resolve the one-round nonsignalling threshold with both hidden positions and extra draws. The appended finite checker uses integer likelihoods and a rational interpolation at the boundary atom. It supplies checks of the proof identities rather than a proof of the general statement.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}.
+\end{thebibliography}
+\end{document}
+% TN "use strict";
+% TN const ok=(x)=>{if(!x)throw Error("identity")};
+% TN function bin(m,u,d){
+% TN  let a=[1n];for(let i=0;i<m;i++)a=add(a,u,d);return a
+% TN }
+% TN const add=(a,u,d)=>Array.from({length:a.length+1},(_,i)=>(a[i]||0n)*(d-u)+(a[i-1]||0n)*u);
+% TN let cuts=0,records=0,events=0;
+% TN for(let m=1;m<=12;m++)for(let v=6n;v<=9n;v++){
+% TN  let Q=bin(m,v,10n),M=10n**BigInt(m);
+% TN  for(let j=0;j<=m;j++)for(let k=0;k<=m-j;k++){
+% TN    let R=bin(m-j-k,v,10n);
+% TN    for(let l=0;l<j;l++)R=add(R,10n-v,10n);
+% TN    for(let l=0;l<k;l++)R=add(R,5n,10n);
+% TN    let acc=0n;for(let i=0;i<=m;i++){acc+=R[i]-Q[i];ok(acc>=0n)}
+% TN    ok(acc===0n);records++
+% TN  }
+% TN  for(let w=5n;w<v;w++){
+% TN    let P=bin(m,w,10n);
+% TN    for(let j=0;j<=m;j++){
+% TN      let beta=0n,alpha=0n,dual=0n;
+% TN      for(let i=0;i<=m;i++){
+% TN        beta+=Q[i]*BigInt(i<j?7:i===j?4:0);
+% TN        alpha+=P[i]*BigInt(i>j?7:i===j?3:0);
+% TN        let u=Q[i]*P[j],z=P[i]*Q[j];
+% TN        dual+=u<z?u:z;
+% TN      }
+% TN      ok(beta*P[j]===7n*dual-alpha*Q[j]);cuts++
+% TN    }
+% TN    if(m<=9)for(let mask=0;mask<2**(m+1);mask++){
+% TN      let c=0n,s=0n;
+% TN      for(let i=0;i<=m;i++)if(mask>>i&1){c+=Q[i];s+=P[i]}
+% TN      let tq=0n,ap=0n,aq=0n;
+% TN      for(let j=0;j<=m;j++){
+% TN        tq+=Q[j];if(mask>>j&1){aq+=Q[j];ap+=P[j]}
+% TN        let D=P[j]*tq+Q[j]*(M-P.slice(0,j+1).reduce((a,b)=>a+b,0n));
+% TN        let left=c*D-M*s*Q[j],right=c*D-M*(P[j]*aq+Q[j]*(s-ap));
+% TN        ok(left<=right);events++
+% TN      }
+% TN    }
+% TN  }
+% TN }
+% TN console.log(JSON.stringify({cuts,records,events}));

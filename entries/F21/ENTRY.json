@@ -1,0 +1,91 @@
+{
+  "id": "F21",
+  "title": "Additional communication in one-round farness verification",
+  "field": "Distribution testing, zero knowledge and communication",
+  "classification": "Bounds",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "First choose a nondecreasing binomial test and a draw count $m$ with slack for the target errors. For this fixed $m$ as $k$ grows, the one-round protocol sends two copies of the sample addresses using $2m\\lceil\\log_2 k\\rceil$ bits. Its remaining communication is bounded by $(1+\\log\\log(4k))^{O(m)}$.",
+  "status": "General distributions and an honest verifier. The overhead excludes the sample names. Its degree depends on $m$. The two-stage construction achieves a smaller overhead under a different round constraint. Individual simulation is for a specified role. A common simulator is given the role explicitly.",
+  "focus": "The address traffic is counted twice. Approximate uniform sampling on each original Hamming layer by dyadic probabilities. Use enough precision to keep the total error in each group within its budget. The verifier transcript includes the private randomness.",
+  "start_page": 3,
+  "start_heading": "Hiding a comparison tree in one round of distribution verification",
+  "primary": "papers/hidden-tree/main.pdf",
+  "reading_copy": "F21.pdf",
+  "pages": 10,
+  "papers": [
+    {
+      "path": "papers/hidden-tree/main.pdf",
+      "title": "Hiding a comparison tree in one round of distribution verification",
+      "start": 3,
+      "end": 10,
+      "document": "hidden-tree"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/hidden-tree/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/2611.26951v1#page=22",
+    "https://doi.org/10.1137/S0097539791195877",
+    "https://arxiv.org/abs/2612.15483v1",
+    "https://arxiv.org/abs/2611.26951v1",
+    "https://doi.org/10.1145/195058.195408"
+  ],
+  "associated_identifiers": [],
+  "source_sha256": "c9139b0fb04d751b5a17e2d6de4be42b213d9b548872e2e900e69bedaeceb2e3",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-F21",
+  "scope": "General distributions and an honest verifier. The overhead excludes the sample names. Its degree depends on $m$. The two-stage construction achieves a smaller overhead under a different round constraint. Individual simulation is for a specified role. A common simulator is given the role explicitly.",
+  "article_pages": 2,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "The verification setting is due to Canonne et al. We distinguish the communication model from noisy information processing and from private simultaneous messages, for which the relevant comparisons are Feige et al. and Ball et al. Private simultaneous messages originate with Feige, Kilian and Naor.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F01/papers/quantum-soundness/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F21/papers/hidden-tree/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "F21.pdf",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/hidden-tree/main.pdf",
+    "papers/hidden-tree/main.tex",
+    "proofs/scope.json",
+    "proofs/scope.py",
+    "reader.html",
+    "record.json",
+    "repro/receipts/tree/check.py.txt",
+    "repro/tree/check.py",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "The count test must leave room for the approximation error before fixing the draw count and increasing the alphabet. At one draw the available power gap is at most $(e-a)/2$.",
+  "checks": "CHECKS.json",
+  "read_sha256": "a50151f5660ec2f09b3bf39d7f4c438104792516fb898efc71670cdc8c08a5bc",
+  "article_source_sha256": "301c8ad55e0c55ffe1b8e1333d0ed8b96f59e7cedcec504cd456020eece80b87",
+  "article_pdf_sha256": "516e3098aeb4506d3096cef305cf188eac0cc02bddb6d343052c8dc6f5985a6a",
+  "build_report": "BUILD-REPORT.json"
+}

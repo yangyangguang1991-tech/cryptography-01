@@ -1,0 +1,389 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Exact Worst-Case Security of One-Bit Inner-Product Extraction with an Independent Biased Public Seed at One Bit of Conditional Min-Entropy Deficit},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{extraction-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 048}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pguess}{p_{\rm guess}}
+\newcommand{\Hmin}{H_{\min}}
+\newcommand{\Id}{I}
+\title{Exact Worst-Case Security of One-Bit Inner-Product Extraction with an Independent Biased Public Seed at One Bit of Conditional Min-Entropy Deficit}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+Let $X$ be an $n$-bit classical register, $E$ arbitrary finite-dimensional
+quantum side information, and $S$ an independent public nonzero $n$-bit seed
+with a fixed distribution $q$. Under $\Hmin(X\mid E)\ge n-1$, the exact
+largest trace distance of $S\cdot X$ from a uniform bit independent of $SE$
+is $\|q\|_2/2$. We prove the upper bound using a weighted Schatten inequality,
+matrix-valued Walsh--Parseval, and the pretty-good measurement. We attain
+it with an explicit anticommuting-Pauli construction. Optimizing over all
+seed distributions with a prescribed maximum point probability gives a
+closed formula. The statement is a completely solved, restricted extremal
+problem with a direct proof. Its methods have
+clear precedents in quantum leftover hashing and quantum random access
+codes; bibliographic novelty has not been established.
+\end{abstract}
+
+\section{Model and conventions}
+
+Fix an integer $n\ge2$. Put $M=2^n$ and $N=M-1$, and write
+$\mathcal S=\F_2^n\setminus\{0\}$. The scalar product $s\cdot x$ takes
+values in $\F_2$. A normalized classical--quantum state is written
+\[
+ \rho_{XE}=\sum_{x\in\F_2^n}|x\rangle\langle x|\otimes R_x,
+ \qquad R_x\succeq0,\qquad
+ \rho=\rho_E=\sum_xR_x,\qquad\Tr\rho=1.
+\]
+The operators $R_x$ include the probabilities of the classical outcomes;
+in particular, $\Tr R_x=\Pr[X=x]$. Throughout this paper,
+\[
+ \pguess(X\mid E)
+ =\max_{\{F_x\}}\sum_x\Tr(F_xR_x),\qquad
+ \Hmin(X\mid E)=-\log_2\pguess(X\mid E),
+\]
+where the maximum is over POVMs. This is the ordinary, unsmoothed
+conditional min-entropy of a normalized classical--quantum state.
+
+The seed has a fixed probability distribution $q=(q_s)_{s\in\mathcal S}$
+and is independent of the entire system $XE$:
+$\rho_{SXE}=\rho_S\otimes\rho_{XE}$. The seed is revealed to the
+adversary. We set $Z=S\cdot X$ and measure security by
+\begin{equation}\label{eq:security}
+ \varepsilon(\rho_{XE},q)
+ =\frac12\left\|\rho_{ZSE}-U_Z\otimes\rho_{SE}\right\|_1,
+ \qquad U_Z=\frac{\Id_2}{2}.
+\end{equation}
+Thus the ideal experiment preserves the actual seed distribution and the
+actual side-information marginal. The supremum below permits any finite
+dimension for $E$. It is not a bounded-memory result.
+
+For $s\in\F_2^n$, define the character and signed operator
+\[
+ \chi_s(x)=(-1)^{s\cdot x},\qquad D_s=\sum_x\chi_s(x)R_x.
+\]
+The two output blocks for a fixed seed are $(\rho+D_s)/2$ and
+$(\rho-D_s)/2$. Taking the trace norm of the classical direct sums gives
+\begin{equation}\label{eq:directsum}
+ \varepsilon(\rho_{XE},q)=\frac12\sum_{s\ne0}q_s\|D_s\|_1.
+\end{equation}
+
+\section{The exact fixed-seed-distribution formula}
+
+\begin{theorem}\label{thm:main}
+For every $n\ge2$ and every probability distribution $q$ on
+$\F_2^n\setminus\{0\}$,
+\begin{equation}\label{eq:main}
+ \max_{\rho_{XE}:\,\Hmin(X\mid E)\ge n-1}
+ \varepsilon(\rho_{XE},q)
+ =\frac12\|q\|_2
+ =\frac12\sqrt{\sum_{s\ne0}q_s^2}.
+\end{equation}
+The maximum is attained with uniform $X$ and
+$\Hmin(X\mid E)=n-1$. A sufficient side-information dimension is
+$d=2^{2^{n-1}-1}$.
+\end{theorem}
+
+\subsection{Upper bound}
+
+All inverse powers of $\rho$ in this proof are taken on $\supp\rho$.
+Every $R_x$ is supported there, so this restriction changes none of the
+states or distances. Define
+\[
+ A_x=\rho^{-1/4}R_x\rho^{-1/4},\qquad
+ B_s=\sum_x\chi_s(x)A_x.
+\]
+Since $D_s=\rho^{1/4}B_s\rho^{1/4}$, Schatten H\"older with exponents
+$4,2,4$ yields
+\begin{equation}\label{eq:holder}
+ \|D_s\|_1\le\|\rho^{1/4}\|_4^2\|B_s\|_2
+ =\|B_s\|_2.
+\end{equation}
+Here $\|\rho^{1/4}\|_4^4=\Tr\rho=1$, and $B_s$ is Hermitian.
+Character orthogonality, namely
+$\sum_s\chi_s(x)\chi_s(y)=M\,\mathbf1_{x=y}$, gives
+\begin{equation}\label{eq:parseval}
+ \sum_{s\in\F_2^n}\Tr B_s^2=M\sum_x\Tr A_x^2.
+\end{equation}
+The operators
+\[
+ F_x=\rho^{-1/2}R_x\rho^{-1/2}
+\]
+form a POVM on $\supp\rho$. Its success probability is
+\begin{align}
+ p_{\rm pgm}(X\mid E)
+ &=\sum_x\Tr(\rho^{-1/2}R_x\rho^{-1/2}R_x)\nonumber\\
+ &=\sum_x\Tr A_x^2
+ \le\pguess(X\mid E)\le\frac2M.\label{eq:pgm}
+\end{align}
+No assertion of optimality of this measurement is needed for the upper
+bound. Also $B_0=\rho^{1/2}$, so $\Tr B_0^2=1$. Combining
+\eqref{eq:holder}--\eqref{eq:pgm} therefore gives
+\begin{equation}\label{eq:biasbudget}
+ \sum_{s\ne0}\|D_s\|_1^2
+ \le\sum_{s\ne0}\Tr B_s^2
+ =M p_{\rm pgm}(X\mid E)-1\le1.
+\end{equation}
+Finally, \eqref{eq:directsum} and Cauchy--Schwarz imply
+\[
+ \varepsilon(\rho_{XE},q)
+ \le\frac12\sqrt{\sum_{s\ne0}q_s^2}
+               \sqrt{\sum_{s\ne0}\|D_s\|_1^2}
+ \le\frac12\|q\|_2.
+\]
+
+\subsection{An explicit attaining construction}
+
+Let $r=(N-1)/2=2^{n-1}-1$ and $d=2^r$. On $r$ qubits take
+$N=2r+1$ anticommuting Hermitian Pauli strings. One explicit list is
+\begin{align*}
+ \Gamma_{2j-1}&=\sigma_z^{\otimes(j-1)}\otimes\sigma_x
+                     \otimes\Id^{\otimes(r-j)}, &&1\le j\le r,\\
+ \Gamma_{2j}&=\sigma_z^{\otimes(j-1)}\otimes\sigma_y
+                     \otimes\Id^{\otimes(r-j)}, &&1\le j\le r,\\
+ \Gamma_{2r+1}&=\sigma_z^{\otimes r}.
+\end{align*}
+Fix any bijection between this list and $\mathcal S$ and use the index
+$s\in\mathcal S$ from now on. These matrices satisfy
+\begin{equation}\label{eq:clifford}
+ \Tr\Gamma_s=0,\qquad \Gamma_s^2=\Id_d,\qquad
+ \Gamma_s\Gamma_t+\Gamma_t\Gamma_s=0\quad(s\ne t).
+\end{equation}
+Let $v_s=q_s/\|q\|_2$, so $v_s\ge0$ and $\sum_sv_s^2=1$. For every
+$x\in\F_2^n$, set
+\begin{equation}\label{eq:states}
+ G_x=\sum_{s\ne0}v_s\chi_s(x)\Gamma_s,
+ \qquad \tau_x=\frac{\Id_d+G_x}{d},
+ \qquad R_x=\frac{\tau_x}{M}.
+\end{equation}
+By \eqref{eq:clifford}, $G_x$ is Hermitian, $G_x^2=\Id_d$, and
+$\Tr G_x=0$. Thus $\tau_x$ is a normalized positive semidefinite
+matrix, with $d/2$ eigenvalues equal to $2/d$ and $d/2$ equal to zero.
+In particular,
+\begin{equation}\label{eq:statefacts}
+ \tau_x\preceq\frac2d\Id_d,
+ \qquad \Tr\tau_x^2=\frac2d,
+ \qquad \frac1M\sum_x\tau_x=\frac{\Id_d}{d}.
+\end{equation}
+The last identity follows because every nonzero character averages to zero.
+This is a cq state with uniform $X$.
+
+For any POVM $\{F_x\}$, \eqref{eq:statefacts} implies
+\[
+ \frac1M\sum_x\Tr(F_x\tau_x)
+ \le\frac{2}{Md}\Tr\sum_xF_x=\frac2M.
+\]
+Conversely, $F_x=(d/M)\tau_x$ is a POVM by
+\eqref{eq:statefacts}, and its success probability is
+\[
+ \frac1M\sum_x\Tr\left(\frac dM\tau_x^2\right)=\frac2M.
+\]
+Consequently $\pguess(X\mid E)=2/M$ and
+$\Hmin(X\mid E)=n-1$ exactly. Character orthogonality gives, for every
+nonzero $s$,
+\[
+ D_s=\frac1M\sum_x\chi_s(x)\tau_x
+     =\frac{v_s}{d}\Gamma_s,
+ \qquad \|D_s\|_1=v_s.
+\]
+Equation \eqref{eq:directsum} now yields
+\[
+ \varepsilon(\rho_{XE},q)
+ =\frac12\sum_sq_sv_s=\frac12\|q\|_2.
+\]
+This proves attainment and completes the proof of Theorem~\ref{thm:main}.
+\hfill$\square$
+
+\section{Optimizing over a seed min-entropy constraint}
+
+\begin{lemma}\label{lem:cap}
+Let $N\ge1$ and $1/N\le c\le1$. Among probability vectors with $N$
+coordinates satisfying $q_s\le c$, the largest squared Euclidean norm is
+\[
+ mc^2+t^2,\qquad m=\lfloor1/c\rfloor,\qquad t=1-mc.
+\]
+It is attained by $m$ coordinates equal to $c$, one coordinate equal to
+$t$ if $t>0$, and all remaining coordinates zero.
+\end{lemma}
+
+\begin{proof}
+The feasible set is a nonempty compact polytope. If two coordinates are
+strictly between $0$ and $c$, a sufficiently small probability transfer
+between them in either direction stays feasible. Hence an extreme point
+has at most one coordinate strictly between $0$ and $c$. A continuous
+convex function on this polytope has a maximizer at an extreme point:
+write any maximizer as a convex combination of extreme points and use
+convexity to select an extreme point with at least that value. Applying
+this fact to $\sum_s q_s^2$, all but possibly one positive coordinate of
+an extreme maximizer equal $c$. Normalization then forces the stated
+form. If $t>0$, $m<N$ follows from $c\ge1/N$, so the form is feasible.
+If $1/c$ is an integer, $t=0$ and the extra coordinate is omitted.
+\end{proof}
+
+\begin{corollary}\label{cor:seedcap}
+Under the model of Theorem~\ref{thm:main}, additionally impose
+$\Hmin(S)\ge h$, equivalently $\max_s q_s\le c=2^{-h}$. For
+$0\le h\le\log_2(2^n-1)$, the exact worst-case security distance is
+\begin{equation}\label{eq:cap}
+ \max_{\substack{\Hmin(X\mid E)\ge n-1\\\max_s q_s\le c}}
+ \varepsilon(\rho_{XE},q)
+ =\frac12\sqrt{mc^2+(1-mc)^2},
+ \qquad m=\lfloor1/c\rfloor.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:main} reduces the optimization exactly to
+$\tfrac12\max_q\|q\|_2$. Lemma~\ref{lem:cap} gives both its upper
+bound and an attaining distribution. Apply the construction
+\eqref{eq:states} to that distribution to attain the joint maximum.
+\end{proof}
+
+The stated range is the full feasible range when $h\ge0$: an $N$-point
+seed cannot have min-entropy greater than $\log_2 N$. Both endpoints of
+\eqref{eq:cap} are included. At $c=1/N$, $m=N$ and the seed is uniform;
+at $c=1$, $m=1$ and a deterministic seed gives distance $1/2$.
+
+\begin{corollary}\label{cor:uniform}
+For a uniform independent public nonzero seed,
+\[
+ \max_{\Hmin(X\mid E)\ge n-1}\varepsilon
+ =\frac1{2\sqrt{2^n-1}}.
+\]
+For $n=3$ this equals $\sqrt7/14\simeq0.1889822365$ and is attained
+with three qubits of side information.
+\end{corollary}
+
+For that $n=3$ example, an explicit list of the seven matrices is
+\[
+ \sigma_x\Id\Id,\quad \sigma_y\Id\Id,\quad
+ \sigma_z\sigma_x\Id,\quad \sigma_z\sigma_y\Id,\quad
+ \sigma_z\sigma_z\sigma_x,\quad
+ \sigma_z\sigma_z\sigma_y,\quad
+ \sigma_z\sigma_z\sigma_z,
+\]
+where juxtaposition denotes tensor product. With any assignment to the
+seven nonzero seeds, the normalized conditional states are
+\[
+ \tau_x=\frac18\left(\Id_8+
+ \frac1{\sqrt7}\sum_{s\ne0}(-1)^{s\cdot x}\Gamma_s\right).
+\]
+They have four eigenvalues $1/4$ and four zero eigenvalues.
+
+\section{Scope, limitations, and prior methods}
+
+The result concerns one output bit, nonzero binary inner-product seeds,
+an independent public seed, and the exact entropy threshold
+$\Hmin(X\mid E)\ge n-1$. The adversary's side-information dimension is
+unrestricted; the explicit attaining construction uses
+$2^{n-1}-1$ qubits. No claim of dimension optimality or practical
+efficiency is made. The proof does not settle other entropy thresholds,
+multi-bit output, correlated or adaptive seeds, or general quantum key
+distribution security. It uses unsmoothed entropy and normalized states;
+no smoothing or abort convention is implicit.
+
+The upper-bound techniques belong to the established quantum leftover
+hashing framework, whose treatment of quantum side information is developed
+in~\cite{TSSR}. Nonuniform seeds and min-entropy-based seed guarantees have
+also been studied systematically~\cite{HT}. The anticommuting-observable
+construction has a direct precedent in quantum random access codes:
+Section~4.1 of~\cite{CKKS} constructs observables obeying the same
+anticommutation relations and uses normalized signed sums whose squares
+are the identity. Here that standard construction is weighted and
+restricted to the character strings $(\chi_s(x))_{s\ne0}$.
+The related hyperbit viewpoint is developed in~\cite{PW}.
+
+Accordingly, this paper records an independently derived exact parameter
+family with a self-contained proof, not a claim that its statement or
+proof is new to the literature. The cited searches establish relevant
+precedents, not the absence of an identical earlier theorem. In
+particular, mathematical completeness for this restricted problem must
+not be confused with resolution of a broad open problem in cryptography.
+
+\paragraph{Relation to prior work.} Doerner and Roy study an oblivious bit-fixing model with biased seeds. Bach, Moreno Babuglia and Brask analyze bad-seed probabilities. These criteria differ from the fixed-law mean trace distance~\cite{extlit1,extlit2}.
+
+\begin{thebibliography}{9}
+
+\bibitem{TSSR}
+M.~Tomamichel, C.~Schaffner, A.~Smith, and R.~Renner,
+``Leftover Hashing Against Quantum Side Information,''
+\emph{IEEE Transactions on Information Theory} 57(8), 5524--5535 (2011).
+\url{https://arxiv.org/abs/1002.2436}.
+\href{https://doi.org/10.1109/TIT.2011.2158473}{doi:10.1109/TIT.2011.2158473}.
+
+\bibitem{HT}
+M.~Hayashi and T.~Tsurumaru,
+``More Efficient Privacy Amplification with Less Random Seeds via Dual
+Universal Hash Function,''
+\emph{IEEE Transactions on Information Theory} 62(4), 2213--2232 (2016).
+\url{https://arxiv.org/abs/1311.5322}.
+\href{https://doi.org/10.1109/TIT.2016.2526018}{doi:10.1109/TIT.2016.2526018}.
+
+\bibitem{CKKS}
+A.~Chailloux, I.~Kerenidis, S.~Kundu, and J.~Sikora,
+``Optimal bounds for parity-oblivious random access codes,''
+\emph{New Journal of Physics} 18, 045003 (2016).
+\url{https://arxiv.org/abs/1404.5153}.
+\href{https://doi.org/10.1088/1367-2630/18/4/045003}{doi:10.1088/1367-2630/18/4/045003}.
+
+\bibitem{PW}
+M.~Pawlowski and A.~Winter,
+``From qubits to hyperbits,''
+\emph{Physical Review A} 85, 022331 (2012).
+\href{https://doi.org/10.1103/PhysRevA.85.022331}{doi:10.1103/PhysRevA.85.022331}.
+
+\bibitem{extlit1} Jack Doerner, Lawrence Roy. \emph{Tighter Bounds for the Oblivious Bit-Fixing Inner Product Extractor on Biased Seeds}. \href{https://doi.org/10.4230/LIPIcs.ITC.2026.1}{ITC 2026, LIPIcs 385, 1:1--1:23}.
+\bibitem{extlit2} Asker Friis Bach, Isabel Moreno Babuglia, Jonatan Bohr Brask. \emph{On the Failure Probability of Quantum Leftover Hashing with Bad Seeds}. \href{https://arxiv.org/abs/2611.03484v1}{arXiv:2611.03484v1 (2026)}.
+\end{thebibliography}
+\end{document}

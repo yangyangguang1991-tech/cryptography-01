@@ -1,0 +1,47 @@
+{
+  "id": "Q27",
+  "title": "Design measurements and balanced bits",
+  "topic": "Quantum guessing, encryption and moment bounds",
+  "category": "Construction",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "finite-design"
+  ],
+  "check_suites": [
+    "example"
+  ],
+  "commands": [
+    {
+      "suite": "example",
+      "argv": [
+        "q27.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/example/q27.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. Towards Unconditional Uncloneable Encryption. Quantum 10, 2157 (2026)",
+      "url": "https://doi.org/10.22331/q-2026-07-08-2157"
+    },
+    {
+      "title": "A. J. Scott. Tight informationally complete quantum measurements. arXiv:quant-ph/0604049",
+      "url": "https://arxiv.org/abs/quant-ph/0604049"
+    },
+    {
+      "title": "Botteron et al., Quantum 10, 2157, page 12",
+      "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    }
+  ],
+  "scope": "This is a finite weighted construction for a single prescribed bit. It does not establish existence of symmetric informationally complete measurements in general dimensions.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "Illustration of a proof step",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-Q27",
+  "collection_id": "CRY-01",
+  "statement": "Given a fair sign conditional on each key, suppose both receivers obtain only the classical outcome of a weighted rank-one projective two-design measured before disclosure. Then the joint guessing value for balanced reflection bits is at most $1/2+1/(2\\sqrt{d+1})$. For one balanced bit a finite weighted measurement attains equality in every even dimension.",
+  "relation_to_prior_work": "The guessing objective follows Botteron et al. We apply the weighted projective two-design identity discussed by Scott. Our measurement precedes the key, and the equality statement concerns one balanced bit."
+}

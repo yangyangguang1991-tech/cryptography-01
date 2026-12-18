@@ -1,0 +1,368 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={A uniform obstruction to smooth dual witnesses for the four-letter source at all blocklengths},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{smooth-witnesses-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 152}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\var}{\operatorname{Var}}
+\title{A uniform obstruction to smooth dual witnesses for the four-letter source at all blocklengths}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We examine smooth dual witnesses for erasure in tensor powers of the four-letter source. A perturbation that preserves the required conditional product structure yields a quantitative descent estimate and an obstruction uniform in the blocklength.
+\end{abstract}
+
+\section*{Relation to prior work}
+Renner and Wolf proposed the four-letter distribution. Khesin, Tung and Vedula developed the binarization questions for this source in Section 7. The hypotheses on the local rules and on the processing of the side information are specified here for each result~\cite{prior1,prior2}.
+
+\section*{Setting and notation}
+\noindent
+We consider \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{Khesin, Tung and Vedula, Conjecture 7.1}.
+Write $x=8a$. Entries list unnormalised masses together with Eve's label in parentheses or brackets.
+\[
+\begin{array}{c|cccc}
+ X\backslash Y&0&1&2&3\\\hline
+ 0&1(0)&1(1)&x[02]&x[03]\\
+ 1&1(1)&1(0)&x[12]&x[13]\\
+ 2&x[20]&x[21]&2(0)&0\\
+ 3&x[30]&x[31]&0&2(1)
+\end{array}
+\]
+For any $n\ge1$, $(X,Y,Z)$ now denote entire words of $n$ independent copies. The rules $f(X),g(Y)\in[0,1]$ are the respective probabilities of one, using independent local coins. Eve can apply a joint stochastic channel to $Z$ chosen separately for each pair. For $w,T\in C^2[0,1]$ with $w>0$, $T'>0$, $T(0)=0$, $T(1)=1$, define the dual score
+\[
+ \mathcal D=\E_Z\min_{0\le t\le1}
+       w(t)\E[(f-t)(g-T(t))\mid Z].
+\]
+A positive score excludes erasure. Indeed, for any output rendering the two bits independent, using $t$ equal to the conditional mean of $f$ on that output has expected score zero. One may randomise the choice of $t$ given $Z$ to upper-bound the minimum.
+
+The \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K05/papers/polynomial-dual/main.pdf}{CRY-01-K05} companion article \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K05/papers/polynomial-dual/main.pdf}{\emph{A monotone polynomial dual for two stochastic bits and an asymmetric obstruction for the four-letter source}} proves the converse for positive unconditional covariance. It suffices to allow rational polynomials satisfying the same conditions. Negative covariance can be handled by complementing Bob's bit, and zero covariance needs no observation. The upper bounds proved here do not depend on that converse.
+
+\begin{thm}\label{main}
+Normalise $w$ so that $\max w=1$ and let
+\[
+ L=\max\left\{1/\min w,\ 1/\min T',\
+ \|w'\|_\infty,\ \|w''\|_\infty,\ \|T'\|_\infty,\ \|T''\|_\infty\right\}.
+\]
+At every $x\ge1+512L^{14}$ and every $n\ge1$, all stochastic rules satisfy $\mathcal D\le0$. The estimate is strict if at least one rule distinguishes letters $0$ and $1$ at some position with the remaining letters fixed.
+\end{thm}
+
+Thus no fixed smooth dual works at arbitrarily high noise, even with arbitrary growing blocklengths and varying rules. This quantifier order leaves open whether arbitrarily ill-conditioned tests can succeed. The proof uses the correlation between the two light letters at active positions and the information about the same contrast available at inactive positions. A quadratic estimate on a matrix indexed by pairs of subsets keeps the constants independent of $n$.
+
+\section*{Conditional product structure}
+For $x>1$ set
+\[
+ r=\frac{2}{1+x},\qquad q=\frac{1-r}{2},\qquad
+ \rho=\frac{r}{4q}=\frac{1}{x-1}.
+\]
+Independently mark a coordinate active if its label is shared (in parentheses), and with probability $1/x$ if it is private (in brackets). The record $R$ contains the active set $A$, the active signs $h_i$ and the class orientations of inactive positions. On an active coordinate use sign $+1$ for label zero, $-1$ for label one, and the sign of the heavy letter ($+1$ for 2 and $-1$ for 3) on a private cell. Each active sign has probability $r/2$ before conditioning. At each inactive position either Alice is light (set $I$) or Bob is light (set $J$), each with probability $q$. Here light means letter 0 or 1 and heavy means letter 2 or 3.
+
+Conditional on $R$, positions are independent. For an inactive coordinate the two letters are independent and uniform in their respective classes. For an active sign $h$ the joint probability matrix, by summing the displayed source masses, is
+\[
+ m_h m_h^{\mathsf T}+\frac h4\,\ell\ell^{\mathsf T},\qquad
+ m_h=(1,1,1+h,1-h)^{\mathsf T}/4,\qquad
+ \ell=(1,-1,0,0)^{\mathsf T}/2 .
+\]
+Write $m_i^X,m_i^Y$ for the two conditional marginals at $i$. For any subset $U\subseteq[n]$ put
+\[
+ F_U=\sum_{u\in\{0,1,2,3\}^n} f(u)
+        \prod_{i\in U}\ell(u_i)\prod_{i\notin U}m_i^X(u_i)
+\]
+and define $G_U$ similarly with $g,m^Y$. In particular $a=F_\varnothing$ and $b=G_\varnothing$ are the two conditional means given $R$. In these formulas $a$ is a conditional mean, unrelated to the parameter used in the source paper. Crucially $F_U,G_U$ are independent of $R$ on $U$. With $h_S=\prod_{i\in S}h_i$ the conditional covariance is
+\[
+ D_R=\cov(f,g\mid R)=
+       \sum_{\varnothing\ne S\subseteq A}4^{-|S|}h_S F_S G_S.
+\]
+Hence $\E D_R=0$ by averaging the signs on $S$.
+
+Define two nonnegative quantities measuring the observable light contrasts,
+\[
+ E_f=\sum_{U\ne\varnothing}q^{|U|}\E F_U^2,\qquad
+ E_g=\sum_{U\ne\varnothing}q^{|U|}\E G_U^2,\qquad E=E_f+E_g.
+\]
+For $\rho\le1$, the covariance expansion gives
+\begin{equation}\label{baseline}
+ \E|D_R|\le\sum_{S\ne\varnothing}(r/4)^{|S|}\E|F_SG_S|
+                         \le \rho E/2.
+\end{equation}
+If $E_f=0$, every nonempty $F_U$ vanishes identically because all masks and signs have positive probability. The available marginals span the three-dimensional space of vectors constant on the two light entries, and adjoining $\ell$ spans the whole letter space. Tensoring this basis shows that $f$ is unchanged by all single-coordinate light swaps. Conversely such an $f$ has $E_f=0$. The same holds for $g$.
+
+\section*{A perturbation and the interaction estimate}
+At inactive positions Eve's original label reveals the light sign $\sigma_i$, equal to one for letter zero and minus one for letter one. Given $R$ these are independent fair signs. Put $\sigma_V=\prod_{i\in V}\sigma_i$ and define
+\[
+ u=\sum_{\varnothing\ne V\subseteq I}\sigma_V F_V,\qquad
+ v=\sum_{\varnothing\ne V\subseteq J}\sigma_V G_V,\qquad
+ \Delta=u+v .
+\]
+These are available from $Z,R$. Conditional on $R$ and these inactive signs, the two means are $a+u,b+v$, by expanding each light point mass as the uniform light law plus $\sigma_i\ell$. In particular $0\le a+u,b+v\le1$. Write
+\[
+ U_f=\sum_{\varnothing\ne V\subseteq I}F_V^2,\qquad
+ U_g=\sum_{\varnothing\ne V\subseteq J}G_V^2 .
+\]
+Then $\E[\Delta\mid R]=0$, $\E[\Delta^2\mid R]=U_f+U_g$,
+$\E[\Delta f\mid R]=U_f$, $\E[\Delta g\mid R]=U_g$ and $\E U_f=E_f,\ \E U_g=E_g$.
+Expanding the same product matrices once more gives
+\[
+ \E[\Delta fg\mid R]=bU_f+aU_g+B_f+B_g,\qquad
+ B_f=\sum_{\substack{\varnothing\ne V\subseteq I\\
+                  \varnothing\ne S\subseteq A}}
+ F_V\,4^{-|S|}h_S F_{V\cup S}G_S ,
+\]
+where $B_g$ exchanges $(f,I)$ with $(g,J)$. For example, multiplying by $\sigma_V$ forces exactly $V$ of Alice's inactive light marginals to be replaced by $\ell$, and none of Bob's. The empty active selection contributes $bF_V^2$.
+
+\begin{lem}\label{interaction}
+For $\rho\le1$ one has
+\[
+ \E(|B_f|+|B_g|)\le\sqrt{\rho/2}\ E.
+\]
+\end{lem}
+\begin{proof}
+Under the product law of Alice's marginal given $R$, take the function equal to the light sign on the light letters and zero elsewhere, divided by the square root of the light probability when positive. Each such function has mean zero and unit norm. Their products on distinct subsets of $I\cup A$ are orthonormal. Bessel's inequality gives
+\[
+ \sum_{V\subseteq I,\ S\subseteq A}2^{-|S|} F_{V\cup S}^2
+                      \le\E[f^2\mid R]\le1 .
+\]
+Put $J_g=\sum_{\varnothing\ne S\subseteq A}(q/r)^{|S|}G_S^2$, so $\E J_g=E_g$. In $B_f$ use the two vectors with entries $F_V$ and $(q/r)^{|S|/2}G_S$. The intervening matrix has entries $h_S4^{-|S|}(r/q)^{|S|/2}F_{V\cup S}$. Its squared Hilbert--Schmidt norm is bounded by
+\[
+ \sum_{V,S} (\rho/2)^{|S|}2^{-|S|}F_{V\cup S}^2\le \rho/2 ,
+\]
+where both indexing sets exclude the empty subset. No multiplicity is lost because $I,A$ are disjoint. Consequently $|B_f|\le\sqrt{\rho/2}\sqrt{U_f J_g}$. Average and apply Cauchy--Schwarz. Adding the exchanged estimate gives the result.
+\end{proof}
+
+\section*{A quantitative descent for the dual score}
+Write
+\[
+ m=\min T',\quad M=\max T',\quad w_0=\min w,\quad
+ \kappa=\frac{w_0m}{4M},\quad c=\frac{w_0\kappa m}{M}.
+\]
+In particular $m\le 1\le M$. For each $R$ choose $t=t_R$ minimising
+$\phi(t)=w(t)(a-t)(b-T(t))$. If $a=T^{-1}(b)$ take this common value. Otherwise $t$ lies strictly between $a$ and $s=T^{-1}(b)$ because the product is negative precisely in the open interval. Comparison with the midpoint gives
+\[
+ M|a-t|\,|s-t|\ge-\phi(t)\ge w_0m |a-s|^2/4.
+\]
+Thus both distances are at least $\kappa|a-s|$. In all cases
+\[
+ t\ge\frac{\kappa}{2M}(a+b),\qquad
+ 1-t\ge\frac{\kappa}{2M}(2-a-b),
+\]
+since $s\ge b/M$ and $1-s\ge(1-b)/M$.
+
+Define
+\[
+ d_f=w(t)T'(t)-w'(t)(b-T(t)),\qquad
+ d_g=w(t)-w'(t)(a-t).
+\]
+If $a\ne s$, stationarity gives
+\[
+ d_f=-w(t)\frac{b-T(t)}{a-t},\qquad
+ d_g=-w(t)T'(t)\frac{a-t}{b-T(t)} .
+\]
+Both are at least $c$ by the two distance bounds. The same conclusion follows immediately from the definitions if $a=s$.
+
+Let $Q(t)=w(t)(f-t)(g-T(t))$, a random variable prior to conditioning on Eve. At the chosen $t=t_R$ the preceding identities give
+\begin{align*}
+ \E[Q(t)\mid R]&=\phi(t)+w(t)D_R,\\
+ \E[-\Delta Q'(t)\mid R]&=d_fU_f+d_gU_g-w'(t)(B_f+B_g).
+\end{align*}
+Since $\phi\le0$ and $\E D_R=0$, subtracting $(1+w_0)/2$ from the weight on $D_R$ and using \eqref{baseline} gives $\E Q(t)\le(1-w_0)\rho E/4$. Lemma~\ref{interaction} controls the final two terms in the second formula after averaging. Set
+\[
+ B=\|w''\|_\infty+2(1+M)\|w'\|_\infty+2M+\|T''\|_\infty .
+\]
+For any $0\le\epsilon\le\kappa/(2M)$, $t+\epsilon\Delta$ is feasible using the bounds on $t$ and on $a+u,b+v$. This choice uses only $Z$ and Eve's private coins. Since $|Q''|\le B$, Taylor's theorem gives
+\begin{equation}\label{estimate}
+ \mathcal D\le \E Q(t+\epsilon\Delta)
+ \le \left[\frac{(1-w_0)\rho}{4}
+ -\epsilon\left(c-\|w'\|_\infty\sqrt{\rho/2}\right)
+ +\frac{B\epsilon^2}{2}\right] E.
+\end{equation}
+The estimate applies to all $x\ge2$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+We have $\kappa\ge1/(4L^3)$, $c\ge1/(4L^6)$ and $B\le8L^2$. Choose the step size by setting
+\[\epsilon=\min(\kappa/(2M),c/(2B))\ge1/(64L^8).\]
+When $\rho\le1/(512L^{14})$, the term $\|w'\|_\infty\sqrt{\rho/2}$ is at most $c/2$. Thus the bracket in \eqref{estimate} is at most
+$\rho/4-\epsilon c/4\le-1/(2048L^{14})$. This proves both claims.
+\end{proof}
+
+\section*{Consequences and scope}
+For the straight line $T(t)=t$, $w=1$, one can sharpen the estimate. For arbitrary $x\ge1$, let $P_Z=\E[f+g\mid Z]$. The optimal trial point is $P_Z/2$. Evaluating first at $(a+b)/2$ and completing the square gives
+\[
+ \mathcal D=-\tfrac14\E(a-b)^2-\tfrac14\E\var(P_Z\mid R).
+\]
+There is a direct lower bound $\E\var(P_Z\mid R)\ge 2x\,\E |D_R|$.
+
+To check it, for each nonempty $U$ multiply the signs of the private cells on $U$ where Alice is light, using zero if any coordinate of $U$ fails this condition. Denote this product by $\zeta_U^X$, and similarly form $\zeta_U^Y$. Conditional on $R$, these are orthogonal for different choices of $U$ or side and have zero mean. At an active position the indicated private event has conditional probability $1/4$ and the light sign is fair on that event. At an inactive position the probability is either one or zero. Write $p_U^X=\E[(\zeta_U^X)^2\mid R]$. Then
+$\E[\zeta_U^X P_Z\mid R]=p_U^X F_U$,
+since the heavy letter is independent of the light sign within this private event. This uses that $R$ comes from $Z$ by independent randomisation. The exchanged statement also holds. By Bessel's inequality and independence of $F_U,G_U$ from the record on $U$,
+\[
+ \E\var(P_Z\mid R)
+ \ge\sum_{U\ne\varnothing}(q+r/4)^{|U|}\E(F_U^2+G_U^2)
+ \ge 2x\sum_{U\ne\varnothing}(r/4)^{|U|}\E|F_UG_U|
+ \ge 2x\,\E|D_R|.
+\]
+Here $q+r/4=xr/4$. The formulas using $r,q$ also apply at $x=1$ without dividing by $q$.
+
+For general tests, Theorem~\ref{main} and the polynomial dual in \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K05/papers/polynomial-dual/main.pdf}{CRY-01-K05} imply a necessary condition for a negative resolution of Conjecture 7.1. Along any sequence of counterexamples with $x\to\infty$, every witnessing pair after normalisation must have
+$L>((x-1)/512)^{1/14}$. In particular, if a counterexample exists at every noise level, no family with uniformly bounded $C^2$ norms and uniform positive lower bounds on $w,T'$ can supply all the certificates. When also $\deg w,\deg T\le d$, the Markov polynomial inequality on $[0,1]$ bounds both first derivatives by $2d^2$ and both second derivatives by $4d^4$. Hence either the degree or at least one inverse minimum must diverge. The result places no a priori lower bound on those minima for a freely chosen witness. It therefore does not establish a single noise level valid for the unrestricted conjecture.
+
+\paragraph{Independent checks.}
+The program included as comments after this document constructs all label and mask cells directly from the four-letter mass table. It compares their expectations to the contrast expansions and tests both descent estimates. Remove the five-character prefix on lines beginning with \texttt{\% KG } and run with Node.js. For blocklengths $1,2,3$, noise levels $1,2,3,8,10^6$ and three pseudorandom rule pairs per choice, it visits $1050$ positive-probability records across the trials. It makes $279453$ comparisons, with largest absolute discrepancy in the tested identities below $2\cdot10^{-14}$. These finite checks support the arithmetic conventions. The all-length assertion follows from the preceding proof.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Andrey Boris Khesin, Andrew Tung, Karthik Vedula. \emph{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. \href{https://arxiv.org/abs/2308.09031v2}{arXiv:2308.09031v2 (2023)}. \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{p. 16}.
+\bibitem{prior2} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\end{thebibliography}
+\end{document}
+% KG "use strict";
+% KG // All raw cells are built here, independently of the tensor formulas.
+% KG function assert(x,s){if(!x)throw Error(s)}
+% KG let seed=98281,checks=0,masks=0,worst=0,sharp=0;
+% KG function uniform(){seed=(Math.imul(seed,1103515245)+12345)>>>0;return seed/4294967296}
+% KG function eq(x,y){checks++;worst=Math.max(worst,Math.abs(x-y));assert(Math.abs(x-y)<1e-9,"identity "+x+" vs "+y)}
+% KG function le(x,y){checks++;assert(x<y+1e-9,"inequality "+x+" vs "+y)}
+% KG const range=n=>Array.from({length:n},(_,i)=>i),sum=a=>a.reduce((x,y)=>x+y,0),zero=n=>range(n).map(()=>0);
+% KG const L=[1,-1,0,0],pos=(v,i)=>Math.floor(v/4**i)%4;
+% KG const pop=n=>n?n%2+pop(n>>1):0;
+% KG function subs(M){let a=[];for(let u=M;u;u=(u-1)&M)a.push(u);return a}
+% KG const coins=t=>t===0?1:t===1?-1:0;
+% KG function source(x,n){
+% KG  let list=[{i:0,j:0,r:0,z:0,m:1}];
+% KG  for(let k=0;k<n;k++){
+% KG    let out=[];
+% KG    function ins(p,i,j,r,z,m){if(m>0)out.push({i:p.i*4+i,j:p.j*4+j,r:p.r*4+r,z:p.z*20+z,m:p.m*m/(8+8*x)})}
+% KG    for(let p of list)for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+% KG      if(i<2&&j<2)ins(p,i,j,i^j,i^j,1);
+% KG      else if(i===j)ins(p,i,j,i-2,i-2,2);
+% KG      else if((i<2)!==(j<2)){
+% KG        ins(p,i,j,Math.max(i,j)-2,4+i*4+j,1);
+% KG        ins(p,i,j,i<2?2:3,4+i*4+j,x-1);
+% KG      }
+% KG    }
+% KG    list=out;
+% KG  }
+% KG  const grids=range(4**n).map(()=>[]);for(let z of list)grids[z.r].push(z);
+% KG  return grids;
+% KG }
+% KG function run(x,n,trials){
+% KG  const grids=source(x,n),N=4**n,q=(x-1)/(2*(x+1)),r=2/(x+1);
+% KG  for(let j=0;j<trials;j++){
+% KG  const f=range(N).map(()=>uniform()),g=range(N).map(()=>uniform());
+% KG  const w=t=>1-0.3*t*(1-t),dw=t=>0.6*t-0.3,T=t=>t+0.35*t*(1-t),dT=t=>1.35-0.7*t;
+% KG  const M=1.35,m=0.65,w0=.925,kap=w0*m/(4*M),c=w0*kap*m/M;
+% KG  const B=.6+2*1.35+.6*(1+1.35)+.7;
+% KG  const eps=Math.min(kap/(2*M),c/(2*B));
+% KG  let Et=0,Er=0,Ed=0,Eabs=0,Evar=0,Eshort=0,Eval=0,Ev=0,Ef=0,Eg=0,Eh=0,Ez=0;
+% KG  let meanZ=new Map();
+% KG  for(let grid of grids)for(let l of grid){
+% KG    let a=meanZ.get(l.z)||[0,0];a[0]+=l.m;a[1]+=l.m*(f[l.i]+g[l.j]);meanZ.set(l.z,a)
+% KG  }
+% KG  for(let k=0;k<N;k++){
+% KG    let cells=grids[k],p=sum(cells.map(l=>l.m));if(!p)continue;masks++;
+% KG    const E=b=>sum(cells.map(l=>l.m*b(l.i,l.j,l.z)/p));
+% KG    let a=E(i=>f[i]),b=E((i,j)=>g[j]),d=E((i,j)=>f[i]*g[j])-a*b;
+% KG    Et+=p;Ed+=p*d;Eabs+=p*Math.abs(d);
+% KG    let I=0,J=0,A=0;
+% KG    for(let i=0;i<n;i++){let v=pos(k,i);if(v===2)I|=1<<i;else if(v===3)J|=1<<i;else A|=1<<i}
+% KG    function light(x,U){let s=1;for(let i=0;i<n;i++)if((U>>i)&1)s*=coins(pos(x,i));return s}
+% KG    function tensor(h,y){
+% KG      return range(1<<n).map(U=>sum(range(N).map(x=>{
+% KG        let m=h[x];
+% KG        for(let i=0;i<n;i++){
+% KG         let t=pos(k,i),a=pos(x,i);
+% KG         if((U>>i)&1)m*=L[a]/2;
+% KG         else if(t<2)m*=a<2?1/4:a===t+2?1/2:0;
+% KG         else m*=((t===2)!==y)===(a<2)?1/2:0;
+% KG        }
+% KG        return m;
+% KG      })));
+% KG    }
+% KG    let F=tensor(f,false),G=tensor(g,true);
+% KG    eq(a,F[0]);eq(b,G[0]);
+% KG    function sign(U){let s=1;for(let i=0;i<n;i++)if((U>>i)&1)s*=pos(k,i)===1?-1:1;return s}
+% KG    eq(d,sum(subs(A).map(U=>sign(U)*4**(-pop(U))*F[U]*G[U])));
+% KG    let uf=sum(subs(I).map(U=>F[U]**2)),ug=sum(subs(J).map(U=>G[U]**2));
+% KG    let du=i=>sum(subs(I).map(U=>light(i,U)*F[U])),dv=j=>sum(subs(J).map(U=>light(j,U)*G[U]));
+% KG    let dlt=(i,j)=>du(i)+dv(j);
+% KG    eq(0,E(dlt));eq(uf+ug,E((i,j)=>dlt(i,j)**2));
+% KG    eq(uf,E((i,j)=>dlt(i,j)*f[i]));eq(ug,E((i,j)=>dlt(i,j)*g[j]));
+% KG    let bf=sum(subs(I).map(V=>sum(subs(A).map(S=>F[V]*4**(-pop(S))*sign(S)*F[V|S]*G[S]))));
+% KG    let bg=sum(subs(J).map(V=>sum(subs(A).map(S=>G[V]*4**(-pop(S))*sign(S)*G[V|S]*F[S]))));
+% KG    eq(b*uf+a*ug+bf+bg,E((i,j)=>dlt(i,j)*f[i]*g[j]));
+% KG    let pz=z=>meanZ.get(z)[1]/meanZ.get(z)[0];
+% KG    let variance=E((i,j,z)=>(pz(z)-a-b)**2);
+% KG    Evar+=p*variance;
+% KG    Eshort+=p*E((i,j,z)=>(f[i]-pz(z)/2)*(g[j]-pz(z)/2));
+% KG    Ev+=p*(a-b)**2;
+% KG    Ez+=p*sum(range((1<<n)-1).map(V=>((x*r/4)**pop(V+1))*(F[V+1]**2+G[V+1]**2)));
+% KG    Ef+=p*uf;Eg+=p*ug;Eh+=p*(Math.abs(bf)+Math.abs(bg));
+% KG    if(x>=2){
+% KG     let t=0,s=1;
+% KG     for(let j=0;j<75;j++){
+% KG      let u=(t+s)/2,v=dw(u)*(a-u)*(b-T(u))-w(u)*(b-T(u)+dT(u)*(a-u));
+% KG      if(v>0)s=u;else t=u;
+% KG     }
+% KG     let df=w(t)*dT(t)-dw(t)*(b-T(t)),dg=w(t)-dw(t)*(a-t);
+% KG     le(c,df);le(c,dg);
+% KG     eq(df*uf+dg*ug-dw(t)*(bf+bg),E((i,j)=>-dlt(i,j)*(dw(t)*(f[i]-t)*(g[j]-T(t))-w(t)*(g[j]-T(t)+dT(t)*(f[i]-t)))));
+% KG     Eval+=p*E((i,j)=>{let u=t+eps*dlt(i,j);le(0,u);le(u,1);return w(u)*(f[i]-u)*(g[j]-T(u))})
+% KG    }
+% KG  }
+% KG  eq(Et,1);eq(Ed,0);le(2*x*Eabs,Ez);le(Ez,Evar);eq(Eshort,-(Ev+Evar)/4);
+% KG  if(x>=2){
+% KG    let rho=1/(x-1),E=Ef+Eg;
+% KG    le(Eabs,rho*E/2);le(Eh,Math.sqrt(rho/2)*E);
+% KG    le(Eval,((1-w0)*rho/4-eps*(c-.3*Math.sqrt(rho/2))+B*eps**2/2)*E);
+% KG    if(x>=1+512*(1/m)**14){assert(Eval<0,"high noise");sharp++}
+% KG  }
+% KG  }
+% KG }
+% KG for(let x of [1,2,3,8,1e6])for(let n of [1,2,3])run(x,n,3);
+% KG console.log(JSON.stringify({checks,masks,sharp,worst}));
+% KG

@@ -1,0 +1,200 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Statistical zero knowledge for farness by a hidden subset test},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{two-stage-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 169}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.034}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\I}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\title{Statistical zero knowledge for farness by a hidden subset test}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+Two isolated provers each know one distribution. The verifier can sample both. We give a two-stage protocol for arbitrary distributions with a positive gap between the near and far thresholds. It uses a constant number of samples and logarithmic communication at fixed error. Its full honest verifier simulation uses the same number of samples, and each honest prover has perfect individual privacy. The last test has an exact value against commuting strategies. A direct comparison already suffices for the question of Canonne et al.~\cite{cp}. A separate private comparison protocol reduces the additional bits beyond the two lists of sample names to $O(\log\log(4k))$ at fixed parameters.
+\end{abstract}
+
+\section{Model and result}
+Let $p_0,p_1$ be arbitrary laws on $[k]$ and $z=\frac12\sum_x|p_0(x)-p_1(x)|$. Fix $0\le a<e\le1$ and $0<\delta<1$. The verifier is to accept if $z\ge e$ and reject if $z\le a$. Between the thresholds no correctness condition is imposed. The verifier has private coins and independent sample access. Prover $i$ knows $p_i$ and the two honest provers share a read-only uniform string independent of the inputs and the verifier. No communication between provers is allowed. The honest verifier view includes its entire private tape, sample record, all messages and decision. Neither prover sees the other link or the decision. This is the information pattern of Definitions 1.4, 1.6 and 1.7 in~\cite{cp}.
+
+\begin{theorem}\label{main}
+There is a protocol with two simultaneous question-answer stages, $O(\log(2k))$ total communication for fixed parameters and at most
+\[
+            m=\left\lceil32(e-a)^{-2}\ln(8/\delta)\right\rceil
+\]
+samples in total. Its completeness, soundness and full honest verifier simulation errors are each at most $\delta$. Each individual honest prover view is perfectly simulable given its own law. All three simulators use exactly the verifier's number of samples. The soundness statement holds even with commuting-operator provers. With the comparison protocol in~\cite{cmp} total communication is at most
+\[
+            2m\lceil\log_2 k\rceil+O_{a,e,\delta}(1+\log\log(4k)).
+\]
+\end{theorem}
+Using the private coin and constant-round convention in~\cite{cp}, the first assertion gives the requested guarantees in Open Problem 4 (Open Problem 3 of ECCC revision 2). Counting exchanges separately on each link gives at most four. The sharper overhead uses two stages. 
+
+\paragraph{Communication costs.}
+The local paper \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F14/papers/staged-test/main.pdf}{the staged-test PDF} gives a version with extra cost $O(\log\log k\,\log\log\log k)$. Here the short comparison gives $O(1+\log\log(4k))$ and the operator argument includes conditional normalization. The table is exponential in the sample count. The separate construction in \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{the polynomial-table PDF} has polynomial cost in that parameter.
+
+\section{The subset test}
+Let $S$ be a hidden random subset of $[N]$ with any prior and put
+$b_*=\max_j\Pr[j\in S]$. The provers have no initial correlation with the realization of $S$. The verifier chooses $C$ uniformly in $G=\mathbb F_2^t$, independently of $S$. It sends $X$ to Alice and $Y$ to Bob. Here $X\in G^N$ is uniform and
+\[
+ Y_j=\begin{cases}
+ X_j+C & j\in S,\\
+ \text{a fresh independent uniform element of }G & j\notin S.
+ \end{cases}
+\]
+Each party returns one element of $G$. The verifier accepts exactly if their sum is $C$.
+
+\begin{lemma}[Exact value]\label{game}
+The classical and commuting-operator values coincide and equal
+\[
+             2^{-t}+(1-2^{-t})b_* .
+\]
+If both honest provers know an index $j$, they can attain the corresponding expression with $\Pr[j\in S]$ in place of $b_*$. When $j\in S$, even conditional on all verifier coins the answers can be made uniform on pairs summing to $C$.
+\end{lemma}
+\begin{proof}
+Use the answers $X_j+R,Y_j+R$ with an independent shared uniform $R\in G$. This proves the lower bound and the conditional assertion.
+
+For the upper bound take commuting local measurements on a unit state $\psi$. For a nonzero $u\in G$ put $\chi_u(w)=(-1)^{u\cdot w}$. Replace answers by their signs under $\chi_u$, obtaining Hermitian contractions $A(X),B(Y)$ by summing signs times the corresponding effects. Write hats for Fourier coefficients in the uniform measure on $G^N$. For frequencies $\lambda,\mu\in G^N$, independence and character orthogonality give
+\begin{align*}
+ &\E\left[\chi_u(C)\chi_\lambda(X)\chi_\mu(Y)\right]\\
+ &\hspace{8mm}=\I\{\lambda=\mu\}\,\I\big\{\textstyle\sum_j\lambda_j=u\big\}
+                    \Pr[\supp\lambda\subseteq S].
+\end{align*}
+Indeed a nontrivial frequency on a fresh coordinate has mean zero. The uniform $X$ forces matching frequencies, and $C$ enforces the sum constraint. A surviving frequency has nonempty support, so the right-hand side is at most $b_*$. Expanding both contractions and applying Cauchy--Schwarz, the absolute correlation with $\chi_u(C)$ is at most
+\[
+ b_*\left(\sum_\lambda\|\widehat A(\lambda)\psi\|^2\right)^{1/2}
+      \left(\sum_\lambda\|\widehat B(\lambda)\psi\|^2\right)^{1/2}
+ \le b_* .
+\]
+The last inequality is Parseval and contractivity. The indicator of the sum check is $2^{-t}$ times the sum of all the character tests, including the constant one. This proves the claim. The argument is the translation-invariant Fourier method used in nonlocal computation~\cite{nonlocal}, with the specific multipliers above.
+\end{proof}
+
+\paragraph{Conditioning.}
+The lemma can be applied after public data and a first transcript have been fixed, provided the residual strategy is independent of the hidden set conditional on these data. Giving both provers the entire first transcript for the upper bound is allowed. For sequential quantum strategies the first local instruments on the common data yield a conditional state before the fresh questions. In a commuting algebra model, products of a first local instrument's Kraus operators with the corresponding second effects give the same description by retaining the outcome and any local environment. Equivalently, for fixed first outcomes the positive second-step effects sum on each side to a fixed first effect, independent of that side's second question. Normalize on the support of that effect, as detailed below.
+
+\paragraph{Normalization without a dimension bound.}
+For a fixed first-outcome pair let the first effects be $M,N$. If $\pi=\ip{\psi,MN\psi}>0$, use $\phi=M^{1/2}N^{1/2}\psi/\sqrt\pi$. For each second question replace each Alice joint effect $E$ by $M^{-1/2}E M^{-1/2}$ on the support of $M$, and similarly on Bob's side. These are bounded positive operators since $0\le E\le M$. The normalized sesquilinear form is bounded on the range of $M^{1/2}$ and extends to its closure. It belongs to the same von Neumann algebra by taking limits with $M+\epsilon I$. The normalized effects sum to the respective support projections. One can extend each to a POVM by adding the complementary projection to one outcome. Opposite-side commutation is preserved, and the joint probabilities in $\phi$ agree with those conditioned on the first outcomes. Zero-weight outcomes contribute nothing. This uses only that first messages precede second questions. An unrestricted nonsignalling box need not satisfy this operator description.
+
+\section{Applying the test to two distributions}
+Write $\Delta=e-a$, choose a positive dyadic $\alpha\le\Delta/16$, and put
+\[
+  \theta=(1+a)/2+\Delta/4,\qquad
+  t=\lceil\log_2(8/\delta)\rceil .
+\]
+All thresholds can be chosen in the indicated open gaps with fixed finite descriptions. In particular only the integer threshold $\lceil m\theta\rceil$ is used. At $k=1$ there is no far input and the verifier can reject. We describe the nontrivial case.
+
+\paragraph{First questions.}
+Generate independent fair bits $B_i$ and independent samples $x_i\sim p_{B_i}$ for $1\le i\le m$. Send both provers the same tuple $x$ of sample names. Keep the origin string $B$ hidden.
+
+\paragraph{First answers.}
+Each prover rounds masses below $\alpha/k$ to zero and all others down to the grid $\alpha(1+\alpha)^j/k$ for $j\ge0$. The number $L$ of possible buckets is $O_\alpha(\log(2k))$. Let $g_i$ be one if the second bucket is larger and zero otherwise. At every position, the provers privately encode $g_i+w_i$ for a fresh fair common bit $w_i$ on their tape. The verifier obtains a public string $J$. Here and below sums of bits are modulo two. The complete first answers have a law independent of the inputs, even given $x$.
+
+Here is an elementary exact implementation. For first bucket $j$ let Alice take the basis vector $u=e_j$ of length $L$. For second bucket $l$ Bob takes the vector $v$ with entries $v_j=\I\{l>j\}$. With independent uniform shared vectors $r,s$ and bits $d,w$ the messages are
+\[
+     (u+r,\ u\cdot s+d),\qquad
+     (v+s,\ r\cdot(v+s)+d+w).
+\]
+The inner product of the two received vectors plus the two received scalars equals $u\cdot v+w$. The four parts are jointly uniform by successively exposing $r,s,d,w$. Each position uses independent coins. This costs $2m(L+1)$ bits.
+
+\paragraph{Second stage.}
+Use the subset test with labels $\gamma\in\{0,1\}^m$, thus $N=2^m$. Set
+\[
+ S=\{\gamma:\#\{i:(J+\gamma)_i=B_i\}\ge m\theta\}.
+\]
+Honest provers answer from label $w=(w_i)$ with a new shared uniform $t$-bit mask as in Lemma~\ref{game}. The verifier returns no message after checking the answer sum. Every string has a prescribed fixed length. Malformed messages can be assigned a fixed valid parsing and a rejection flag.
+
+\paragraph{Completeness.}
+For the unrounded optimal predictor the chance of a correct guess is
+\[
+ \frac12\sum_x\max(p_0(x),p_1(x))=(1+z)/2.
+\]
+Each distribution loses at most $\alpha$ to truncation and $\alpha$ to geometric rounding. On a changed comparison the gap between the true masses is at most the sum of the two local losses. Accounting for the origin prior, the single-guess success drops by at most $2\alpha$. On far inputs it is therefore at least $\theta+\Delta/8$. The match indicators are independent. By Hoeffding's inequality
+\[
+              \Pr[w\notin S]\le \exp(-m\Delta^2/32)\le\delta/8.
+\]
+Membership of $w$ ensures acceptance.
+
+\paragraph{Soundness.}
+Fix $x$ and the entire first transcript. The conditional origins are still independent, with posterior proportional to $p_0(x_i),p_1(x_i)$ respectively. The first questions depend on the origins only through $x$, so the residual strategy is independent of them at fixed $x$ and first answers. For every possible $J$, maximization over $\gamma$ is equivalent to maximization over all predictions of $B$. Choosing the larger posterior at every position maximizes the upper tail by independent coupling. On averaging over $x$, those optimal matches are independent Bernoulli variables of mean $(1+z)/2$. Under the near promise this is at most $\theta-\Delta/4$. Consequently
+\[
+          \E b_*\le\exp(-m\Delta^2/8),\qquad
+          \Pr[\mathrm{accept}]\le 2^{-t}+\exp(-m\Delta^2/8)\le\delta .
+\]
+The argument allows the first answers to be arbitrary functions of the whole tuple with arbitrary prior coordination.
+
+\paragraph{Full verification record.}
+Generate the true verifier tape and sample calls. Generate the first answers by their input-independent law and compute the actual second questions with the verifier's coins. Take a fresh uniform answer $a'$ and supply the answer pair $(a',a'+C)$, recording the decision. Couple by the true first transcript. Conditional on all verifier data, the real first answer of the second stage is uniform by the fresh shared mask, even with the true hidden index fixed. When $w\in S$ both simulations agree on the entire record. This gives error at most $\Pr[w\notin S]$ with exactly $m$ draws. Each individual prover simulator samples $x$ from the same mixture and uses the full shared tape with the real law. Its second question alone is uniform independently of the tape, the first messages and the hidden data. Running its local algorithm gives perfect simulation with $m$ draws.
+
+\paragraph{Cost and the shorter comparison.}
+Aside from the $2m\lceil\log_2 k\rceil$ name bits, the cost is $2m(L+1)+2(2^m+1)t$. For fixed thresholds and error the verifier runs in polynomial time in $k$. To improve the additive cost use the private comparison in~\cite{cmp} on the $\ell=\lceil\log_2 L\rceil$-bit bucket numbers, with the desired output XORed with the fresh common bit $w_i$. Take error at most $\delta/(8m)$ per position. The full first messages have an input-independent joint law by averaging the perfectly private comparison over $w_i$. For repeated comparisons of one position the same $w_i$ is used, with independent encodings conditional on that bit. Sample the first-answer law by simulating the repeated comparison at one common fair target bit per position. A union bound adds at most $\delta/8$ to honest rejection and simulation error. The soundness proof was independent of the comparison algorithm. The comparison cost is $O(m\ell\log(8m/\delta))$ for $\ell\ge1$, proving Theorem~\ref{main}. \hfill$\square$
+
+\newpage \section{More general tests and boundaries}
+For any nondecreasing function $b:\{0,\ldots,m\}\to[0,1]$, let $B_b(z)=\E b(\mathrm{Bin}(m,(1+z)/2))$. Use a common private dyadic coin and include a label with probability $b$ of its match count, rounded down on a fine dyadic grid. Conditional on the first transcript the MAP predictor still maximizes the expected value by monotonicity. The same proof gives, for arbitrarily small fixed $\epsilon>0$, completeness at least $B_b(e)-\epsilon$, soundness at most $B_b(a)+\epsilon$ and verifier simulation error at most $1-B_b(e)+\epsilon$. Choose the grid loss, $2m\alpha$, the total comparison error and $2^{-t}$ each below $\epsilon/4$. The coin is part of the simulated private tape. This version needs no increase in the given $m$.
+
+The exponential dependence of the subset table on $m$ is a genuine cost of this description. Our two-stage theorem has no claim of malicious-verifier privacy. Compiling both stages by revealing the array before the first answers would invalidate the independence step in soundness.
+
+\begin{thebibliography}{9}
+\bibitem{cp} C. Canonne, S. Polgar, A. V. Singh, S. A. Thyagarajan and J. Q. Yang.
+\emph{Verification of Statistical Properties: Redefining the Possible}.
+\href{https://arxiv.org/pdf/2611.26951v1}{arXiv:2611.26951v1}, pp.~7--9, 20, 22. See also
+\href{https://eccc.weizmann.ac.il/report/2025/199/revision/2/download/}{ECCC TR25-199, revision 2}.
+\bibitem{nonlocal} N. Linden, S. Popescu, A. J. Short and A. Winter.
+\emph{No quantum advantage for nonlocal computation}.
+\href{https://arxiv.org/abs/quant-ph/0610097}{arXiv:quant-ph/0610097}.
+\bibitem{cmp} Yang-Guang Yang. \emph{Linear private simultaneous comparison with perfect transcript privacy}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F23/papers/comparison/main.pdf}{CRY-01-F23}.
+\end{thebibliography}
+\end{document}

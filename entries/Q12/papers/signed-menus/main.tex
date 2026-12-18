@@ -1,0 +1,109 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Fixed signs and an exact cone program},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{signed-menus-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 144}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\title{Fixed signs and an exact cone program}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We reduce the optimization over a receiver's reflections with specified commutation signs to a finite problem for an arbitrary key distribution. We then specialize the reduction to complete multipartite anticommutation graphs.
+\end{abstract}
+
+\section*{Relation to prior work}
+We study the game of Botteron et al. under specified pairwise commutation signs at one receiver. The resulting finite optimization depends on these signs~\cite{prior1}.
+
+\section{Finite reduction}
+Let the referee have pairwise anticommuting Hermitian involutions $\Gamma_i$ and let one receiver's reflections obey $B_i B_j=\epsilon_{ij} B_j B_i$ for given symmetric signs with diagonal one. The remaining receiver is unrestricted. We optimize equal-outcome probability over states and receiver representations, with fixed referee and key probabilities $p_i$.
+
+Words in the $B_i$ sort to at most $2^K$ square-free monomials up to sign. More explicitly, on the group of binary strings take the basis $e_x$ with multiplication $e_xe_y=(\prod_{i>j}\epsilon_{ij}^{x_i y_j})e_{x+y}$ using binary addition. Bilinearity of the exponent gives associativity. Left multiplication by the unit coordinate generators consists of signed permutation involutions. This representation is faithful since application to $e_0$ recovers the coefficients. Every allowed representation factors through this finite-dimensional star algebra, with adjoint reversing products. Finite-dimensional matrix algebra decomposition gives finitely many simple blocks, each present in the regular representation. Multiplicity registers can be traced out and central sectors contribute convexly.
+
+On a chosen block use $\sigma\succeq0$ of trace one on referee and first receiver. For each $i$ choose $R_{i,+},R_{i,-}\succeq0$ summing to $\sigma$. Maximize
+\[
+ \sum_{i,a=\pm1}p_i\tr\left[R_{i,a}
+ \left(\frac{I+a\Gamma_i}{2}\otimes\frac{I+aB_i}{2}\right)\right].
+\]
+These conditional operators arise from every physical strategy. Conversely purify $\sigma$ and use the transposes of $\sigma^{-1/2}R_{i,a}\sigma^{-1/2}$ on its support as the other receiver's effects. They sum to the identity there, and the Schmidt expansion gives exactly the specified conditional operators. This proves the semidefinite reduction. One may use the regular block sum directly. For fixed $\sigma$ the optimal contribution from the last receiver in four times the score is $\|\sqrt\sigma(\Gamma_i+B_i)\sqrt\sigma\|_1$ by taking the transpose of its sign on the purifier.
+
+\section{Complete multipartite anticommutation graph}
+Within each part the reflections commute, between parts they anticommute. Products of two in one part are central. On a central block each part therefore uses a common reflection $B_h$ up to signs. Absorb the signs into the corresponding referee generator and the other answer. Let the $m$ parts have sizes $n_h$, total weights $w_h$ and uniform priors within each part. Put $t_h=n_h^{-1/2}$. For a probability distribution $p_\epsilon$ on $\{\pm1\}^m$ define $q_{h,\tau}=\sum_{s=\pm1}(1+s t_h)p_{(s,\tau)}$ with $s$ inserted at position $h$. Four times the optimal score is
+\[
+ 1+\max_p\sum_h w_h\left(t_h\sum_\epsilon\epsilon_h p_\epsilon+
+ \sum_{\tau\in\{\pm1\}^{m-1}}\sqrt{q_{h,\tau}q_{h,-\tau}}\right).
+\]
+Each geometric mean is implemented by a nonnegative variable $z$ with $z^2\le q_{h,\tau}q_{h,-\tau}$, a rotated second-order cone.
+
+For $i$ in part $h$ put $J_i=\Gamma_i B_h$ and $E_h=t_h\sum_{i\in h}J_i$. The $J_i$ anticommute within a part and commute across parts, so the $E_h$ are commuting reflections. Use their joint sign distribution for $p$. If $P_\tau$ specifies all signs except $h$, then $B_h C_i$ preserves $J_i$ and exchanges $\tau,-\tau$, where $C_i$ is the other receiver's reflection after dilation. Since $(\Gamma_i+B_h)C_i=B_h C_i(I+J_i)$, inserting the projections and applying Cauchy--Schwarz to the two vectors after $\sqrt{I+J_i}$ bounds this expectation by
+$\sum_\tau\sqrt{\langle P_\tau(I+J_i)\rangle\langle P_{-\tau}(I+J_i)\rangle}$. Average within the part and apply Cauchy--Schwarz again. The mean of $J_i$ is $t_h E_h$, which gives both terms of the displayed upper bound.
+
+For equality let the $B_h$ be Clifford generators with one additional anticommuting generator. Conjugation by $B_h$ flips every other sign and the extra generator flips all signs. Thus joint projections $P_\epsilon$ have equal positive rank $d_0$. Use $\sigma=\sum p_\epsilon P_\epsilon/d_0$. In the optimum trace norm above, moving $B_h$ to the left replaces the left square root by $\sqrt{B_h\sigma B_h}$ and the middle operator by $I+J_i$. In a fixed $\tau$ block the two square roots are diagonal on $E_h$ signs with entries $\sqrt{p_{(s,-\tau)}/d_0}$ and $\sqrt{p_{(s,\tau)}/d_0}$. Since $\{E_h,J_i\}=2t_h I$ and $J_i^2=I$, its two diagonal blocks are $\pm t_h I$ and its off-diagonal block is $\sqrt{1-t_h^2}$ times a unitary, or zero at $t_h=1$. In suitable bases $I+J_i$ is the outer product of $(\sqrt{1+t_h},\sqrt{1-t_h})$ tensored with $I_{d_0}$. Its weighted trace norm is therefore $\sqrt{q_{h,\tau}q_{h,-\tau}}$, with multiplicity canceling the normalization. The purification argument realizes all choices at once, including a single part with empty $\tau$.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. \emph{Towards Unconditional Uncloneable Encryption}. \href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}. \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=12}{p. 12}.
+\end{thebibliography}
+\end{document}

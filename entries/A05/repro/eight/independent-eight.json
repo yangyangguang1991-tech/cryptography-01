@@ -1,0 +1,30 @@
+{
+  "total": 222132,
+  "polynomials": 56257,
+  "odd_shifted": 2470,
+  "second_curve_bounds_all_odd": true,
+  "second_curve_weights": [
+    9,
+    8,
+    7,
+    6,
+    6,
+    5,
+    4,
+    4
+  ],
+  "attained": [
+    {
+      "all_tables": 4,
+      "odd_tables": 0,
+      "p": "1/503",
+      "strict_over_all_odd": true
+    },
+    {
+      "all_tables": 16,
+      "odd_tables": 16,
+      "p": "106/357",
+      "strict_over_all_odd": false
+    }
+  ]
+}

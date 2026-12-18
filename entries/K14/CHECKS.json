@@ -1,0 +1,108 @@
+{
+  "identifier": "CRY-01-K14",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C086",
+      "argv": [
+        "adaptive-class.cjs"
+      ],
+      "suite": "manuscript-tests",
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/adaptive-class.cjs.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:56:05Z",
+      "end": "2026-12-18T20:56:15Z",
+      "code": 0,
+      "seconds": 10.391,
+      "program_sha256": "c001745401e36a9b9390cd2dc1bf5cde56b5d45d36dafde1889a3289081a47a5",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "3c7859dc6845629de5b0c0cd49f30c2ca16750db1f05db8acf54be68cd91da75",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/manuscript-tests/adaptive-class.cjs.txt",
+      "replay_sha256": "3c7859dc6845629de5b0c0cd49f30c2ca16750db1f05db8acf54be68cd91da75",
+      "published_log_sha256": "3c7859dc6845629de5b0c0cd49f30c2ca16750db1f05db8acf54be68cd91da75"
+    },
+    {
+      "id": "C087",
+      "argv": [
+        "growing-blocks.cjs"
+      ],
+      "suite": "manuscript-tests",
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/growing-blocks.cjs.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:21Z",
+      "end": "2026-12-18T20:59:23Z",
+      "code": 0,
+      "seconds": 2.078,
+      "program_sha256": "5f4c978b042f8215706aef4cd498a4ea01b428c2ea72665be4cb2ea972dde81d",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "1907c0756da16e9b40ccc3835b576846e1cf80739acdfbff61479339cf458b5a",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/manuscript-tests/growing-blocks.cjs.txt",
+      "replay_sha256": "1907c0756da16e9b40ccc3835b576846e1cf80739acdfbff61479339cf458b5a",
+      "published_log_sha256": "1907c0756da16e9b40ccc3835b576846e1cf80739acdfbff61479339cf458b5a"
+    },
+    {
+      "id": "C088",
+      "argv": [
+        "joint-channel.cjs"
+      ],
+      "suite": "manuscript-tests",
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/joint-channel.cjs.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:58:25Z",
+      "end": "2026-12-18T20:58:31Z",
+      "code": 0,
+      "seconds": 5.828,
+      "program_sha256": "4c65970c00483761788e27157961d0f87584688006a4a0c3daff1827eada3914",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "7d252ec6cb8d9c187965f7d97b1a8a1b05fe5973617ef11a0ae590f088a34a8b",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/manuscript-tests/joint-channel.cjs.txt",
+      "replay_sha256": "7d252ec6cb8d9c187965f7d97b1a8a1b05fe5973617ef11a0ae590f088a34a8b",
+      "published_log_sha256": "7d252ec6cb8d9c187965f7d97b1a8a1b05fe5973617ef11a0ae590f088a34a8b"
+    },
+    {
+      "id": "C089",
+      "argv": [
+        "parity-test.cjs"
+      ],
+      "suite": "manuscript-tests",
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/parity-test.cjs.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T21:00:09Z",
+      "end": "2026-12-18T21:00:10Z",
+      "code": 0,
+      "seconds": 1.156,
+      "program_sha256": "6b5e7c2d221aa50892182011f3707ba9e94cfaccea11cc01e030e1aa1fb8eff1",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "32d2f30e36dc8c4132b50ae049b2ae728fd9e7142d98eb871b1130d13d4baf17",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/manuscript-tests/parity-test.cjs.txt",
+      "replay_sha256": "32d2f30e36dc8c4132b50ae049b2ae728fd9e7142d98eb871b1130d13d4baf17",
+      "published_log_sha256": "32d2f30e36dc8c4132b50ae049b2ae728fd9e7142d98eb871b1130d13d4baf17"
+    }
+  ],
+  "supplementary": []
+}

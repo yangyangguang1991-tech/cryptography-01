@@ -1,0 +1,31 @@
+{
+  "series": "Cryptography",
+  "subject": "Cryptography",
+  "volume": 1,
+  "identifier": "CRY-01",
+  "title": "Cryptography, Volume I",
+  "version": "1.0.0",
+  "entries": 118,
+  "language": "English",
+  "description": "Mathematical results in quantum and classical cryptography, including monogamy games, verification, secret-key agreement, privacy amplification and finite probability bounds. Each entry includes an article, detailed arguments, TeX sources and reproduction materials.",
+  "licenses": {
+    "manuscripts": "CC-BY-4.0",
+    "software": "MIT"
+  },
+  "guide": "Guide.pdf",
+  "catalog": "CATALOG.md",
+  "downloads": [
+    {
+      "file": "cry-01-v1.0.0.zip",
+      "label": "Complete volume"
+    },
+    {
+      "file": "cry-01-individual-entries-v1.0.0.zip",
+      "label": "Individual packages"
+    },
+    {
+      "file": "SHA256SUMS.txt",
+      "label": "Checksums"
+    }
+  ]
+}

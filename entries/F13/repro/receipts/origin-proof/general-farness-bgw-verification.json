@@ -1,0 +1,20 @@
+{
+  "all_passed": true,
+  "counts": {
+    "field_triples": 512,
+    "exact_two_point_coin_bijections": 40960,
+    "exhaustive_small_threshold_circuits": 17184,
+    "full_circuit_privacy_couplings_and_inverses": 210,
+    "single_cell_mutations_detected": 525,
+    "full_transcript_commitment_cell_couplings": 230040,
+    "distinct_opening_equations": 3584,
+    "exhaustive_finite_context_binding_strategies": 1024,
+    "optimal_joint_decoder_binomial_identities": 225,
+    "exact_parameter_inequalities": 9,
+    "post_binding_scope_counterexample": "Different B values can open differently with probability one; only same-B comparisons are used."
+  },
+  "seconds": 46.087,
+  "arithmetic": "GF(8), integers and fractions only",
+  "limitation": "Finite diagnostics and executable bijections; not a proof assistant or exhaustive proof for arbitrary T.",
+  "script_sha256": "6ab86076b67a2e5fde8a83c90b5dff52b286f63696e4563d1d0cc22c2cb80327"
+}

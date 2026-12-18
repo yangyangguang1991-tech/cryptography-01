@@ -1,0 +1,136 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={The first strict gap at level four occurs at seventy-one keys},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{first-gap-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 058}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Inj}{\operatorname{Inj}}
+\newcommand{\gram}{M}
+\title{The first strict gap at level four occurs at seventy-one keys}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+An explicit rational positive functional exceeds the Clifford benchmark at the next integer after the last length-four certificate in the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q02/papers/seventy-tests/main.pdf}{companion paper}. The advantage of this particular functional is about $2.06\cdot10^{-21}$. We give two exact tests of the full moment matrix, which has 124,225,364 rows. Its positivity says nothing by itself about the existence of a physical splitting strategy.
+\end{abstract}
+
+\section*{Relation to prior work}
+Botteron et al. prove the noiseless bound for $2\le K\le7$ in \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=17}{Section 4.2} and give the first-level value in \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=21}{Theorem 9}. Botteron, Designolle and Fawzi report numerical comparisons through $K=17$ at level two and $K=40$ at level three in \href{https://arxiv.org/pdf/2607.28602v2\#page=24}{their analysis of Pauli encodings}. The moment method builds on the hierarchy of Navascués, Pironio and Acín~\cite{prior1}. The zero-noise specialization of \href{https://doi.org/10.5281/zenodo.25157931}{Conway's Theorem 1(1)} also covers $2\le K\le7$.
+
+\section{A strict lower witness}
+In the signed moment convention of \cite[Definitions 5.11--5.12]{bdf}, let $\omega_4(K)$ denote the supremum of
+\[
+  \tfrac14+\tfrac1{4K}\sum_i L(b_i+c_i+b_ic_i)
+\]
+over normalized positive moment matrices on words of length at most four, imposing through length eight the relations $b_i^2=c_i^2=1$, Hermitian letters and $b_i c_j=(-1)^{[i\ne j]}c_j b_i$. Write $p_K=(1+K^{-1/2})/2$.
+\begin{thm}
+The least $K\ge2$ for which $\omega_4(K)>p_K$ is 71.
+\end{thm}
+The \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q02/papers/seventy-tests/main.pdf}{companion length-four paper} proves equality through 70. We now give the strict witness. In \texttt{raw.json} the key count is 71, the common denominator is $D=10^{41}$ and the lists \texttt{keys} and \texttt{nums} pair each word representative with its numerator. The empty word has numerator $D$. Set moments by moving the $b$ letters left, accumulating the sign of each crossing of different names, and cancelling adjacent repeats within each family. Use invariance under simultaneous permutations of the labels, family exchange and reversal with the corresponding reduction signs. Conflicting signs mean zero. Enumeration of all patterns, ordered by first appearance, gives exactly the 3,099 nonvanishing orbit names in the file. The reduction defines a real adjoint-compatible functional. The sign is consistent since deletion of a doubled letter changes the crossing count by an even number whenever its two copies cross another letter together.
+
+Let $J=D(2L(b_1)+L(b_1c_1)-1)$. Direct integer substitution gives
+\[
+\begin{aligned}
+ J&=23735633163877066565990494858477291203012,\\
+ 71J^2-4D^2&> 27\cdot10^{62}.
+\end{aligned}
+\]
+Consequently $1/2+J/(4D)>p_{71}$. It remains to prove positivity.
+
+\section{The five full tests}
+For each $d=0,\ldots,4$, take every reduced pattern of length at most four with $d$ distinct occupied names marked in all possible orders. These are the seeds. Use four slots with marks first, then private names in order of first appearance, then unused padding. For an ordered injection $a$ of the marks, $V_u(a)$ is the average of the formal word vectors of seed $u$ over injections of the remaining $4-d$ slots from the complement of $a$. For a real array $f$ on such tuples write $V_u(f)=\sum_a f(a)V_u(a)$. Put
+\[
+ \Delta_d(a)=2^{-d/2}\prod_{i=1}^d
+       \big(\ind_{\{a_i=i\}}-\ind_{\{a_i=d+i\}}\big).
+\]
+For $d=0$ take the scalar one. Test the Gram matrices of the lists $V_u(\Delta_d)$ under the full candidate form $M_{v,w}=L(v^*w)$.
+
+\paragraph{Why these tests suffice.}
+Let $\mathcal H_d$ consist of the arrays with zero sum in each coordinate at fixed values of the others. Its orthogonal complement is spanned by arrays pulled back along coordinate deletions, by taking adjoints of the marginal maps. Induction on the occupied names shows that the $V_u(f)$ with $f\in\mathcal H_d$ span the full word space. Each pullback corresponds, up to a positive normalization, to averaging the omitted names.
+
+The form between two marked tuples depends only on their partial matching, by equivariance of the private averages. Expand a function of this matching into indicators of containing fixed submatchings by inclusion-exclusion. Upon contraction with zero-marginal arrays, any term missing a coordinate vanishes. Thus different orders are orthogonal. At equal order, the form between two seeds has the form $\sum_{\pi\in S_d} c_{u,v,\pi}\langle f,P_\pi g\rangle$, where $P_\pi$ permutes coordinates. The $d!$ permutations of $\Delta_d$ have disjoint supports, norm one and zero marginals. They span a regular representation. Testing their whole span requires only the listed test since permuting $\Delta_d$ corresponds to reordering the marks in a seed. The complete tuple space is an orthogonal sum of copies of the same regular representation, indexed by unordered sets of labels. The displayed combination is positive there for all seeds simultaneously, hence on the zero-marginal subspace. This proves sufficiency. The same argument applies to complex coefficients by real symmetry.
+
+\paragraph{Computing entries.}
+Match the four slots of the right seed to distinct slots of the left, leaving unmatched slots fresh. Mark-to-mark matches must be in the same position. A private slot may match a mark on the other side. Write $s$ for the number of matched marks and $n$ for the total number of distinct slots minus $2d-s$. With $(m)_n=m!/(m-n)!$, multiply the appropriate signed moment numerator by
+\[
+                  (-1)^{d-s}(K-2d+s)_n .
+\]
+Indeed there are $2^d$ orientations of the left marks, which cancel the two normalizations, and the right orientations are then fixed by the matched marks. All remaining names are fresh outside these $2d-s$ prescribed labels. Summing over matchings gives each entry multiplied by $D(K-d)_{4-d}^2$. As a count check, at fixed $s$ the sum of unsigned weights is $\binom ds(K-d)_{4-d}^2$.
+
+\paragraph{Integer positivity without large determinants.}
+At a current integer lower matrix of order $m$ require its first diagonal $p$ to be positive. For the remaining diagonal block $B$ and lower first column $v$, continue with the integer matrix
+\[
+           B-\lfloor vv^{\mathsf T}/p\rfloor-mI ,
+\]
+where floor is entrywise. The exact Schur complement exceeds this lower matrix by $mI$ minus a symmetric array with entries in $[0,1)$. The difference is positive definite by diagonal dominance. Thus strict positivity of every pivot proves strict positivity of the original test. Running \texttt{python -B check.py} gives the following strict lower bounds on all pivots for the respective lists.
+\[
+\begin{array}{c|rrrrr}
+ d&0&1&2&3&4\\\hline
+ \text{order}&48&123&226&252&120\\
+ \text{pivots exceed}&10^{33}&10^{30}&10^{27}&10^{24}&10^{22}
+\end{array}
+\]
+This proves feasibility without any numerical eigenvalue estimate.
+
+\section{A second verification and the search}
+The independent program \texttt{python -B young.py} uses the same rational moments. It generates the polynomial columns in the row and column construction of the earlier \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q03/papers/level-four/main.pdf}{CRY-01-Q03} proof. For each shape $(71-|\mu|,\mu)$ with $|\mu|\le4$, it applies column antisymmetrization followed by row symmetrization and projects to each sign of family exchange. It computes the ordinary column Gram matrices to check independence, and the moment Gram matrices by joint row assignments. All 24 pairs of matrices pass exact fraction-free elimination. The 615 columns on the Young lines, weighted by the dimensions given by the hook formula, account for $5K^4-8K^3+6K^2+1=124225364$ coordinates. This is the entire reduced word space.
+
+A search for a positive dual at $K=71$ produced instead a direction with negative dual pairing in the numerical optimization on the kernel of the elementary strategy. Perturbing the elementary moments by $10^{-14}$ times the recovered direction and rounding gives the small strict margin above. The rounded moment vector permits testing the full matrix by two independent implementations. The witness gives a lower bound on the relaxation. It supplies no lower bound above $p_{71}$ on the physical value and does not require the strict-gap property to be monotone in $K$.
+
+\paragraph{An additional key count.}
+The same five tests also give $\omega_4(72)>p_{72}$. Use the separate rational table \texttt{raw72.json} with the same denominator and run \texttt{python -B extend.py}. The integer numerator of the excess over $1/2$, in units of $1/(4D)$, is
+\[
+       J_{72}=23570226039551584147033161917931461102474 .
+\]
+We have $72J_{72}^2-4D^2>10^{63}$. The five minima exceed $10^{34}$, $10^{29}$, $10^{26}$, $10^{25}$ and $10^{23}$, in order. A second check with the 24 native blocks is recorded separately. The conclusion about the first gap requires only the certificate at 71 and the upper bounds through 70.
+
+\begin{thebibliography}{9}
+\bibitem{bdf} P. Botteron, S. Designolle and O. Fawzi.
+\href{https://arxiv.org/abs/2607.28602v2}{Pauli Encodings \& Unclonable Encryption}.
+\bibitem{prior1} Miguel Navascués, Stefano Pironio, Antonio Acín. \emph{A convergent hierarchy of semidefinite programs characterizing the set of quantum correlations}. \href{https://arxiv.org/abs/0803.4290}{arXiv:0803.4290 (2008)}.
+\end{thebibliography}
+\end{document}

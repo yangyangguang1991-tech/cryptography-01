@@ -1,0 +1,1 @@
+PASS 27556 score pairs; 1300 slope and cancellation identities

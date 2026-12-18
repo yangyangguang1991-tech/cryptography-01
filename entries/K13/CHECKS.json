@@ -1,0 +1,39 @@
+{
+  "identifier": "CRY-01-K13",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C085",
+      "argv": [
+        "parallel_check.py"
+      ],
+      "suite": "parallel",
+      "extended": false,
+      "output": "repro/receipts/parallel/parallel_check.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:24Z",
+      "end": "2026-12-18T20:59:28Z",
+      "code": 0,
+      "seconds": 3.969,
+      "program_sha256": "ed9fb3ee50d19f15413685d98211e2e8779f8ff93f3f56ba008d72d441d3f1e3",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "6bbefaacbb711fe071cbad08a5c6b01e7f302307b422749c789b6cd2cc7e98ed",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/parallel/parallel_check.py.txt",
+      "replay_sha256": "af50fa07eb60da92d74438741c21c298193d26819b1794f383741b7551e87e4e",
+      "published_log_sha256": "af50fa07eb60da92d74438741c21c298193d26819b1794f383741b7551e87e4e"
+    }
+  ],
+  "supplementary": []
+}

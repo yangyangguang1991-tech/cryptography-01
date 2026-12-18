@@ -1,0 +1,63 @@
+{
+  "id": "F24",
+  "title": "An affine criterion for preserving table-game values under all priors",
+  "topic": "Distribution testing, zero knowledge and communication",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "affine-games",
+    "staged-test"
+  ],
+  "check_suites": [
+    "affine",
+    "manuscript-tests"
+  ],
+  "commands": [
+    {
+      "suite": "affine",
+      "argv": [
+        "verify_affine.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/affine/verify_affine.py.txt"
+    },
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "staged-test.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/staged-test.cjs.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Joshua Brakensiek, Sivakanth Gopi, Visu Makam. Generic Reed-Solomon Codes Achieve List-decoding Capacity. arXiv:2206.05256v4 (2024)",
+      "url": "https://arxiv.org/abs/2206.05256v4"
+    },
+    {
+      "title": "Ravishankar Ramanathan, Remigiusz Augusiak, Gláucia Murta. Generalized XOR games with $d$ outcomes and the task of non-local computation. arXiv:1502.02974v2 (2016)",
+      "url": "https://arxiv.org/abs/1502.02974v2"
+    },
+    {
+      "title": "arXiv 1502.02974",
+      "url": "https://arxiv.org/abs/1502.02974"
+    }
+  ],
+  "scope": "The dimension lower bound concerns this column model only. Checking pairwise intersections misses the condition on arbitrary subfamilies. For fixed $q$ and $L=1$ the exact dimension is $1+\\lceil\\log_q N\\rceil$. Over the four-element field five labels therefore need three coordinates. The restriction on coefficients at support size twice the list length assumes the full intersection criterion.",
+  "dependencies": [
+    "Node.js"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-F24",
+  "collection_id": "CRY-01",
+  "statement": "In normalized column encodings over a binary extension field the affine-hull criterion preserves table-game values for every prior. For $1\\le L\\le N$ and field size $q\\ge N$, taking all sets of at most $L$ labels among $N$, the least column dimension satisfying the common-intersection criterion for every subfamily is $\\min(N,2L)$ except for $N=2L$ with even $L$, when it is one less.",
+  "relation_to_prior_work": "Brakensiek, Gopi and Makam provide the higher-order coding context. Ramanathan, Augusiak and Murta give the generalized XOR-game framework. The criterion concerns the specified affine encodings.",
+  "additional_check": "S029",
+  "additional_checks": [
+    "S029"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "A01": {
+    "3": {
+      "translated_quadruples": 35,
+      "pieces_checked": 13
+    },
+    "4": {
+      "translated_quadruples": 455,
+      "pieces_checked": 29
+    },
+    "5": {
+      "translated_quadruples": 4495,
+      "pieces_checked": 61
+    }
+  },
+  "A02": [
+    0,
+    7,
+    6,
+    9,
+    8,
+    9,
+    6,
+    7,
+    0
+  ],
+  "A04": {
+    "weights": [
+      9,
+      8,
+      7,
+      6,
+      6,
+      5,
+      4,
+      4
+    ],
+    "row_B": [
+      0,
+      560,
+      2352,
+      6160,
+      8960,
+      8176,
+      4816,
+      1488,
+      256
+    ],
+    "coverage": "Attainment and the A/B comparison only"
+  },
+  "A05": "The A/B difference is positive at p=1/503.",
+  "F16": "Negative middle coefficient at degree two",
+  "H04": {
+    "Bellman_comparisons": 3424
+  },
+  "Q01": "Large-key branch changes between 217 and 218. Constant score ties at 256.",
+  "Q33": "Large-key branch changes between 217 and 218. Constant score ties at 256.",
+  "Q02": "The stated noiseless sign condition stops at seven.",
+  "Q03": "The stated noiseless sign condition stops at seven.",
+  "Q06": [
+    585,
+    329
+  ],
+  "Q07": {
+    "lower_signed_residual": -3154530565268975237660505344,
+    "upper_signed_residual": 263725744095983540046997324
+  },
+  "Q08": 409407,
+  "Q22": "Positive margin at 525",
+  "Q24": "The rational score exceeds one half.",
+  "R05": 76245120,
+  "R06": [
+    8008,
+    74974368
+  ],
+  "R13": {
+    "determinant": "31685411648193/562949953421312",
+    "cut": "13344349310271/281474976710656"
+  }
+}

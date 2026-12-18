@@ -1,0 +1,4 @@
+dimension 3 quadruple spectra {(1, 0): 14, (0, 4): 56}
+256 vertices [0, 7, 6, 9, 8, 9, 6, 7, 0] unassisted 1/7, classical 9/56
+dimension 4 quadruple spectra {(3, 0): 140, (1, 8): 1680}
+PASS

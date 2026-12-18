@@ -1,0 +1,116 @@
+{
+  "id": "Q07",
+  "title": "Exclusion and modification of a fixed resource at 179 keys",
+  "topic": "Quantum guessing, encryption and moment bounds",
+  "category": "Limitation",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "fixed-resource",
+    "cubic-measurement"
+  ],
+  "check_suites": [
+    "cubic",
+    "physical",
+    "spectator",
+    "floating"
+  ],
+  "commands": [
+    {
+      "suite": "cubic",
+      "argv": [
+        "algebra.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/cubic/algebra.py.txt"
+    },
+    {
+      "suite": "cubic",
+      "argv": [
+        "integer.py"
+      ],
+      "extended": true,
+      "output": "repro/cubic/integer.txt",
+      "contains": "STRICT ADVANTAGE 179"
+    },
+    {
+      "suite": "spectator",
+      "argv": [
+        "box.py"
+      ],
+      "extended": true,
+      "output": "repro/spectator/box.log"
+    },
+    {
+      "suite": "spectator",
+      "argv": [
+        "domain.py",
+        "--compare"
+      ],
+      "extended": false,
+      "output": "repro/receipts/spectator/domain.py.txt"
+    },
+    {
+      "suite": "floating",
+      "argv": [
+        "numeric.py"
+      ],
+      "extended": true,
+      "output": "repro/receipts/floating/numeric.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. Towards Unconditional Uncloneable Encryption. Quantum 10, 2157 (2026)",
+      "url": "https://doi.org/10.22331/q-2026-07-08-2157"
+    },
+    {
+      "title": "Botteron et al., Quantum 10, 2157, page 12",
+      "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    },
+    {
+      "title": "Pierre Botteron. The Anticommuting Candidate for Unclonable Encryption Is Insecure. arXiv:2612.27196v1 (2026)",
+      "url": "https://arxiv.org/abs/2612.27196v1"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 3.1",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=7"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 4.1",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=8"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 4.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=9"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Proposition 5.1 and Theorem 5.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=10"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Appendix A",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=16"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Appendix B.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=18"
+    }
+  ],
+  "scope": "The exclusion concerns the fixed resource, family and box. The new witness changes the state and measurement. Both computations were run from their own inputs. The floating-point cross-check is diagnostic.",
+  "dependencies": [
+    "NumPy",
+    "SciPy"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-Q07",
+  "collection_id": "CRY-01",
+  "statement": "At $K=179$ the fixed-state fourth-moment polynomial on the two-scale box is bounded above by $0.537312762906904<p_{179}$. A different state and a cubic spectral-sign readout give a physical lower score of $0.537376682259633>p_{179}$.",
+  "relation_to_prior_work": "We use the reference probability in Conjecture 1 of Botteron et al. The two calculations concern distinct resources. The exclusion for one resource does not bound all physical strategies. Botteron establishes violations from 205 keys in Theorem 4.2. Our fixed-resource comparison at 179 keys and the exclusion for the original box have separate hypotheses.",
+  "additional_checks": [
+    "S015",
+    "S016"
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "id": "H05",
+  "title": "Exact simulation of full views from finite statistical experiments",
+  "field": "Hidden ports and finite verification games",
+  "classification": "Reduction",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "Consider exact sequential simulation of target laws $P_i$ from independent draws of one of finitely many finite-alphabet laws $Q_i$. Equal input laws must have equal targets. Merge them first. For targets on a standard Borel space, only ordered pairs with input support inclusion enter the absolute continuity, relative entropy and likelihood moment tests for almost sure, integrable and exponentially integrable stopping times. The last test asks for some positive exponential moment, with no prescribed rate. A deterministic cap also requires uniform domination and a nonzero common submeasure for each observable letter.",
+  "status": "The four resource classes are ordered. The constructive proof assumes free independent randomness and arbitrary output kernels. Identical supports alone do not guarantee a deterministic cap.",
+  "focus": "The stopped path comparison gives an absolute-continuity implication only along support inclusions. A bounded stopping rule has the stronger obstruction from a common repeated input letter. Equal input distributions must be merged before applying the support tests.",
+  "start_page": 2,
+  "start_heading": "Exact simulation with four stopping rules",
+  "primary": "papers/sequential-experiments/main.pdf",
+  "reading_copy": "H05.pdf",
+  "pages": 3,
+  "papers": [
+    {
+      "path": "papers/sequential-experiments/main.pdf",
+      "title": "Exact simulation with four stopping rules",
+      "start": 2,
+      "end": 3,
+      "document": "sequential-experiments"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/sequential-experiments/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay",
+    "python -B verify.py --supplementary"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/2611.26951v1#page=22",
+    "https://arxiv.org/abs/2611.26951v1",
+    "https://doi.org/10.1214/aoms/1177729032",
+    "https://arxiv.org/abs/math/0309222",
+    "https://doi.org/10.1145/175007.175019"
+  ],
+  "associated_identifiers": [
+    "H01",
+    "H02",
+    "H06"
+  ],
+  "source_sha256": "51783277778ac4e81ed30a590a94893193268dccd7d028589dcdb8ecb8b21359",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-H05",
+  "scope": "The four resource classes are ordered. The constructive proof assumes free independent randomness and arbitrary output kernels. Identical supports alone do not guarantee a deterministic cap.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "Blackwell supplies the comparison of experiments. Keane and O'Brien and subsequently Nacu and Peres study the Bernoulli factory. We allow a finite family of finite-alphabet experiments and distinguish almost sure stopping from integrable stopping times.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/H05/papers/sequential-experiments/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "H05.pdf",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/sequential-experiments/main.pdf",
+    "papers/sequential-experiments/main.tex",
+    "proofs/example.py",
+    "reader.html",
+    "record.json",
+    "repro/experiments/verify-experiments.py",
+    "repro/receipts/S034-recalculation.txt",
+    "repro/receipts/experiments/verify-experiments.py.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "Equal sampling laws are merged first. A positive exponential moment of the stopping time is an existence condition. The uniform cap test also uses a common submeasure for every observable symbol.",
+  "checks": "CHECKS.json",
+  "read_sha256": "0fbcc213105c9fdfa27de6d840d087bf3ee72b5a2fb85afcb6a4b38e0c51dee4",
+  "article_source_sha256": "5cb1565cb15bdb123708741810e75914d93018602775386779bea128ed0648c4",
+  "article_pdf_sha256": "c77f0163669f28c8fb983c2218357f25e85c7845245d17349ed66408c0ffbc5a",
+  "build_report": "BUILD-REPORT.json"
+}

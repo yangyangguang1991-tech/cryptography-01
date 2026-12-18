@@ -1,0 +1,2 @@
+Exact one-site capacity 90/77
+{'words': 18, 'tails': 72, 'sufficient': 9, 'product': 15, 'dual': 1}

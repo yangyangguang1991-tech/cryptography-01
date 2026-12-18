@@ -1,0 +1,93 @@
+{
+  "id": "R07",
+  "title": "Computability of the critical noise for a fixed number of words",
+  "topic": "Secret-key rates, source models and quantum side information",
+  "category": "Reduction",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "word-filters",
+    "positive-rectangles"
+  ],
+  "check_suites": [
+    "compress",
+    "books",
+    "five",
+    "affine"
+  ],
+  "commands": [
+    {
+      "suite": "compress",
+      "argv": [
+        "compression-checks.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/compress/compression-checks.py.txt"
+    },
+    {
+      "suite": "compress",
+      "argv": [
+        "complement-checks.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/compress/complement-checks.py.txt"
+    },
+    {
+      "suite": "books",
+      "argv": [
+        "verify-books.py"
+      ],
+      "extended": true,
+      "output": "repro/receipts/books/verify-books.py.txt"
+    },
+    {
+      "suite": "five",
+      "argv": [
+        "verify-five.py"
+      ],
+      "extended": true,
+      "output": "repro/receipts/five/verify-five.py.txt"
+    },
+    {
+      "suite": "affine",
+      "argv": [
+        "verify-affine.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/affine/verify-affine.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Amin Gohari, Onur Günlü, Gerhard Kramer. Coding for Positive Rate in the Source Model Key Agreement Problem. arXiv:1709.05174v7 (2020)",
+      "url": "https://arxiv.org/abs/1709.05174v7"
+    },
+    {
+      "title": "Jef Pauwels, Nicolas Gisin, Renato Renner. Bipartite Bound Information Exists. arXiv:2607.25838v2 (2026)",
+      "url": "https://arxiv.org/abs/2607.25838v2"
+    },
+    {
+      "title": "Renato Renner, Stefan Wolf. New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction. EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+      "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    },
+    {
+      "title": "arXiv 1709.05174, page 9",
+      "url": "https://arxiv.org/pdf/1709.05174#page=9"
+    },
+    {
+      "title": "arXiv 2607.25838v2, page 14",
+      "url": "https://arxiv.org/pdf/2607.25838v2#page=14"
+    }
+  ],
+  "scope": "The finite reduction is needed before elimination. The unrestricted endpoint is $\\sup_m\\xi_m$, since any finite witness uses finitely many words. Computability or algebraicity of the supremum does not follow.",
+  "dependencies": [
+    "NumPy"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-R07",
+  "collection_id": "CRY-01",
+  "statement": "For the four-letter XOR source and nonnegative local filter weights, fix $m\\ge2$ and bound the number of distinct words used on a specified side across its two logical filters by $m$. The restricted positivity set is $[0,\\xi_m)$, with a computable threshold, real algebraic when finite. In particular $\\xi_2=\\xi_3=\\sqrt2$.",
+  "relation_to_prior_work": "Renner and Wolf introduced the four-letter example. We use the finite-block positivity question of Gohari, Günlü and Kramer. Bounding the support of the filters on one side gives the parameter in the decision procedure."
+}

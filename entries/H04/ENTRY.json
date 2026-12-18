@@ -1,0 +1,87 @@
+{
+  "id": "H04",
+  "title": "Adaptive lists for one hidden anomaly position",
+  "field": "Hidden ports and finite verification games",
+  "classification": "Scoped result",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "For $1\\le d\\le m$ and $0<q<1$, one port among $m$ always answers one. All other ports answer independent Bernoulli $q$ bits. With at most $T$ adaptive queries and a list of size $d$, the maximum prior hit probability is $\\sum_{j=1}^m\\pi_{(j)}\\Pr(Z\\ge j-d)$, with descending prior masses and $Z$ binomial with parameters $T,1-q$.",
+  "status": "For a message reporting the sole exceptional index, the optimal simulation distance is one minus the value at $d=1$. This equality concerns that first message. Additional messages can carry further distinguishing information.",
+  "focus": "The rank update deletes weight on a failure and multiplies by the reciprocal background probability on success. The maximal query remains maximal on success. The stated total variation identity uses the reported anomalous index alone.",
+  "start_page": 2,
+  "start_heading": "Adaptive lists for a single forced port",
+  "primary": "papers/ranked-lists/main.pdf",
+  "reading_copy": "H04.pdf",
+  "pages": 3,
+  "papers": [
+    {
+      "path": "papers/ranked-lists/main.pdf",
+      "title": "Adaptive lists for a single forced port",
+      "start": 2,
+      "end": 3,
+      "document": "ranked-lists"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/ranked-lists/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/2611.26951v1#page=22",
+    "https://arxiv.org/abs/2611.26951v1"
+  ],
+  "associated_identifiers": [],
+  "source_sha256": "662b1458908112e3281a76747141208480b67d69ea890b7ed04b89af79db2a14",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-H04",
+  "scope": "For a message reporting the sole exceptional index, the optimal simulation distance is one minus the value at $d=1$. This equality concerns that first message. Additional messages can carry further distinguishing information.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "The underlying detection problem is a finite special case motivated by sample verification. The objective is to include one hidden position in a list of prescribed size.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/H04/papers/ranked-lists/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "H04.pdf",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/ranked-lists/main.pdf",
+    "papers/ranked-lists/main.tex",
+    "proofs/scope.json",
+    "proofs/scope.py",
+    "reader.html",
+    "record.json",
+    "repro/lists/verify-lists.py",
+    "repro/receipts/lists/verify-lists.py.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "The list objective uses a known prior and one exceptional location. Extending first-message equality to full simulation requires the correct-branch submeasure to be dominated by the target law.",
+  "checks": "CHECKS.json",
+  "read_sha256": "4d8a6445f130f7f624e12e7b633100fc0b198b956783e86d45d11bce08512633",
+  "article_source_sha256": "a5ea93c4c89e7b3a4a0afda651ca9a5957952f80eef7f68f7dbd9c5a278b2544",
+  "article_pdf_sha256": "bebd6e66d723301af6a123731c1dfcb652728e2adfce2da38fa6c8241fd94c82",
+  "build_report": "BUILD-REPORT.json"
+}

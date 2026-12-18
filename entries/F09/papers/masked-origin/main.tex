@@ -1,0 +1,294 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Masked origin guesses and the loss of one polynomial degree},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{masked-origin-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 095}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.032}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\TV}{d_{\rm TV}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\title{Masked origin guesses and the loss of one polynomial degree}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+Every strict gain of a supporting functional in the one-extra-trial comparison of \cite{roc} persists under the requirement that coordinatewise maximum a posteriori guesses be optimal for all independent posteriors. An explicit odd block with one common random flip witnesses every parameter pair with some gain. We realize these tests by separate local rules and show degree loss for the probability of each individual transcript after averaging a centered hidden input. The constructions use both full lists of sample names. They identify a limit of a polynomial argument and leave the short-link communication question open.
+\end{abstract}
+
+\section{Independent posteriors}
+Let $m\ge1$, $d=m-1$, $1/2\le p<r<1$, and
+\[
+ B_{m,b}(z)=\sum_{i=0}^m\binom mi z^i(1-z)^{m-i}b_i,\qquad
+ \mathcal P_{m,d}=\{B_{m,b}:0\le b_i\le1,\ \deg B_{m,b}\le d\}.
+\]
+A payoff $b$ pays $b_i$ for $i$ correct guesses of $m$ binary labels.
+Call it MAP-optimal if guessing a most likely label in each coordinate maximizes the expected payoff for every product posterior, even allowing joint randomized guess strings independent of the true labels given the posterior data. Ties are arbitrary.
+
+\begin{lem}\label{vertices}
+MAP-optimality is equivalent to
+\[
+ \E b_{v+Z}\ \ge\ \E b_{j+Z},\qquad
+ 1\le v\le m,\quad 0\le j<v,\quad Z\sim\Bin(m-v,1/2).
+\]
+For any such payoff $B_{m,b}$ is nondecreasing on $[1/2,1]$.
+\end{lem}
+\begin{proof}
+Write the most likely correctness probabilities as $(1+t_i)/2$, where $0\le t_i\le1$. Each fixed competing string changes some signs of the $t_i$. The gain from using the most likely string is affine in each $t_i$ separately, hence a convex combination of its values on the Boolean vertices. At a vertex with $v$ certain positions, a competitor gets $j$ of them right and the others outside those $v$ positions are fair. This gives exactly the inequalities, including equality for $j=v$. Randomization is a mixture of fixed strings. To compare $1/2\le x<y\le1$, take independent posteriors of common MAP success $y$ and independently flip each guess with probability $(y-x)/(2y-1)$. The resulting independent successes have mean $x$.
+\end{proof}
+
+\section{All supporting directions that improve}
+For $0\le h\le d$ set
+\[
+ \lambda_h=(r/p)^h((1-r)/(1-p))^{d-h},\quad
+ \mathcal L_h(P)=P(r)-\lambda_hP(p),\qquad
+ M_h=\max_{P\in\mathcal P_{d,d}}\mathcal L_h(P).
+\]
+Put $u=p/(1-p)$, $v=r/(1-r)$, $D_h=2\lfloor h/2\rfloor$ and
+\[
+ H_j=\frac{(1-p)u^{-j}-(1-r)v^{-j}}{r-p},\qquad D=D_d.
+\]
+\begin{thm}\label{facet}
+There exists $P\in\mathcal P_{m,d}$ with $\mathcal L_h(P)>M_h$ if and only if $H_{D_h}<1$. Whenever this holds one can choose the $m$-trial payoff dyadic and MAP-optimal. In particular, restricting to MAP-optimal payoffs preserves the set of strictly improved facets. No assertion about the magnitude of the optimal gain under this restriction is needed.
+\end{thm}
+\begin{proof}
+We include the one-extra-trial calculation of \cite{roc}. A $d$-trial maximizer has $a_i=0$ for $i<h$, $a_h=1/2$ and $a_i=1$ for $i>h$, since the likelihood ratios strictly increase. Ignoring a uniformly chosen trial gives
+\[
+ b^0_i=((m-i)a_i+i a_{i-1})/m
+\]
+with missing indices assigned zero. This is zero below $h$, one above $h+1$, and strictly between zero and one at $h,h+1$.
+The degree restriction is
+\begin{equation}\label{alt}
+                      \sum_{i=0}^m(-1)^i\binom mi b_i=0 .
+\end{equation}
+Write $w_i=r^i(1-r)^{m-i}-\lambda_h p^i(1-p)^{m-i}$.
+Then $w_h=-r^h(1-r)^{d-h}(r-p)<0$ and $w_{h+1}=-w_h$.
+By \eqref{alt} the coefficient of $b_i$ divided by $\binom mi$ in $\mathcal L_h$ can be replaced by
+$w_i-(-1)^{i-h}w_h$. This vanishes at $h,h+1$. On the right
+$w_{h+1+j}/w_{h+1}=(rv^j-pu^j)/(r-p)\ge1$ for $j\ge0$ in range. On the left $w_{h-j}/w_h=H_j>0$. Thus if $H_j\ge1$ for even $0\le j\le h$, the signs certify optimality of $b^0$. It suffices to check $D_h$, since $H_0=1$ and the derivative of $H_j$ in real $j\ge0$ has the sign of
+$(1-r)\log(v)(u/v)^j-(1-p)\log u$, which is decreasing.
+
+Suppose $H_{D_h}<1$, so $D_h\ge2$. Set $i=h-D_h$ and change just
+\[
+ b_i=b_i^0+\epsilon,\qquad
+ b_h=b_h^0-\epsilon\binom mi/\binom mh .
+\]
+This preserves \eqref{alt} and for small $\epsilon>0$ strictly improves the functional by
+$\epsilon\binom mi w_h(H_{D_h}-1)>0$.
+
+For $b^0$ the inequalities of Lemma~\ref{vertices} are strict whenever $j<h+2$. Indeed the integer intervals $[j+z,v+z]$ for $0\le z\le m-v$ cover every adjacent step from $j$ through $m$. The vector $b^0$ is nondecreasing and has at least one strict step there. In particular $b^0_{h+1}-b^0_h=(m-1)/(2m)>0$ in the case under consideration. For $j\ge h+2$ only the unchanged plateau of ones is involved. Thus sufficiently small $\epsilon$ preserves all inequalities.
+
+If $b_0=0$, increase it slightly and compensate at $h$ using \eqref{alt}. This is possible since $b_h$ remains interior, all required strict inequalities persist, and the upper plateau stays fixed. Round entries $1,\ldots,m$ to sufficiently accurate dyadics, keeping zeros and ones exact. Determine $b_0$ by \eqref{alt}. It is dyadic and stays interior by continuity. All strict comparisons persist and the plateau is unchanged.
+\end{proof}
+
+For any such witness put $s=P(p)$, $c=P(r)$. Then $c>s$ by comparison with the constant $s$ test. The smallest number $J$ of trials allowing size at most $s$ at $p$ and power at least $c$ at $r$ is exactly $m$. Indeed a smaller test could be elevated to $d$ trials and would violate the definition of $M_h$.
+
+\section{A common flip on an odd block}
+\begin{prop}\label{mask}
+Whenever some facet improves, the following single rule improves the last one. Put $b_*=D+1$ and $t=m-b_*\in\{0,1\}$. Demand correct guesses on the first $t$ coordinates and either all correct or all incorrect on the remaining block $I$ of odd size $b_*$. The rule is MAP-optimal for every product posterior. For independent guesses with common success $z$ its power is
+\[
+                    P_*(z)=z^t(z^{b_*}+(1-z)^{b_*}).
+\]
+This polynomial belongs to $\mathcal P_{m,d}$ and $J=m$ for $s=P_*(p)$, $c=P_*(r)$.
+\end{prop}
+\begin{proof}
+The probability of the block event for relative guess signs $\delta_i\in\{\pm1\}$ and posterior biases $x_i\ge0$ is
+\[
+ 2^{-b_*}\left(\prod_{i\in I}(1+\delta_i x_i)+
+                 \prod_{i\in I}(1-\delta_i x_i)\right)
+ =2^{1-b_*}\sum_{\substack{S\subseteq I\\ |S|\ {\rm even}}}
+                 \prod_{i\in S}\delta_i x_i .
+\]
+This is maximal when all signs are positive. The separate ordinary coordinate, if present, is independent and also maximized by its most likely guess. The displayed expansion proves monotonicity for common $z\ge1/2$. For the Bernstein representation, average the rule over permutations of coordinates. Oddness cancels the top term. By the derivative argument above, any failed facet implies $H_D<1$. Directly,
+\[
+ \frac{P_*(r)}{r^d}-\frac{P_*(p)}{p^d}=(r-p)(1-H_D)>0.
+\]
+Every $d$-trial test has power at most $(r/p)^d$ times its size. This proves the claim.
+\end{proof}
+For instance $m=3$, $p=3/4$, $r=99/100$ gives $(s,c)=(7/16,9703/10000)$.
+For guesses $g_i\in\{\pm1\}$ let $Y_i=g_i$ on the ordinary coordinate and $Y_i=R g_i$ on $I$ using a single independent fair sign $R$. Testing $Y$ by the same rule against the true labels leaves acceptance unchanged. For every $y$,
+\begin{equation}\label{odd}
+ \Pr[Y=y\mid g]=2^{-m}\prod_{i\notin I}(1+y_i g_i)
+             \sum_{\substack{S\subseteq I\\ |S|\ {\rm even}}}
+                   \prod_{i\in S} y_i g_i .
+\end{equation}
+Indeed one averages the point mass expansion over $R$. Every term has degree at most $m-1$ in $g$. This holds before combining outputs into accept and reject.
+
+
+\section{All nonnegative slopes}
+\begin{thm}\label{allslope}
+For any $\lambda\ge0$, define $L_\lambda(P)=P(r)-\lambda P(p)$.
+If the maximum over $\mathcal P_{m,d}$ strictly exceeds that over $\mathcal P_{d,d}$, there is a dyadic MAP-optimal payoff witnessing a strict gain. Moreover the largest ratio $P(r)/P(p)$ among nonzero tests in $\mathcal P_{m,d}$ is
+\[
+         \max\{\lambda_d,\ P_*(r)/P_*(p)\}.
+\]
+\end{thm}
+\begin{proof}
+We may take $m\ge2$, since for $m=1$ only constants are allowed. At $\lambda=\lambda_h$ use Theorem~\ref{facet}. Between $\lambda_h$ and $\lambda_{h+1}$, the $d$-trial optimum accepts precisely the counts greater than $h$. Its elevation $b^0$ has just one interior entry $b^0_{h+1}$. Use \eqref{alt} to eliminate that entry. At both endpoint slopes all coefficients on $i\ge h+2$ are nonnegative by the right-hand sign computation in Theorem~\ref{facet}. Hence they remain so throughout the interval. A gain therefore requires some positive coefficient on the left, $i\le h$. Increasing that $b_i$ slightly and compensating at $h+1$ works. The strict vertex inequalities for $j<h+2$ follow as before from the monotone starting point with a strict step at $h+2$, while the plateau is unchanged.
+
+To handle the exterior intervals, the nonnegative weights $\binom mi b_i$ have equal even and odd totals by \eqref{alt}. Splitting them along any coupling of the two totals writes the polynomial as a nonnegative sum of pairs
+\[
+             z^i(1-z)^{m-i}+z^j(1-z)^{m-j},\qquad i>j,\quad i-j=\ell\ \text{odd}.
+\]
+Conversely a sufficiently small positive multiple of each pair is admissible. The power-to-size ratio of a sum is a weighted mean of the individual ratios. For fixed $\ell$ the ratio increases with $i$, with factor $v/u$ per step. At $j=0$ it equals
+\[
+        ((1-r)/(1-p))^m (1+v^\ell)/(1+u^\ell),
+\]
+which increases with $\ell$ since $v>u\ge1$. Its minimum is $\lambda_0$. This also applies to the complement $1-P$, so at $\lambda\le\lambda_0$ the constant one is optimal.
+
+At $i=m$ the ratio is
+\[
+            (r/p)^m (1+v^{-\ell})/(1+u^{-\ell}).
+\]
+It takes its maximum at $\ell=1$ or $D+1$. Indeed the logarithmic derivative of the last factor is
+$\log(u)/(1+u^\ell)-\log(v)/(1+v^\ell)$.
+For $u=1$ this is negative. Otherwise its sign changes at most once from negative to positive, since $(1+v^\ell)/(1+u^\ell)$ increases. This proves the ratio formula. At $\lambda\ge\lambda_d$ a strict gain over the zero test can therefore be witnessed by $P_*$, whose symmetric payoff is MAP-optimal by averaging over the position of the block.
+
+Finally any strict MAP-optimal witness here can first be mixed by an arbitrarily small positive amount with $b_i=1/4+i/(2m)$. This last test has degree one, lies strictly inside the cube and satisfies all the vertex inequalities strictly. Round entries other than $b_0$ to sufficiently accurate dyadics and recover $b_0$ by \eqref{alt}. This preserves strict gain and all constraints.
+\end{proof}
+For a strict witness at any of these slopes we again have $J=m$ by separation. This result compares existence of a strict improvement at a slope. It does not identify the largest improvement within the MAP-optimal class.
+
+\section{Realization with two local algorithms}
+Keep $m,p,r$ and the payoff, including any dyadic denominator, fixed as $k$ grows. Use the sample-only model of \cite{cpsty,interactive}. A verifier privately draws independent fair origins $L_i\in\{+1,-1\}$ and independent samples $x_i$ from $P_0$ for $+1$ and $P_1$ for $-1$, where $P_0,P_1$ are laws on $[k]$. Both parties receive all $m$ names. Each knows only its local law and has input-independent shared randomness. Conditional on the names the origins are independent. The exact MAP guess compares the two masses at a name. Before conditioning, its correctness indicators are independent with common mean
+$z=(1+\TV(P_0,P_1))/2$, by summing $\max(P_0(x),P_1(x))/2$.
+Put $a=2p-1$, $e=2r-1$. The near and far conditions are $\TV\le a$ and $\TV\ge e$.
+
+\begin{thm}\label{protocol}
+For either the dyadic payoff of Theorems~\ref{facet} and~\ref{allslope} or the block rule of Proposition~\ref{mask}, use its own polynomial $P$ and $s=P(p)$, $c=P(r)$. One simultaneous round with $m$ samples attains uniform far completeness $c-o(1)$ and near soundness $s+o(1)$ against commuting strategies. It uses $2m\lceil\log_2 k\rceil+(\log(2k))^{o(1)}$ bits. Honest local views are perfectly simulable from the local law and sample access. The full honest verifier view on far inputs admits a sample-only simulator of variation error at most $1-c+o(1)$. Each simulator uses $m$ draws. In the ideal randomization, conditional on fixed names and verifier coins, every honest transcript probability is a multilinear polynomial of degree at most $m-1$ in the rounded guess signs. Finite tapes preserve this last statement up to uniform $o(1)$ variation error.
+\end{thm}
+
+\paragraph{Local comparison.}
+We detail the first-difference lists of \cite{round}. Round entries below $\alpha/k$ to zero and the others down to a grid $\alpha(1+\alpha)^j/k$, $j\ge0$. Each law loses at most $2\alpha$ in total mass. The rounded comparison $g_i$, with a fixed tie choice, loses at most $2\alpha$ in marginal success, since on each reversal half the absolute difference of the two original masses is bounded by half the sum of the rounding losses. Conditional on names the probability difference per coordinate is nonnegative, averaging to this loss. Coupling the independent conditional correctness indicators gives error at most $2m\alpha$ for every payoff in $[0,1]$.
+
+Encode bucket indices in increasing order using $\ell\ge2$ bits. With strings $x',y'$ in decreasing significance order the two lists use the keys
+\[
+ \begin{array}{c|cc}
+ & A & B\\ \hline
+ 0\le j<\ell &(j,x'_{<j},x'_j,1-x'_j)&(j,y'_{<j},1-y'_j,y'_j)\\
+ j=\ell &(\ell,x')&(\ell,y')
+ \end{array}
+\]
+and disjoint dummy keys up to length $Q=2^{\lceil\log_2(\ell+1)\rceil}$. The unique common key encodes the first difference or a tie, determining $g_i$ for both parties. Give every other key its indicated guess or a fixed default. Independently for each position and possible key draw a common random label from a power-of-two alphabet of size $H\in[4mQ^2/\tau,8mQ^2/\tau)$. Independently shift each party's list at each position by a uniform XOR offset. These random choices use the provers' shared tape. Send the ordered labels. Reject a repeated label within a list or any sample without exactly one common label. The probability of any collision between distinct keys in use at a position, summed over positions, is at most $\tau$.
+
+\paragraph{Direct block protocol.}
+For each sample and key use an independent shared fair sign $U$. Along with its label send $U$ from $A$ and $U$ times the key's guess from $B$, multiplying the latter also by the same $R$ of \eqref{odd} on the odd block. Multiply the matched entries to recover $Y_i$. Apply the block test to $Y,L$. The honest comparison is implemented except on collisions. Even arbitrary dishonest joint answers independent of $L$ given the names cannot exceed the conditional optimum of Proposition~\ref{mask}. A rejected malformed answer can only decrease acceptance. This proves soundness, and the rounding and collision bounds give completeness.
+
+Conditional on the names and verifier coins, the complete answer law is a fixed stochastic map of $Y$. At each sample the true matching locations are independent uniform positions, the labels are independent uniform except for the true match, and the two matched signs are a fair pair of prescribed product $Y_i$. All unmatched signs are independent fair, even given $R$ and all actual keys. This description includes spurious label coincidences and rejection. Equation~\eqref{odd} therefore applies to every transcript event. For simulation, generate the origins and names and take $Y$ uniform between $L$ and its block flip, then use this same map and the real decision rule. Whenever the unmasked rounded guess satisfies the block condition this is exactly the conditional law. The failure probability is at most $1-c+2m\alpha$ on far pairs. Taking $\alpha=\tau=1/\lceil\log_2(4k)\rceil$ gives $\ell=O(\log\log(4k))$, with additional communication $O_m(\ell\log H)=O_m(\log\log(4k)\log(2+\log\log(4k)))$.
+
+\paragraph{General dyadic payoff.}
+We use the signed-string estimate and selector construction of \cite[Sections 2--4]{round}, specifying the change of predicates. Write $2^n b_i$ as integers. The verifier draws a private uniform $n$-bit string $u_0$. For all guess strings $g'$ and all $n$-bit strings $s'$ the hidden predicates are
+\[
+ F_{g',s'}=\ind\{\operatorname{int}(u_0\oplus s')<
+                   2^n b_{\#\{i:g'_i=L_i\}}\}.
+\]
+Given the names, the signed-string estimate bounds commuting-strategy acceptance by
+$\max_{g',s'}\Pr(F_{g',s'}=1\mid x)+o(1)$ uniformly in the prior of the hidden record. Its hypotheses are finite binary predicates, the common-label selectors above with one vector slot per tuple of positions, and the signed questions and score of that paper. The estimate uses only the maximum predicate mean, allowing arbitrary dependence among predicates. Here each fixed $s'$ gives precisely the original mean payoff for $g'$. Lemma~\ref{vertices} identifies the maximum and proves monotonicity on the promise range. This replaces the monotonicity assumption on the entries of $b$ used in the application in \cite{round}.
+
+For clarity, at every repetition with fresh fair sign $C$, each predicate receives a uniform even sign string on one side and its product with a random even sign string of prescribed mean $C\rho F_{g',s'}$ on the other. Here $\rho>0$ and the length and repetition count are the parameters of \cite{round}. Each prover uses the same hidden shared uniform seed $s$ of $n$ bits in every slot and the guess string specified by that slot's tuple of local keys. At each tuple of actual keys and repetition apply an independent shared uniform coordinate permutation and uniform even sign mask to the selected local question. These transforms are independent of the seed and of the list randomness. On the true matching tuple the product has the prescribed mean, and the signed score accepts precisely for a passing predicate in the absence of collisions.
+
+With all verifier coins fixed, the transformed pair is uniform on pairs with the specified product mean, since coordinate permutations act transitively on that layer and the mask randomizes the first string. Every other slot is independently uniform, since the actual key tuples coincide only at the true match. This includes all unused slots and is valid on label collisions as well. Thus after averaging the hidden seed the complete response law is a mixture of two fixed kernels with passing weight
+\[
+                    b_{\#\{i:g_i=L_i\}} .
+\]
+The degree-$m$ Walsh coefficient of this function of $g$ is
+$2^{-m}(\prod_i L_i)\sum_i(-1)^{m-i}\binom mi b_i=0$ by \eqref{alt}. This proves the claimed degree bound. The verifier simulator generates all its actual coins and questions and uses the passing kernel. On far inputs its error is at most $1-c+2m\alpha$ before finite-tape errors. Honest acceptance loses at most $2m\alpha+\tau$ before those errors.
+
+The predicate count $2^{m+n}$ is fixed. At each fixed error tolerance \cite[Section 4]{round} gives additional communication $(\log(2k))^{o(1)}$. Use tolerances $1/j$ with $\alpha,\tau\le1/j$ and $j\to\infty$ sufficiently slowly that this cost is at most $(\log(2k))^{1/j}$, by increasing the cutoff for each integer $j$. The explicit bounds there allow the cutoffs to be fixed in advance. As in that construction, approximate non-dyadic choices with aggregate variation error $o(1)$, keeping the difference strings on their prescribed layers and the first strings exactly uniform. Each question marginal stays uniform. The conditional kernel argument remains exact with ideal shared transforms even for the actual verifier tape. Approximating the shared transforms costs $o(1)$ uniformly conditional on that tape. This is a bound on the entire answer distribution.
+
+\paragraph{Locality and simulation.}
+Both constructions use one pair of fixed algorithms for every input pair at a given $k$. The two provers never compute the joint comparison locally. Each computes only its candidate list and associated answers. To use a single algorithm with no external role index, as in \cite{short}, draw a private fair verifier bit $R_0$. Send physical party $i$ the virtual role $i\oplus R_0$ and route the virtual oracle calls and messages accordingly. The two extra bits change no bound. Each unlabelled local view is generated from the given law, a fair role, fresh shared tape, $m$ names from the equal mixture and, when used, a uniform local signed array. Compute the local answer by the same algorithm. This is exact since every question marginal conditional on the names and origins is as prescribed. The verifier simulator keeps $R_0$, virtual origins, physical calls, names, all its other private coins, messages and the decision. Conditioning on $R_0$ reduces to the preceding proofs. A role swap changes the orientation of all strict comparisons by a fixed sign. The individual simulation claim is exact. The verifier error bound allows information on failed tests and gives no assertion of perfect verifier privacy. This completes the proof of Theorem~\ref{protocol}.
+
+\section{Individual transcripts on the centered inputs}
+Here is the scope of the degree conclusion for the separate inputs of \cite{interactive}. Fix $e<e'<1$, $L_0\ge2$ and $R_1=(1+e')/(1-e')$. Independently at every address $i$, draw a fair sign $\sigma_i$ and independently a height $h_i$ with probability proportional to $R_1^{-h_i}$ on $\{0,\ldots,L_0-1\}$. Write
+\[
+ w_i=R_1^{h_i}/\E R_1^{h_i},\quad U_i=w_i(1+e'\sigma_i),\quad
+ V_i=w_i(1-e'\sigma_i),\quad W=\max_{h_i}w_i .
+\]
+Freeze the honest local algorithms on the separately normalized $U,V$. For $z\in[-1,1]$, the actual physical sampling laws have masses
+\[
+ \frac{w_i(1+\delta z\sigma_i)}{k Z_\delta(z)},\qquad
+ Z_\delta(z)=k^{-1}\sum_i w_i(1+\delta z\sigma_i),\quad \delta\in\{+1,-1\}.
+\]
+Use uniform fallback for a zero normalizer. A reference tape has all verifier coins and independent uniform names $I_1,\ldots,I_m$. Write $\delta_j$ for the physical origin sign of sample $j$. The unnormalized likelihood is
+\[
+                  \Lambda_z=\prod_j w_{I_j}(1+\delta_j z\sigma_{I_j}).
+\]
+
+\begin{prop}\label{center}
+There is a common family of nonnegative measures on full verifier views, of degree at most $m-1$ in $z$ on every event, approximating the true view laws after averaging over the hidden instance, uniformly in $z$ and events within $2^m m/L_0+o_{k\to\infty;L_0}(1)$. Degree loss holds on distinct interior tapes after conditioning on all $U$ and averaging the other input, and likewise interchanging $U,V$. The measures here may have total mass different from one.
+\end{prop}
+\begin{proof}
+Let $\Delta=|k^{-1}\sum_i w_i-1|+|k^{-1}\sum_i w_i\sigma_i|$. This is bounded for fixed $L_0$, with $\E\Delta=O_{L_0}(k^{-1/2})$ by independence. The unnormalized likelihood is the true likelihood times $\prod_j Z_{\delta_j}(z)$, even at fallback. The error in using it is at most $\E[(1+\Delta)^m-1]$ since the true likelihood integrates to one conditional on the instance. With probability tending to one every rounded physical comparison agrees with $\sigma_i$ simultaneously. Indeed for small $\Delta$ the normalized larger and smaller masses at each address have ratio at least $R_1(1-\Delta)/(1+\Delta)>1$ bounded away from one. The smaller is bounded below by a fixed positive multiple of $1/k$ for fixed $L_0$. The grid therefore preserves every ordering for sufficiently small $\alpha$. Replace all guesses by these signs in virtual orientation and use the ideal conditional kernels of Theorem~\ref{protocol}. This costs $o(1)$ for fixed $L_0$ since $\Lambda_z\le(2W)^m$.
+
+Up to a constant $U_i$ is $R_1^{h_i+\ind_{\{\sigma_i=1\}}}$. Call exponents $0,L_0$ endpoints. Weighting by $w_i$ makes the height uniform and leaves the sign fair. Consequently $\E[w_i\sigma_i\mid U_i]=0$ at interior values and the weighted endpoint mass is $1/L_0$. Discard repeated indices and sampled endpoints of $U$. The costs are at most $(2W)^m\binom m2/k$ and $2^m m/L_0$, respectively, the latter by independence on distinct indices and $\Lambda_z\le2^m\prod_j w_{I_j}$.
+
+Fix $U$ and a retained tape. Given these, the hidden variables at distinct addresses are independent. For any full verifier event, let $K$ be its ideal conditional probability on this tape as a function of the $m$ sampled signs. It has degree at most $m-1$. The coefficient of $z^m$ in the conditionally averaged $\Lambda_z K$ is
+\[
+        \Big(\prod_j\delta_j\Big)
+        \E\left[K\prod_j w_{I_j}\sigma_{I_j}\ \middle|\ U\right]=0 .
+\]
+In each monomial at least one address is missing, and its conditional centered factor integrates to zero. Nonnegativity follows directly from the retained likelihood and kernel. Integrating proves the claim. Exchanging the inputs uses the corresponding endpoints of $V$. Without conditioning on either input the same proof uses $\E[w_i\sigma_i]=0$ at every address and needs no endpoint deletion.
+\end{proof}
+
+The cancellation also applies to a product of address-dependent affine factors if their linear coefficients are conditionally centered, the hidden coordinates are conditionally independent, and every kernel monomial omits an address. The statement concerns the averaged likelihood on the reference experiment. It need not hold for a fixed realization of both hidden inputs or after conditioning on the transcript itself.
+
+\paragraph{Communication implication.}
+The protocols send all $m$ names on each link. They show that MAP optimality, separate local rules, the stated simulation guarantees and even this eventwise degree loss do not force a valid $(m-1)$-trial payoff. They do not realize a link shorter than $m\log_2 k$ or rule out stronger consequences of a short transcript budget.
+
+\paragraph{Checks.}
+The companion \texttt{check.py} uses exact rational arithmetic on finite examples. The arguments above establish the general statements.
+
+\begin{thebibliography}{9}
+\bibitem{cpsty} C. Canonne, S. Polgar, A. V. Singh, S. A. Thyagarajan and J. Q. Yang.
+\href{https://arxiv.org/pdf/2611.26951v1\#page=8}{Verification of Statistical Properties: Redefining the Possible}, Definitions 1.4--1.7.
+\bibitem{round} Yang-Guang Yang. \emph{One simultaneous round for private farness verification with commuting-operator soundness}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F01/papers/quantum-soundness/main.pdf}{CRY-01-F01}.
+\bibitem{short} Yang-Guang Yang. \emph{How many samples can a short transcript use? A converse for farness verification}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F11/papers/short-transcripts/main.pdf}{CRY-01-F11}.
+\bibitem{interactive} Yang-Guang Yang. \emph{Communication and feedback in interactive farness verification with prior entanglement}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F09/papers/interaction/main.pdf}{CRY-01-F09}.
+\bibitem{roc} Yang-Guang Yang. \emph{Sharp two-link bounds with unrestricted feedback via tests of reduced polynomial degree}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F09/papers/feedback/main.pdf}{CRY-01-F09}.
+\end{thebibliography}
+\end{document}

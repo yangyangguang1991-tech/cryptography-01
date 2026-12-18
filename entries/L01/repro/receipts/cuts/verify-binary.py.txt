@@ -1,0 +1,1 @@
+{"verified": true, "weighted_instances": 58, "enumerated_deterministic_profiles": 50140, "independently_certified_dual_pairs": 1067, "pointwise_box_inequalities": 1020, "largest_player_count": 7, "random_xor_products": 36, "strict_xor_products": 2, "sharp_common_observation_examples": 75}

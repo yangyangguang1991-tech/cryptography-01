@@ -1,0 +1,147 @@
+{
+  "identifier": "CRY-01-H02",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C057",
+      "argv": [
+        "verify-program.py"
+      ],
+      "suite": "asymptotic",
+      "extended": false,
+      "output": "repro/receipts/asymptotic/verify-program.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:56:42Z",
+      "end": "2026-12-18T20:56:50Z",
+      "code": 0,
+      "seconds": 7.906,
+      "program_sha256": "3cda289ea0753293ffeda78f46ada8af4f1471fb76e87b59260e8bd870301a3e",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "d52dca430cd02e698f72f8145dc0e5a3b7cc2898b03d2696fa2bd92987d124bd",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/asymptotic/verify-program.py.txt",
+      "replay_sha256": "4f46e8edf521d06c4f512e3019cdbdc8296b980e4af20cc78f557c29b30184e5",
+      "published_log_sha256": "4f46e8edf521d06c4f512e3019cdbdc8296b980e4af20cc78f557c29b30184e5"
+    },
+    {
+      "id": "C058",
+      "argv": [
+        "tail-chains.py"
+      ],
+      "suite": "asymptotic",
+      "extended": false,
+      "output": "repro/receipts/asymptotic/tail-chains.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:57:08Z",
+      "end": "2026-12-18T20:57:15Z",
+      "code": 0,
+      "seconds": 7.532,
+      "program_sha256": "c530d944052a96250127e6e4839ada1f9e7f46cbcf806850f8e1e40e94f8690c",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "fec923ba590d21b3b255ca0b7c71e1116d61124f32a881fef9efd527be5871bd",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/asymptotic/tail-chains.py.txt",
+      "replay_sha256": "4a66c1c1b97da54ba43716920e965c77c426e5c588c332596d8df7088ab1ce43",
+      "published_log_sha256": "4a66c1c1b97da54ba43716920e965c77c426e5c588c332596d8df7088ab1ce43"
+    },
+    {
+      "id": "C059",
+      "argv": [
+        "verify-infinite-faces.py"
+      ],
+      "suite": "asymptotic",
+      "extended": false,
+      "output": "repro/receipts/asymptotic/verify-infinite-faces.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:58:42Z",
+      "end": "2026-12-18T20:58:49Z",
+      "code": 0,
+      "seconds": 6.266,
+      "program_sha256": "726ad7ffd9e9c0d737fbc346f520126cebb3311158d709e66e5c20ae2e0a5ebb",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "e9c23cf9ca1b84e3568ab8c8d83c59b9497e8265f5a595b28be4fe8371c2720f",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/asymptotic/verify-infinite-faces.py.txt",
+      "replay_sha256": "a4892c733ed84f99c980c99ca5e8f5f5a7558de6f158cb41d260511a97036b1b",
+      "published_log_sha256": "a4892c733ed84f99c980c99ca5e8f5f5a7558de6f158cb41d260511a97036b1b"
+    },
+    {
+      "id": "C060",
+      "argv": [
+        "regularized.py"
+      ],
+      "suite": "asymptotic",
+      "extended": false,
+      "output": "repro/receipts/asymptotic/regularized.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:55:24Z",
+      "end": "2026-12-18T20:55:31Z",
+      "code": 0,
+      "seconds": 7.75,
+      "program_sha256": "6f15e75b438346a5984f4e63a9055137f101eeb869990abed402122b33a356a7",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "6d656e106aa5852f2f9db1e3537c0d1ac87eeafdca6ee85e07d18e635d3c06bb",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/asymptotic/regularized.py.txt",
+      "replay_sha256": "d94042584fd16c6bb923ab5fc783d9af37ef846479c0afaff57dd58ef99863d2",
+      "published_log_sha256": "d94042584fd16c6bb923ab5fc783d9af37ef846479c0afaff57dd58ef99863d2"
+    },
+    {
+      "id": "C061",
+      "argv": [
+        "coefficient-game.py"
+      ],
+      "suite": "asymptotic",
+      "extended": false,
+      "output": "repro/receipts/asymptotic/coefficient-game.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:23Z",
+      "end": "2026-12-18T20:59:25Z",
+      "code": 0,
+      "seconds": 2.688,
+      "program_sha256": "b4ac4e4a2740c4891ceaad733eabb7292233704b7370300cf0317889bfcf6c05",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "0bdec1fe183265551b65d3bda9fab2967f60168a8a95deaac72ab5237be90869",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/asymptotic/coefficient-game.py.txt",
+      "replay_sha256": "d57fc1536238e12ffd1b9246feb0800bd7701e872c35428d63f94c98d3959317",
+      "published_log_sha256": "d57fc1536238e12ffd1b9246feb0800bd7701e872c35428d63f94c98d3959317"
+    }
+  ],
+  "supplementary": [
+    {
+      "id": "H02",
+      "check_id": "S025",
+      "command": "proofs/three_port.py",
+      "source": "8a19d1c30375974ee24daf865edf9dc1da2a4cb17df1a03a511f1ea5c6cdd288",
+      "passed": true,
+      "code": 0,
+      "start": "2026-12-18T20:04:00Z",
+      "end": "2026-12-18T20:04:08Z",
+      "output": "repro/receipts/S025-recalculation.txt",
+      "log_sha256": "91c746f5db60114fb267cbb71f05199a53538b348e28518ce8bd5d0696ba052b",
+      "replay_output": "repro/receipts/S025-recalculation.txt",
+      "replay_sha256": "91c746f5db60114fb267cbb71f05199a53538b348e28518ce8bd5d0696ba052b",
+      "checks": "Three-port enumeration and exact minimax coefficients for 368 indexed games"
+    }
+  ]
+}

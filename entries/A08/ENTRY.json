@@ -1,0 +1,99 @@
+{
+  "id": "A08",
+  "title": "A conditional spectral bound for affine threshold functions",
+  "field": "Boolean functions, secret sharing and prediction",
+  "classification": "Construction",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "For independent coordinate retention with probability $p$, if every balanced sign in odd dimension obeys the revised Gaussian erasure bound for $0<p<1/2$, every affine threshold sign $f$ obeys $W_0(f)+W_1(f)\\ge 2/\\pi$. Here $W_j$ sums squared Walsh coefficients of degree $j$.",
+  "status": "The singleton weight alone does not determine the full erasure curve. The finite spectral comparison is restricted to the specified classes and cannot be used as a nine-variable optimum over all balanced signs. The executable examples check 20 affine lifts and 60 erasure comparisons. The implication is proved analytically and assumes the revised conjecture.",
+  "focus": "The conditional implication assumes independent retention and the stated Gaussian erasure conjecture. The supplementary program tests twenty lifts and sixty exact erasure comparisons. These finite checks leave the premise open.",
+  "start_page": 3,
+  "start_heading": "Antipodal pairing on observed faces",
+  "primary": "papers/face-edits/main.pdf",
+  "reading_copy": "A08.pdf",
+  "pages": 4,
+  "papers": [
+    {
+      "path": "papers/face-edits/main.pdf",
+      "title": "Antipodal pairing on observed faces",
+      "start": 3,
+      "end": 4,
+      "document": "face-edits"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/face-edits/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay",
+    "python -B verify.py --supplementary"
+  ],
+  "references": [
+    "https://eccc.weizmann.ac.il/report/2026/063/",
+    "https://arxiv.org/abs/2510.20013v1",
+    "https://arxiv.org/abs/math/9811157v2",
+    "https://arxiv.org/abs/2608.27908v2",
+    "https://arxiv.org/pdf/2608.27908v2#page=11",
+    "https://arxiv.org/pdf/2105.10386#page=115"
+  ],
+  "associated_identifiers": [
+    "A06"
+  ],
+  "source_sha256": "792b37e88fa88e02ca8e3cf9ae8f457da1f3d4e9fdcc69e4849f3af7ed4e5d06",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-A08",
+  "scope": "The singleton weight alone does not determine the full erasure curve. The finite spectral comparison is restricted to the specified classes and cannot be used as a nine-variable optimum over all balanced signs. The executable examples check 20 affine lifts and 60 erasure comparisons. The implication is proved analytically and assumes the revised conjecture.",
+  "article_pages": 2,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "Conjecture 2 of Kamath, Kumar and Manurangsi is the premise. Ivanisvili and Xie treat the original erasure problem. The target is the Benjamini–Kalai–Schramm conjecture, in the degree-zero-plus-one formulation of Fang and Wang, Conjecture 3. Only the implication is asserted. The tie-free homogenization is Fang and Wang, Observation 1 on page 11. The dimension-free target appears in O'Donnell's Conjecture 5.3. This implication concerns the constant alone.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/A08/papers/face-edits/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "A08.pdf",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/face-edits/main.pdf",
+    "papers/face-edits/main.tex",
+    "proofs/edge_cases.json",
+    "proofs/edge_cases.py",
+    "proofs/lifts.py",
+    "reader.html",
+    "record.json",
+    "repro/chow/nine-separators.json",
+    "repro/chow/verify-chow.py",
+    "repro/chow/verify-limits.py",
+    "repro/receipts/S036-recalculation.txt",
+    "repro/receipts/chow/verify-chow.py.txt",
+    "repro/receipts/chow/verify-limits.py.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "The erasure premise is Kamath, Kumar and Manurangsi's revised conjecture. Fang and Wang supply the homogenization. The target is the dimension-free constant in O'Donnell's Conjecture 5.3. The argument does not establish fixed-dimensional extremality.",
+  "checks": "CHECKS.json",
+  "read_sha256": "5bdb8515ed087f18f02061376635b0259318eafc59e0111533f987d1624fd7b8",
+  "article_source_sha256": "6a2b698cf609b74a5aad9fb7e5def917b4d520d8d3e836f47362384a995bfd78",
+  "article_pdf_sha256": "d9f9e3560c623d3d8201e3dca08a94a50e07e89d3e2fbf242fa9b1ea942ad1d7",
+  "build_report": "BUILD-REPORT.json"
+}

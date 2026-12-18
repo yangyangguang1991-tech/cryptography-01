@@ -1,0 +1,39 @@
+{
+  "identifier": "CRY-01-A09",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C018",
+      "argv": [
+        "a09.py"
+      ],
+      "suite": "example",
+      "extended": false,
+      "output": "repro/receipts/example/a09.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T21:00:14Z",
+      "end": "2026-12-18T21:00:14Z",
+      "code": 0,
+      "seconds": 0.703,
+      "program_sha256": "df67fe1f582f32699459b3e48ed57bb2e72ce7c7e158546b29c742eecc138b47",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "88336c203bdb3fb48fac6e797734a79f4e2a2c182eb0208ead9a1f275b42cbd1",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/example/a09.py.txt",
+      "replay_sha256": "e9a962918336e7a9499fc19607a2e3ab6ffe08c463ce2cc12490c9220ddf4a4d",
+      "published_log_sha256": "e9a962918336e7a9499fc19607a2e3ab6ffe08c463ce2cc12490c9220ddf4a4d"
+    }
+  ],
+  "supplementary": []
+}

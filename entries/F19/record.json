@@ -1,0 +1,55 @@
+{
+  "id": "F19",
+  "title": "Threshold tails for independent finite-field challenges",
+  "topic": "Distribution testing, zero knowledge and communication",
+  "category": "Bounds",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "subset-tails"
+  ],
+  "check_suites": [
+    "example"
+  ],
+  "commands": [
+    {
+      "suite": "example",
+      "argv": [
+        "f19.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/example/f19.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. Verification of Statistical Properties: Redefining the Possible. arXiv:2611.26951v1 (2026)",
+      "url": "https://arxiv.org/abs/2611.26951v1"
+    },
+    {
+      "title": "Ravishankar Ramanathan, Remigiusz Augusiak, Gláucia Murta. Generalized XOR games with $d$ outcomes and the task of non-local computation. arXiv:1502.02974v2 (2016)",
+      "url": "https://arxiv.org/abs/1502.02974v2"
+    },
+    {
+      "title": "Alessandro Panconesi, Aravind Srinivasan. Randomized Distributed Edge Coloring via an Extension of the Chernoff–Hoeffding Bounds. SIAM Journal on Computing 26 (1997), 350–368",
+      "url": "https://doi.org/10.1137/S0097539793250767"
+    },
+    {
+      "title": "Russell Impagliazzo, Valentine Kabanets. Constructive Proofs of Concentration Bounds. ECCC TR10-072 (2010), Theorem 1.1",
+      "url": "https://eccc.weizmann.ac.il/report/2010/072/"
+    },
+    {
+      "title": "arXiv 2611.26951v1, page 22",
+      "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+    }
+  ],
+  "scope": "For arbitrary nonsignalling answers the conclusion fails. Draw the first answer string uniformly and set the second to the coordinatewise target minus the first. Both marginals are uniform for every question pair, yet every coordinate wins.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "Illustration of a proof step",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-F19",
+  "collection_id": "CRY-01",
+  "statement": "Allow local classical responses with shared randomness or local quantum measurements on a shared state, without communication. For each independent challenge take uniform $x$ in the field of order eight and an independent fair bit $b$. One player sees only the field-element string and the other only the bit string. The players separately return $c,p$ in the field and win if $c+p=bx$. If $N$ counts wins in $n$ coordinates, $\\Pr(N\\ge nq)\\le\\exp[-nD(q\\Vert v)]$ for $v=(1+7/\\sqrt2)/8<q\\le1$. The complete question strings are mutually independent and independent of the shared state.",
+  "relation_to_prior_work": "The character expansion follows the method of generalized XOR games. The subset-to-tail implication is the generalized Chernoff bound of Panconesi and Srinivasan, stated by Impagliazzo and Kabanets as Theorem 1.1."
+}

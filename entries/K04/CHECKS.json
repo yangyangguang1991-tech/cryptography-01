@@ -1,0 +1,154 @@
+{
+  "identifier": "CRY-01-K04",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C070",
+      "argv": [
+        "arbitrary-bits.cjs"
+      ],
+      "suite": "manuscript-tests",
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/arbitrary-bits.cjs.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:27Z",
+      "end": "2026-12-18T20:59:31Z",
+      "code": 0,
+      "seconds": 3.89,
+      "program_sha256": "425a97f380ab8c48753eabd051d9807617c00e697ee08ebb099f1b54b986afb6",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "c6d47b2b8af59ceb884e85dc1b847a75513d858b4d38aecad723f99efd12b16e",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/manuscript-tests/arbitrary-bits.cjs.txt",
+      "replay_sha256": "c6d47b2b8af59ceb884e85dc1b847a75513d858b4d38aecad723f99efd12b16e",
+      "published_log_sha256": "c6d47b2b8af59ceb884e85dc1b847a75513d858b4d38aecad723f99efd12b16e"
+    },
+    {
+      "id": "C071",
+      "argv": [
+        "channel-geometry-1.cjs"
+      ],
+      "suite": "manuscript-tests",
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/channel-geometry-1.cjs.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:58:11Z",
+      "end": "2026-12-18T20:58:19Z",
+      "code": 0,
+      "seconds": 8.453,
+      "program_sha256": "8d5596af73d16176bc34fa9753e81a020d491c51742a699042f56dec14bfd021",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "43f6df89d23fc8f68634dc905f963d826a0b5c55c1cdf951574a7c0aff7c04ab",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/manuscript-tests/channel-geometry-1.cjs.txt",
+      "replay_sha256": "43f6df89d23fc8f68634dc905f963d826a0b5c55c1cdf951574a7c0aff7c04ab",
+      "published_log_sha256": "43f6df89d23fc8f68634dc905f963d826a0b5c55c1cdf951574a7c0aff7c04ab"
+    },
+    {
+      "id": "C072",
+      "argv": [
+        "channel-geometry-2.cjs"
+      ],
+      "suite": "manuscript-tests",
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/channel-geometry-2.cjs.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:15Z",
+      "end": "2026-12-18T20:59:18Z",
+      "code": 0,
+      "seconds": 3.204,
+      "program_sha256": "45df6b6404cfc819668b2afe41a37e98ef6f4caf9aed224b55ad93ba972f882e",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "46395a15f03ba587033629bae9ccf8b8ff270527c5fc7421c2fa4f7dff602e47",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/manuscript-tests/channel-geometry-2.cjs.txt",
+      "replay_sha256": "46395a15f03ba587033629bae9ccf8b8ff270527c5fc7421c2fa4f7dff602e47",
+      "published_log_sha256": "46395a15f03ba587033629bae9ccf8b8ff270527c5fc7421c2fa4f7dff602e47"
+    },
+    {
+      "id": "C073",
+      "argv": [
+        "deterministic-levels.cjs"
+      ],
+      "suite": "manuscript-tests",
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/deterministic-levels.cjs.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T21:00:08Z",
+      "end": "2026-12-18T21:00:09Z",
+      "code": 0,
+      "seconds": 0.984,
+      "program_sha256": "fea1f08888e63c105a61960d5f7f57bf54238b53d18739fee6c2d98ba3a14a46",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "1705ac4ab2df54a8b38094ea0155efab3db97c65ab1fa5519ceae55323aa7a44",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/manuscript-tests/deterministic-levels.cjs.txt",
+      "replay_sha256": "1705ac4ab2df54a8b38094ea0155efab3db97c65ab1fa5519ceae55323aa7a44",
+      "published_log_sha256": "1705ac4ab2df54a8b38094ea0155efab3db97c65ab1fa5519ceae55323aa7a44"
+    },
+    {
+      "id": "C074",
+      "argv": [
+        "geometry-asymptotics.cjs"
+      ],
+      "suite": "manuscript-tests",
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/geometry-asymptotics.cjs.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:54:23Z",
+      "end": "2026-12-18T20:54:35Z",
+      "code": 0,
+      "seconds": 12.109,
+      "program_sha256": "649e0a4c182e14678f86413d94b9119bce5f90fad0b39f7e20c4bd65df1376a2",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "64c67f6e3b29d87f49285138f24df297c008487394228b76f20713f09c02c553",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/manuscript-tests/geometry-asymptotics.cjs.txt",
+      "replay_sha256": "64c67f6e3b29d87f49285138f24df297c008487394228b76f20713f09c02c553",
+      "published_log_sha256": "64c67f6e3b29d87f49285138f24df297c008487394228b76f20713f09c02c553"
+    },
+    {
+      "id": "C075",
+      "argv": [
+        "one-stochastic-bit.cjs"
+      ],
+      "suite": "manuscript-tests",
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/one-stochastic-bit.cjs.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:18Z",
+      "end": "2026-12-18T20:59:22Z",
+      "code": 0,
+      "seconds": 3.546,
+      "program_sha256": "330d4d3522fb056e1e2e8425094838da620122ceb0e6d561918cf44fb1d6580d",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "66788dcc01cf8c7d8008a7ed3f035b77105c7a0909fef7e42ece75d8301c4c2f",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/manuscript-tests/one-stochastic-bit.cjs.txt",
+      "replay_sha256": "66788dcc01cf8c7d8008a7ed3f035b77105c7a0909fef7e42ece75d8301c4c2f",
+      "published_log_sha256": "66788dcc01cf8c7d8008a7ed3f035b77105c7a0909fef7e42ece75d8301c4c2f"
+    }
+  ],
+  "supplementary": []
+}

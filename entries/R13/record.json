@@ -1,0 +1,58 @@
+{
+  "id": "R13",
+  "title": "Critical zero-rate certificates and a five-symbol obstruction",
+  "topic": "Secret-key rates, source models and quantum side information",
+  "category": "Limitation",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "flagged-states"
+  ],
+  "check_suites": [
+    "flags",
+    "critical"
+  ],
+  "commands": [
+    {
+      "suite": "flags",
+      "argv": [
+        "flags.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/flags/flags.py.txt"
+    },
+    {
+      "suite": "critical",
+      "argv": [
+        "verify-estimator.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/critical/verify-estimator.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Shin Sun, Daniel Bhatti, David Elkouss. Existence of bound secrecy in six-state quantum key distribution. arXiv:2611.37185v2 (2026)",
+      "url": "https://arxiv.org/abs/2611.37185v2"
+    },
+    {
+      "title": "Ansh Mishra, Aryan Senthilkumar. Resolution of the BB84 bound-secrecy problem and exact limits of classical key distillation. arXiv:2612.06566v1 (2026)",
+      "url": "https://arxiv.org/abs/2612.06566v1"
+    },
+    {
+      "title": "arXiv 2612.06566",
+      "url": "https://arxiv.org/abs/2612.06566"
+    }
+  ],
+  "scope": "The five-letter source and every positive finite tensor power of it fail this certificate test. Each four-letter restriction has a certificate, which also tensors on that restriction. It does not establish positive distillable key for the five-letter example. The error flags must be mutually orthogonal and perpendicular to every matching state. Pairwise orthogonality alone leaves the model underspecified.",
+  "dependencies": [
+    "NumPy"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-R13",
+  "collection_id": "CRY-01",
+  "statement": "For a pairwise critical source with positive diagonal and mutually orthogonal error flags perpendicular to the span of all matching states, the auxiliary zero-rate certificate exists exactly when the nonzero-overlap components are cliques, their directed triangle products balance, and nonnegative subset weights satisfy the singleton, pair and triple moment equations in each component. Four-letter restrictions may all pass even when the full five-letter source fails.",
+  "relation_to_prior_work": "Mishra and Senthilkumar give an arithmetic mean in Eq. (S20) of Supplementary Lemma S4. Using Cauchy–Schwarz across the components in Eq. (S21) gives a geometric mean here. Their Lemma S5 analyzes phase saturation for a critical three-symbol family. The present argument tracks support, directional balance and subset moments for arbitrary finite alphabets."
+}

@@ -1,0 +1,213 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Two-sided bounds for collective measurements and a test at 179 anticommuting keys},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{fixed-resource-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 065}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-1.5ex plus -1ex minus -.2ex}{0.65ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\E}[1]{\langle #1\rangle}
+\newcommand{\ip}[2]{\operatorname{Re}\langle #1,#2\rangle}
+\title{Two-sided bounds for collective measurements and a test at 179 anticommuting keys}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\linespread{0.977}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We give upper and lower quadratic forms for the success of the physical construction of \cite{collective}. They allow a Rayleigh--Ritz search in the space of input states and an upper test on an entire chosen subspace. For the two conserved counts set to a common integer $N$, clearing one combinatorial factor gives polynomials of total degree at most eleven in $(K,N)$. At $K=179,N=90$ the earlier resource and two independently rescaled corrections fail throughout a continuous range of scales. This last statement concerns a particular family of measurements and a particular state.
+\end{abstract}
+
+\section{Two-sided score estimates}
+Use the construction of \cite{collective} (the branch tables, spectator action and implementation are also supplied in the local paper on the cubic measurement, in its physical realization and final appendix) for the splitting game of \cite{bb}. In the resource test for a fixed key, let $J,T$ be Hermitian reflections and $X,Y$ Hermitian corrections. We have $JX=-XJ$, $TY=-YT$, and each member of the first pair $(J,X)$ commutes with each member of the second pair $(T,Y)$. For any real scales $s,t$ one may use $sX,tY$ instead, without changing these relations. Write $X,Y$ for the corrections after this replacement. With $U=J+X$ and $V=T+Y$, the actual joint success is
+\[
+ p=\frac14\E{(I+\sgn U)(I+\sgn V)}
+\]
+in a unit vector $\psi$. This follows from the splitting isometry of \cite{collective}, including when the corrections have been rescaled.
+
+\begin{lem}\label{sandwich}
+Put
+\begin{align*}
+ A_0 &=\E{(I+U)(I+V)},\\
+ A_1 &=\E{XJ(I+T)X+YT(I+J)Y},\qquad B_4=\E{X^4+Y^4},\\
+ C_3 &=\ip{X^2\psi}{(I+T)X\psi+JY\psi}
+       +\ip{Y^2\psi}{(I+J)Y\psi+TX\psi}.
+\end{align*}
+Then
+\[
+       |32p-(8A_0+4A_1-4C_3)|\le13 B_4 .
+\]
+\end{lem}
+\begin{proof}
+The one-sided argument of \cite{collective} also controls the absolute difference. For completeness, $U,V$ commute, $U^2=I+X^2$ and $V^2=I+Y^2$. Write the joint eigenvalues as $\epsilon a,\eta b$ with signs $\epsilon,\eta$, $a=\sqrt{1+x}$, $b=\sqrt{1+y}$ and $x,y\ge0$. Let
+\[
+ h(x)=1-a(1-x/2)=x^2(a+2)/(2(a+1)^2),\qquad
+ g=1-ab(1-(x+y)/2).
+\]
+Then $0\le h(x)\le 3x^2/8$. As $\sqrt{1+x+y}\le ab\le1+(x+y)/2$, the number $g$ lies between $h(x+y)$ and $(x+y)^2/4$ in either order. Consequently
+\[
+ |\epsilon h(x)+\eta h(y)+\epsilon\eta g|\le9(x^2+y^2)/8.
+\]
+The signed expression inside the modulus is the difference between $(1+\epsilon)(1+\eta)$ and
+\[
+ (1+\epsilon a)(1+\eta b)-\tfrac12\big(x\epsilon a(1+\eta b)+y\eta b(1+\epsilon a)\big).
+\]
+Take the expectation. In $X^2U(I+V)+Y^2V(I+U)$ the terms of degree two in the corrections have expectation $-A_1$ by anticommutation. The terms of degree three give $C_3$. The remaining expectation is $\E{X^3Y+XY^3}$ of absolute value at most $B_4$, since $X,Y$ commute and $(u^2+v^2)|uv|\le u^4+v^4$ for real $u,v$. Adding the two error estimates proves the claim.
+\end{proof}
+
+\section{Trial subspaces for the resource}
+Fix the measurements and a finite list of resource vectors. In the active-site coordinates of \cite{collective} let $Z$ be the matrix with these vectors as columns. The inner product uses the prescribed spectator multiplicities, omitting the common branch normalization. Denote its weight matrix by $D_0$ and for column matrices write
+\[
+       [A,B]=\tfrac12(A^*D_0B+B^*D_0A).
+\]
+Use any positive common scale $H$ for the four operators. Form
+\[
+    W=H^4[Z,Z],\qquad
+    L_0=H^2[H(I+J+X)Z,H(I+T+Y)Z].
+\]
+The following sums run over $(P,Q,L,M)=(X,Y,J,T),(Y,X,T,J)$. For each term put $F=HPZ$, $F_2=HPF$, $G=HQZ$. Define
+\begin{align*}
+ L_1 &= \sum\big(H[F,HLF]+[HLF,HMF]\big),\\
+ L_3 &= \sum[F_2,HF+HMF+HLG],\qquad L_4=\sum[F_2,F_2],\\
+ S_\pm&=8L_0+4L_1-4L_3\pm13L_4 .
+\end{align*}
+Only two successive actions are needed on each column. A sparse representation may use distinct row supports, with missing entries set to zero.
+\begin{thm}\label{trial}
+For each coefficient vector $z$ with $Zz\ne0$,
+\[
+ \frac{z^*S_-z}{32z^*Wz}\le p(Zz)\le\frac{z^*S_+z}{32z^*Wz}
+\]
+where the argument is normalized before the test. On a linearly independent list, the largest generalized eigenvalues of $(S_-,32W)$ and $(S_+,32W)$ bracket the optimum over the list's span. For the symmetric occupation-class resources of \cite{collective} the same formulas apply to every key.
+\end{thm}
+\begin{proof}
+The quadratic form of $[A,B]$ is the real inner product of $Az$ and $Bz$ in the weighted coordinates. Dividing the quadratic forms of $L_0,L_1,L_3,L_4$ by $z^*Wz$ therefore gives $A_0,A_1,C_3,B_4$, respectively. Apply Lemma~\ref{sandwich}. When $W$ is positive definite, change variables by $W^{1/2}$ and apply the Rayleigh principle. For occupation-class states, choosing any active site gives the same amplitudes, signs and counts because the auxiliary word is ordered by symbol. This property is preserved under all linear combinations.
+\end{proof}
+For a proposed violation at $K$ keys use $d=z^*(S_--16W)z$. The integer or rational comparisons $d>0$ and $Kd^2>256(z^*Wz)^2$ suffice. In the opposite direction, showing $S_+\preceq 32p_K W$ with $p_K=(1+1/\sqrt K)/2$ rules out the chosen subspace for those measurements. An efficient search may first use just $8L_0+4L_1$ to select trial vectors. The two omitted forms must be included for certification.
+
+\section{Polynomial dependence on the numbers of sites and counts}
+The following statement uses the unnormalized modes and signed amplitudes per ordered string of \cite{collective}. Keep the branch matrices, the integer rotation data, and each column's exceptional amplitudes fixed as $K,N$ vary. Set the two total counts to $N$ and take
+\[
+ H=4D^2 R_0 K,\qquad D=387,\qquad R_0=10000.
+\]
+The scaled corrections have local coefficients independent of $K$. The scaled baselines are proportional to $K$. For each initial class there are at most five symbols outside $\{0,1\}$ and each marked symbol occurs at most once. The two partial counts, including the centre and the exceptions, must agree, as they do for \texttt{state.dat}.
+\begin{thm}\label{poly}
+On integer inputs $N\ge12$, $K-N\ge12$, the entries of $W,L_0,L_1,L_3,L_4$ divided by
+\[
+                  C(K,N)=\frac{2^{K-1}(K-1)!}{N!\,(K-N+1)!}
+\]
+are polynomials of total degree at most eleven in $K,N$ for fixed scales $s,t$.
+\end{thm}
+\begin{proof}
+For an initial class let $r$ be the number of exceptions, $q\in\{0,1\}$ the first count of the centre, and $d$ the sum of the first counts of the exceptions. Remove the active symbol $\ell$. The two common spectator occupations are
+\[
+ x_1=N-\alpha,\qquad x_0=K-N-\beta,\qquad
+ \alpha=q+d+[\ell=1],\quad \beta=r-q-d+[\ell=0].
+\]
+Thus $\alpha\ge0$, $\beta\ge-1$, $\alpha+\beta\le6$, $\alpha\le7$ and $\beta\le6$. Let $\tau$ be the number of spectators with symbol residue at least four modulo twelve. Each other spectator contributes two to the product of squared mode norms. Dividing the weight of this row by $C(K,N)$ gives
+\[
+ \frac{(N)_\alpha(K-N+1)_{\beta+1}}{2^\tau\prod_{j\ge2}x_j!},
+       \qquad (a)_m=\prod_{u=0}^{m-1}(a-u).
+\]
+This polynomial has degree at most seven.
+
+Move the operators on the first argument of each inner product to the second argument by self-adjointness. Expand into paths of at most four operator applications ending at an initial row, including scalar factors $H$ as degree-one steps. Each scaled correction replaces a symbol $j$ by $h$ and multiplies the per-string amplitude by the target multiplicity $y_h$, a constant or affine function of $K,N$. The other coefficients and all signs are independent of $K,N$ because only the exceptional symbols carry marks. Branch projections have already been evaluated. Neither common occupation can drop to zero during four applications under the stated bounds. Exceptional occupancies, checks for repeated marks, and compatibility of endpoints are independent of $K,N$. The set of paths is consequently fixed and each has coefficient of degree at most four. The endpoint weight adds at most seven. This also proves the claim for the Hermitian parts of the pairings.
+\end{proof}
+On any affine line of admissible integer parameters twelve distinct points determine each divided entry exactly. In particular one can vary $N$ at fixed $K$, or use $N=\lfloor K/2\rfloor+b$ separately on each parity for a fixed integer $b$. A search that changes the table entries as $K$ varies must recheck the polynomial hypotheses. The degree bound is mathematical and independent of the byte-sized count storage in the finite verifier.
+
+\section{Excluding a square of scales at 179 keys}
+Use the resource in \texttt{state.dat} of \cite{collective}, with $K=179$ and $N=90$ in place of $K=180,N=91$. Use the 4,000 classes and rotations from the physical directory. Decode them with the centre index, mode order, auxiliary word, per-string amplitudes and rotation format of the cubic paper, using at most five exceptions, with both count totals equal to 90. Apply the linear corrected sign rule $\sgn(L+A)$ on each side in the same splitting isometry. Keep the two baseline reflections unchanged, use $K=179$ in the denominator of each correction derived from \texttt{rot.dat}, and replace the resulting corrections by $sX,tY$. These two scales are separate and real. All of these strategies are physical. Write $p(s,t)$ for their success.
+\begin{thm}\label{negative}
+For every $-5\le s,t\le5$,
+\[
+        p(s,t)<0.537313<\frac12+\frac1{2\sqrt{179}} .
+\]
+In particular the earlier choice of scales satisfies
+\[
+      0.537303571033396 < p(1,1) < 0.537308791538787 .
+\]
+\end{thm}
+\begin{proof}
+Let $P(s,t)$ be the upper bound of Lemma~\ref{sandwich} after division by 32. With a single column in Theorem~\ref{trial} the common positive denominator is $32W$. The numerator is $8L_0+4L_1-4L_3+13L_4$. Substituting the scaled corrections in the pairings computes the coefficient of each monomial separately. For example, with $P_1=HXZ$ and $Q_1=HYZ$ for the unscaled corrections, the coefficient of $s^2t$ in the numerator is $-4[HX P_1,HJ Q_1]$. The companion lower polynomial differs only in the signs of the two fourth powers.
+
+The program \texttt{box.py} records $W$ and the twelve integer coefficients of the numerator. For orientation these are the coefficients of $P$ itself multiplied by $10^{12}$ and rounded to the nearest integer. Rows give powers of $s$, columns powers of $t$.
+\[
+\begin{array}{r|rrrrr}
+ &0&1&2&3&4\\\hline
+0&537157041508&149011602&-109385330&-259424&1348138\\
+1&124150453&91965223&-86561&0&0\\
+2&-105980884&-67441&0&0&0\\
+3&-207860&0&0&0&0\\
+4&1262115&0&0&0&0
+\end{array}
+\]
+At $(1,1)$ summing the unrounded rationals with the two signs of the fourth powers gives the stated strict enclosures.
+
+To certify the continuum divide each axis at multiples of $1/4$. For $x=-20,\ldots,19$ let $l=x/4$, $r=(x+1)/4$ and define
+\[
+ B_{da}(x)=\binom4d^{-1}\sum_{i=0}^{d}
+     \binom ai\binom{4-a}{d-i}r^i l^{d-i}
+         \qquad(0\le d,a\le4).
+\]
+Here impossible binomial coefficients are zero. These are the coefficients of the $d$th power in degree-four Bernstein form on $[l,r]$. Indeed, take four independent values, each $r$ with probability $u$ and $l$ otherwise. The expected product of the first $d$ is $(ur+(1-u)l)^d$. Conditional on exactly $a$ right endpoints its expectation is $B_{da}(x)$.
+
+Write $P(s,t)=\sum c_{de}s^dt^e$. Applying the preceding identity twice, each value on a cell is a convex combination of its 25 numbers
+\[
+                \sum_{d,e} c_{de} B_{da}(x) B_{eb}(y).
+\]
+The program \texttt{domain.py} checks all 40,000 numbers with a common integer denominator $32W(12\cdot4^4)^2$. The maximum occurs at $(x,y,a,b)=(4,4,2,3)$ and is strictly less than $0.537312762906904$. Squaring the positive difference from $1/2$ verifies the last comparison in the theorem.
+\end{proof}
+
+\paragraph{Reproduction and limits.}
+Use Python 3.10 or later. Keep \texttt{spectator} and \texttt{physical} as sibling directories. Run \texttt{python -B box.py} in the former and save its standard output to \texttt{box.log}. Run \texttt{python -B domain.py} for the integer comparisons and the continuum test. The supplied log allows the latter computation separately. The optional \texttt{orthobox.py} uses the independent orthonormal modes and Clifford exponent coordinates of \texttt{orthogonal180.py} with NumPy and SciPy. Saving its output as \texttt{orthobox.log} and running \texttt{domain.py --compare} gives a maximum absolute discrepancy below $2\cdot10^{-15}$ on this run. Only the integer calculation is needed for the proof.
+
+The exclusion fixes the amplitudes, count totals, and all the relative coefficients within each receiver's correction. It leaves open changes to the state, rotations, correction directions and scales outside this square. In particular it gives no general upper bound for the 179-key game.
+
+\begin{thebibliography}{9}
+\bibitem{collective} Yang-Guang Yang. \emph{Coherent use of the other leaves gives physical violations at 180 and 181 keys}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/collective-leaves/main.pdf}{CRY-01-Q01}.
+\bibitem{bb} P. Botteron, A. Broadbent, E. Culf, I. Nechita, C. Pellegrini and D. Rochette.
+\href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/}{Towards Unconditional Uncloneable Encryption}, Quantum 10, 2157 (2026).
+\end{thebibliography}
+\end{document}

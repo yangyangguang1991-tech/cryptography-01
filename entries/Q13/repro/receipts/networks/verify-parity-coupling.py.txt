@@ -1,0 +1,1 @@
+{"positive_matrix_lift_rank_obstructions": 24, "verified": true, "all_three_marginals_and_exact_dual_optimum": 1286, "arbitrary_block_decoders": 37, "strict_two_copy_example": {"counts": [3, 0, 0, 0, 1, 1, 0, 1], "single_bias": "1/3", "joint_bias": "1/18"}, "adaptive_joint_observations_and_predictor_marginals_verified": true}

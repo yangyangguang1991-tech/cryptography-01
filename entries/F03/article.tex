@@ -1,0 +1,106 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Sample regimes for malicious verifiers with comparable budgets},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{F03-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-F03}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Sample regimes for malicious verifiers\\ with comparable budgets}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+For the two-distribution malicious-verifier problem, minimize the larger sample budget. At fixed $0\le a<e<1$ and fixed small errors the order is $k^{2/3}$. At fixed $a<e=1$ it is $\sqrt k$.
+\end{abstract}
+
+\section{Mathematical setting}
+Fix $k\ge3$ letters, $0\le a<e\le1$, decision error $0<\delta\le1/8$ and simulation error $0\le\zeta\le1/8$. In the distribution farness problem, the two sources are probability distributions $P,Q$ on a finite alphabet. Total variation is $\frac12\sum_x|P(x)-Q(x)|$. The promise separates a close case from a far case. The honest verifier accesses the distributions by sampling. A simulated full view includes the private randomness and sample record available to the verifier as well as the messages. Sample budgets and the adversary model are part of the statement.
+
+\section{Argument}
+Two isolated provers know $P$ and $Q$, respectively. At distance at least $e$ their honest strategies achieve acceptance at least $1-\delta$. At distance at most $a$ all strategies achieve acceptance at most $\delta$. The total draw limit $M$ applies to the honest verifier and to each deviation. For each deviation one simulator using at most $S$ total draws must match its full view to within $\zeta$ in total variation, uniformly on far pairs. The choices of simulators may depend on the deviation. The exact-simulation polynomial argument uses $e<1$. At $e=1$ the far pairs have disjoint support and the nonzero polynomial $P_1 Q_1$ vanishes on that entire set.
+
+For the lower bound put $m=\max\{M,S\}$ and use $M\le m$ and $S\le m$ in the necessary inequalities. In the positive interior the constraints include $m$ at least a constant times $\min\{k/\log(2+m),k^2/m^2\}$. It suffices to consider $m\le k^{2/3}$, since larger $m$ already gives the desired lower bound. Under that restriction the first branch exceeds $k^{2/3}$ asymptotically. The second gives $m^3$ of order at least $k^2$. At zero near distance $m\gtrsim k/\sqrt m$ gives the same exponent. At disjointness $a=0$ gives $m^2\gtrsim k$. For $a>0$, either $M\gtrsim\sqrt k$ or $S\gtrsim k/\log(2+M)$ at each size, again forcing $m\gtrsim\sqrt k$. Conversely, use the sufficient scales of Theorem~1 of~\cite{cry1}, taking both target scales to be $\lceil k^{2/3}\rceil$ or $\lceil\sqrt k\rceil$, respectively. The two implied constants are independent of $k$ and may differ.
+
+\section{Equal numerical caps under exact simulation}
+Assume $\zeta=0$ and $0<a<e<1$. A verifier with a fixed pair $y$ of artificial tapes of length $M$ each can record $M$ genuine draws from $P$ and ignore them, running the honest interaction on $y$ with independent coins. Let $h_y$ be the probability of simulated acceptance and $g_y$ that of simulated acceptance together with an all-ones genuine record. Both events are read from the full view.
+
+Eliminate the last mass of each distribution. Every simulator event has probability polynomial of total degree at most $S$ in the remaining masses. Indeed, conditional on the coins, each adaptive leaf has probability a product of at most $S$ affine factors. The alphabet and sample bound give finitely many query and answer histories. Averaging their event indicators over the coins changes only the coefficients. Independence of the ignored record in the real experiment and uniform exact simulation imply
+\[
+ g_y(P,Q)=P_1^M h_y(P,Q).
+\]
+This holds on a nonempty open set of far pairs, since two distinct point masses admit sufficiently small full-support perturbations. It is therefore a polynomial identity. Unless $h_y$ vanishes identically, $\deg h_y\le S-M$. In particular, if $S=M$, each $h_y$ is constant.
+
+Fix the honest strategies of one far pair. With tapes $y$ fixed their acceptance probability equals this constant. Draw $M$ fresh samples from each unknown law to form $y$ and use those same fixed strategies on every input. Averaging over $y$ reproduces honest acceptance on every far pair. On a close pair the fixed strategies are allowed cheating strategies, so soundness applies. This gives an ordinary test with $2M$ draws. Even a nonuniform table of dyadic approximations to the conditional acceptance probabilities within $1/32$ suffices, since $\delta+1/32<1/5$.
+
+For fixed $0<2a<2e<c_0$, where $c_0$ is the constant in Corollary~3.3 of~\cite{prior5}, the ordinary two-sample lower bound gives $M=\Omega(k/\log k)$. The factor two converts total variation to $\ell_1$. This exceeds the order of the optimal maximum budget. The degree argument uses exact equality and gives no such conclusion for $\zeta>0$.
+
+\section{Scope and limitations}
+The two budgets may have different constant factors. The cap on deviating verifiers remains the verifier budget. We do not require the same numerical cap for the simulator. Changing $a$, $e$ or confidence with $k$ requires the separate inequalities and their constants. No simultaneous time optimum is claimed.
+
+\section{Relation to prior work}
+Canonne et al. give a perfect honest-verifier protocol at the disjoint endpoint in Theorem 5.7. We compare malicious-verifier and simulator budgets. The classical testing benchmarks are due to Bhattacharya and Valiant and to Diakonikolas et al. Goldreich, Herman and Rothblum consider a different access model with a single prover~\cite{prior1,prior2,prior3,prior4}.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2,cry3,cry4,cry5,cry6,cry7,cry8,cry9,cry10,cry11,cry12}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Separate sample budgets for honest verification and malicious-verifier simulation of statistical distance}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F03/papers/sample-budgets/main.pdf}{CRY-01-F03}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{General Tolerant Farness Verification with Both Verifier and Prover Privacy}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F03/papers/both-privacy/main.pdf}{CRY-01-F03}, \emph{Cryptography, Volume I}.
+\bibitem{cry3} Yang-Guang Yang. \emph{Simultaneous proofs of distribution farness using fixed Hamming layers}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F03/papers/fixed-layers/main.pdf}{CRY-01-F03}, \emph{Cryptography, Volume I}.
+\bibitem{cry4} Yang-Guang Yang. \emph{Private index selection with one common label and a bound on higher Fourier degrees}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F03/papers/common-label/main.pdf}{CRY-01-F03}, \emph{Cryptography, Volume I}.
+\bibitem{cry5} Yang-Guang Yang. \emph{One simultaneous round for private farness verification with commuting-operator soundness}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F03/papers/quantum-soundness/main.pdf}{CRY-01-F03}, \emph{Cryptography, Volume I}.
+\bibitem{cry6} Yang-Guang Yang. \emph{Five-Round Honest-Verifier Statistical Zero Knowledge for General Tolerant Farness Verification}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F03/papers/five-rounds/main.pdf}{CRY-01-F03}, \emph{Cryptography, Volume I}.
+\bibitem{cry7} Yang-Guang Yang. \emph{Exact optimal simulation error at finite sample budgets for positive near thresholds}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F03/papers/optimum-error/main.pdf}{CRY-01-F03}, \emph{Cryptography, Volume I}.
+\bibitem{cry8} Yang-Guang Yang. \emph{A variational formula and certified linear programs for optimal finite-sample zero-knowledge error}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F03/papers/variational-formula/main.pdf}{CRY-01-F03}, \emph{Cryptography, Volume I}.
+\bibitem{cry9} Yang-Guang Yang. \emph{Compiling a bounded sampling verifier by private reference tables}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F03/papers/reference-tables/main.pdf}{CRY-01-F03}, \emph{Cryptography, Volume I}.
+\bibitem{cry10} Yang-Guang Yang. \emph{Optimal simulation error for statistical zero knowledge in distribution farness verification}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F03/papers/simulation-exponents/main.pdf}{CRY-01-F03}, \emph{Cryptography, Volume I}.
+\bibitem{cry11} Yang-Guang Yang. \emph{Polynomial communication for private verification of distribution farness with entangled soundness}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F03/papers/polynomial-table/main.pdf}{CRY-01-F03}, \emph{Cryptography, Volume I}.
+\bibitem{cry12} Yang-Guang Yang. \emph{Commuting-operator soundness and a separation for two-exchange farness verification}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F03/papers/commuting-soundness/main.pdf}{CRY-01-F03}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}, \href{https://arxiv.org/pdf/2611.26951v1\#page=23}{Theorem 5.7}, \href{https://arxiv.org/pdf/2611.26951v1\#page=11}{Open Problem 2}.
+\bibitem{prior2} Bhaswar B. Bhattacharya, Gregory Valiant. \emph{Testing Closeness With Unequal Sized Samples}. \href{https://arxiv.org/abs/1504.04599}{arXiv:1504.04599}.
+\bibitem{prior3} Ilias Diakonikolas, Themis Gouleakis, Daniel M. Kane, John Peebles, Eric Price. \emph{Optimal Testing of Discrete Distributions with High Probability}. \href{https://arxiv.org/abs/2009.06540v1}{arXiv:2009.06540v1, Theorem 1.2}.
+\bibitem{prior4} Oded Goldreich, Tal Herman, Guy Rothblum. \emph{Interactive proof systems for FARNESS}. \href{https://eccc.weizmann.ac.il/report/2025/201/}{ECCC TR25-201 (2025)}.
+\bibitem{prior5} Clément L. Canonne, Ayush Jain, Gautam Kamath, Jerry Li. \emph{The Price of Tolerance in Distribution Testing}. \href{https://arxiv.org/pdf/2106.13414\#page=14}{Corollary 3.3, p. 14}.
+\end{thebibliography}
+\end{document}

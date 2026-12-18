@@ -1,0 +1,1 @@
+{"verified": true, "rational_fields": 56, "matched_edges": 3584, "unequal_fields": 42, "singular_covariances": 24, "orthogonal_menus": 8, "sharp_edges": 1796}

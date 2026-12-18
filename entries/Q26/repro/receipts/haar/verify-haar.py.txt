@@ -1,0 +1,1 @@
+{"verified": true, "paired_exact_integrals": 10, "rank_partitions_optimized": 20}

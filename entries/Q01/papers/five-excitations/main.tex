@@ -1,0 +1,169 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={A five-excitation certificate at 182 anticommuting keys},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{five-excitations-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 059}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\ii}{\mathrm i}
+\newtheorem{thm}{Theorem}
+\title{A five-excitation certificate at 182 anticommuting keys}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+This supplement to \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/shared-controls/main.pdf}{\emph{Shared Clifford controls in the anticommuting splitting game}} changes two rotation angles and uses 4,000 occupation classes. It proves a strict physical advantage at $K=182$, one step beyond the two-excitation certificate. The finite table and its integer verifier are supplied alongside this text.
+\end{abstract}
+
+\section{Claim}
+Use the definitions of the game, the channel, the branch indices and the marked-leaf construction in the companion paper \cite{shared}. The input may use any 182 pairwise anticommuting Hermitian unitaries on any finite-dimensional space.
+
+\begin{thm}
+For $K=182$ there is one key-independent channel with local binary projective measurements giving joint success strictly above
+\[
+       \frac{17}{32}+\frac{10579}{10000K}
+             >\frac12+\frac1{2\sqrt K}
+\]
+separately for every bit and key. The same first strict bound holds for monogamy.
+\end{thm}
+
+The second inequality follows by squaring. Combined with \cite{shared}, this gives a strict violation for every $K\ge182$. The key counts $K=2\lambda+(\lambda\bmod2)$ in \cite{bb} skip 182, so the resulting sufficient condition $\lambda\ge91$ is unchanged. The construction here addresses 182. The cubic measurement and collective-leaf papers supply the separate checks at 179, 180 and 181.
+
+\section{The two rotations}
+Start with both branches $P_a,Q_a$ from \cite{shared}. Use $n=180$ on Bob's side and $n=220$ on Charlie's side. Put
+\[
+       d_n=3n^2+1,\qquad
+       c_n=\frac{3n^2-1-6n}{2d_n},\qquad
+       t_n=\frac{3n^2-1+2n}{d_n}.
+\]
+In each branch modify the following blocks and their adjoints, with indices starting at zero.
+\[
+\begin{array}{c|cc}
+ &\text{rows}&\text{columns}\\\hline
+ P&(2,4,8)&(3,5,9)\\
+ Q&(1,2,6)&(4,5,9)
+\end{array}
+\]
+Keep every phase and replace the absolute values according to
+\[
+\begin{array}{c|rrrr}
+ \text{original}&1/2&\sqrt6/4&3/4&1/4\\
+ \text{new}&c_n&t_n\sqrt6/4&(1+c_n)/2&(1-c_n)/2 .
+\end{array}
+\]
+In the ungauged matrices this gives the two blocks
+\[
+ \begin{pmatrix}
+  c&b&b\\-b&(1+c)/2&-(1-c)/2\\ b&(1-c)/2&-(1+c)/2
+ \end{pmatrix},\qquad
+ \begin{pmatrix}
+ (1+c)/2&-(1-c)/2&-b\\(1-c)/2&-(1+c)/2&b\\ b&b&c
+ \end{pmatrix}
+\]
+where $c=c_n$, $b=t_n\sqrt6/4$ with the respective $n$. Each is orthogonal by $c^2+2b^2=1$. The phases of the second branch are diagonal conjugations in these blocks. All other entries are unchanged, so this preserves the reflections, the reduced basis and the two count conservation laws.
+
+For an exact evaluation, let $M$ denote one of the original branch reflections. Let $M_T$ use the same block formula at $c=-1/2$, $b=\sqrt6/4$, and $M_U$ at $c=1/2$, $b=-\sqrt6/4$, keeping the same gauges. Write $\widetilde M$ for its modified reflection. The affine identity
+\[
+       d_n\widetilde M=(3n^2-1-2n)M+(1+3n)M_T+(1-n)M_U
+\]
+follows by matching the coefficients of $1,c,b$. Thus the scaled local matrices can be computed by bilinearity from just nine pairs of ordinary reflections for each pair of branches. The negative coefficient in this arithmetic identity is never used as a mixing probability.
+
+\section{A finite resource}
+Fix both conserved counts to 92 and use $K=182$. The companion mode alphabet consists of $0,\ldots,23$. A symbol $\ell$ gives the physical ket $v_{\ell\bmod12}$ and is marked exactly when $\ell\ge12$. Up to five symbols per string may lie outside $\{0,1\}$. Unmarked exceptional symbols may now be repeated, and all marked symbols must be distinct. Exactly as in \cite{shared}, act on the left half of the auxiliary maximally entangled pair by the word of generators of marked sites in increasing \emph{symbol} order. Distinct ordered strings give orthogonal kets, and the reordering sign at the active label still counts crossings with lower marked symbols.
+
+The complete resource data are in \texttt{edge.dat}. Each line has a word followed by two signed integers. The initial upper-case letter $\mathtt{A},\ldots,\mathtt{L}$ selects the centre $r=(j,b,s)$ in lexicographic order. Each remaining lower-case letter $\mathtt{a},\ldots,\mathtt{x}$ represents its zero-based index as an exceptional symbol. Only indices from 2 onwards occur. Thus the suffix lists an exceptional multiset $L$ in nondecreasing order. The integers are the real and imaginary parts of the amplitude $z_{r,x}$ of \emph{each ordered string} in the class. There is no additional factor. The resource is the normalized sum of these terms, with all missing classes assigned zero amplitude.
+
+Let $x_\ell$ be the multiplicity of $\ell$ in $L$ for $\ell\ge2$. With $(u,v)$ denoting the total count pair of the symbols in $L$, define
+\[
+   a=[b>0]+u=s+v,\quad x_1=92-a,\quad x_0=90-|L|+a,\qquad
+   F_x=\frac{(92)_a(91)_{1+|L|-a}}{\prod_{\ell\ge2}x_\ell!}.
+\]
+The equality defining $a$ holds on every row. The weight uses falling factorials and is the orbit size multiplied by $91/\binom{182}{92}$. The table has $6,66,434,1136,1288,1070$ rows of respective suffix lengths $0,\ldots,5$. In ASCII with single LF line terminators, including the last one, its SHA-256 digest is
+\begin{center}\small\texttt{9b0d37d7718070367928da69861a45aeef6748da27cb85ba46404469d9e988f8}.\end{center}
+
+\section{Integer verification}
+Let $D=512d_{180}d_{220}=7226205389312$. Write $\widetilde\Pi_{ac}$ for the local projection using the modified reflections, and let
+\[
+       \widetilde M_{e,d}=\tfrac12\big(\widetilde\Pi_{0,e}
+                   +(-1)^d\widetilde\Pi_{1,1\oplus e}\big).
+\]
+For a source $(r,x)$ and occupied symbol $\ell$, consider each replacement $h$ and new centre $r'$ for which $y=x-\mathbf e_\ell+\mathbf e_h$ is present with centre $r'$. Take
+\[
+ f=[\ell\ge12],\quad g=[h\ge12],\quad
+ e=\Big(\sum_{j\ge12}x_j-f\Big)\bmod2,\qquad
+ \sigma=(-1)^{\sum_{12\le j<\ell}x_j+\sum_{12\le j<h}y_j}.
+\]
+The norm and score sums of \cite{shared} now read
+\begin{align*}
+ N&=\sum F_x|z_{r,x}|^2,\\
+ T&=\sum F_x x_\ell\,\overline{z_{r',y}}z_{r,x}\,\sigma
+   (D\widetilde M_{e,f\oplus g})_{(r',h\bmod12),(r,\ell\bmod12)} .
+\end{align*}
+Repeated unmarked symbols only affect the multiplicities. For each source string, any of its $x_\ell$ occurrences specifies one transition. For any fixed tested site the fraction of the class having symbol $\ell$ there is $x_\ell/K$. Thus the score at each key equals $T/(DKN)$.
+
+Run \texttt{python -B edge.py} in the directory with \texttt{edge.dat}, \texttt{syndrome\_check.py} and \texttt{check.py}. In the basis $(1,\sqrt2,\sqrt3,\sqrt6)$ the computation gives
+\begin{align*}
+ N&=999996901192794768107478,\\
+ T_0&=696370422037948211953597012525499687808,\\
+ T_1&=3498166308266224530291120253748826112,\\
+ T_2&=2893971456234880350677955907963586560,\\
+ T_3&=-1256455329947505948643695851488768.
+\end{align*}
+Enclosing the radicals using integer square roots at scale $10^{20}$ gives
+\[
+  10000T-D(170000K/32+10579)N
+  \ \ge\ 8567128253591530147892326872703007547>0.
+\]
+Consequently the score is strictly above the claimed bound. For orientation it is about $0.537063288773393$. The channel lifting of \cite{shared} acts only on the input, the central qubit and the leaf qubits. It applies without change to this resource and these local reflections. For identical receiver observables in \cite[Eq.~(12)]{bb}, take their direct sum and embed the two outputs in its respective summands.
+
+\paragraph{Numerical search.}
+For these rotations the full basis with up to three exceptions produced an estimated total score below the conjectured benchmark by $0.00054$. Adding fourth exceptions to the 150 largest triple classes by total squared amplitude still left a deficit near $0.000078$. Adding fifth exceptions to the 60 largest resulting four-exception classes led to a space of dimension 19,798. We retained the 4,000 largest components of a normalized leading eigenvector, divided each by $\sqrt{F_x}$ and rounded its real and imaginary parts after scaling by $10^{12}$. The verifier uses only the resulting finite data, independently of those numerical comparisons.
+
+\begin{thebibliography}{9}
+\bibitem{shared} Yang-Guang Yang. \emph{Shared Clifford controls in the anticommuting splitting game}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/shared-controls/main.pdf}{CRY-01-Q01}.
+\bibitem{bb} P. Botteron, A. Broadbent, E. Culf, I. Nechita, C. Pellegrini and D. Rochette.
+\href{https://arxiv.org/pdf/2410.23064v2}{Towards Unconditional Uncloneable Encryption}, Quantum 10, 2157 (2026).
+\end{thebibliography}
+\end{document}

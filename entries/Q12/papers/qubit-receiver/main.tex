@@ -1,0 +1,433 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Clifford monogamy with a qubit receiver and bounds in arbitrary Clifford rank},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{qubit-receiver-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 124}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\usepackage{graphicx}
+\newcommand{\smallmath}[1]{\begingroup\setbox0=\hbox{$\displaystyle #1$}\ifdim\wd0>\linewidth\resizebox{0.99\linewidth}{!}{$\displaystyle #1$}\else\box0\fi\endgroup}
+\title{Clifford monogamy with a qubit receiver and bounds in arbitrary Clifford rank}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We establish a sharp joint guessing bound for anticommuting referee measurements when one receiver has a qubit. The operator argument also gives sufficient conditions in higher dimensions and accommodates scalar observables at the restricted receiver.
+\end{abstract}
+
+\section*{Relation to prior work}
+The unrestricted benchmark is due to Botteron et al. The rank restriction studied here concerns one receiver~\cite{prior1}.
+
+\section*{Scope}
+We prove the conjectured bound for every number of questions when either receiver uses a qubit, including arbitrary scalar labels and arbitrary directions of the remaining measurements. We give a nonlinear operator inequality for unrestricted receivers and two sufficient criteria in higher dimensions. The general case of \href{https://arxiv.org/html/2410.23064v2}{Botteron et al., Conjecture 1, Eq. (12)} is outside the hypotheses here.
+
+\section{Setup}
+
+Let $\Gamma_i$ be any finite family of pairwise anticommuting self-adjoint unitaries on the referee. Let $B_i,C_i$ be arbitrary self-adjoint unitaries on two other systems. The index ranges from $1$ to $K$. Tensor identities are suppressed. Put
+\[
+ X_i=\Gamma_i B_i,\quad Y_i=\Gamma_i C_i,\quad Q_i=(I+X_i)/2,\quad
+ W_i=Q_i(I+Y_i)/2 .
+\]
+Thus $W_i$ is the projection of joint success on question $i$. For uniform weights put $q=1/\sqrt K$ and
+\[
+ H=\sum_i q^2 (2W_i-I).
+\]
+The desired statement is $H\preceq q I$. This is equivalent to the original norm bound since $4W_i-I\succeq-I$ and $\sum_i (4W_i-I)=K(2H+I)$. Allowing different families at the receivers does not change the unrestricted supremum, by taking their direct sum on each receiver and using the appropriate blocks. Our fixed-receiver bounds keep the other receiver unrestricted.
+
+Fix one block of Bob's common orthogonal block decomposition. The largest eigenvalue is bounded by taking the supremum over blocks, so the hypotheses below may be checked separately on every block. Call $i$ active when $B_i$ is nonscalar on this block. Write $S$ for the active set, $m=|S|$, $t=qm$, and
+\[
+ X_0=\sum_{i\notin S}q^2 X_i,\qquad X_0^2=q^2(1-qt)I .
+\]
+On each inactive label we use $2W_i-I\preceq X_i$.
+
+\textbf{Main theorem.} The bound $H\preceq q I$ holds in each of the following cases with no restriction on Charlie.
+
+
+\noindent(1) $m\le 2\sqrt K+2$, in arbitrary dimension.
+
+\noindent(2) For $i\in S$, $B_i=\sum_{a=1}^d n_{ia}\sigma_a$, with real unit vectors $n_i$ and a single family of pairwise anticommuting self-adjoint unitaries $\sigma_a$ on Bob, provided either $d\le3$ or
+   \[
+      K^{-1/4}(d-1)\max(1,4\sqrt d/7)+
+         \frac{2(d-1)^2}{27\sqrt K}\le1 .
+   \]
+   In particular this covers every qubit tuple. A nonscalar qubit reflection has eigenvalues $1,-1$ and its expansion in the three Pauli matrices has real unit coefficient vector. Binary POVMs on Bob in the same dimension also obey the qubit bound, by convex decomposition of each Hermitian contraction into reflections using its spectral decomposition and independent random signs with the specified means.
+
+The upper value is attained in the class allowing scalar blocks. Both receivers guess fixed signs, and the referee is prepared in a maximum eigenstate of the corresponding signed sum divided by $K$, whose square is $q^2 I$. For $K=1$ use a sign with a nonzero corresponding eigenspace.
+
+\section{Sparse case}
+
+Put $U_i=(X_i+Y_i)/2,\ V_i=(X_i-Y_i)/2,\ D_i=(I-B_iC_i)/2$ and $U,V,D$ their respective sums over $S$ with weight $q^2$. We have $V_i^2=D_i$ and $2W_i-I=U_i-D_i$. For distinct indices $X_i$ anticommutes with $Y_j$. Consequently
+\[
+ U^2-V^2=\sum_{i\in S} q^4 B_i C_i
+          =m q^4 I-2q^2 D,\qquad V^2\preceq m q^2 D
+\]
+where the inequality is Cauchy--Schwarz on vectors. As $X_0$ anticommutes with $U$, putting $L=X_0+U$ gives $L^2\preceq q^2I+(qt-2q^2)D$. The inequality $(L-qI)^2\succeq0$ implies
+\[
+ H\preceq L-D\preceq q I+(t/2-q-1)D .
+\]
+This proves item 1, including all tuples for $K\le7$.
+
+\section{An unrestricted nonlinear trial}
+
+Write $J F_i=\sum_{i\in S} q F_i$, which is a sum of total weight $t$. On the joint referee--Bob algebra let
+\[
+\smallmath{R_i(A)=(A+B_i A B_i)/2,\quad P_i(A)=(A-B_i A B_i)/2,\quad
+ R=J R_i,\quad \mathcal D=J P_i=t\,\mathrm{id}-R .}
+\]
+Define
+\[
+ N=\sqrt q\sum_{i\in S} X_i,\quad c=(2+t)^{-1},\quad Z=J X_i(P_i N)^2,\quad M=2N+RN.
+\]
+Here $RN$ denotes $R(N)$. Parentheses indicate powers after applying the map. Write $\{A,B\}=AB+BA$.
+
+\textbf{Operator inequality.} For every choice of observables,
+\[
+ \begin{aligned} H\preceq q I+\frac{q^2 c^2}{2}\big(&
+  (RN)^2+2 J(R_i N)^2-t^2(t+2)I\\ &+
+   \sqrt q\,c\{M,Z\}+q c^2 Z^2\big).\end{aligned}                    \tag{1}
+\]
+
+\textbf{Proof.} The Hermitian trial $T_i=\sqrt q\,c P_i N$ commutes with $X_i$ and anticommutes with $Y_i$. Indeed $P_i$ kills the $i$th term and all other Clifford letters anticommute with $\Gamma_i$, while their projected Bob coefficients anticommute with $B_i$. For any trial with these properties,
+\[
+ Y_i\preceq \sqrt{I+4 T_i^2}-2T_i\preceq I-2T_i+2T_i^2 .
+\]
+The first inequality follows by taking the absolute value of $Y_i+2T_i$, whose square is $I+4T_i^2$. The second is scalar functional calculus. This is an odd reciprocal dual trial with no norm restriction, since conjugating the middle operator by $Y_i$ gives its inverse. Compression by $Q_i$ yields
+\[
+ 2W_i-I\preceq X_i-T_i-X_iT_i+T_i^2+X_i T_i^2 .
+\]
+The exact cross term is
+\[
+ J X_i P_i N=\sqrt q\sum_{i,j\in S}q\,\Gamma_i\Gamma_j[B_i,B_j]/2
+            =\sqrt q (N^2-t I).
+\]
+For the last equality swap $i,j$ off diagonal and use the anticommutation. Therefore
+\[
+ H\preceq L-q^2 c(N^2-t I)+q^2 c^2 J(P_iN)^2,\qquad
+ L=X_0+q^{3/2}c(M+\sqrt q\,c Z) .
+\]
+Here $N-c\mathcal D N=c M$. Every nonconstant term in $M$ and $Z$ has odd Clifford parity with active labels only, so $X_0$ anticommutes with both. Apply $L\preceq(q^2 I+L^2)/(2q)$ and use the formula for $X_0^2$. Inside the brackets of (1) this first gives
+\[
+ (M+\sqrt q\,c Z)^2-t c^{-2}I-2c^{-1}(N^2-tI)+2J(P_iN)^2 .
+\]
+Substitute $c^{-1}=t+2$. The coefficients cancel using
+\[
+ \{R_i N,N\}+(P_iN)^2-N^2=(R_iN)^2,
+\]
+which holds by expanding $N=R_iN+P_iN$. This proves (1).
+
+\section{Clifford directions on Bob}
+
+Assume item 2. Choose orthogonal coordinates diagonalising the real covariance $\sum_{i\in S}q\, n_i n_i^\top$, and rotate the $\sigma_a$ correspondingly, preserving the Clifford relations. Denote its eigenvalues by $x_a\ge0$ with $\sum_a x_a=t$. Set
+\[
+ F_a=\sqrt q \sum_{i\in S} n_{ia}\Gamma_i,\qquad
+ N=\sum_a F_a\sigma_a,\qquad G=t^2-\sum_a x_a^2 .
+\]
+The $F_a$ anticommute for distinct indices, $F_a^2=x_a I$, and $F_a=0$ when $x_a=0$. Also $R_i(\sigma_a)=n_{ia}B_i$. Thus
+\[
+ (R_iN)^2=\sum_a n_{ia}^2 x_a I,\qquad
+ J(R_i N)^2=\sum_a x_a^2 I,\qquad RN=\sum_a x_a F_a\sigma_a .
+\]
+It follows that
+\[
+ \|RN\|^2\le\left(\sum_a x_a^{3/2}\right)^2\le t\sum_a x_a^2,
+ \qquad \|M\|\le\sum_a (2+x_a)\sqrt{x_a}.
+\]
+The first three terms in the brackets of (1) are therefore at most $-(t+2)G I$.
+
+To bound $Z$, use any orthonormal basis $e_1,\ldots,e_{d-1}$ of $n_i^\perp$. Then
+\[
+ P_i N=\sum_{b=1}^{d-1} F(e_b)\sigma(e_b)
+\]
+where $F(v)=\sum_a v_a F_a$ and $\sigma(v)=\sum_a v_a\sigma_a$. Since $F(e_b)^2=\sum_a x_a (e_b)_a^2 I$, Cauchy--Schwarz gives
+\[
+ \|P_iN\|^2\le (d-1)\sum_a x_a(1-n_{ia}^2),\qquad
+ \|Z\|\le J \|P_iN\|^2\le (d-1)G.
+\]
+This proves $H\preceq qI$ if $G=0$. Otherwise (1) proves it whenever
+\[
+ \frac{2\sqrt q(d-1)\sum_a(2+x_a)\sqrt{x_a}}{(2+t)^2}
+       +\frac{q(d-1)^2G}{(2+t)^3}\le1 .                 \tag{2}
+\]
+The sum in the numerator is at most $(2\sqrt d+t)\sqrt t$. The identities and inequalities
+\[
+ (2+t)^4-4t(7/2+t)^2=(t^2+2t-4)^2,\quad
+ \frac{t^2}{(2+t)^3}\le\frac2{27},\quad G\le t^2
+\]
+give the displayed general sufficient criterion of item 2. The middle bound follows by differentiation at $t=4$. For $d=2$ this criterion already works for $K\ge2$.
+
+\section{Three directions for every K}
+
+It suffices to consider $K\ge8$ and $t>2+2q$, by the sparse case. In particular $q\le1/\sqrt8$. As $G\le(2/3)t^2$, the left side of (2) for $d=3$ is at most
+\[
+\smallmath{4\sqrt q\,\frac{f(t)}{(2+t)^2}+\frac{16q}{81},
+   \qquad
+   f(t)=\max_{x_a\ge0,\ \sum_{a=1}^3 x_a=t}
+           \sum_{a=1}^3 (2+x_a)\sqrt{x_a}.}
+\]
+For $t\ge2$, $f(t)/(2+t)^2$ is nonincreasing. Indeed set $x_a=t w_a$ with fixed nonnegative weights summing to one. For each $w=w_a>0$, the sign of the derivative of $(2+tw)\sqrt{tw}/(2+t)^2$ is the sign of $4-6t+w(6t-t^2)$, nonpositive at both $w=0,1$ for $t\ge2$. Maxima preserve monotonicity. On $2\le t\le10/3$, $\sqrt{t-2}\,f(t)/(2+t)^2$ is nondecreasing, since $\sqrt{t-2}/(2+t)^2$ and $f(t)$ both are. With $q\le\min(1/\sqrt8,(t-2)/2)$, these two observations bound the first term by its value at
+\[
+     q_* =1/\sqrt8,\qquad t_* =2+1/\sqrt2.
+\]
+
+Here is an elementary strict rational estimate of $f(t_*)$. A maximiser is interior because transferring a sufficiently small positive mass into a zero coordinate increases the sum by order the square root of that mass. For $g(x)=(2+x)\sqrt x$ one has $g'(x)=1/\sqrt x+(3/2)\sqrt x$. Equal derivatives force either all coordinates equal or two distinct positive values $s<L$ with $sL=4/9$. Since $g''(L)>0$ at the larger value, two copies of $L$ cannot maximise the sum under fixed total weight. Thus in the latter case $t_*=L+2s$ with $L>2/3$. The smaller root of the corresponding quadratic is below $2/3$, so
+\[
+  L=(t_*+\sqrt{t_*^2-32/9})/2,\qquad s=4/(9L).
+\]
+The intervals $2.707<t_*<2.708$, $2.32<L<2.33$, $s<0.192$ follow by squaring, or by evaluating $L+8/(9L)$ at the two endpoints. Hence the equal case gives $f(t_*)=(2+t_*/3)\sqrt{3t_*}<8.54$, while the unequal case gives
+\[
+    f(t_*)<4.33\cdot1.527+2\cdot2.192\cdot0.439<8.54 .
+\]
+Using $\sqrt{q_*}<0.595$ and $q_*<0.354$, the left side of (2) is strictly below
+\[
+ \frac{4\cdot0.595\cdot8.54}{4.707^2}+\frac{16\cdot0.354}{81}
+   <0.988<1 .
+\]
+This proves item 2 for $d=3$ in all remaining cases. The argument requires no finite-level numerical certificate.
+
+\section{A spectral-gap criterion for arbitrary Bob tuples}
+
+We give another consequence of the same nonlinear trial family. It applies to arbitrary positive priors $p_i$ summing to one. In this section let $q=\|p\|_2$ and let $\mathbb E_i$ denote averaging with $p_i$. Write $H_p=\sum_i p_i(2W_i-I)$. Work in an irreducible Bob block of dimension $b>1$. Write $\tau$ for its normalised trace, $|L|_2^2=\tau(L^*L)$ and define
+\[
+ a_i=\tau(B_i),\quad A_i=B_i-a_iI,\quad
+ M_0=\sum_i p_i^2 |A_i|_2^2,\quad
+ \mathcal L=\mathbb E_i P_i
+\]
+with $P_i(L)=(L-B_i L B_i)/2$ acting on Bob matrices. Each $P_i$ is a Hilbert--Schmidt orthogonal projection. The kernel of $\mathcal L$ is the commutant of all $B_i$, hence the scalars. Let $\delta>0$ denote its smallest eigenvalue on the traceless matrices.
+
+\textbf{Claim.} In this block, for arbitrary Charlie,
+\[
+  H_p\preceq\left(\sqrt{q^2-M_0}+\frac{8 b M_0}{\delta}\right) I .
+\]
+Consequently $q\le\delta/(16b)$ suffices for $H_p\preceq qI$. One-dimensional blocks always satisfy this bound directly from Bob's signed sum.
+
+\textbf{Proof.} Set $D_j=\mathcal L^{-1}A_j$ on the traceless space, which is Hermitian since $\mathcal L$ preserves adjoints. Set
+\[
+\smallmath{X_c=\sum_j p_j\Gamma_j A_j,\quad
+ V=\sum_j p_j\Gamma_j D_j,\quad
+ E_1=\sum_j p_j^2\tau(A_jD_j),\quad
+ E_2=\sum_j p_j^2 |D_j|_2^2 .}
+\]
+The spectral theorem gives $E_1\le M_0/\delta$ and $E_2\le M_0/\delta^2$. Use the trials $T_i=\sum_{j\ne i} p_j\Gamma_j P_iD_j$. They commute with $X_i$ and anticommute with $Y_i$. The same square-root inequality as before gives
+\[
+ H_p\preceq\sum_i p_iX_i-\mathbb E_i T_i-\mathbb E_i X_i T_i
+                +2\mathbb E_i T_i^2.
+\]
+A direct expansion gives
+\[
+\smallmath{\mathbb E_i T_i=X_c-\sum_i p_i^2\Gamma_i P_i D_i,\qquad
+ \mathbb E_i X_iT_i=\{X_c,V\}/2-\sum_i p_i^2\{A_i,D_i\}/2.}
+\]
+Indeed $B_iP_iD_j=[B_i,D_j]/2$, which equals $[A_i,D_j]/2$ in the off-diagonal Clifford terms of the anticommutator.
+
+For matrices $L_j$ on the Bob block,
+\[
+  \left\|\sum_j\Gamma_j L_j\right\|^2\le2 b\sum_j |L_j|_2^2 .
+\]
+For each Bob matrix entry separate the real and imaginary parts of the scalar coefficients. The norm for real coefficients equals the Euclidean norm by anticommutation. Triangle and Cauchy--Schwarz give the factor $2$ after squaring for complex coefficients. Finally bound the block operator norm squared by the sum of the squared norms of the entries in the Bob matrix of operators, by Cauchy--Schwarz on each block row.
+
+It follows that $\|X_c\|\|V\|\le2b\sqrt{M_0 E_2}$. Each of the two diagonal correction sums has norm at most $b\sqrt{M_0 E_2}$, since $\|A_i\|\|D_i\|\le b|A_i|_2 |D_i|_2$ and $\|P_i D_i\|=\|[A_i,D_i]\|/2\le\|A_i\|\|D_i\|$. Furthermore
+\[
+ \mathbb E_i\|T_i\|^2
+ \le 2b\sum_j p_j^2\mathbb E_i|P_iD_j|_2^2
+ =2b E_1 .
+\]
+The remaining sum $\sum_i p_i a_i\Gamma_i$ has norm $\sqrt{q^2-M_0}$, proving the claim after substitution. Finally $\sqrt{q^2-M_0}\le q-M_0/(2q)$.
+
+As an example, take odd $K\ge3$, uniform weights, and $B_i$ qubit Pauli directions equally spaced around the equator. The normalised covariance has eigenvalues $1/2,1/2,0$ and $\delta=1/2$ on traceless matrices. This gives $H\preceq32 I/K$, improving the scale of the qubit estimate on this particular fixed tuple for sufficiently large $K$.
+
+\section{Exact check for the scalar estimates}
+
+The following Node.js code checks inequalities used for the three-direction case over the rationals. The proof above gives the general operator statements.
+
+
+{\footnotesize
+\begin{verbatim}
+const check=ok=>{if(!ok)throw Error("rational bound");};
+check(2n*707n**2n < 1000n**2n && 2n*708n**2n > 1000n**2n);
+check(9n*2320n*(2707n-2320n)>8000000n);
+check(9n*2330n*(2708n-2330n)<8000000n);
+check(9n*2320n*192n>4000000n);
+check(1527n**2n>2330000n && 439n**2n>192000n);
+check(8708n**2n*8124n<9n*8540n**2n*1000n);
+check(4330n*1527n+2n*2192n*439n<8540000n);
+check(8n*595n**4n>1000n**4n && 8n*354n**2n>1000n**2n);
+check(4n*595n*8540n*81000n+16n*354n*4707n**2n<988n*81n*4707n**2n);
+console.log("rational bounds OK");
+
+\end{verbatim}
+}
+
+
+\section{A nearly sharp bound in arbitrary Clifford rank}
+
+The same hypotheses as in item 2 of the main theorem now apply with the restriction on $d$ removed. We prove the dimension-free estimate
+\[
+     H\preceq(q+144 q^2)I .                              \tag{3}
+\]
+In particular the leading coefficient of $1/\sqrt K$ is sharp in this class, uniformly even for $d=K$. The constant $144$ is only a convenient explicit upper estimate. A scalar block attains $q$.
+
+\subsection{A Cayley congruence that also works for general Bob families}
+
+By the sparse argument assume $t>2+2q$, hence $K\ge8$. Use the following notation in this section:
+\[
+ b=q^2,\quad r=mb,\quad z=q/r<1/2,\quad a=r+2q,\quad f=a-b,
+ \quad \mathcal E D_i=\sum_{i\in S} bD_i .
+\]
+Thus $\mathcal E$ is an unnormalised sum of total weight $r$. Define
+\[
+ X=\mathcal E X_i,\quad A_i=R_i X,\quad A=\mathcal E A_i,\quad
+ V_i=X-A_i,\quad F=fI+X,\quad Q_i^-=I-Q_i .
+\]
+We have $\|X\|\le r<f$, and $V_i$ commutes with $X_i$ and anticommutes with $Y_i$. The bound $\|V_i\|\le r<a$ permits the positive reciprocal trial
+\[
+ Y_i\preceq(aI-V_i)(aI+V_i)^{-1}.
+\]
+Indeed conjugating the right side by $Y_i$ inverts it. For any positive invertible $D$ with $Y_i D Y_i=D^{-1}$, the Hermitian matrix $D^{-1/2}Y_i D^{-1/2}$ squares to the identity and so is bounded above by the identity. Also $A_i-b X_i$ anticommutes with $X_i$ from its Clifford expansion. Hence $Q_i F Q_i=Q_i(aI+V_i)Q_i$ and
+\[
+ H\preceq X_0-rI+2a\,\mathcal E Q_i (Q_i F Q_i)^{-1} Q_i
+\]
+where inverses are on the ranges. Define the positive matrices
+\[
+ E_i=Q_i^- X Q_i(Q_i F Q_i)^{-1}Q_i X Q_i^- .
+\]
+Expansion after congruence by $F$ gives
+\[
+ F(H-qI)F\preceq(f^2 I-X^2)(X_0-qI)
+    +brf I +a A-2qb X+2a\,\mathcal E E_i.                \tag{4}
+\]
+For the details, $F Q_i(Q_i F Q_i)^{-1}Q_i F=F Q_i+Q_i F-Q_i F Q_i+E_i$. Since $X_i X X_i=X-2A_i+2b X_i$, summing gives $\mathcal E Q_i F Q_i=(rI+X)F/2-(A-bX)/2$. Finally $F X_0 F=(f^2I-X^2)X_0$ by anticommutation. Collecting these identities proves (4) for arbitrary Bob tuples.
+
+\subsection{The spin estimates}
+
+Diagonalise $\rho=m^{-1}\sum_{i\in S}n_i n_i^\top$ on the real span of the active directions. Its nonzero eigenvalues $w_j$ sum to one and their number is at most $m$. Rotate coordinates as in the first proof. With $U_j=F_j\sigma_j/\sqrt{x_j}$ for nonzero $x_j$, these are commuting reflections, and
+\[
+ X=q\sqrt r\sum_j\sqrt{w_j}U_j,\qquad
+ A=q r^{3/2}\sum_j w_j^{3/2}U_j .
+\]
+The second identity uses $R_i(\sigma_j)=n_{ij} B_i$. Set $u_i=n_i^\top \rho n_i,\ h=\sum_j w_j^2$. Then $A_i^2=q^2 r u_i I$, and $\mathcal E u_i=r h$. Since $A_i-b X_i$ anticommutes with $X_i$, its square is $(q^2 r u_i-b^2)I$ and $\|Q_i^- X Q_i\|^2\le q^2 r u_i-b^2$. Also
+\[
+ \|V_i\|\le \sum_{j\in S} b\sqrt{1-(n_i^\top n_j)^2}
+      \le r\sqrt{1-u_i}.
+\]
+The first inequality uses the Clifford norm of a real direction projected into $n_i^\perp$. Consequently
+\[
+ \|\mathcal E E_i\|
+ \le q^2\mathcal E\frac{u_i}{1+2z-\sqrt{1-u_i}}
+ \le q^2 r\min(2,h/(2z)).
+\]
+This follows separately from $1-\sqrt{1-u}\ge u/2$ and the positive term $2z$ in the denominator.
+
+Work on the simultaneous spectrum of the $U_j$, including only actual sign sectors if there are relations. Put $v_j=\pm\sqrt{w_j}$ with the specified signs, padding by zeros to length $m$. Write
+\[
+ Q=m^{-1/2}=q/\sqrt r\le z,\quad x=X/r=Q\sum_j v_j,\quad
+ s=1-x^2,\quad y=\sum_j v_j^3.
+\]
+These symbols $x,y$ now denote scalars on the sector. For $\eta_j=v_j-Qx$ one has $\sum_j\eta_j=0$ and $\sum_j\eta_j^2=s$. Expanding the third powers gives
+\[
+ |y|\le Q(1+2s)+s^{3/2},\qquad
+ \sqrt h\le Q x^2+2Q |x|\sqrt s+s\le 2z+s .
+\]
+For the last inequality use $x^2+2|x|\sqrt{1-x^2}\le2$. The middle bound follows by the Euclidean triangle inequality on the vectors of squared entries.
+
+Let $a'=a/r=1+2z$, $f'=f/r=1+(2-q)z$, $D=f'^2-x^2$. Since $q\le z$ and $q\le1/\sqrt8$,
+\[
+ D=s+4z-2qz+(2-q)^2z^2\ge s+4z,\qquad
+ f'+x\ge s/2+3z/2.
+\]
+In (4) the matrix $B=(a A-2qb X)/(f^2 I-X^2)$ commutes with $X$ and anticommutes with $X_0$. Its value on the sector equals $q\sqrt r\,(a'y-2Q z x)/D$. Apply
+\[
+ X_0+B-qI\preceq\frac{(X_0+B)^2-q^2 I}{2q}
+                 =\frac{B^2-q^2 r I}{2q}.
+\]
+It commutes with $f^2 I-X^2$, so the resulting upper bound for (4) is diagonal on these sectors. Undo the congruence with $F^{-1}$. The excess over $q I$ is bounded above sectorwise by $qr\,P/(f'+x)^2$ where
+\[
+ P=z a'+a'\min(4z,(s+2z)^2)-D/2+
+        \frac{(a'y-2Qzx)^2}{2D}.
+\]
+This expression uses $f'\le a'$ for the scalar term.
+
+\subsection{Scalar verification}
+
+Using $D\ge s+4z$ and weighted Cauchy--Schwarz in the last term, with numerator bounded in absolute square root by $a's^{3/2}+z(a'(1+2s)+2z)$, gives
+\[
+ P\le z(a'-2)+a'\min(4z,(s+2z)^2)-s/2
+        +a'^2s^2/2+\frac z8(a'(1+2s)+2z)^2.
+\]
+The Cauchy--Schwarz step is interpreted by continuity when $s=0$. Subtract $144 z(s/2+3z/2)^2$ from the right side.
+
+
+\noindent$\bullet$ If $0\le s\le1/3$, replace the minimum by $(s+2z)^2$. The resulting difference is
+\[
+ -s/2+3s^2/2+z[-7/8+7z-314z^2
+ +(9/2-205z+4z^2)s+(-63/2+4z+2z^2)s^2].
+\]
+Since $z\le1/2$, this is at most
+$z[-7/8+7z-314z^2+(9/2)s-29s^2]$, which is nonpositive by maximising the two separate concave quadratics.
+
+
+\noindent$\bullet$ If $1/3\le s\le1$, replace the minimum by $4z$. The difference is
+\[
+ -s(1-s)/2+z[25/8+11z-322z^2
+ +(1/2-213z+4z^2)s+(-67/2+4z+2z^2)s^2].
+\]
+It is at most $z[25/8+s/2-31s^2+(11-211s)z-322z^2]$, which is nonpositive since $s\ge1/3$.
+
+Thus $P\le144 z(f'+x)^2$ and $qr z=q^2$, proving (3).
+
+\subsection{Range and remaining obstruction}
+
+In arbitrary Bob tuples the operators $A_i^2$ need not be scalar, and $A$ need not commute with $X$. This obstructs the simultaneous spectral argument after (4). Even on Clifford tuples the scalar majorisations in (3) lose a term of order $q^2$ near a concentrated covariance. They do not settle the exact all-rank bound.
+
+\section{Literature and scope}
+
+The model was checked against \href{https://arxiv.org/abs/2410.23064v2}{Botteron et al., arXiv:2410.23064v2}, revised 25 June 2026. Their Conjecture 1 is the unrestricted norm statement. Their Section 4 gives proofs for $K\le7$ and numerical evidence beyond that range. The sparse proof here recovers those first seven values.
+
+\href{https://arxiv.org/abs/2607.28602v2}{Botteron, Designolle and Fawzi, arXiv:2607.28602v2}, revised 31 July 2026, report an asymptotic upper bound near $0.5556$ for the anticommuting protocol via level three of an SDP hierarchy. This concerns unrestricted receiver dimensions and directions. Our conclusions for Clifford directions constrain only one receiver but place an algebraic restriction on its tuple. Their unrestricted relaxation is not replaced by (3).
+
+Recent efficient constructions based on other Pauli ensembles, including \href{https://arxiv.org/abs/2607.21811v2}{Ragavan, arXiv:2607.21811v2} and \href{https://arxiv.org/abs/2607.21551v4}{Ananth, Ragavan and Sahai, arXiv:2607.21551v4}, use different label families. A security argument averaging over those larger ensembles need not remain valid after conditioning on an anticommuting set. The search is not a proof of novelty.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. \emph{Towards Unconditional Uncloneable Encryption}. \href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}. \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=12}{p. 12}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,432 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={A partial-transpose proof of covariance domination for all powers of a four-letter source},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{covariance-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 032}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\title{A partial-transpose proof of covariance domination for all powers of a four-letter source}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+For the four-letter source of Khesin, Tung and Vedula we compare two random triples. One contains the raw posterior means and joint moment. The other contains the posterior means after a fixed processing and their product. They have equal means, and the raw triple dominates the processed triple in covariance order at every blocklength. We prove this by decomposing a difference of matrices into a positive semidefinite matrix and the partial transpose of another. The auxiliary matrices on both sides have positive partial transposes, which permits a telescoping argument through arbitrary tensor powers. A second identity resolves the zero set of the raw joint moments into individual Fourier products. Under simultaneous light-sign noise the raw covariance matrix is a polynomial in the squared noise parameters with positive semidefinite coefficients. We also determine the exact region of contraction for unequal noise parameters. For the parity-suffix problem this gives a length bound in terms of a weighted tail statistic. The general erasure conjecture remains open.
+\end{abstract}
+
+Our source model is the four-letter example of \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf\#page=15}{Renner and Wolf, Section 5}, as studied in \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{Khesin, Tung and Vedula, Section 7}.
+
+\section{Setup and result}
+Use the source of Khesin, Tung and Vedula~\cite{ktv}, with $x=8a>1$. Its masses and labels are
+\[
+\begin{array}{c|cccc}
+ X\backslash Y&0&1&2&3\\\hline
+ 0&1(0)&1(1)&x[02]&x[03]\\
+ 1&1(1)&1(0)&x[12]&x[13]\\
+ 2&x[20]&x[21]&2(0)&0\\
+ 3&x[30]&x[31]&0&2(1)
+\end{array}
+\qquad
+ c=\frac{1}{x+1},\qquad
+ \nu=1-c,\qquad
+ q=\frac{\nu-c}{2}.
+\]
+Divide the table by $8(x+1)$. Parenthesised labels are shared by several cells. Each bracketed label identifies its cell. Call letters $0,1$ light and $2,3$ heavy. Their within-class signs are respectively $+,-$ in each class. Write $X,Y,Z$ for whole words of $n\ge1$ independent copies, with $Z$ observed by Eve.
+
+In each position Eve marks the shared labels active and marks the private labels active independently with probability $1/x$. At inactive sites she reports which party is light. At active sites she reports a sign $h$, positive on shared label 0 and negative on shared label 1, or the heavy sign on a private label. The record $R$ includes all these reports and the active set. The two inactive orientations each have probability $q$, and the two active signs each have probability $c$. Given an inactive orientation the two letters are independent and uniform within their respective classes. Given an active sign the two marginals equal
+\[
+             m_h=(1,1,1+h,1-h)^{\mathsf T}/4 .
+\]
+The actual conditional joint table is $m_hm_h^{\mathsf T}+h LL^{\mathsf T}/16$ with $L=(1,-1,0,0)^{\mathsf T}$. These formulas follow by adding the three shared cells and the active portions of the four private cells with the indicated heavy sign. This record includes the signs denoted separately in~\cite{raw}.
+
+Let $F(X)$ and $G(Y)$ be arbitrary real functions. Define
+\[
+\begin{array}{lll}
+ \alpha=\E[F\mid Z],&\beta=\E[G\mid Z],&\gamma=\E[FG\mid Z],\\
+ A=\E[F\mid R],&B=\E[G\mid R],&U=AB .
+\end{array}
+\]
+In general $U$ differs from $\E[FG\mid R]$.
+
+\begin{thm}\label{main}
+For every $n,F,G$ the two triples $(\alpha,\beta,\gamma)$ and $(A,B,U)$ have the same mean vector and satisfy
+\[
+       \Cov(A,B,U)\ \preceq\ \Cov(\alpha,\beta,\gamma)
+\]
+in the order of positive semidefinite matrices. In particular
+\[
+              \E U^2\le \E\gamma^2,\qquad \E U=\E\gamma=\E FG.
+\]
+\end{thm}
+Here $\Cov$ of a triple denotes its $3\times3$ covariance matrix. No sign or boundedness assumption is imposed on the scores.
+
+\section{The local calculation}
+Index the standard coordinates of $\R^4\otimes\R^4$ by $(i,j)$ and identify real tables with column vectors in these coordinates. In a quadratic form, $P^2$ for a linear form $P$ denotes the matrix of its square. Mixed terms use the symmetric matrix convention. Define partial transpose on the second index by
+\[
+          (\Gamma K)_{ij,kl}=K_{il,kj}.
+\]
+For real vectors $f,g$, the quadratic forms of $K$ and $\Gamma K$ agree on $f\otimes g$, by exchanging $j,l$. Write $K\succeq0$ for a positive semidefinite matrix. A matrix with $K,\Gamma K\succeq0$ is called PPT.
+
+Let $T_z$ be the one-site joint probability table given the raw label $z$, and $D_r$ the product of the two one-site marginals given the record $r$. Put
+\[
+   M_0=\E_z \operatorname{vec}(T_z)\operatorname{vec}(T_z)^{\mathsf T},
+   \qquad M=\Gamma M_0,\qquad
+   N=\E_r \operatorname{vec}(D_r)\operatorname{vec}(D_r)^{\mathsf T}.
+\]
+In particular $M_0,N\succeq0$, and $\Gamma N=N$ because each $D_r$ is a product.
+
+\begin{lemma}\label{local}
+Both $M$ and $N$ are PPT. There exist $P_*,Q_*\succeq0$ with
+\[
+                    M-N=P_*+\Gamma Q_* .
+\]
+\end{lemma}
+\begin{proof}
+Evaluate quadratic forms on an arbitrary real table $T$. Use its light-light average $P$ and sign-product coefficient $D$, and the following quantities at a heavy letter $j_h$ of sign $h$:
+\begin{align*}
+ P&=(T_{00}+T_{01}+T_{10}+T_{11})/4,&
+ D&=(T_{00}-T_{01}-T_{10}+T_{11})/4,\\
+ Q_h&=T_{j_h j_h},&
+ R_h&=(T_{0j_h}+T_{1j_h})/2,\qquad
+ S_h=(T_{j_h0}+T_{j_h1})/2,\\
+ R'_h&=(T_{0j_h}-T_{1j_h})/2,&
+ S'_h&=(T_{j_h0}-T_{j_h1})/2.
+\end{align*}
+In this section $\E_h$ and $\Var_h$ use a fair sign. The raw shared-label linear forms are $(P+Q_h+hD)/2$. The raw private ones read individual entries. Thus
+\[
+ M_0=\frac c4\E_h(P+Q_h+hD)^2+
+       \frac{\nu}2\E_h(R_h^2+S_h^2+{R'_h}^2+{S'_h}^2).
+\]
+If a linear form has a product coefficient vector, the matrix of its square is unchanged by $\Gamma$. Also
+$\Gamma(PQ_h)=R_h S_h$ and $\Gamma(DQ_h)=R'_h S'_h$.
+The $hPD$ term averages to zero. Consequently
+\begin{align}
+ M&=\frac c4(P^2+D^2+\E_h Q_h^2)
+       +\frac{\nu}2\E_h(R_h^2+S_h^2)+\frac c2\E_h R_h S_h+\E_h Z_h,
+       \label{M}\\
+ Z_h&=\frac{\nu}2({R'_h}^2+{S'_h}^2)+\frac{ch}2R'_h S'_h .\nonumber
+\end{align}
+These forms are positive semidefinite since $\nu>c/2$, proving the PPT claim.
+
+Set $v_h=(R_h+S_h)/2$, $a_h=(R_h-S_h)/2$, $b_h=(P+Q_h)/2$. The active product table reads $(v_h+b_h)/2$. Hence
+\[
+ N=q\left[(\E_hR_h)^2+(\E_hS_h)^2\right]
+                 +\frac c2\E_h(v_h+b_h)^2.
+\]
+Direct subtraction gives
+\begin{align}
+ M-N={}&\frac c4D^2+\E_h Z_h+q(\Var_h R_h+\Var_h S_h)\nonumber\\
+ &+\frac c2\E_h(v_h-b_h)^2+c\,\Gamma\!\left(\E_h a_h^2\right).
+ \label{split}
+\end{align}
+For a check on the last step, $\Gamma(a_h^2)=(R_h^2+S_h^2-2P Q_h)/4$. Inserting this and expanding proves \eqref{split} as an identity on all real tables. Every term preceding the partial transpose is positive semidefinite, and so is its argument with coefficient $c$.
+\end{proof}
+
+\section{Proof for arbitrary powers}
+\begin{proof}[Proof of Theorem~\ref{main}]
+The ordinary conditional means agree after averaging. For the product, first condition on the active set and inactive orientations. At active sites the extra terms $hLL^{\mathsf T}/16$ have mean zero and the signs are independent. Thus the mean tensor product of the actual joint tables equals the mean tensor product of the $D_r$. Evaluation on $F\otimes G$ gives $\E U=\E FG$.
+
+Group together the first and second indices respectively across the $n$ sites, and write $\Gamma_n$ for partial transpose on the entire second word. On tensor products of site matrices it acts as $\Gamma$ at every site. The vector $w=F\otimes G$ is a product across the two words even when neither function factors over sites. Consequently
+\[
+ \E\gamma^2=w^{\mathsf T} M_0^{\otimes n} w
+           =w^{\mathsf T} M^{\otimes n}w,\qquad
+ \E U^2=w^{\mathsf T} N^{\otimes n}w .
+\]
+The first equality on each side uses the product conditional tables across independent sites. Now telescope
+\[
+ M^{\otimes n}-N^{\otimes n}
+    =\sum_{i=1}^n M^{\otimes(i-1)}\otimes(M-N)\otimes N^{\otimes(n-i)}.
+\]
+The $P_*$ contribution from Lemma~\ref{local} is positive semidefinite. The other contribution in term $i$ is
+\[
+  \Gamma_n\!\left((\Gamma M)^{\otimes(i-1)}\otimes Q_*
+                       \otimes(\Gamma N)^{\otimes(n-i)}\right).
+\]
+Its argument is positive semidefinite by the PPT property. Evaluation at $w$ removes the \emph{whole-word} partial transpose, giving a nonnegative result. Removing a partial transpose at just one site within the word would in general be invalid. This proves $\E U^2\le\E\gamma^2$.
+
+Apply this scalar inequality and mean equality to the scores $F+y/z,\ zG+x_0$ with $z\ne0$. The product of their processed means is
+$zU+x_0 A+y B+x_0 y/z$, and the raw conditional product moment is $z\gamma+x_0\alpha+y\beta+x_0 y/z$. Subtracting the squares of their common means removes the constant in the variance comparison. Continuity then includes $z=0$. This compares variances in every real direction, as asserted.
+\end{proof}
+
+\paragraph{Linear prediction and its limits.}
+For any constants $u,v,w$ the mean prediction error obeys
+\[
+    \E(U-uA-vB-w)^2\le \E(\gamma-u\alpha-v\beta-w)^2 .
+\]
+This also holds after minimizing separately over the three coefficients on each side. In particular any affine prediction that is exact on the raw labels is also exact on the processed record. Equivalently the linear map sending $1,\alpha,\beta,\gamma$ to $1,A,B,U$ on their spans is well-defined and contractive for the respective $L^2$ norms. This does not imply that the map is a stochastic averaging operator. For example the counterexample of~\cite{raw} at $x=3$ uses
+\[
+ F=(-1,1,1/5,20/3),\qquad G=(3/20,5,-1,1).
+\]
+It gives $\E\min(\gamma,1)-\E\min(U_+,1)=23/1600>0$. A positive unital operator defined on all functions of $Z$, preserving all their expectations and mapping $\gamma$ to $U$ would contradict this by concavity of $v\mapsto\min(v,1)$.
+
+\section{A sum of squares for the raw labels}
+Here is a stronger consequence when the raw conditional product moment vanishes. We include the full formula since it distinguishes the hidden class assignments in a shared cell.
+
+Let $S\subseteq[n]$ designate shared positions and $T\subseteq S$ the positions with both letters heavy. In $K=S\setminus T$ both letters are light. Fix the private letters $p$ outside $S$ and the heavy signs $h_T$ in $T$. A private letter pair specifies the orientation, the heavy sign $h$ and the light sign $l$. Define the light Fourier coefficients
+\[
+ F_{S,T,D}(p,h_T)=
+     2^{-|K|}\sum_{w\in\{-1,1\}^K} F(X(p,h_T,w))\prod_{i\in D}w_i,
+               \qquad D\subseteq K .
+\]
+Here $X$ uses the designated private Alice letters, the heavy letters $h_T$ and the light letters $w$. Define $G_{S,T,D}$ similarly with the private Bob letters, using its own light signs in the sum. Put $V_{S,T,D}=F_{S,T,D}G_{S,T,D}$.
+
+On the eight private pairs let $\tau$ interchange the orientation, keep $h$ and replace $l$ by $hl$. The induced operator on functions is a self-adjoint involution for the uniform measure on these pairs. Write $\langle\cdot,\cdot\rangle_p$ for the product uniform inner product outside $S$. Define
+\[
+                K_S=\bigotimes_{i\notin S}\left(I+\frac{\tau_i}{2x}\right),
+\]
+with scalar value one if there are no private sites.
+
+\begin{thm}\label{sos}
+For every $n,F,G$,
+\[
+ \E\gamma^2
+   =\sum_{S\subseteq[n]}(c/4)^{|S|}\nu^{n-|S|}
+        \sum_{\substack{T\subseteq S\\D\subseteq S\setminus T}}
+        \E_{h_T}\langle V_{S,T,D}, K_S V_{S,T,D}\rangle_p .
+\]
+In particular $\gamma=0$ almost surely if and only if every displayed Fourier product vanishes identically. In that case $U=0$ and $\alpha\beta=0$ pointwise on their supports as well.
+\end{thm}
+\begin{proof}
+For any one-site real table $T'$ write $v(p)$ for its entry at a private pair. Then
+\[
+ \E_p v^2=\tfrac12\E_h(R_h^2+S_h^2+{R'_h}^2+{S'_h}^2),\qquad
+ \langle v,\tau v\rangle_p=\E_h(R_hS_h+hR'_hS'_h).
+\]
+Thus the private part of \eqref{M} is $\nu\langle v,(I+\tau/(2x))v\rangle_p$. The other part is $c(P^2+D^2+\E_h Q_h^2)/4$. Expand this orthogonal block form through the $n$-fold tensor product $M^{\otimes n}$. The sites outside $S$ give $K_S$, those in $T$ give the $Q$ terms, and the sites in $K$ give the $D$ or $P$ linear forms according as the Fourier index contains the site or not. Contraction against $F\otimes G$ gives exactly the products above. Strict positivity of $1-1/(2x)$ makes every $K_S$ positive definite. This proves the formula and its zero-set assertion.
+
+For the final consequence, consider the product of the two raw marginals at any fixed label word. At a shared coordinate each of the two marginals is half uniform light and half a specified heavy letter. Expand over the independent choices of their classes. Wherever the classes differ, condition further on the light letter, giving a private pair. Where both are heavy the heavy letters must agree. Where both are light they are independent and uniform. Each resulting expectation of $FG$ therefore equals a $V_{S,T,\varnothing}$, with $S$ the matching-class positions. All such terms vanish. This proves $\alpha\beta=0$. The analogous expansion for $U$ averages also over the inactive private letters and gives the same conclusion.
+\end{proof}
+
+\section{Noise on the light signs}
+For $\rho\in[-1,1]^n$ let $F_\rho$ be the average of $F$ after independently flipping the light sign in coordinate $i$ with probability $(1-\rho_i)/2$ whenever its letter is light. Heavy letters stay fixed. Define $G_\rho$ in the same way. The two averages use independent randomizations. Put
+\[
+ W_\rho=(\alpha_\rho,\beta_\rho,\gamma_\rho)
+       =\big(\E[F_\rho\mid Z],\ \E[G_\rho\mid Z],\
+                   \E[F_\rho G_\rho\mid Z]\big).
+\]
+The expectation of $W_\rho$ is constant since in the unconditional one-site table every light sign is uniform and independent of the other letter given its class.
+
+\begin{thm}\label{noise}
+There are positive semidefinite $3\times3$ real matrices $C_k$ such that
+\[
+       \Cov(W_\rho)=
+           \sum_{k\in\{0,1,2\}^n} C_k \prod_i \rho_i^{2k_i}.
+\]
+If any $k_i=2$ then only the entry $(3,3)$ of $C_k$ can be nonzero.
+Moreover $\E[W_0\mid R]=(A,B,U)$. In particular
+\[
+ \Cov(A,B,U)\preceq C_0\preceq\Cov(W_\rho)\preceq\Cov(W_{\boldsymbol 1}).
+\]
+\end{thm}
+\begin{proof}
+First consider $\E\gamma_\rho^2$. In Theorem~\ref{sos} each light Fourier product gains a factor $\prod_{i\in D}\rho_i^2$. On the private coordinates exactly one party is light. For fixed orientations and heavy signs the product is therefore averaged by the independent sign noises acting on the private light signs. Let $\Pi_J$ project onto the Walsh frequency $J$ in these signs, for $J\subseteq[n]\setminus S$. These orthogonal projections commute with $K_S$ because $\tau_i$ only switches orientation and multiplies the light sign by the fixed heavy sign. Thus the summand $\langle V,K_S V\rangle_p$ in the formula for $\E\gamma^2$ is replaced by
+\[
+  \left(\prod_{i\in D}\rho_i^4\right)
+  \sum_{J\subseteq[n]\setminus S}
+      \left(\prod_{i\in J}\rho_i^2\right)
+      \langle\Pi_J V,K_S\Pi_J V\rangle_p .
+\]
+All coefficients are nonnegative.
+
+Apply the same scalar result to the shifted scores $F+y/z,\ zG+x_0$ as in Theorem~\ref{main}. Noise preserves constants, so subtracting the square of the common mean gives the variance of $x_0\alpha_\rho+y\beta_\rho+z\gamma_\rho$. Only the constant coefficient is affected, and it is a variance at $\rho=0$. By continuity the result includes $z=0$. Comparing coefficients in all directions proves the matrix assertion. Each marginal mean $\alpha_\rho,\beta_\rho$ is multilinear in $\rho$. Its squared norm has degree at most two in any single coordinate. Positive semidefiniteness then forces the first two rows and columns of $C_k$ to vanish if any $k_i=2$.
+
+Finally both processed marginals are unchanged by averaging out the light signs. In each active table the residual $hLL^{\mathsf T}/16$ vanishes on these averaged functions. Tensoring the tables gives $\E[F_0G_0\mid R]=U$. The tower property holds because $R$ is generated from $Z$ and independent coins. This proves the conditional expectation assertion. Conditional Jensen and coefficient positivity now give the chain of inequalities, providing another proof of Theorem~\ref{main}.
+\end{proof}
+
+\paragraph{The exact region for unequal noises.}
+Permit parameters $a_i$ on Alice's side and $b_i$ on Bob's, in $[-1,1]$, and write $W_{a,b}$ for the resulting raw triple. The inequality
+$\Cov(W_{a,b})\preceq\Cov(W_{\boldsymbol 1})$ holds for all $F,G$ if and only if
+\begin{equation}\label{unequal}
+     (1-a_i^2)(1-b_i^2)\ \ge\ (1-a_i b_i)^2/(4x^2)
+                         \qquad\text{for every }i.
+\end{equation}
+Indeed on the one-site test table the noise leaves $P,Q_h,R_h,S_h$ fixed, multiplies $D$ by $a_i b_i$, and changes the pair $(R'_h,S'_h)$ to $(a_i R'_h,b_i S'_h)$. In \eqref{M} the loss from $Z_h$ is the form with matrix
+\[
+      \frac{\nu}{2}
+        \begin{pmatrix}
+          1-a_i^2& h(1-a_i b_i)/(2x)\\
+          h(1-a_i b_i)/(2x)&1-b_i^2
+        \end{pmatrix}.
+\]
+This matrix is positive semidefinite exactly under \eqref{unequal}. The remaining loss from $D^2$ is nonnegative. The transformed one-site matrix is thus between zero and $M$ in the positive semidefinite order. Tensoring and evaluating on $F\otimes G$ proves the second-moment comparison, using the whole-word partial transpose as before. The shift argument gives the covariance comparison.
+
+Conversely suppose the matrix has a negative direction $(u,v)$ at some site, with $h=+1$. Use only this site and take
+\[
+          F=(\epsilon,-\epsilon,v,0),\qquad
+          G=(\epsilon,-\epsilon,u,0).
+\]
+The pair of private contrasts is $\epsilon(u,v)$ for the positive heavy sign and zero for the other. Since $D=\epsilon^2$, the negative loss of order $\epsilon^2$ dominates the nonnegative loss of order $\epsilon^4$ for sufficiently small positive $\epsilon$. The third variance then increases, proving necessity.
+
+\section{An application to the shortest class-parity suffix}
+Let $r=\E FG>0$. When $r<0$ one can negate $G$ for this application. Recall the threshold from~\cite{raw}. Put $h_Z=|\gamma|$, and for $t,v\ge0$ let $\psi_t(v)=\min(v,\sqrt{tv})$. Allow any stochastic grouping $J$ of the base labels $Z$ and any $s(Z,J)\in[-1,1]$. Define
+\begin{align*}
+  g_J&=\left(\E[s\alpha\mid J]\,\E[s\beta\mid J]\right)_+,\\
+  \mathcal A(t)&=\sup_{J,s}\E\psi_t(g_J),\qquad
+  B_\theta=\inf_{t\ge0}
+       \left\{\E[h_Z\ind_{\{h_Z>t\}}]+\theta\mathcal A(t)\right\}.
+\end{align*}
+In particular one may take $J=R$ and $s=1$, giving $g_R=U_+$. As usual $z_+=\max(z,0)$.
+
+\begin{thm}\label{spikes}
+Let $t_0$ be the largest value in the support of $h_Z$ with
+$\E[h_Z\ind_{\{h_Z\ge t_0\}}]\ge r/2$. Put
+\[
+             K=\frac{\E\gamma^2}{r t_0},
+        \qquad \kappa=\min\{1/2,1/\sqrt K\}.
+\]
+Then $t_0\ge r/2$, $B_1\ge\kappa r$ and $B_\theta\ge\theta\kappa r$ for $0<\theta\le1$. In particular if $\E\gamma^2\le C r^2$, one can use $\min\{1/2,1/\sqrt{2C}\}$ in place of $\kappa$.
+\end{thm}
+\begin{proof}
+Since $\E h_Z\ge r$, the contribution of $h_Z<r/2$ is at most $r/2$, so the threshold exists and has the stated lower bound. If $0\le t<t_0$, the strict tail alone is at least $r/2$. If $t\ge t_0$, for $0<a\le1$ and every real $v$ one has
+\[
+             \psi_t(v_+)\ \ge\ a v-\frac{4a^3}{27t}v^2.
+\]
+For $v\le t$ this is immediate. For $v>t$ use
+$\max_{z>0}(a z^2-z^3)=4a^3/27$ with $z=\sqrt{t/v}$. Applying Theorem~\ref{main} gives
+\[
+ \mathcal A(t)\ \ge\ \E\psi_t(U_+)
+       \ \ge\ r\left(a-\frac{4Ka^3}{27}\right).
+\]
+With $a=\min(1,3/(2\sqrt K))$, the final factor is at least $2/3$ if $K\le9/4$ and equals $1/\sqrt K$ otherwise. Combining the two ranges of $t$ proves the $B_1$ claim. The tail term is nonnegative, hence $B_\theta\ge\theta B_1$. The last assertion uses $t_0\ge r/2$.
+\end{proof}
+
+Theorem~\ref{noise} permits the smaller numerator $\E\gamma_0^2$ in $K$, with $t_0$ still computed from the \emph{original} raw labels. Indeed $\E U^2\le\E\gamma_0^2$ is the only second-moment comparison the proof needs.
+
+\paragraph{A bound after linear prediction.}
+A large raw moment may be due mainly to the two individual means. Put
+\[
+  \sigma^2=\min_{u,v,w\in\R}\E(\gamma-u\alpha-v\beta-w)^2,
+   \qquad K_*=\frac{\sigma^2}{r t_0}.
+\]
+The minimum exists by orthogonal projection on a finite-dimensional span, including when the predictors are linearly dependent.
+\begin{thm}\label{reg}
+One may also take
+\[
+           \kappa_*=\frac1{2\sqrt{1+2K_*}}
+           \qquad\text{in the bound}\qquad B_\theta\ge\theta\kappa_*r .
+\]
+If $\sigma^2=0$, one may take $\kappa_*=1$.
+\end{thm}
+\begin{proof}
+Use a minimizing predictor $Y_0=u\alpha+v\beta+w$ and $Y_1=uA+vB+w$. Since $R$ is a processing of the raw labels, $Y_1=\E[Y_0\mid R]$. Theorem~\ref{main} gives $\E(U-Y_1)^2\le\sigma^2$. For every $l,t>0$, using $(|d|-lt)_+\le d^2/(4lt)$ twice gives
+\begin{align*}
+ \E(U-(1+2l)t)_+
+ &\le \E(|Y_1|-(1+l)t)_++\sigma^2/(4lt)\\
+ &\le \E(|Y_0|-(1+l)t)_++\sigma^2/(4lt)\\
+ &\le \E(h_Z-t)_++\sigma^2/(2lt).
+\end{align*}
+The middle inequality is conditional Jensen. Since
+$\psi_t(U_+)\ge\min(U,(1+2l)t)/\sqrt{1+2l}$, it follows that
+\[
+ \E[h_Z\ind_{\{h_Z>t\}}]+\mathcal A(t)
+      \ge\frac{r-\sigma^2/(2lt)}{\sqrt{1+2l}} .
+\]
+For $K_*>0$ choose $l=K_*$ when $t\ge t_0$, and use the tail alone for $t<t_0$. If $\sigma^2=0$, send $l$ to zero for all positive $t$. At zero the tail is at least $r$. Finally $B_\theta\ge\theta B_1$.
+\end{proof}
+
+\begin{cor}\label{length}
+Set $\lambda=(x-1)/(x+1)$. On $d\ge1$ independent new copies multiply Alice's score by the product of her class signs, and Bob's by the product of the negatives of his class signs, where a light letter has sign $+1$. Upon translating and scaling the two resulting scores to binary probabilities and using independent local coins, exact conditional independence by Eve's processing is possible for
+\[
+ d\ \ge\ \max\left\{
+  \left\lceil\frac{\log 5}{-\log\nu}\right\rceil,\
+  \left\lceil\frac{\log(8/\kappa)}{\log(\nu/\lambda)}\right\rceil
+                    \right\}.
+\]
+One may replace $\kappa$ by $\kappa_*$ from Theorem~\ref{reg}. The length is independent of $n$ when either $K$ or $K_*$ is uniformly bounded, and is $O_x(1+\log n)$ under polynomial growth with fixed growth constants.
+\end{cor}
+\begin{proof}
+Theorem 3 of~\cite{raw} gives sufficiency when $\theta=\nu^d\le1/5$ and $8\lambda^d r\le B_\theta$. Both follow by Theorems~\ref{spikes} and~\ref{reg}.
+
+\emph{Allocation check.} In the allocation step of the class-parity theorem, the stated inequalities $\delta\le\theta\le1/5$ alone would only give $(1-\delta)/2-\theta\ge1/5$. Use the stronger identity $\nu^2-\lambda=1/(x+1)^2>0$, so $\delta=\lambda^d<\theta^2$. The remaining negative mass is then at least $7/25>1/4$, and the remaining positive mass is at least $3/10$. This supplies the required bound without changing the construction or its constants. This changes the output functions through the appended parities. It does not assert that adding unused observations changes the original erasure problem.
+\end{proof}
+
+\paragraph{Rare peaks and scope.}
+For each fixed $x>1$ let $I_X,I_Y$ be the indicators that the corresponding entire word consists of the letter 2. Set $F=1+3^n I_X$ and $G=1+I_Y$. Then
+\[
+                r=1+(3/4)^n+4^{-n}+(3c/4)^n\longrightarrow1 .
+\]
+The posterior of a 2 at one site on Alice's side equals one on its private cells, one half on shared label zero, and zero elsewhere. Its second moment is $\nu/4+c/8$, so $\gamma\ge\alpha$ gives
+\[
+ \E\gamma^2\ge[9(\nu/4+c/8)]^n\longrightarrow\infty .
+\]
+Here $\gamma\ge1$ and $\E(\gamma-1)=r-1\to0$, so $\E[\gamma\ind_{\{\gamma\ge2\}}]\le2(r-1)\to0$ and $1\le t_0<2$ eventually. Thus $K$ diverges. However
+\[
+ \E(\gamma-\alpha-\beta+1)^2
+   =9^n\E\left(\E[I_X I_Y\mid Z]\right)^2=(9c/8)^n\to0 ,
+\]
+since the simultaneous all-2 word requires every raw label to be shared zero, and its probability conditional on this event is $2^{-n}$. Thus $K_*\to0$. These scores are also directly erasable without a suffix, as merging the light letters annihilates the extra term $hLL^{\mathsf T}/16$ at each active site.
+
+Even $K_*$ can diverge. Take $x=3$, $c=1/4$, and $F=1+(5/2)^n I_X$, $G=1+(5/2)^n I_Y$. Again $r=1+2(5/8)^n+(25/64)^n\to1$ and $1\le t_0<2$ eventually. Put $T_X=\E[I_X\mid Z]$, $T_Y=\E[I_Y\mid Z]$ and $V=\E[I_XI_Y\mid Z]$. Directly from the cells,
+\[
+ \E V^2=\E VT_X=\E VT_Y=\E T_X T_Y=(1/32)^n,
+ \qquad \E T_X^2=\E T_Y^2=(7/32)^n.
+\]
+The means of $V,T_X,T_Y$ are $(1/16)^n,4^{-n},4^{-n}$. By symmetry the contrast $T_X-T_Y$ is orthogonal to $V$ and to the sum $T_X+T_Y$. Regressing $V$ on the sum and an intercept therefore removes variance
+\[
+   \frac{\Cov(V,T_X+T_Y)^2}{\Var(T_X+T_Y)}
+     = O\!\left(\frac{(1/32)^{2n}}{(7/32)^n}\right)=o((1/32)^n).
+\]
+Since $\gamma-\alpha-\beta+1=(25/4)^n V$, the optimal residual variance is
+\[
+       \sigma^2=(25/4)^{2n}(1/32)^n(1+o(1))\to\infty .
+\]
+These functions again depend only on class and heavy letters, so the divergence is an obstruction to the criterion in Theorem~\ref{reg} and is compatible with exact erasure.
+A general bound on $B_1/r$ for arbitrary functions, and the original unrestricted Conjecture 7.1, are not proved here.
+
+\paragraph{Reproducibility.}
+The companion \texttt{check.py} builds the raw tables and the two partial transposes as rational matrices and verifies the local identities entry by entry. The script independently enumerates raw cells and evaluates the Fourier formula through three sites. Run \texttt{python -B check.py}. For one and two sites the script uses tensor interpolation on a five-point grid per coordinate, tests every coefficient of the matrix polynomial, checks unequal noises at and inside the boundary, and verifies a violation outside it. The suite passed four local matrix instances, $27$ word instances, $315$ principal-minor checks, $30$ coefficient checks, $428$ threshold checks and six rare-peak examples. The algebraic comparisons use exact fractions. Threshold expressions containing square roots are sampled numerically. The identities and the estimates for all lengths use the arguments above.
+
+\begin{thebibliography}{9}
+\bibitem{ktv} A. B. Khesin, A. Tung and K. Vedula.
+\href{https://arxiv.org/pdf/2308.09031v2\#page=16}{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}, Conjecture 7.1, arXiv:2308.09031v2.
+\bibitem{raw} Yang-Guang Yang. \emph{Exact erasure by a class parity in the four-letter source}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K16/papers/class-parity/main.pdf}{CRY-01-K16}, Theorem 3 and Corollary 4.
+\end{thebibliography}
+\end{document}

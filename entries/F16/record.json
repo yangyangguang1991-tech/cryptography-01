@@ -1,0 +1,77 @@
+{
+  "id": "F16",
+  "title": "Lower degree of the test does not imply fewer samples",
+  "topic": "Distribution testing, zero knowledge and communication",
+  "category": "Independent rederivation",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "trial-degree",
+    "masked-origin",
+    "short-transcripts",
+    "feedback",
+    "quantum-soundness",
+    "interaction",
+    "variational-formula",
+    "two-addresses",
+    "polynomial-table",
+    "commuting-soundness",
+    "simulation-exponents"
+  ],
+  "check_suites": [
+    "masked"
+  ],
+  "commands": [
+    {
+      "suite": "masked",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/masked/check.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. Verification of Statistical Properties: Redefining the Possible. arXiv:2611.26951v1 (2026)",
+      "url": "https://arxiv.org/abs/2611.26951v1"
+    },
+    {
+      "title": "Johan Wästlund. Functions Arising by Coin Flipping. May 1999, Section 4, equation (8) and Example 4.2",
+      "url": "https://www.math.chalmers.se/~wastlund/coinFlip.pdf"
+    },
+    {
+      "title": "Serban Nacu, Yuval Peres. Fast simulation of new coins from old. Annals of Applied Probability 15 (2005), 93–115",
+      "url": "https://arxiv.org/abs/math/0309222"
+    },
+    {
+      "title": "M. S. Keane, George L. O'Brien. A Bernoulli factory. ACM Transactions on Modeling and Computer Simulation 4 (1994), 213–219",
+      "url": "https://doi.org/10.1145/175007.175019"
+    },
+    {
+      "title": "arXiv 2611.26951v1, page 22",
+      "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+    }
+  ],
+  "scope": "This rules out inferring trial count solely from the degree of the averaged transcript. The additional origin-guessing analysis concerns posterior-optimal answers under its own mask.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "supplementary_examples": [
+    "short-transcripts/check.py",
+    "feedback/check.py",
+    "quantum-soundness/check.py",
+    "two-addresses/check.py",
+    "polynomial-table/polynomial-table.cjs",
+    "simulation-exponents/simulation-exponents.cjs"
+  ],
+  "global_id": "CRY-01-F16",
+  "collection_id": "CRY-01",
+  "statement": "As in Wästlund's coin-flipping example, the degree of a success polynomial can be strictly smaller than its minimum number of Bernoulli trials. In particular $z^3+(1-z)^3$ needs three trials although its ordinary degree is two.",
+  "relation_to_prior_work": "The polynomial gives the probability of the complement of the event in Wästlund, Example 4.2. Equation (8) there gives the finite-string counting criterion. We reproduce this example and explicitly allow independent randomization, for which the admissible coefficients need only lie in the unit interval. The separation itself is prior work. The Bernoulli factory originates with Keane and O'Brien.",
+  "additional_checks": [
+    "S009"
+  ],
+  "additional_check": "S009"
+}

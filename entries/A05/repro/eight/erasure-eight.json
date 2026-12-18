@@ -1,0 +1,82 @@
+{
+  "n": 8,
+  "all_shifted_counts": [
+    3,
+    5,
+    10,
+    27,
+    119,
+    1173,
+    44315
+  ],
+  "balanced_shifted": 222132,
+  "different_polynomials": 56257,
+  "degree_eight_envelope": [
+    {
+      "a": [
+        0,
+        560,
+        2356,
+        6160,
+        8936,
+        8176,
+        4824,
+        1488,
+        256
+      ],
+      "table": "fffefee8fee8e880fee8e888eae8e880feeaeae8eae8e880eae8e880e8808000",
+      "wins_at_p": "1/503"
+    },
+    {
+      "a": [
+        0,
+        560,
+        2352,
+        6160,
+        8960,
+        8176,
+        4816,
+        1488,
+        256
+      ],
+      "table": "fffefee8fee8e888fee8e8a8eae8e880fee8e8a8eae8e880eee8e880e8808000",
+      "wins_at_p": "106/357"
+    }
+  ],
+  "subdivision_depth": 1,
+  "majority": [
+    {
+      "m": 9,
+      "strict_failure": {
+        "table": "fffefee8fee8e880fee8e888eae8e880feeaeae8eae8e880eae8e880e8808000",
+        "at_p": "33/161"
+      }
+    },
+    {
+      "m": 11,
+      "strict_failure": {
+        "table": "fffefee8fee8e880fee8e888eae8e880feeaeae8eae8e880eae8e880e8808000",
+        "at_p": "49/177"
+      }
+    },
+    {
+      "m": 13,
+      "strict_failure": {
+        "table": "fffefee8fee8e880fee8e888eae8e880feeaeae8eae8e880eae8e880e8808000",
+        "at_p": "67/195"
+      }
+    },
+    {
+      "m": 15,
+      "strict_failure": {
+        "table": "fffefee8fee8e888fee8e8a8eae8e880fee8e8a8eae8e880eee8e880e8808000",
+        "at_p": "43/107"
+      }
+    },
+    {
+      "m": 17,
+      "dominates": true,
+      "max_subdivision": 0
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "id": "Q22",
+  "title": "Commuting limits, tail algebras and degree-six constraints",
+  "topic": "Quantum guessing, encryption and moment bounds",
+  "category": "Limitation",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "exchangeable-obstruction",
+    "exchangeable-limits",
+    "degree-six",
+    "spectral-tail",
+    "coherence",
+    "complementary-labels"
+  ],
+  "check_suites": [
+    "central",
+    "finite",
+    "basis",
+    "orbit-upper"
+  ],
+  "commands": [
+    {
+      "suite": "central",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/central/check.py.txt"
+    },
+    {
+      "suite": "finite",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/finite/check.py.txt"
+    },
+    {
+      "suite": "basis",
+      "argv": [
+        "verify.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/basis/verify.py.txt"
+    },
+    {
+      "suite": "orbit-upper",
+      "argv": [
+        "verify.py",
+        "fine4.json"
+      ],
+      "extended": true,
+      "output": "repro/receipts/orbit-upper/verify.py.txt"
+    },
+    {
+      "suite": "orbit-upper",
+      "argv": [
+        "independent.py",
+        "fine4.json"
+      ],
+      "extended": true,
+      "output": "repro/receipts/orbit-upper/independent.py.txt"
+    },
+    {
+      "suite": "orbit-upper",
+      "argv": [
+        "permuted.py",
+        "fine4.json"
+      ],
+      "extended": true,
+      "output": "repro/receipts/orbit-upper/permuted.py.txt"
+    },
+    {
+      "suite": "orbit-upper",
+      "argv": [
+        "second.py",
+        "fine4.json"
+      ],
+      "extended": true,
+      "output": "repro/receipts/orbit-upper/second.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. Towards Unconditional Uncloneable Encryption. Quantum 10, 2157 (2026)",
+      "url": "https://doi.org/10.22331/q-2026-07-08-2157"
+    },
+    {
+      "title": "Botteron et al., Quantum 10, 2157, page 12",
+      "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    },
+    {
+      "title": "Pierre Botteron. The Anticommuting Candidate for Unclonable Encryption Is Insecure. arXiv:2612.27196v1 (2026)",
+      "url": "https://arxiv.org/abs/2612.27196v1"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 3.1",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=7"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 4.1",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=8"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 4.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=9"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Proposition 5.1 and Theorem 5.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=10"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Appendix A",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=16"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Appendix B.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=18"
+    }
+  ],
+  "scope": "A degree-six inequality excludes four projected moments from 523 keys onward. A distinct coherent vector supplies the formal score, which cannot be recovered from those four moments. For the uniform physical game the independent transfer bound in CRY-01-Q23 excludes the coherent score throughout the stated range. At 523 keys the four-error test is strict. Conditional fairness alone is insufficient for the posterior estimate, as the readable-register example shows.",
+  "dependencies": [
+    "NumPy"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-Q22",
+  "collection_id": "CRY-01",
+  "statement": "Exchangeable limits impose central spectral and degree-six restrictions in addition to positivity of low moments. For $K\\ge523$ the specified four moments of a single-label model cannot all be matched within $1/300$.",
+  "relation_to_prior_work": "The finite game is from Botteron et al. We distinguish conditions from exchangeability and positivity from the existence of a finite-dimensional realizing strategy. The local reflections are compared with Botteron's Appendix A in the complementary-labels paper. His Theorem 5.2 concerns physical success in the uniform limit. The finite four-moment exclusion has a different target. The score exclusion from 68 keys follows from his Theorem 4.1 by averaging.",
+  "additional_check": "S040",
+  "additional_checks": [
+    "S040"
+  ]
+}

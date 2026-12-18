@@ -1,0 +1,23 @@
+{
+  "uniform": {
+    "certified_orbits": 1919,
+    "exceptional_certificates": 0,
+    "exact": true
+  },
+  "weighted": {
+    "certified_orbits": 1919,
+    "exceptional_certificates": 2,
+    "exact": true
+  },
+  "unordered_pairs": 154413,
+  "distinct_proper_subspaces_by_dimension": [
+    1,
+    63,
+    651,
+    1395,
+    651,
+    63
+  ],
+  "automorphisms": 384,
+  "source_edges": 2744
+}

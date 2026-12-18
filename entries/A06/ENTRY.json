@@ -1,0 +1,90 @@
+{
+  "id": "A06",
+  "title": "Optimal perturbation by one opposite-sign swap of majority",
+  "field": "Boolean functions, secret sharing and prediction",
+  "classification": "Scoped result",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "Assume independent fair signs and an independent mask with permutation-invariant law, including independent retention with probability $p$. For odd $n$ exchange the labels of one positive and one negative input of majority. Flipping $u,-u$ with $\\sum u_i=1$ maximizes the erasure prediction bias over this entire class simultaneously for every retention probability $0\\le p\\le1$.",
+  "status": "Gopi's boundary construction and the five-dimensional counterexample of Ivanisvili and Xie precede this comparison. It concerns exactly one exchange. It does not optimize arbitrary balanced truth tables. The finite program also compares small dimensions to a larger majority.",
+  "focus": "A shared exposed face receives zero net change from the original exchange. The average of the two antipodal exchanges has nonnegative gain there. With a nonempty mask the antipodal pair always occupies distinct faces. Lowering the signed sum to one can only increase this gain.",
+  "start_page": 2,
+  "start_heading": "Antipodal pairing on observed faces",
+  "primary": "papers/face-edits/main.pdf",
+  "reading_copy": "A06.pdf",
+  "pages": 3,
+  "papers": [
+    {
+      "path": "papers/face-edits/main.pdf",
+      "title": "Antipodal pairing on observed faces",
+      "start": 2,
+      "end": 3,
+      "document": "face-edits"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/face-edits/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/abs/2510.20013",
+    "https://eccc.weizmann.ac.il/report/2026/063/",
+    "https://arxiv.org/abs/2510.20013v1"
+  ],
+  "associated_identifiers": [
+    "A08"
+  ],
+  "source_sha256": "792b37e88fa88e02ca8e3cf9ae8f457da1f3d4e9fdcc69e4849f3af7ed4e5d06",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-A06",
+  "scope": "Gopi's boundary construction and the five-dimensional counterexample of Ivanisvili and Xie precede this comparison. It concerns exactly one exchange. It does not optimize arbitrary balanced truth tables. The finite program also compares small dimensions to a larger majority.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "We use the erasure objective studied by Ivanisvili and Xie and by Kamath, Kumar and Manurangsi. The optimization is restricted to exchanging the values at two inputs.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/A06/papers/face-edits/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "A06.pdf",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/face-edits/main.pdf",
+    "papers/face-edits/main.tex",
+    "proofs/edge_cases.json",
+    "proofs/edge_cases.py",
+    "reader.html",
+    "record.json",
+    "repro/edits/verify-majority-edits.py",
+    "repro/receipts/edits/verify-majority-edits.py.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "Exactly one exchange is made under a permutation-invariant mask independent of the input. When the endpoints lie in the same face their contributions cancel. Repeated exchanges would need control of the changed function.",
+  "checks": "CHECKS.json",
+  "read_sha256": "ee3d8c5be7d37ba6557db77e387ed0f91a9b5f925b0adb36ff3b7f1c91ad026a",
+  "article_source_sha256": "fecc533a60c7508f5392fa1b277d8ff0c0991ad7c4998a756664466aeb8e3122",
+  "article_pdf_sha256": "5eed494f78bcad2a67fe36cd9e0797952cb68aca253a36486bcfed32456e6ae6",
+  "build_report": "BUILD-REPORT.json"
+}

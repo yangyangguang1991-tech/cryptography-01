@@ -1,0 +1,70 @@
+{
+  "identifier": "CRY-01-Q18",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C183",
+      "argv": [
+        "verify-square.py",
+        "--write",
+        "square.json"
+      ],
+      "suite": "square",
+      "extended": false,
+      "output": "repro/receipts/square/verify-square.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:56:29Z",
+      "end": "2026-12-18T20:56:40Z",
+      "code": 0,
+      "seconds": 11.14,
+      "program_sha256": "f10df674ce0bab0013479b742dddea0ed8e9a984d65cb02785c2ff9b7b5edc61",
+      "generated": [
+        "square.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "102356315e21cae94236e024ba10196cc0f914e9ffa83affec8d3f81cc563cbf",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/square/verify-square.py.txt",
+      "replay_sha256": "b13b502fa729b32f41b2747686421c13db642794fef1b2b80ba7322ac31059b4",
+      "published_log_sha256": "b13b502fa729b32f41b2747686421c13db642794fef1b2b80ba7322ac31059b4"
+    },
+    {
+      "id": "C184",
+      "argv": [
+        "verify-moe-penalty-obstruction.py"
+      ],
+      "suite": "penalty",
+      "extended": false,
+      "output": "repro/receipts/penalty/verify-moe-penalty-obstruction.py.txt",
+      "published_reports": {
+        "moe-penalty-obstruction-verification.json": "0393db87d5a7c6f5407d7c02effca55516938cb5ef3d0046de839db14fd7a344"
+      },
+      "status": "PASS",
+      "utc": "2026-12-18T21:00:02Z",
+      "end": "2026-12-18T21:00:03Z",
+      "code": 0,
+      "seconds": 1.328,
+      "program_sha256": "1905940a5f53d7a55f7c435fc6ff246a7c47cf59a9a727044339bac14150dead",
+      "generated": [
+        "moe-penalty-obstruction-verification.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "ac43f706941bb545933bd7a21330ba5a6f87b2f2208929d70a544a4099d65ecd",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/penalty/verify-moe-penalty-obstruction.py.txt",
+      "replay_sha256": "79c72bfe7ab0439f79db22c565713cd35612755efaac0a102dfca79e784b35a3",
+      "published_log_sha256": "79c72bfe7ab0439f79db22c565713cd35612755efaac0a102dfca79e784b35a3"
+    }
+  ],
+  "supplementary": []
+}

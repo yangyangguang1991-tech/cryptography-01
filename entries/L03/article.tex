@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Simultaneous parity guessing for arbitrary player and copy counts},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{L03-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-L03}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Simultaneous parity guessing\\ for arbitrary player and copy counts}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+Let $S_i$ be independent fair bits and player $j$ see $S_i+N_{ji}$ modulo two. Put $N_i=(N_{ji})_j$ and take all sums over $\mathbb F_2$. The entire noise array is independent of the secrets but may be correlated. For the single target $\sum_i S_i$ the optimum is $\max(1/2,\|\mathcal L(\sum_i N_i)\|_\infty)$.
+\end{abstract}
+
+\section{Argument}
+A common uniform threshold on marginal one-probabilities dominates the two unanimous events. Average over simultaneous even-parity translations first. The marginals now depend only on each local parity, so a deterministic rule on those parities suffices. If any rule is constant the value is at most one half. Otherwise each rule adds a fixed bit, and winning means the vector noise sum equals that chosen vector. Both options are attainable.
+
+For independent identically distributed columns translate the support into the vector space spanned by its differences. Dimension zero gives certainty. Dimension one with masses $q,1-q$ gives $(1+|1-2q|^n)/2$. In dimension at least two the largest atom is at most $(1+(|H|-1)\lambda^n)/|H|$ by Fourier inversion on the span $H$, where the largest nonconstant character magnitude $\lambda$ is below one. Thus the optimum eventually equals one half.
+
+\section{Scope and limitations}
+For two players with independent flips of probability $1/10$, use $\max(1/2,(1+(4/5)^n)^2/4)$. The first exact half is at four copies. Guessing every individual bit is a different payoff.
+
+\section{Relation to prior work}
+The repeated local discrimination problem is studied by Escolà-Farràs et al. Here a single parity is scored, and the joint noise law may correlate the players and the copies~\cite{prior1,prior2}.
+
+\paragraph{Supporting manuscript.} See~\cite{cry1} for details and the scope of the argument.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Simultaneous parity guesses with classical and quantum signals}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/L03/papers/parity-cutoffs/main.pdf}{CRY-01-L03}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Llorenç Escolà-Farràs, Jaròn Has, Maris Ozols, Christian Schaffner, Mehrdad Tahmasbi. \emph{Parallel repetition of local simultaneous state discrimination}. \href{https://arxiv.org/abs/2211.06456v2}{arXiv:2211.06456v2 (2025)}. \href{https://arxiv.org/pdf/2211.06456v2\#page=4}{p. 4}, \href{https://arxiv.org/pdf/2211.06456v2\#page=33}{Theorem C.6}.
+\bibitem{prior2} Christian Majenz, Maris Ozols, Christian Schaffner, Mehrdad Tahmasbi. \emph{Local simultaneous state discrimination}. \href{https://arxiv.org/abs/2111.01209}{Physical Review A 109 (2024), 052217. Preprint, Proposition 3.3}.
+\end{thebibliography}
+\end{document}

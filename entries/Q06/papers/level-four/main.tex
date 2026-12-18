@@ -1,0 +1,230 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={The exact threshold at level four for the signed moment relaxation of the anticommuting game},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{level-four-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 087}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Inj}{\operatorname{Inj}}
+\newcommand{\gram}{M}
+\title{The exact threshold at level four for the signed moment relaxation of the anticommuting game}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+For the uniform game with $K$ anticommuting tests the level-four value equals the elementary value exactly up to $K=70$. It exceeds it by more than $10^{-23}$ at every integer $K\ge71$. Thirteen rational functionals cover the interval between the first separation and the asymptotic bound. We give two exact positivity checks, a low-degree formula for transporting the search geometry and a short proof for the entire tail. No monotonicity of the gap in the number of keys is assumed.
+\end{abstract}
+
+\section*{Relation to prior work}
+Botteron et al. prove the noiseless bound for $2\le K\le7$ in \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=17}{Section 4.2} and give the first-level value in \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=21}{Theorem 9}. Botteron, Designolle and Fawzi report numerical comparisons through $K=17$ at level two and $K=40$ at level three in \href{https://arxiv.org/pdf/2607.28602v2\#page=24}{their analysis of Pauli encodings}. The moment method builds on the hierarchy of Navascués, Pironio and Acín~\cite{prior1}.
+
+\section{The cutoff}
+Use the algebra of \cite[Definitions 5.11--5.12]{bdf} on Hermitian letters $b_i,c_i$, $1\le i\le K$, with
+\[
+ b_i^2=c_i^2=I,\qquad b_i c_j=(-1)^{[i\ne j]}c_j b_i.
+\]
+For a normalized, adjoint-compatible functional $L$ through length $2t$, impose these signed reductions and positivity of $[L(u^*v)]$ on all words of length at most $t$. Let $\omega_t(K)$ be the supremum of
+\[
+ w_K(L)=\frac14+\frac1{4K}\sum_{i=1}^K L(b_i+c_i+b_ic_i),
+ \qquad p_K=\frac12+\frac1{2\sqrt K}.
+\]
+There are no additional relations within a single family. Taking $b_i=c_i$ equal to Clifford generators on a top eigenstate of their sum gives $p_K$ at all levels.
+\begin{thm}
+For every integer $K\ge 2$,
+\[
+    \omega_4(K)=p_K\quad (2\le K\le70),\qquad
+    \omega_4(K)>p_K+10^{-23}\quad (K\ge71).
+\]
+\end{thm}
+The first half is the upper certificate in \cite{upper} and its predecessors. Combined with the earlier levels, the first level of equality is 1, 2, 3 and 4 for ranges $2$--$7$, $8$--$16$, $17$--$40$ and $41$--$70$ respectively. No level up to four can certify $p_K$ at any larger $K$. The threshold for a physical violation in \cite{bb} remains undetermined.
+
+\section{Seventeen rational inputs}
+Write $\delta=10^{-23}$. At each $k$ below, the file \texttt{raw}$k$\texttt{.json} gives the common denominator $D$ and an ordered list of word representatives and integer numerators. Define
+\[
+ A=\sum_{i=1}^k L(b_i+c_i),\quad d=k-\sum_{i=1}^k L(b_ic_i),
+ \quad w_k(L)=\tfrac12+(A-d)/(4k).
+\]
+\begin{center}
+\begin{tabular}{@{}rll@{}}\toprule
+$k$&denominator or value&use\\\midrule
+$71,72$&$D=10^{41}$&first two witnesses of \cite{first}\\
+$73$--$82$&$D=10^{45}$&new, gap $>2.49\cdot10^{-22}$\\
+$83$--$85$&$D=10^{45}$&new, gap $>2.48\cdot10^{-23}$\\
+$100$&$w=27707/50000$&restriction and extension\\
+$177$&$w=3479000000001/6400000000000$&restriction and extension\\\bottomrule
+\end{tabular}
+\end{center}
+The last two inputs are the level-four witnesses \texttt{raw100.json} and \texttt{raw177.json} in \texttt{repro/tail}~\cite{old}. The first has score $0.55414$. The distance-eight separation in Q08 uses a different 100-key witness with score $0.55414587$. For $71\le k\le85$ put $z=A-d-4k\delta$. Direct integer checks give $z>0$ and $z^2>4k$. This suffices for the score. The script \texttt{tail.py} also gives lower bounds in units of $10^{-25}$ by rounding the square root upwards.
+
+\paragraph{Meaning of the entries.}
+Move all $b$'s left with the prescribed signs, cancelling adjacent equal letters in either chain. The sign is independent of reductions, since a cancelled pair contributes even parity upon crossing a letter together. Relabel names by order of appearance. Identify simultaneous permutations, adjoints and exchange of families with the signs incurred by renormalizing the word. Conflicting signs force zero. The tables give a real functional with $L(I)=1$ on all 3,099 surviving orbits, checked by exhaustive enumeration up to length eight. This enforces all word identities of the relaxation.
+
+\section{Two checks of positivity}
+We recall the alternating test from \cite{first}. In this section $d$ denotes the number of marks and $K$ the current table size.
+For each $d=0,\ldots,4$, take every reduced pattern of length at most four with $d$ distinct occupied names marked in all possible orders. These are the seeds. Use four slots with marks first, then private names in order of first appearance, then unused padding. For an ordered injection $a$ of the marks, $V_u(a)$ is the average of the formal word vectors of seed $u$ over injections of the remaining $4-d$ slots from the complement of $a$. For a real array $f$ on such tuples write $V_u(f)=\sum_a f(a)V_u(a)$. Put
+\[
+ \Delta_d(a)=2^{-d/2}\prod_{i=1}^d
+       \big(\ind_{\{a_i=i\}}-\ind_{\{a_i=d+i\}}\big).
+\]
+For $d=0$ take the scalar one. Test the Gram matrices of the lists $V_u(\Delta_d)$ under the full candidate form $M_{v,w}=L(v^*w)$.
+
+\paragraph{Why these tests suffice.}
+Let $\mathcal H_d$ consist of the arrays with zero sum in each coordinate at fixed values of the others. Its orthogonal complement is spanned by arrays pulled back along coordinate deletions, by taking adjoints of the marginal maps. Induction on the occupied names shows that the $V_u(f)$ with $f\in\mathcal H_d$ span the full word space. Each pullback corresponds, up to a positive normalization, to averaging the omitted names.
+
+The form between two marked tuples depends only on their partial matching, by equivariance of the private averages. Expand a function of this matching into indicators of containing fixed submatchings by inclusion-exclusion. Upon contraction with zero-marginal arrays, any term missing a coordinate vanishes. Thus different orders are orthogonal. At equal order, the form between two seeds has the form $\sum_{\pi\in S_d} c_{u,v,\pi}\langle f,P_\pi g\rangle$, where $P_\pi$ permutes coordinates. The $d!$ permutations of $\Delta_d$ have disjoint supports, norm one and zero marginals. They span a regular representation. Testing their whole span requires only the listed test since permuting $\Delta_d$ corresponds to reordering the marks in a seed. The complete tuple space is an orthogonal sum of copies of the same regular representation, indexed by unordered sets of labels. The displayed combination is positive there for all seeds simultaneously, hence on the zero-marginal subspace. This proves sufficiency. The same argument applies to complex coefficients by real symmetry.
+
+\paragraph{Computing entries.}
+Match the four slots of the right seed to distinct slots of the left, leaving unmatched slots fresh. Mark-to-mark matches must be in the same position. A private slot may match a mark on the other side. Write $s$ for the number of matched marks and $n$ for the total number of distinct slots minus $2d-s$. With $(m)_n=m!/(m-n)!$, multiply the appropriate signed moment numerator by
+\[
+                  (-1)^{d-s}(K-2d+s)_n .
+\]
+Indeed there are $2^d$ orientations of the left marks, which cancel the two normalizations, and the right orientations are then fixed by the matched marks. All remaining names are fresh outside these $2d-s$ prescribed labels. Summing over matchings gives each entry multiplied by $D(K-d)_{4-d}^2$. As a count check, at fixed $s$ the sum of unsigned weights is $\binom ds(K-d)_{4-d}^2$.
+
+\paragraph{Integer positivity without large determinants.}
+At a current integer lower matrix of order $m$ require its first diagonal $p$ to be positive. For the remaining diagonal block $B$ and lower first column $v$, continue with the integer matrix
+\[
+           B-\lfloor vv^{\mathsf T}/p\rfloor-mI ,
+\]
+where floor is entrywise. The exact Schur complement exceeds this lower matrix by $mI$ minus a symmetric array with entries in $[0,1)$. The difference is positive definite by diagonal dominance. Thus strict positivity of every pivot proves strict positivity of the original test. In \texttt{marked.py} we further multiply every initial test matrix by $10^{30}$ before rounding. This positive rescaling leaves sufficient room for the integer operations. The five orders are $48,123,226,252,120$. Across all seventeen inputs every pivot exceeds $10^{42}$.
+
+\paragraph{Second verification.}
+For each partition $\mu$ of at most four, \texttt{young.py} builds primitive Young lines of shape $(K-|\mu|,\mu)$ in each exchange parity. It applies column antisymmetrization then row symmetrization to explicit seed words. The ordinary column Gram matrices certify independence. With the Specht dimensions given by the hook formula the 615 columns represent
+\[
+  \sum_{i+j\le4}m_i m_j=5K^4-8K^3+6K^2+1,\quad
+  m_0=1,\qquad m_i=K(K-1)^{i-1}\ \ (i>0).
+\]
+This is the full dimension. Invariance makes the moment form a multiplicity-space form tensored with the identity on each irreducible. The line restriction tests the former in full. This program uses its own normal forms, joint row assignment counts and fraction-free determinants. All 24 ordinary and all 24 moment blocks are positive definite for each input. Neither procedure uses the approximate search directions or the other's arithmetic.
+
+\section{Covering all larger integers}
+Return to $A,d$ of the table at $k$. Restriction to $n\le k$ labels preserves positivity and the value by permutation symmetry. For $n>k$ take anticommuting auxiliary Hermitian reflections $Z,G_1,\ldots,G_{n-k}$ and make the substitutions
+\[
+ b_i\longmapsto b_i\otimes Z,\quad c_i\longmapsto c_i\otimes Z\quad (i\le k),
+ \qquad b_{k+j},c_{k+j}\longmapsto I\otimes G_j .
+\]
+All signed relations hold. Composing $L$ tensored with an auxiliary state with this substitution preserves degree-four positivity. Indeed every substituted row is an old row of length at most four tensored with a matrix. The resulting Gram matrix is the entrywise product of a repeated old Gram matrix and an ordinary positive matrix of auxiliary inner products. A real part or an average over labels and exchange may be taken without changing the score.
+
+Choose a top eigenstate of $A Z+2\sum_jG_j$. Squaring this operator gives $(A^2+4(n-k))I$, and its trace is zero by anticommutation. The resulting score is
+\[
+                 \frac12+\frac{\sqrt{A^2+4(n-k)}-d}{4n}.
+\]
+For each row of the following table, the direct rational comparisons in \texttt{tail.py} certify the whole indicated interval.
+\[
+\begin{array}{c|rr|c}
+k&\ell&h& ((A^2-4k-d^2)/(4d))^2\\\hline
+100&86&131&(131,132)\\
+177&132&276&(276,277)
+\end{array}
+\]
+Specifically $z=(A-d)/k-4\delta>0$ and $\ell z^2>4$ suffice on $[\ell,k]$. On $[k,h]$ let $u=d+4h\delta>0$. The checks
+\[
+       A^2-4k-u^2>0,\qquad (A^2-4k-u^2)^2>16u^2h
+\]
+give $\sqrt{A^2+4(n-k)}>2\sqrt n+u\ge 2\sqrt n+d+4n\delta$ by squaring. This proves the asserted gap throughout both intervals.
+
+For completeness we give the last step directly in the signed algebra using the small system of \cite{small}. Use a central triple $(R,B,C)$ of dimensions $(2,3,4)$ and a triple $(F_i,B'_i,C'_i)$ of dimensions $(2,4,3)$ at each key. Write $|x_k\rangle=(|0\rangle+(-1)^k|1\rangle)/\sqrt2$. Use the product of the central state and one copy per leaf of the peripheral state
+\[
+ U=\tfrac12\sum_{j=0}^1|j\rangle(|0,j\rangle+|1+j,2+j\rangle),\quad
+ V=\tfrac12\sum_{k=0}^1|x_k\rangle(|k,0\rangle+|2+k,1+k\rangle).
+\]
+For $P$ on $BB'_i$ and $Q$ on $CC'_i$ index pairs in lexicographic order from zero. Use $a=\sqrt6/4$, zero diagonals, the following upper entries and their adjoints, with all other entries zero.
+\begin{center}
+\begin{tabular}{@{}cll@{}}\toprule
+Entry& Positions in $P$ & Positions in $Q$\\\midrule
+$-\mathrm i$ & $(0,1)$ & $(0,3)$\\
+$1$ & $(6,11),(7,10)$ & $(8,10)$\\
+$-1$ & & $(7,11)$\\
+$1/2$ & $(2,3)$ & $(6,9)$\\
+$a$ & $(2,5),(2,9),(3,8)$ & $(2,9),(4,6),(5,6)$\\
+$-a$ & $(3,4)$ & $(1,9)$\\
+$3/4$ & $(4,5)$ & $(1,4)$\\
+$-3/4$ & $(8,9)$ & $(2,5)$\\
+$1/4$ & $(5,8)$ & $(2,4)$\\
+$-1/4$ & $(4,9)$ & $(1,5)$\\\bottomrule
+\end{tabular}
+\end{center}
+The columns are orthonormal by $a^2=3/8$. Take $b_i=Z_RZ_{F_i}P$ and $c_i=X_RX_{F_i}Q$ with Pauli $X,Z$. Cross-family commutation has one minus sign from $R$ and a second exactly at coincident labels, as required. The state at a site is a uniform superposition over $j,k,s,t\in\{0,1\}$ with indices $4s(1+j)+k+2t$ and $3(j+2s)+t(1+k)$ on the two receivers. For $b_i$ flip $k$ and weight by $(-1)^j$ while keeping the second index fixed. For $c_i$ flip $j$ and weight by $(-1)^k$ while keeping the first index fixed. Substitution gives $3/16$ for each mean. For $b_ic_i$ flip both with sign $-(-1)^{j+k}$. At every fixed $j,k$ the signed products of entries between $s,t$ and $s',t'$ are
+\[
+ \begin{pmatrix}1&0&0&0\\0&1/8&3/8&0\\0&3/8&1/8&0\\0&0&0&1\end{pmatrix}.
+\]
+Summing yields $L(b_ic_i)=3/4$. The score $17/32$ exceeds $p_n+\delta$ for $n\ge257$ since $257(1/16-2\delta)^2>1$. The intervals overlap, completing the proof.
+
+\section{How the thirteen inputs were found}
+We include this part to distinguish search from verification. On a Young shape $(K-h,\mu)$ write $m=K-h$. Use normalized averages over assignments of distinct names within each row. For $K\ge8$ and $h\le4$ the exceptional columns of the tableau fit in the first four positions. The column antisymmetrizer acts there independently of $m$. After row averaging, the coefficients of the abstract row patterns before multiplying them out are constant. Factors from smaller rows are constant as well.
+
+If the left and right patterns occupy $a,b$ names in the large row and match $r$ of these, their joint weight for a specified partial matching is
+\[
+       \frac{(m)_{a+b-r}}{(m)_a(m)_b}
+            =\frac{(m-a)_{b-r}}{(m)_b}.
+\]
+A falling factorial longer than its nonnegative integer argument vanishes. Multiplication by $(m)_4$ gives a polynomial of degree at most $4-r$. Summing over reductions keeps degree at most four for every coefficient of every moment. In the archived integer columns, normalization of a column is recovered up to a constant by multiplying its first coefficient by the number of assignments of that pattern. Hence we can interpolate after diagonal rescaling. Exact forward differences from $K=68,\ldots,72$ reproduced all 715,082 nonzero terms at $K=85$, a separate check before the search.
+
+For each target we used the kernel of the elementary strategy, in bases orthonormal for the identity moment, to search for an improving direction. If $T(y)$ is the resulting list of compressed blocks and $P$ a transported positive reference, we used regularized least squares with residuals
+\[
+        P^{-1/2}T(y)P^{-1/2}-I
+\]
+blockwise at a prescribed score slope. After an unsuccessful step the relative eigenvalues were floored at $0.3$ to define the next reference. The direction from 71 led to 73, followed by successive steps through 82. Near 83 the iteration lost positivity. Restarting the final three searches from 78 with a diagonal shift of $10^{-7}$ on the initial reference and a tenfold smaller slope succeeded. The old barrier failure at 85 and the failed transfers therefore carry no sign information. We perturbed the elementary moments by $10^{-14}y$ and rounded to the stated rational grid. Full, uncompressed positivity was checked only after rounding.
+
+\paragraph{Replay.}
+Run \texttt{python -B marked.py} and \texttt{python -B tail.py} in the certificate directory. Independently run \texttt{python -B young.py 73}, replacing 73 by each of the seventeen input sizes. All proof checks in this directory require only the Python standard library and enabled assertions. The complementary upper bounds through 70 use separate certificates. Only the strict lower bounds above 70 use the seventeen inputs here.
+
+
+\section*{Comparison for the noiseless game}
+C. Conway, \emph{Exact Operator-Valued NPA Bounds and the 3-dB Unheralded Loss Cliff for Pauli Unclonable Encryption, with Typicality-Sliced Shortened-Hamming Thresholds for Noisy Certified Deletion}, 13 December 2026, Theorem 1(1), p.~8, DOI 10.5281/zenodo.25157931 (record 10.5281/zenodo.25157930).
+At zero noise the sign condition on the second square is $K-2\le 2\sqrt K$.
+For integer $K\ge2$ this is $2\le K\le7$. The author credits an earlier noiseless identity.
+This argument does not supply the interval from eight to seventy or the three level thresholds. The cutoff of a relaxation is distinct from a cutoff for physical strategies.
+\begin{thebibliography}{9}
+\bibitem{bdf} P. Botteron, S. Designolle and O. Fawzi.
+\href{https://arxiv.org/pdf/2607.28602v2\#page=21}{Pauli Encodings \& Unclonable Encryption}.
+\bibitem{bb} P. Botteron et al.
+\href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/}{Towards Unconditional Uncloneable Encryption}.
+\bibitem{upper} Yang-Guang Yang. \emph{A length-four certificate and recovery of both sign registers for seventy anticommuting tests}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q02/papers/seventy-tests/main.pdf}{CRY-01-Q02}.
+\bibitem{first} Yang-Guang Yang. \emph{The first strict gap at level four occurs at seventy-one keys}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q03/papers/first-gap/main.pdf}{CRY-01-Q03}.
+\bibitem{old} For the distinct spectral point at 100 keys see \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q08/papers/distance-eight/main.pdf}{CRY-01-Q08}. For both inputs used here see the \href{https://github.com/yangyangguang1991-tech/cryptography-01/tree/main/entries/Q03/repro/tail}{CRY-01-Q03 certificate files}.
+\bibitem{small} Yang-Guang Yang. \emph{Two complementary sources give a joint guessing probability of $17/32$ for Clifford encryption}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/complementary-labels/main.pdf}{CRY-01-Q01}.
+\bibitem{prior1} Miguel Navascués, Stefano Pironio, Antonio Acín. \emph{A convergent hierarchy of semidefinite programs characterizing the set of quantum correlations}. \href{https://arxiv.org/abs/0803.4290}{arXiv:0803.4290 (2008)}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,135 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={A locally bipartite anticommutation graph},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{local-neighborhoods-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 091}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\title{A locally bipartite anticommutation graph}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We prove the uniform-key joint guessing bound for reflection menus whose pairs commute or anticommute and whose anticommutation graph has bipartite open neighborhoods. The value is attained when optimizing over this restricted class.
+\end{abstract}
+
+\section*{Relation to prior work}
+Botteron et al. prove the commuting special case for a common family of receiver reflections in Proposition~2. We treat a specified graph condition on commuting and anticommuting pairs. General reflection families need not satisfy it~\cite{prior1}. Graph inequalities for the numerical ranges of Pauli observables were studied by Xu, Schwonnek and Winter~\cite{extlit1}.
+
+\section*{Formulation and proof}
+\begin{thm}
+A referee measures one of $K$ pairwise anticommuting Hermitian involutions $\Gamma_i$ on a finite-dimensional register, with uniform key. Two noncommunicating receivers share an arbitrary state with the referee and try to guess the same outcome. Suppose Bob's reflections $B_i$ pairwise commute or anticommute. Join two vertices precisely when the corresponding $B$'s anticommute. If every open neighborhood induces a bipartite graph then the joint score is at most $(1+1/\sqrt K)/2$. Equality holds when optimizing over this class.
+\end{thm}
+Any binary measurement by Charlie can be dilated on a common extra qubit to a reflection $C_i$ using blocks $C,\sqrt{I-C^2},\sqrt{I-C^2},-C$ for its original contraction $C$. We prove the upper bound directly as an operator inequality after a local extension.
+
+\begin{proof}
+Bob adjoins two registers in a normalized maximally entangled vector in the referee dimension. Replace $B_i$ by $\overline{\Gamma_i}\otimes D_i$, where $D_i=\Gamma_i\otimes B_i$ on the second added register and the old one. The two auxiliary factors together fix that vector. Set
+\[
+ J_i=\Gamma_i\otimes\overline{\Gamma_i},\quad X_i=J_i D_i,\quad
+ P_i=(I+X_i)/2,\quad T_i=\Gamma_i C_i ,
+\]
+with the first factor of $J_i,T_i$ on the actual referee. The $J_i$ commute with each other and with the $D$'s. Thus $X_i,X_j$ commute precisely on the indicated edges and anticommute on distinct nonedges. $T_i$ preserves $X_i$ and reverses all other $X_j$ by conjugation. The winning projection is $P_i(I+T_i)/2$.
+
+Write $N_i$ for the neighbors, $\lambda=2\sqrt K$. On the box $[\lambda/(\lambda+K),1]^K$ define
+\[
+ S_i=\sum_{j\in N_i}u_j,\quad L_i=\lambda+S_i,\quad
+ Y_i=\sum_{j\in N_i}u_jX_j,\quad Q_i=\|Y_i\|^2.
+\]
+Because $0\le Q_i\le S_i^2$, the continuous map $u_i\mapsto\lambda/(L_i-Q_i/L_i)$ (simultaneous update) maps the box into itself. Brouwer gives a fixed point, satisfying
+\[
+ \lambda/L_i\le u_i\le L_i/(\lambda+2S_i).
+\]
+On $\operatorname{ran}P_i$ let $A_i=(L_i-Y_i)(L_i+Y_i)^{-1}$ and take zero on its orthogonal complement. It is strictly positive on the range and $T_i A_i T_i=A_i^{-1}$ there. Consequently $A_i^{-1/2}T_iA_i^{-1/2}=T_i$ there, so $P_iT_i\preceq A_i$.
+
+Put $b_i=L_i/(L_i^2-Q_i)=u_i/\lambda$ and $c_i=b_iL_i$. For $|z|\le\sqrt{Q_i}$,
+\[
+ c_i-b_i z-\frac{L_i}{L_i+z}=\frac{b_i(Q_i-z^2)}{L_i+z}\ge0 .
+\]
+Functional calculus on the range of $P_i$ gives $P_i+A_i\preceq (I+X_i)(c_i-b_iY_i)$. If $W=\sum u_iX_i$, then cancellation on nonedges gives
+$\sum u_iX_iY_i=W^2-\sum u_i^2 I$ and symmetry gives $\sum u_iY_i=\sum u_i S_iX_i$. Hence
+\[
+ \sum_i(P_i+A_i)\preceq\sum_i(c_i+u_i^2/\lambda)I+W-W^2/\lambda
+ \preceq \left(\sum_i(c_i+u_i^2/\lambda)+\lambda/4\right)I.
+\]
+
+We show $c_i+u_i^2/\lambda\le1+1/\lambda$. Substitution of the fixed point reduces this to
+$Q_i(\lambda+1+u_i)\le (1+u_i) S_i(\lambda+S_i)$.
+This is automatic at $S_i=0$. For $s=S_i>0$ the ratio on the right after division by $s(\lambda+1+u_i)$ increases with $u_i$. Thus it suffices that
+\[
+ Q_i/s\le R(s)=(2\lambda+s)/\bigl(\lambda+1+\lambda/(\lambda+s)\bigr).
+\]
+$R$ is increasing and $R(4)\ge2$. On each of the two independent parts of $N_i$ the weighted sum squares to the sum of squared weights times identity. The triangle inequality gives $Q_i\le 2\sum_{j\in N_i}u_j^2\le2s$, enough for $s\ge4$.
+
+If $s\le4$, each nonisolated $j$ in this neighborhood has a neighbor $k$ in it, whence $S_j\ge u_i+u_k\ge\lambda/(\lambda+4)+\lambda/(\lambda+K)=1$. Therefore $u_j\le(\lambda+1)/(\lambda+2)$. Isolates anticommute with all remaining terms, contributing exactly their squared weights. Applying the two-part estimate to the rest yields $Q_i\le cs$, $c=2(\lambda+1)/(\lambda+2)$. For $0\le s\le c$, $R(s)\ge s$ reduces to $\lambda(2-s)+s-s^2\ge0$, a concave quadratic with endpoint values $2\lambda,2\lambda/(\lambda+2)^2$. Use $Q_i\le s^2$ on this interval and monotonicity of $R$ above it. This completes the scalar bound.
+
+The sum of winning projections is thus at most $(K+K/\lambda+\lambda/4)I/2=(K+\sqrt K)I/2$. Both receivers constantly predicting the positive sign on a top eigenstate of $\sum\Gamma_i$ attain it for $K\ge2$, since the square is $KI$ and the generators are traceless. At $K=1$ choose any eigenvalue and predict it. The constant menu has empty graph.
+\end{proof}
+For the ciphertext formulation with $K\ge2$, measuring transposed generators on half of a maximally entangled pair prepares the required normalized eigenspace states on the other half. Applying the channel there proves the same upper bound. Measuring the normalized sum of generators before the key and broadcasting the result attains it since $\tr(\Gamma_i\Gamma_j)=d\ind_{i=j}$. Triangle-free graphs have edgeless neighborhoods. A three-partition leaves only two parts in any neighborhood. No condition on a separate tree or grouping strategy is used.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. \emph{Towards Unconditional Uncloneable Encryption}. \href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}. \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=13}{Proposition 2, p. 13}.
+\bibitem{extlit1} Zhen-Peng Xu, René Schwonnek, Andreas Winter. \emph{Bounding the joint numerical range of Pauli strings by graph parameters}. \href{https://arxiv.org/abs/2308.00753v2}{arXiv:2308.00753v2 (2024)}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,147 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={What single-test acceptance probabilities determine in classical parallel verification},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{parallel-outcomes-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 105}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.023}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\DeclareMathOperator{\rank}{rank}
+\title{What single-test acceptance probabilities determine in classical parallel verification}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+One unbounded classical prover answers independent interactive tests in parallel. We determine the sharp lower and upper sets of attainable joint outcome laws that follow from the minimum and maximum acceptance probability of each test. The upper set consists of selections from an independent random face of the Boolean cube. Both extremal sets are attained, each by one protocol for every payoff at once. This characterizes the payoffs for which separate play is always optimal. For a different acceptance rule, the same classical tests can exhibit exponentially small success under separate play and exponentially small failure under coordinated play. A linear acceptance rule identifies this transition with decoding a dual code over the binary erasure channel. A 160-test example is certified by an exact weight enumerator.
+\end{abstract}
+
+\section{Outcomes of independent private-coin tests}
+There are $m$ finite classical interactive tests, with synchronized rounds and independent verifier tapes. A tape can contain samples from a fixed unknown distribution. Early exits can be padded. One prover sees all messages sent to it and may use the entire history when answering. The verifier in coordinate $i$ uses only its own tape and local history. Let $\ell_i,u_i$ be the least and greatest acceptance probabilities for that test alone. The classical threshold-repetition formula is known \cite{MW}. Its application to a sampling verifier requires conditioning on a fixed source. The single-prover conjecture in Section 6 of \cite{C} also calls for checking that the specified voting threshold lies between the single-test soundness and completeness probabilities. Here the reward may be any real function of the whole outcome vector.
+
+Independently draw $M_i$ from $\{0,1,*\}$ with probabilities $1-u_i,\ell_i,u_i-\ell_i$. The face $C(M)$ consists of all binary strings agreeing with each forced coordinate. Let $\mathcal U$ be the set of laws of random selections from this face. A selection may depend on the entire face. Let $\mathcal L$ be the convex hull of the independent Bernoulli laws with $i$th parameter in $\{\ell_i,u_i\}$. Write $\mathcal A$ for the joint outcome laws achievable in the given tests. We use finite stochastic trees with specified transition probabilities. The prover may mix strategies with arbitrary private probabilities. Bounded fair coins for the verifier suffice for the dyadic endpoint constructions. If the prover also has only bounded fair coins, the convex-set statements for those tests concern the closure over finite coin budgets, since dyadic mixtures are dense in the finite simplex.
+
+\begin{theorem}\label{thm:laws}
+For all such tests, $\mathcal L\subseteq\mathcal A\subseteq\mathcal U$. Given the intervals, there exists a parallel protocol with $\mathcal A=\mathcal L$, and one with $\mathcal A=\mathcal U$. For equal intervals both protocols use identical copies within each repetition.
+\end{theorem}
+\begin{proof}
+Choose local optimal or pessimal strategies and mix endpoint vectors to realize $\mathcal L$. To force equality at the lower end, ask for a bit and then privately sample the outcome with the chosen endpoint as its parameter. For the upper end, reveal $M_i$ and give the prover its choice of the outcome exactly on a star.
+
+For an arbitrary protocol and real payoff $f$, let $U_f=\E\max_{x\in C(M)}f(x)$. This expression is affine in each local endpoint pair, with the others held fixed. It increases under interval inclusion, since widening a single interval moves probability from one or both forced markers to the star. At any history use the two extremal single-test continuation probabilities for each local interval. Fix the joint prover's coins. Conditional on a feasible full transcript, a verifier tape is consistent exactly when it generates the recorded local messages given the recorded local answers. The consistency event is a rectangle and the posterior tapes are independent.
+
+At a leaf the local endpoints coincide and $U_f$ is the conditional expected reward. At a verifier move the next local messages are independent and each local endpoint equals the expectation of the corresponding child endpoint. Separate affinity transports the bound to the parent. At a prover move every chosen child interval is contained in its parent interval. Backward induction and averaging prover coins give $\E f(X)\le U_f$. The support function of the compact convex set $\mathcal U$ is $U_f$: choose a maximizing completion separately for each face. Separation now gives the upper inclusion.
+\end{proof}
+
+Equivalently the upper law satisfies $\Pr[X\in D]\le\Pr[C(M)\cap D\ne\varnothing]$ for every set $D$. To see sufficiency, transport the probability masses of faces onto their permitted output vertices. These inequalities are precisely the bipartite maximum-flow feasibility conditions. This is the finite selection criterion for a random set \cite{A}. The two extremal sets give the exact worst possible gain from coordinated play with payoff $f$ at specified endpoints:
+\[
+ \E\max_{x\in C(M)} f(x)
+ -\max_{p_i\in\{\ell_i,u_i\}}\E_{X\sim\otimes_i {\rm Ber}(p_i)} f(X).
+\]
+The second term is the best separate strategy for every choice of tests with these endpoints. Shared randomness between separate strategies leaves it unchanged.
+
+\begin{corollary}
+Separate play is optimal for every collection of independent tests precisely when the payoff is unate: for each coordinate the difference between the payoff at one and at zero has a fixed weak sign across all settings of the other coordinates. Testing the claim only on identical copies gives the same characterization.
+\end{corollary}
+\begin{proof}
+Fill every star in its preferred direction. This simultaneously maximizes every face and implements an endpoint product strategy. Conversely, use the one-message test with three equiprobable markers. A deterministic separate strategy picks a fixed replacement for its own star. If coordinate $i$ strictly prefers opposite values in two contexts, both faces that force the other bits and free only $i$ have positive probability. Every fixed replacement misses the maximum on at least one of them. Taking the facewise maximum strictly improves on every separate deterministic strategy, hence also on every mixture.
+\end{proof}
+For the three equiprobable marks in the preceding example, the two-test exclusive-or payoff has optimum $7/9$ under coordinated play and $5/9$ under separate play. For threshold payoffs the upper and lower bounds instead agree exactly at the independent binomial tail for identical tests. The quantum interaction considered in \cite{MW} permits correlations even for a monotone payoff.
+
+\section{A density threshold for joint success}
+Let a star occur with probability $\alpha\in(0,1)$, with the two forced bits equally likely. Write $S$ for the star set and $T=|S|$. For an acceptance set $D\subseteq\{0,1\}^m$, the next display gives the unrestricted value and, when $|D|=2^{m-r}$, a counting bound. The threshold concerns the maximum of $V(D)$ over sets of this size.
+\[
+ V(D)=\E\frac{|\pi_{\bar S}D|}{2^{m-|S|}}
+ \ \le\ \E\min(1,2^{T-r}).
+\]
+Indeed the forced string is uniform given $S$. The maximum cannot be replaced by an arbitrary fixed set. Take $m=6r$, $\alpha=1/3$ and require equality in each of the first $r$ disjoint pairs. These are $r$ independent equations. A pair is infeasible exactly on opposite forced signs, of probability $2/9$. The pairs are independent and every other pair outcome is extendible, so $V(D)=(7/9)^r$ tends to zero although $r/m<\alpha$.
+Let $H$ be a full-row-rank binary $r$ by $m$ matrix. Use $H_S$ for the columns in $S$ and $|v|$ for Hamming weight. For the linear acceptance rule $D=\ker H$ the joint and separate optima are
+\begin{align}
+ V(D)&=\E_S\,2^{-(r-\rank H_S)},\label{eq:joint}\\
+ V_{\rm sep}(D)&=2^{-r}\sum_{v\in\operatorname{row}H}\alpha^{|v|}.\label{eq:sep}
+\end{align}
+The forced coordinates give a uniform syndrome modulo the image of $H_S$. Completion is possible exactly in the zero coset. For separate strategies, fill each star by a fixed bit. The magnitude of the expected parity on coordinates $v$ is $\alpha^{|v|}$. The character expansion of the linear code indicator gives \eqref{eq:sep} because filling all stars with zero simultaneously attains every upper bound. Formula \eqref{eq:joint} equals the maximum-likelihood decoding probability of the dual code on a binary erasure channel revealing the coordinates in $S$. The coding interpretation relates the following transition to established finite-blocklength erasure-channel results \cite{PPV}.
+
+\begin{theorem}\label{thm:transition}
+Fix $\alpha\in(0,1)$. If $r/m\to R\in(0,\alpha)$, full-rank linear acceptance rules exist for which both $V_{\rm sep}$ and $1-V$ are exponentially small. If $r/m\to R>\alpha$, every acceptance set of size $2^{m-r}$ has exponentially small $V$. At $r=\lfloor\alpha m+z\sqrt{m\alpha(1-\alpha)}\rfloor$ with $z$ fixed, the maximal $V$ among sets of that size tends to $1-\Phi(z)$, where $\Phi$ is the standard normal distribution function. Linear rules with exponentially small $V_{\rm sep}$ attain this limit.
+\end{theorem}
+\begin{proof}
+Sample $H$ with independent unbiased entries. The probability of rank deficiency is at most $2^{r-m}$ by a union bound over nonzero row combinations. Conditional on $T=t$, $H_S$ fails to span with probability at most $2^{r-t}$. Even when $H$ is deficient, all-zero filling remains optimal in separate play by the character expansion over all $r$-bit coefficient vectors. Under that filling the output $X$ has mass $((1+\alpha)/2)^m$ at zero, while for each nonzero $X$ a random $H$ annihilates it with probability $2^{-r}$. Hence
+\[
+ \E_H V_{\rm sep}=2^{-r}+(1-2^{-r})((1+\alpha)/2)^m .
+\]
+Choose $R<\gamma<\alpha$. Expected joint failure is bounded by $\Pr[T<\gamma m]+2^{r-\gamma m}$. Both terms decay exponentially, as do the expected separate success and the rank-deficiency probability. Average their sum to obtain a full-rank choice with both errors exponentially small. For $\alpha<\gamma<R$, the counting bound gives $V\le\Pr[T>\gamma m]+2^{\gamma m-r}$ for arbitrary acceptance sets.
+
+Put $b_m=\max_t\Pr[T=t]=O(m^{-1/2})$. The excess of the counting bound above $\Pr[T\ge r]$ is at most $b_m\sum_{j\ge1}2^{-j}=b_m$. The random construction loses at most $b_m\sum_{j\ge0}2^{-j}=2b_m$ in expectation on $T\ge r$. In the critical window the matrices that are rank deficient or have $V_{\rm sep}>\sqrt{\E_H V_{\rm sep}}$ have exponentially small probability. Removing them loses at most this probability from the expectation. The remaining lower bound and the binomial central limit theorem give the assertion.
+\end{proof}
+
+\section{An independently checkable 160-test example}
+Set $\alpha=1/3$, $m=160$ and $r=20$. To specify row $i$, hash the ASCII bytes of the string \texttt{classical-independent-tests-H49-row-} followed by the usual decimal expansion of $i$, for $i=0,\ldots,19$, with SHA-256. Interpret the result as a big-endian integer and keep the low 160 bits. Hashing merely fixes the matrix. The certificate enumerates its entire row span and checks the unique occurrence of zero; it uses no pseudorandomness assumption. The exact calculation gives
+\[
+ V_{\rm sep}<10^{-6},\qquad 1-V<1.098403\cdot10^{-7}.
+\]
+The minimum nonzero row-span weight is $51$. The second number is an upper bound on failure. For the second inequality one need not enumerate the $2^{160}$ star sets. Writing $h=r-\rank H_S$, there are $2^h-1$ nonzero dual words supported off $S$. Since $1-2^{-h}\le(2^h-1)/2$,
+\[
+ 1-V\le\tfrac12\sum_{v\in\operatorname{row}H\setminus\{0\}}
+                    (1-\alpha)^{|v|}.
+\]
+\newpage The accompanying checker also computes both optima directly from every public face and every deterministic separate answer on five smaller matrices. Across all Boolean payoffs of arity one through four, direct maximization over faces agrees with the unateness criterion in all 65,812 cases. The finite experiments support the proofs above; the bounds hold for every finite number of tests.
+
+\begin{thebibliography}{9}
+\bibitem{A} Z. Artstein. Distributions of random sets and random selections.
+\emph{Israel Journal of Mathematics} 46, 313--324 (1983).
+\href{https://doi.org/10.1007/BF02762891}{Published article}.
+\bibitem{C} C. Canonne, S. Polgar, A. V. Singh, A. Thyagarajan, and Q. Yang.
+Verification of Statistical Properties: Redefining the Possible (2026). Section 6.
+\href{https://arxiv.org/abs/2611.26951}{Author preprint}.
+\bibitem{MW} A. Molina and J. Watrous. Hedging bets with correlated quantum strategies.
+\emph{Proceedings of the Royal Society A} 468, 2614--2629 (2012).
+\href{https://arxiv.org/abs/1104.1140}{Author preprint}.
+\bibitem{PPV} Y. Polyanskiy, H. V. Poor, and S. Verd\'u.
+Channel coding rate in the finite blocklength regime.
+\emph{IEEE Transactions on Information Theory} 56, 2307--2359 (2010).
+\href{https://doi.org/10.1109/TIT.2010.2043769}{Published article}.
+\end{thebibliography}
+\end{document}

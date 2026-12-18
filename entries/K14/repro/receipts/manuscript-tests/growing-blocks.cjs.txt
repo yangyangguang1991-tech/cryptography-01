@@ -1,0 +1,1 @@
+{"records":142,"boundaries":64,"blocks":52,"sizes":3000}

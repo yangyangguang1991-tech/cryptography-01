@@ -1,0 +1,41 @@
+{
+  "identifier": "CRY-01-R09",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C221",
+      "argv": [
+        "group-checks.py"
+      ],
+      "suite": "groups",
+      "extended": false,
+      "output": "repro/receipts/groups/group-checks.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:52:43Z",
+      "end": "2026-12-18T20:53:07Z",
+      "code": 0,
+      "seconds": 24.609,
+      "program_sha256": "dcca06e10b907d6163239d0bace7083d62e8abf74eb61c9285d04315811c5c17",
+      "generated": [
+        "group-checks.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "62febe9c4dc280f7a76d09b0af566f1d978b6383c4a98bb3a62c685d01873363",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/groups/group-checks.py.txt",
+      "replay_sha256": "bbc3dd626ca9c754bbde0544338e5b1ca6dcfd38df2d1c6be6824463c85e3235",
+      "published_log_sha256": "bbc3dd626ca9c754bbde0544338e5b1ca6dcfd38df2d1c6be6824463c85e3235"
+    }
+  ],
+  "supplementary": []
+}

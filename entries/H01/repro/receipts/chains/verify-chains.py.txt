@@ -1,0 +1,1 @@
+{"verified": true, "rank_family_values_with_two_exact_game_trees": 154, "design_replay": {"fano": "47/112", "affine_plane_order_3": "496/729", "nontransitive_path": "2241/6250", "all_1_2_4_sets": "2241/6250"}, "arbitrary_three_label_posets": 127, "adaptive_audits_with_full_honest_laws": 127, "three_label_all_ranks": "5/8", "three_label_extreme_ranks": "7/12"}

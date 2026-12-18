@@ -1,0 +1,114 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Compiling a bounded sampling verifier by private reference tables},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{reference-tables-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 130}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-1.7ex plus -1ex minus -.2ex}{0.8ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\title{Compiling a bounded sampling verifier by private reference tables}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\linespread{0.954}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We study sample-only distribution verification using a finite description of the reference experiment. We construct a protocol with two isolated provers by simulating virtual records and analyze its behavior under arbitrary scheduling subject to the stated access assumptions.
+\end{abstract}
+
+\section*{Relation to prior work}
+We start from the separation of privacy notions in Canonne et al. The simulation reduction assumes effective access to a bounded classical verifier~\cite{prior1}.
+
+\section{Promise and resources}
+Start with a classical verifier on two distributions $p,q$ over $k$ letters, two isolated provers with shared randomness, and a total sample cap $s\ge1$. Assume effective finite bounds on verifier time, message sizes, rounds and random bits, and completeness and soundness errors at most $1/3$. Honest provers know their own distributions. Write $v(p,q)$ for maximum acceptance over strategies. For fixed strategies couple successive oracle answers optimally while the histories agree. The chance of first disagreement is at most $s$ times the larger of the two input total variation changes. The same Lipschitz bound holds for $v$ by taking maxima over the same strategy set, since strategies may be hardcoded. For rational inputs one computes $v$ exactly by enumerating finite deterministic response tables, verifier coins and sample paths. Shared randomness only mixes tables.
+
+All honest procedures may sample from their known laws using private randomness and evaluate cumulative masses. The simulation below counts sample calls, allows arbitrary classical computation, and concerns yes instances. For target error $0<\delta<1/2$ use any ordinary two-sample equality tester at distance $1/(8s)$ with error $\delta/32$, using at most $m$ samples per input. The construction below uses $m$ real samples from each port. The simulator for an arbitrary verifier, besides reproducing its actual queries, needs at most $m$ more per port. No polynomial bound on the general circuit size is assumed.
+
+\section{Reference table predicate}
+Choose a power of two $N\ge\max(2mk,24ks)$. Each prover forms $m$ independent rows of $N$ letters. Partition $[0,1)$ by the cumulative distribution and place the points $(j+U)/N$, $0\le j<N$, for a fresh uniform shift $U$. Record their letters and randomly permute the row. Each count rounds $Np_i$ up or down with mean $Np_i$, hence every specified position has the exact required law. Use independent random bits across rows and sides. Public predicate $F$ checks all encodings, that each count differs from its first-row count by at most one, and that the two first-row empirical laws satisfy $v(p_1,q_1)\ge1/2$. This is a finite Boolean function by the preceding enumeration. True yes instances always pass since the empirical variation error is at most $k/(2N)$ per side.
+
+For a fixed passing table put $\bar p_i=(Np_{1i}+1)/(N+k)$ and similarly $\bar q$. These smoothed laws have value at least $1/2-sk/N\ge11/24$. On a no instance $v(p,q)\le1/3$, so some true law is at least $1/(8s)$ from its smoothed counterpart. Independent uniform column selection per row and side has joint density bounded by $(1+k/N)^{2m}\le e$ times independent sampling from the two smoothed laws. Indeed each row count is bounded by its first-row count plus one. Testing each true source against its reference sequence thus passes on a fixed false table with probability at most $e\delta/32$. For a direct farness promise with fixed near and far thresholds $a<b$ one may replace the value predicate by $\TV(p_1,q_1)\ge a+3(b-a)/4$. Choose $N$ also at least $8k/(b-a)$. On a far input rounding costs at most $k/N$. Smoothing costs at most $2k/N$. At least one smoothed law on a near input must then be at distance at least $(b-a)/4$ from its true counterpart. Use that tester distance in this version.
+
+\section{Five virtual records}
+For the binary encoding of the two tables $T$, share each bit uniformly as the XOR of five bits, one per virtual participant. Evaluate $F$ by a fixed Boolean circuit using degree-two polynomial sharing over $\mathbb F_8$ at five distinct nonzero points. Each input share is the constant term of an independently randomized quadratic. XOR is local addition. For multiplication each participant multiplies its evaluations, reshares this value with a fresh quadratic and sends the evaluations. Each recipient combines them with the fixed interpolation coefficients for evaluating a degree-four polynomial at zero. This is a quadratic sharing of the desired product. Represent a NOT gate by addition of one and implement Boolean conjunction by multiplication. For the public reconstruction every participant sends its final evaluation to all others. Check at each recipient that the five values interpolate a polynomial of degree at most two, and output its constant term. A record includes input shares, coins, sent and received messages and output.
+
+Checking a pair consists of replaying both local computations, checking messages between them and requiring output one on both. If all ten checks pass, the records jointly define a consistent computation by induction through the gates, so the reconstructed table passes. Choose a pair by reducing four fair bits modulo ten. Every pair has probability at least $1/16$. Take $R$ independent executions sharing the same true table with $(15/16)^R\le\delta/8$. A final question specifies one pair in each execution and a column per row per side, the latter common across executions. Open the selected records and the five input shares of each requested letter. Require consistency of reconstructed letters across executions and use them in the two equality tests.
+
+On a passing table, any requested pair of records is simulable exactly given its own input shares and the output. At each initial sharing and each resharing, evaluations received from a hidden participant at two points are independent uniform field elements conditional on any constant, by the invertible two-point system on the random coefficients. Open participants' local coins generate their outgoing messages. At reconstruction the public output and their two values determine the quadratic, including every incoming final value. For the requested table positions first share the given letters uniformly, then fill both participants' other input shares with independent uniform bits. This proves joint simulation including those positions. The selected letters needed for an honest table are independent exact samples.
+
+\section{Two real isolated provers}
+Write $Z$ for the $B$ bits of the complete virtual records. The real provers may use shared independent coins for constructing the tables and virtual computation, each private table depending only on its owner's input and coins. Draw additional shared independent uniform strings $X,Y$ of length $B$. The verifier first learns only $C=Z\oplus X\oplus Y$ via simultaneous private messages. Here is a finite implementation. For a Boolean output expand a formula in AND and NOT gates. A bit $b$ is represented by the unit upper triangular matrix $I+bE_{ac}$ over $\mathbb F_2$. NOT multiplies by $I+E_{ac}$. For AND use adjacent subintervals and the commutator of $I+xE_{ab}$ and $I+yE_{bc}$, equal to $I+xyE_{ac}$. Allow interval length $2^{\text{depth}}$ and expand the commutators. Each resulting factor uses one local bit or a constant. For ordered factors $g_j$ send $R_{j-1}^{-1}g_jR_j$ from the responsible prover with internal independent uniform group elements and identity endpoints. The message tuple is uniform conditional on its product since every choice of all but the last messages determines the internal pads uniquely. Use fresh pads per output. Thus the preprocessing is simulable from $C$ even conditional on the internal inputs. This is the group-product construction of Feige, Kilian and Naor.
+
+Send private uniform $u$ to the first prover and $d=C\oplus u$ to the second. They hold $x=X\oplus u$ and $y=Y\oplus d$. For honest messages $x\oplus y=Z$. Send separate independent challenges $a,b$, each a leading one followed by $\ell$ fair bits. Using fresh shared independent vector pads $r_j,s_j$ for every bit, the first sends $A_j=r_j\oplus ax_j$, the second $D_j=s_j\oplus by_j$. After receiving all commitments send the same final question to both. The first opens the requested $s_j$, the second the requested $r_j$. Recover the two bits by checking the XOR against zero or the challenge, rejecting any other value. No result is sent back. Each prover enforces the local message order and lengths, terminates on invalid format and answers at most one final question.
+
+For soundness fix all cheating coins and preliminary messages. For fixed $b$, the second prover's openings for two possible questions are independent of $a$. If a fixed $A_j$ opens to different valid bits then their two masks XOR to $a$. This has probability at most $2^{-\ell}$. Likewise in the other direction. Choose $\ell$ with $2B(10^R N^{2m})^2 2^{-\ell}\le\delta/8$. Outside this bad event all successful answers are consistent with one fixed string before the question and true samples are drawn, filling unused positions arbitrarily. If every virtual execution contains a failing pair the chance of missing all failures is at most $(15/16)^R$. Otherwise fix one fully consistent execution. On acceptance its letters are precisely the tested reference columns, so the fixed-table bound applies without conditioning on the other checks. Adding the three bounds gives error below $\delta$. Honest records pass, and the two equality tests have total honest error at most $2\delta/32$.
+
+\section{Exact simulation under arbitrary scheduling}
+Given $Z$, equivalently choose $C,X$ independently uniformly and set $Y=Z\oplus C\oplus X$. Simulate the preprocessing given $C$. For each commitment and its opposite opening pad, the first item seen is fresh uniform. When the second appears impose the XOR relation. An isolated opened share is a uniform bit. Only coordinates opened in both directions constrain $Z$ through $x\oplus y=Z\oplus C\oplus u\oplus d$ even for arbitrary verifier choices of $u,d$. At the first valid final question sample all the $Z$ fields it requests in the background by the pair simulator using one fresh draw per selected row per side. The view before this question is independent of $Z$. The first set of openings can determine only one type of share. Any later intersection lies inside the already sampled fields, and the remaining isolated shares are independent uniform. More explicitly, conditional on $C,Z$, the remaining $X_j$ are independent fair bits. For each coordinate couple $(A_j,r_j)$ as two vectors with XOR $a x_j$ and $(D_j,s_j)$ as two vectors with XOR $b y_j$. Before either pair is completed, its first vector is uniform, even given all previously disclosed inputs. At the first completed pair use an independent fair share. At the second completed pair, both incoming strings $u,d$ are known, so the other share is forced by the displayed relation. A completion of both pairs is possible only in the intersection of the two requested sets. Before the first request the masked preprocessing and all single vectors carry no information about $Z$. Consequently sampling the fields of that first request before the second one is chosen remains valid even after conditioning on a later adaptive intersection. This argument allows an opening to precede the opposite commitment. Each prover checks the leading challenge bit, lengths, row indices, pair indices and local message order before responding. Invalid messages and early stops follow their specified rules. Simulate the verifier's own coins and genuine oracle calls verbatim. In an honest run each individual prover sees only its own table computation, independent challenges, an independent uniform incoming string ($d$ is masked by $u$) and input-independent positions. This also gives exact individual honest-prover privacy.
+
+The argument concerns classical isolated provers and the stated resource accounting. It does not preserve the sample count of the original verifier. For fixed distances the high-confidence equality test used in the farness specialization is Theorem 1.2 of \href{https://arxiv.org/abs/2009.06540}{Diakonikolas et al.}, with order $k^{2/3}L^{1/3}+\sqrt{kL}+L$ for $L=1+\log(1/\delta)$.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}.
+\end{thebibliography}
+\end{document}

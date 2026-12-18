@@ -1,0 +1,78 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Threshold tails for independent finite-field challenges},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{F19-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-F19}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Threshold tails for independent finite-field challenges}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+Allow local classical responses with shared randomness or local quantum measurements on a shared state, without communication. For each independent challenge take uniform $x$ in the field of order eight and an independent fair bit $b$. One player sees only the field-element string and the other only the bit string. The players separately return $c,p$ in the field and win if $c+p=bx$. If $N$ counts wins in $n$ coordinates, $\Pr(N\ge nq)\le\exp[-nD(q\Vert v)]$ for $v=(1+7/\sqrt2)/8<q\le1$. The complete question strings are mutually independent and independent of the shared state.
+\end{abstract}
+
+\section{Argument}
+Expand each equality indicator in the eight additive characters. A nontrivial character makes the target the parity of the product of two fair bits. For a tensor term of weight $t$, the normalized sign matrix is the tensor product of $t$ two-by-two Hadamard games with irrelevant independent inputs. Its entangled bias is at most $2^{-t/2}$ by Cauchy-Schwarz on the vector-valued rows and Hadamard orthogonality. Summing gives probability at most $v^s$ for all successes on any prescribed $s$ positions. Expand the exponential moment as a product of $1+(\exp(\lambda)-1)1_{\rm win}$ and optimize for $\lambda>0$. Here $D$ is binary relative entropy using natural logarithms.
+
+\section{Scope and limitations}
+For arbitrary nonsignalling answers the conclusion fails. Draw the first answer string uniformly and set the second to the coordinatewise target minus the first. Both marginals are uniform for every question pair, yet every coordinate wins.
+
+The independence of the choice bits is essential. With one shared bit the classical all-win optimum is $(1+8^{-n})/2$. For fixed replies to the two bit values there is just one challenge vector allowing both replies to work, and one reply can always be met.
+
+\section{Relation to prior work}
+The character expansion follows the method of generalized XOR games. The subset-to-tail implication is the generalized Chernoff bound of Panconesi and Srinivasan, stated by Impagliazzo and Kabanets as Theorem 1.1~\cite{prior1,prior2,prior3,prior4}.
+
+\paragraph{Supporting manuscript.} See~\cite{cry1} for details and the scope of the argument.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Subset bounds and upper tails for two parallel tests}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F19/papers/subset-tails/main.pdf}{CRY-01-F19}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}.
+\bibitem{prior2} Ravishankar Ramanathan, Remigiusz Augusiak, Gláucia Murta. \emph{Generalized XOR games with $d$ outcomes and the task of non-local computation}. \href{https://arxiv.org/abs/1502.02974v2}{arXiv:1502.02974v2 (2016)}.
+\bibitem{prior3} Alessandro Panconesi, Aravind Srinivasan. \emph{Randomized Distributed Edge Coloring via an Extension of the Chernoff--Hoeffding Bounds}. \href{https://doi.org/10.1137/S0097539793250767}{SIAM Journal on Computing 26 (1997), 350--368}.
+\bibitem{prior4} Russell Impagliazzo, Valentine Kabanets. \emph{Constructive Proofs of Concentration Bounds}. \href{https://eccc.weizmann.ac.il/report/2010/072/}{ECCC TR10-072 (2010), Theorem 1.1}.
+\end{thebibliography}
+\end{document}

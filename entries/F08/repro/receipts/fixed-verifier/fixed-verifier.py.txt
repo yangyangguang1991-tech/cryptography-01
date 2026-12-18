@@ -1,0 +1,1 @@
+{'verified': True, 'collision_laws': 9, 'posterior_checks': 34, 'integrated_score_paths': 36, 'training_risk_cases': 972, 'conditional_stopped_counts': 783}

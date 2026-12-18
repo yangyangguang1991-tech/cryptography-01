@@ -1,0 +1,50 @@
+{
+  "id": "Q10",
+  "title": "Asymptotically optimal bounds with a dimension constraint on one side",
+  "topic": "Quantum guessing, encryption and moment bounds",
+  "category": "Bounds",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "trace-control",
+    "dimension-bound",
+    "entropy-bound",
+    "sequential-entropy"
+  ],
+  "check_suites": [
+    "example"
+  ],
+  "commands": [
+    {
+      "suite": "example",
+      "argv": [
+        "q10.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/example/q10.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. Towards Unconditional Uncloneable Encryption. Quantum 10, 2157 (2026)",
+      "url": "https://doi.org/10.22331/q-2026-07-08-2157"
+    },
+    {
+      "title": "Botteron et al., Quantum 10, 2157, page 12",
+      "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    }
+  ],
+  "scope": "The upper bound also holds with a free referee state. In that model a top eigenstate and constant answers attain the benchmark even at dimension one. In encryption, any input-dependent classical flag contributes to the dimension. Dimension counts every readable flag. In the scalar fair-input case optimal bias vanishes even though deliberately opposite answers have negative bias.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "Illustration of a proof step",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-Q10",
+  "collection_id": "CRY-01",
+  "statement": "In the fair encryption game, let one receiver have total dimension at most $b$, including readable classical records, and leave the other unrestricted. If $b\\ge2$ eventually and $b^2\\log b=o(\\sqrt K)$, the optimal uniform joint bias $2\\omega_K-1$ is $(1+o(1))/\\sqrt K$. At $b=1$ it is exactly zero for every $K$.",
+  "relation_to_prior_work": "We consider the joint guessing problem of Botteron et al. with an explicit restriction on one receiver's dimension. This restriction must be retained when taking limits.",
+  "additional_check": "S026",
+  "additional_checks": [
+    "S026"
+  ]
+}

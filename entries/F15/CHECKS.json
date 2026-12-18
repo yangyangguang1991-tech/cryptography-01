@@ -1,0 +1,77 @@
+{
+  "identifier": "CRY-01-F15",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C025",
+      "argv": [
+        "polynomial-table.cjs"
+      ],
+      "suite": "manuscript-tests",
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/polynomial-table.cjs.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:52:33Z",
+      "end": "2026-12-18T20:52:53Z",
+      "code": 0,
+      "seconds": 20.25,
+      "program_sha256": "65328aa4624a6e2ca649603eb3a248eb0c765f258d98557cf2ee5e812519934e",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "586556e69af0596de448d4b3631bf19cb160ad560224bb5a5c2ece29d47b5185",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/manuscript-tests/polynomial-table.cjs.txt",
+      "replay_sha256": "586556e69af0596de448d4b3631bf19cb160ad560224bb5a5c2ece29d47b5185",
+      "published_log_sha256": "586556e69af0596de448d4b3631bf19cb160ad560224bb5a5c2ece29d47b5185"
+    },
+    {
+      "id": "C041",
+      "argv": [
+        "pooled-questions.cjs"
+      ],
+      "suite": "manuscript-tests",
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/pooled-questions.cjs.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:33Z",
+      "end": "2026-12-18T20:59:36Z",
+      "code": 0,
+      "seconds": 2.812,
+      "program_sha256": "cc7bf019cc5475d06a61ca5152899f362cf52818c1c1c2bb51a8211fe7c5aaa2",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "ffd19455746181275bab123d7e86b79831701ce4809d3525253846764ad0d199",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/manuscript-tests/pooled-questions.cjs.txt",
+      "replay_sha256": "ffd19455746181275bab123d7e86b79831701ce4809d3525253846764ad0d199",
+      "published_log_sha256": "ffd19455746181275bab123d7e86b79831701ce4809d3525253846764ad0d199"
+    }
+  ],
+  "supplementary": [
+    {
+      "id": "F15",
+      "check_id": "S008",
+      "command": "proofs/examples/run.py",
+      "source": "7e0242a28713c0313304ddb8ce7d060708d18e6f5aa93aed5588ac32e4239728",
+      "passed": true,
+      "code": 0,
+      "start": "2026-12-18T20:21:36Z",
+      "end": "2026-12-18T20:21:47Z",
+      "output": "repro/receipts/F15-run.txt",
+      "log_sha256": "5d7d427e1275c37159daed49955372c87a44b7a97f4e8b326dcc5036524e4731",
+      "replay_output": "repro/receipts/F15-run.txt",
+      "replay_sha256": "5d7d427e1275c37159daed49955372c87a44b7a97f4e8b326dcc5036524e4731"
+    }
+  ]
+}

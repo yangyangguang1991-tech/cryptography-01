@@ -1,0 +1,314 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Complex phases as a test for conditional independence and a bound on classical secret-bit protocols},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{complex-phases-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 027}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\tv}{d_{\rm TV}}
+\title{Complex phases as a test for conditional independence and a bound on classical secret-bit protocols}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We compare a complex correlation to the mean modulus of a conditional product. This gives a necessary test for erasing two binary outputs and a finite error bound for interactive key agreement. For sources whose slices lie in the span of two independent product matrices, the optimal ratio has an exact formula at every length and detects precisely when erasure fails. The binary source of Pauwels, Gisin and Renner passes the harmonic inequality for all positive scores at every length, yet its complex ratio is $(6/5)^n$. A different binary example passes the entire one-copy complex test while erasure fails. For the four-letter Renner--Wolf source we compute a sharp all-length ratio with one score restricted to a family of products. The general erasure problem remains open.
+\end{abstract}
+
+The general results concern finite sources subject to their stated phase conditions. One motivating example is the four-letter source of \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf\#page=15}{Renner and Wolf, Section 5}, as studied in \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{Khesin, Tung and Vedula, Section 7}.
+
+\section{Tests and their scope}
+Let $(X,Y,Z)$ be any finite source, with $Z$ observed by Eve. For complex functions $U$ of $X^n$ and $V$ of $Y^n$, put
+\[
+       N_n(U,V)=|\E[\overline U V]|,\qquad
+       D_n(U,V)=\E|\E[UV\mid Z^n]| .
+\]
+Let $\Phi_n$ be the least $c\ge1$ such that $N_n\le cD_n$ for all $U,V$, taking $+\infty$ if no such number exists. Independent products give $\Phi_{m+n}\ge\Phi_m\Phi_n$ by multiplication of both quantities, including vanishing-denominator violations. Omit subscripts when the block is understood.
+
+Suppose a stochastic processing $W$ of $Z^n$ makes the conditional covariance of real scores $F(X^n),G(Y^n)$ zero. This is equivalent to conditional independence of the bits produced with any nonconstant affine conversion of each score to a probability and independent local coins. For every complex affine pair $U=a+bF$, $V=c+dG$,
+\begin{equation}\label{phase}
+       N\le \E|\E[\overline U V\mid W]|
+         =\E|\E[UV\mid W]|\le D.
+\end{equation}
+The equality uses the factorization of the two conditional products. Replacing the scores by the full words and requiring conditional independence gives \eqref{phase} for arbitrary complex functions. In general these two quantifiers differ.
+
+\paragraph{Relation to the harmonic inequality.}
+Let $F,G>0$ and put $\gamma=\E[FG\mid Z^n]$, $S=\E[(F+G)/2\mid Z^n]$. Taking $U=F+\ii t$, $V=G+\ii t$ gives
+\[
+  D=\E\sqrt{(\gamma-t^2)^2+4t^2 S^2}
+       =\E\gamma+t^2(2\HH-1)+O(t^4),\qquad
+  \HH=\E[S^2/\gamma],
+\]
+and $N\ge\E\gamma+t^2$ by the real part. Hence \eqref{phase} for all $t$ implies the necessary harmonic inequality $\HH\ge1$ from~\cite{one}. The expansion is pointwise on a finite alphabet with positive denominators.
+
+\paragraph{One-sided form.}
+For a fixed $U$ and finite $c$, the inequality $N\le cD$ for every $V$ is equivalent to existence of $h=h(Z^n)$ with
+\begin{equation}\label{disk}
+       |h|\le c,\qquad \E[Uh\mid Y^n]=\E[\overline U\mid Y^n].
+\end{equation}
+Indeed the map $\E[UV\mid Z^n]\mapsto \E[\overline U V]$ is then well defined and complex linear of norm at most $c$ in $L^1$. A norm-preserving Hahn--Banach extension is pairing with $h$ as in \eqref{disk}. The converse follows by multiplication by $V$ and conditional expectation. This formulation permits tensoring a fixed-side certificate with no product restriction on the other side.
+
+\begin{thm}\label{protocol}
+Consider a finite interactive protocol on $n$ independent copies with independent private coins and public coins. Its acceptance decision is determined by its public transcript $T$, including the public coins, and has positive probability. Condition throughout on acceptance. Write $A,B\in\{+1,-1\}$ for its output bits, $e$ for the disagreement probability, and $\delta$ for the total variation distance between the law of $(A,Z^n,T)$ and a fair independent bit paired with the same marginal law of $(Z^n,T)$. If $\Phi_n<\infty$, then for every $\alpha>0$,
+\begin{equation}\label{protocol-bound}
+        1-e\le \Phi_n\big[\sqrt{1+\alpha^2}\,e+(\alpha+\alpha^{-1})\delta\big].
+\end{equation}
+For perfect secrecy this gives $e\ge1/(1+\Phi_n)$. If $\Phi_n=1$, then
+\[
+       \tfrac12-e\le \tfrac38(2\delta)^{2/3}+\tfrac14(2\delta)^{4/3}.
+\]
+In particular $\Phi_n=1$ at every blocklength precludes a positive classical secret-key rate.
+\end{thm}
+\begin{proof}
+Fix the public coins. For each accepted transcript $t$ the subprobability of that transcript and outputs $a,b$ given the two words is a product $p_a(X^n)q_b(Y^n)$. Indeed the local coins consistent with the specified messages and outputs form separate sets once all messages are fixed. Use
+\[
+ U=p_+-p_-+\ii\alpha(p_++p_-),\qquad
+ V=q_+-q_-+\ii\alpha^{-1}(q_++q_-).
+\]
+Divide the test inequality for a positive transcript by its probability given the public coins. The real part on the numerator side gives the lower bound $1+\E[AB\mid t]$. Let $a_z,b_z,r_z$ be the means of $A,B,AB$ given $Z^n=z$ and $t$. The denominator side averages
+\begin{align*}
+ |r_z-1+\ii(\alpha b_z+\alpha^{-1}a_z)|
+ &\le |r_z-1+\ii\alpha(b_z-a_z)|+(\alpha+\alpha^{-1})|a_z|\\
+ &\le \sqrt{1+\alpha^2}(1-r_z)+(\alpha+\alpha^{-1})|a_z|,
+\end{align*}
+since $|b_z-a_z|\le1-r_z$. Averaging over $z$ and the accepted transcripts with their public coins gives \eqref{protocol-bound}, using $\E|a_z|=2\delta$ and $\E r_z=1-2e$.
+
+For $\delta=0$ let $\alpha\downarrow0$. When $\Phi_n=1$, $e\le1/2$ and $\delta>0$, take $\alpha=(2\delta)^{1/3}$ and use $\sqrt{1+\alpha^2}\le 1+\alpha^2/2$. The case $e>1/2$ is immediate. A reliable secret key of positive rate would yield a bit with both errors tending to zero.
+\end{proof}
+The leading constant for $\Phi_n=1$ is attained asymptotically by a family of one-copy sources in the companion paper~\cite{sharp}.
+
+
+\section{The four-letter source}
+For Conjecture 7.1 of Khesin, Tung and Vedula~\cite{ktv} use $x=8a>0$ and divide the masses below by $8(x+1)$. The two labels in parentheses are shared, and brackets identify single cells.
+\[
+\begin{array}{c|cccc}
+ X\backslash Y&0&1&2&3\\\hline
+ 0&1(0)&1(1)&x[02]&x[03]\\
+ 1&1(1)&1(0)&x[12]&x[13]\\
+ 2&x[20]&x[21]&2(0)&0\\
+ 3&x[30]&x[31]&0&2(1)
+\end{array}
+\]
+Call letters $0,1$ light and $2,3$ heavy. Say that a pair of complex numbers lies on a common ray if both are nonnegative real multiples of the same complex number. This permits one or both to vanish.
+
+\begin{thm}\label{four}
+Let $\Psi_n(x)$ be defined as $\Phi_n$ with $U$ restricted to products $\prod_{i=1}^n u_i(X_i)$ such that for every $i$ either the light pair of values or the heavy pair of values of $u_i$ lies on a common ray. Then, for every $n\ge1$,
+\[
+           \Psi_n(x)=\max\{1,\sqrt2/x\}^{\,n}.
+\]
+There is no restriction on $V$. The same formula holds if we additionally permit factors with $u_i(2)-u_i(3)$ a real multiple of $u_i(0)-u_i(1)$. Together these cases include all factors whose four values lie on a common affine real line.
+\end{thm}
+\begin{proof}
+First let $x=\sqrt2$. In using \eqref{disk} at one site we may work with the unnormalized source. Write $A=u(0), B=u(1), C=\sqrt2 u(2), D=\sqrt2 u(3)$, and $s=A+B$. Divide the last two columns by $\sqrt2$. The entries of the resulting table after multiplying rows by $u$ are
+\[
+ \begin{pmatrix} A&A&A&A\\ B&B&B&B\\ C&C&C&0\\ D&D&0&D\end{pmatrix}.
+\]
+The problem is to multiply each raw label by a complex number of modulus at most one to obtain the conjugate column sums. Write $h_0,h_1$ for the multipliers of the shared labels. At each column the private multipliers fill a disk whose radius is the sum of the moduli of the private entries, independently for different columns. Thus it suffices that
+\begin{align*}
+ |\overline{s+C+D}-h_0 A-h_1 B|,\ 
+ |\overline{s+C+D}-h_0 B-h_1 A|&\le |C|+|D|,\\
+ |\overline{s+C}-h_0 C|,\ 
+ |\overline{s+D}-h_1 D|&\le |A|+|B|.
+\end{align*}
+Use $\rho(z)=\overline z/z$ for $z\ne0$ and $\rho(0)=1$.
+
+If $A,B$ lie on a common ray, write $A=t s$, $B=(1-t)s$ with $0\le t\le1$. Take $h_0=\rho(s+C)$ and $h_1=\rho(s+D)$. The residuals in the second line are $h_0s,h_1s$. Those in the first line are convex combinations of $h_0 C+\overline D$ and $\overline C+h_1D$.
+
+If $C,D$ lie on a common ray, instead take $h_0=h_1=h=\rho(s+C+D)$. The first two residuals are $h(C+D)$. Writing $C=t(C+D)$, the third is
+$(1-t)\overline s+t h s$ and the fourth exchanges $t$ and $1-t$. This completes the disk construction.
+
+For $x>\sqrt2$ each additional private cell mass satisfies the modulus bound separately. For $0<x<\sqrt2$ fix $u,V$ at one site and suppress the common normalization. Write the numerator as $|R+xQ|$ and the denominator as $J+xL$, with $J,L\ge0$. Negate both heavy entries on both sides. The common-ray hypothesis is unchanged, the denominator is unchanged, and the numerator becomes $|R-xQ|$. At $x=\sqrt2$ both signs are bounded by $J+\sqrt2 L$. Convex interpolation therefore gives
+\[
+           |R+xQ|\le J+\sqrt2 L\le(\sqrt2/x)(J+xL).
+\]
+The one-sided formulation \eqref{disk} now tensors the bound. Multiply the sitewise $h$ and condition on the full $Y^n$. For $x<\sqrt2$ take $u=V=(1,0,\ii/\sqrt2,0)$. Both shared products sum to zero, the unnormalized denominator is $\sqrt2 x$ and the numerator is $2$. Tensor products attain the required value, and constants attain one.
+
+For the last assertion we give the phase form of the construction in~\cite{letter}. In fact it suffices at $x=\sqrt2$ that $C-D=l(A-B)$ for real $l$, which includes the affine-line case unless $A=B$, already covered. Interchange $A,B$ if necessary to have $l\ge0$. If $l\le1$, take $h_0=h_1=h=\rho(s+C+D)$. The first residuals are $h(C+D)$. The third is
+\[
+ \tfrac12\big[(1+l)\overline A+(1-l)\overline B
+                   +(1-l)hA+(1+l)hB\big]
+\]
+and the fourth replaces $l$ by $-l$. For $l>1$ take $h_0=\rho(B+C)$ and $h_1=\rho(A+D)$. The last two residuals are $\overline A+h_0B$ and $\overline B+h_1A$. The second is $h_0 C+h_1D$ and the first is
+$(1-1/l)(h_0 C+h_1D)+(h_1 C+h_0D)/l$. All bounds follow, and the same extension in $x$ and tensor argument apply.
+\end{proof}
+
+The lower example uses three noncollinear values. Its violation does not by itself give a lower bound for two stochastic bit rules. Conversely the product restriction excludes arbitrary complex functions of a word. In particular Theorem~\ref{four} does not show $\Phi_n=1$ at or above the transition.
+
+\section{Comparison with two converse principles}
+A channel $Z$ from $T=(X,Y)$ is less noisy than a channel $J$ from $T$ if $I(B;Z)\ge I(B;J)$ for all joint laws of an auxiliary variable $B$ and $T$, with the channels kept fixed. This is the comparison used in~\cite{pgr}.
+\begin{thm}\label{ln}
+If $Z$ is less noisy than $J$ and $X,Y$ are independent given $J$ under the source law, then $\HH\ge1$ for every $n$ and all positive scores $F,G$ on the two words.
+\end{thm}
+\begin{proof}
+The order tensorizes for all input priors. Indeed telescope the mutual information as one replaces outputs, conditioning at the $i$-th step on the other outputs $Z^{i-1},J_{i+1}^n$. Under every conditional prior the same two channels act on $T_i$, by independent channel randomness. Each difference is therefore nonnegative.
+
+For every prior $Q$ on $T^n$ and real $r(T^n)$ choose a bit with probability $(1+\tau r)/2$ for small $\tau$. Expanding binary entropy to second order at $1/2$ gives
+\[
+     \E_Q[\E_Q[r\mid Z^n]^2]\ \ge\
+     \E_Q[\E_Q[r\mid J^n]^2].
+\]
+In detail, the coefficient of $\tau^2$ in mutual information in nats is half the variance of the conditional mean. The unconditional means agree. Take
+\[
+     Q=P_{T^n}FG/\E[FG],\qquad r=(1/F+1/G)/2.
+\]
+Multiplying by $\E[FG]$ gives exactly the comparison of the two harmonic expressions. For $J^n$ the product posterior factors by conditional independence, and the arithmetic--geometric mean inequality gives a pointwise lower bound of one.
+\end{proof}
+
+
+\paragraph{The operator version.}
+For a source with quantum side information $\rho_{xy}=|e_{xy}\rangle\langle e_{xy}|$ let the harmonic expression be
+\[
+   \sup_{H=H^*}\E\big[(F+G)\langle H\rangle_{XY}
+                  -FG\langle H^2\rangle_{XY}\big],
+\]
+where the brackets are expectations in Eve's conditional state, using tensor products on words. When Eve receives orthogonal label states this is exactly $\HH$, since discarding the off-diagonal entries of the test in the label basis leaves the linear term unchanged and can only decrease the square cost. Optimizing each diagonal entry gives $S/\gamma$.
+
+The hypotheses of Mishra and Senthilkumar~\cite[Lemma 1]{ms} imply a lower bound of one for this operator expression at every length. Indeed their operators $F_j$ have conditional means $W(j\mid x,y)$ for a kernel to an auxiliary variable making $X,Y$ independent conditionally on it. The Gram matrix of $F_j|e_{xy}\rangle$ is bounded above by $\operatorname{diag}W(\cdot\mid x,y)$. This positive semidefinite order tensors by successively replacing factors. Thus $H=\sum_{j^n} h(j^n) F_{j_1}\otimes\cdots\otimes F_{j_n}$ with real $h$ yields at least the classical objective $\E[(F+G)h(J^n)-FGh(J^n)^2]$. Taking $h=1/\E[F\mid J^n]$ gives one. For a deterministic label source, the conditional mean requirement already forces $W$ to depend only on that label. In particular a universally applicable operator certificate of this form for the unprocessed four-letter source would give a degradation making the full letters independent, ruled out in~\cite[Appendix H]{pgr}. The same obstruction at each finite blocklength follows by taking just the first letters and averaging the other labels in the degradation.
+
+\section{An exact formula for two product matrices}
+\begin{thm}\label{pencil}
+Let $P_{XY}=A+B$ be the sum of two nonzero nonnegative rank-one matrices $A,B$ with linearly independent left factors and linearly independent right factors. Suppose each unnormalized slice $P_{XY,Z=z}=a_z A+b_z B$ lies in their span. The coefficients may be negative and satisfy $\sum_z a_z=\sum_z b_z=1$. Then
+\[
+ \Phi_n=m^{-n},\qquad
+ m=\inf_{t\ge0}\frac{\sum_z|a_z-t b_z|}{1+t}.
+\]
+Here $0^{-n}=+\infty$. The following three statements are equivalent.
+\begin{enumerate}
+\item $\Phi_1=1$.
+\item Eve can make $X,Y$ conditionally independent by processing $Z$.
+\item For every pair of stochastic bit rules on one copy, Eve can erase the two bits, with a kernel allowed to depend on both rules.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+Let $R$ be the matrix with rows $(a_z,b_z)$. On real vectors $\|Rw\|_1\ge m\|w\|_1$. Opposite signs follow by homogeneity and the limit at $+\infty$. For equal signs use the column sums and $m\le1$. This extends to complex vectors by averaging the real inequality after multiplying $w$ by a uniform unit phase and taking its real part. Each modulus contributes the same constant factor. Applying the estimate one coordinate at a time gives $\|R^{\otimes n}w\|_1\ge m^n\|w\|_1$.
+
+Index products of $A,B$ by $j\in\{0,1\}^n$. Each is a product distribution with a positive mass $p_j$. Write $u_j,v_j$ for the corresponding two marginal means of $U,V$. Then
+\[
+ D_n=\|R^{\otimes n}(p_j u_jv_j)_j\|_1,\qquad
+ N_n=\left|\sum_j p_j\overline{u_j} v_j\right|
+       \le\sum_j p_j|u_jv_j|.
+\]
+For a matching lower bound already on one copy prescribe means $(1,\ii)$ for $U$ and $(1/p_0,\ii t/p_1)$ for $V$. These means can be realized by complex affine functions of fixed real functions on each side. Indeed independence of the marginal vectors allows real functions having respective means $0,1$ on the two components. Then $N_1=1+t$ and $D_1=\sum_z|a_z-t b_z|$. Taking products proves the formula, including the case of an unbounded ratio.
+
+If $m=1$, the functional $Rw\mapsto w_0-w_1$ on the real range of $R$ has norm at most one in $\ell_1$. Extend it to get $h_z\in[-1,1]$ such that $\sum_z a_z h_z=1$ and $\sum_z b_z h_z=-1$. The channel assigning its first outcome probability $(1+h_z)/2$ gives exactly the two slices $A,B$. Thus (1) implies (2), which implies (3). From (3), apply \eqref{phase} to the affine functions realizing the lower bound, after affine rescaling of their real input functions into bit probabilities. This forces $m=1$. In fact just one fixed pair of bit rules suffices here, because the two real functions used for the lower bound are independent of $t$.
+\end{proof}
+
+\paragraph{An exponential separation on a zero-key source.}
+In the main binary example of~\cite[Appendices D--E]{pgr},
+\[
+ A=\tfrac1{18}\begin{pmatrix}4&2\\2&1\end{pmatrix},\quad
+ B=\tfrac1{18}\begin{pmatrix}1&2\\2&4\end{pmatrix},\qquad
+ R=\tfrac16\begin{pmatrix}4&-1\\-1&4\\3&3\end{pmatrix}.
+\]
+By the less-noisy comparison there, Theorem~\ref{ln} gives $\HH\ge1$ for all positive scores at every length. However $m=5/6$. Indeed for real $s,t$,
+\[
+ |4s-t|+|4t-s|+3|s+t|
+ \ge5(|s|+|t|)+|s+t|
+\]
+by writing $4s-t=5s-(s+t)$ and likewise for $4t-s$. Equality at $t=-s$ gives the claimed value. Thus $\Phi_n=(6/5)^n$, attained on products of $U=V=(2-\ii,-1+2\ii)$. The exponential growth occurs despite zero secret-key rate. In particular the sufficient zero-rate condition from Theorem~\ref{protocol} has no converse, and all harmonic tests together do not imply the one-copy complex test.
+
+
+\section{A one-copy limitation of the complex test}
+\begin{thm}
+There is a source with binary $X,Y$ for which $\Phi_1=1$ but no processing of $Z$ makes $X,Y$ conditionally independent.
+\end{thm}
+\begin{proof}
+Let $I$ be uniform on four points and take
+\[
+       f=(0,1,2,3),\qquad g=(0,1,2,4).
+\]
+Given $I=i$ let $X,Y$ be independent bits of means $f_i/3,g_i/4$. Eve sees $I$ except for an independent erasure with probability $\eta=1/60000$. In any processed output with positive posterior probability of erasure, the conditional distribution of $I$ has full support. This holds on a set of outputs of positive probability. Since both lists are strictly increasing, the conditional covariance of $X,Y$ there is strictly positive, as seen by averaging $(f_i-f_j)(g_i-g_j)/24$ over two independent draws of $I$ from that posterior. Thus erasure of the correlation is impossible.
+
+For any complex scores the two means conditioned on $I=i$ have the form $a_i=A+B f_i$, $b_i=C+D g_i$. Write
+\[
+ L=\tfrac14\sum_i |a_i b_i|,\qquad
+ P=\tfrac14\left|\sum_i a_i b_i\right|,\qquad
+ Q=\tfrac14\left|\sum_i \overline{a_i} b_i\right|.
+\]
+The desired test is $(1-\eta)L+\eta P\ge Q$. Put $d=\Im(\overline A B)$, $e=\Im(\overline C D)$. Expanding squares gives
+\[
+ Q^2-P^2=\frac{de}{4}\sum_{i<j}(f_j-f_i)(g_j-g_i)=\frac{13}2 de .
+\]
+For $de\le0$ both $L$ and $P$ dominate $Q$. Otherwise conjugate both scores if necessary and scale them separately to arrange $d=e=1$. No $a_i$ or $b_i$ vanishes. Write $\alpha_i,\beta_i$ for their arguments, $k_i=|b_i|/|a_i|$, and for $i<j$ define
+\[
+       r_{ij}=k_i k_j\frac{f_j-f_i}{g_j-g_i}.
+\]
+The identity $r_{12}r_{34}/(r_{13}r_{24})=3/4$ implies that for at least one of these pairs $|\log r_{ij}|\ge\log(4/3)/4>1/16$, using natural logs. For this pair write $u=\alpha_j-\alpha_i$ and $v=\beta_j-\beta_i$. Then
+\begin{align*}
+ L^2-Q^2 &\ge \tfrac1{16}|a_i b_i a_j b_j|\,|e^{\ii u}-e^{\ii v}|^2\\
+ &\ge \tfrac1{16}|a_i b_i a_j b_j|(\sin u-\sin v)^2\\
+ &=\tfrac1{16}(f_j-f_i)(g_j-g_i)
+       \left(\sqrt{r_{ij}}-1/\sqrt{r_{ij}}\right)^2>1/4096 .
+\end{align*}
+The first bound retains one pair in the expansion into nonnegative terms. The equality uses $\Im(\overline{a_i}a_j)=f_j-f_i$ and the corresponding identity for $b$. The last step uses $2|\sinh(t/2)|\ge|t|$. Since $L^2-P^2=L^2-Q^2+13/2$, we have
+\[
+      \frac{L-Q}{L-P}
+      =\frac{L^2-Q^2}{L^2-P^2}\frac{L+P}{L+Q}
+      >\frac1{53250}>\eta.
+\]
+This proves the desired inequality.
+\end{proof}
+
+\paragraph{Scope and verification.}
+This last source concerns a single copy. We claim neither tensor stability for its complex test nor a key-rate classification. The script \texttt{check.py} checks the four-letter disk constructions, the two-matrix example, a finite tilted-channel comparison and the arithmetic of the four-point obstruction. Run \texttt{python -B check.py}. These are finite checks of the general arguments.
+
+\begin{thebibliography}{9}
+\bibitem{ktv} A. B. Khesin, A. Tung and K. Vedula.
+\href{https://arxiv.org/pdf/2308.09031v2\#page=16}{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}, Conjecture 7.1.
+\bibitem{pgr} J. Pauwels, N. Gisin and R. Renner.
+\href{https://arxiv.org/html/2607.25838v2}{Bipartite Bound Information Exists}, Appendices B--H.
+\bibitem{ms} A. Mishra and A. Senthilkumar.
+\href{https://arxiv.org/pdf/2612.06566v1}{Resolution of the BB84 bound-secrecy problem and exact limits of classical key distillation}, Lemma 1.
+\bibitem{letter} Yang-Guang Yang. \emph{The sharp universal one-letter threshold against the full opposite letter}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K01/papers/one-letter/main.pdf}{CRY-01-K01}.
+\bibitem{one} Yang-Guang Yang. \emph{One-sided optimization and a posterior tail bound for the harmonic test}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K20/papers/harmonic-tail/main.pdf}{CRY-01-K20}.
+\bibitem{sharp} Yang-Guang Yang. \emph{The sharp small-leakage constant for the complex phase test}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K21/papers/small-leakage/main.pdf}{CRY-01-K21}.
+\end{thebibliography}
+\end{document}

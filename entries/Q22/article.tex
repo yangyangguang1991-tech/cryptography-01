@@ -1,0 +1,85 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Commuting limits, tail algebras and degree-six constraints},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{Q22-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-Q22}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.055}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Commuting limits, tail algebras\\ and degree-six constraints}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+Exchangeable limits impose central spectral and degree-six restrictions in addition to positivity of low moments. For $K\ge523$ the specified four moments of a single-label model cannot all be matched within $1/300$.
+\end{abstract}
+
+\section{Mathematical setting}
+For the base game let $\Gamma_1,\ldots,\Gamma_K$ be pairwise anticommuting Hermitian involutions on a $d$-dimensional space. They are traceless by conjugation when $K\ge2$. For a one-key encoding we require $\operatorname{Tr}\Gamma_1=0$. A uniform sign $b$ is encoded as $(I+b\Gamma_i)/d$. Before the key $i$ is disclosed, a channel distributes two registers. After learning it, both noncommunicating receivers must output $b$. With uniform keys the reference probability is $p_K=(1+1/\sqrt K)/2$. With prior $\pi$ it is $(1+\|\pi\|_2)/2$. A relaxation can give an upper bound without giving a realizable strategy.
+
+\section{Argument}
+Decompose by finite support and tail sectors, retaining cross-sector coherences before imposing positivity. Evaluate the indicated low-degree polynomial on the target moment vector. The obstruction in the local papers includes its finite-size correction and the error contribution of the four coordinates. In the order used in the degree-six comparison the targets are $(1+q/2,1,q,q/2)$ with $q=\sqrt2-1$. Their unpenalized excess is $q$. At $K=523$ the penalty plus four coordinate errors is at most $3(13/523)^{2/3}+76/523+4/300<0.4142135<q$. Subtraction and cubing prove the first strict inequality. The bound decreases with $K$. At $522$ this test is inconclusive. These moments use $\psi=|+,0,Z+\rangle$, obtained by projecting the coherent vector $\Psi$ onto $x=+$, normalizing and suppressing the central qubit. At $r=1/\sqrt2$, $4A^4$ projects onto the signed $x$ sectors, so its mean is one on $\psi$ and $1/2$ on $\Psi$. For the prior estimate with classical side information we require a fair sign and the prescribed conditional ciphertext at every supported key and flag, with no further correlated input.
+
+\section{Scope and limitations}
+The formal score $3\sqrt2/4-1/2$ belongs to $\Psi$. Restoring the central qubit in either $Z$ eigenstate on the projected vector leaves all four moments fixed but gives scores $(1\pm r)/4$. The moment test alone cannot exclude a score across all profiles. For the uniform physical game the separate \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q23/papers/transfer-moments/main.pdf}{CRY-01-Q23 transfer bound} gives $0.556793+0.443207/K\le145822973/261500000$ for $K\ge523$, strictly below the coherent score. A stronger score exclusion follows directly from Botteron~\cite{bot2026}, Theorem~4.1. Every restriction to 68 keys has value at most $(1+1/\sqrt{68})/2<0.56064<3\sqrt2/4-1/2$. Averaging uniformly over these subsets preserves the score, so the exclusion holds for $K\ge68$. This argument alone says nothing about matching four moments.
+
+\ifnum\value{page}=1\relax\newpage\fi
+\section{Relation to prior work}
+The finite game is from Botteron et al. We distinguish conditions from exchangeability and positivity from the existence of a finite-dimensional realizing strategy~\cite{prior1}.
+
+The local reflections are compared with Botteron~\cite{bot2026}, Appendix A in the complementary-labels paper. His Theorem 5.2 concerns physical success in the uniform limit. The finite four-moment exclusion has a different target.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2,cry3,cry4,cry5,cry6}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{An exchangeable moment certificate for the anticommuting guessing game}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q22/papers/exchangeable-obstruction/main.pdf}{CRY-01-Q22}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{The structure of exchangeable limits in the anticommuting guessing game}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q22/papers/exchangeable-limits/main.pdf}{CRY-01-Q22}, \emph{Cryptography, Volume I}.
+\bibitem{cry3} Yang-Guang Yang. \emph{A finite degree-six moment obstruction for anticommuting guessing strategies}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q22/papers/degree-six/main.pdf}{CRY-01-Q22}, \emph{Cryptography, Volume I}.
+\bibitem{cry4} Yang-Guang Yang. \emph{Central spectral bounds and a one-sided tail factor in the anticommuting guessing game}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q22/papers/spectral-tail/main.pdf}{CRY-01-Q22}, \emph{Cryptography, Volume I}.
+\bibitem{cry5} Yang-Guang Yang. \emph{Coherence between tail sectors in the anticommuting guessing game}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q22/papers/coherence/main.pdf}{CRY-01-Q22}, \emph{Cryptography, Volume I}.
+\bibitem{cry6} Yang-Guang Yang. \emph{Two complementary sources give a joint guessing probability of $17/32$ for Clifford encryption}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q22/papers/complementary-labels/main.pdf}{CRY-01-Q22}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. \emph{Towards Unconditional Uncloneable Encryption}. \href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}. \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=12}{p. 12}.
+\bibitem{bot2026} Pierre Botteron. \emph{The Anticommuting Candidate for Unclonable Encryption Is Insecure}. \href{https://arxiv.org/abs/2612.27196v1}{arXiv:2612.27196v1 (2026)}.
+\end{thebibliography}
+\end{document}

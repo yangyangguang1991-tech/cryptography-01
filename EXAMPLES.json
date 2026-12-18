@@ -1,0 +1,388 @@
+[
+  {
+    "entry": "A02",
+    "scope": "Exhibit pairwise independence without joint seed independence, with distance three eighths.",
+    "program": "proofs/edge_cases.py",
+    "receipt": "proofs/edge_cases.json",
+    "program_sha256": "121a3fa612555e46cbdeff0d2644e70e5593ef897ae36e49d674c128f410a849",
+    "receipt_sha256": "48df29450aee193ebe20e0628a937d644f28790b35be8fa97f8e66732d3bfdac",
+    "started": "2026-12-18T19:45:22Z",
+    "completed": "2026-12-18T19:45:25Z",
+    "values": {
+      "distance_after_seed": "3/8",
+      "guessing_probability_before_seed": "1/8",
+      "pairwise_independent": true
+    }
+  },
+  {
+    "entry": "A05",
+    "scope": "Evaluate the eight-bit difference at a separating parameter and at the half endpoint.",
+    "program": "proofs/edge_cases.py",
+    "receipt": "proofs/edge_cases.json",
+    "program_sha256": "151abdd7d9fafc405ac50821920fe50432b3a5441ac14a1bacacf0a42a19ee01",
+    "receipt_sha256": "66a37bf8fe5134441a154a099725dcf5cce17bf383515c07b9a1ad7db0b944ad",
+    "started": "2026-12-18T19:45:22Z",
+    "completed": "2026-12-18T19:45:25Z",
+    "values": {
+      "bias_difference_at_one_half": "-3/16384",
+      "success_difference_at_one_half": "-3/32768"
+    }
+  },
+  {
+    "entry": "A06",
+    "scope": "Compare independent and fixed-size revealing masks for three-bit majority.",
+    "program": "proofs/edge_cases.py",
+    "receipt": "proofs/edge_cases.json",
+    "program_sha256": "48e45a19d43990aaa77279da183042d5c5d68ff6cf9bf0d18b85f691527946f4",
+    "receipt_sha256": "1ba91b06236e48964cfce941c48ea18d9df6f4dccdbf4284fc238d7d4e5efbd5",
+    "started": "2026-12-18T19:45:25Z",
+    "completed": "2026-12-18T19:45:27Z",
+    "values": {
+      "independent_at_one_third": "10/27",
+      "single_coordinate": "1/2"
+    }
+  },
+  {
+    "entry": "A07",
+    "scope": "Compare independent and fixed-size revealing masks for three-bit majority.",
+    "program": "proofs/edge_cases.py",
+    "receipt": "proofs/edge_cases.json",
+    "program_sha256": "48e45a19d43990aaa77279da183042d5c5d68ff6cf9bf0d18b85f691527946f4",
+    "receipt_sha256": "1ba91b06236e48964cfce941c48ea18d9df6f4dccdbf4284fc238d7d4e5efbd5",
+    "started": "2026-12-18T19:45:25Z",
+    "completed": "2026-12-18T19:45:27Z",
+    "values": {
+      "independent_at_one_third": "10/27",
+      "single_coordinate": "1/2"
+    }
+  },
+  {
+    "entry": "A08",
+    "scope": "Compare independent and fixed-size revealing masks for three-bit majority.",
+    "program": "proofs/edge_cases.py",
+    "receipt": "proofs/edge_cases.json",
+    "program_sha256": "48e45a19d43990aaa77279da183042d5c5d68ff6cf9bf0d18b85f691527946f4",
+    "receipt_sha256": "1ba91b06236e48964cfce941c48ea18d9df6f4dccdbf4284fc238d7d4e5efbd5",
+    "started": "2026-12-18T19:45:27Z",
+    "completed": "2026-12-18T19:45:29Z",
+    "values": {
+      "independent_at_one_third": "10/27",
+      "single_coordinate": "1/2"
+    }
+  },
+  {
+    "entry": "A09",
+    "scope": "Exhibit pairwise independence without joint seed independence, with distance three eighths.",
+    "program": "proofs/edge_cases.py",
+    "receipt": "proofs/edge_cases.json",
+    "program_sha256": "121a3fa612555e46cbdeff0d2644e70e5593ef897ae36e49d674c128f410a849",
+    "receipt_sha256": "48df29450aee193ebe20e0628a937d644f28790b35be8fa97f8e66732d3bfdac",
+    "started": "2026-12-18T19:45:27Z",
+    "completed": "2026-12-18T19:45:29Z",
+    "values": {
+      "distance_after_seed": "3/8",
+      "guessing_probability_before_seed": "1/8",
+      "pairwise_independent": true
+    }
+  },
+  {
+    "entry": "F02",
+    "scope": "Check quadratic sharing over the field of eight elements for all secrets and pairs of nonzero evaluation points. Check the smoothed-row factor and its product on a finite count grid.",
+    "program": "proofs/edge_cases.py",
+    "receipt": "proofs/edge_cases.json",
+    "program_sha256": "7b9860df1735afa0090d7aa7f545d92acdac9e986ed775efca42cc8eb045fde1",
+    "receipt_sha256": "80d4307480d0d7573006969b5d30eef663e6786fb44f8eebc07e1dc6aaeb6653",
+    "started": "2026-12-18T19:45:29Z",
+    "completed": "2026-12-18T19:45:33Z",
+    "values": {
+      "four_row_factor": "2401/256",
+      "masks_per_pair": 64,
+      "secret_and_point_pairs": 168,
+      "sharp_row_factor_at_k3_N4": "7/4"
+    }
+  },
+  {
+    "entry": "F03",
+    "scope": "Check quadratic sharing over the field of eight elements for all secrets and pairs of nonzero evaluation points. Check the smoothed-row factor and its product on a finite count grid. Verify the degree obstruction on univariate slices and the constant confidence slack.",
+    "program": "proofs/edge_cases.py",
+    "receipt": "proofs/edge_cases.json",
+    "program_sha256": "c1dac9eeb8c87302980a5ee589b66ef973d1b5261eb7108c4dbb3d5300746537",
+    "receipt_sha256": "377310212c15a2fe2217bc41fcf72c92ed2996f60b040cae48503f18bad951cf",
+    "started": "2026-12-18T19:45:29Z",
+    "completed": "2026-12-18T19:45:32Z",
+    "values": {
+      "decision_error_with_rounding": "5/32",
+      "four_row_factor": "2401/256",
+      "masks_per_pair": 64,
+      "secret_and_point_pairs": 168,
+      "sharp_row_factor_at_k3_N4": "7/4",
+      "tested_caps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    }
+  },
+  {
+    "entry": "F07",
+    "scope": "Check quadratic sharing over the field of eight elements for all secrets and pairs of nonzero evaluation points. Check the smoothed-row factor and its product on a finite count grid.",
+    "program": "proofs/edge_cases.py",
+    "receipt": "proofs/edge_cases.json",
+    "program_sha256": "7b9860df1735afa0090d7aa7f545d92acdac9e986ed775efca42cc8eb045fde1",
+    "receipt_sha256": "80d4307480d0d7573006969b5d30eef663e6786fb44f8eebc07e1dc6aaeb6653",
+    "started": "2026-12-18T19:45:32Z",
+    "completed": "2026-12-18T19:45:35Z",
+    "values": {
+      "four_row_factor": "2401/256",
+      "masks_per_pair": 64,
+      "secret_and_point_pairs": 168,
+      "sharp_row_factor_at_k3_N4": "7/4"
+    }
+  },
+  {
+    "entry": "F13",
+    "scope": "Check quadratic sharing over the field of eight elements for all secrets and pairs of nonzero evaluation points.",
+    "program": "proofs/edge_cases.py",
+    "receipt": "proofs/edge_cases.json",
+    "program_sha256": "ea747528611e72124d19f2a234bbbff738c89032adb7b923467d86046298c985",
+    "receipt_sha256": "1110414f6361246b5e18960be6030c140a6e07a56cb6525a6c636a52e13b6ee6",
+    "started": "2026-12-18T19:45:33Z",
+    "completed": "2026-12-18T19:45:36Z",
+    "values": {
+      "masks_per_pair": 64,
+      "secret_and_point_pairs": 168
+    }
+  },
+  {
+    "entry": "F15",
+    "scope": "Compute the one-trial power bound for the two Bernoulli laws.",
+    "program": "proofs/edge_cases.py",
+    "receipt": "proofs/edge_cases.json",
+    "program_sha256": "da323dab4e308fa19da1d76468857d63694d5faea7a33917439daac3019a4872",
+    "receipt_sha256": "b592b3f7486f7a3df324f99060d796b4c22c72542b688a838ef4bcfd474d8fe4",
+    "started": "2026-12-18T19:45:35Z",
+    "completed": "2026-12-18T19:45:37Z",
+    "values": {
+      "maximal_power": "3/16"
+    }
+  },
+  {
+    "entry": "F19",
+    "scope": "Enumerate the perfect nonsignalling response outside the local measurement model.",
+    "program": "proofs/edge_cases.py",
+    "receipt": "proofs/edge_cases.json",
+    "program_sha256": "e2d9587c4119daabee3a2562c20679ee45f96232a4b5ea925793d77ef6055aaf",
+    "receipt_sha256": "81a416f63f2d9a392bde98f65e5a8268225dd0fcca87f05910dcd175d412ac77",
+    "started": "2026-12-18T19:45:36Z",
+    "completed": "2026-12-18T19:45:38Z",
+    "values": {
+      "question_pairs": 16,
+      "win_probability": 1
+    }
+  },
+  {
+    "entry": "H03",
+    "scope": "Check the three component weights in the null-acceptance bound.",
+    "program": "proofs/edge_cases.py",
+    "receipt": "proofs/edge_cases.json",
+    "program_sha256": "86fe18f639bc4f457d9280b92346f09e9bf5f05ec062c293db852a09910c461b",
+    "receipt_sha256": "a1377f051b0caae26c24640b46cc4c42208133fd4612bfffcf9eab7a43dc3a23",
+    "started": "2026-12-18T19:45:37Z",
+    "completed": "2026-12-18T19:45:39Z",
+    "values": {
+      "lower_bound": "1/2",
+      "squared_coefficients": [
+        "1",
+        "1/2",
+        "1/2"
+      ]
+    }
+  },
+  {
+    "entry": "K01",
+    "scope": "At the irrational endpoint, test all 625 rules in a separate exact quadratic-field calculation. The rational parameter grids in the numbered suite are distinct.",
+    "program": "proofs/edge_cases.py",
+    "receipt": "proofs/edge_cases.json",
+    "program_sha256": "551662d500167c0e8526a74dac2abdd9e2df467aba6fb196bcbcfbc8d04ee034",
+    "receipt_sha256": "4eb479ba684b66afeae2d903b25338817440d563e49617b6e57d79d73fb4819a",
+    "started": "2026-12-18T19:45:38Z",
+    "completed": "2026-12-18T19:45:42Z",
+    "values": {
+      "endpoint": "x = t = sqrt(2)",
+      "merged": 232,
+      "split": 393
+    }
+  },
+  {
+    "entry": "K17",
+    "scope": "Evaluate the discontinuous-weight example along a sequence tending to the missing extremum.",
+    "program": "proofs/edge_cases.py",
+    "receipt": "proofs/edge_cases.json",
+    "program_sha256": "162b3cec565a90713648bfe8ad0a3302693c837d59112883d23a5b044c392804",
+    "receipt_sha256": "ea0a11b95fce6beed6d4f735c95a8616c012d77817b5e4cfe391fbbdc7bb2282",
+    "started": "2026-12-18T19:45:39Z",
+    "completed": "2026-12-18T19:45:42Z",
+    "values": {
+      "limiting_value": "-1/4",
+      "midpoint_value": "-1/8"
+    }
+  },
+  {
+    "entry": "L02",
+    "scope": "Enumerate all cuts of the single-tuple conflict path.",
+    "program": "proofs/edge_cases.py",
+    "receipt": "proofs/edge_cases.json",
+    "program_sha256": "6ffb60037c4cc915c2daca71c5641003e43c36f30379fe99f6ad313d6b174c88",
+    "receipt_sha256": "6050ab74ffe2f51e74b7689a6f7cd122f431d52d120fb9f0b92f054969e4b8c0",
+    "started": "2026-12-18T19:45:42Z",
+    "completed": "2026-12-18T19:45:44Z",
+    "values": {
+      "cuts": 8,
+      "least_cost_crossing_internal_arcs": 2,
+      "minimum_cost": "1/2"
+    }
+  },
+  {
+    "entry": "L04",
+    "scope": "Compare player-labelled components with the erroneous unlabelled merge.",
+    "program": "proofs/edge_cases.py",
+    "receipt": "proofs/edge_cases.json",
+    "program_sha256": "6f1f58de15eb29a4eca7310bd897fd80831484a4c15324cf24bf6d16d230b590",
+    "receipt_sha256": "48dc8e8cfad467fb84b2ef8b0824f116814adae8b5d116a2a98bcba480294f51",
+    "started": "2026-12-18T19:45:42Z",
+    "completed": "2026-12-18T19:45:44Z",
+    "values": {
+      "labelled": "65/128",
+      "merged": "1/2"
+    }
+  },
+  {
+    "entry": "Q03",
+    "scope": "Match both 100-key witnesses by word and recompute their scores. This checks the identities of the inputs. The block tests certify positivity separately.",
+    "program": "proofs/edge_cases.py",
+    "receipt": "proofs/edge_cases.json",
+    "program_sha256": "b9983a52448e0ffcc54228ca53838cdbc041743dff15a0c3c4b93f4d7e78af82",
+    "receipt_sha256": "11a0b881aecf4b884ecd6f378feddd199d363bbd87db897da1eff5f4805e18e4",
+    "started": "2026-12-18T19:45:44Z",
+    "completed": "2026-12-18T19:45:47Z",
+    "values": {
+      "coordinates": 3099,
+      "different": 3098,
+      "spectral_score": "55414587/100000000",
+      "tail_score": "27707/50000"
+    }
+  },
+  {
+    "entry": "Q06",
+    "scope": "Match both 100-key witnesses by word and recompute their scores. This checks the identities of the inputs. The block tests certify positivity separately.",
+    "program": "proofs/edge_cases.py",
+    "receipt": "proofs/edge_cases.json",
+    "program_sha256": "b9983a52448e0ffcc54228ca53838cdbc041743dff15a0c3c4b93f4d7e78af82",
+    "receipt_sha256": "11a0b881aecf4b884ecd6f378feddd199d363bbd87db897da1eff5f4805e18e4",
+    "started": "2026-12-18T19:45:44Z",
+    "completed": "2026-12-18T19:45:47Z",
+    "values": {
+      "coordinates": 3099,
+      "different": 3098,
+      "spectral_score": "55414587/100000000",
+      "tail_score": "27707/50000"
+    }
+  },
+  {
+    "entry": "Q08",
+    "scope": "Match both 100-key witnesses by word and recompute their scores. This checks the identities of the inputs. The block tests certify positivity separately.",
+    "program": "proofs/edge_cases.py",
+    "receipt": "proofs/edge_cases.json",
+    "program_sha256": "b9983a52448e0ffcc54228ca53838cdbc041743dff15a0c3c4b93f4d7e78af82",
+    "receipt_sha256": "11a0b881aecf4b884ecd6f378feddd199d363bbd87db897da1eff5f4805e18e4",
+    "started": "2026-12-18T19:45:47Z",
+    "completed": "2026-12-18T19:45:50Z",
+    "values": {
+      "coordinates": 3099,
+      "different": 3098,
+      "spectral_score": "55414587/100000000",
+      "tail_score": "27707/50000"
+    }
+  },
+  {
+    "entry": "Q14",
+    "scope": "Check that a supported posterior can fail the equality test even when the prior passes.",
+    "program": "proofs/edge_cases.py",
+    "receipt": "proofs/edge_cases.json",
+    "program_sha256": "74a91804dc6159683b3a1aac9e7066bc874e71fa4a34ba69faa389572de3888e",
+    "receipt_sha256": "db8119aa27d7bec5d31d3ddbeaed3c68d526c50e6477c571cc4c6f087822683c",
+    "started": "2026-12-18T19:45:47Z",
+    "completed": "2026-12-18T19:45:51Z",
+    "values": {
+      "prior_criterion_upper": "193/129",
+      "uniform_tail_criterion_exceeds_two": true,
+      "uniform_tail_keys": 257
+    }
+  },
+  {
+    "entry": "Q22",
+    "scope": "Bracket the first integer passing the moment penalty with all four tolerances included.",
+    "program": "proofs/edge_cases.py",
+    "receipt": "proofs/edge_cases.json",
+    "program_sha256": "dd58ecbc8b0bf9b2244d8a29373cb4df280a687d4c2e7ae502bdb4b1a98bf66a",
+    "receipt_sha256": "02b0f124d43faae73df6552e2460bc8997a7fd6484524871e0408f55f143a24b",
+    "started": "2026-12-18T19:45:50Z",
+    "completed": "2026-12-18T19:45:54Z",
+    "values": {
+      "signed_cube_gap_at_522": "-3772282686738595151797/34725744140625000000000000",
+      "signed_cube_gap_at_523": "303230829333933373883347/30900024072000000000000000000",
+      "uniform_upper_at_523": "145822973/261500000"
+    }
+  },
+  {
+    "entry": "R04",
+    "scope": "Verify the one-letter-class example by its exact joint masses.",
+    "program": "proofs/edge_cases.py",
+    "receipt": "proofs/edge_cases.json",
+    "program_sha256": "74b27aa2cf452dac9f4de05c9f84b8e30b56a0632922e30b0787e49bb73e5381",
+    "receipt_sha256": "29f9282ceba3f9ed8fdcb56f2c0f56e23dbde00cc2149f6fc4573b98c84f8478",
+    "started": "2026-12-18T19:45:51Z",
+    "completed": "2026-12-18T19:45:54Z",
+    "values": {
+      "independent_at_one": true,
+      "matched_probability_at_zero": 1
+    }
+  },
+  {
+    "entry": "R07",
+    "scope": "Check the two-symbol witness below the critical point even with zero surjective partitions.",
+    "program": "proofs/edge_cases.py",
+    "receipt": "proofs/edge_cases.json",
+    "program_sha256": "4ab2f7e87f06c5394ce0fc5e80179e8d0a151f51fca80f013bf8da63aeda97fd",
+    "receipt_sha256": "73b3b31688d33a48547a1804fdeb08d828dcd4e9e516d70443168a3159556a89",
+    "started": "2026-12-18T19:45:54Z",
+    "completed": "2026-12-18T19:45:56Z",
+    "values": {
+      "squared_overlap_gap": 1,
+      "surjections": 0
+    }
+  },
+  {
+    "entry": "R13",
+    "scope": "Check the directed-mean distinction and the five-letter cut obstruction.",
+    "program": "proofs/edge_cases.py",
+    "receipt": "proofs/edge_cases.json",
+    "program_sha256": "f87b748c5c764ece42ff046653f4f6496ba4add745826ed7aaf3a8e12130238a",
+    "receipt_sha256": "6cbe63707befb98e5dfdcf556b862ae86f79188881bbb8bb2969cad4ba22358c",
+    "started": "2026-12-18T19:45:54Z",
+    "completed": "2026-12-18T19:45:58Z",
+    "values": {
+      "cut_gap": "13344349310271/281474976710656",
+      "mean_block_determinant": "31685411648193/562949953421312"
+    }
+  }
+]

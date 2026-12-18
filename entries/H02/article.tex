@@ -1,0 +1,153 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Exact asymptotics and computable constants for hidden chains},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{H02-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-H02}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\linespread{0.965}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-1.7ex plus -1ex minus -.2ex}{0.8ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Exact asymptotics and computable constants\\ for hidden chains}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+For a fixed finite nonempty family of nonempty forced-one sets and fixed independent background probabilities $0<q_i<1$, the hidden-chain survival optimum has the asymptotic form $C v^D\rho^v(1+o(1))$. The base is $\rho=\max_S\min_{i\in S}q_i$. Among 368 specified three-port games, mixtures of stationary policies attain the optimum leading coefficient in 367. In the exceptional game a change on the final query suffices.
+\end{abstract}
+
+\section{Mathematical setting}
+A port is a binary query. A hidden member of a family of sets specifies which ports must answer one on the positive instance. Under the null law, port answers follow the specified baseline distribution. Perfect completeness accepts every positive instance. The privacy condition concerns the entire honest view, including the record of queries.
+
+\section{Argument}
+Call sets attaining the base critical. Every member below a critical member is critical. Compute $d(R)$ from smaller members as one plus the minimum over $i\in R$ with $q_i=\rho$ of the maximum of $-1$ and all $d(U)$ for submembers omitting $i$. Then $D$ is the largest critical degree. A minimizing query drops degree on every live zero. A noncritical state can repeat a port with smaller background until zero. Summing these geometric waits preserves the order. A critical self-loop at the same rate as its successor raises the degree by one.
+
+For a prior on saturated chains the recurrence minimizes $q_i u_{\pi,t-1}+(1-q_i)\sum_\tau u_{\tau,t-1}$ over queries. The sum runs over first surviving extensions of prefix $\pi$ omitting $i$. Normalize at the leading rate and degree. A strictly smaller self-loop gives a geometric factor, and an equal-rate forcing term gives a polynomial summation factor. Maximize the continuous extension of the leading coefficient over the prior simplex. At a boundary prior the coefficient of the fixed-prior sequence can be smaller than the extended value.
+
+\section{A finite comparison of query policies}
+Use ports $1,2,3$. Take every nonempty family of nonempty subsets, each maximal root in that family, and each of the rate vectors
+\[
+ (1/3,1/2,3/4),\qquad(1/2,1/3,1/2).
+\]
+Restrict to members contained in the specified root and use its own leading pair $(\rho,D)$. Write $12$ for the set $\{1,2\}$ and similarly for other strings of digits. A column is a saturated chain down to a minimal member. A query of $i$ in the current member gives one with probability $q_i$, leaving the exposed prefix unchanged. A zero advances to the first later member omitting $i$, exposing the intervening chain, or kills the column if there is none. Survival after $t$ calls is the payoff to the maximizing player.
+
+\paragraph{Finite result.}
+Call a deterministic policy stationary if it assigns one queried port in the current member to each exposed prefix, independently of the time remaining. We allow a mixture chosen once before play. Among the $368$ indexed games, $367$ have such a mixture attaining the unrestricted leading coefficient. In the remaining game, changing the query only on the final call suffices. A fixed singleton, pair or triple is maximal in $8$, $32$ or $64$ families respectively. This gives $2(3\cdot8+3\cdot32+64)=368$, counting restrictions from different families separately.
+The exceptional case is
+\[
+ \mathcal F=\{1,2,3,13,23,123\},\quad M=123,\quad
+ (a,b,c)=(1/3,1/2,3/4).
+\]
+Here $\rho=c$ and $D=0$. We give a direct proof for this case and an exact finite verification of the full comparison.
+
+\paragraph{Upper certificates.}
+Fix a column. At prefix $p$ let $u_p(t)$ be survival with $t$ calls remaining and $u_\dagger(t)=0$ at death. Allow a different policy for the last $h$ calls and put $w_p=u_p(h)/\rho^h$. If $p'$ is the zero successor for the stationary action and $q$ its background, the generating function of $u_p(t+h)/\rho^h$ satisfies
+\[
+ F_p(z)=\frac{w_p+(1-q)z F_{p'}(z)}{1-qz}.
+\]
+This follows by separating the first observation. The path of zero successors is finite. In each term of the expanded sum take the coefficient of $(1-\rho z)^{-D-1}$ and divide by $D!$. This gives the limit of $u_p(t+h)/(\rho^{t+h}(t+h)^D)$ at the root by the binomial expansion. For a term with exactly $D+1$ factors at $\rho$, evaluate all other factors at $1/\rho$. Lower orders give zero. The verifier discards candidate rows with larger rates or excessive pole orders. Only retained rows enter the upper certificate. Mix their payoffs and take the maximum over the finitely many columns.
+
+\paragraph{Lower certificates.}
+At a fixed rational prior the best unrestricted response gives a lower bound on the minimax survival. A certificate specifies a time after which one action attains the minimum at each prefix. The accompanying checker solves that linear recurrence, checks the initial value and compares it with each alternative for every later time. The differences are sums of terms $s^t\sum_j b_{s,j}\binom tj$. After dividing by the highest base to the power $t$, the leading polynomial is nondecreasing once its positive-order forward differences are nonnegative. Each remaining absolute term decreases from any $n\ge j$ satisfying $s(n+1)\le s_{\max}(n+1-j)$. Check dominance at such an $n$ and test all preceding times from the start of the proposed tail. The zero polynomial is accepted separately. The leading binomial coefficient divided by $D!$ must agree exactly with the upper value. A prior from the restricted matrix is used only if it passes this unrestricted calculation.
+
+\paragraph{The exceptional game.}
+The four columns correspond, in order, to the paths $(13,1)$, $(13,3)$, $(23,2)$ and $(23,3)$ below the root. The three digits in a policy specify the queries at $123,13,23$, respectively. At singletons the query is forced. The following rows give leading column payoffs multiplied by $135$. For row F use policy $312$ until the last call, then $212$. Substitution in the generating formula gives the five distinct rows from the twelve stationary policies and the additional row F.
+\[
+\begin{array}{cccrrrr}
+\toprule
+ &\text{Policy}&\text{Final call}&1&2&3&4\\\midrule
+ A&112&112&0&216&0&432\\
+ B&113&113&0&216&432&216\\
+ C&212&212&0&432&0&270\\
+ D&232&232&432&270&0&270\\
+ E&312&312&216&135&270&135\\
+ F&312&212&216&180&180&180\\\bottomrule
+\end{array}
+\]
+Mixing A, C, D, E in proportions $(45,60,44,352)/501$ equalizes the unscaled payoffs at $704/501$. The column prior $(45,120,176,160)/501$ gives at least this value on all five stationary rows. Thus no stationary mixture improves it. Mixing A, C, F, E with weights $(15,20,132,88)/255$ equalizes the payoffs at $352/255$.
+
+To prove the latter value optimal, use prior $(9,12,14,16)/51$. Measure probability in units of $1/51$, retaining the original masses below the root. Let $A_t,B_t$ be the minimum surviving masses in the branches and $V_t$ that at the root. Their initial values are $21,30,51$. The branch recurrences are
+\begin{align*}
+ A_{t+1}&=\min\{aA_t+8c^t,\ cA_t+9a^t/4\},\\
+ B_{t+1}&=\min\{bB_t+8c^t,\ cB_t+14b^t/4\}.
+\end{align*}
+Their solutions are $A_t=(96c^t+9a^t)/5$ and $B_t=32c^t-2b^t$. The second choices exceed the first by $3a^t$ and $3b^t$. At the root the options are
+\begin{align*}
+ &aV_t+(1-a)(12c^t+B_t),\\
+ &bV_t+(1-b)(16c^t+A_t),\\
+ &cV_t+(1-c)(9a^t+14b^t).
+\end{align*}
+For $V_t=(352c^t-27a^t)/5-14b^t$ the last two options equal $V_{t+1}$ and the first exceeds them by $b^t$. Induction gives the unrestricted lower coefficient $352/(5\cdot51)=352/255$. 
+
+\paragraph{A restricted last pair of calls.}
+The editorial review of this volume suggested the following restriction and lower bound. Use the same fixed-budget game, querying within the current member. If the penultimate call is made at the root and returns one, require the final call to repeat that root port. After a descent impose no further restriction. In the displayed column order put mass $(15,40,44,40)/139$ and use units of $1/139$. In this paragraph $A_t,B_t,V_t$ refer to these new masses. On either branch the root restriction is vacuous. With $A_0=55$ and $B_0=84$ the recursions give
+\begin{align*}
+ A_{t+1}&=\min\{aA_t+(1-a)40c^t,\ cA_t+(1-c)15a^t\},\\
+ B_{t+1}&=\min\{bB_t+(1-b)40c^t,\ cB_t+(1-c)44b^t\}.
+\end{align*}
+Substitution gives $A_t=64c^t-9a^t$ and $B_t=80c^t+4b^t$. Both first-branch choices tie. The second action on the other branch costs an extra $12b^t$. At the root, the three one-call costs are $129,117,119$. Requiring repetition on a root success gives two-call costs $313/3,96,96$. Thus $V_2=96$. For $t\ge2$ the root can minimize over
+\[
+ aV_t+(1-a)(40c^t+B_t),\quad bV_t+(1-b)(40c^t+A_t),
+ \quad cV_t+(1-c)(15a^t+44b^t).
+\]
+Subtracting the proposed $V_{t+1}$ from these expressions for
+$V_t=192c^t-9a^t-44b^t$ gives $10b^t,4c^t-6a^t,0$. The middle difference is positive since $(c/a)^t\ge(9/4)^2>3/2$ for $t\ge2$. The other two differences are nonnegative, and the proposed value at $t=2$ is $96$. This proves the induction. Randomization averages the costs at a fixed prior. The worst column dominates the prior average, giving a lower limit after division by $c^t$ of at least $192/139$, above $352/255$ by $32/35445$. This rules out the specified repetition constraint. It does not force a switch on every path.
+
+\paragraph{Reproduction.}
+C061 verifies 236 games and leaves 132 unresolved by its own construction. The separate program \path{proofs/three_port.py} enumerates all families, roots and both vectors afresh. It checks the upper mixtures, the unrestricted lower recurrences and agreement with C061 on its domain. In the exceptional game it also enumerates the final-call alternatives. It compares every result to \path{proofs/three-port.json}. The table uses bit masks for sets and zero-based port indices. Prefix order and column order are specified for each game. This is a finite comparison for two rate vectors only.
+
+\newpage \section{Scope and limitations}
+The rational-coefficient and finite-computability conclusions concern rational backgrounds in this model. A finite description at each fixed prior does not give one finite payoff matrix valid simultaneously for all priors. C061 covers 236 of the 368 specified three-port games. A separate calculation here covers all 368, including the other 132. No classification over all background parameters follows.
+
+\section{Relation to prior work}
+The verification setting motivates the model. We study the asymptotic constants for a fixed family and specify when rationality of the input data is required~\cite{prior1}.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2,cry3}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Sharp survival asymptotics and finite rational certificates}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/H02/papers/leading-constants/main.pdf}{CRY-01-H02}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{Exact simulation with four stopping rules}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/H02/papers/sequential-experiments/main.pdf}{CRY-01-H02}, \emph{Cryptography, Volume I}.
+\bibitem{cry3} Yang-Guang Yang. \emph{Private queries and saturated chains}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/H02/papers/hidden-chains/main.pdf}{CRY-01-H02}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}.
+\end{thebibliography}
+\end{document}

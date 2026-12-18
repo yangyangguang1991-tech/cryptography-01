@@ -1,0 +1,64 @@
+{
+  "identifier": "CRY-01-A02",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C001",
+      "argv": [
+        "walsh.py"
+      ],
+      "suite": "walsh",
+      "extended": false,
+      "output": "repro/receipts/walsh/walsh.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T21:00:22Z",
+      "end": "2026-12-18T21:00:22Z",
+      "code": 0,
+      "seconds": 0.844,
+      "program_sha256": "6c0208396dfec80894202277db60dd48e1db731085bc9589c0db8749f47d587d",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "2da51148a20e20c9b52ab01d525d37511c1e73a0aa56063e9c7928ed3fe6facd",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/walsh/walsh.py.txt",
+      "replay_sha256": "cb56cdc1910eb5b93c39b5724461ada46b931aecd6228a80a3868cbd813668dc",
+      "published_log_sha256": "cb56cdc1910eb5b93c39b5724461ada46b931aecd6228a80a3868cbd813668dc"
+    },
+    {
+      "id": "C002",
+      "argv": [
+        "verify-qubit-refinement.mjs"
+      ],
+      "suite": "qubit",
+      "extended": false,
+      "output": "repro/receipts/qubit/verify-qubit-refinement.mjs.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T21:00:25Z",
+      "end": "2026-12-18T21:00:25Z",
+      "code": 0,
+      "seconds": 0.812,
+      "program_sha256": "f6e4ecf579168a73dd0e7358499b8980ee75b70a73950c7bd8cc764bc6718f5a",
+      "generated": [
+        "qubit-refinement-results.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "3eb5dbe7f7a62d63dc9aa6f625d94d1d843e89e7f4947190d845e79ddc25b773",
+      "temporary_paths_normalized": true,
+      "replay_output": "repro/receipts/qubit/verify-qubit-refinement.mjs.txt",
+      "replay_sha256": "462538a946be62bcadfd8940106ae2509bf43e814de8f430dc18423d2e61a2b2",
+      "published_log_sha256": "462538a946be62bcadfd8940106ae2509bf43e814de8f430dc18423d2e61a2b2"
+    }
+  ],
+  "supplementary": []
+}

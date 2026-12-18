@@ -1,0 +1,82 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Best simulation error at a finite sample budget},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{F06-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-F06}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-1.7ex plus -1ex minus -.2ex}{0.8ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Best simulation error at a finite sample budget}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+Fix $0\le a<e<1$, $0<s<c<1$ and total sample cap $m\ge1$ with strict binomial feasibility. One simulator per alphabet size must approximate the full view uniformly over far pairs with $o(\sqrt k)$ draws. The error infimum is $\min_z\sup_\mu\min_{\theta\in\mathcal A_\mu}\mathcal L_\mu(\theta,z)$. For rational parameters finite linear programs approximate it from both sides.
+\end{abstract}
+
+\section{Mathematical setting}
+In the distribution farness problem, the two sources are probability distributions $P,Q$ on a finite alphabet. Total variation is $\frac12\sum_x|P(x)-Q(x)|$. The promise separates a close case from a far case. The honest verifier accesses the distributions by sampling. A simulated full view includes the private randomness and sample record available to the verifier as well as the messages. Sample budgets and the adversary model are part of the statement. Strict feasibility means a nondecreasing binomial test with size below $s$ and power above $c$. A single simulator vector $z$ must precede the choice of reliability law $\mu$. The admissible allocation $\theta$ may depend on that law. The loss $\mathcal L_\mu$ compares the induced and simulated views as defined in the accompanying variational formula. The formula requires no attainment by a single finite protocol.
+
+\section{Argument}
+For large alphabets and sufficiently large fixed $m$ at positive near distance let $B_m(u)$ be the binomial testing power at size $u$ between parameters $(1+a)/2$ and $(1+e)/2$. Thin entry into the test with probability $D$. Its power at size $s$ is $D B_m(s/D)$. The limiting infimum is $D_*-c$, with $D_*=\inf\{D\in[c,1]:D B_m(s/D)>c\}$. The converse tests the full view using hidden reliability profiles. The variational argument gives upper and lower programs when this reduction does not apply.
+
+\section{Scope and limitations}
+The simulator distribution precedes the choice of reliability law. The table may depend on that law. Exact rational programs require rational input parameters. A finite protocol need not attain the infimum. For context, at $a=0$, $0<e<1$ and sufficiently large fixed $m$, the separate \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F05/papers/zero-distance/main.pdf}{CRY-01-F05 theorem} gives equality to its thinning benchmark for $s/c>1/2$ and a strict improvement for $s/c\le1/2$.
+
+\newpage \section{Relation to prior work}
+The distributional task follows Canonne et al. The optimization concerns the simulation error at a prescribed finite sample budget~\cite{prior1}.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2,cry3,cry4,cry5,cry6}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Optimal simulation error for statistical zero knowledge in distribution farness verification}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F06/papers/simulation-exponents/main.pdf}{CRY-01-F06}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{Feasibility, simulation and a dyadic converse for private farness verification}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F06/papers/feasibility/main.pdf}{CRY-01-F06}, \emph{Cryptography, Volume I}.
+\bibitem{cry3} Yang-Guang Yang. \emph{Exact optimal simulation error at finite sample budgets for positive near thresholds}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F06/papers/optimum-error/main.pdf}{CRY-01-F06}, \emph{Cryptography, Volume I}.
+\bibitem{cry4} Yang-Guang Yang. \emph{A variational formula and certified linear programs for optimal finite-sample zero-knowledge error}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F06/papers/variational-formula/main.pdf}{CRY-01-F06}, \emph{Cryptography, Volume I}.
+\bibitem{cry5} Yang-Guang Yang. \emph{Polynomial communication for private verification of distribution farness with entangled soundness}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F06/papers/polynomial-table/main.pdf}{CRY-01-F06}, \emph{Cryptography, Volume I}.
+\bibitem{cry6} Yang-Guang Yang. \emph{Commuting-operator soundness and a separation for two-exchange farness verification}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F06/papers/commuting-soundness/main.pdf}{CRY-01-F06}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,315 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Simultaneous proofs of distribution farness using fixed Hamming layers},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{fixed-layers-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 064}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0.5pt}
+\linespread{0.978}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cD}{\mathcal D}
+\title{Simultaneous proofs of distribution farness using fixed Hamming layers}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+Two separated classical provers can verify farness of arbitrary distributions in a single simultaneous exchange. The honest-verifier statistical zero-knowledge simulator uses exactly the verifier's sample budget. Each individual honest prover has perfect privacy in the sampling sense. For fixed accuracy the communication beyond sending the sample names is polynomial in $\log\log(4k)$ on a $k$-letter domain. The proof uses the Fourier spectrum of fixed Hamming layers on the even parity cube and an entropy bound on adaptive selection of answers.
+\end{abstract}
+
+\section{Scope and result}
+Let $p_0,p_1$ be arbitrary distributions on $[k]$. Prover A knows $p_0$, prover B knows $p_1$. They have an input-independent shared read-only uniform random tape and cannot communicate with one another. The verifier has independent sample access. We use Canonne et al.~\cite{cpsty}, Definitions 1.4, 1.6 and 1.7. Simultaneous means both questions are fixed before either answer arrives and no further questions are asked. Counting bilateral message-reply pairs separately gives two pairs in one parallel stage.
+
+\begin{theorem}\label{main}
+Fix $0\le a<e\le1$, an integer $m\ge1$, a nondecreasing $b:\{0,\ldots,m\}\to[0,1]$, a thinning probability $d\in[0,1]$ and $\varepsilon>0$. Put $P=\Bin(m,(1+a)/2)$ and $Q=\Bin(m,(1+e)/2)$. A simultaneous protocol with a private verifier tape and shared prover randomness achieves
+\begin{align*}
+ \text{honest acceptance at }\TV(p_0,p_1)\ge e &\ \ge\ d\E_Q b-\varepsilon,\\
+ \text{classical cheating acceptance at }\TV(p_0,p_1)\le a &\ \le\ d\E_P b+\varepsilon,\\
+ \text{full honest-verifier simulation error at }\TV(p_0,p_1)\ge e
+     &\ \le\ d(1-\E_Q b)+\varepsilon.
+\end{align*}
+There is perfect individual honest-prover simulation for each specified role. A randomized assignment of roles permits a common simulator with two extra transmitted bits. Each simulator and the verifier use exactly $m$ samples in total. For fixed parameters the total communication in bits is
+\[
+              2m\lceil\log_2 k\rceil+\operatorname{poly}(\log\log(4k)).
+\]
+\end{theorem}
+
+The polynomial degree may depend on $m$. All complexity bounds are worst case. We prove classical soundness without assuming that dishonest provers follow the masking procedure. No nonsignalling soundness is asserted.
+
+\begin{corollary}\label{op4}
+The guarantees in Theorem 5.2 and Open Problem 4 of \cite{cpsty} hold with both honest-verifier statistical zero knowledge and perfect HIPO zero knowledge in one simultaneous exchange.
+\end{corollary}
+\begin{proof}
+Take $d=1$ and $b$ the threshold at fraction $(1+a)/2+(e-a)/4$ of correct guesses. For $0<\delta<1$, $m=\lceil 8(e-a)^{-2}\ln(3/\delta)\rceil$ bounds each binomial error by $\delta/3$ by Hoeffding's inequality. Use $\varepsilon<\delta/3$ and, for Definition 1.4, replace $\delta$ by $\min(\delta,1/3)$ if needed. For the parameterized convention use the same construction at each requested precision, e.g. $\delta(t)=2^{-t}$ for positive integer $t$. Constants can depend on precision as in Theorem 5.2.
+\end{proof}
+
+\section{The hidden origin experiment}
+The verifier draws independent uniform bits $B_i$ and then independent $X_i\sim p_{B_i}$ for $1\le i\le m$. It sends $X=(X_i)$ to both provers along with questions defined below. Put $\cD=\{0,1\}^m$, $N=2^m$ and $s(D,B)=|\{i:D_i=B_i\}|$. Draw an independent bit $H$ of mean $d$ and a common random threshold for $b$. Define
+\[
+ L_D=H\,\ind\{\text{threshold accepts at }s(D,B)\},\qquad D\in\cD.
+\]
+Conditional on $H=1,B$ the success probability is $b(s(D,B))$. First take all parameters dyadic. Arbitrary values can be approximated preserving monotonicity. Write
+\[
+ \Lambda(X)=\max_{D\in\cD}\Pr[L_D=1\mid X].
+\]
+Conditional on $X$ the origins are independent. The coordinatewise more likely origin maximizes the upper-tail expectation by stochastic domination. Its unconditional correctness indicators are independent with common mean
+$\tfrac12\sum_x\max(p_0(x),p_1(x))=(1+\TV(p_0,p_1))/2$. Consequently $\E\Lambda(X)\le d\E_P b$ on near inputs.
+
+Each honest party replaces probabilities below $\gamma/k$ by zero and rounds the others down to levels $\gamma(1+\gamma)^j/k$, $j\ge0$, for a fixed small rational $\gamma>0$. Either law loses at most $2\gamma$ in total. Comparing rounded probabilities with fixed tie-breaking loses at most $2\gamma$ in the mean success per sample. An incorrect ordering costs at most half the sum of the two pointwise losses. Write $D_*$ for this vector of guesses. By coupling correctness indicators with the optima, on far inputs
+\begin{equation}\label{honest}
+                 \Pr[L_{D_*}=1]\ge d\E_Q b-2m\gamma .
+\end{equation}
+The provers know only the local bucket numbers and need not compute $D_*$ individually.
+
+\section{A comparison with a unique common index}
+Encode the $G=O_\gamma(\log(2k))$ bucket numbers in $l=\max(1,\lceil\log_2 G\rceil)$ bits. At a sample position with strings $x,y$ let $j_*\in\{0,\ldots,l\}$ be the first differing location in most-significant-first order, using $l$ for equality. Set $r=\lceil\log_2(l+1)\rceil$.
+
+\paragraph{Local indices.}
+Each party considers every proposed index $0\le j\le l$. If $j<l$, party A attaches the key
+\[
+       (j,x_{<j},x_j,1-x_j),
+\]
+and party B attaches $(j,y_{<j},1-y_j,y_j)$. For $j=l$ the keys are $(l,x)$ and $(l,y)$, respectively. Keys coincide precisely at $j=j_*$. Each side infers a prospective origin from its last two bits, or uses the tie rule. Use tuples of $m$ such indices and keys. Each side has distinct tuple keys and there is exactly one common tuple key. Each tuple carries a prospective $D\in\cD$. At the unique common key both have $D_*$.
+
+Each side permutes its list positions by adding, over $\mathbb F_2$, a uniform $mr$-bit mask, $w_{\rm A}$ or $w_{\rm B}$, with the two masks independent. The lists have $2^{mr}$ positions. Unused positions have fresh keys tagged by side and position, with arbitrary prospective $D$. All masks come from the shared tape, independently of the randomness below.
+
+\paragraph{Identifying two list positions.}
+For each sample and each $0\le j\le l$, use a fresh shared uniform random function from prefixes of length $j$ into a set of size $F$, a power of two between $m(l+1)/\tau$ and $2m(l+1)/\tau$ for small $\tau>0$. With probability at least $1-\tau$ all actual prefix comparisons preserve equality, by a union bound over $m(l+1)$ pairs.
+
+For each output bit of $j_*$, take the exclusive-or over $j$ of that bit of $j$ times the indicator that the prefix fingerprints agree and the current bits differ. For $j=l$ only test the fingerprints. This gives a provisional bit correct on the event above. It is an inner product of local binary vectors $u,v$ of length $2F(l+1)$. Coordinates are triples $(j,f,z)$. Party A places one at its fingerprint and its current bit for each $j$, using zero as the current bit at $l$. Party B places one if $f$ is its fingerprint, the specified output bit of $j$ is one and $z$ differs from its own bit, omitting the last test at $l$.
+
+For each bit of each of the two masked positions use fresh uniform independent vectors $s,t$ and bit $h$ to send
+\[
+        (u+s,\langle u,t\rangle+h+w),\qquad
+        (v+t,\langle s,v\rangle+\langle s,t\rangle+h)
+\]
+where $w$ is the corresponding bit of $w_{\rm A}$ or $w_{\rm B}$. The inner product of the transmitted vectors plus the two transmitted scalars gives $\langle u,v\rangle+w$. For fixed inputs and fingerprints the messages jointly are uniform, since the vectors are independently masked and $h,w$ are fresh per invocation. Their decoded positions are exactly the desired permuted indices on the no-collision event. Denote the complete two local strings by $\alpha,\beta$. Their lengths are at most
+\[
+       A=\max(A_0,\,2mr(2F(l+1)+1))
+\]
+where $A_0$ is a sufficiently large integer constant. All these messages are sent simultaneously with the lists. The positions used by the verifier are deterministic functions of $(\alpha,\beta)$.
+
+\section{Questions and answers}
+Use the parameters
+\begin{equation}\label{param}
+ \rho=A^{-5},\qquad n=64A^{11},\qquad T=(Nn)^4 A^4,
+ \qquad \cH=\{x\in\{\pm1\}^n:\prod_jx_j=1\}.
+\end{equation}
+For each $1\le t\le T$ draw a hidden independent uniform sign $C_t$. Conditional on the entire predicate vector and signs, for each $(D,t)$ draw independently a uniform $R_{D,t}\in\cH$ and a uniform sign vector $Z_{D,t}$ of mean coordinate value
+\[
+        \frac1n\sum_{j=1}^n Z_{D,t,j}=\mu_{D,t}=C_t\rho L_D.
+\]
+The number of negative coordinates is always an even integer. Put $R'_{D,t}=R_{D,t}\odot Z_{D,t}$, with $\odot$ denoting coordinatewise multiplication. Send all $R$ to A and all $R'$ to B, along with $X$. Each marginal array is independent uniform on the product of even cubes, regardless of the hidden data.
+
+For every possible tuple key $v$ and every $t$ use a fresh independent uniform permutation $\pi_{v,t}$ of $[n]$ and independent uniform $\omega_{v,t}\in\cH$ from the shared tape. At a list position with key $v$ and prospective vector $D$, A and B respectively report
+\[
+       \omega_{v,t}\odot\pi_{v,t}(R_{D,t}),\qquad
+       \omega_{v,t}\odot\pi_{v,t}(R'_{D,t})
+       \quad(1\le t\le T).
+\]
+These reports for all list positions complete the two replies. The verifier decodes one position on each side using $\alpha,\beta$. Write $f_t,g_t$ for the two selected sign vectors divided by $\sqrt n$. For fixed $0<\xi<1$ accept precisely when
+\begin{equation}\label{score}
+       S=\frac1T\sum_{t=1}^T C_t\langle f_t,g_t\rangle\ \ge\ (1-\xi)\rho.
+\end{equation}
+Reject malformed messages, requiring fixed lengths. For honest provers, on correct selection $S=\rho L_{D_*}$. Thus \eqref{honest} gives acceptance at least $d\E_Q b-2m\gamma-\tau$.
+
+\paragraph{Full verifier simulation.}
+Generate exactly the verifier data, including coins, calls, samples and questions. Generate $\alpha,\beta$ uniformly. Fill all unselected positions independently uniformly on $\cH$ at each $t$. At the two selected positions generate a uniform pair with normalized inner product $C_t\rho H$ independently for every $t$. Include the decision if needed.
+
+Indeed, condition on the inputs, verifier coins, samples, comparison fingerprints and masks and all comparison messages. On correct selection all unselected keys occur once, giving independent uniform replies. At the common key the fresh permutation makes the difference vector uniform on its Hamming layer and the fresh common sign mask makes the first component uniform independently of the difference. The entire conditional law at this pair therefore depends only on $C_t\rho L_{D_*}$. In the coupling, even conditional on correct fingerprints, the comparison messages remain uniform. The resulting distance on far inputs is at most
+\[
+      \tau+\Pr[H=1,L_{D_*}=0]\le\tau+d(1-\E_Q b)+2m\gamma .
+\]
+Each single honest prover can be simulated perfectly by generating the shared tape, $X$ by the actual sampling rule, an independent uniform local question array, and then the prescribed answer from the local law. The decision is not broadcast. All sampling and permutations can be implemented with finite random tapes to the accuracy specified in Section~\ref{finite}. 
+\paragraph{Role information.}
+In the preceding simulation the role selects one of the two reply formulas, even when the shared random tape is recorded. For a simulator receiving just its own law and sampling access to the other, let the verifier privately permute the two virtual roles uniformly. Append the assigned role to each question and permute oracle names consistently. Conditional on the permutation the verifier sees the protocol on the permuted pair, so completeness and soundness follow for each branch. The full verifier simulator draws the permutation and translates the sampled source names back, retaining the coin in the view. Locally, sample a fair virtual role, draw the mixture names by fair choices of own or opposite law, sample the shared tape and the independent uniform local array, and compute that role's answer on the given law. The preceding conditional uniformity proves equality of the joint law including the role and shared tape. The opposite physical identity is never an additional input to the reply. This uses the same samples and one additional bit on each link.
+
+\section{Spectral estimates}
+The characters of $\cH$ are the products of signs on subsets of $[n]$, identifying a set with its complement. Choose the smaller representative, breaking ties arbitrarily. Its size is the degree. For the product of many copies take total degree. Orthogonality follows from uniformity on each proper subset of coordinates. The transition $R\mapsto R'$ at bias $\mu$ is diagonal in this basis with eigenvalue
+$\lambda_j(\mu)=\E Z_1\cdots Z_j$ at degree $j$ on one cube, by permutation invariance.
+
+\begin{lemma}\label{eig}
+For $|\mu|\le\rho$ in the layers above, $\lambda_j(-\mu)=(-1)^j\lambda_j(\mu)$ and
+\[
+ |\lambda_j(\mu)|\le
+ \begin{cases}
+    (2\rho)^j& 0\le j\le16A,\\
+    (n+1)\exp(-j/4)&16A\le j\le n/2.
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+The parity formula follows by negating $Z$. Since the sign sum is $n\mu$, multiplying it by a product of $j$ distinct signs gives the recurrence
+\[
+ \lambda_0=1,\quad \lambda_1=\mu,\qquad
+ (n-j)\lambda_{j+1}=n\mu\lambda_j-j\lambda_{j-1}.
+\]
+Induction gives the first estimate since for $1\le j\le16A$,
+$n/(2(n-j))+j/(4\rho^2(n-j))\le1$ for sufficiently large $A$ by \eqref{param}.
+
+For the other estimate take a fixed population of signs at mean $\mu$. Its product on a uniform $j$-subset has expectation $\lambda_j(\mu)$. Pair as many opposite signs as possible into disjoint pairs. If a subset splits some pair, swapping the choice on the first split pair negates the product. Only subsets splitting no pair contribute. Choose elements independently with probability $v=j/n$. Each of at least $n/4$ pairs is split with probability $2v(1-v)\ge v$. Conditioning on total size $j$, a mode of the binomial law, increases the probability of no split by at most $n+1$.
+\end{proof}
+
+In particular every product eigenvalue of total degree at least $16A$ is bounded in absolute value by
+\[
+          h_A=\max\{(2\rho)^{16A},(n+1)e^{-4A}\}.
+\]
+This follows either from one large degree or by multiplying the small-degree bounds.
+
+\begin{lemma}\label{hyper}
+Let $F$ be a vector function on independent uniform even cubes with $\|F\|\le\ind_E$, $\Pr(E)=p\ge 2^{-2A}$. If $F_j$ denotes its projection to total degree $j<16A$, then
+\[
+              \|F_j\|_2\le 2p(2A)^{j/2}.
+\]
+\end{lemma}
+\begin{proof}
+A scalar polynomial of degree at most $j$ in the chosen characters has the same second and $2A$-th moments on the complete sign cube as on the even cubes. Each monomial in either expansion uses fewer than $n$ coordinates on each cube, since $2Aj<n$. Therefore the degree bound in the Bonami inequality~\cite{odonnell} gives
+$\|G\|_{2A}\le(2A-1)^{j/2}\|G\|_2$. For vector functions apply this coordinatewise and use the triangle inequality in $L^A$ on the sum of squares.
+Now $\|F_j\|_2^2=\E\langle F,F_j\rangle\le p^{1-1/(2A)}\|F_j\|_{2A}$ by H\"older, and $p^{-1/(2A)}\le2$.
+\end{proof}
+
+\section{Soundness with arbitrary classical selection}
+Condition on $X$ and all cheating random tapes. The two local strings can be arbitrary functions $\alpha(R)$ and $\beta(R')$. We can replace malformed answers by fixed legal answers to upper bound acceptance. Let $p_a=\Pr[\alpha=a]$, $q_b=\Pr[\beta=b]$ under the respective uniform marginal laws. Drop selector values of probability below $2^{-2A}$ on either side. The effect on $\E[S^2\mid X]$ is at most $2^{1-A}$, since there are at most $2^A$ values per side and $|S|\le1$.
+
+Fix retained values $a,b$ and distinct $t,u$. Write $f_t^{ab}(R),g_t^{ab}(R')$ for the unit vectors obtained by inspecting the positions prescribed by this pair of selectors, whether or not the actual selectors equal $a,b$. Put
+\[
+ F(R)=\ind_{\alpha=a} f_t^{ab}(R)\otimes f_u^{ab}(R),\qquad
+ G(R')=\ind_{\beta=b} g_t^{ab}(R')\otimes g_u^{ab}(R').
+\]
+Thus summing $\E[C_tC_u\langle F,G\rangle\mid X]$ over the retained pairs gives precisely the retained contribution of that ordered pair $t,u$ to the second moment before multiplication by $T^{-2}$. No independence of the two selectors is assumed.
+
+Conditional on $X,L,C$ the expectation is diagonal in the product character basis. Averaging over the signs with the factor $C_tC_u$ leaves only terms of odd degree in each of blocks $t,u$ and even degree elsewhere. A block here contains all $N$ cubes with a common time index. In particular degrees zero and one vanish. The sum of absolute bounds for degrees $3$ through $16A-1$ is at most
+\[
+          4p_aq_b\sum_{j=3}^{16A-1}(4A\rho)^j
+\]
+by Lemmas~\ref{eig} and \ref{hyper} and Cauchy--Schwarz. Higher degrees cost at most $h_A\sqrt{p_aq_b}$ by Parseval. After summing over selectors these two bounds are at most
+\[
+          4\sum_{j=3}^{16A-1}(4A\rho)^j+2^Ah_A=o(\rho^2).
+\]
+
+\paragraph{The degree-two contribution.}
+Only products of one sign in block $t$ and one sign in block $u$ remain. For coordinates in cubes $D,E$ their multipliers, including the average over hidden predicates, are
+\[
+           \rho^2\E[L_D L_E\mid X]\le\rho^2\Lambda(X).
+\]
+It remains to control the product of the norms of the corresponding Fourier coefficients. We show that averaged over ordered $t\ne u$ the squared norm of these coefficients of $F$ is at most $p_a^2(1+o(1))$, uniformly in $a,b$. This extra factor of $p_a$ is important when many selector values are possible.
+
+Let $V_t\in\{\pm1\}^{Nn}$ collect the signs of block $t$, and set $Y=V_t\otimes V_u$. Unconditionally $\E YY^\top=I$ since the characters are orthonormal. The squared coefficient norm divided by $p_a^2$ equals
+\[
+ \Big\|\E\big[Y(f_t^{ab}\otimes f_u^{ab})^\top\mid\alpha=a\big]\Big\|_{\rm HS}^2
+ \ \le\ \big\|\E[YY^\top\mid\alpha=a]\big\|_{\rm op}.
+\]
+Indeed for each output coordinate $z$ of $f_t^{ab}\otimes f_u^{ab}$, testing $\E[Yz\mid\alpha=a]$ against a unit vector and applying Cauchy--Schwarz bounds its squared norm by the displayed operator norm times $\E[z^2\mid\alpha=a]$. These second moments sum to one. If $\nu_{tu}$ is the unconditional two-block law and $\nu^a_{tu}$ its law given $\alpha=a$, the last operator norm is at most
+\[
+                   1+2(Nn)^2\TV(\nu^a_{tu},\nu_{tu})
+\]
+since $\|Y\|^2=(Nn)^2$.
+
+Write $\nu^a,\nu$ for the array laws. Relative entropies use natural logarithms. By the chain rule and convexity in the first argument,
+\[
+ \frac1{T(T-1)}\sum_{t\ne u} D(\nu^a_{tu}\|\nu_{tu})
+ \le \frac2T D(\nu^a\|\nu)
+ =\frac{2\ln(1/p_a)}{T}.
+\]
+To see the inequality, expand each pair in time order against the product reference law. Replacing its conditioning variables by all earlier blocks only increases the mean relative entropy. Each block appears in $2(T-1)$ ordered pairs. Pinsker's inequality and Jensen now give an average operator norm at most
+\[
+         1+2(Nn)^2\sqrt{\ln(1/p_a)/T}
+         \ \le\ 1+2\sqrt{2A\ln2}/A^2=1+o(1).
+\]
+The same estimate holds on the other side. Cauchy--Schwarz over ordered pairs therefore bounds the averaged degree-two term by $\rho^2\Lambda(X)p_aq_b(1+o(1))$. Summing uses only $\sum_{a,b}p_aq_b\le1$ for retained values.
+
+The diagonal terms cost at most $1/T$. All remainders above are uniform in $k,X$ once $A\ge A_0$. Combining them yields
+\[
+      \E[S^2\mid X]\le \rho^2(\Lambda(X)+o(1)).
+\]
+This bound is uniform over the fixed tapes, so averaging over them is harmless. Markov's inequality applied to $S^2$ and the hidden origin experiment show that on near inputs
+\begin{equation}\label{near}
+             \Pr[\text{accept}]\le(1-\xi)^{-2}\big(d\E_P b+o(1)\big).
+\end{equation}
+
+\section{Finite tapes and communication}\label{finite}
+All array directions are finite sign vectors. Uniform elements of $\cH$ are sampled with $n-1$ fair bits. For a finite set of size $M$ a fixed number of fair bits suffices to approximate its uniform law within any prescribed positive distance by rounding the masses to dyadic values. Apply this to the layer differences $Z$, the permutations for the tuple keys and the simulator's layer draws. There are finitely many even including unused keys. Choose each accuracy so their total cost in variation is below a fixed $\zeta>0$. The approximation for each layer keeps the same support, and draws are still independent conditional on their parameters. In particular, even after rounding, $R'$ is exactly uniform marginally for every hidden predicate and sign vector. Thus HIPO simulation remains perfect.
+
+The full verifier simulator now generates the actual dyadic random tape of the verifier and derives its questions from that tape. The comparison with the ideal conditional replies uses only that the true layer differences have the prescribed weight. It therefore remains valid conditional on every realized verifier tape, with the additional approximation cost of the shared permutations and simulator's draws. The classical soundness comparison uses total variation on the questions and hidden decision data, without exposing the tape to the provers. This changes \eqref{near} by at most $\zeta$. These distinctions are needed because the verifier's random tape belongs to the simulated view.
+
+Choose dyadic approximations of $d,b$ with errors uniformly much smaller than $\varepsilon$, then take $\gamma,\tau,\xi,\zeta$ small enough and $A_0$ large enough for all margins in Theorem~\ref{main}. All finite choices can be made from the displayed bounds. The communication is bounded by
+\[
+     2m\lceil\log_2 k\rceil+2NnT+2A+2^{mr+1}nT .
+\]
+For fixed parameters $l=O(1+\log\log(4k))$, $F=O(l+1)$, $2^r\le2(l+1)$ and $A,n,T$ grow polynomially in $l+1$. A large read-only shared tape costs no communication in the model. This proves the theorem.
+
+\section{A consequence for finite budgets}
+Put $R_m(u)=\min_{b:\E_P b\le u}\E_Q(1-b)$ over randomized tests of the count. The likelihood-ratio test is a nondecreasing upper tail, with possible splitting at one count. Fix $0<s<c<1$ and assume $1-R_m(s)>c$. Define
+\[
+         d_*=\inf\{d\in[c,1]:d[1-R_m(s/d)]>c\}.
+\]
+For $d$ in the set in braces choose a test of size strictly below $s/d$ retaining power above $c/d$, by continuity. Theorem~\ref{main} with sufficiently small slack meets completeness $c$, soundness $s$ and simulation error at most $d-c$ plus arbitrarily small slack. Taking $d$ down to $d_*$ gives the upper bound $d_*-c$ for the simultaneous classical infimum.
+
+This also matches the general lower bound of the finite-budget note~\cite{h74} whenever that note's split-index hypothesis holds. More explicitly, take $0<a<e<1$, $u=s/d_*$ and a split count $j$ with $P(K>j)\le u\le P(K\ge j)$ for $K\sim P$. The hypothesis is
+\[
+ \sum_{i=0}^m\min(Q_i,(Q_j/P_j)P_i)
+ \le\min\{1/2,a(1+e)/(1+a)\}.
+\]
+That converse applies to the uniform-in-domain infimum with a simulator using $o(\sqrt k)$ samples, in particular to the exact $m$ draws here at each fixed $m$. This matching statement uses the earlier converse. The simultaneous upper bound and Corollary~\ref{op4} do not depend on it. The proof uses ordinary classical local strategies and makes no inference from nonsignalling lower bounds to classical lower bounds.
+
+\paragraph{Audit of the preceding two-stage protocol.}
+The two-stage variant uses a first simultaneous exchange and a second question to B. Its first masked replies are uniform given samples and raw keys, including the shifted key because of the independent pad. Its honest final reply is the selected token. Coupling this with token one can fail only if the threshold test fails. Conditional on the shared tape and samples the selected ciphertext is masked by a uniform token, and all unselected ciphertexts are uniform even given that token and the selected raw key, by the independent remaining keys and surjective hashes. For soundness the first-answer partition and the exceptional key are independent of the hidden origins given the samples. After replacement of the other hashes, a failed exceptional path can reveal only token zero, leaving token one uniform. This argument requires that B does not directly receive the first reply of A, and that the decision is not broadcast to the honest provers. The original private message model permits both choices. The source~\cite{cpsty} counts total samples, includes verifier randomness and samples in the view, and gives each honest prover only its own law. These conventions apply also to the present construction.
+
+\begin{thebibliography}{9}
+\bibitem{cpsty} C. Canonne, S. Polgar, A. V. Singh, S. A. Thyagarajan and J. Q. Yang.
+\emph{Verification of Statistical Properties: Redefining the Possible}.
+\href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1}, Definitions 1.4, 1.6 and 1.7, Theorem 5.2 and Open Problem 4.
+The same main question appears as Open Problem 3 in
+\href{https://eccc.weizmann.ac.il/report/2025/199/revision/2/download/}{ECCC TR25-199, revision 2}.
+\bibitem{odonnell} R. O'Donnell. \emph{Analysis of Boolean Functions}. Cambridge University Press, Chapter 9.
+\href{https://www.cs.cmu.edu/~odonnell/papers/Analysis-of-Boolean-Functions-by-Ryan-ODonnell.pdf}{Author's text}.
+\bibitem{h74} Yang-Guang Yang. \emph{Exact optimal simulation error at finite sample budgets for positive near thresholds}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F06/papers/optimum-error/main.pdf}{CRY-01-F06}, Theorem 1.
+\end{thebibliography}
+\end{document}

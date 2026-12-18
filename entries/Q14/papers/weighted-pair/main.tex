@@ -1,0 +1,223 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Two-key compression and an exact weighted value for anticommuting receiver measurements},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{weighted-pair-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 176}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Two-key compression and an exact weighted value for anticommuting receiver measurements}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We compute the compression of one winning projector to the range of another in a weighted anticommuting guessing game. The resulting pairwise identity gives an exact value for the specified receiver measurements and a sufficient condition in the unrestricted model.
+\end{abstract}
+
+\setlength{\emergencystretch}{3em}
+In the binary monogamy game of \cite{bdf}, let the referee's Hermitian involutions
+$\Gamma_i$ anticommute for distinct keys. Bob and Charlie use local reflections $B_i,C_i$.
+The three parties share an arbitrary finite-dimensional state. A binary measurement on an
+unrestricted party can be dilated locally to a reflection. Where a hypothesis concerns
+a specific receiver's observables it is imposed on those reflections.
+With $p_i>0$, $\sum_i p_i=1$, the maximum success probability for fixed observables
+is $\|\sum_i p_i P_i\|$, where the winning projector is
+\[
+ 4P_i=I+\Gamma_i B_i+\Gamma_i C_i+B_iC_i.
+\]
+Zero-probability keys may be dropped. We give a formula for each pair of these
+projectors without any assumption on the observables of either receiver.
+For a class of strategies this leads to the exact success probability for any key law.
+
+\begin{theorem}\label{pair}
+For $i\ne j$, put $S^B_{ij}=(B_iB_j+B_jB_i)/2$, and define $S^C_{ij}$ in the same way. Then
+\[
+ 4P_iP_jP_i=P_i(I+S^B_{ij}S^C_{ij})P_i.
+\]
+In particular, if for each pair at least one receiver anticommutes on that pair,
+the off-diagonal projector overlaps have norm $1/2$ whenever $P_i\ne0$.
+\end{theorem}
+\begin{proof}
+Write $P_i=\sum_{\sigma=\pm1}A_i^\sigma B_i^\sigma C_i^\sigma$ using spectral projections
+for the three observables. Within either sign sector $A_i^\sigma\Gamma_jA_i^\sigma=0$.
+Compression of $\Gamma_j B_j$ has no off-diagonal sign blocks since it acts trivially on
+Charlie. Its diagonal blocks vanish by the referee relation. Compression of
+$\Gamma_j C_j$ vanishes for the same reason with Bob and Charlie exchanged.
+For $B_jC_j$ the referee sign prevents any off-diagonal blocks. Since $S^B_{ij}$ commutes
+with $B_i$, one has $B_i^\sigma B_j B_i^\sigma=\sigma S^B_{ij}B_i^\sigma$.
+The two receiver signs multiply to $+1$. Summing the compressed terms proves the identity.
+The norm follows from $\|P_iP_j\|^2=\|P_iP_jP_i\|$.
+\end{proof}
+
+\begin{theorem}\label{sharp}
+Suppose each distinct key pair has anticommuting observables on at least one receiver,
+with the choice of receiver allowed to depend on the pair. Optimizing over such
+strategies, all states and all receiver dimensions gives exactly
+\[
+ \omega(p)=\tfrac12\lambda_{\max}\!\left(\operatorname{diag}(p)+
+                  |\sqrt p\rangle\langle\sqrt p|\right).
+\]
+The same formula holds if one specified receiver is required to anticommute on
+every pair and the other receiver is unrestricted. For uniform keys it is
+$1/2+1/(2K)$.
+\end{theorem}
+\begin{proof}
+Let $V$ be the block row with entries $\sqrt{p_i}P_i$.
+Then $\|VV^*\|=\|V^*V\|$. Applying Cauchy--Schwarz to each block in the quadratic
+form of $V^*V$ bounds its norm by the largest eigenvalue of the real matrix
+with diagonal $p_i$ and off-diagonal $\sqrt{p_ip_j}\|P_iP_j\|$.
+Diagonal entries $p_i$ are valid even if a projection vanishes.
+Theorem~\ref{pair} bounds this matrix entrywise by half the matrix in the assertion.
+Its entries are nonnegative, so the comparison also bounds its top eigenvalue.
+
+To attain it, take $B_i=\Gamma_i^{\mathsf T}$, on a copy of the referee space.
+Let $\Phi=d^{-1/2}\sum_x |x,x\rangle$, and introduce orthonormal flags
+$e_0,e_1,\ldots,e_K$ for Charlie. Charlie's reflection $C_i$ swaps $e_0,e_i$ and fixes
+the other flags. Set $z_0=\Phi\otimes e_0$ and $z_i=\Gamma_i\Phi\otimes e_i$.
+These vectors are orthonormal. Every $\Gamma_i B_i$ fixes $z_0$ and $z_i$ and negates
+$z_j$ if $j\notin\{0,i\}$. The operator $\Gamma_i C_i$ interchanges $z_0,z_i$.
+Since $P_i=(I+\Gamma_i B_i)(I+\Gamma_i C_i)/4$, its restriction to the span of the
+$z$'s is the rank-one projection onto $q_i=(z_0+z_i)/\sqrt2$.
+The Gram matrix of $\sqrt{p_i}q_i$ is exactly the comparison matrix. The normalized top
+eigenvector in this subspace attains the upper bound. For uniform keys one can use
+$(Kz_0+\sum_i z_i)/\sqrt{K^2+K}$. This construction also covers a single key.
+\end{proof}
+
+In the Choi-state formulation with the same game operator and maximally mixed referee
+marginal, the attaining vector is feasible as well. Tracing out Charlie first removes
+all cross terms between the $z_i$, and every remaining referee marginal is $I/d$.
+This observation concerns this specific fixed-marginal formulation.
+
+For nonuniform keys let $s=2\omega(p)$. The rank-one eigenvalue equation gives the
+unique root $s>\max_i p_i$ of $\sum_i p_i/(s-p_i)=1$. In particular
+$\omega(p)\le(1+\max_i p_i)/2$. For two positive keys with probabilities
+$p,1-p$ the value is $(1+\sqrt{1-3p(1-p)})/2$.
+
+\section*{A sufficient condition in the unrestricted model}
+Set $d_{ij}=\|S^B_{ij}\|\|S^C_{ij}\|$ and $d_{ii}=0$. Each $d_{ij}\in[0,1]$.
+The same block comparison bounds the value, for any fixed strategy, by the
+largest eigenvalue of the real matrix with diagonal $p_i$ and off-diagonal
+$\sqrt{p_ip_j}\sqrt{1+d_{ij}}/2$. This bound retains information about the measurements.
+For uniform keys it implies
+\[
+ \omega\le\frac12+\frac1{2K}
+       +\frac1{2K}\max_i\sum_{j\ne i}(\sqrt{1+d_{ij}}-1).
+\]
+Consequently the original conjectured upper bound $1/2+1/(2\sqrt K)$ holds
+for these measurements whenever the maximum sum is at most $\sqrt K-1$.
+For example, it suffices that at each key at most $(\sqrt K-1)/(\sqrt2-1)$
+other keys have both receiver anticommutators nonzero. For general $K$ the
+constant-output strategy has $d_{ij}=1$ for every pair, so the scalar comparison
+can overestimate its true value.
+
+There is a separate covering criterion. Form a graph on the keys with an edge if
+at least one receiver anticommutes on that pair. On every nonempty clique $T$,
+Theorem~\ref{sharp} gives $\sum_{i\in T} P_i\preceq(|T|+1)I/2$.
+If the keys partition into $m$ such cliques then $\omega\le1/2+m/(2K)$ under
+uniform sampling. More generally let nonnegative clique weights $w_T$ cover
+each vertex with total weight at least one. Excess coverage can be removed without
+increasing $\sum_T w_T$ by transferring a fraction of a clique's weight from $T$
+to $T\setminus\{i\}$ for an overcovered vertex $i$, discarding empty cliques.
+After processing all vertices the coverage is exactly one. Summing the clique
+inequalities gives $\omega\le1/2+\sum_Tw_T/(2K)$. In particular, fractional clique
+cover number at most $\sqrt K$ suffices, independently of receiver dimension.
+
+The original unrestricted proposal allows measurements without either graph condition. Pairwise overlap norms alone lose the relative phases between
+three or more winning subspaces. For deterministic $B_i=C_i=I$, the comparison
+has off-diagonal overlap $1/\sqrt2$, while the true uniform value follows directly
+from $(\sum_i\Gamma_i)^2=KI$. This identifies a gap in extending the scalar estimate.
+
+\section*{Keys with central receiver observables}
+The conjectured uniform bound also holds under the following mixed condition.
+For each key in a set of $m$ keys, one party's observable is central in that
+party's measurement algebra. On the other $n=K-m$ keys, for each distinct pair
+at least one receiver anticommutes. There is no dimension restriction.
+
+Let $M$ be the set of designated keys. Decompose into common eigenspaces
+of the designated central observables. All game terms preserve these subspaces.
+On a fixed sector write $s_i$ for the central sign and $C$ for the other receiver's
+observable at key $i\in M$. Replacing $C$ by $s_i I$ adds
+$(I+s_i\Gamma_i)(I-s_i C)\succeq0$ to $4P_i-I$.
+The modified $4P_i-I$ terms sum to $mI+2\sqrt m\,G$, where
+$2\sqrt m\,G=2\sum_{i\in M}s_i\Gamma_i$.
+When $m=0$ take the field to be zero. For the other keys put
+\[
+ X=\sum_i\Gamma_i(B_i+C_i),\qquad Y=\sum_i\Gamma_i(B_i-C_i),
+ \qquad D=\sum_i(I-B_iC_i).
+\]
+It suffices to bound $L=2\sqrt m G+X$ by $2\sqrt K I+D$.
+There is nothing to prove when $n=0$ by the Clifford norm identity.
+Otherwise Theorem~\ref{sharp} gives $X\preceq2I+D$, so
+$L\preceq(2\sqrt m+2)I+D$. This proves the claim for
+$n\ge 1+2\sqrt m$.
+
+For the other regime the external field anticommutes with $X$.
+Expansion using cross-party commutation gives $X^2-Y^2=4nI-4D$.
+The sum-of-squares Cauchy inequality for $Y$ gives
+$Y^2\preceq n\sum_i(\Gamma_i(B_i-C_i))^2=2nD$.
+Therefore $L^2\preceq4KI+\max(2n-4,0)D$. Operator monotonicity of
+the square root followed by its scalar tangent bound yields
+\[
+ L\preceq2\sqrt K I+\frac{\max(2n-4,0)}{4\sqrt K}D.
+\]
+If $0<n<1+2\sqrt m$, then $n-2<2\sqrt K$, and this proves the
+remaining case. The square estimate applies to unrestricted active keys
+as well whenever $n\le2+2\sqrt K$. The first regime is what permits the
+two hypotheses to be combined for every split.
+
+\paragraph{Related results.} For the operator overlap approach to monogamy games, see Tomamichel et al.~\cite{tfkw} and Beigi and Tomamichel~\cite{bt}.
+
+\begin{thebibliography}{9}
+\bibitem{bt} S. Beigi and M. Tomamichel, \emph{Norm Bounds on Sums of Positive
+Operators with Applications to Monogamy Games and Quantum Key Distribution},
+\url{https://arxiv.org/html/2611.05943v1}. Their Theorem 1 gives a related
+weighted operator-average bound using matrix approximation.
+\bibitem{bdf} P. Botteron, S. Designolle, O. Fawzi, \emph{Pauli Encodings \& Unclonable Encryption},
+2026, \url{https://arxiv.org/html/2607.28602v2}.
+\bibitem{tfkw} M. Tomamichel, S. Fehr, J. Kaniewski, S. Wehner, \emph{A monogamy-of-entanglement
+game with applications to device-independent quantum cryptography}, 2013,
+\url{https://arxiv.org/abs/1210.4359}. Projection overlaps in monogamy games are established methodology.
+\end{thebibliography}
+\end{document}

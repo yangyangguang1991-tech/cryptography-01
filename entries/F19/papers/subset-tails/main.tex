@@ -1,0 +1,118 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Subset bounds and upper tails for two parallel tests},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{subset-tails-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 157}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\title{Subset bounds and upper tails for two parallel tests}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We derive a bound on an upper tail from probabilities of joint success on subsets. We apply it separately to anticommuting referee questions and to independent finite-field challenges, making the probabilistic hypothesis explicit in each case.
+\end{abstract}
+
+\section*{Relation to prior work}
+For the monogamy game, the all-correct estimate is an application of Theorem 4 of Tomamichel et al. The subset method follows Escolà-Farràs and Speelman. The concentration implication is the Panconesi--Srinivasan bound in the form given by Impagliazzo and Kabanets, Theorem 1.1. For the second test we use the character method for generalized XOR games of Ramanathan, Augusiak and Murta~\cite{prior1,prior2,prior3,prior4,prior5,prior6,prior7}. Beigi and Tomamichel also establish a sharp threshold for parallel BB84 monogamy. This special case is prior work~\cite{extlit1}.
+
+\section{The probabilistic step}
+Write $X_i$ for win indicators and $N=\sum_{i=1}^n X_i$. Fix $0<v<1$. If every prescribed set $U$ has $\Pr(X_i=1,\ i\in U)\le v^{|U|}$, then for $v<q\le1$,
+\[
+ \Pr(N\ge nq)\le e^{-nD(q\Vert v)},\qquad
+ D(q\Vert v)=q\log(q/v)+(1-q)\log((1-q)/(1-v)).
+\]
+Indeed expand $\prod_i(1+(e^t-1)X_i)$ for $t>0$. Every coefficient is positive, so its expectation is at most $(1-v+ve^t)^n$. Markov's inequality and $e^t=q(1-v)/(v(1-q))$ prove the formula. Let $t$ tend to infinity for $q=1$. The argument requires no independence of wins.
+
+\section{Anticommuting questions}
+Each referee register has $K\ge2$ pairwise anticommuting Hermitian involutions. Questions are independent and uniform, revealed to both separated receivers who may measure jointly across their own copies. They win a position when both answers equal the referee sign there. The initial joint state is arbitrary and independent of the questions.
+
+Condition on all questions outside $U$, of size $s$. Sum over the unused outputs. For every remaining question word $x$ write $P^x_a$ for the product referee projections on $U$, and $B^x_a,C^x_a$ for the receivers' marginal measurements. One may dilate each family to projections on a common enlargement by adjoining a fixed pure register and extending the isometry $\psi\mapsto\sum_a\sqrt{B^x_a}\psi\otimes\ket a$ to a unitary for each $x$, and likewise for Charlie. Define
+$W_x=\sum_aP^x_a\otimes B^x_a\otimes C^x_a$.
+It is a projection dominated both by the matching test on Bob alone and by that on Charlie alone. Thus $\|W_xW_y\|$ is at most the norm of the product of Bob's test at $x$ and Charlie's at $y$. The latter product is block diagonal in $B^x_a\otimes C^y_b$, with blocks $P^x_aP^y_b$. For distinct questions at a coordinate, anticommutation gives $PQP=P/2$ for either sign choice. Equal questions contribute norm at most one. Therefore $\|W_xW_y\|\le 2^{-\operatorname{dist}(x,y)/2}$.
+
+The row operator with blocks $W_x$ has squared norm both $\|\sum W_x\|$ and $\|[W_xW_y]_{xy}\|$. The latter is bounded by the largest row sum of the symmetric scalar norm bounds, by applying the triangle inequality to block vectors and $2ab\le a^2+b^2$. That sum is $(1+(K-1)/\sqrt2)^s$. Division by $K^s$ and averaging over the unused questions proves the subset bound with $v=(1+(K-1)/\sqrt2)/K$. This is an application of the subset method credited in the entry bibliography.
+
+\section{Independent challenges over eight elements}
+One receiver sees independent uniform $x_i\in\F_8$, the other sees independent fair $b_i\in\{0,1\}$. The two entire question strings are independent of one another and of the initial state. Their separated, possibly entangled, measurements output field words $c,p$. Winning requires $c_i+p_i=b_ix_i$. For a prescribed $U$ use the identity
+$\ind_{y=0}=8^{-1}\sum_\chi\chi(y)$
+over the eight additive sign characters, obtained by pairing terms with a character negative on any nonzero $y$. In a product term with $t$ nontrivial characters, the question factor is $(-1)^{u\cdot b}$ with independent fair bits $u_i$ defined by $\chi_i(x_i)=(-1)^{u_i}$. All other local inputs can be averaged conditionally and independently. The product of the output characters on each side is a sign. For each input its expected measurement operator is a Hermitian contraction. Apply the two local contractions separately to a purification of the shared state and average over the unused inputs. The term has the form
+\[
+ 2^{-2t}\sum_{u,b}(-1)^{u\cdot b}\langle f_u,g_b\rangle,\qquad
+ \|f_u\|,\|g_b\|\le1.
+\]
+Writing $h_u=2^{-t}\sum_b(-1)^{u\cdot b}g_b$ gives $\sum_u\|h_u\|^2=2^{-t}\sum_b\|g_b\|^2\le1$. Cauchy--Schwarz bounds the term by $2^{-t/2}$. There are $\binom st7^t$ such terms for $s=|U|$. Division by $8^s$ gives the subset bound with $v=(1+7/\sqrt2)/8$, completing the proof.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. \emph{Towards Unconditional Uncloneable Encryption}. \href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}. \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=12}{p. 12}.
+\bibitem{prior2} Marco Tomamichel, Serge Fehr, J\k{e}drzej Kaniewski, Stephanie Wehner. \emph{A Monogamy-of-Entanglement Game with Applications to Device-Independent Quantum Cryptography}. \href{https://arxiv.org/abs/1210.4359}{arXiv:1210.4359, Theorem 4}.
+\bibitem{prior3} Llorenç Escolà-Farràs, Florian Speelman. \emph{Sharp error tolerance of the monogamy-of-entanglement game}. \href{https://arxiv.org/abs/2611.09504}{arXiv:2611.09504v2 (2026), Lemma 1, Theorem 3 and Theorem 5 (p.~5)}.
+\bibitem{prior4} Alessandro Panconesi, Aravind Srinivasan. \emph{Randomized Distributed Edge Coloring via an Extension of the Chernoff--Hoeffding Bounds}. \href{https://doi.org/10.1137/S0097539793250767}{SIAM Journal on Computing 26 (1997)}.
+\bibitem{prior5} Russell Impagliazzo, Valentine Kabanets. \emph{Constructive Proofs of Concentration Bounds}. \href{https://eccc.weizmann.ac.il/report/2010/072/}{ECCC TR10-072 (2010), Theorem 1.1}.
+\bibitem{prior6} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}.
+\bibitem{prior7} Ravishankar Ramanathan, Remigiusz Augusiak, Gláucia Murta. \emph{Generalized XOR games with $d$ outcomes and the task of non-local computation}. \href{https://arxiv.org/abs/1502.02974v2}{arXiv:1502.02974v2 (2016)}.
+\bibitem{extlit1} Salman Beigi, Marco Tomamichel. \emph{Norm Bounds on Sums of Positive Operators with Applications to Monogamy Games and Quantum Key Distribution}. \href{https://arxiv.org/abs/2611.05943v1}{arXiv:2611.05943v1 (2026)}.
+\end{thebibliography}
+\end{document}

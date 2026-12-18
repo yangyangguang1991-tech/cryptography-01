@@ -1,0 +1,81 @@
+{
+  "id": "H02",
+  "title": "Exact asymptotics and computable constants for hidden chains",
+  "topic": "Hidden ports and finite verification games",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "leading-constants",
+    "sequential-experiments",
+    "hidden-chains"
+  ],
+  "check_suites": [
+    "asymptotic"
+  ],
+  "commands": [
+    {
+      "suite": "asymptotic",
+      "argv": [
+        "verify-program.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/asymptotic/verify-program.py.txt"
+    },
+    {
+      "suite": "asymptotic",
+      "argv": [
+        "tail-chains.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/asymptotic/tail-chains.py.txt"
+    },
+    {
+      "suite": "asymptotic",
+      "argv": [
+        "verify-infinite-faces.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/asymptotic/verify-infinite-faces.py.txt"
+    },
+    {
+      "suite": "asymptotic",
+      "argv": [
+        "regularized.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/asymptotic/regularized.py.txt"
+    },
+    {
+      "suite": "asymptotic",
+      "argv": [
+        "coefficient-game.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/asymptotic/coefficient-game.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. Verification of Statistical Properties: Redefining the Possible. arXiv:2611.26951v1 (2026)",
+      "url": "https://arxiv.org/abs/2611.26951v1"
+    },
+    {
+      "title": "arXiv 2611.26951v1, page 22",
+      "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+    }
+  ],
+  "scope": "The rational-coefficient and finite-computability conclusions concern rational backgrounds in this model. A finite description at each fixed prior does not give one finite payoff matrix valid simultaneously for all priors. C061 covers 236 of the 368 specified three-port games. A separate calculation here covers all 368, including the other 132. No classification over all background parameters follows.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-H02",
+  "collection_id": "CRY-01",
+  "statement": "For a fixed finite nonempty family of nonempty forced-one sets and fixed independent background probabilities $0<q_i<1$, the hidden-chain survival optimum has the asymptotic form $C v^D\\rho^v(1+o(1))$. The base is $\\rho=\\max_S\\min_{i\\in S}q_i$. Among 368 specified three-port games, mixtures of stationary policies attain the optimum leading coefficient in 367. In the exceptional game a change on the final query suffices.",
+  "relation_to_prior_work": "The verification setting motivates the model. We study the asymptotic constants for a fixed family and specify when rationality of the input data is required.",
+  "additional_check": "S025",
+  "additional_checks": [
+    "S025"
+  ]
+}

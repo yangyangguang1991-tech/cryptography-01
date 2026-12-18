@@ -1,0 +1,108 @@
+{
+  "identifier": "CRY-01-K17",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C094",
+      "argv": [
+        "check.py"
+      ],
+      "suite": "growth",
+      "extended": false,
+      "output": "repro/receipts/growth/check.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:54:54Z",
+      "end": "2026-12-18T20:55:06Z",
+      "code": 0,
+      "seconds": 11.516,
+      "program_sha256": "a8170e85198782f9553b2926c3aa0995dce7ff5bcb290e7a059f4196a9e90659",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "946023d20e8836c0070de36577b66009dc143ebb3cecc5b2380dab8767b4c4b8",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/growth/check.py.txt",
+      "replay_sha256": "f894569782dd6984468a416b93092914be9cf691f14e01dc4a6505be03cd06c2",
+      "published_log_sha256": "f894569782dd6984468a416b93092914be9cf691f14e01dc4a6505be03cd06c2"
+    },
+    {
+      "id": "C095",
+      "argv": [
+        "check.py"
+      ],
+      "suite": "barrier",
+      "extended": false,
+      "output": "repro/receipts/barrier/check.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:58:40Z",
+      "end": "2026-12-18T20:58:47Z",
+      "code": 0,
+      "seconds": 6.36,
+      "program_sha256": "1906b2e4698bcf31e5174c8d9c0c799625e7d645826ef71f7d7933b5b480f2c5",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "a5584c543837c9ef5d92ff9f806ea6e92280c8a0377aab230be309227d857e90",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/barrier/check.py.txt",
+      "replay_sha256": "70f5f465aa482c68c7fc316c2db03aad0469d33bdbbb35fa69055d847b6d253a",
+      "published_log_sha256": "70f5f465aa482c68c7fc316c2db03aad0469d33bdbbb35fa69055d847b6d253a"
+    },
+    {
+      "id": "C096",
+      "argv": [
+        "degeneration.cjs"
+      ],
+      "suite": "manuscript-tests",
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/degeneration.cjs.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:58:20Z",
+      "end": "2026-12-18T20:58:25Z",
+      "code": 0,
+      "seconds": 4.625,
+      "program_sha256": "18353bcf3fd986f1b04adb0a043aa9098e7fe48dd1539002addb274314974e1f",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "bcc130a9ae3a0cef1f651ceb73cc8d6966c3a4ffdf92cfd7126269ee161b0052",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/manuscript-tests/degeneration.cjs.txt",
+      "replay_sha256": "bcc130a9ae3a0cef1f651ceb73cc8d6966c3a4ffdf92cfd7126269ee161b0052",
+      "published_log_sha256": "bcc130a9ae3a0cef1f651ceb73cc8d6966c3a4ffdf92cfd7126269ee161b0052"
+    },
+    {
+      "id": "C097",
+      "argv": [
+        "smooth-witnesses.cjs"
+      ],
+      "suite": "manuscript-tests",
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/smooth-witnesses.cjs.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:57:59Z",
+      "end": "2026-12-18T20:58:07Z",
+      "code": 0,
+      "seconds": 7.64,
+      "program_sha256": "c7cf2a7e86b265f119216129739b7a125fbf2070aca93f928202aff80edb51c6",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "7f1790a794d9aa904092105c45c14a8497ab1aeaf9ccdcd54face6b8a242126d",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/manuscript-tests/smooth-witnesses.cjs.txt",
+      "replay_sha256": "7f1790a794d9aa904092105c45c14a8497ab1aeaf9ccdcd54face6b8a242126d",
+      "published_log_sha256": "7f1790a794d9aa904092105c45c14a8497ab1aeaf9ccdcd54face6b8a242126d"
+    }
+  ],
+  "supplementary": []
+}

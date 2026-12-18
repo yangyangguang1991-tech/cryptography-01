@@ -1,0 +1,2 @@
+Input length, ancillary dimension and attained distance numerator/denominator: 2 8 3 10
+Input length, ancillary dimension and attained distance numerator/denominator: 3 128 7 34

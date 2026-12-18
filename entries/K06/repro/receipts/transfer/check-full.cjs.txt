@@ -1,0 +1,1 @@
+{"verified":true,"source":{"split":35376,"pool":30160,"authorExample":{"D":14,"branch":"split","rows0":[[28,168],[28,168],[56,336],[0,0]],"rows1":[[28,210],[28,210],[0,0],[56,420]]},"scale":15,"verified":true},"matrices":{"linear":8,"signed":225,"uniform":225,"unequal":225,"degenerate":135},"abort":{"convex":28257,"same":4756,"split":17612}}

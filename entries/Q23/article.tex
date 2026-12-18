@@ -1,0 +1,86 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Local changes, transfer between subgames and disagreement bounds},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{Q23-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-Q23}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Local changes, transfer between subgames\\ and disagreement bounds}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+The collection of local tests gives restrictions from subgames, single-key readout changes, simultaneous changes and receiver disagreement. A separate odd-copy parity representation preserves the score when the copies share a key and the sign string is uniform conditional on its product.
+\end{abstract}
+
+\section{Mathematical setting}
+For the base game let $\Gamma_1,\ldots,\Gamma_K$ be pairwise anticommuting Hermitian involutions on a $d$-dimensional space. They are traceless by conjugation when $K\ge2$. For a one-key encoding we require $\operatorname{Tr}\Gamma_1=0$. A uniform sign $b$ is encoded as $(I+b\Gamma_i)/d$. Before the key $i$ is disclosed, a channel distributes two registers. After learning it, both noncommunicating receivers must output $b$. With uniform keys the reference probability is $p_K=(1+1/\sqrt K)/2$. With prior $\pi$ it is $(1+\|\pi\|_2)/2$. A relaxation can give an upper bound without giving a realizable strategy.
+
+\section{Argument}
+Holding other inputs fixed gives a best-response condition for each key. Simultaneously altering two effects introduces a mixed term that the two separate variations cannot detect. A valid global exclusion must also control those terms. The transfer argument tracks compatible weighted subgame data. In a tensor product of an odd number of anticommuting copies the exchange sign is negative, which permits the parity transport. The rational calculation in \path{proofs/endpoint.py} checks the retained square and both endpoint signs for the transfer at $4096$ keys.
+
+\section{Scope and limitations}
+These necessary conditions do not characterize global optimality. The parity sign is positive at even length. Numerical failure to improve a local strategy supplies no proof. Independent keys or a nonuniform law within a parity class require a separate argument.
+
+\section{Relation to prior work}
+The reference game is due to Botteron et al. Local perturbations and transfer between key sets supply necessary conditions and bounds for specified subproblems~\cite{prior1}. 
+
+Use Botteron~\cite{bot2026}, Theorem~4.1, with $s=76$ and $U=(76+\sqrt{76})/2$ in the subset inequality of the accompanying paper. This gives
+\[
+ \omega_K\le c+(1-c)/K,\qquad c=\frac12+\frac1{2(\sqrt{76}+1)},\qquad K\ge76.
+\]
+At $K=110$ the right side is strictly below $5/9$ by $\sqrt{76}>8.717$, and it decreases thereafter. His Theorem~5.2 also gives $\lim_K\omega_K<0.5437938734$. The independent $65536$-key computation in the accompanying paper illustrates the strength and limitations of the truncated moment method.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2,cry3,cry4}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Subgame bounds, local changes and odd parity}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q23/papers/local-variations/main.pdf}{CRY-01-Q23}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{Finite-key transfer and moment obstructions in anticommuting monogamy games}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q23/papers/transfer-moments/main.pdf}{CRY-01-Q23}, \emph{Cryptography, Volume I}.
+\bibitem{cry3} Yang-Guang Yang. \emph{A Sharp Clifford Overlap Tradeoff and Bounds with One Bounded Quantum Memory}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q23/papers/overlap/main.pdf}{CRY-01-Q23}, \emph{Cryptography, Volume I}.
+\bibitem{cry4} Yang-Guang Yang. \emph{An exact parity representation of the Pauli guessing game and a constant gap for bounded-degree Majorana products}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q23/papers/parity-representation/main.pdf}{CRY-01-Q23}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. \emph{Towards Unconditional Uncloneable Encryption}. \href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}. \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=12}{p. 12}.
+\bibitem{bot2026} Pierre Botteron. \emph{The Anticommuting Candidate for Unclonable Encryption Is Insecure}. \href{https://arxiv.org/abs/2612.27196v1}{arXiv:2612.27196v1 (2026)}.
+\end{thebibliography}
+\end{document}

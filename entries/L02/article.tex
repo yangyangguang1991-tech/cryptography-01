@@ -1,0 +1,75 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Optimal certificates and robustness for binary simultaneous guessing},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{L02-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-L02}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Optimal certificates and robustness\\ for binary simultaneous guessing}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+For finite classical questions and one common binary label, an optimal simultaneous guessing strategy and a matching upper certificate can be obtained by a weighted bipartite cut.
+\end{abstract}
+
+\section{Argument}
+Make one vertex for every positive-mass labelled question tuple. Join opposite labels when some player sees the same question in both. A deterministic strategy wins only on an independent set. Conversely any independent set gives consistent local labels on all questions it uses. Extend them arbitrarily elsewhere. Thus maximize its mass. Connect a source to label-zero vertices and label-one vertices to a sink with the respective masses. Give conflict arcs capacity greater than total mass. Minimum cut gives a minimum-weight vertex cover, so success is total mass minus cut value. Rational data permit rational flow and cut witnesses. Threshold coupling also upper bounds nonsignalling play.
+
+\section{Scope and limitations}
+The local marginal perturbation problem uses its own linear constraints, with averaging over orbits of the joint linear-program variables when the constraints and prior are invariant. Separately merging the local alphabets need not preserve the value. General multi-label conflict graphs need not be bipartite.
+
+\section{Relation to prior work}
+We use the discrimination model of Majenz et al. and the binary-target setting of Escolà-Farràs et al. The conflict graph is bipartite. The computation applies the max-flow min-cut theorem of Ford and Fulkerson~\cite{prior1,prior2,prior3}.
+
+\paragraph{Supporting manuscript.} See~\cite{cry1} for details and the scope of the argument.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Binary local simultaneous state discrimination for any number of players}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/L02/papers/binary-guesses/main.pdf}{CRY-01-L02}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Llorenç Escolà-Farràs, Jaròn Has, Maris Ozols, Christian Schaffner, Mehrdad Tahmasbi. \emph{Parallel repetition of local simultaneous state discrimination}. \href{https://arxiv.org/abs/2211.06456v2}{arXiv:2211.06456v2 (2025)}. \href{https://arxiv.org/pdf/2211.06456v2\#page=4}{p. 4}, \href{https://arxiv.org/pdf/2211.06456v2\#page=33}{Theorem C.6}.
+\bibitem{prior2} Christian Majenz, Maris Ozols, Christian Schaffner, Mehrdad Tahmasbi. \emph{Local simultaneous state discrimination}. \href{https://arxiv.org/abs/2111.01209}{Physical Review A 109 (2024), 052217. Preprint, Proposition 3.3}.
+\bibitem{prior3} L. R. Ford, Jr., D. R. Fulkerson. \emph{Maximal Flow Through a Network}. \href{https://doi.org/10.4153/CJM-1956-045-5}{Canadian Journal of Mathematics 8 (1956), 399--404}.
+\end{thebibliography}
+\end{document}

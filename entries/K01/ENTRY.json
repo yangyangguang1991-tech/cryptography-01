@@ -1,0 +1,110 @@
+{
+  "id": "K01",
+  "title": "KTV Conjecture 7.5 for the four-letter source",
+  "field": "Binarization, intrinsic information and processing channels",
+  "classification": "Candidate answer",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "For the four-letter XOR source ($q=2$), for every $x=8a\\ge\\sqrt2$ and every one-letter binary rule $b_j=\\Pr(B=0\\mid Y=j)$, a stochastic channel chosen by Eve can make $X$ and $B$ conditionally independent. Her action on shared labels is either identity or constant, so at least one of the four shared transitions is zero.",
+  "status": "Candidate answer to Khesin, Tung and Vedula, Conjecture 7.5. The grid contains 625 binary rules at each of four rational parameter pairs. The analytic construction covers the exact boundary and all real parameters in the stated range.",
+  "focus": "Each of four rational parameter pairs is tested on a five-point grid of 625 rules. At the exact boundary $x=\\sqrt2$ the interval for $t$ collapses to one point. The proof treats that boundary. When both differences vanish all tie fractions work.",
+  "start_page": 3,
+  "start_heading": "The sharp universal one-letter threshold against the full opposite letter",
+  "primary": "papers/one-letter/main.pdf",
+  "reading_copy": "K01.pdf",
+  "pages": 15,
+  "papers": [
+    {
+      "path": "papers/one-letter/main.pdf",
+      "title": "The sharp universal one-letter threshold against the full opposite letter",
+      "start": 3,
+      "end": 6,
+      "document": "one-letter"
+    },
+    {
+      "path": "papers/filtering/main.pdf",
+      "title": "Binary filtering of the Renner–Wolf source and conditional independence",
+      "start": 7,
+      "end": 15,
+      "document": "filtering"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/one-letter/main.tex",
+    "papers/filtering/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/2308.09031v2#page=16",
+    "https://arxiv.org/pdf/2308.09031v2#page=19",
+    "https://arxiv.org/abs/2308.09031v2",
+    "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+  ],
+  "associated_identifiers": [
+    "K02",
+    "K03",
+    "K04",
+    "K06",
+    "K11"
+  ],
+  "source_sha256": "0071bb2961c402c7ea6fd6a0685d5e58c50fa549e2e42bc0ae51b311daa5d291",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-K01",
+  "scope": "Candidate answer to Khesin, Tung and Vedula, Conjecture 7.5. The grid contains 625 binary rules at each of four rational parameter pairs. The analytic construction covers the exact boundary and all real parameters in the stated range.",
+  "article_pages": 2,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "Renner and Wolf introduced the four-letter candidate. Khesin, Tung and Vedula formulate Conjecture 7.5. This proposed resolution addresses the one-letter question. Uniformity over all blocklengths in their Conjecture 7.1 requires a further argument.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K01/papers/filtering/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K01/papers/one-letter/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "K01.pdf",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/filtering/main.pdf",
+    "papers/filtering/main.tex",
+    "papers/one-letter/main.pdf",
+    "papers/one-letter/main.tex",
+    "proofs/edge_cases.json",
+    "proofs/edge_cases.py",
+    "reader.html",
+    "record.json",
+    "repro/manuscript-tests/one-letter.cjs",
+    "repro/receipts/manuscript-tests/one-letter.cjs.txt",
+    "repro/receipts/transfer/check-full.cjs.txt",
+    "repro/receipts/transfer/check-ktv.py.txt",
+    "repro/transfer/check-full.cjs",
+    "repro/transfer/check-ktv.py",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "At $x=\\sqrt2$ the interval for the parameter $t$ collapses. Individual cells may retain unused capacity. The channel depends on the chosen rule and the argument uses the one-letter reading of Conjecture 7.5.",
+  "checks": "CHECKS.json",
+  "read_sha256": "a3ec6e80a6f5c5882f75a9330da973180cf4d49da59fc569ba14ed3cc3a42bc6",
+  "article_source_sha256": "5019b6927b04eff149f8bd05638ea70be082f131949a508540fdcde35d294fb4",
+  "article_pdf_sha256": "533a6fa09312cf7cba354e025665941ddbb840b666fa689f365dedc08fa02f9d",
+  "build_report": "BUILD-REPORT.json"
+}

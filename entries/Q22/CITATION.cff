@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite CRY-01-Q22 in Cryptography, Volume I. Cite the underlying papers separately."
+type: dataset
+title: "CRY-01-Q22 — Commuting limits, tail algebras and degree-six constraints"
+version: "1.0.0"
+authors:
+  - family-names: "Yang"
+    given-names: "Yang-Guang"
+    orcid: "https://orcid.org/0000-0001-9236-7544"
+license:
+  - CC-BY-4.0
+  - MIT
+abstract: "A four-moment test excludes the target from 523 keys. The flagged prior estimate separately requires the prescribed ciphertext conditional on the flag, key and sign."
+url: "https://github.com/yangyangguang1991-tech/cryptography-01/tree/main/entries/Q22"

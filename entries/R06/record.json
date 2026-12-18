@@ -1,0 +1,108 @@
+{
+  "id": "R06",
+  "title": "Further exclusions using codewords, weights and small supports",
+  "topic": "Secret-key rates, source models and quantum side information",
+  "category": "Limitation",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "six-word-forms",
+    "word-filters",
+    "positive-rectangles"
+  ],
+  "check_suites": [
+    "packing",
+    "six",
+    "tangent",
+    "books",
+    "five",
+    "affine"
+  ],
+  "commands": [
+    {
+      "suite": "packing",
+      "argv": [
+        "verify-word-packing.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/packing/verify-word-packing.py.txt"
+    },
+    {
+      "suite": "packing",
+      "argv": [
+        "verify-single-filter.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/packing/verify-single-filter.py.txt"
+    },
+    {
+      "suite": "tangent",
+      "argv": [
+        "tangent-checks.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/tangent/tangent-checks.py.txt"
+    },
+    {
+      "suite": "books",
+      "argv": [
+        "verify-books.py"
+      ],
+      "extended": true,
+      "output": "repro/receipts/books/verify-books.py.txt"
+    },
+    {
+      "suite": "five",
+      "argv": [
+        "verify-five.py"
+      ],
+      "extended": true,
+      "output": "repro/receipts/five/verify-five.py.txt"
+    },
+    {
+      "suite": "affine",
+      "argv": [
+        "verify-affine.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/affine/verify-affine.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Jef Pauwels, Nicolas Gisin, Renato Renner. Bipartite Bound Information Exists. arXiv:2607.25838v2 (2026)",
+      "url": "https://arxiv.org/abs/2607.25838v2"
+    },
+    {
+      "title": "Amin Gohari, Onur Günlü, Gerhard Kramer. Coding for Positive Rate in the Source Model Key Agreement Problem. arXiv:1709.05174v7 (2020)",
+      "url": "https://arxiv.org/abs/1709.05174v7"
+    },
+    {
+      "title": "Renato Renner, Stefan Wolf. New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction. EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+      "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    },
+    {
+      "title": "arXiv 2607.25838v2, page 14",
+      "url": "https://arxiv.org/pdf/2607.25838v2#page=14"
+    },
+    {
+      "title": "arXiv 1709.05174, page 9",
+      "url": "https://arxiv.org/pdf/1709.05174#page=9"
+    }
+  ],
+  "scope": "The enumeration excludes positive quadratic directions at the tested rectangles with equal weights on a common set of six words. Nonpositive curvature there leaves finite-amplitude overlapping witnesses undecided. Unequal weights, different supports and unbounded codebooks remain outside that enumeration. No unrestricted zero-rate inference follows.",
+  "dependencies": [
+    "NumPy"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-R06",
+  "collection_id": "CRY-01",
+  "statement": "For the four-letter source and a one-copy binary filter with disjoint deterministic lists on one side and arbitrary nonnegative weights on the other, the critical cross weight is $x=\\sqrt2$. Additional restricted tests concern small codebooks, three-copy linear cosets and identical equally weighted six-word sets on both sides at lengths two and three.",
+  "relation_to_prior_work": "Renner and Wolf introduced the four-letter example. The rectangular criterion of Gohari, Günlü and Kramer motivates the filter tests. The one-copy threshold and the finite exclusions have separate hypotheses on weights, lengths and supports. Pauwels, Gisin and Renner, Appendix H, already obtain positive rate below the critical parameter.",
+  "additional_checks": [
+    "S014"
+  ],
+  "additional_check": "S014"
+}

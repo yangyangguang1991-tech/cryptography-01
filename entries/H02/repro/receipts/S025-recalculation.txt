@@ -1,0 +1,1 @@
+{"changed_priors": 8, "exceptional_values": ["704/501", "352/255", "352/255"], "first_test_covers": 236, "games": 368, "matched_by_stationary_mixtures": 367, "newly_checked": 132, "table_sha256": "24ce5e85be25a016c368fb209de0ff8f199e374a191a6f4f3498a3aeecd30037", "verified": true}

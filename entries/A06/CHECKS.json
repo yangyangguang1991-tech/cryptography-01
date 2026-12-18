@@ -1,0 +1,41 @@
+{
+  "identifier": "CRY-01-A06",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C012",
+      "argv": [
+        "verify-majority-edits.py"
+      ],
+      "suite": "edits",
+      "extended": false,
+      "output": "repro/receipts/edits/verify-majority-edits.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:14Z",
+      "end": "2026-12-18T20:59:17Z",
+      "code": 0,
+      "seconds": 2.938,
+      "program_sha256": "22bcb5aa5eeb03b491c5567441c5b9e809f7a387775430f47cb807fb1f00795b",
+      "generated": [
+        "majority-edit-checks.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "44b69c0d4f847c02fdcc72284d8d57f41b91c8c810b07e2af62b80607552e5c7",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/edits/verify-majority-edits.py.txt",
+      "replay_sha256": "6cf00691fb12aa5339a0c9471a9c9f1ae5b29367ae74e976e29b3910039969b6",
+      "published_log_sha256": "6cf00691fb12aa5339a0c9471a9c9f1ae5b29367ae74e976e29b3910039969b6"
+    }
+  ],
+  "supplementary": []
+}

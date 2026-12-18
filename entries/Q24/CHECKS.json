@@ -1,0 +1,129 @@
+{
+  "identifier": "CRY-01-Q24",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C197",
+      "argv": [
+        "check.py"
+      ],
+      "suite": "control",
+      "extended": false,
+      "output": "repro/receipts/control/check.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:58:49Z",
+      "end": "2026-12-18T20:58:53Z",
+      "code": 0,
+      "seconds": 3.813,
+      "program_sha256": "7f6dfe0bc897f7f523641fc8a7ba357a0994dfaf4be710f9abe9a6d7541640de",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "e22ea13a312ad88cc2ce06eef120809759dc74ee81e95c7b3fef921195744c8c",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/control/check.py.txt",
+      "replay_sha256": "86eebe5dde212c9b318975c76398b077712092055667b040c3ef42f55e35fd06",
+      "published_log_sha256": "86eebe5dde212c9b318975c76398b077712092055667b040c3ef42f55e35fd06"
+    },
+    {
+      "id": "C198",
+      "argv": [
+        "fixed.py"
+      ],
+      "suite": "control",
+      "extended": false,
+      "output": "repro/receipts/control/fixed.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:54:05Z",
+      "end": "2026-12-18T20:54:25Z",
+      "code": 0,
+      "seconds": 19.906,
+      "program_sha256": "4e0bc71d71b20e7a7212025c7f866ab96ac61948c1518e49bfbc429e8a7d562b",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "898008103a6a72418f912b0f470e42fe1f57d1c871466e7c226b492d10b6ddee",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/control/fixed.py.txt",
+      "replay_sha256": "1d488633222ad03b4261df67967d434482fb9f2de9c1aae30e16945099485b51",
+      "published_log_sha256": "1d488633222ad03b4261df67967d434482fb9f2de9c1aae30e16945099485b51"
+    },
+    {
+      "id": "C199",
+      "argv": [
+        "independent.cjs"
+      ],
+      "suite": "control",
+      "extended": false,
+      "output": "repro/receipts/control/independent.cjs.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T21:00:26Z",
+      "end": "2026-12-18T21:00:26Z",
+      "code": 0,
+      "seconds": 0.828,
+      "program_sha256": "6b14296dff124dd1692abdb739833b973374a843c224cdda2016e18fea8dc359",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "59b3d6004d79fcabb6d1187e103dabfee49656816572b63519e22ad923100679",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/control/independent.cjs.txt",
+      "replay_sha256": "59b3d6004d79fcabb6d1187e103dabfee49656816572b63519e22ad923100679",
+      "published_log_sha256": "59b3d6004d79fcabb6d1187e103dabfee49656816572b63519e22ad923100679"
+    },
+    {
+      "id": "C200",
+      "argv": [
+        "check.py"
+      ],
+      "suite": "bell",
+      "extended": false,
+      "output": "repro/receipts/bell/check.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:54:41Z",
+      "end": "2026-12-18T20:54:52Z",
+      "code": 0,
+      "seconds": 11.297,
+      "program_sha256": "e239adf047095d49d2df98c7f0bb18dbca1a4ace8b8afdb863b5160b6b0e9e7f",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "89b312b9f0e3ced1389947d6828121bc2a95e03c87da5fb199f0eb7d1bd4f6e5",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/bell/check.py.txt",
+      "replay_sha256": "e44467359bea8f0585f82cbf0c7c477e3b73d1cfa35ed23b1b465303710ed3d3",
+      "published_log_sha256": "e44467359bea8f0585f82cbf0c7c477e3b73d1cfa35ed23b1b465303710ed3d3"
+    }
+  ],
+  "supplementary": [
+    {
+      "id": "Q24",
+      "check_id": "S017",
+      "command": "proofs/projections.py",
+      "source": "9ae6048dc940d17e2b76eeba5a1527cfdd0946429cf6deb410a08bbe93386398",
+      "passed": true,
+      "code": 0,
+      "start": "2026-12-18T20:12:37Z",
+      "end": "2026-12-18T20:12:39Z",
+      "output": "proofs/projections.log",
+      "log_sha256": "98c46f42b3cb2feb6d7e7b1ae72f441bc2747ed8a611458044cd724d6c3b7584",
+      "replay_output": "proofs/projections.log",
+      "replay_sha256": "98c46f42b3cb2feb6d7e7b1ae72f441bc2747ed8a611458044cd724d6c3b7584",
+      "checks": [
+        "two rank-four minors",
+        "16 rational measurement probabilities",
+        "normalization",
+        "strict advantage"
+      ]
+    }
+  ]
+}

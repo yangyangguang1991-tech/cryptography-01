@@ -1,0 +1,92 @@
+{
+  "identifier": "CRY-01-A03",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C003",
+      "argv": [
+        "verify-wp-ternary.py"
+      ],
+      "suite": "sharing",
+      "extended": false,
+      "output": "repro/receipts/sharing/verify-wp-ternary.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:51:56Z",
+      "end": "2026-12-18T20:52:02Z",
+      "code": 0,
+      "seconds": 6.531,
+      "program_sha256": "6a485775c78753c1b4df974455d54ce8f076f44a684a8c5749448b37cb85ee51",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "78006d1e42b81639c9c92782507a153dad436c023fc28bf888b3f30b2d7ad033",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/sharing/verify-wp-ternary.py.txt",
+      "replay_sha256": "b0a4bd3770cb20045f0d8a40fa84bb58c5e0e23d1a73e6faa7dab192c6553082",
+      "published_log_sha256": "b0a4bd3770cb20045f0d8a40fa84bb58c5e0e23d1a73e6faa7dab192c6553082"
+    }
+  ],
+  "supplementary": [
+    {
+      "id": "A03",
+      "check_id": "S018",
+      "command": "repro/sharing/support_search.py",
+      "source": "121abd61e50402366f597f1b6718994ae466373fd7f683435b34bb1b87a58c17",
+      "passed": true,
+      "code": 0,
+      "start": "2026-12-18T20:12:05Z",
+      "end": "2026-12-18T20:12:37Z",
+      "output": "repro/receipts/sharing/support_search.py.txt",
+      "log_sha256": "94b6e29296d9a2c7ccc5a71f892ec2263be41890b46c53d0c38b0ec30eae6821",
+      "replay_output": "repro/receipts/sharing/support_search.py.txt",
+      "replay_sha256": "94b6e29296d9a2c7ccc5a71f892ec2263be41890b46c53d0c38b0ec30eae6821",
+      "negative_controls": [
+        {
+          "change": "empty root",
+          "result": "rejected",
+          "exception": "AssertionError: Unjustified leaf",
+          "mutated_input_sha256": "de268d43919fca9cd3a92b156d61346a7013f7cf7a6986a16b9d5202288366b3"
+        },
+        {
+          "change": "absent clause",
+          "result": "rejected",
+          "exception": "AssertionError: CNF differs from independently generated model",
+          "mutated_input_sha256": "79ba0758e6697b9cb7d32244754c75560ce4c8e74b96cff6e0d4bf1608c09565"
+        },
+        {
+          "change": "split on a fixed variable",
+          "result": "rejected",
+          "exception": "AssertionError: Split variable is already fixed",
+          "mutated_input_sha256": "13cd965b4b7a27d5a06b184d01948425bae3c8343d9f4f1ef0bd0f34c359d210"
+        },
+        {
+          "change": "missing child",
+          "result": "rejected",
+          "exception": "AssertionError: Unjustified leaf",
+          "mutated_input_sha256": "c902327a484adb01acf09b1956cb00adec6afcbdb9f0ae5cc7fd11704df5f80e"
+        },
+        {
+          "change": "missing support for the control example",
+          "result": "rejected",
+          "exception": "AssertionError",
+          "mutated_input_sha256": "5e16236cf083ab91ed41c1d0225b80b059136962e3c583ff0d3f28647ef69709"
+        }
+      ],
+      "checks": [
+        "complete ordered-support search without the clause tree",
+        "four-symbol interpolation",
+        "specialization of Bogdanov and Chen Theorem 1",
+        "six pair projections and four triple projections for each construction"
+      ]
+    }
+  ]
+}

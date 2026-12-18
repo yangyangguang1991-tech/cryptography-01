@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite CRY-01-F08 in Cryptography, Volume I. Cite the underlying papers separately."
+type: dataset
+title: "CRY-01-F08 — Fixed verifier budgets and large-budget limits"
+version: "1.0.0"
+authors:
+  - family-names: "Yang"
+    given-names: "Yang-Guang"
+    orcid: "https://orcid.org/0000-0001-9236-7544"
+license:
+  - CC-BY-4.0
+  - MIT
+abstract: "A fixed verifier budget can force linear expected simulation cost. At a sufficiently large constant cap, two independent training tables and the challenge sequence give exact simulation."
+url: "https://github.com/yangyangguang1991-tech/cryptography-01/tree/main/entries/F08"

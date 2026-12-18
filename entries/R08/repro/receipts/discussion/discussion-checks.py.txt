@@ -1,0 +1,1 @@
+{"exact": true, "adaptive_two_sample_protocols": 36, "round_bounds": 108, "final_secret_entropy_bounds": 36, "positive_disclosure_protocols": 24, "exact_polymatroid_intersections": 36, "strictly_better_than_both_global_schedules": 6, "schedules": ["AB", "BA", "AA", "BB"], "seed": 691286}

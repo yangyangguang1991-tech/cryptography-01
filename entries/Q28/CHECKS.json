@@ -1,0 +1,85 @@
+{
+  "identifier": "CRY-01-Q28",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C123",
+      "argv": [
+        "verify.py"
+      ],
+      "suite": "basis",
+      "extended": false,
+      "output": "repro/receipts/basis/verify.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:55Z",
+      "end": "2026-12-18T20:59:57Z",
+      "code": 0,
+      "seconds": 1.672,
+      "program_sha256": "1289b1c1f1c317e9cdb9f34dee6e66c0afe3f176594bf2d91ee88152d750eb99",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "953f0384023075fa32da7715636ebca65cccf4541f3cd7c71c817cfd43402e1f",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/basis/verify.py.txt",
+      "replay_sha256": "f1204e6bb139ef722d79e2b7e8a9ec11d0c8f7e4204c85458a66eca5c39e9410",
+      "published_log_sha256": "f1204e6bb139ef722d79e2b7e8a9ec11d0c8f7e4204c85458a66eca5c39e9410"
+    },
+    {
+      "id": "C205",
+      "argv": [
+        "verify_optimality.py"
+      ],
+      "suite": "optimality",
+      "extended": false,
+      "output": "repro/receipts/optimality/verify_optimality.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:55:53Z",
+      "end": "2026-12-18T20:56:03Z",
+      "code": 0,
+      "seconds": 10.25,
+      "program_sha256": "a0cefa70d7b5305fdc6fc7c89b587ba67775551d8b3b473413f58273223c035e",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "dea2dc659e6f91a659a5d84c5762e6024761bfe6247a624d625a2b3c388151cd",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/optimality/verify_optimality.py.txt",
+      "replay_sha256": "54e83d21087d933b40c43ac5ba9209e89c0d28445fde76397246343ccd647b9d",
+      "published_log_sha256": "54e83d21087d933b40c43ac5ba9209e89c0d28445fde76397246343ccd647b9d"
+    },
+    {
+      "id": "C206",
+      "argv": [
+        "verify_rigidity.py"
+      ],
+      "suite": "optimality",
+      "extended": false,
+      "output": "repro/receipts/optimality/verify_rigidity.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:56:33Z",
+      "end": "2026-12-18T20:56:40Z",
+      "code": 0,
+      "seconds": 6.641,
+      "program_sha256": "48ba6ff9117ec44d2c2f88a6bb0defa8b019562bbdef8a67735e9d7085986b6f",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "dcd1f4f7a91a5eb54a9e08490a140ca57e3dd6946a12b91a4222d566b9c5f423",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/optimality/verify_rigidity.py.txt",
+      "replay_sha256": "9279ba6993c03fee23854124febb742fa7f1b5f7cdf6eaa163a8d0b045a72471",
+      "published_log_sha256": "9279ba6993c03fee23854124febb742fa7f1b5f7cdf6eaa163a8d0b045a72471"
+    }
+  ],
+  "supplementary": []
+}

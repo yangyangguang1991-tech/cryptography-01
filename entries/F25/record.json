@@ -1,0 +1,59 @@
+{
+  "id": "F25",
+  "title": "Linear question length for Hamming balls of fixed radius",
+  "topic": "Distribution testing, zero knowledge and communication",
+  "category": "Bounds",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "affine-games",
+    "staged-test"
+  ],
+  "check_suites": [
+    "affine",
+    "manuscript-tests"
+  ],
+  "commands": [
+    {
+      "suite": "affine",
+      "argv": [
+        "verify_affine.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/affine/verify_affine.py.txt"
+    },
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "staged-test.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/staged-test.cjs.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Noga Alon, Zhihan Jin, Benny Sudakov. The Helly number of Hamming balls and related problems. arXiv:2405.10275v2 (2024)",
+      "url": "https://arxiv.org/abs/2405.10275v2"
+    },
+    {
+      "title": "arXiv 2405.10275",
+      "url": "https://arxiv.org/abs/2405.10275"
+    }
+  ],
+  "scope": "The matrix may be chosen separately for each length. This is a nonuniform statement with constants depending on the radius. For $m\\ge4$ at radius one the exact minimum is left undetermined. The minimum four counts coordinates over the extension field. The question bit length is the dimension times the extension degree.",
+  "dependencies": [
+    "Node.js"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-F25",
+  "collection_id": "CRY-01",
+  "statement": "For all Hamming balls of fixed radius on $m$-bit words, normalized column games can preserve the exact value for every prior with question length $\\Theta(m)$ per party at fixed answer length. At radius one, the minimum column dimension $d$ is four for $m=2,3$, and $5\\le d\\le7$ for $m\\ge4$.",
+  "relation_to_prior_work": "The Helly theorem for Hamming balls is due to Alon, Jin and Sudakov. We use it as an input to the fixed-radius encoding argument.",
+  "additional_check": "S037",
+  "additional_checks": [
+    "S037"
+  ]
+}

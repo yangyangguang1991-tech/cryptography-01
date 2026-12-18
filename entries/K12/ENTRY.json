@@ -1,0 +1,101 @@
+{
+  "id": "K12",
+  "title": "Classifying subspaces for a common processing channel",
+  "field": "Binarization, intrinsic information and processing channels",
+  "classification": "Scoped result",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "For the four-letter source, let $d\\ne0$ with $\\sum_i d_i=0$. For the three-dimensional space of one-letter rules satisfying $d\\cdot f=0$, a single Eve channel erases the family against the full other letter at some finite noise exactly when $d_0d_1<0$ or $d_2d_3<0$.",
+  "status": "A zero product does not count as a sign change. This is a common-channel test. Choosing a separate channel for each individual function weakens the task.",
+  "focus": "A single channel forces simultaneous equality on a codimension-one space. All normalized row differences must therefore be proportional to the same normal. The strict sign condition excludes boundary contacts with zero product.",
+  "start_page": 2,
+  "start_heading": "Which three-dimensional spaces of rules admit a common erasing channel on the four-letter source?",
+  "primary": "papers/common-subspaces/main.pdf",
+  "reading_copy": "K12.pdf",
+  "pages": 8,
+  "papers": [
+    {
+      "path": "papers/common-subspaces/main.pdf",
+      "title": "Which three-dimensional spaces of rules admit a common erasing channel on the four-letter source?",
+      "start": 2,
+      "end": 5,
+      "document": "common-subspaces"
+    },
+    {
+      "path": "papers/uniform-approximation/main.pdf",
+      "title": "Uniform approximate erasure by a single channel for every binary rule on the four-letter source",
+      "start": 6,
+      "end": 8,
+      "document": "uniform-approximation"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/common-subspaces/main.tex",
+    "papers/uniform-approximation/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/2308.09031v2#page=16",
+    "https://arxiv.org/abs/2308.09031v2",
+    "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+  ],
+  "associated_identifiers": [
+    "K18"
+  ],
+  "source_sha256": "f13d46343ea78fc0adfeae8a5c4a741ccb8878414654162a20c71e875abfe1ab",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-K12",
+  "scope": "A zero product does not count as a sign change. This is a common-channel test. Choosing a separate channel for each individual function weakens the task.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "The source is due to Renner and Wolf. Khesin, Tung and Vedula study its binarizations. We impose a common processing map for a whole subspace of rules and state the associated normalization.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K12/papers/common-subspaces/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K12/papers/uniform-approximation/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "K12.pdf",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/common-subspaces/main.pdf",
+    "papers/common-subspaces/main.tex",
+    "papers/uniform-approximation/main.pdf",
+    "papers/uniform-approximation/main.tex",
+    "reader.html",
+    "record.json",
+    "repro/manuscript-tests/common-subspaces.cjs",
+    "repro/manuscript-tests/uniform-approximation.cjs",
+    "repro/receipts/manuscript-tests/common-subspaces.cjs.txt",
+    "repro/receipts/manuscript-tests/uniform-approximation.cjs.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "Simultaneous removal is checked on a basis containing the constant function. The branch with both heavy components zero avoids division by a vanishing component and keeps the same channel throughout.",
+  "checks": "CHECKS.json",
+  "read_sha256": "526cc50a2ce61b334f824166003e8f970fa369eac4fdffc26a9dd2d90ad8c2e1",
+  "article_source_sha256": "c7c9781ecf0aefdc949793cd477b2b518fda2c84c4e310f1909edec83bcfbb42",
+  "article_pdf_sha256": "e028cb32855029053a25311b1d3031db1e644569627404296b8184aef3f9f0a4",
+  "build_report": "BUILD-REPORT.json"
+}

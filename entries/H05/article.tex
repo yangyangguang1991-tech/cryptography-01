@@ -1,0 +1,83 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Exact simulation of full views from finite statistical experiments},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{H05-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-H05}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-1.5ex plus -1ex minus -.2ex}{0.65ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Exact simulation of full views\\ from finite statistical experiments}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\linespread{0.955}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+Consider exact sequential simulation of target laws $P_i$ from independent draws of one of finitely many finite-alphabet laws $Q_i$. Equal input laws must have equal targets. Merge them first. For targets on a standard Borel space, only ordered pairs with input support inclusion enter the absolute continuity, relative entropy and likelihood moment tests for almost sure, integrable and exponentially integrable stopping times. The last test asks for some positive exponential moment, with no prescribed rate. A deterministic cap also requires uniform domination and a nonzero common submeasure for each observable letter.
+\end{abstract}
+
+\section{Mathematical setting}
+A single index $i$ is fixed and unknown. A simulator observes independent samples with law $Q_i$ and has independent private randomness. It must stop and output a sample with law $P_i$ for each $i$. Write $A_i$ for the support of $Q_i$. The conditions below distinguish almost sure termination from a finite expectation. Apply each pairwise test below only in the direction $i\to j$ for which $A_i\subseteq A_j$. The common-submeasure test for a cap is additional.
+
+\section{Argument}
+Almost sure termination requires $P_i\ll P_j$. Finite expectation uses finite $D(P_i\Vert P_j)$. Exponential tails use absolute continuity and a common $\epsilon>0$ with $\int(dP_i/dP_j)^\epsilon\,dP_i<\infty$. A hard cap requires uniform finite domination $P_i\le L P_j$ together with a nonzero measure $\mu_x$ dominated by every $P_i$ for which $x\in A_i$, for each observable letter $x$. Each condition is both necessary and sufficient in the stated kernel model.
+
+Necessity follows by mapping stopped sample paths through the simulation kernel. Path likelihood ratios grow at most exponentially in path length. Apply data processing to the log likelihood or to its positive power. Under a hard cap the path padded by a constant letter yields the required common measure. The reverse construction separates common outputs first, then allocates residual laws to increasingly discriminating sample types. For $Q_0=P_0=\delta_0$ and $Q_1=P_1=\delta_1$, copying one sample works although the targets are mutually singular. Neither distinct ordered pair has the required inclusion.
+
+\section{Scope and limitations}
+The four resource classes are ordered. The constructive proof assumes free independent randomness and arbitrary output kernels. Identical supports alone do not guarantee a deterministic cap.
+
+\section{Relation to prior work}
+Blackwell supplies the comparison of experiments. Keane and O'Brien and subsequently Nacu and Peres study the Bernoulli factory. We allow a finite family of finite-alphabet experiments and distinguish almost sure stopping from integrable stopping times~\cite{prior1,prior2,prior3,prior4}.
+
+\paragraph{Supporting manuscript.} See~\cite{cry1} for details and the scope of the argument.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Exact simulation with four stopping rules}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/H05/papers/sequential-experiments/main.pdf}{CRY-01-H05}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}.
+\bibitem{prior2} David Blackwell. \emph{Equivalent Comparisons of Experiments}. \href{https://doi.org/10.1214/aoms/1177729032}{Annals of Mathematical Statistics 24 (1953), 265--272}.
+\bibitem{prior3} Serban Nacu, Yuval Peres. \emph{Fast simulation of new coins from old}. \href{https://arxiv.org/abs/math/0309222}{Annals of Applied Probability 15 (2005), 93--115}.
+\bibitem{prior4} M. S. Keane, George L. O'Brien. \emph{A Bernoulli factory}. \href{https://doi.org/10.1145/175007.175019}{ACM Transactions on Modeling and Computer Simulation 4 (1994), 213--219}.
+\end{thebibliography}
+\end{document}

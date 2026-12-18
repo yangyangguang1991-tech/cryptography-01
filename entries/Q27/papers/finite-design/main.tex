@@ -1,0 +1,102 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={A finite projective design attaining the balanced-bit bound},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{finite-design-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 054}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\title{A finite projective design attaining the balanced-bit bound}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We analyze joint prediction after a rank-one projective two-design measurement performed before the key is disclosed. A second-moment inequality bounds the success probability, and a finite weighted construction attains it for a single balanced bit in every even dimension.
+\end{abstract}
+
+\section*{Relation to prior work}
+The task uses the joint guessing criterion of Botteron et al. The two-design identity is the input to a restricted measurement argument~\cite{prior1}. For the weighted projective design identity see Scott~\cite{extlit1}.
+
+\section*{Formulation and proof}
+Let $P_s$ be rank-one projectors with positive weights $\mu_s$ of sum one. Suppose $\sum_s\mu_s P_s^{\otimes2}=(I+\mathsf{Swap})/[d(d+1)]$. Taking a partial trace gives the POVM $d\mu_sP_s$. It is measured before a key $i$ is revealed. Given that key the uniform sign $b$ was encoded as $(I+bG_i)/d$ for a traceless Hermitian involution $G_i$.
+\begin{thm}
+If the classical outcome is distributed to both receivers, optimal joint success is at most $1/2+1/(2\sqrt{d+1})$. For a single balanced bit there is an attaining finite weighted design in every even dimension.
+\end{thm}
+\begin{proof}
+The conditional law of outcome $s$ is $\mu_s(1+b\tr(P_sG_i))$. Conditional on $(s,i)$ a unanimous guess can do no better than a posterior mode, attained by both using that mode. The bias is therefore $\sum_i\pi_i\sum_s\mu_s|\tr(P_sG_i)|$. Contracting the design with $G_i\otimes G_i$ gives second moment $1/(d+1)$. Cauchy--Schwarz proves the bound, with equality exactly when each positive-prior key has constant absolute expectation on the positive-weight support.
+
+Write $d=2r$ and decompose into the two eigenspaces. In dimension $r$ choose a uniform basis vector with probability $1/(r+1)$ and otherwise the unit vector with entries independent uniform fourth roots of unity divided by $\sqrt r$. Write its coordinates as $U_i$. The first projector moment is $I/r$. In $\E U_iU_j\overline U_k\overline U_l$ independent phases force equality of the index multisets. The all-equal value is $1/(r(r+1))+r/(r+1)r^{-2}=2/[r(r+1)]$ and the distinct pair value is $1/[r(r+1)]$. The basis part has no other contribution.
+
+Take independent such vectors $U,V$ in the two spaces. Independently choose a uniform fourth root $\xi$ and choose $t=(1\pm1/\sqrt{2r+1})/2$ equiprobably. Use the unit vector $(\sqrt t\,U,\xi\sqrt{1-t}\,V)$. The phase forces equal numbers of second-space indices on both sides of every fourth moment. Since
+\[
+ \E t^2=\E(1-t)^2=(r+1)/(2(2r+1)),\qquad \E t(1-t)=r/(2(2r+1)),
+\]
+within-space moments have coefficients $1/[2r(2r+1)]$ for the two Kronecker pairings. Mixed-space moments have the same coefficient by independence of the first moments. This is exactly the required design. Every vector gives absolute expectation $|2t-1|=1/\sqrt{d+1}$. All choices have finite support. Merging duplicate rays preserves both properties.
+\end{proof}
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. \emph{Towards Unconditional Uncloneable Encryption}. \href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}. \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=12}{p. 12}.
+\bibitem{extlit1} A. J. Scott. \emph{Tight informationally complete quantum measurements}. \href{https://arxiv.org/abs/quant-ph/0604049}{arXiv:quant-ph/0604049}.
+\end{thebibliography}
+\end{document}

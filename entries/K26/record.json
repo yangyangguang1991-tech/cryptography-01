@@ -1,0 +1,55 @@
+{
+  "id": "K26",
+  "title": "A strict advantage of three-copy mixtures over products",
+  "topic": "Binarization, intrinsic information and processing channels",
+  "category": "Limitation",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "three-copies"
+  ],
+  "check_suites": [
+    "triple"
+  ],
+  "commands": [
+    {
+      "suite": "triple",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/triple/check.py.txt"
+    },
+    {
+      "suite": "triple",
+      "argv": [
+        "independent.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/triple/independent.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula. New Properties of Intrinsic Information and Their Relation to Bound Secrecy. arXiv:2308.09031v2 (2023)",
+      "url": "https://arxiv.org/abs/2308.09031v2"
+    },
+    {
+      "title": "Renato Renner, Stefan Wolf. New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction. EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+      "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    },
+    {
+      "title": "arXiv 2308.09031v2, page 16",
+      "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+    }
+  ],
+  "scope": "This proof gives no two-copy strict inequality. It concerns the decomposition functional and leaves the all-blocklength binary source conjecture unresolved.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-K26",
+  "collection_id": "CRY-01",
+  "statement": "For $0<l\\le147000/228391$ put $\\tau=l/(1+\\sqrt{1+l^2}\\arctan l)$. A three-copy mixture has $C_3<C_1^3$, giving strict savings for every $n\\ge3$.",
+  "relation_to_prior_work": "The source is due to Renner and Wolf. Khesin, Tung and Vedula study its binarizations. The comparison distinguishes a joint mixture on three copies from products of one-copy mixtures."
+}

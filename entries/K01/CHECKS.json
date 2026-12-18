@@ -1,0 +1,85 @@
+{
+  "identifier": "CRY-01-K01",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C065",
+      "argv": [
+        "check-ktv.py"
+      ],
+      "suite": "transfer",
+      "extended": false,
+      "output": "repro/receipts/transfer/check-ktv.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:56:53Z",
+      "end": "2026-12-18T20:57:04Z",
+      "code": 0,
+      "seconds": 10.765,
+      "program_sha256": "91e1c8b0fa58038e1af0d9d6ebeb47d1aa35e6464b29f66754506f06c74e8d2f",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "2fe2283aff145bfaed70c47f16b43dedeead92cb31d7fe02ace600139530751e",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/transfer/check-ktv.py.txt",
+      "replay_sha256": "a0431fe9aae96136f2b47f24a9f15b73d0d3f3a876fba46c54a0133e68779ddf",
+      "published_log_sha256": "a0431fe9aae96136f2b47f24a9f15b73d0d3f3a876fba46c54a0133e68779ddf"
+    },
+    {
+      "id": "C066",
+      "argv": [
+        "check-full.cjs"
+      ],
+      "suite": "transfer",
+      "extended": false,
+      "output": "repro/receipts/transfer/check-full.cjs.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:54:22Z",
+      "end": "2026-12-18T20:54:40Z",
+      "code": 0,
+      "seconds": 18.25,
+      "program_sha256": "450fbab437501f7da1f408b054f877883b18ca40bb0c953eb628253120ba0ac1",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "ab1d5c7e81fe0bf6d8f904d9bf910a8edfe9ad40ea4e643c6c87c55ab36f87c9",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/transfer/check-full.cjs.txt",
+      "replay_sha256": "ab1d5c7e81fe0bf6d8f904d9bf910a8edfe9ad40ea4e643c6c87c55ab36f87c9",
+      "published_log_sha256": "ab1d5c7e81fe0bf6d8f904d9bf910a8edfe9ad40ea4e643c6c87c55ab36f87c9"
+    },
+    {
+      "id": "C067",
+      "argv": [
+        "one-letter.cjs"
+      ],
+      "suite": "manuscript-tests",
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/one-letter.cjs.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:58Z",
+      "end": "2026-12-18T21:00:00Z",
+      "code": 0,
+      "seconds": 1.859,
+      "program_sha256": "ef94497fc6aa1bc4030476195d34ada2e4483ce5baf2bc4c1699235cf18c1184",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "bf99cfb1a1b57dabba5e48a19005e37dcf37f3e6e6a20f1f9876d427282a03df",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/manuscript-tests/one-letter.cjs.txt",
+      "replay_sha256": "bf99cfb1a1b57dabba5e48a19005e37dcf37f3e6e6a20f1f9876d427282a03df",
+      "published_log_sha256": "bf99cfb1a1b57dabba5e48a19005e37dcf37f3e6e6a20f1f9876d427282a03df"
+    }
+  ],
+  "supplementary": []
+}

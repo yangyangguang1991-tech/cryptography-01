@@ -1,0 +1,820 @@
+{
+  "source_index": "source-versions.csv",
+  "bibliography": "references.csv",
+  "scope": "The article-level register covers all 118 entries and includes the main comparison works and page links. The arXiv snapshot covers a subset. Inclusion in this register implies no claim of priority.",
+  "entries": {
+    "A01": [
+      "https://arxiv.org/abs/1002.2436",
+      "https://arxiv.org/abs/1002.2436v1",
+      "https://doi.org/10.1109/TIT.2016.2526018",
+      "https://doi.org/10.4230/LIPIcs.ITC.2026.1"
+    ],
+    "A02": [
+      "https://arxiv.org/abs/1002.2436",
+      "https://arxiv.org/abs/1002.2436v1",
+      "https://doi.org/10.1109/TIT.2016.2526018"
+    ],
+    "A03": [
+      "https://doi.org/10.1007/978-3-032-43588-0_2",
+      "https://doi.org/10.1007/978-3-540-70936-7_14",
+      "https://doi.org/10.1145/359168.359176",
+      "https://eprint.iacr.org/2025/1978",
+      "https://eprint.iacr.org/2026/2008",
+      "https://github.com/yanbo-chen/search-for-weak-threshold-secret-sharing/blob/299538d188e24478663106adfec58b2b32b23bb8/awptss.py",
+      "https://link.springer.com/chapter/10.1007/978-3-032-43588-0_2",
+      "https://opencryptology.org/2026/2008.pdf#page=12",
+      "https://opencryptology.org/2026/2008.pdf#page=2",
+      "https://opencryptology.org/2026/2008.pdf#page=3",
+      "https://www.cs.bgu.ac.il/~beimel/Papers/BFTCC.pdf#page=6"
+    ],
+    "A04": [
+      "https://arxiv.org/abs/2510.20013",
+      "https://arxiv.org/abs/2510.20013v1",
+      "https://eccc.weizmann.ac.il/report/2026/063/"
+    ],
+    "A05": [
+      "https://arxiv.org/abs/2510.20013",
+      "https://arxiv.org/abs/2510.20013v1",
+      "https://eccc.weizmann.ac.il/report/2026/063/"
+    ],
+    "A06": [
+      "https://arxiv.org/abs/2510.20013",
+      "https://arxiv.org/abs/2510.20013v1",
+      "https://eccc.weizmann.ac.il/report/2026/063/"
+    ],
+    "A07": [
+      "https://arxiv.org/abs/2510.20013v1",
+      "https://arxiv.org/abs/math/9811157v2",
+      "https://eccc.weizmann.ac.il/report/2026/063/"
+    ],
+    "A08": [
+      "https://arxiv.org/abs/2510.20013v1",
+      "https://arxiv.org/abs/2608.27908v2",
+      "https://arxiv.org/abs/math/9811157v2",
+      "https://arxiv.org/pdf/2105.10386#page=115",
+      "https://arxiv.org/pdf/2608.27908v2#page=11",
+      "https://eccc.weizmann.ac.il/report/2026/063/"
+    ],
+    "A09": [
+      "https://arxiv.org/abs/1002.2436",
+      "https://arxiv.org/abs/1002.2436v1",
+      "https://arxiv.org/abs/2611.03484",
+      "https://arxiv.org/abs/2611.03484v1",
+      "https://doi.org/10.1109/TIT.2016.2526018",
+      "https://doi.org/10.4230/LIPIcs.ITC.2026.1"
+    ],
+    "A10": [
+      "https://arxiv.org/abs/1806.11492v2",
+      "https://arxiv.org/abs/2103.15443v3",
+      "https://arxiv.org/abs/2504.13028v1",
+      "https://arxiv.org/pdf/2504.13028v1#page=50",
+      "https://doi.org/10.1007/978-3-032-43588-0_2",
+      "https://eprint.iacr.org/2026/2008",
+      "https://link.springer.com/chapter/10.1007/978-3-032-43588-0_2",
+      "https://opencryptology.org/2026/2008.pdf#page=16",
+      "https://opencryptology.org/2026/2008.pdf#page=5",
+      "https://opencryptology.org/2026/2008.pdf#page=6"
+    ],
+    "F01": [
+      "https://arxiv.org/abs/2611.26951v1",
+      "https://arxiv.org/pdf/2611.26951v1#page=22",
+      "https://arxiv.org/pdf/2611.26951v1#page=23",
+      "https://doi.org/10.1145/195058.195408",
+      "https://eccc.weizmann.ac.il/report/2025/199/",
+      "https://eccc.weizmann.ac.il/report/2025/199/revision/2/download/"
+    ],
+    "F02": [
+      "https://arxiv.org/abs/1504.04599",
+      "https://arxiv.org/abs/1705.00807",
+      "https://arxiv.org/abs/2611.26951v1",
+      "https://arxiv.org/pdf/2611.26951v1#page=11",
+      "https://arxiv.org/pdf/2611.26951v1#page=22",
+      "https://eccc.weizmann.ac.il/report/2025/201/"
+    ],
+    "F03": [
+      "https://arxiv.org/abs/1504.04599",
+      "https://arxiv.org/abs/2009.06540v1",
+      "https://arxiv.org/abs/2611.26951v1",
+      "https://arxiv.org/pdf/2106.13414#page=14",
+      "https://arxiv.org/pdf/2611.26951v1#page=11",
+      "https://arxiv.org/pdf/2611.26951v1#page=22",
+      "https://arxiv.org/pdf/2611.26951v1#page=23",
+      "https://eccc.weizmann.ac.il/report/2025/201/"
+    ],
+    "F04": [
+      "https://arxiv.org/abs/2611.26951v1",
+      "https://arxiv.org/pdf/2611.26951v1#page=22",
+      "https://eccc.weizmann.ac.il/report/2026/321/"
+    ],
+    "F05": [
+      "https://arxiv.org/abs/2611.26951v1",
+      "https://arxiv.org/pdf/2611.26951v1#page=22"
+    ],
+    "F06": [
+      "https://arxiv.org/abs/2611.26951v1",
+      "https://arxiv.org/pdf/2611.26951v1#page=22"
+    ],
+    "F07": [
+      "https://arxiv.org/abs/2009.06540v1",
+      "https://arxiv.org/abs/2611.26951v1",
+      "https://arxiv.org/pdf/2611.26951v1#page=22"
+    ],
+    "F08": [
+      "https://arxiv.org/abs/2611.26951v1",
+      "https://arxiv.org/pdf/2611.26951v1#page=22"
+    ],
+    "F09": [
+      "https://arxiv.org/abs/2611.26951v1",
+      "https://arxiv.org/pdf/2611.26951v1#page=22",
+      "https://eccc.weizmann.ac.il/report/2026/321/"
+    ],
+    "F10": [
+      "https://arxiv.org/abs/2611.26951v1",
+      "https://arxiv.org/pdf/2611.26951v1#page=22",
+      "https://eccc.weizmann.ac.il/report/2026/321/"
+    ],
+    "F11": [
+      "https://arxiv.org/abs/2611.26951v1",
+      "https://arxiv.org/pdf/2611.26951v1#page=22",
+      "https://eccc.weizmann.ac.il/report/2026/321/"
+    ],
+    "F12": [
+      "https://arxiv.org/abs/2611.26951v1",
+      "https://arxiv.org/pdf/2611.26951v1#page=22",
+      "https://arxiv.org/pdf/2611.26951v1#page=23",
+      "https://eccc.weizmann.ac.il/report/2025/199/",
+      "https://eccc.weizmann.ac.il/report/2025/199/revision/2/download/"
+    ],
+    "F13": [
+      "https://arxiv.org/abs/2611.26951v1",
+      "https://arxiv.org/pdf/2611.26951v1#page=11",
+      "https://arxiv.org/pdf/2611.26951v1#page=22",
+      "https://doi.org/10.1145/195058.195408"
+    ],
+    "F14": [
+      "https://arxiv.org/abs/2611.26951v1",
+      "https://arxiv.org/pdf/2611.26951v1#page=22",
+      "https://doi.org/10.1145/195058.195408",
+      "https://eccc.weizmann.ac.il/report/2018/033/"
+    ],
+    "F15": [
+      "https://arxiv.org/abs/2611.26951v1",
+      "https://arxiv.org/pdf/2611.26951v1#page=22",
+      "https://eccc.weizmann.ac.il/report/2025/201/"
+    ],
+    "F16": [
+      "https://arxiv.org/abs/2611.26951v1",
+      "https://arxiv.org/abs/math/0309222",
+      "https://arxiv.org/pdf/2611.26951v1#page=22",
+      "https://doi.org/10.1145/175007.175019",
+      "https://www.math.chalmers.se/~wastlund/coinFlip.pdf"
+    ],
+    "F17": [
+      "https://arxiv.org/abs/1104.1140v2",
+      "https://arxiv.org/abs/2611.26951v1",
+      "https://arxiv.org/pdf/2611.26951v1#page=22",
+      "https://doi.org/10.1007/BF02762891"
+    ],
+    "F18": [
+      "https://arxiv.org/abs/1104.1140v2",
+      "https://arxiv.org/abs/2611.26951v1",
+      "https://arxiv.org/pdf/2611.26951v1#page=22",
+      "https://doi.org/10.1007/BF02762891"
+    ],
+    "F19": [
+      "https://arxiv.org/abs/1502.02974v2",
+      "https://arxiv.org/abs/2611.26951v1",
+      "https://arxiv.org/pdf/2611.26951v1#page=22",
+      "https://doi.org/10.1137/S0097539793250767",
+      "https://eccc.weizmann.ac.il/report/2010/072/"
+    ],
+    "F20": [
+      "https://arxiv.org/abs/2611.26951v1",
+      "https://arxiv.org/pdf/2611.26951v1#page=22"
+    ],
+    "F21": [
+      "https://arxiv.org/abs/2611.26951v1",
+      "https://arxiv.org/abs/2612.15483v1",
+      "https://arxiv.org/pdf/2611.26951v1#page=22",
+      "https://doi.org/10.1137/S0097539791195877",
+      "https://doi.org/10.1145/195058.195408"
+    ],
+    "F22": [
+      "https://arxiv.org/abs/2611.26951v1",
+      "https://arxiv.org/pdf/2611.26951v1#page=22",
+      "https://arxiv.org/pdf/2611.26951v1#page=23",
+      "https://doi.org/10.1145/195058.195408",
+      "https://eccc.weizmann.ac.il/report/2025/199/",
+      "https://eccc.weizmann.ac.il/report/2025/199/revision/2/download/"
+    ],
+    "F23": [
+      "https://arxiv.org/abs/2209.01859v2",
+      "https://arxiv.org/abs/2612.15483v1",
+      "https://doi.org/10.1145/195058.195408",
+      "https://eccc.weizmann.ac.il/report/2018/033/"
+    ],
+    "F24": [
+      "https://arxiv.org/abs/1502.02974",
+      "https://arxiv.org/abs/1502.02974v2",
+      "https://arxiv.org/abs/2206.05256v4"
+    ],
+    "F25": [
+      "https://arxiv.org/abs/2405.10275",
+      "https://arxiv.org/abs/2405.10275v2"
+    ],
+    "H01": [
+      "https://arxiv.org/abs/2611.26951v1",
+      "https://arxiv.org/pdf/2611.26951v1#page=22"
+    ],
+    "H02": [
+      "https://arxiv.org/abs/2611.26951v1",
+      "https://arxiv.org/pdf/2611.26951v1#page=22"
+    ],
+    "H03": [
+      "https://arxiv.org/abs/2611.26951v1",
+      "https://arxiv.org/pdf/2611.26951v1#page=22"
+    ],
+    "H04": [
+      "https://arxiv.org/abs/2611.26951v1",
+      "https://arxiv.org/pdf/2611.26951v1#page=22"
+    ],
+    "H05": [
+      "https://arxiv.org/abs/2611.26951v1",
+      "https://arxiv.org/abs/math/0309222",
+      "https://arxiv.org/pdf/2611.26951v1#page=22",
+      "https://doi.org/10.1145/175007.175019",
+      "https://doi.org/10.1214/aoms/1177729032"
+    ],
+    "H06": [
+      "https://arxiv.org/abs/2611.26951v1",
+      "https://arxiv.org/pdf/2611.26951v1#page=22"
+    ],
+    "K01": [
+      "https://arxiv.org/abs/2308.09031v2",
+      "https://arxiv.org/pdf/2308.09031v2#page=16",
+      "https://arxiv.org/pdf/2308.09031v2#page=19",
+      "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    ],
+    "K02": [
+      "https://arxiv.org/abs/2308.09031v2",
+      "https://arxiv.org/pdf/2308.09031v2#page=16",
+      "https://arxiv.org/pdf/2308.09031v2#page=17",
+      "https://arxiv.org/pdf/2308.09031v2#page=18",
+      "https://arxiv.org/pdf/2308.09031v2#page=19",
+      "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    ],
+    "K03": [
+      "https://arxiv.org/abs/2308.09031v2",
+      "https://arxiv.org/pdf/2308.09031v2#page=21",
+      "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    ],
+    "K04": [
+      "https://arxiv.org/abs/2308.09031v2",
+      "https://arxiv.org/pdf/2308.09031v2#page=16",
+      "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    ],
+    "K05": [
+      "https://arxiv.org/abs/2308.09031v2",
+      "https://arxiv.org/pdf/2308.09031v2#page=16",
+      "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    ],
+    "K06": [
+      "https://arxiv.org/abs/2308.09031v2",
+      "https://arxiv.org/pdf/2308.09031v2#page=16",
+      "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    ],
+    "K07": [
+      "https://arxiv.org/abs/2308.09031v2",
+      "https://arxiv.org/abs/2607.25838v2",
+      "https://arxiv.org/pdf/2308.09031v2#page=16",
+      "https://arxiv.org/pdf/2607.25838v2#page=14",
+      "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    ],
+    "K08": [
+      "https://arxiv.org/abs/2308.09031v2",
+      "https://arxiv.org/pdf/2308.09031v2#page=16",
+      "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    ],
+    "K09": [
+      "https://arxiv.org/abs/2308.09031v2",
+      "https://arxiv.org/abs/2607.25838v2",
+      "https://arxiv.org/pdf/2308.09031v2#page=16",
+      "https://arxiv.org/pdf/2607.25838v2#page=14",
+      "https://crypto.ethz.ch/publications/MauWol99a.html",
+      "https://crypto.ethz.ch/publications/files/ChReWo03b.pdf"
+    ],
+    "K10": [
+      "https://arxiv.org/abs/2308.09031v2",
+      "https://arxiv.org/pdf/2308.09031v2#page=12",
+      "https://arxiv.org/pdf/quant-ph/0005042#page=14",
+      "https://crypto.ethz.ch/publications/GiReWo02.html"
+    ],
+    "K11": [
+      "https://arxiv.org/abs/2308.09031v2",
+      "https://arxiv.org/pdf/2308.09031v2#page=16",
+      "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    ],
+    "K12": [
+      "https://arxiv.org/abs/2308.09031v2",
+      "https://arxiv.org/pdf/2308.09031v2#page=16",
+      "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    ],
+    "K13": [
+      "https://arxiv.org/abs/2308.09031v2",
+      "https://arxiv.org/pdf/2308.09031v2#page=16",
+      "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    ],
+    "K14": [
+      "https://arxiv.org/abs/2308.09031v2",
+      "https://arxiv.org/pdf/2308.09031v2#page=16",
+      "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    ],
+    "K15": [
+      "https://arxiv.org/abs/2308.09031v2",
+      "https://arxiv.org/pdf/2308.09031v2#page=16",
+      "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    ],
+    "K16": [
+      "https://arxiv.org/abs/2308.09031v2",
+      "https://arxiv.org/pdf/2308.09031v2#page=16",
+      "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    ],
+    "K17": [
+      "https://arxiv.org/abs/2308.09031v2",
+      "https://arxiv.org/pdf/2308.09031v2#page=16",
+      "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    ],
+    "K18": [
+      "https://arxiv.org/abs/2308.09031v2",
+      "https://arxiv.org/pdf/2308.09031v2#page=16",
+      "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    ],
+    "K19": [
+      "https://arxiv.org/abs/2308.09031v2",
+      "https://arxiv.org/pdf/2308.09031v2#page=16",
+      "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    ],
+    "K20": [
+      "https://arxiv.org/abs/2308.09031v2",
+      "https://arxiv.org/pdf/2308.09031v2#page=16",
+      "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    ],
+    "K21": [
+      "https://arxiv.org/abs/2308.09031v2",
+      "https://arxiv.org/abs/2607.25838v2",
+      "https://arxiv.org/abs/2612.06566v1",
+      "https://arxiv.org/pdf/2308.09031v2#page=16",
+      "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    ],
+    "K22": [
+      "https://arxiv.org/abs/2308.09031v2",
+      "https://arxiv.org/abs/2607.25838v2",
+      "https://arxiv.org/abs/2612.06566v1",
+      "https://arxiv.org/pdf/2308.09031v2#page=16",
+      "https://arxiv.org/pdf/2607.25838v2#page=14",
+      "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    ],
+    "K23": [
+      "https://arxiv.org/abs/2308.09031v2",
+      "https://arxiv.org/abs/2607.25838v2",
+      "https://arxiv.org/abs/2612.06566v1",
+      "https://arxiv.org/pdf/2308.09031v2#page=16",
+      "https://arxiv.org/pdf/2607.25838v2#page=14",
+      "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    ],
+    "K24": [
+      "https://arxiv.org/abs/2308.09031v2",
+      "https://arxiv.org/pdf/2308.09031v2#page=16",
+      "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    ],
+    "K25": [
+      "https://arxiv.org/abs/2308.09031v2",
+      "https://arxiv.org/pdf/2308.09031v2#page=16",
+      "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    ],
+    "K26": [
+      "https://arxiv.org/abs/2308.09031v2",
+      "https://arxiv.org/pdf/2308.09031v2#page=16",
+      "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    ],
+    "L01": [
+      "https://arxiv.org/abs/2111.01209",
+      "https://arxiv.org/abs/2211.06456v2",
+      "https://arxiv.org/pdf/2211.06456v2#page=33",
+      "https://arxiv.org/pdf/2211.06456v2#page=4"
+    ],
+    "L02": [
+      "https://arxiv.org/abs/2111.01209",
+      "https://arxiv.org/abs/2211.06456v2",
+      "https://arxiv.org/pdf/2211.06456v2#page=33",
+      "https://arxiv.org/pdf/2211.06456v2#page=4",
+      "https://doi.org/10.4153/CJM-1956-045-5"
+    ],
+    "L03": [
+      "https://arxiv.org/abs/2111.01209",
+      "https://arxiv.org/abs/2211.06456v2",
+      "https://arxiv.org/pdf/2211.06456v2#page=33",
+      "https://arxiv.org/pdf/2211.06456v2#page=4"
+    ],
+    "L04": [
+      "https://arxiv.org/abs/2111.01209",
+      "https://arxiv.org/abs/2211.06456v2",
+      "https://arxiv.org/pdf/2211.06456v2#page=33",
+      "https://arxiv.org/pdf/2211.06456v2#page=4",
+      "https://doi.org/10.1137/0128010"
+    ],
+    "L05": [
+      "https://arxiv.org/abs/2111.01209",
+      "https://arxiv.org/abs/2211.06456v2",
+      "https://arxiv.org/pdf/2211.06456v2#page=33",
+      "https://arxiv.org/pdf/2211.06456v2#page=4"
+    ],
+    "Q01": [
+      "https://arxiv.org/abs/2603.08916v3",
+      "https://arxiv.org/abs/2607.21551",
+      "https://arxiv.org/abs/2607.21811v2",
+      "https://arxiv.org/abs/2607.28561v2",
+      "https://arxiv.org/abs/2607.28602v2",
+      "https://arxiv.org/abs/2612.27196v1",
+      "https://arxiv.org/pdf/2612.27196v1#page=10",
+      "https://arxiv.org/pdf/2612.27196v1#page=16",
+      "https://arxiv.org/pdf/2612.27196v1#page=18",
+      "https://arxiv.org/pdf/2612.27196v1#page=7",
+      "https://arxiv.org/pdf/2612.27196v1#page=8",
+      "https://arxiv.org/pdf/2612.27196v1#page=9",
+      "https://doi.org/10.22331/q-2026-07-08-2157",
+      "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    ],
+    "Q02": [
+      "https://arxiv.org/abs/0803.4290",
+      "https://arxiv.org/abs/2607.28602v2",
+      "https://arxiv.org/abs/2612.27196v1",
+      "https://arxiv.org/pdf/2607.28602v2#page=22",
+      "https://arxiv.org/pdf/2607.28602v2#page=24",
+      "https://arxiv.org/pdf/2612.27196v1#page=10",
+      "https://arxiv.org/pdf/2612.27196v1#page=16",
+      "https://arxiv.org/pdf/2612.27196v1#page=18",
+      "https://arxiv.org/pdf/2612.27196v1#page=7",
+      "https://arxiv.org/pdf/2612.27196v1#page=8",
+      "https://arxiv.org/pdf/2612.27196v1#page=9",
+      "https://doi.org/10.22331/q-2026-07-08-2157",
+      "https://doi.org/10.5281/zenodo.25157930",
+      "https://doi.org/10.5281/zenodo.25157931",
+      "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12",
+      "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=17",
+      "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=21"
+    ],
+    "Q03": [
+      "https://arxiv.org/abs/0803.4290",
+      "https://arxiv.org/abs/2607.28602v2",
+      "https://arxiv.org/abs/2612.27196v1",
+      "https://arxiv.org/pdf/2607.28602v2#page=22",
+      "https://arxiv.org/pdf/2607.28602v2#page=24",
+      "https://arxiv.org/pdf/2612.27196v1#page=10",
+      "https://arxiv.org/pdf/2612.27196v1#page=16",
+      "https://arxiv.org/pdf/2612.27196v1#page=18",
+      "https://arxiv.org/pdf/2612.27196v1#page=7",
+      "https://arxiv.org/pdf/2612.27196v1#page=8",
+      "https://arxiv.org/pdf/2612.27196v1#page=9",
+      "https://doi.org/10.22331/q-2026-07-08-2157",
+      "https://doi.org/10.5281/zenodo.25157930",
+      "https://doi.org/10.5281/zenodo.25157931",
+      "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12",
+      "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=17",
+      "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=21"
+    ],
+    "Q04": [
+      "https://arxiv.org/abs/2111.08081v2",
+      "https://arxiv.org/abs/2612.27196v1",
+      "https://arxiv.org/pdf/2612.27196v1#page=10",
+      "https://arxiv.org/pdf/2612.27196v1#page=16",
+      "https://arxiv.org/pdf/2612.27196v1#page=18",
+      "https://arxiv.org/pdf/2612.27196v1#page=7",
+      "https://arxiv.org/pdf/2612.27196v1#page=8",
+      "https://arxiv.org/pdf/2612.27196v1#page=9",
+      "https://doi.org/10.22331/q-2026-07-08-2157",
+      "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    ],
+    "Q05": [
+      "https://arxiv.org/abs/2607.28602v2",
+      "https://arxiv.org/abs/2612.27196v1",
+      "https://arxiv.org/pdf/2607.28602v2#page=24",
+      "https://arxiv.org/pdf/2612.27196v1#page=10",
+      "https://arxiv.org/pdf/2612.27196v1#page=16",
+      "https://arxiv.org/pdf/2612.27196v1#page=18",
+      "https://arxiv.org/pdf/2612.27196v1#page=7",
+      "https://arxiv.org/pdf/2612.27196v1#page=8",
+      "https://arxiv.org/pdf/2612.27196v1#page=9",
+      "https://doi.org/10.22331/q-2026-07-08-2157",
+      "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    ],
+    "Q06": [
+      "https://arxiv.org/abs/0803.4290",
+      "https://arxiv.org/abs/2607.28602v2",
+      "https://arxiv.org/abs/2612.27196v1",
+      "https://arxiv.org/pdf/2607.28602v2#page=24",
+      "https://arxiv.org/pdf/2612.27196v1#page=10",
+      "https://arxiv.org/pdf/2612.27196v1#page=16",
+      "https://arxiv.org/pdf/2612.27196v1#page=18",
+      "https://arxiv.org/pdf/2612.27196v1#page=7",
+      "https://arxiv.org/pdf/2612.27196v1#page=8",
+      "https://arxiv.org/pdf/2612.27196v1#page=9",
+      "https://doi.org/10.22331/q-2026-07-08-2157"
+    ],
+    "Q07": [
+      "https://arxiv.org/abs/2612.27196v1",
+      "https://arxiv.org/pdf/2612.27196v1#page=10",
+      "https://arxiv.org/pdf/2612.27196v1#page=16",
+      "https://arxiv.org/pdf/2612.27196v1#page=18",
+      "https://arxiv.org/pdf/2612.27196v1#page=7",
+      "https://arxiv.org/pdf/2612.27196v1#page=8",
+      "https://arxiv.org/pdf/2612.27196v1#page=9",
+      "https://doi.org/10.22331/q-2026-07-08-2157",
+      "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    ],
+    "Q08": [
+      "https://arxiv.org/abs/0803.4290",
+      "https://arxiv.org/abs/2607.28602v2",
+      "https://arxiv.org/abs/2612.27196v1",
+      "https://arxiv.org/pdf/2607.28602v2#page=24",
+      "https://arxiv.org/pdf/2612.27196v1#page=10",
+      "https://arxiv.org/pdf/2612.27196v1#page=16",
+      "https://arxiv.org/pdf/2612.27196v1#page=18",
+      "https://arxiv.org/pdf/2612.27196v1#page=7",
+      "https://arxiv.org/pdf/2612.27196v1#page=8",
+      "https://arxiv.org/pdf/2612.27196v1#page=9",
+      "https://doi.org/10.22331/q-2026-07-08-2157",
+      "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    ],
+    "Q09": [
+      "https://arxiv.org/abs/0710.1185v2",
+      "https://doi.org/10.22331/q-2026-07-08-2157",
+      "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    ],
+    "Q10": [
+      "https://doi.org/10.22331/q-2026-07-08-2157",
+      "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    ],
+    "Q11": [
+      "https://arxiv.org/abs/2612.27196v1",
+      "https://arxiv.org/pdf/2612.27196v1#page=10",
+      "https://arxiv.org/pdf/2612.27196v1#page=16",
+      "https://arxiv.org/pdf/2612.27196v1#page=18",
+      "https://arxiv.org/pdf/2612.27196v1#page=7",
+      "https://arxiv.org/pdf/2612.27196v1#page=8",
+      "https://arxiv.org/pdf/2612.27196v1#page=9",
+      "https://doi.org/10.22331/q-2026-07-08-2157",
+      "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    ],
+    "Q12": [
+      "https://arxiv.org/abs/2308.00753v2",
+      "https://doi.org/10.22331/q-2026-07-08-2157",
+      "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    ],
+    "Q13": [
+      "https://arxiv.org/abs/2308.00753v2",
+      "https://doi.org/10.22331/q-2026-07-08-2157",
+      "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=13"
+    ],
+    "Q14": [
+      "https://doi.org/10.22331/q-2026-07-08-2157",
+      "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    ],
+    "Q15": [
+      "https://arxiv.org/abs/0710.1185v2",
+      "https://doi.org/10.22331/q-2026-07-08-2157",
+      "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    ],
+    "Q16": [
+      "https://arxiv.org/abs/0710.1185v2",
+      "https://arxiv.org/abs/2308.00753v2",
+      "https://doi.org/10.22331/q-2026-07-08-2157",
+      "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    ],
+    "Q17": [
+      "https://arxiv.org/abs/quant-ph/9604005",
+      "https://doi.org/10.22331/q-2026-07-08-2157",
+      "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    ],
+    "Q18": [
+      "https://doi.org/10.22331/q-2026-07-08-2157",
+      "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    ],
+    "Q19": [
+      "https://arxiv.org/abs/0710.1185v2",
+      "https://doi.org/10.22331/q-2026-07-08-2157",
+      "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    ],
+    "Q20": [
+      "https://doi.org/10.22331/q-2026-07-08-2157",
+      "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    ],
+    "Q21": [
+      "https://doi.org/10.22331/q-2026-07-08-2157",
+      "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    ],
+    "Q22": [
+      "https://arxiv.org/abs/2612.27196v1",
+      "https://arxiv.org/pdf/2612.27196v1#page=10",
+      "https://arxiv.org/pdf/2612.27196v1#page=16",
+      "https://arxiv.org/pdf/2612.27196v1#page=18",
+      "https://arxiv.org/pdf/2612.27196v1#page=7",
+      "https://arxiv.org/pdf/2612.27196v1#page=8",
+      "https://arxiv.org/pdf/2612.27196v1#page=9",
+      "https://doi.org/10.22331/q-2026-07-08-2157",
+      "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    ],
+    "Q23": [
+      "https://arxiv.org/abs/2612.27196v1",
+      "https://arxiv.org/pdf/2612.27196v1#page=10",
+      "https://arxiv.org/pdf/2612.27196v1#page=16",
+      "https://arxiv.org/pdf/2612.27196v1#page=18",
+      "https://arxiv.org/pdf/2612.27196v1#page=7",
+      "https://arxiv.org/pdf/2612.27196v1#page=8",
+      "https://arxiv.org/pdf/2612.27196v1#page=9",
+      "https://doi.org/10.22331/q-2026-07-08-2157",
+      "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    ],
+    "Q24": [
+      "https://arxiv.org/abs/1211.5201",
+      "https://arxiv.org/abs/1407.5464v2",
+      "https://doi.org/10.22331/q-2026-07-08-2157",
+      "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    ],
+    "Q25": [
+      "https://arxiv.org/abs/quant-ph/9604005",
+      "https://doi.org/10.22331/q-2026-07-08-2157",
+      "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    ],
+    "Q26": [
+      "https://arxiv.org/abs/2603.08916v3"
+    ],
+    "Q27": [
+      "https://arxiv.org/abs/quant-ph/0604049",
+      "https://doi.org/10.22331/q-2026-07-08-2157",
+      "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    ],
+    "Q28": [
+      "https://arxiv.org/abs/2612.27196v1",
+      "https://arxiv.org/pdf/2612.27196v1#page=10",
+      "https://arxiv.org/pdf/2612.27196v1#page=16",
+      "https://arxiv.org/pdf/2612.27196v1#page=18",
+      "https://arxiv.org/pdf/2612.27196v1#page=7",
+      "https://arxiv.org/pdf/2612.27196v1#page=8",
+      "https://arxiv.org/pdf/2612.27196v1#page=9",
+      "https://doi.org/10.22331/q-2026-07-08-2157",
+      "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    ],
+    "Q29": [
+      "https://arxiv.org/abs/2607.21811v2",
+      "https://arxiv.org/abs/2607.28602v2",
+      "https://arxiv.org/abs/2612.27196v1",
+      "https://arxiv.org/pdf/2607.28602v2#page=24",
+      "https://arxiv.org/pdf/2612.27196v1#page=10",
+      "https://arxiv.org/pdf/2612.27196v1#page=16",
+      "https://arxiv.org/pdf/2612.27196v1#page=18",
+      "https://arxiv.org/pdf/2612.27196v1#page=7",
+      "https://arxiv.org/pdf/2612.27196v1#page=8",
+      "https://arxiv.org/pdf/2612.27196v1#page=9",
+      "https://doi.org/10.22331/q-2026-07-08-2157",
+      "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    ],
+    "Q30": [
+      "https://arxiv.org/abs/1210.4359",
+      "https://arxiv.org/abs/2611.05943v1",
+      "https://arxiv.org/abs/2611.09504",
+      "https://doi.org/10.1137/S0097539793250767",
+      "https://doi.org/10.22331/q-2026-07-08-2157",
+      "https://eccc.weizmann.ac.il/report/2010/072/",
+      "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    ],
+    "Q31": [
+      "https://arxiv.org/abs/0807.1679",
+      "https://arxiv.org/abs/0807.1679v1",
+      "https://arxiv.org/abs/1606.07491",
+      "https://arxiv.org/abs/1606.07491v3",
+      "https://arxiv.org/abs/2609.26050",
+      "https://arxiv.org/abs/2609.26050v1"
+    ],
+    "Q32": [
+      "https://arxiv.org/abs/2607.28602v2",
+      "https://arxiv.org/abs/2612.27196v1",
+      "https://arxiv.org/pdf/2607.28602v2#page=24",
+      "https://arxiv.org/pdf/2612.27196v1#page=10",
+      "https://arxiv.org/pdf/2612.27196v1#page=16",
+      "https://arxiv.org/pdf/2612.27196v1#page=18",
+      "https://arxiv.org/pdf/2612.27196v1#page=7",
+      "https://arxiv.org/pdf/2612.27196v1#page=8",
+      "https://arxiv.org/pdf/2612.27196v1#page=9",
+      "https://doi.org/10.22331/q-2026-07-08-2157",
+      "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    ],
+    "Q33": [
+      "https://arxiv.org/abs/2607.28602v2",
+      "https://arxiv.org/abs/2612.27196v1",
+      "https://arxiv.org/pdf/2612.27196v1#page=10",
+      "https://arxiv.org/pdf/2612.27196v1#page=16",
+      "https://arxiv.org/pdf/2612.27196v1#page=18",
+      "https://arxiv.org/pdf/2612.27196v1#page=7",
+      "https://arxiv.org/pdf/2612.27196v1#page=8",
+      "https://arxiv.org/pdf/2612.27196v1#page=9",
+      "https://doi.org/10.22331/q-2026-07-08-2157",
+      "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    ],
+    "R01": [
+      "https://arxiv.org/abs/1304.3658",
+      "https://arxiv.org/abs/2607.25838v2",
+      "https://arxiv.org/pdf/2607.25838v2#page=14",
+      "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+      "https://doi.org/10.1109/18.243431",
+      "https://doi.org/10.1109/TIT.1978.1055892"
+    ],
+    "R02": [
+      "https://arxiv.org/abs/2607.25838v2",
+      "https://arxiv.org/pdf/2607.25838v2#page=14",
+      "https://crypto.ethz.ch/publications/MauWol99a.html",
+      "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    ],
+    "R03": [
+      "https://arxiv.org/abs/1709.05174v7",
+      "https://arxiv.org/abs/2607.25838v2",
+      "https://arxiv.org/pdf/1709.05174#page=9",
+      "https://arxiv.org/pdf/1709.05174v7#page=9",
+      "https://arxiv.org/pdf/2607.25838v2#page=14",
+      "https://crypto.ethz.ch/publications/MauWol99a.html"
+    ],
+    "R04": [
+      "https://arxiv.org/abs/2607.25838v2",
+      "https://arxiv.org/pdf/2607.25838v2#page=14",
+      "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    ],
+    "R05": [
+      "https://arxiv.org/abs/1709.05174v7",
+      "https://arxiv.org/abs/2607.25838v2",
+      "https://arxiv.org/pdf/1709.05174#page=9",
+      "https://arxiv.org/pdf/2607.25838v2#page=14",
+      "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    ],
+    "R06": [
+      "https://arxiv.org/abs/1709.05174v7",
+      "https://arxiv.org/abs/2607.25838v2",
+      "https://arxiv.org/pdf/1709.05174#page=9",
+      "https://arxiv.org/pdf/2607.25838v2#page=14",
+      "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    ],
+    "R07": [
+      "https://arxiv.org/abs/1709.05174v7",
+      "https://arxiv.org/abs/2607.25838v2",
+      "https://arxiv.org/pdf/1709.05174#page=9",
+      "https://arxiv.org/pdf/2607.25838v2#page=14",
+      "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    ],
+    "R08": [
+      "https://arxiv.org/abs/2607.25838v2",
+      "https://arxiv.org/pdf/2607.25838v2#page=14",
+      "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    ],
+    "R09": [
+      "https://arxiv.org/abs/2607.25838v2",
+      "https://arxiv.org/pdf/2607.25838v2#page=14",
+      "https://crypto.ethz.ch/publications/MauWol99a.html",
+      "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    ],
+    "R10": [
+      "https://arxiv.org/abs/2607.25838v2",
+      "https://arxiv.org/abs/quant-ph/9604005",
+      "https://arxiv.org/abs/quant-ph/9605038",
+      "https://arxiv.org/pdf/0711.4282#page=3",
+      "https://arxiv.org/pdf/2010.11891#page=4",
+      "https://arxiv.org/pdf/2607.25838v2#page=14",
+      "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+      "https://doi.org/10.1103/PhysRevA.103.032436",
+      "https://doi.org/10.1103/PhysRevLett.100.140403"
+    ],
+    "R11": [
+      "https://arxiv.org/abs/2611.37185v2",
+      "https://arxiv.org/abs/2612.06566",
+      "https://arxiv.org/abs/2612.06566v1",
+      "https://arxiv.org/abs/quant-ph/0306078"
+    ],
+    "R12": [
+      "https://arxiv.org/abs/1709.05174v7",
+      "https://arxiv.org/abs/2611.37185v2",
+      "https://arxiv.org/abs/2612.06566",
+      "https://arxiv.org/abs/2612.06566v1",
+      "https://arxiv.org/pdf/1709.05174#page=9",
+      "https://crypto.ethz.ch/publications/MauWol99a.html",
+      "https://www.mefyi.com/papers/ppt2-qutrit-twirls/",
+      "https://www.mefyi.com/papers/ppt2-qutrit-twirls/ppt2-qutrit-twirls.pdf#page=37",
+      "https://www.mefyi.com/papers/ppt2-qutrit-twirls/ppt2-qutrit-twirls.pdf#page=40"
+    ],
+    "R13": [
+      "https://arxiv.org/abs/2611.37185v2",
+      "https://arxiv.org/abs/2612.06566",
+      "https://arxiv.org/abs/2612.06566v1"
+    ]
+  },
+  "principal_references": "PRIOR-WORK.json",
+  "principal_records": 84,
+  "citation_index": "CITATION-AUDIT.json"
+}

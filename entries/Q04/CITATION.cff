@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite CRY-01-Q04 in Cryptography, Volume I. Cite the underlying papers separately."
+type: dataset
+title: "CRY-01-Q04 — Structure of optimal strategies and robust recovery"
+version: "1.0.0"
+authors:
+  - family-names: "Yang"
+    given-names: "Yang-Guang"
+    orcid: "https://orcid.org/0000-0001-9236-7544"
+license:
+  - CC-BY-4.0
+  - MIT
+abstract: "Quantitative rigidity estimates at fixed key count use a positive reserve in two agreement blocks. Restoring the reference marginal after projection is essential for the channel interpretation."
+url: "https://github.com/yangyangguang1991-tech/cryptography-01/tree/main/entries/Q04"

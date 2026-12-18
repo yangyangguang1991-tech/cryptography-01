@@ -1,0 +1,83 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Two-way simulation for partitions and finite group quotients},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{R09-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-R09}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.055}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Two-way simulation for partitions\\ and finite group quotients}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+For class-preserving local partitions of a Latin-square source the intrinsic information is $f(t)+(1-t)C/2$, with $t=x/(1+x)$ and $f(t)=1-h_2(t)$ up to one half and zero above it.
+
+Here $C$ is the lower convex envelope at the uniform label law of the sum of the light- and heavy-block mutual informations as functions of the posterior label law.
+\end{abstract}
+
+\section{Mathematical setting}
+In the basic source each side has $q$ light and $q$ heavy letters. A light pair has weight one and a shared Eve label from a Latin square. A matched heavy pair of index $j$ has weight $q$ and the same label $j$. Other heavy pairs are absent. Each ordered light-heavy or heavy-light pair has weight $x$ and its own Eve label. Divide by $2q^2(1+x)$. For four letters the light indices are $0,1$, the heavy letters $2,3$, the Latin square is XOR and $x=8a$. Intrinsic information minimizes $I(X;Y\mid W)$ over channels from Eve's record $Z$ to $W$.
+
+\section{Argument}
+For posterior label law $\lambda$, sample $h$ from that law and choose a uniform light row $i$. Take the unique column $j$ with label $h$. Let $L(\lambda)$ be the mutual information of the two light partition outputs and $D(\lambda)$ that of the two heavy partition outputs on $h$. Minimize the average of $L+D$ over mixtures with mean the uniform label law to obtain $C$. A supporting hyperplane and the simplex dimension give at most $q$ posteriors. A zero diagonal cost requires a mixture supported on posteriors giving independence in both blocks. For the total intrinsic information to vanish, the class term must also vanish.
+
+For group multiplication and normal subgroups $A,B,C_0,D_0$ on the four respective partitions the reduced alphabet is $G/(ABC_0D_0)$. Conditional uniform sampling in cosets gives the operational simulation in both directions. The diagonal cost is the logarithm of the quotient size. In the reverse simulation, the public index $k$ is recoverable from the degraded record. Revealing it therefore gives no additional side information.
+
+\ifnum\value{page}=1\relax\newpage\fi
+\section{Scope and limitations}
+The convex optimization applies to arbitrary class-preserving partitions. The stronger equivalence of secret-key rates uses the group structure. It leaves the quotient's numerical two-way rate to be determined.
+
+\section{Relation to prior work}
+Renner and Wolf introduced the four-letter example. Pauwels, Gisin and Renner provide the four-letter context. The formula extends the partition calculation under a class-preservation assumption, with a separate simulation for the stated quotient maps~\cite{prior1,prior2,prior3}.
+
+\paragraph{Supporting manuscript.} See~\cite{cry1} for details and the scope of the argument.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Latin-square sources, information and communication}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/R09/papers/latin-sources/main.pdf}{CRY-01-R09}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Jef Pauwels, Nicolas Gisin, Renato Renner. \emph{Bipartite Bound Information Exists}. \href{https://arxiv.org/abs/2607.25838v2}{arXiv:2607.25838v2 (2026)}. \href{https://arxiv.org/pdf/2607.25838v2\#page=14}{p. 14}.
+\bibitem{prior2} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\bibitem{prior3} Ueli Maurer, Stefan Wolf. \emph{Unconditionally Secure Key Agreement and the Intrinsic Conditional Information}. \href{https://crypto.ethz.ch/publications/MauWol99a.html}{IEEE Transactions on Information Theory 45 (1999), 499--514}.
+\end{thebibliography}
+\end{document}

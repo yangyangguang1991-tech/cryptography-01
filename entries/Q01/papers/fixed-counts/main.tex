@@ -1,0 +1,208 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Fixing both branch counts in a Clifford splitting strategy},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{fixed-counts-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 063}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\ii}{\mathrm i}
+\newtheorem{thm}{Theorem}
+\title{Fixing both branch counts in a Clifford splitting strategy}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+The two local reflections of the complementary-source construction conserve two branch counts. Fixing their totals and introducing a single additional leaf mode in a superposition of fifty occupation classes gives a physical channel with joint guessing probability above $17/32+599/(1000K)$ for every $K\ge216$. Each of two polynomials of degree at most four certifies infinitely many key counts. The improvement is in the finite-size term.
+\end{abstract}
+
+\section{The game and the local test}
+Let $\Gamma_1,\ldots,\Gamma_K$ be pairwise anticommuting Hermitian unitaries on a finite-dimensional space of dimension $d$. The bit $m$ at key $i$ is encoded as $(I+(-1)^m\Gamma_i)/d$. A channel splits the ciphertext before the separated receivers learn $i$.
+
+\begin{thm}
+For every integer $K\ge216$ and every such family, a single channel and two families of local binary projective measurements give joint success strictly above
+\[
+                  \frac{17}{32}+\frac{599}{1000K}
+                  > \frac12+\frac1{2\sqrt K}
+\]
+separately for each bit and key. The same lower bound holds in the monogamy game.
+\end{thm}
+This improves the threshold $218$ of the explicit construction in \cite{source}. The comparison on the right is the conjectured score of \cite{bb}. It follows by squaring at $216$, and then using that $x/32+599/1000-\sqrt x/2$ increases for $x\ge216$.
+
+Use one central register $(R,B,C)$ of dimensions $(2,3,4)$ and $K$ leaves $(F_i,B'_i,C'_i)$ of dimensions $(2,4,3)$. For a single leaf abbreviate the two triples to a centre and a leaf. Use the following reflections $P$ on $BB'$ and $Q$ on $CC'$ from \cite{source}, indexed by $4b+b'$ and $3c+c'$ respectively, starting at zero. The table gives all nonzero strict upper triangular entries of $4P,4Q$. The diagonal vanishes, and the lower entries are obtained by adjoint symmetry.
+\[
+\begin{array}{c|l|l}
+ & 4P & 4Q\\\hline
+ -4\ii&(0,1)&(0,3)\\
+ 4&(6,11),(7,10)&(8,10)\\
+ -4& &(7,11)\\
+ 2&(2,3)&(6,9)\\
+ \sqrt6&(2,5),(2,9),(3,8)&(2,9),(4,6),(5,6)\\
+ -\sqrt6&(3,4)&(1,9)\\
+ 3&(4,5)&(1,4)\\
+ -3&(8,9)&(2,5)\\
+ 1&(5,8)&(2,4)\\
+ -1&(4,9)&(1,5)
+\end{array}
+\]
+Both scaled matrices have pairwise orthogonal columns of squared norm $16$. For the Pauli matrices $Z,X$, put
+\[
+    J=Z_R Z_F P,\qquad T=X_R X_F Q,\qquad
+    \Pi=(I+J)(I+T)/4,\qquad S=\sum_{i=1}^K\Pi_i .
+\]
+The factors $J,T$ are commuting reflections. Here $\Pi_i$ acts on the centre and leaf $i$.
+
+\section{The two conserved counts}
+Write $\ket{x_k}=(\ket0+(-1)^k\ket1)/\sqrt2$. In the following reduced basis the centre and leaf vectors are
+\[
+ \ket{r}=\ket{j,b,2s+j},\quad r=(j,b,s),\qquad
+ \ket{k,t,h}_{\rm raw}=\ket{x_k,2t+k,h}.
+\]
+The quantities $j,s,k,t$ are bits and $b,h\in\{0,1,2\}$. Assign the centre the pair of counts $([b>0],s)$ and the leaf the pair $(t,[h>0])$. All transitions of $P$ flip $k$ while preserving $[b>0]+t$, and every transition of $Q$ flips $j$ while preserving $s+[h>0]$. Meanwhile $Z_F$ flips the $X$-basis index $k$ and $X_R$ flips the computational index $j$. Thus $J,T$ preserve the reduced space and the two total counts. Both conclusions can also be verified directly from the table.
+
+Use the following orthonormal basis $v_0,\ldots,v_{11}$ of the reduced leaf space. Put
+\[
+    v_t=\frac{\ket{0,t,t}_{\rm raw}+\ket{1,t,2t}_{\rm raw}}{\sqrt2},\qquad
+    v_{2+t}=\frac{\ket{0,t,t}_{\rm raw}-\ket{1,t,2t}_{\rm raw}}{\sqrt2},
+    \qquad t=0,1 .
+\]
+Use the eight remaining raw triples, in lexicographic order, for $v_4,\ldots,v_{11}$. Each mode has a well-defined count pair. In particular $v_0,v_1$ have counts $(0,0),(1,1)$.
+
+Set $n=\lfloor K/2\rfloor+1$, $m'=K-n$ and $\epsilon=K\bmod 2$. Fix both totals at $n$. We use all ordered leaf strings of modes $0,1$ with at most one exceptional leaf in a mode $\ell\ge2$. One class comprises a centre $r$ and an occupation vector $x=(x_0,\ldots,x_{11})$. Enumerate first by exceptional mode in the order
+\[
+                    \varnothing,2,3,4,5,6,7,8,9,10,11,
+\]
+and then by $r$ in lexicographic order. For an absent exception set $(t,h')=(0,0)$, otherwise take the count pair of $v_\ell$. Retain $r$ exactly when
+\[
+                    a=[b>0]+t=s+h' .
+\]
+Set $x_1=n-a$, and $x_\ell=1$ if there is an exception. Fill the remaining positions with mode zero. These rules yield fifty classes.
+
+\section{An explicit vector}
+For a class $i$ set $d_i=u_i+\ii w_i$ using the following two lists, read down the table in consecutive groups of ten.
+\[
+\begin{array}{c|r@{\quad}r@{\quad}r@{\quad}r@{\quad}r@{\quad}r@{\quad}r@{\quad}r@{\quad}r@{\quad}r}
+u&500&500&0&500&0&500&3&4&250&3\\
+ &250&4&-17&-15&0&-17&0&-15&-29&-136\\
+ &136&29&-159&350&350&-159&117&-117&92&-13\\
+ &259&-92&-259&13&134&302&-302&-134&25&-162\\
+ &-162&25&-183&-183&92&-13&259&-92&-259&13\\\hline
+w&0&0&0&0&0&0&-345&49&0&345\\
+ &0&-49&0&0&0&0&0&0&2&13\\
+ &13&2&12&24&-24&-12&-33&-33&-8&-7\\
+ &0&-8&0&-7&13&-24&-24&13&2&-13\\
+ &13&-2&-33&33&8&7&0&8&0&7
+\end{array}
+\]
+Assign to \emph{each ordered string} of this class the amplitude
+\[
+ z_i=d_i
+ \begin{cases}
+      K+(1-\epsilon)[b=0],&\ell=\varnothing,\\
+      \sqrt2,&\text{otherwise}.
+ \end{cases}
+\]
+The resulting vector $\eta$ is nonzero and invariant under all permutations of the leaves. Its normalization is a resource prepared before the ciphertext arrives.
+
+For the proof let $\rho=(m'+1)/\binom Kn$ and $f_i=\rho K!/\prod_l x_l!$. The factorials give
+\[
+\begin{array}{c|ccc}
+ &a=0&a=1&a=2\\\hline
+ \ell=\varnothing&m'+1&n&\text{unused}\\
+ \ell\ne\varnothing&m'(m'+1)&n(m'+1)&n(n-1)
+\end{array}
+\]
+for the values of $f_i$. The scaled squared norm is $\mathcal N=\rho\|\eta\|^2=\sum_i f_i|z_i|^2$. Write $H=256\Pi$ in the reduced centre and mode basis. This scale accounts for the two factors $4I+4J,4I+4T$ and the two appearances of the scaled leaf vectors $2v_l$. Then
+\[
+ \mathcal S=256\rho\langle\eta,S\eta\rangle
+    =\sum_{i=(r,x)}f_i
+     \sum_{l,h,r'} x_l H_{r'h,rl}\,\overline{z_{(r',x-e_l+e_h)}}z_i .
+\]
+Here $e_l$ is the unit vector of mode $l$, and amplitudes outside the list are zero. Indeed each input string has $x_l$ possible positions in mode $l$. One application of a local term changes at most that position and the centre.
+
+\section{Integer verification for all key counts}
+For $K=216+\epsilon+2y$, set
+\[
+        F_\epsilon(y)=1000\mathcal S-(136000K+256\cdot599)\mathcal N .
+\]
+The allowed transitions in the displayed sum do not depend on $y\ge0$ since the two large mode counts are positive and the class differences are independent of $y$. A class without an exception has $f_i$ of degree one and $z_i$ of degree one. A class with an exception has $f_i$ of degree two and $z_i$ constant. Since $x_l$ is affine, $\mathcal S$ and $K\mathcal N$ have degree at most four. All computations are in $\mathbb Z[\ii,\sqrt2,\sqrt3]$.
+
+Write $\Delta F(y)=F(y+1)-F(y)$. The following entries are integer lower bounds on $\Delta^j F_\epsilon(0)$, with zero in the last column an exact equality.
+\[
+\begin{array}{c|rrrrr}
+\epsilon\backslash j&0&1&2&3&4\\\hline
+0&157990476128969&20787201320857&681322316514&8911295934&0\\
+1&347134002993880&24369495950735&714895773684&8911295934&0
+\end{array}
+\]
+Run \texttt{python -B check.py} with assertions enabled. This standalone script computes $H$ and the two sums using integer basis coordinates. For each real radical $\sqrt r$ it uses the integer square root of $10^{40}r$ to obtain endpoints spaced by at most $10^{-20}$. It evaluates the differences by subtraction before applying these bounds. The table proves $F_\epsilon(y)>0$ by the Newton expansion $\sum_{j=0}^4\binom yj\Delta^jF_\epsilon(0)$ for all integers $y\ge0$. This is the asserted lower bound on the expectation of $S/K$ in the normalized state, and permutation invariance gives the same bound for each $\Pi_i$.
+
+\section{The channel}
+We include the lifting argument from \cite{source}. For a copy $G_i$ of the Clifford family on the input put
+\[
+ D_i=G_i Z_R Z_{F_i},\qquad E_i=G_i X_R X_{F_i}.
+\]
+Each family anticommutes at distinct indices. Every $D_i$ commutes with every $E_j$, since two signs cancel. Use increasing order for both products below and apply the isometry
+\[
+ W\phi=2^{-K}\sum_{\alpha,\beta\in\{0,1\}^K}
+   \ket{\alpha}\ket{\beta}\otimes D^\alpha E^\beta\phi .
+\]
+This is an isometry because each controlled word is unitary. Discard the last output. Bob receives the first string, $B$ and every $B_i'$. Charlie receives the second string, $C$ and every $C_i'$. On each string use the reflection
+\[
+         L_i\ket\alpha=(-1)^{\sum_{j>i}\alpha_j}
+                          \ket{\alpha\oplus e_i}.
+\]
+Right multiplication of the controlled words shows that $L_i$ on the first string intertwines with $D_i$, and on the second with $E_i$. Bob measures $L_iP_{BB_i'}$ and Charlie measures $L_iQ_{CC_i'}$ on their respective outputs.
+
+For the splitting game take $G_i=\Gamma_i$. Pulling the two correct-sign projections back through $W$ gives exactly $\Pi_i$ on the resource, since on the input support $G_i$ equals the correct sign. For the monogamy game use $G_i=\overline{\Gamma_i}$ and apply the channel to half of a maximally entangled pair whose other half is given to the referee. The identity $(\Gamma_i\otimes\overline{\Gamma_i})\ket{\Phi}=\ket{\Phi}$ gives the same joint score. Neither implementation uses postselection. This proves the theorem.
+
+\paragraph{Scope.}
+The vector above came from optimizing the expectation of $S$ on the indicated occupation classes at $K=216$. The proof uses only the displayed integer lists and fixed local reflections. It gives a finite-size improvement without determining the optimum or changing the limiting lower bound. This lower-bound argument makes no claim of optimality at smaller key counts. The \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/shared-controls/main.pdf}{companion paper}s add phase controls and reduce the range left undecided by this construction.
+
+\begin{thebibliography}{9}
+\bibitem{bb} P. Botteron, A. Broadbent, E. Culf, I. Nechita, C. Pellegrini and D. Rochette.
+\href{https://arxiv.org/pdf/2410.23064v2}{Towards Unconditional Uncloneable Encryption}, Quantum 10, 2157 (2026).
+\bibitem{source} Yang-Guang Yang. \emph{Two complementary sources give a joint guessing probability of $17/32$ for Clifford encryption}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/complementary-labels/main.pdf}{CRY-01-Q01}.
+\end{thebibliography}
+\end{document}

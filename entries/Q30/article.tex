@@ -1,0 +1,82 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Error tolerance for repeated anticommuting measurements},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{Q30-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-Q30}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.05}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-1.7ex plus -1ex minus -.2ex}{0.8ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Error tolerance for repeated anticommuting measurements}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+We derive a corollary of the monogamy and concentration bounds. Let $N$ count positions where two receivers both guess correctly for independent uniform keys on $n$ referee registers. For $v=1/K+(1-1/K)/\sqrt2$ and $v<q\le1$, $\Pr(N\ge nq)\le\exp[-nD(q\Vert v)]$.
+\end{abstract}
+
+\section{Mathematical setting}
+For the base game let $\Gamma_1,\ldots,\Gamma_K$ be pairwise anticommuting Hermitian involutions on a $d$-dimensional space. They are traceless by conjugation when $K\ge2$. For a one-key encoding we require $\operatorname{Tr}\Gamma_1=0$. A uniform sign $b$ is encoded as $(I+b\Gamma_i)/d$. Before the key $i$ is disclosed, a channel distributes two registers. After learning it, both noncommunicating receivers must output $b$. With uniform keys the reference probability is $p_K=(1+1/\sqrt K)/2$. With prior $\pi$ it is $(1+\|\pi\|_2)/2$. A relaxation can give an upper bound without giving a realizable strategy.
+
+\section{Argument}
+Apply the existing subset-success method of Escolà-Farràs and Speelman. For distinct questions, the product of two outcome projectors has norm $1/\sqrt2$ by anticommutation, since $PQP=P/2$ and identical questions contribute at most one (zero for opposite outcomes). The product measurement comparison on a prescribed subset of size $s$ gives the all-correct bound $v^s$. Expand $\mathbb E e^{tN}$ as a sum over subsets to obtain at most $(1-v+ve^t)^n$ for $t>0$. Exponential Markov and minimization give binary relative entropy $D(q\Vert v)=q\log(q/v)+(1-q)\log((1-q)/(1-v))$, with natural logarithms and endpoints by continuity.
+
+\newpage \section{Scope and limitations}
+This corollary allows errors in the answers. The referee uses ideal projective measurements, with independent uniform questions independent of the initial state. Receivers may make joint measurements over the entire question string and the initial state may correlate registers. The tail parameter is not a claimed exact one-shot value.
+
+\section{Relation to prior work}
+This is a literature corollary. The all-correct estimate follows from Tomamichel et al., Theorem 4. The subset argument is the general implication of Escolà-Farràs and Speelman, Theorem~5 (p.~5), using the generalized Chernoff bound of Panconesi and Srinivasan as stated by Impagliazzo and Kabanets, Theorem 1.1. Beigi and Tomamichel also study the sharp BB84 threshold~\cite{prior1,prior2,prior3,prior4,prior5,prior6}.
+
+\paragraph{Supporting manuscript.} See~\cite{cry1} for details and the scope of the argument.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Subset bounds and upper tails for two parallel tests}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q30/papers/subset-tails/main.pdf}{CRY-01-Q30}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. \emph{Towards Unconditional Uncloneable Encryption}. \href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}. \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=12}{p. 12}.
+\bibitem{prior2} Marco Tomamichel, Serge Fehr, J\k{e}drzej Kaniewski, Stephanie Wehner. \emph{A Monogamy-of-Entanglement Game with Applications to Device-Independent Quantum Cryptography}. \href{https://arxiv.org/abs/1210.4359}{arXiv:1210.4359, Theorem 4}.
+\bibitem{prior3} Llorenç Escolà-Farràs, Florian Speelman. \emph{Sharp error tolerance of the monogamy-of-entanglement game}. \href{https://arxiv.org/abs/2611.09504}{arXiv:2611.09504v2 (2026), Lemma 1, Theorem 3 and Theorem 5 (p.~5)}.
+\bibitem{prior4} Alessandro Panconesi, Aravind Srinivasan. \emph{Randomized Distributed Edge Coloring via an Extension of the Chernoff--Hoeffding Bounds}. \href{https://doi.org/10.1137/S0097539793250767}{SIAM Journal on Computing 26 (1997), 350--368}.
+\bibitem{prior5} Russell Impagliazzo, Valentine Kabanets. \emph{Constructive Proofs of Concentration Bounds}. \href{https://eccc.weizmann.ac.il/report/2010/072/}{ECCC TR10-072 (2010), Theorem 1.1}.
+\bibitem{prior6} Salman Beigi, Marco Tomamichel. \emph{Norm Bounds on Sums of Positive Operators with Applications to Monogamy Games and Quantum Key Distribution}. \href{https://arxiv.org/abs/2611.05943v1}{arXiv:2611.05943v1 (2026)}.
+\end{thebibliography}
+\end{document}

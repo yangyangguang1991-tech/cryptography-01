@@ -1,0 +1,130 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Separating one copy and eliminating local coins on blocks},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{private-coins-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 122}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\title{Separating one copy and eliminating local coins on blocks}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We compare deterministic and privately randomized binary rules for processing a correlated source. We give one-letter results for the four-letter source and analyze the implications of allowing independent copies of an arbitrary finite source.
+\end{abstract}
+
+\section*{Relation to prior work}
+Renner and Wolf proposed the four-letter distribution. Khesin, Tung and Vedula developed the binarization questions for this source in Section 7. The hypotheses on the local rules and on the processing of the side information are specified here for each result~\cite{prior1,prior2,prior3}.
+
+For finite variables write $I_\downarrow(A;B|Z)=\inf_{Z\to W} I(A;B|W)$ with logs to base two. The infimum is attained. Indeed each output corresponds to a posterior on the support of $Z$ and the induced conditional mutual information is a continuous function of this posterior. The convex hull of its graph is compact in finite dimension. Minimizing the last coordinate with posterior barycenter fixed at the prior yields a finite mixture. Conversely posterior weights $p_w$ and posteriors $\pi_w$ give a channel $p_w\pi_w(z)/p_z$ on positive input atoms. Thus zero is equivalent to conditional independence on every positive output.
+
+\section{The four-letter source}
+Light letters are $0,1$ and heavy letters $2,3$. Give each light pair mass one with Eve label the XOR. Give the matched heavy pair $(2+i,2+i)$ mass two and label $i$ for $i=0,1$. Unmatched heavy pairs are absent. Each ordered mixed pair has mass $x$ and its own private Eve label. Divide by $8(1+x)$.
+
+\begin{thm}
+All deterministic one-letter pairs of bits admit erasure of their dependence by Eve precisely when $x\ge1$. For $1\le x\le26/25$ some randomized pair does not. A deterministic pair on 125 copies also fails to admit erasure throughout this interval.
+\end{thm}
+\begin{proof}
+Test the class bits. On each output the two diagonal masses agree, say $s_w$, as each shared label has two units on each diagonal. For off-diagonal masses $u_w,v_w$ independence forces $s_w=\sqrt{u_wv_w}$. Summing gives $4\le4x$ by Cauchy--Schwarz. For sufficiency treat $x=1$ and leave excess mixed mass at private labels. If either heavy pair is merged, pooling all labels gives a product after binarization since the original matrix is $\mathbf1\mathbf1^\top+(e_2-e_3)(e_2-e_3)^\top$. If both heavy pairs are separated but a light pair is merged, keep the shared labels and send each mixed cell to the index of its heavy letter. On each output all four class masses equal two, heavy symbols are fixed and light marginals uniform. Merging either light pair removes the only remaining dependence, the light-light XOR. Otherwise flip local answers to orient both heavy pairs as $0,1$. Pool shared mass and add only the mixed cells with unequal answers. The light pairs contribute one in every binary cell and the heavy pairs add two on each diagonal. The mixed cells add two on each off-diagonal. The resulting table is constant, with unused cells left private.
+
+Now output one independently on each side with probabilities $(5,13,0,32)/32$ on its four letters. Let $U=32A-9,V=32B-9$ and $H=(-9,23)$. On shared label $i$ the total unnormalized contribution to $(U-t)(V-t)$ is
+$F_i=2(t^2+16(-1)^i)+2(H_i-t)^2$.
+On a private unit of mass it is $G_j=(H-t)(L-t)$ for $(H,L)$ in lexicographic order from $\{-9,23\}\times\{-4,4\}$. Each pair occurs twice. Set
+\[
+ d=(432053,567947),\qquad C=(21371,152588,205564,101231).
+\]
+The quadratics $C_jF_i+d_iG_j$ have positive leading coefficients. For coefficients $(a,b,c)$ in descending order their $4ac-b^2$ values are the rows
+\[
+\begin{pmatrix}
+100580511&468892191&949445231&134486236609295\\
+81404813938271&516106029064095&3612622319&559020879
+\end{pmatrix}.
+\]
+Since $\min F_0=113,\min F_1=497$, $g=\min_i F_i/d_i\ge113/432053$. Choosing a minimizing index proves $G_j/g\ge-C_j$ and both $F_i/g\ge d_i$. For any output-dependent $t$ the same fraction of every cell of a shared label is transferred to a given output. Summing gives
+\[
+ \E[(U-t_W)(V-t_W)/g(t_W)]
+ \ge L(x)=(1000000-961508x)/(8(1+x)).
+\]
+At $t_W=(\E[U|W]+\E[V|W])/2$ the conditional numerator becomes $1024\Cov(A,B|W)-(\E[U-V|W])^2/4$. Hence $\E|\Cov(A,B|W)|\ge L(x)/M$ where $M=1024\cdot432053/113$. Here $L(x)\ge33/17$ throughout the interval. This rules out independence.
+
+For a deterministic realization reserve disjoint blocks of 62 draws on each side in addition to one core draw. Multiply the vector of local light indicators over $\F_2$ by a five-row matrix listing each nonzero column twice. Every nonzero output character uses 32 inputs. On a shared label the class is fair. On a private label it is known. For such a character $\chi$ and auxiliary Eve string $Z$, $|\E[\chi\mid Z]|$ is one if every selected label is private and zero otherwise. Thus $\E_Z|\E[\chi\mid Z]|=(x/(1+x))^{32}$ by independence across sites. Fourier inversion and the triangle inequality give average variation from uniform at most $31(26/51)^{32}/2$ per side. Interpret the five bits as an integer in $[0,31]$ and compare it strictly below the corresponding numerator of the bit rule. The resulting joint law including Eve is within $\delta=62(26/51)^{32}$ of the independent-coin law with the auxiliary Eve flags. Those flags are independent of the ideal core and can be generated by Eve. The two Eve marginals coincide and variation contracts under any channel. For binary variables the covariance changes by at most three times conditional variation, by bounding the joint one probability and each marginal separately. Thus the average absolute covariance remains at least $(33/17)/M-3\delta>0$, the last rational comparison also verified by the supplied program. Compactness proves strict positivity.
+\end{proof}
+
+\section{Arbitrary finite memoryless sources}
+\begin{thm}
+If all pairs of deterministic local bits have zero intrinsic information for every finite power, the same holds with independent private coins. The reverse implication follows by ignoring coins.
+\end{thm}
+\begin{proof}
+If either observation is determined by Eve, retaining Eve's information gives independence even with fresh local coins. Otherwise $\rho_X=\sum_z p_z\sum_x p(x|z)^2<1$ and similarly $\rho_Y<1$. Suppose a randomized pair on $n$ copies has intrinsic information $\eta>0$. Give each side a separate disjoint auxiliary block of $m$ new copies. For each local core word $u$ and auxiliary word $v$, draw a table entry independently with the desired Bernoulli probability $\theta(u)$. Given the auxiliary Eve word $z^m$, the probability of one for a fixed table is the weighted sum of these entries with weights $p(v|z^m)$. Its mean over tables is $\theta(u)$ and its variance is bounded by $\sum_v p(v|z^m)^2/4$. Cauchy--Schwarz and independence give average absolute error at most $\rho_X^{m/2}/2$. Apply the same construction independently on the other side. Conditioned on the core and auxiliary flags the two auxiliary blocks are independent. Total variation between product laws is at most the sum of the marginal errors. Averaging therefore gives fixed tables with joint error at most $\epsilon=(\rho_X^{m/2}+\rho_Y^{m/2})/2$, including all Eve symbols.
+
+Extra independent flags leave the ideal infimum unchanged since a channel can sample them privately. Each degradation contracts variation. For two laws within variation $e$, split off the common sublaw of mass $1-e$. For an alphabet of size $d$, conditional entropy lies between the conditional entropies averaged over the split and that average plus the binary entropy $h_2(e)$, by the chain rule. Thus its change is at most $e\log_2 d+h_2(e)$, regardless of conditioning alphabet. Applying this to $A,B,AB$ bounds conditional information change by $4\epsilon+3h_2(\epsilon)$ for small $\epsilon$. Eventually this is below $\eta$, uniformly over all degradations. The fixed tables give a deterministic positive witness on $n+2m$ copies, a contradiction.
+\end{proof}
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Andrey Boris Khesin, Andrew Tung, Karthik Vedula. \emph{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. \href{https://arxiv.org/abs/2308.09031v2}{arXiv:2308.09031v2 (2023)}. \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{p. 16}.
+\bibitem{prior2} Jef Pauwels, Nicolas Gisin, Renato Renner. \emph{Bipartite Bound Information Exists}. \href{https://arxiv.org/abs/2607.25838v2}{arXiv:2607.25838v2 (2026)}. \href{https://arxiv.org/pdf/2607.25838v2\#page=14}{p. 14}.
+\bibitem{prior3} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\end{thebibliography}
+\end{document}

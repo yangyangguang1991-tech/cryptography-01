@@ -1,0 +1,1 @@
+{"decodes":1118480,"ranks":37448,"comps":270258,"channels":25543,"covers":1440,"glues":7680}

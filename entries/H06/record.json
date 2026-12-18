@@ -1,0 +1,106 @@
+{
+  "id": "H06",
+  "title": "Layered sets, local balance and adaptive recursion",
+  "topic": "Hidden ports and finite verification games",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "leading-constants",
+    "sequential-experiments",
+    "hidden-chains"
+  ],
+  "check_suites": [
+    "chains",
+    "asymptotic"
+  ],
+  "commands": [
+    {
+      "suite": "chains",
+      "argv": [
+        "verify-chains.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/chains/verify-chains.py.txt"
+    },
+    {
+      "suite": "chains",
+      "argv": [
+        "verify-minimax.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/chains/verify-minimax.py.txt"
+    },
+    {
+      "suite": "chains",
+      "argv": [
+        "verify-nested.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/chains/verify-nested.py.txt"
+    },
+    {
+      "suite": "asymptotic",
+      "argv": [
+        "verify-program.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/asymptotic/verify-program.py.txt"
+    },
+    {
+      "suite": "asymptotic",
+      "argv": [
+        "tail-chains.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/asymptotic/tail-chains.py.txt"
+    },
+    {
+      "suite": "asymptotic",
+      "argv": [
+        "verify-infinite-faces.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/asymptotic/verify-infinite-faces.py.txt"
+    },
+    {
+      "suite": "asymptotic",
+      "argv": [
+        "regularized.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/asymptotic/regularized.py.txt"
+    },
+    {
+      "suite": "asymptotic",
+      "argv": [
+        "coefficient-game.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/asymptotic/coefficient-game.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. Verification of Statistical Properties: Redefining the Possible. arXiv:2611.26951v1 (2026)",
+      "url": "https://arxiv.org/abs/2611.26951v1"
+    },
+    {
+      "title": "arXiv 2611.26951v1, page 22",
+      "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+    }
+  ],
+  "scope": "Local balance suffices for the displayed formula. Without it, a different scalar recursion can still exist. For a five-port root with children $\\{1,2\\}$, $\\{1,3\\}$ and $\\{4,5\\}$ the retention probabilities at ports one and four sum to one and cannot both equal $2/5$. Uniformly choosing between these two ports nevertheless gives survival probability $1/2$ conditional on a zero at the root, as proved in the accompanying chain analysis. The scalar balance hypothesis includes equal cardinalities within each level. Equal port marginals alone do not give this condition.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-H06",
+  "collection_id": "CRY-01",
+  "statement": "For a forced-one family ordered by inclusion, assume all minimal members are on level one and every cover joins consecutive levels. Assume that members at the same level have equal size. With a common port parameter, local balance then permits an exact scalar survival recursion. This covers a single maximal member with regular layers and extends to a prefix-dependent recursion for asymmetric families. The one-step retention probability from level $j$ to a random child is $n_{j-1}/n_j$ for an individual port, where $n_j$ is the common member size.",
+  "relation_to_prior_work": "Sample-based verification motivates the model. Local balance suffices for the size-based layer formula. Other priors can permit different scalar recursions.",
+  "additional_check": "S035",
+  "additional_checks": [
+    "S035"
+  ]
+}

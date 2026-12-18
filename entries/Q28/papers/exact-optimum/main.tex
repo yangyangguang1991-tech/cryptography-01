@@ -1,0 +1,226 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Exact optimality for complementary helper states with arbitrary shared entanglement},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{exact-optimum-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 045}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ev}[1]{\langle #1\rangle}
+\newcommand{\sn}[1]{\lVert #1\rVert_{\rm s}}
+\title{Exact optimality for complementary helper states with arbitrary shared entanglement}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+For the two fixed complementary sources used in the $17/32$ construction, no two local binary measurements can guess both Bell signs with probability greater than $17/32$. This remains true with arbitrary additional input-independent shared entanglement. The proof uses weighted row and column estimates and a separate operator inequality for two middle blocks. It identifies what a further improvement of the independent-source construction would have to change.
+\end{abstract}
+
+\section*{Relation to prior work}
+The objective is that of the game studied by Botteron et al. The optimization fixes the pair of helper sources. Its conclusion is specific to that pair~\cite{prior1}.
+
+\section{Setting and result}
+Write $Z,X$ for the Pauli matrices and $\ket{x_k}=(\ket 0+(-1)^k\ket1)/\sqrt2$. The two sources are the following unit vectors on $(R,B,C)$ and $(F,B',C')$ of dimensions $(2,3,4)$ and $(2,4,3)$ respectively:
+\[
+ U=\frac12\sum_{j=0}^1\ket j(\ket{0,j}+\ket{1+j,2+j}),\qquad
+ V=\frac12\sum_{k=0}^1\ket{x_k}(\ket{k,0}+\ket{2+k,1+k}).
+\]
+A simultaneous measurement of $Z_RZ_F$ and $X_RX_F$ gives two signs. Bob, holding $BB'$, guesses the first. Charlie, holding $CC'$, guesses the second. Both may additionally use local shares of an arbitrary auxiliary state independent of $U,V$. A binary measurement is represented by its Hermitian contraction $P$ or $Q$, the difference of the effects for its two outcomes. With $J=Z_RZ_FP$ and $T=X_RX_FQ$, the joint success probability on this product of sources and the auxiliary state is
+\[
+                             p=\frac14(1+\ev J+\ev T+\ev{JT}).
+\]
+
+\begin{thm}\label{main}
+The optimal value of $p$ is $17/32$, even with additional shared entanglement of unrestricted finite dimension. The same upper bound holds for commuting auxiliary algebras.
+\end{thm}
+
+The lower bound is given by the explicit matrices in the companion article \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/complementary-labels/main.pdf}{\emph{Two complementary sources give a joint guessing probability of $17/32$ for Clifford encryption}}. We also include the attaining blocks below. Arbitrary alternative sources and correlations between the selected central and peripheral registers are outside this theorem.
+
+\newpage
+\section{An inequality for two coupled output blocks}
+In the rest of the proof $\varphi$ denotes the state on the auxiliary systems. Matrices have entries in the corresponding operator algebras. The trace $\Tr$ sums diagonal entries only over the displayed matrix indices. In general $\varphi\Tr$ is not tracial. For a rectangular matrix set
+\[
+ \sn A^2=\tfrac12\varphi\Tr(A^*A)+\tfrac12\varphi\Tr(AA^*).
+\]
+This is the sum of the corresponding squared seminorms of the entries. If $x,y$ belong to commuting algebras then
+\begin{equation}\label{cs}
+ |\varphi(xy)|\le\sn x\sn y .
+\end{equation}
+Indeed the two orderings give the bounds $\sqrt{\varphi(xx^*)\varphi(y^*y)}$ and $\sqrt{\varphi(x^*x)\varphi(yy^*)}$. Average and use Cauchy--Schwarz.
+
+\begin{lem}\label{middle}
+Let $A$ be a two-by-two contraction over one algebra and $y$ an element of a commuting algebra. Then
+\[
+ \Re\varphi(A_{11}-A_{22}+y^*A_{12}-yA_{21})
+          \le 1+\tfrac12(\sn A^2+\sn y^2).
+\]
+\end{lem}
+\begin{proof}
+Let $D=\operatorname{diag}(1,-1)$, $B=DA$, $H=(B+B^*)/2$ and $L=I-H\succeq0$. Put
+\[
+        W=\begin{pmatrix}0&y\\y^*&0\end{pmatrix}.
+\]
+Commutation of entries from different algebras allows the trace of a product of one matrix from each algebra to be cyclically exchanged. Hence the left side equals
+\[
+ \varphi\Tr((I+W)H)=2-\varphi\Tr L-\varphi\Tr(WL).
+\]
+Write $Y=\varphi(yy^*+y^*y)$ and
+$u=\varphi(L_{11}^2+L_{22}^2)$, $v=\varphi(L_{12}L_{21}+L_{21}L_{12})$. By Cauchy--Schwarz on the two off-diagonal entries,
+$|\varphi\Tr(WL)|\le\sqrt{Yv}$. For the second bound let $G=L^{1/2}$, write $y=U|y|$ and set $S=|y|^{1/2}$. The polar factor is in the von Neumann algebra generated by $y$ and commutes with the entries of $G$. One can work in the representation of $\varphi$. Thus
+\[
+ \begin{aligned}
+ |\varphi\Tr(WL)|&\le 2|\varphi(L_{12}y^*)|
+  =2\Big|\sum_k\varphi\big((G_{k1} S)^*(G_{k2} S U^*)\big)\Big|\\
+ &\le 2\sqrt{\varphi(L_{11}|y|)\varphi(L_{22}|y^*|)}
+ \le\varphi(L_{11}|y|+L_{22}|y^*|)\le\sqrt{Yu}.
+ \end{aligned}
+\]
+The first Cauchy--Schwarz step uses $U|y|U^*=|y^*|$. The last uses the two diagonal entries and $|y|^2+|y^*|^2=y^*y+yy^*$.
+
+Taking the smaller bound gives $|\varphi\Tr(WL)|\le\sqrt{Y(u+v)/2}=\sn y\sn L$. Finally $\sn H\le\sn B=\sn A$ and $\sn H^2=2-2\varphi\Tr L+\sn L^2$. Using $2\sn y\sn L\le\sn y^2+\sn L^2$ proves the claim.
+\end{proof}
+
+\newpage
+\section{The six-by-six contractions}
+Write $s,t\in\{0,1\}$ for the branches in $U,V$, respectively. Each term of the source pair has coefficient $1/4$, qubits $\ket{j,x_k}$, and local indices
+\[
+       b=4s(1+j)+2t+k,\qquad c=3(j+2s)+t(1+k).
+\]
+On a $\ket{j,x_k}$ ket the operator $Z_R Z_F$ flips $k$ with sign $(-1)^j$, while $X_R X_F$ flips $j$ with sign $(-1)^k$. Thus only the part of $P$ from $k=0$ to $k=1$ and its adjoint, and the part of $Q$ from $j=0$ to $j=1$ and its adjoint, can affect $p$. In particular the six-by-six operator matrices
+\[
+ M_{(a',t'),(a,t)}=P_{4a'+2t'+1,\,4a+2t},\quad
+ N_{(s',d'),(s,d)}=Q_{3+6s'+d',\,6s+d}
+\]
+are contractions. Here $a,a',d,d'\in\{0,1,2\}$. Group the rows and columns by the sector $\ell=st$. The index of $M$ lies in sector $st$ if $\mathbf1_{a\ne0}=s$ and that of $N$ lies in sector $st$ if $\mathbf1_{d\ne0}=t$. Hence
+\[
+ \begin{array}{c|rrrr}
+ \ell &00&01&10&11\\\hline
+ m_\ell\text{ in }M&1&1&2&2\\
+ n_\ell\text{ in }N&1&2&1&2\\
+ w_\ell&1&1/2&1/2&1/2
+ \end{array}
+\]
+with within-sector order $1,2$ when the size is two. Write $M_{h\ell}$ for a sector block, and similarly for $N$. Define its budget by
+\[
+ C_{h\ell}=\tfrac12\sum_{D\in\{M,N\}}
+ \varphi\Tr\big(w_h D_{h\ell}D_{h\ell}^*\big)
+ +\tfrac12\sum_{D\in\{M,N\}}\varphi\Tr\big(w_\ell D_{h\ell}^*D_{h\ell}\big).
+\]
+By the row and column contraction inequalities in both orderings,
+\begin{equation}\label{budget}
+ \sum_{h,\ell} C_{h\ell}\le\sum_\ell w_\ell(m_\ell+n_\ell)=7 .
+\end{equation}
+Here $M,N$ are counted separately. In each summand the row weight multiplies the product in row order and the column weight multiplies the product in column order. At $h=\ell$ one obtains $C_{\ell\ell}=w_\ell(\sn{M_{\ell\ell}}^2+\sn{N_{\ell\ell}}^2)$.
+
+\paragraph{Moment expansion.}
+Put $A=M_{10,10}$, $y=N_{10,10}$, $B=N_{01,01}$ and $x=M_{01,01}$. Then
+\[
+ 8(\ev J+\ev T)=\Re\varphi(A_{11}-A_{22}+B_{11}-B_{22}),
+\]
+where on the left the expectation includes the sources. Indeed for $J$ the unchanged Charlie label forces $t=t'=0$ and $s=s'$. The terms at $s=0$ cancel under the sign $(-1)^j$. The argument for $T$ exchanges $j,k$ and $s,t$.
+
+\newpage
+\section{Charging the joint moment}
+For $h=s't'$ and $\ell=st$, let
+\[
+ X_j=M_{(s'(2-j),t'),\,(s(1+j),t)},\quad
+ Y_0=N_{(s',2t'),\,(s,t)},\qquad
+ Y_1=N_{(s,t),\,(s',2t')}^* .
+\]
+The order in the last term is crucial. Indeed $j=1$ requires the adjoint of the $j=0$ to $j=1$ block. Since $Z_RX_RZ_FX_F$ flips both qubit labels with factor $-(-1)^{j+k}$, pairing each $k=0$ term with its adjoint gives
+\[
+              8\ev{JT}=\sum_{h,\ell}\Re\varphi(-X_0Y_0+X_1Y_1).
+\]
+In sector $h=\ell=10$ the contribution is $\Re\varphi(-A_{21}y+A_{12}y^*)$. Together with the corresponding single term it is bounded by $1+C_{10,10}$ by Lemma~\ref{middle}. For $h=\ell=01$, the contribution is $\Re\varphi(-xB_{21}+xB_{12}^*)$, giving $1+C_{01,01}$ after inclusion of the other single term.
+
+For all other pairs, use
+\[
+ d_M=1+\mathbf1_{s=s'=0},\qquad d_N=1+\mathbf1_{t=t'=0}.
+\]
+These are upper bounds on the multiplicities of any matrix entry in the joint sum. For $M$, the two possibilities for $j$ use distinct entries unless $s=s'=0$. For $N$ compare $Y_0$ for $(h,\ell)$ and the adjoint of $Y_1$ for $(\ell,h)$. They use distinct entries unless $t=t'=0$. For these remaining pairs,
+\[
+                  d_M d_N\le 4 w_h w_\ell .
+\]
+This follows from the weight table. Both multiplicities are two only for $h=\ell=00$. If just one multiplicity is two, at least one sector is $00$ since the two middle diagonal pairs have already been treated.
+
+For either $j$, $X=X_j$ is an entry in $M_{h\ell}$ and $Y=Y_j$ is an entry in $N_{h\ell}$ or the adjoint of an entry in $N_{\ell h}$. Apply Cauchy--Schwarz to $\varphi(XY)$ and $\varphi(YX)$ separately and then take their average. The displayed weight inequality gives
+\[
+ |\varphi(XY)|\le
+ \frac{w_h\varphi(XX^*)+w_\ell\varphi(X^*X)}{2d_M}
+ +\frac{w_h\varphi(YY^*)+w_\ell\varphi(Y^*Y)}{2d_N}.
+\]
+For the adjoint entry the two weights automatically exchange. Summing pays at most the remaining budgets, since each weight is counted at most its prescribed multiplicity. Thus
+\[
+                   8(\ev J+\ev T+\ev{JT})\le 7+2=9 .
+\]
+This proves the upper bound $p\le(1+9/8)/4=17/32$.
+
+\newpage
+\section{Attainment and scope}
+The bound is attained without auxiliary entanglement. In the notation above set $M_{00,00}=N_{00,00}=\mathrm i$. On $11$ take
+\[
+ M_{11,11}=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+ N_{11,11}=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+On the combined middle sectors in order $01,10$ for $M$ and $10,01$ for $N$, take both blocks equal to
+\[
+ \begin{pmatrix}1/2&-a&a\\ a&3/4&1/4\\a&-1/4&-3/4\end{pmatrix},
+ \qquad a=\frac{\sqrt6}{4}.
+\]
+All other entries vanish. These are unitary blocks. Use the Hermitian dilations of $M$ and $N$ as $P$ and $Q$, respectively. The two single terms each contribute $3/2$ to the scaled sum. In the joint term the diagonal sectors $00,11$ each give $2$, the two middle diagonal sectors give $1/4$ each, and the two off-diagonal middle pairs give $3/2$ together. Thus $8\ev{JT}=2+2+1/4+1/4+3/2=6$ and $p=17/32$.
+
+\paragraph{Interpretation for the Clifford construction.}
+For fixed $U,V$ and $K$ peripheral copies in the product resource $U\otimes V^{\otimes K}$, each label uses only one peripheral qubit in its two parities. The unused helper systems can be included in the auxiliary state. Thus even allowing the two helper measurements to act globally on their respective helper registers does not improve the per-label score within this form of measurement. A state correlated across the central and peripheral triples need not satisfy this bound. In particular the coherent finite-size improvement in the companion article remains possible. The optimal value of the full Clifford game remains open.
+
+
+\paragraph{Correction and negative control.}
+A preliminary proof of Lemma~\ref{middle} incorrectly used $\Tr(CD')\succeq0$ for positive matrices whose entries belong to two commuting algebras. For two qubits let $C_{ij}=\ket i\!\langle j\rvert_A\otimes I_B$ and $D'_{ij}=I_A\otimes\ket i\!\langle j\rvert_B$ for $i,j=0,1$. Both block matrices are positive, since each is a multiple of a maximally entangled projector tensored with an identity. Yet $\Tr(CD')=\sum_{i,j}\ket i\!\langle j\rvert_A\otimes\ket j\!\langle i\rvert_B$ is the swap, with expectation $-1$ on $(\ket{01}-\ket{10})/\sqrt2$. Exchanging two entries of the same algebra is unjustified. The corrected polar-factor proof pairs $L_{11}$ with $|y|$ and $L_{22}$ with $|y^*|$, reversing the erroneous diagonal pairing. This correction concerns the upper bound with additional shared systems. The attaining construction needs no such inequality.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. \emph{Towards Unconditional Uncloneable Encryption}. \href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}. \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=12}{p. 12}.
+\end{thebibliography}
+\end{document}

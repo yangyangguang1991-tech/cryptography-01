@@ -1,0 +1,86 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Lower degree of the test does not imply fewer samples},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{F16-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-F16}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Lower degree of the test does not imply fewer samples}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+As in Wästlund's coin-flipping example, the degree of a success polynomial can be strictly smaller than its minimum number of Bernoulli trials. In particular $z^3+(1-z)^3$ needs three trials although its ordinary degree is two.
+\end{abstract}
+
+\section{Proof}
+Accept exactly when three independent outcomes coincide. Expansion gives $1-3z+3z^2$. In the degree-two Bernstein basis write this as $a(1-z)^2+2bz(1-z)+cz^2$. Evaluating at the endpoints gives $a=c=1$. Comparing the linear coefficient forces $b=-1/2$. Every two-trial procedure can be symmetrized conditional on the count, so all three coefficients would have to lie in $[0,1]$. Earlier stopping can be padded and does not avoid this restriction.
+
+\section{Scope and limitations}
+This rules out inferring trial count solely from the degree of the averaged transcript. The additional origin-guessing analysis concerns posterior-optimal answers under its own mask.
+
+\section{Relation to prior work}
+The polynomial gives the probability of the complement of the event in Wästlund, Example 4.2. Equation (8) there gives the finite-string counting criterion. We reproduce this example and explicitly allow independent randomization, for which the admissible coefficients need only lie in the unit interval. The separation itself is prior work. The Bernoulli factory originates with Keane and O'Brien~\cite{prior1,prior2,prior3,prior4}.
+
+\paragraph{Further reading.} The proof above is self-contained. The accompanying papers~\cite{cry1,cry2,cry3,cry4,cry5,cry6,cry7,cry8,cry9,cry10,cry11} study sampling protocols and simulation costs.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Bernstein coefficients and the trial budget}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F16/papers/trial-degree/main.pdf}{CRY-01-F16}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{Masked origin guesses and the loss of one polynomial degree}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F16/papers/masked-origin/main.pdf}{CRY-01-F16}, \emph{Cryptography, Volume I}.
+\bibitem{cry3} Yang-Guang Yang. \emph{How many samples can a short transcript use? A converse for farness verification}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F16/papers/short-transcripts/main.pdf}{CRY-01-F16}, \emph{Cryptography, Volume I}.
+\bibitem{cry4} Yang-Guang Yang. \emph{Sharp two-link bounds with unrestricted feedback via tests of reduced polynomial degree}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F16/papers/feedback/main.pdf}{CRY-01-F16}, \emph{Cryptography, Volume I}.
+\bibitem{cry5} Yang-Guang Yang. \emph{One simultaneous round for private farness verification with commuting-operator soundness}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F16/papers/quantum-soundness/main.pdf}{CRY-01-F16}, \emph{Cryptography, Volume I}.
+\bibitem{cry6} Yang-Guang Yang. \emph{Communication and feedback in interactive farness verification with prior entanglement}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F16/papers/interaction/main.pdf}{CRY-01-F16}, \emph{Cryptography, Volume I}.
+\bibitem{cry7} Yang-Guang Yang. \emph{A variational formula and certified linear programs for optimal finite-sample zero-knowledge error}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F16/papers/variational-formula/main.pdf}{CRY-01-F16}, \emph{Cryptography, Volume I}.
+\bibitem{cry8} Yang-Guang Yang. \emph{One round of farness verification costs two addresses per effective sample below disjointness}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F16/papers/two-addresses/main.pdf}{CRY-01-F16}, \emph{Cryptography, Volume I}.
+\bibitem{cry9} Yang-Guang Yang. \emph{Polynomial communication for private verification of distribution farness with entangled soundness}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F16/papers/polynomial-table/main.pdf}{CRY-01-F16}, \emph{Cryptography, Volume I}.
+\bibitem{cry10} Yang-Guang Yang. \emph{Commuting-operator soundness and a separation for two-exchange farness verification}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F16/papers/commuting-soundness/main.pdf}{CRY-01-F16}, \emph{Cryptography, Volume I}.
+\bibitem{cry11} Yang-Guang Yang. \emph{Optimal simulation error for statistical zero knowledge in distribution farness verification}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F16/papers/simulation-exponents/main.pdf}{CRY-01-F16}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}.
+\bibitem{prior2} Johan Wästlund. \emph{Functions Arising by Coin Flipping}. \href{https://www.math.chalmers.se/~wastlund/coinFlip.pdf}{May 1999, Section 4, equation (8) and Example 4.2}.
+\bibitem{prior3} Serban Nacu, Yuval Peres. \emph{Fast simulation of new coins from old}. \href{https://arxiv.org/abs/math/0309222}{Annals of Applied Probability 15 (2005), 93--115}.
+\bibitem{prior4} M. S. Keane, George L. O'Brien. \emph{A Bernoulli factory}. \href{https://doi.org/10.1145/175007.175019}{ACM Transactions on Modeling and Computer Simulation 4 (1994), 213--219}.
+\end{thebibliography}
+\end{document}

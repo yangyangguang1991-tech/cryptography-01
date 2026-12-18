@@ -1,0 +1,122 @@
+{
+  "id": "F12",
+  "title": "Constant-round protocols for arbitrary tolerance and error",
+  "field": "Distribution testing, zero knowledge and communication",
+  "classification": "Construction",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "For general distributions on $k\\ge2$ letters, $0\\le a<e\\le1$ and correctness error $0<\\delta<1/3$, the minimax total verifier sample count in this model is $\\Theta((1-a)\\log(1/\\delta)/(e-a)^2)$. The upper bound gives perfect simulation of the honest verifier and of each individual honest prover. The latter simulator knows which prover it simulates. The lower bound also applies without privacy.",
+  "status": "The dependence on a narrowing threshold gap must be retained. The one-round fixed-error result has different quantifiers. No uniform communication optimum is inferred. Individual simulation is for a specified role. A common simulator is given the role explicitly.",
+  "focus": "The threshold in failure coordinates leaves a gap of at least one eighth of the distance separation. The per-trial failure variance is bounded by a multiple of one minus the near threshold. The two-point lower bound has a nonempty far side only for alphabets of size at least two.",
+  "start_page": 2,
+  "start_heading": "Five-Round Honest-Verifier Statistical Zero Knowledge for General Tolerant Farness Verification",
+  "primary": "papers/five-rounds/main.pdf",
+  "reading_copy": "F12.pdf",
+  "pages": 22,
+  "papers": [
+    {
+      "path": "papers/five-rounds/main.pdf",
+      "title": "Five-Round Honest-Verifier Statistical Zero Knowledge for General Tolerant Farness Verification",
+      "start": 2,
+      "end": 8,
+      "document": "five-rounds"
+    },
+    {
+      "path": "papers/both-privacy/main.pdf",
+      "title": "General Tolerant Farness Verification with Both Verifier and Prover Privacy",
+      "start": 9,
+      "end": 15,
+      "document": "both-privacy"
+    },
+    {
+      "path": "papers/flat-inputs/main.pdf",
+      "title": "One-Round Statistical Zero Knowledge for Farness of Flat Distributions",
+      "start": 16,
+      "end": 22,
+      "document": "flat-inputs"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/five-rounds/main.tex",
+    "papers/both-privacy/main.tex",
+    "papers/flat-inputs/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/2611.26951v1#page=22",
+    "https://eccc.weizmann.ac.il/report/2025/199/",
+    "https://arxiv.org/abs/2611.26951v1",
+    "https://eccc.weizmann.ac.il/report/2025/199/revision/2/download/",
+    "https://arxiv.org/pdf/2611.26951v1#page=23"
+  ],
+  "associated_identifiers": [
+    "F03",
+    "F13"
+  ],
+  "source_sha256": "ccee382cf7cc28d4931522d542431eb3404f6a6412d2f9492ad908688de2fa79",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-F12",
+  "scope": "The dependence on a narrowing threshold gap must be retained. The one-round fixed-error result has different quantifiers. No uniform communication optimum is inferred. Individual simulation is for a specified role. A common simulator is given the role explicitly.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "Canonne et al. state the general question in Open Problem 4 of the cited arXiv version. ECCC revision 2 numbers it Open Problem 3 and gives a flat-input protocol in Lemma 5.7. We distinguish individual-prover privacy from simulation of the verifier's entire view. Canonne et al., arXiv Theorem 5.7, already cover honest-verifier perfect simulation at disjointness.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F12/papers/both-privacy/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F12/papers/five-rounds/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F12/papers/flat-inputs/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "F12.pdf",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/both-privacy/main.pdf",
+    "papers/both-privacy/main.tex",
+    "papers/five-rounds/main.pdf",
+    "papers/five-rounds/main.tex",
+    "papers/flat-inputs/main.pdf",
+    "papers/flat-inputs/main.tex",
+    "proofs/scope.json",
+    "proofs/scope.py",
+    "reader.html",
+    "record.json",
+    "repro/origin-proof/verify-farness-bgw.py",
+    "repro/origin-proof/verify-flat-polarization.py",
+    "repro/origin-proof/verify-flat-psm-independent.py",
+    "repro/receipts/origin-proof/flat-psm-independent-verification.json",
+    "repro/receipts/origin-proof/flat-szk-check-results.json",
+    "repro/receipts/origin-proof/general-farness-bgw-verification.json",
+    "repro/receipts/origin-proof/verify-farness-bgw.py.txt",
+    "repro/receipts/origin-proof/verify-flat-polarization.py.txt",
+    "repro/receipts/origin-proof/verify-flat-psm-independent.py.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "Fix the observed prover before simulation. Swapping full-support input laws and observed roles preserves the local input but changes who receives a binding challenge. Finite port samples alone cannot identify the role perfectly.",
+  "checks": "CHECKS.json",
+  "read_sha256": "b2b188e00d19984471694597a1784a86becd11138b7245455f6c6ace1653a88c",
+  "article_source_sha256": "afa3553521c13f77025fc959eeb3b8b03fe3105428a28e2a2fb93a63a380b1ab",
+  "article_pdf_sha256": "a9c6f62bc0ed077956e3d73bd89e758f029e4e520601d7e3e31dc92288d44d33",
+  "build_report": "BUILD-REPORT.json"
+}

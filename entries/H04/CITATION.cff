@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite CRY-01-H04 in Cryptography, Volume I. Cite the underlying papers separately."
+type: dataset
+title: "CRY-01-H04 — Adaptive lists for one hidden anomaly position"
+version: "1.0.0"
+authors:
+  - family-names: "Yang"
+    given-names: "Yang-Guang"
+    orcid: "https://orcid.org/0000-0001-9236-7544"
+license:
+  - CC-BY-4.0
+  - MIT
+abstract: "With a known prior on one exceptional location, a bounded number of adaptive queries yields a sharp probability of including that location in a fixed-size list."
+url: "https://github.com/yangyangguang1991-tech/cryptography-01/tree/main/entries/H04"

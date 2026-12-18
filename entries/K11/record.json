@@ -1,0 +1,66 @@
+{
+  "id": "K11",
+  "title": "Rejection sampling and tree elimination",
+  "topic": "Binarization, intrinsic information and processing channels",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "filtering"
+  ],
+  "check_suites": [
+    "transfer",
+    "trees"
+  ],
+  "commands": [
+    {
+      "suite": "transfer",
+      "argv": [
+        "check-ktv.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/transfer/check-ktv.py.txt"
+    },
+    {
+      "suite": "transfer",
+      "argv": [
+        "check-full.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/transfer/check-full.cjs.txt"
+    },
+    {
+      "suite": "trees",
+      "argv": [
+        "check-tree.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/trees/check-tree.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula. New Properties of Intrinsic Information and Their Relation to Bound Secrecy. arXiv:2308.09031v2 (2023)",
+      "url": "https://arxiv.org/abs/2308.09031v2"
+    },
+    {
+      "title": "Renato Renner, Stefan Wolf. New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction. EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+      "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    },
+    {
+      "title": "arXiv 2308.09031v2, page 16",
+      "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+    }
+  ],
+  "scope": "The complete local filtering manuscript covers rejection, both capacity constraints, tree elimination, transcript leakage and perturbations. Separate erasing channels for individual slices need not work jointly. The unrestricted high-noise two-way rate remains open. The equivalence concerns a single copy. Zero cross mass is ruled out before division. The tree condition at greater lengths is sufficient.",
+  "dependencies": [
+    "Node.js"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-K11",
+  "collection_id": "CRY-01",
+  "statement": "In the filtered four-letter XOR table give heavy matches mass $c>0$ and the two cross directions masses $h,\\ell$. For one copy, every pair of filters with input-dependent rejection admits an erasing channel, chosen separately for that pair, exactly when $h\\ell\\ge c$. Under $h\\ell\\ge c$, at any length it suffices that one party's retained bit tensor admit a rooted tree of input positions for which every subtree unfolding has rank at most two. For the public discussion application we condition on the public transcript and use independent private random tapes. The separate entropy bound assumes the original symmetric source with $x\\ge\\sqrt2$.",
+  "relation_to_prior_work": "Renner and Wolf introduced the four-letter candidate. We specialize the processing question of Khesin, Tung and Vedula to a filtered table. The rejection step and the elimination argument use the stated support constraints."
+}

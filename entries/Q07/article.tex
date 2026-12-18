@@ -1,0 +1,86 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Exclusion and modification of a fixed resource at 179 keys},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{Q07-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-Q07}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.055}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Exclusion and modification\\ of a fixed resource at 179 keys}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+At $K=179$ the fixed-state fourth-moment polynomial on the two-scale box is bounded above by $0.537312762906904<p_{179}$. A different state and a cubic spectral-sign readout give a physical lower score of $0.537376682259633>p_{179}$.
+\end{abstract}
+
+\section{Mathematical setting}
+For the base game let $\Gamma_1,\ldots,\Gamma_K$ be pairwise anticommuting Hermitian involutions on a $d$-dimensional space. They are traceless by conjugation when $K\ge2$. For a one-key encoding we require $\operatorname{Tr}\Gamma_1=0$. A uniform sign $b$ is encoded as $(I+b\Gamma_i)/d$. Before the key $i$ is disclosed, a channel distributes two registers. After learning it, both noncommunicating receivers must output $b$. With uniform keys the reference probability is $p_K=(1+1/\sqrt K)/2$. With prior $\pi$ it is $(1+\|\pi\|_2)/2$. A relaxation can give an upper bound without giving a realizable strategy.
+
+\section{Argument}
+\emph{Fixed resource.} Reconstruct $W$ and all twelve integer coefficients from the two data files and the integer action. Split each axis of $[-5,5]^2$ into forty intervals of length $1/4$. Degree four in each axis gives 25 Bernstein coefficients per cell. The maximum over $40^2\cdot25=40000$ integers occurs at indices $(4,4,2,3)$ in the program's signed interval coordinates. Divide by $32W(12\cdot4^4)^2$. The convex-hull bound and an exact squared comparison prove exclusion for the stated polynomial family. The orthonormal calculation checks coefficient agreement within $10^{-12}$.
+
+\emph{Alternative resource.} Use the distinct state and rotations in the cubic directory. The spectral-sign analysis has fourth-order error coefficient $63/200$. The sparse integer verifier computes the retained mixed term and checks the sign and squared advantage before rounding down. The algebra-only test checks the local matrices. It cannot substitute for either global score calculation.
+
+\ifnum\value{page}=1\relax\newpage\fi
+\section{Scope and limitations}
+The exclusion concerns the fixed resource, family and box. The new witness changes the state and measurement. Both computations were run from their own inputs. The floating-point cross-check is diagnostic.
+
+\section{Computational evidence}
+The fixed-state exclusion and the alternative score use different inputs and require separate computations. Rebuilding the integer coefficients also checks the archived input hashes.
+
+\section{Relation to prior work}
+We use the reference probability in Conjecture 1 of Botteron et al. The two calculations concern distinct resources. The exclusion for one resource does not bound all physical strategies~\cite{prior1}.
+
+Botteron~\cite{bot2026} establishes violations from 205 keys in Theorem 4.2. Our fixed-resource comparison at 179 keys and the exclusion for the original box have separate hypotheses.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Two-sided bounds for collective measurements and a test at 179 anticommuting keys}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q07/papers/fixed-resource/main.pdf}{CRY-01-Q07}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{A cubic measurement and a physical violation at 179 anticommuting keys}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q07/papers/cubic-measurement/main.pdf}{CRY-01-Q07}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. \emph{Towards Unconditional Uncloneable Encryption}. \href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}. \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=12}{p. 12}.
+\bibitem{bot2026} Pierre Botteron. \emph{The Anticommuting Candidate for Unclonable Encryption Is Insecure}. \href{https://arxiv.org/abs/2612.27196v1}{arXiv:2612.27196v1 (2026)}.
+\end{thebibliography}
+\end{document}

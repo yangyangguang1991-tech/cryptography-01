@@ -1,0 +1,1 @@
+{"checks":80,"tests":4000,"dpCounts":[{"n":2,"zeros":12,"nonzeros":13},{"n":3,"zeros":82,"nonzeros":43},{"n":4,"zeros":496,"nonzeros":129}]}

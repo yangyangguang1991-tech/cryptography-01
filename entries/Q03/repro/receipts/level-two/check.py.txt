@@ -1,0 +1,25 @@
+Exact equality 2 block orders [6, 8]
+Exact equality 3 block orders [6, 8, 5]
+Exact equality 4 block orders [6, 8, 5]
+Exact equality 5 block orders [6, 8, 5]
+Exact equality 6 block orders [6, 8, 5]
+Exact equality 7 block orders [6, 8, 5]
+Exact equality 8 block orders [6, 8, 5]
+Exact equality 9 block orders [6, 8, 5]
+Exact equality 10 block orders [6, 8, 5]
+Exact equality 11 block orders [6, 8, 5]
+Exact equality 12 block orders [6, 8, 5]
+Exact equality 13 block orders [6, 8, 5]
+Exact equality 14 block orders [6, 8, 5]
+Exact equality 15 block orders [6, 8, 5]
+Exact equality 16 block orders [6, 8, 5]
+Strict gap 17 to 17 numerator 2485153557368
+Strict gap 18 to 18 numerator 2472937993547
+Strict gap 19 to 19 numerator 2463028036691
+Strict gap 20 to 21 numerator 2447553559140
+Strict gap 22 to 23 numerator 2435175103269
+Strict gap 24 to 27 numerator 2416107469543
+Strict gap 28 to 39 numerator 2383693238306
+Strict gap 40 to infinity numerator 2319931962224
+Exact upper bound 17 1351923536354794348754007531308981/2176000000000000000000000000000000
+Exact upper bound infinity 579982991140612336852254570527/1000000000000000000000000000000

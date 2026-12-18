@@ -1,0 +1,2 @@
+determinant 31685411648193/562949953421312 cut gap 13344349310271/281474976710656
+PASS. Failure of the certificate does not establish a positive key rate.

@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite CRY-01-F04 in Cryptography, Volume I. Cite the underlying papers separately."
+type: dataset
+title: "CRY-01-F04 — Communication near optimal honest-verifier privacy"
+version: "1.0.0"
+authors:
+  - family-names: "Yang"
+    given-names: "Yang-Guang"
+    orcid: "https://orcid.org/0000-0001-9236-7544"
+license:
+  - CC-BY-4.0
+  - MIT
+abstract: "We determine the leading communication cost of approaching optimum honest simulation for sufficiently large fixed sample budgets at positive near distance. A boundary test controls deletion of a trial."
+url: "https://github.com/yangyangguang1991-tech/cryptography-01/tree/main/entries/F04"

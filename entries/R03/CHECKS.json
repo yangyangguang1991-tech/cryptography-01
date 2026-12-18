@@ -1,0 +1,41 @@
+{
+  "identifier": "CRY-01-R03",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C212",
+      "argv": [
+        "tangent-checks.py"
+      ],
+      "suite": "tangent",
+      "extended": false,
+      "output": "repro/receipts/tangent/tangent-checks.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:54:13Z",
+      "end": "2026-12-18T20:54:36Z",
+      "code": 0,
+      "seconds": 23.421,
+      "program_sha256": "474459e8817b77461b754efe559cf2771c677d7c1562f0555b4c19c8da68ecfb",
+      "generated": [
+        "tangent-checks.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "ffb4ba2ad29abcb2d734b6d5d3a905bff38bbcc296fe9c584aee9aecbcf09462",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/tangent/tangent-checks.py.txt",
+      "replay_sha256": "8712839c87afc370f3a6545bc25bda3dbe68d7a4b18d288c607c136f7a4cab4b",
+      "published_log_sha256": "8712839c87afc370f3a6545bc25bda3dbe68d7a4b18d288c607c136f7a4cab4b"
+    }
+  ],
+  "supplementary": []
+}

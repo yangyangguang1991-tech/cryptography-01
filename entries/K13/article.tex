@@ -1,0 +1,77 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Piecewise thresholds for parallel difference rules},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{K13-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-K13}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Piecewise thresholds for parallel difference rules}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+Fix the four-letter XOR source ($q=2$). One channel must work for all one-letter rules satisfying $f_3-f_2=B(f_1-f_0)$, with the other party retaining its full letter. Put $b=|B|$. The least cross mass allowing this simultaneous erasure has four regimes with breakpoints $b^2=2/7,8/21,8/9$.
+\end{abstract}
+
+\section{Mathematical setting}
+In the basic source each side has $q$ light and $q$ heavy letters. A light pair has weight one and a shared Eve label from a Latin square. A matched heavy pair of index $j$ has weight $q$ and the same label $j$. Other heavy pairs are absent. Each ordered light-heavy or heavy-light pair has weight $x$ and its own Eve label. Divide by $2q^2(1+x)$. For four letters the light indices are $0,1$, the heavy letters $2,3$, the Latin square is XOR and $x=8a$. Intrinsic information minimizes $I(X;Y\mid W)$ over channels from Eve's record $Z$ to $W$.
+
+\section{Argument}
+On $0\le b^2\le2/7$ use $(b+\sqrt{4+2b^2})/(2+b^2/2)$. On $2/7\le b^2\le8/21$ use $2/(b+\sqrt{2-3b^2})$. On $8/21\le b^2\le8/9$ use $3b/(1+9b^2/8)$. Above that use $\sqrt2$. The adjacent formulas agree at $\sqrt{14}/3$, $\sqrt{42}/5$ and $\sqrt2$ respectively. The proof minimizes the normalized cross demand, then realizes the optimum using a mixture of admissible allocations.
+
+\section{Scope and limitations}
+At $B=0$ the answer is one. The breakpoints are squared slopes. The opposite party has its full observation, and the channel must work throughout the stated family.
+
+\section{Relation to prior work}
+Renner and Wolf introduced the four-letter candidate. The four-letter table follows Khesin, Tung and Vedula. We impose parallel difference constraints on one-letter rules and retain the other party's entire observation~\cite{prior1,prior2}.
+
+\paragraph{Supporting manuscript.} See~\cite{cry1} for details and the scope of the argument.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Exact common erasure thresholds for parallel pairs on the four-letter source}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K13/papers/parallel-pairs/main.pdf}{CRY-01-K13}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Andrey Boris Khesin, Andrew Tung, Karthik Vedula. \emph{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. \href{https://arxiv.org/abs/2308.09031v2}{arXiv:2308.09031v2 (2023)}. \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{p. 16}.
+\bibitem{prior2} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\end{thebibliography}
+\end{document}

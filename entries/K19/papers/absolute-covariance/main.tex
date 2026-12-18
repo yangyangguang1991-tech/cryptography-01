@@ -1,0 +1,360 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={An exponential obstruction to absolute covariance bounds for the four-letter source},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{absolute-covariance-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 001}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\var}{\operatorname{Var}}
+\title{An exponential obstruction to absolute covariance bounds for the four-letter source}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We construct equal stochastic binary rules for which the mean absolute conditional covariance exceeds the sum of variances of the conditional means by an exponential factor. The same pair works simultaneously for the full observation and both one-sided refinements of a family of records, including arbitrary independent sitewise choices of whether to hide the active signs. Both rules have tensor terms with linearly many light and heavy contrasts together. The construction uses two real projections of complex products with different phase increments. It shows that the absolute-value step in a possible proof of erasure incurs a genuine exponential loss. The obstruction concerns that step only.
+\end{abstract}
+
+\section*{Relation to prior work}
+Renner and Wolf proposed the four-letter distribution. Khesin, Tung and Vedula developed the binarization questions for this source in Section 7. The hypotheses on the local rules and on the processing of the side information are specified here for each result~\cite{prior1,prior2}.
+
+\section{Records and statement}
+We use the \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{four-letter source of Khesin, Tung and Vedula}, $x=8a$, with unnormalised masses and Eve labels
+\[
+\begin{array}{c|cccc}
+ X\backslash Y&0&1&2&3\\\hline
+ 0&1(0)&1(1)&x[02]&x[03]\\
+ 1&1(1)&1(0)&x[12]&x[13]\\
+ 2&x[20]&x[21]&2(0)&0\\
+ 3&x[30]&x[31]&0&2(1)
+\end{array}
+\]
+and independent copies. Let $C=(1,1,-1,-1)$, $L=(1,-1,0,0)$ and $H=(0,0,1,-1)$ be functions of a letter. These are the class, light and heavy contrasts. The marginal letters are uniform. Denote the complete label word by $Z$.
+
+Independently in each coordinate Eve marks every parenthesised label active, and marks a bracketed label active with probability $1/x$. At an inactive site she reports the light side and the actual letter on Alice's side. At an active site she forms the fair sign $h$ given by $+1,-1$ on labels $0,1$ respectively and by the heavy sign on a bracketed label. She reports this sign with a preassigned probability $p_i$ and a blank otherwise. All coins are independent. The resulting record $R_X(p)$ distinguishes active and inactive sites. Define $R_Y(p)$ by reporting Bob's letter in place of Alice's on all inactive sites. The $p_i\in[0,1]$ may vary arbitrarily between coordinates. In particular each predetermined subset of active signs can be shown, including none and all.
+
+For any common rule $f$ used on both sides with independent private randomness, and any record $R$, put
+\[
+ a_R=\E[f(X)\mid R],\quad b_R=\E[f(Y)\mid R],\quad
+ D_R=\cov(f(X),f(Y)\mid R),\quad
+ V_R=\var(a_R)+\var(b_R).
+\]
+The covariance is the same for the actual outputs. In the proof we also use these definitions for unscaled real functions.
+
+\begin{theorem}\label{obs}
+Fix any finite $x\ge3$. There are constants $c_x,d_x>0$ such that at every sufficiently large blocklength $N$ there is a common stochastic rule $f$ with mean $1/2$ and strictly positive unconditional covariance satisfying
+\[
+                    \E|D_R|\ \ge\ e^{c_xN}\,V_R>0
+\]
+simultaneously for $R=Z$ and for every $R_X(p),R_Y(p)$. In the tensor basis from $1,C,L,H$, the rule has a nonzero coefficient using at least $d_x N$ copies of $L$ and at least $d_x N$ copies of $H$ in the same term.
+\end{theorem}
+
+For example, consider a dual trial with increasing test curve $T(t)=t$ and a positive weight $w(t)\le1$. Its largest threshold gain $d(a,b)=\max_{0\le t\le1} w(t)(a-t)(t-b)$ is at most $(a-b)^2/4$. Here $\E d(a_R,b_R)\le V_R/2$. Consequently a bound which pays $\E|D_R|$ before subtracting this gain cannot be uniform for these records. The signed covariance can be much smaller. The theorem does not establish a positive dual score. Conjecture 7.1 permits arbitrary stochastic processing, including choices depending on the pair of rules.
+
+\section{Single-site facts}
+Write
+\[
+ q=\frac{x-1}{2(x+1)},\qquad r=\frac2{x+1},\qquad
+ \rho=\frac{r}{4q}=\frac1{x-1}\le\frac12 .
+\]
+There are two inactive orientations of probability $q$ each and the active probability is $r$. At inactive sites the letters are independent within opposite classes. In the $X$ experiment only Alice's within-class sign is known. With $h$ shown, the active table is
+\[
+  m_hm_h^{\mathsf T}+h LL^{\mathsf T}/16,
+       \qquad m_h=(1,1,1+h,1-h)^{\mathsf T}/4 .
+\]
+With $h$ hidden, averaging gives $mm^{\mathsf T}+HH^{\mathsf T}/16$ for the uniform column $m$. Both formulas follow by summing the source cells. Consequently both conditional means of $C,L$ are zero on active sites, those of $H$ are $h/2$ when shown and zero when hidden, and the only nonzero conditional covariance between the three contrasts is
+\[
+       \cov(L(X),L(Y)\mid h)=h/4
+       \quad\text{or}\quad
+       \cov(H(X),H(Y)\mid \text{active, hidden})=1/4
+\]
+as appropriate. Unconditionally the cross-moment matrix on $C,L,H$ is diagonal with entries $-2q,0,r/4$. Interchanging the parties preserves all these statements.
+
+\section{Two frequencies on a block}
+Work first with $R_X(p)$ on $n$ coordinates for even $n$. For $J=L,H$ and $s>0$, define a real function
+\[
+ F_{J,s}(z)=\frac{\Re\left[e^{i\pi/4}
+           \prod_{j=1}^n(C(z_j)+i s J(z_j))\right]}
+                    {[q(2+s^2)]^{n/2}} .
+\]
+Here $i$ is the imaginary unit. Every factor has zero marginal mean. All functions are real and only their calculation uses complex numbers. For two frequencies $s,t$, let $D_{J;s,t}$ denote the conditional covariance of $F_{J,s}(X),F_{J,t}(Y)$ on the block. Put
+\[
+ b_{s,t}(p)=
+ \frac{1+\sqrt{1+s^2}+\rho p st}{\sqrt{(2+s^2)(2+t^2)}} .
+\]
+\begin{lemma}\label{two}
+Define
+\[
+ W_{L;s,t}=\prod_{j=1}^n b_{s,t}(p_j)-b_{s,t}(0)^n,
+ \qquad
+ W_{H;s,t}=b_{s,t}(1)^n-\prod_{j=1}^n b_{s,t}(p_j).
+\]
+Then
+\[
+      \tfrac14 W_{J;s,t}\le\E |D_{J;s,t}|\le W_{J;s,t}.
+\]
+Covariances pairing one $L$ product with one $H$ product vanish pointwise. The $L,L$ and $H,H$ conditional covariances have disjoint supports.
+\end{lemma}
+\begin{proof}
+Write $A$ for the active sites, $k=|A|$, and $I_J$ for the inactive sites where Alice's letter is in class $J$. At an inactive site Bob's factor averages to his class sign. Alice's factor has absolute value $\sqrt{1+s^2}$ on $I_J$ and one elsewhere. With no active site the two sides are independent.
+
+For the $L,L$ pairing, every active site must show $h$ for the joint moment to be nonzero. Both block means vanish when $k>0$. At each active site only the $L,L$ term survives, giving a factor $h/4$ before the $is,it$ multipliers. For the $H,H$ pairing, if all active sites show $h$ the two sides factor for these functions. As soon as an active site hides $h$, both means vanish. Every active site then contributes the $H,H$ term with factor $1/4$, including the shown sites where both conditional means of $H$ are $h/2$. At any active site a cross pairing of $L$ and $H$ has zero joint moment and the $L$ product has zero conditional mean. This proves the support and vanishing assertions.
+
+On the indicated nonzero support, expanding both real parts forces one sign factor from each side on every active site. Bob's real projection has absolute multiplier $|\cos(\pi/4+k\pi/2)|=1/\sqrt2$. Alice's real projection has multiplier
+\[
+ \left|\cos\left(\pi/4+k\pi/2+\sum_{j\in I_J}\sigma_j\arctan s\right)\right|,
+\]
+where the $\sigma_j$ are independent fair signs given the orientations and active data. Class signs do not affect the absolute value. The mean of its square is $1/2$ by symmetry of the sum, so its mean is at least $1/2$. Apart from these projections, the absolute value is
+\[
+       \frac{(st/4)^k (1+s^2)^{|I_J|/2}}
+           {[q\sqrt{(2+s^2)(2+t^2)}]^n}.
+\]
+Dropping the projections gives an upper bound, and averaging them costs at most a factor four. Summing these products over orientations gives $q(1+\sqrt{1+s^2})$ per inactive site before normalisation. The active weight is $r p_j st/4$ for a shown site, or $r st/4$ when all active sites are allowed. Subtracting the no-active term for $L$ and the all-shown term for $H$ gives the two displayed differences.
+\end{proof}
+
+\section{Choosing the frequencies uniformly in the reveal probabilities}
+Put $p_*=\rho/8$ and $\overline p=n^{-1}\sum_jp_j$. For $J=L,H$ choose $s_J\in(0,1)$ and $t_J=\beta_J s_J$, where
+\[
+  \beta_L=\rho p_*,\qquad \beta_H=\rho .
+\]
+Write $B_J(p)=b_{s_J,t_J}(p)$ and
+\[
+ A_L=B_L(0)^{1-p_*} B_L(1)^{p_*},\qquad
+ A_H=B_H(1),\qquad
+ R(p)=1+\frac{\rho p\,s_H^2}{2+s_H^2}.
+\]
+We may choose $s_L$ first and $s_H$ afterwards so that
+\begin{equation}\label{sep}
+              A_L> R(1)^2,\qquad A_H>R(p_*)^2.
+\end{equation}
+For each $J$, the three remaining frequency pairs $(s_J,s_J),(t_J,t_J),(t_J,s_J)$ can simultaneously be required to have $b_{s,t}(1)\le1$. Indeed for fixed $\beta$,
+\[
+ \log b_{s,\beta s}(p)=
+       (\rho p\beta/2-\beta^2/4)s^2+O(s^4),\qquad
+ \log b_{\beta s,s}(1)=
+       (\rho\beta/2-1/4)s^2+O(s^4).
+\]
+The second coefficient is strictly negative for both chosen $\beta$. Diagonal pairs satisfy the bound directly from $\sqrt{1+s^2}\le1+s^2/2$ and $\rho\le1/2$. The coefficient of $s_L^2$ in $\log A_L$ is $\beta_L^2/4>0$. In $\log A_H-2\log R(p_*)$ the coefficient of $s_H^2$ is $\rho^2/4-\rho p_*>0$. Taking $s_L$ small enough and then $s_H$ sufficiently small proves the simultaneous choices. Also $b_{s,t}(0)<1$ for positive $s,t$ since $(1+\sqrt{1+s^2})^2\le2(2+s^2)$.
+
+Define the block function
+\[
+            U=F_{L,s_L}+F_{L,t_L}+F_{H,s_H}+F_{H,t_H}.
+\]
+Denote its two conditional means by $a,b$ and its conditional covariance by $D$.
+
+\begin{lemma}\label{block}
+Uniformly over the vector $p$, for all sufficiently large even $n$,
+\[
+ \E|D|\ge
+ \begin{cases}
+     A_L^n/8 & \overline p\ge p_*,\\
+     A_H^n/8 & \overline p<p_*.
+ \end{cases}
+ \qquad
+ \E a^2,\E b^2\le16R(\overline p)^n,\qquad |\E D|\le16.
+\]
+The unconditional moment $m_U=\E[U(X)U(Y)]$ satisfies
+\[
+              \tfrac12 [2/(2+t_L^2)]^n\le m_U\le8 .
+\]
+\end{lemma}
+\begin{proof}
+For $\overline p\ge p_*$ the chord bound for the concave function $\log B_L$ gives $\prod_j B_L(p_j)\ge A_L^n$. For $\overline p<p_*$ the arithmetic-geometric mean inequality gives $\prod_j B_H(p_j)\le B_H(p_*)^n$ with $B_H(p_*)<A_H$. In the first case Lemma~\ref{two} lower-bounds the main $L$ pairing by $(A_L^n-B_L(0)^n)/4$. In the second it lower-bounds the main $H$ pairing by $(A_H^n-B_H(p_*)^n)/4$. Each of the three other pairings of that type has expected absolute covariance at most one. The opposite type has disjoint support. Subtraction gives the asserted bounds for large $n$.
+
+Before taking a real projection, one site of Alice's conditional product mean has mean-square modulus
+\[
+ q(2+s^2)+\mathbf 1_{\{J=H\}}(r/4)p_j s^2 .
+\]
+Bob's is at most this since his inactive sign is averaged out. Dividing by $q(2+s^2)$ and multiplying over sites bounds each component's conditional second moment by $\prod_j R(p_j)\le R(\overline p)^n$. Summing four components gives the claimed mean bounds.
+
+For any pair $F_{J,s},F_{J',t}$, the unconditional two-side moment is
+\[
+  \frac12\prod_{j=1}^n
+   \frac{-2q+\xi_j st}{q\sqrt{(2+s^2)(2+t^2)}},
+ \qquad
+ \xi_j=\mathbf 1_{\{J=J'=H\}}\,r/4 .
+\]
+For the product of the two conditional means the formula is the same with $\xi_j$ replaced by $p_j\xi_j$. Indeed the cross matrix of the real contrasts is diagonal in both cases. In expanding the real projections, the term with two phases of $\pi/4$ is purely imaginary before taking its real part, leaving half the product with one factor conjugated. All factors in the displayed formula are negative with absolute value at most one. Since $n$ is even, all sixteen moments are nonnegative and at most $1/2$. Taking the $L,t_L$ diagonal term gives the stated lower bound on $m_U$. Subtraction of the total mean products gives the uniform bound on $|\E D|$.
+\end{proof}
+
+\section{A single rule for both refinements and the full observation}
+Use independent blocks of the same even length $n$, with functions $U_1,U_2$ as above, and set
+\[
+                        G=U_1+U_2+U_1U_2.
+\]
+This function has marginal mean zero and strictly positive two-side moment $2m_U+m_U^2$. Each block has a nonzero coefficient on its full light product and a nonzero coefficient on its full heavy product. For example the full light coefficient is $\cos(\pi/4+n\pi/2)$ times the sum of the two positive normalised $n$th powers of $s_L,t_L$. Thus $G$ has a nonzero term with $n$ light and $n$ heavy factors.
+
+Denote the two records on these blocks by $R_1,R_2$. By conditional independence of the blocks their conditional means for $1+G$ are $(1+a_1)(1+a_2)$ and $(1+b_1)(1+b_2)$. Let $p^\circ=1$ if either block has $\overline p\ge p_*$, and $p^\circ=p_*$ otherwise. Then
+\[
+   \var(\E[G(X)\mid R_1,R_2])+
+   \var(\E[G(Y)\mid R_1,R_2])
+       \le 2\cdot17^2 R(p^\circ)^{2n}.
+\]
+In the first case call a block with $\overline p\ge p_*$ block one, and in the second case take either block first. Write $A=A_L$ in the first case and $A=A_H$ in the second. For the conditional covariance $D_G$, averaging over block two gives
+\[
+ \E[D_G\mid R_1]=(1+m_U)D_1+(1+a_1)(1+b_1)\E D_2 .
+\]
+This follows by multiplying the two block joint moments of $1+U_j$ and subtracting the two-side product of means. Hence by Lemma~\ref{block} and Cauchy--Schwarz,
+\[
+        \E|D_G|\ge A^n/8-16\cdot17R(p^\circ)^n\ge A^n/16
+\]
+for sufficiently large $n$. By \eqref{sep}, the ratio to the sum of variances is exponentially large in either case. The sum is positive, for example on the positive-probability event of no active sites Alice's full word is known and every Alice word can occur. Symmetry gives the same bounds for Bob's refinement.
+
+To cover the full observation using the same rule, append $d$ new sites and set
+\[
+                  F=G\prod_{\text{new }j} C_j ,
+ \qquad d=Kn,\qquad K\text{ a fixed positive integer}.
+\]
+Since $d$ is even, $\E[F(X)F(Y)]=(2m_U+m_U^2)(2q)^d>0$. Under either refinement, one active appended site makes both conditional means and their joint moment vanish. This follows from the zero conditional means and joint moment of the two class signs there. When all appended sites are inactive, the class signs are known and have product $+1$ across both words. Thus both the mean absolute covariance and the sum of variances are multiplied by $(2q)^d$. The preceding ratios are unchanged.
+
+Given the full $Z$, the product of the two class signs at each site is known exactly. Each shared label, of probability $c=1/(1+x)$, gives zero individual class means. On at least one shared label among the appended sites, both conditional means vanish while the absolute conditional joint moment equals that of $G$ given its own labels. Independence of the appended sites and Jensen's inequality therefore give
+\[
+ \E|\cov(F(X),F(Y)\mid Z)|\ge [1-(1-c)^d](2m_U+m_U^2).
+\]
+On the other hand the sum of the two conditional mean variances is at most $2(1-c)^d\E G(X)^2$. Each component $F_{J,s}$ has marginal second moment bounded by $(2q)^{-n}$, obtained by taking the squared modulus before the real projection. Thus $\E U^2\le16(2q)^{-n}$ and $\E G^2\le 17^2(2q)^{-2n}$. Choose $K$ so large that
+\[
+               (1-c)^K(2q)^{-2}<2/(2+t_L^2).
+\]
+Lemma~\ref{block} proves exponential growth of the ratio for the full observation as well. Its denominator is positive since the event of all private labels can realise every Alice word.
+
+Finally use $f=1/2+F/(2\|F\|_\infty)$ on both sides. Translation and scaling preserve all the ratios. The rule is now stochastic with the claimed mean and covariance. For any sufficiently large $N$ choose the largest even $n$ with $(2+K)n\le N$ and ignore any unused sites. The number $n$ grows linearly with $N$, proving Theorem~\ref{obs}.
+
+\paragraph{What remains.}
+The lower bound is compatible with exact cancellation of large signed terms. The rule does not depend on the reveal probabilities. The processing family assumes independent coordinate choices and preassigned probabilities, and permits no adaptation to the realised labels beyond the specified operations. In particular the result leaves open a strategy based on posterior-dependent threshold choices or an entirely different stochastic processing.
+
+\paragraph{Reproducibility.}
+The embedded JavaScript enumerates cells of the source and records directly for two and four sites. It computes the sixteen two-side moments and mean products, the pointwise vanishing and support assertions, and the two bounds for each frequency pair in Lemma~\ref{two}. Larger frequencies in these small examples keep the residuals observable. Separate small-frequency examples check \eqref{sep}. The raw-cell suite made $69402$ comparisons over $7623$ records in $15$ cases, with maximum identity discrepancy below $2\cdot10^{-14}$. To replay, extract lines beginning with \texttt{\% KA }, remove those five characters and run with Node.js. The finite tests check the ingredients. The exponential conclusion rests on the proof, since the asymptotic regime may begin at very large lengths.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Andrey Boris Khesin, Andrew Tung, Karthik Vedula. \emph{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. \href{https://arxiv.org/abs/2308.09031v2}{arXiv:2308.09031v2 (2023)}. \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{p. 16}.
+\bibitem{prior2} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\end{thebibliography}
+\end{document}
+% KA "use strict";
+% KA const seq=n=>Array.from({length:n},(_,i)=>i),sum=a=>a.reduce((s,x)=>s+x,0);
+% KA let checks=0,cases=0,masks=0,worst=0;
+% KA function eq(x,y){checks++;worst=Math.max(worst,Math.abs(x-y));if(Math.abs(x-y)>2e-9)throw Error([x,y])}
+% KA function le(x,y){checks++;if(x>y+2e-9)throw Error([x,y])}
+% KA function run(x,P){
+% KA  let n=P.length,q=(x-1)/(2*(x+1)),rho=1/(x-1);
+% KA  const C=[1,1,-1,-1],L=[1,-1,0,0],H=[0,0,1,-1];
+% KA  // Larger test frequencies keep the finite covariances visible.
+% KA  const S=[.72,.43,.38,.16],J=[L,L,H,H];
+% KA  const B=(i,j,p)=>(1+Math.sqrt(1+S[i]**2)+rho*p*S[i]*S[j])/Math.sqrt((2+S[i]**2)*(2+S[j]**2));
+% KA  const F=seq(4**n).map(w=>S.map((s,i)=>{
+% KA    let a=1,b=1;
+% KA    for(let k=0;k<n;k++){
+% KA       let z=(w>>(2*k))&3;
+% KA       [a,b]=[a*C[z]-b*s*J[i][z],b*C[z]+a*s*J[i][z]];
+% KA    }
+% KA    return a/Math.sqrt(2*(q*(2+s*s))**n);
+% KA  }));
+% KA  function site(p){
+% KA    let cells=seq(7).map(()=>[]);
+% KA    function put(i,j,r,m){if(m>0)cells[r].push([i,j,m/(8*(1+x))])}
+% KA    for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+% KA      if(i>=2&&j>=2&&i!==j)continue;
+% KA      let same=(i<2)===(j<2),h=i<2&&j<2?i^j:Math.max(i,j)-2;
+% KA      let a=i===j&&i>=2?2:1;
+% KA      put(i,j,h,p*a);put(i,j,2,(1-p)*a);
+% KA      if(!same)put(i,j,3+i,x-1);
+% KA    }
+% KA    return cells;
+% KA  }
+% KA  const sites=P.map(site),Z=()=>seq(4).map(()=>0),ZZ=()=>seq(4).map(Z);
+% KA  let ab=ZZ(),means=ZZ(),cov=ZZ(),ED=0,M=0,Va=0,Vb=0;
+% KA  let cells=Array(n);
+% KA  function inspect(depth){
+% KA    if(depth<n){
+% KA      for(let c of sites[depth])if(c.length){cells[depth]=c;inspect(depth+1)}
+% KA      return;
+% KA    }
+% KA    let p=0,a=Z(),b=Z(),joint=ZZ();
+% KA    function raw(k,u,v,w){
+% KA     if(k<n){for(let [i,j,m] of cells[k])raw(k+1,4*u+i,4*v+j,m*w);return}
+% KA     p+=w;
+% KA     for(let i=0;i<4;i++){
+% KA       a[i]+=w*F[u][i];b[i]+=w*F[v][i];
+% KA       for(let j=0;j<4;j++)joint[i][j]+=w*F[u][i]*F[v][j];
+% KA     }
+% KA    }
+% KA    raw(0,0,0,1);masks++;M+=p;
+% KA    Va+=sum(a)**2/p;Vb+=sum(b)**2/p;
+% KA    let D=[0,0];
+% KA    for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+% KA      let c=joint[i][j]-a[i]*b[j]/p;
+% KA      if((i>>1)!==(j>>1))eq(c,0);
+% KA      D[i>>1]+=c;
+% KA      ab[i][j]+=joint[i][j];means[i][j]+=a[i]*b[j]/p;cov[i][j]+=Math.abs(c);
+% KA    }
+% KA    eq(D[0]*D[1],0);ED+=sum(D);
+% KA  }
+% KA  inspect(0);eq(M,1);
+% KA  for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+% KA    let h=i>=2&&j>=2,m=Math.sqrt((2+S[i]**2)*(2+S[j]**2));
+% KA    let prod=p=>(-2+(h?rho*p*S[i]*S[j]:0))/m;
+% KA    eq(ab[i][j],.5*prod(1)**n);eq(means[i][j],.5*P.reduce((s,p)=>s*prod(p),1));
+% KA    if((i>>1)===(j>>1)){
+% KA      let A=P.reduce((s,p)=>s*B(i,j,p),1);
+% KA      let W=h?B(i,j,1)**n-A:A-B(i,j,0)**n;
+% KA      le(.25*W,cov[i][j]);le(cov[i][j],W);
+% KA    }
+% KA  }
+% KA  let R=1+rho*(sum(P)/n)*S[2]**2/(2+S[2]**2);
+% KA  le(Va,16*R**n);le(Vb,16*R**n);le(Math.abs(ED),16);
+% KA  eq(ED,sum(ab.map(sum))-sum(means.map(sum)));cases++;
+% KA }
+% KA for(let x of [3,4,9])for(let p of [[0,0],[1,1],[0,1],[.2,.9],[.4,.6,.7,.9]])run(x,p);
+% KA for(let x of [3,4,5,8]){
+% KA  let r=1/(x-1),p=r/8,sL=r*p,sH=sL**2/4;
+% KA  let b=(s,t,y)=>(1+Math.sqrt(1+s*s)+r*y*s*t)/Math.sqrt((2+s*s)*(2+t*t));
+% KA  let A=b(sL,r*p*sL,0)**(1-p)*b(sL,r*p*sL,1)**p;
+% KA  let B=b(sH,r*sH,1),R=y=>1+r*y*sH*sH/(2+sH*sH);
+% KA  if(!(A>R(1)**2&&B>R(p)**2))throw Error([x,A,B,R(1),R(p)]);
+% KA }
+% KA console.log(JSON.stringify({cases,checks,masks,worst}));

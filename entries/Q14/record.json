@@ -1,0 +1,87 @@
+{
+  "id": "Q14",
+  "title": "Nonuniform keys and collision parameters",
+  "topic": "Quantum guessing, encryption and moment bounds",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "weighted-squares",
+    "finite-priors",
+    "weighted-pair"
+  ],
+  "check_suites": [
+    "priors",
+    "orbit-upper"
+  ],
+  "commands": [
+    {
+      "suite": "priors",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/priors/check.py.txt"
+    },
+    {
+      "suite": "orbit-upper",
+      "argv": [
+        "verify.py",
+        "fine4.json"
+      ],
+      "extended": true,
+      "output": "repro/receipts/orbit-upper/verify.py.txt"
+    },
+    {
+      "suite": "orbit-upper",
+      "argv": [
+        "independent.py",
+        "fine4.json"
+      ],
+      "extended": true,
+      "output": "repro/receipts/orbit-upper/independent.py.txt"
+    },
+    {
+      "suite": "orbit-upper",
+      "argv": [
+        "permuted.py",
+        "fine4.json"
+      ],
+      "extended": true,
+      "output": "repro/receipts/orbit-upper/permuted.py.txt"
+    },
+    {
+      "suite": "orbit-upper",
+      "argv": [
+        "second.py",
+        "fine4.json"
+      ],
+      "extended": true,
+      "output": "repro/receipts/orbit-upper/second.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. Towards Unconditional Uncloneable Encryption. Quantum 10, 2157 (2026)",
+      "url": "https://doi.org/10.22331/q-2026-07-08-2157"
+    },
+    {
+      "title": "Botteron et al., Quantum 10, 2157, page 12",
+      "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    }
+  ],
+  "scope": "A shared collision probability does not give a classification of all physical values. Pairwise restrictions on the receiver measurements give a separate optimization. A moment upper bound requires an attaining strategy for equality. Failure of the criterion establishes a gap only in the relaxation. The classical-flag extension requires conditional fairness and the original ciphertext at each supported key, sign and flag.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-Q14",
+  "collection_id": "CRY-01",
+  "statement": "For a known prior $\\pi$, set $r=\\|\\pi\\|_2$. The first real Gram relaxation has value $(1+r)/2$ exactly when $\\sum_{i:\\pi_i>0}\\pi_i/(r+\\pi_i)\\le2$. This criterion suffices for physical equality. Fixing $r$ alone need not specify the prior.",
+  "relation_to_prior_work": "Botteron et al. analyze the uniform level-one problem. We consider a known prior and distinguish optimization of a moment relaxation from attainability by measurements.",
+  "additional_check": "S027",
+  "additional_checks": [
+    "S027",
+    "S039"
+  ]
+}

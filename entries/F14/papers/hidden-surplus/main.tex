@@ -1,0 +1,324 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Hidden sample positions in one-round zero-knowledge verification of distribution farness},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{hidden-surplus-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 079}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\ind}{\mathbf 1}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Hidden sample positions in one-round zero-knowledge verification of distribution farness}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We prove a one-round nonsignalling converse when the near total variation threshold is at least the square of the far threshold. The verifier may hide the identities of all sample positions, and the simulator may use any sub-birthday number of additional draws. The result is uniform in question and answer sizes. The proof chooses a random sparse support on a scale where almost every posterior sample position is either exposed or dispersed. A second random restriction detects simulator records that would concentrate extra samples on the dispersed candidates. An independent shorter argument handles the bounded simulator budgets of the usual sampling definition.
+\end{abstract}
+
+\section{Model and result}
+Fix $0\le a<e<1$, $a\ge e^2$. Consider a family of one-round distribution-farness protocols on alphabets of size $2N$. The verifier takes at most $m$ total independent oracle samples before asking one question to each of two separated provers. Oracle choice can depend on the previous samples. Answers are simultaneous. The verifier's private random tape includes any randomness used after the answers, and its decision can be an arbitrary function of that tape, the sample record and the answers. No oracle calls are made after the questions. We use finite alphabets and tapes, without size bounds. An early stop in sampling can be padded by ignored calls to a prescribed oracle. Append the same fresh calls to the simulated record, a common probability kernel for each fixed input. This costs at most $m$ extra simulator calls and does not increase variation distance.
+
+The honest strategy for each input is nonsignalling. Its joint answer law can depend on the two questions and the fixed input, and each marginal depends only on the corresponding question and the input. Thus this hypothesis includes classical separated honest provers with independent shared randomness as in~\cite{cpsty}, and allows greater power. The complete honest-verifier view, including coins, calls, samples and messages, is simulable on every pair at distance at least $e$ to total variation error $\eta$ by a single sampling algorithm for each $N$. The algorithm can depend on the protocol and the public parameters. It has no other input about the two distributions. It may sample adaptively. We allow at most $b_N=o(\sqrt N)$ total actual simulator draws, including any padding. Pad its actual calls to exactly $b_N$ after storing its output. A uniform expected sub-birthday budget also suffices by truncation at a larger sub-birthday bound with vanishing truncation probability.
+
+\begin{theorem}\label{main}
+For each fixed verifier budget $m$, if honest acceptance on every pair of distance at least $e$ is at least $c$, some pair at distance at most $a$ admits a nonsignalling strategy with acceptance at least
+\[
+                       c-5\sqrt{13\eta}-o_N(1).
+\]
+The vanishing error is uniform over the question and answer alphabet sizes. In particular, a family with constant gap $c-s>0$ against nonsignalling strategies, for all domain sizes, must have
+$\eta\ge(c-s)^2/325$. The same conclusion applies separately at each security parameter, even if the budget grows arbitrarily with that parameter, provided it stays bounded in the domain size at that parameter.
+\end{theorem}
+
+Theorem~\ref{main} concerns a stronger soundness requirement than the classical one in Open Problem 4 of~\cite{cpsty}. A nonsignalling strategy at a fixed input is a joint answer kernel on all question pairs whose marginals depend only on their respective local questions. A failure of nonsignalling soundness by itself implies no failure of classical or entangled soundness. For a single central answering party the proof uses only one prediction step and gives the loss $\sqrt{13\eta}+o_N(1)$.
+
+\section{Sparse paired inputs and exposed positions}
+All priors below use the alphabet $[N]\times\{-1,1\}$. For a subset $U\subset[N]$ of size $n$ and a vector $t\in[-1,1]^U$ use the pair
+\[
+      p_t(j,z)=\frac{1+zt_j}{2n},\qquad
+      q_t(j,z)=\frac{1-zt_j}{2n}\qquad(j\in U),
+\]
+with both probabilities zero outside $U$. The distance is $n^{-1}\sum_{j\in U}|t_j|$. A signed sample is an index $j$ and a sign $u$, equal to $z$ on a first-oracle call and $-z$ on a second-oracle call. Thus $j$ is uniform on $U$ and the sign probabilities are $(1+ut_j)/2$ for either oracle.
+
+Choose $U$ uniformly among size-$n$ subsets. Conditional on $U$, use three independent-coordinate priors on the input parameter. In the disjoint prior $V$ each coordinate is a fair sign, in the far prior $T$ it is a fair sign times $e$, and in the preliminary near prior $Z$ it is a fair sign with probability $e^2$ and zero otherwise. The first two priors are supported on far inputs. The third will be clipped only at the end.
+
+Let $S$ be the verifier tape and the ordered signed sample stream. Oracle choices and the actual returned symbols can be reconstructed recursively from these data. The questions are deterministic functions of $S$ alone. A record $s$ is clean if its $m$ indices are distinct. Write $J(s)$ for its index set and $u_j$ for its signed value at $j\in J(s)$. The probability of being clean is $\rho_m(n)=(n)_m/n^m$, where $(n)_m$ is the falling factorial. Conditional on being clean and on $U$, all three priors induce the same law $\lambda_U$ of $S$. It consists of ordinary coins, ordered uniform distinct indices in $U$ and independent fair signed values. Given $U,s$, the posterior of each input parameter is its product prior times
+\[
+                    L_s(t)=\prod_{j\in J(s)}(1+u_jt_j).
+\]
+These formulas follow by multiplying the successive sample likelihoods and use no restrictions on the adaptive oracle choices. Write $L_{s,A}$ for the product restricted to $J(s)\cap A$.
+
+Use $Q$ generically for one of three random variables, the joint question, the first question or the second question. All three are computed in the same clean experiment. For fixed $U,q$ with positive probability define
+\[
+ \pi_j=\Pr(j\in J(S)\mid U,Q=q),\qquad
+ H=H(U,q)=\{j\in U:\pi_j>1/2\},\qquad D=U\setminus H.
+\]
+Write $\sigma^2(U,q)=\sum_{j\in D}\pi_j^2$. All these quantities are determined by the known verifier and $U,q$, without any prover responses. Define the sets and the $\pi_j$ to be empty or zero at unsupported questions, taking $D=U$ there.
+
+\begin{lemma}\label{scale}
+There is a choice of even $n=n_N\le N$ with $n\to\infty$ and $(m+b_N)^2/n\to0$ such that simultaneously for all three questions
+\[
+        \Pr(H\not\subseteq J(S))=o(1),\qquad
+                       \E\,\sigma^2(U,Q)=o(1).
+\]
+\end{lemma}
+\begin{proof}
+Take dyadic support sizes $2^h$ between $(1+m+b_N)\sqrt N$ and $N$. There are unboundedly many such scales. At the top choose $U,S$ by the clean experiment. To halve a size-$n$ support, select a uniform subset $U'$ of size $n/2$ containing $J(S)$. The resulting $(U',S)$ has exactly the clean law at the smaller scale. Conditional on $U'$, the larger $U$ is uniform among supersets of size $n$ independently of $S$. This follows by counting, since the clean stream has constant index weight on every support containing its indices.
+
+For a fixed question $Q$, let $\pi'_j$ denote the smaller-scale posterior, extended by zero off $U'$. Then $\E[\pi'_j\mid U,Q]=\pi_j$ by the conditional independence just noted. With $r=(n/2-m)/(n-m)\le1/2$, the probability that $j\in U'$ given $U,Q$ is $\pi_j+r(1-\pi_j)$. By Cauchy--Schwarz,
+\[
+ \E[(\pi'_j)^2\mid U,Q]-\pi_j^2
+   \ \ge\ \frac{\pi_j^2}{\pi_j+r(1-\pi_j)}-\pi_j^2
+   \ \ge\ \tfrac12\pi_j^2(1-\pi_j).
+\]
+The bound is interpreted as zero at $\pi_j=0$. The sum of squared posteriors is at most $m$ at every scale. Telescope over adjacent scales, then sum over the three choices of $Q$. There is one common scale at which each expected sum of $\pi_j^2(1-\pi_j)$ tends to zero. On $D$, this sum bounds $\sigma^2/2$ from below. On $H$ it bounds $\sum_{j\in H}(1-\pi_j)/4$ from below. The latter controls the failure probability by a union bound. The selected scale satisfies the sample-budget claim.
+\end{proof}
+
+Use this scale throughout. Every $o(1)$ below is taken with $m,e$ fixed. In particular factors depending on $m,e$ in front of vanishing terms do not affect any coefficient multiplying $\eta$.
+
+\section{Matched simulator records and a common target}
+Include $U$ and the latent input in the joint law for comparing the real and simulated views. This joint comparison costs at most $\eta$, since each fixed far input has that guarantee. Parse the reported verifier record and answer pair by a fixed rule, with a separate failure symbol for malformed views. Recompute the questions from the reported record. In particular the same reported record is used in all three choices of $Q$.
+
+A simulator record $w$ consists of its full tape, its actual calls and its output. Restrict first to records with distinct actual indices. Conditional on $U$, their subprobability masses $p_U(w)$ are identical in the two far priors, since every newly observed adjusted sign is fair independently of the past. Denote the actual index set by $I(w)$ and the actual adjusted signs by $u_j(w)$. The conditional probability of any such record at a fixed input $t$ is its mass times
+\[
+                     L_w(t)=\prod_{j\in I(w)}(1+u_j(w)t_j).
+\]
+If a clean reported list fails to match an actual call at every reported index with the same adjusted value, choose its first mismatch. Under the disjoint prior, an unseen index has an independent fair orientation, and reversal of an observed value contradicts the orientation with certainty. The reported list is thus inconsistent with the disjoint input with conditional probability at least $1/2$. Inconsistency is impossible in the real view. Hence such mismatches on distinct actual calls have probability at most $2\eta$ in either far prior.
+
+Retain only distinct actual calls, a matched clean reported stream with $\lambda_U(s)>0$ and a well-formed view. For the joint answer $y$, let
+\[
+ h_{s,y}(t)
+   =\frac1{\rho_m(n)\lambda_U(s)}
+       \sum_{\substack{w\ \mathrm{retained}\\
+                       \mathrm{reporting}\ (s,y)}}
+           p_U(w)\prod_{j\in I(w)\setminus J(s)}(1+u_j(w)t_j).
+\]
+We suppress the dependence on $U$. For an individual question use the marginal of this vector. Denote the corresponding honest answer law at $T$ by $f_q(T)$. The marginal law is a function of just its own question and the fixed input by nonsignalling. In all three cases,
+\begin{equation}\label{match}
+        \E_{U,S,T\mid S,U}\|f_Q(T)-h_S(T)\|_1
+                         \le 4\eta+o(1).
+\end{equation}
+Here $S$ is clean with law $\lambda_U$ and $T$ has its posterior given $U,S$. Indeed restriction of the joint $\ell_1$ comparison to the clean well-formed records costs at most $2\eta$. Deleting distinct-call mismatches costs at most $2\eta$, and actual collisions cost at most $\binom{b_N}{2}/n$. The matched likelihood factors give precisely $L_s(T)$ times the product in $h_s$. Divide by $\rho_m(n)=1-o(1)$. This argument uses the same simulator on the two far priors and does not assume it reports its actual calls in order.
+
+Every $h_s$ depends only on coordinates outside $J(s)$, and its entries are nonnegative multilinear functions. Let $B_s$ be the average honest joint answer vector on the far posterior at $U,s$, namely $\E[f_{q(s)}(T)\mid U,s]$ with $q(s)$ here denoting the joint question. Use its corresponding marginals $B_s^{(i)}$ for individual questions. By nonsignalling these equal the posterior averages of the respective local answer laws. Below $B_s$ denotes the joint vector or its required marginal. Under the posterior given $U,s$, the unobserved signs $T_j/e$ are still independent fair signs. Therefore
+\begin{equation}\label{normal}
+   \E[h_s(T)\mid U,s]=h_s(0),\qquad
+            \E_{U,S}\|B_S-h_S(0)\|_1\le 4\eta+o(1).
+\end{equation}
+The last estimate follows by Jensen's inequality and~\eqref{match}. The absolute discrepancy of the joint mass of $h_s(0)$ from one is bounded by the same joint $\ell_1$ error. The same joint target will be used throughout the three prediction steps.
+
+\section{A second restriction for arbitrary simulator surplus}
+We first prove the result with all sub-birthday simulation budgets. Section~\ref{short} gives an independent replacement for this step and the next section at bounded budgets.
+
+\begin{lemma}\label{extra}
+For each choice of $Q$ there is a sequence $\tau_N\to0$ such that the mass of retained records with
+\[
+               \sum_{j\in I(w)\cap D(U,q)}\pi_j(U,q)>\tau_N
+\]
+is at most $\eta+o(1)$, averaged over $U$. Here $q$ is the question recomputed from the reported view.
+\end{lemma}
+\begin{proof}
+Inside $U$ take a uniform subset $L$ of size $n/2$ and run the experiment on $L$ with independent fair orientations in the disjoint prior. The alphabet and protocol are unchanged. The support sizes and the sets $U,L$ are analytical devices, not public inputs to the verifier or simulator. Conditional on its actual calls being distinct and after integrating out $L$, the simulator's $(U,w)$ law is exactly its law on $U$ conditioned on distinct calls. Indeed the ordered indices are uniform distinct points of $U$ and the adjusted signs are independent fair signs. Given $U,w$, the subset $L$ is then uniform among size-$n/2$ subsets of $U$ containing $I(w)$. Similarly, the clean real record after integrating out $L$ has law $\lambda_U$, and $L$ given $U,s$ contains $J(s)$ with the remaining points uniform. These facts use the fixed padding of the actual simulator calls, which removes any dependence of their count on the reported view.
+
+Under these two conditioned experiments the laws of $(U,L,Q)$ differ in total variation by at most $\eta+o(1)$. This follows by projecting the disjoint-input simulation guarantee together with the latent sets and orientations, then charging at most the two collision probabilities for conditioning. If the simulated view is malformed set the question to a fixed default.
+
+Consider the statistic
+\[
+        Y=\sum_{j\in D(U,Q)}\pi_j(U,Q)
+                  \left(\ind_{\{j\in L\}}-\tfrac12\right).
+\]
+Given either full record and $U$, write $A$ for the corresponding planted set $J(s)$ or $I(w)$. The conditional expectation is
+\[
+        \tfrac12\sum_{j\in D\cap A}\pi_j
+              -\frac{|A|}{2(n-|A|)}
+                           \sum_{j\in D\setminus A}\pi_j .
+\]
+The conditional variance is at most $\sigma^2(U,Q)/4$ because the remaining indicators are sampled without replacement and are pairwise nonpositively correlated. In the real experiment
+$\E\sum_{j\in D\cap J(S)}\pi_j=\E\sigma^2(U,Q)=o(1)$.
+
+Choose a positive $\tau=\tau_N\to0$ sufficiently slowly that
+$\E_{\rm real}\sigma^2=o(\tau^3)$ and $mb_N/(n-b_N)=o(\tau)$. The event
+\[
+              \{\sigma^2>\tau^3\}\ \cup\ \{Y>\tau/4\}
+\]
+has real probability $o(1)$. Indeed exclude $\sigma^2>\tau^3$ and $\sum_{j\in D\cap J(S)}\pi_j>\tau/4$ by Markov's inequality, then apply Chebyshev's inequality to the centred statistic. On a simulator record with the sum in the lemma exceeding $\tau$, the conditional mean is at least $3\tau/8$ for large $N$. Either the variance flag already applies or the event has conditional probability at least $1-16\tau$ by Chebyshev's inequality. The comparison of $(U,L,Q)$ proves the bound for the conditional simulator law on $U$ with distinct calls. Multiplying by its distinct-call probability and restricting to retained records can only decrease the mass.
+\end{proof}
+
+\section{A prediction depending on exposed signs only}\label{predict}
+We prove that for each of the three questions there exists a nonnegative vector $A_q(T_H)$, also depending on $U$, such that
+\begin{equation}\label{prediction}
+     \E_{U,S,T\mid S,U}\ind_{\{H\subseteq J(S)\}}
+                  \|A_Q(T_H)-B_S\|_1\le13\eta+o(1).
+\end{equation}
+The functions $A_q$ need not have total mass one.
+
+For a fixed $U,q$ let $\E_s$ denote expectation under the clean record law conditional on $U,q$. Let $\E_T$ denote the unconditioned product far prior on $U$ and similarly for its restrictions. Define the likelihood functions
+\[
+ W(T)=\E_s L_s(T),\qquad W_H(T_H)=\E_s L_{s,H}(T_H).
+\]
+Thus $W$ is the density of the far posterior given $U,q$, and $W_H=\E_{T_D}W$. Also $W_H\ge(1-e)^m$. We have
+\begin{equation}\label{flat}
+                    \E_{U,Q}\E_T|W-W_H|=o(1).
+\end{equation}
+For fixed $U,q,T_H$, expand the squared difference by using two independent conditional records $s,s'$. Disjoint $D$-parts of their index sets give zero covariance, by independence and the unit means of $L_{s,D},L_{s',D}$. Intersection has probability at most $\sum_{j\in D}\pi_j^2=\sigma^2$. All products are bounded in terms of $m$ alone. Cauchy--Schwarz and Lemma~\ref{scale} give~\eqref{flat}.
+
+Delete from $h_s$ only the exceptional retained records of Lemma~\ref{extra}, calling the resulting vector $h'_s$. This deletion depends on the choice of $Q$, but does not change the target $B_s$. The average $\ell_1$ cost in~\eqref{match} is at most $(\eta+o(1))/\rho_m(n)=\eta+o(1)$, since all the extra-index likelihood factors have mean one conditional on $s$. Put
+\[
+      M(T)=\E_s L_s(T)h'_s(T),\qquad
+      F(T)=M(T)/W_H(T_H),\qquad A_q(T_H)=\E_{T_D}F(T).
+\]
+The coordinates of $F$ are nonnegative. From~\eqref{match} and~\eqref{flat},
+\begin{align}
+ \E_{U,Q}\E_T\|W f_q-M\|_1&\le5\eta+o(1),\notag\\
+ \E_{U,Q}\E_T W_H\|f_q-F\|_1&\le5\eta+o(1).
+ \label{weighted}
+\end{align}
+
+\paragraph{Why extra samples do not alter the prediction.}
+We claim
+\begin{equation}\label{overlap}
+ \E_{U,Q}\E_s\E_{T_H} L_{s,H}
+       \left\|\E_{T_D}[(L_{s,D}-1)F(T)]\right\|_1=o(1).
+\end{equation}
+For fixed $U,q$, each summand in $M$ arising from a retained, undeleted record $w$ is a nonnegative scalar $a_w$ times $L_w(T)$ in the reported answer coordinate. The scalar is
+\[
+                 a_w=\frac{p_U(w)}{\rho_m(n)\Pr_{\lambda_U}(Q=q)} .
+\]
+This follows by cancelling $\lambda_U(s)$ and the matched likelihoods. In particular $\E_{U,Q}\sum_w a_w\le1/\rho_m(n)$. For this summand the inner difference vanishes unless $J(s)\cap I(w)\cap D\ne\varnothing$. Its conditional probability over $s$ is at most $\tau_N$ by the deletion rule and the union bound. For arbitrary $s,w$,
+\[
+ \left|\E_{T_D}[(L_{s,D}-1)L_{w,D}]\right|\le 2^m+1
+\]
+because $L_{w,D}$ is nonnegative with mean one. Also
+$\E_{T_H}[L_{s,H}L_{w,H}/W_H]\le 2^m/(1-e)^m$, again using the unit mean of $L_{w,H}$. The resulting bound on~\eqref{overlap} is at most
+$(2^m+1)2^m\tau_N/((1-e)^m\rho_m(n))=o(1)$. No factor exponential in the number of simulator calls occurs.
+
+\paragraph{Changing the weight without amplifying the error.}
+Write $r(T)=\sum_y\min(f_{q,y}(T),F_y(T))$. Then $0\le r\le1$ and
+$\|f_q-F\|_1=1+\sum_y F_y-2r$. The average change in the first and last terms on replacing weight $W_H$ by $W$ is $o(1)$ by~\eqref{flat}. For the middle term the absolute value of the averaged change is bounded by~\eqref{overlap}, by expanding $W-W_H=\E_s L_{s,H}(L_{s,D}-1)$. Thus
+\begin{equation}\label{actual}
+            \E_{U,Q}\E_T W\|f_q-F\|_1\le5\eta+o(1).
+\end{equation}
+This comparison uses the mass of $F$ only after averaging. A pointwise upper bound on that mass could depend badly on the simulator budget.
+
+For $H\subseteq J(s)$ the target average satisfies
+$\E_{T_D}L_{s,D}h_s(T)=h_s(0)$, since $h_s$ ignores $J(s)$. Compare $A_q$ successively with
+\[
+   \E_{T_D} L_{s,D}F(T),\quad
+   \E_{T_D} L_{s,D}f_q(T),\quad h_s(0),\quad B_s .
+\]
+Averaged over good $s$ and their $T_H$ posteriors, the four $\ell_1$ costs are bounded respectively by~\eqref{overlap},~\eqref{actual},~\eqref{match} and~\eqref{normal}. For clarity, at fixed $s$ all factors of $h_s$ involve indices outside $J(s)$, so conditioning on $T_H$ leaves its mean unchanged. On a good record the likelihood $L_{s,D}$ uses only the distinct indices of $J(s)\cap D$, with independent likelihood factors of mean one. Averaging with the posterior on $H$ and the likelihood on $D$ thus returns the record-weighted law used in~\eqref{actual} and~\eqref{match}. The comparison with $B_s$ uses the joint mass bound also for each marginal, by contraction. Adding the four costs gives $o(1)+5\eta+4\eta+4\eta$, proving~\eqref{prediction}.
+
+\section{Short independent argument for bounded simulator budgets}\label{short}
+If $b_N\le b$ for a fixed integer $b$, the following replaces Lemma~\ref{extra} and Section~\ref{predict} completely. This includes the constant-factor simulation convention of Definition 1.6 of~\cite{cpsty} for sample bounds independent of the domain size.
+
+For the short argument alone let $C_s$ be the normalised joint vector $h_s(0)$, using $B_s$ at zero mass, and write $C_s$ also for its relevant marginal. Divide $h_s(T)$ by its joint mass at zero, using the constant vector $B_s$ at zero mass, and take the relevant marginal as needed. Call the resulting vector $g_s(T)$. Its conditional mean given $U,s$ is $C_s$, its mean total mass is one, and
+\[
+       0\le g_{s,y}(T)\le2^b C_{s,y},\qquad
+       \E\|f_Q(T)-g_S(T)\|_1\le8\eta+o(1).
+\]
+Indeed each extra-index product is at most $2^b$, and the mean normalisation cost is the joint mass discrepancy of~\eqref{normal}. For fixed $U,q$, let $\bar C_q=\E_s C_s$. The posterior of $s$ given $U,q,T$ is reweighted by $L_s(T)/W(T)\le 2^m/(1-e)^m$. Consequently
+\[
+     \E[g_{S,y}(T)\mid U,q,T]\le C\bar C_{q,y},\qquad
+                        C=2^{b+m}(1-e)^{-m}.
+\]
+Clip $f_{q,y}(T)$ from above at $C\bar C_{q,y}$ to get $f'_{q,y}(T)$. The average $\ell_1$ clipping cost is at most $4\eta+o(1)$, as follows. Conditional on $U,Q,T$, each removed mass $(f_{Q,y}-C\bar C_{Q,y})_+$ is at most $\E[(f_{Q,y}-g_{S,y})_+\mid U,Q,T]$ by convexity and the preceding bound. Sum over $y$ and average. The identity $x_+=(|x|+x)/2$ and equality of the two mean total masses give exactly half the average $\ell_1$ distance as an upper bound.
+
+Set $A_q(T_H)=\E_{T_D}f'_q(T)$. We verify that
+\begin{equation}\label{bounded}
+ \E_{U,Q}\E_s\E_{T_H}L_{s,H}
+       \left\|\E_{T_D}[(L_{s,D}-1)f'_q(T)]\right\|_1=o(1).
+\end{equation}
+At fixed $U,q,T_H$ choose signs $r_{s,y}$ realising the absolute values inside the sum. For each answer coordinate define
+\[
+              G_y(T_D)=\E_s r_{s,y}L_{s,H}(L_{s,D}-1).
+\]
+Expanding its second moment on two independent conditional records, disjoint $D$-parts give zero. Hence $\E_{T_D}G_y^2\le C_m\sigma^2$ for a finite $C_m$ depending only on $m$. The signed sum is therefore bounded in absolute value by
+\[
+        \sum_y C\bar C_{q,y}\E_{T_D}|G_y|
+                    \le C\sqrt{C_m}\,\sigma .
+\]
+Averaging and applying Lemma~\ref{scale} proves~\eqref{bounded}, with no dependence on the number of answers. For $H\subseteq J(s)$ compare $A_q$ to $\E_{T_D}L_{s,D}f'_q$, then to $\E_{T_D}L_{s,D}f_q$, $h_s(0)$ and $B_s$. The costs are at most $o(1)$, $4\eta+o(1)$, $4\eta+o(1)$ and $4\eta+o(1)$. This proves~\eqref{prediction} with $12$ in place of $13$. Only the vanishing term here depends on $b$.
+
+\section{Transfer to a near input and nonsignalling correction}
+For each fixed $U,q$ take the unique multilinear polynomial extension of the vector $\sqrt{A_q}$ from $\{-e,e\}^{H}$, with square root taken coordinatewise. Call this extension $P_q$. On a clean record $s$ with these questions,
+\begin{equation}\label{iso}
+ \E_{Z\mid U,s}\|P_q(Z_H)-\sqrt{B_s}\|_2^2
+       =\E_{T\mid U,s}\|\sqrt{A_q(T_H)}-\sqrt{B_s}\|_2^2 .
+\end{equation}
+Indeed the unconditioned moments through order three at each coordinate agree in both priors and are $1,0,e^2,0$. Squaring produces degree at most two per coordinate and posterior weighting adds degree at most one. Independence gives~\eqref{iso}. The vector $B_s$ is fixed in this comparison.
+
+At the preliminary near input $Z$, form the vector of absolute values of $P_q(Z_H)$, normalise it to Euclidean norm one and square its coordinates to obtain a probability vector $K(q,Z)$. Use any fixed unit vector with nonnegative entries at zero norm. For a probability vector $B$, the total variation distance of $K$ from $B$ is at most the Euclidean distance of $P_q(Z_H)$ from $\sqrt B$. To see this put $v=P_q(Z_H)$ and $b=\sqrt B$. When $v\ne0$, put $u=|v|/\|v\|_2$ and $z=\langle u,b\rangle$. The product bound
+\[
+ \TV(u^2,b^2)\le\tfrac12\|u-b\|_2\,\|u+b\|_2
+ =\sqrt{1-z^2}\le\||v|-b\|_2\le\|v-b\|_2
+\]
+uses $\||v|-b\|_2^2=1-z^2+(\|v\|_2-z)^2$. At zero the right side is one. Since
+$\|\sqrt A-\sqrt B\|_2^2\le\|A-B\|_1$ for any nonnegative vectors,~\eqref{prediction} and~\eqref{iso} imply
+\[
+          \E_{U,S,Z\mid U,S}\TV(K(Q,Z),B_S)
+               \le \sqrt{13\eta}+o(1)=:\varepsilon_N .
+\]
+Here the bad records $H\not\subseteq J(S)$ cost just their probability from Lemma~\ref{scale}. No conditioning of the strategy on being a good record is used.
+
+Construct one joint predictor $K_{12}(q_1,q_2,Z)$ and individual predictors $K_i(q_i,Z)$ separately. Each uses the set $H(U,q)$ for its own question variable, computed from the clean experiment. These sets need not coincide. Each predictor uses the same underlying target $B_s$ or its corresponding marginal. The mean discrepancy of each marginal of $K_{12}$ from $K_i$, averaged over the preliminary near experiment, is at most $2\varepsilon_N$ by the triangle inequality. At each fixed $U,Z,q_1,q_2$, draw the two answers jointly from $K_{12}$ and replace each answer through a maximal coupling of its marginal to $K_i$. This defines a joint probability vector of the desired marginals. Its total variation distance from $K_{12}$ is at most the sum of the two marginal discrepancies. Use arbitrary defaults for unsupported individual questions and the product of the prescribed individual marginals on unsupported pairs. The resulting kernel is nonsignalling on every question pair. Its expected loss against the common target $B_s$ is at most $5\varepsilon_N$.
+
+
+The clean expected score against $B_s$ is exactly the honest clean acceptance in the far experiment. Indeed the decision rule given $s$ is fixed and $B_s$ averages the honest response over that very posterior. The record law is common to the two experiments. Since the unclean probability is $1-\rho_m(n)=o(1)$, the constructed strategy attains preliminary near acceptance at least
+$c-5\varepsilon_N-o(1)$.
+
+Finally reduce the number of nonzero coordinates of $Z$ to at most $\lfloor an\rfloor$, by zeroing any excess in a fixed order. The expected number changed is at most $\sqrt n/2+1$ by the variance bound on a binomial variable of mean $e^2 n\le an$. For each fixed $U,Z$ use the very same answering kernel on the clipped input. Coupling the sample streams at common indices and using common verifier coins costs at most $m(\sqrt n/2+1)/n=o(1)$ in expected acceptance. This average over near inputs and valid kernels gives some such input and kernel with the asserted score. The support $U$ is determined by either distribution together with the known pair labeling, since its mass on each supported pair is $1/n$. More generally the constructed kernel is a strategy chosen for one fixed near input, so any pre-clipping data can be fixed as common advice for that strategy. The smaller auxiliary subset $L$ of Lemma~\ref{extra} is never required by a prover. No kernel uses the actual hidden sample positions or the verifier's private data. This completes the proof of Theorem~\ref{main}.
+
+\paragraph{Scope and quantifiers.}
+For fixed $m$ the scale choice is made anew for each protocol and domain size. Neither the result nor its proof needs a bound on the number of compatible hidden positions or on the number of possible questions. The error estimate does not by itself give a uniform rate when $m$ grows rapidly with the domain size. The unbounded-surplus argument permits every $b_N=o(\sqrt N)$, while the separate bounded-budget argument already covers the constant-sample regime of~\cite{cpsty}. This theorem addresses simultaneous answers with nonsignalling soundness. It leaves room for protocols with extra interaction or a smaller cheating class.
+
+\begin{thebibliography}{9}
+\bibitem{cpsty}
+C. Canonne, S. Polgar, A. V. Singh, S. A. Thyagarajan and J. Q. Yang.
+\emph{Verification of Statistical Properties: Redefining the Possible}.
+\href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1}, 2026.
+See Definitions 1.4 and 1.6, Theorem 5.2, and Open Problem 4.
+\end{thebibliography}
+\end{document}

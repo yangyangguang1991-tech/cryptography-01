@@ -1,0 +1,262 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={A threshold for one-round statistical zero knowledge in distribution farness verification},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{pooled-questions-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 116}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\title{A threshold for one-round statistical zero knowledge in distribution farness verification}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+An honest verifier gets ordinary samples from two unknown distributions. Two provers have the separate distributions as inputs. We study one simultaneous round with statistical zero knowledge for the verifier. Write $a$ for the near threshold and $e$ for the far threshold in total variation. For $a<e^2$ we obtain constant sample complexity and logarithmic communication for fixed parameters, even against cheating provers pooling both questions. For $a>e^2$ this is impossible when the positions are public or the simulator has no extra draws even against the smaller class of nonsignalling strategies, if simulation error is sufficiently small and sample complexity is independent of domain size. At $a=e^2$ we give a quantitative tradeoff that closes the boundary for negligible simulation error and polynomial sample budgets in the security parameter. The converse uses a random family of paired distributions, an extremality argument for sample-only simulation, a binary channel comparison, and a correction of the cheating marginals. It also applies to a single prover knowing both distributions when the sample positions are public.
+\end{abstract}
+
+\section{Model and result}
+We use the sampling access and honest views of Definitions 1.4, 1.6 and 1.7 of Canonne, Polgar, Singh, Thyagarajan and Yang~\cite{CPSTY}. The verifier Arthur has independent sample access to $p,q$ on $[k]$. Merlin has $p$ and Nimue has $q$. They share an independent random tape. Arthur's view includes his coins, all his samples and the entire transcript. On every far instance, a single simulator with sample access alone must approximate this law to total variation error $\eta$. Each honest prover is to learn only what is simulable from its own distribution and comparable samples. We consider one question to each prover, followed by their simultaneous answers. A nonsignalling answer kernel may use both questions jointly, but each marginal must depend only on its own question. A central answer kernel has both questions and no marginal restriction. Neither kernel sees Arthur's private samples or coins except through the questions. On a fixed input the cheating kernel can be chosen arbitrarily.
+
+Our question strengthens the soundness requirement of Open Problem 4 of~\cite{CPSTY}. For the converse we consider \emph{public sample positions}. On the domain $[N]\times\{\pm1\}$, each prover can recover the set of first coordinates of all relevant samples from its own question. In particular, sending the sampled symbols without origin labels qualifies. There are $m$ relevant draws. Their oracle choices may depend on private coins and previous draws. We include all private randomness and these samples in a variable $S$ determining the questions and decision rule. For the public-positions version one may project away unused independent draws. In the version without extra simulator draws, count all verifier draws in $m$. The upper bounds use precisely this format, drawing $B$ first and only the selected sample. Their simulators need exactly the same number of draws. They work on arbitrary alphabets. We require the protocol family on all even domain sizes, or equivalently consider this subsequence for the lower bounds.
+
+The lower bound does not apply to ordinary noncommunicating classical or entangled provers. The related sampling problem of Goldreich, Herman and Rothblum~\cite{GHR} has a different prover access model. We make no priority claim.
+
+\begin{theorem}\label{h73thm}
+Fix $0\le a<e\le1$. Far inputs satisfy $\TV(p,q)\ge e$ and near inputs satisfy $\TV(p,q)\le a$.
+\begin{enumerate}
+\item If $a<e^2$, for any fixed $0<\delta,\eta<1$ there is a one-round protocol with completeness at least $1-\delta$, central soundness error at most $\delta$, verifier simulation error at most $\eta$ and perfect honest individual prover privacy. Its total communication is $O(\log(2k))$. The sample count is independent of $k$ and $O_{a,e}(1+\log(1/\min\{\delta,\eta\}))$. An alternative implementation below trades samples for simpler computation.
+\item If $a\ge e^2$, consider one-round protocols with completeness $c$, nonsignalling soundness error $s$, and verifier simulation error $\eta$. Suppose the sample budgets of Arthur and the simulator are $o(\sqrt k)$ as $k$ grows. Let $m$ be the number of relevant samples. Require either public sample positions, or a simulator using at most $m$ draws with no disclosure condition on the questions. For $a>e^2$ set $\alpha=(a-e^2)/(1-e^2)$. Then
+\[
+ c-s\le 10\sqrt{2\eta(1+2/\alpha)+o(1)}+o(1).
+\]
+For all $a\ge e^2$, including equality, one also has
+\[
+ c-s\le10\sqrt{2\eta(1+8\sqrt{m+1}/e)+o(1)}+o(1).
+\]
+Here the $o(1)$ terms only involve the sample budgets and domain size. No communication bound or individual prover privacy is required for either converse.
+\end{enumerate}
+\end{theorem}
+
+In particular, for a fixed positive completeness-soundness gap, budgets independent of $k$ and polynomial in a security parameter, and negligible $\eta$ in that parameter, the exact one-round threshold under either resource condition for nonsignalling or central soundness is $a<e^2$. Take $k$ arbitrarily large first for each parameter value. The boundary statement does not exclude arbitrary growth of the sample budget with inverse simulation error. A one-prover version lets the prover compute both honest replies using both inputs and a private tape.
+
+\section{Private simultaneous messages}
+We spell out an elementary implementation so that the verifier simulator can include even messages encoding a comparison. The construction uses the group-product method from private simultaneous messages~\cite{PSM}.
+\begin{lemma}\label{h73psm}
+Given local input strings and a public Boolean formula of fan-in at most two and depth $d$ with one output bit, two players with shared fair coins can send simultaneous messages of length $2^{O(d+1)}$ bits. A fixed decoder recovers the bit exactly. Given just the bit and public formula the two messages can be sampled exactly. Several output bits use independent randomness.
+\end{lemma}
+\begin{proof}
+Use AND and NOT gates with constant depth overhead. Assign the root an interval of length $2^{d'}$ where $d'$ is the resulting depth. Bisect an interval at each AND, and keep it at a NOT. Use upper unitriangular binary matrices on the interval's vertices, embedded in the full matrix group. For an interval with endpoints $i,j$, a leaf contributes $I+bE_{ij}$ for its bit $b$. A NOT multiplies the child's product by $I+E_{ij}$. For an AND with midpoint $h$, the commutator of $I+xE_{ih}$ and $I+yE_{hj}$ is $I+xyE_{ij}$. Use the reversed inverse lists to form inverses. The list length and the number of bits per matrix are both $2^{O(d'+1)}$. Each instruction belongs to one player or is public. Its location and owner are fixed.
+
+For instructions $G_1,\ldots,G_u$ replace $G_j$ by $R_{j-1}^{-1}G_jR_j$ with $R_0=R_u=I$ and independent uniform intermediate matrices from the shared tape. Each player sends the instructions it owns, assigning constants to the first player. The prefix of length $u-1$ is uniform by a bijection with the masks, and the product fixes the last term. This proves perfect simulation. Arbitrary replies are decoded without consulting private coins, using a fixed bit on a decoding failure.
+\end{proof}
+
+\paragraph{Local binning.}
+Choose rational $\rho>0$ so small that $v=e-2\rho>\sqrt a$. Use bin zero for probabilities below $\rho/k$ and $1+\lfloor\log_{1+\rho}(uk/\rho)\rfloor$ otherwise for probability $u$. Each index fits in $d_0=O_\rho(1+\log\log(2k))$ bits. For each coordinate Arthur draws a fair bit $B$ and one sample $X$ from $p$ for zero or $q$ for one. He sends $X$ to both provers. The joint formula predicts $r(X)=1$ precisely when the bin of $q(X)$ is strictly larger. Predicting the larger probability succeeds with probability $(1+\TV(p,q))/2$. Ties below the cutoff lose at most $\rho/2$ by summing $|p(j)-q(j)|/2$. Positive ties lose at most $\rho\sum_j\min(p(j),q(j))/2\le\rho/2$. Thus on far inputs the correlation $\mathbb E(-1)^{B+r(X)}$ is at least $v$. A balanced tree comparing first differences has bounded fan-in depth $O(\log(2d_0))$.
+
+\section{A one-round construction using random linear maps}
+Put $h(u)=-u\log_2u-(1-u)\log_2(1-u)$ with the continuous endpoint convention, and define $J(t)=1-h((1-t)/2)$. Since $J(t)=t^2/(2\ln2)+O(t^4)$ at zero and $v^2>a$, fix a dyadic $0<t<1/2$ such that $J(tv)>aJ(t)$. Define
+\[
+ R_f=1-J(tv),\qquad R_n=1-aJ(t),\qquad
+ D=(R_n-R_f)/4,\qquad \varepsilon=\min\{\delta,\eta,1/4\}.
+\]
+Take $n$ large enough that $nD\ge2$, $\exp(-nD^2/2)\le\varepsilon/2$, and $2^{-nD/2}\le\varepsilon/2$. Choose an integer $r_0$ within one of $n(R_f+R_n)/2$.
+
+Generate $n$ independent copies of $(B,X)$. Draw noise bits $N_i$ independently with $\Pr(N_i=1)=(1-t)/2$ and set $V=B+N$ over $\F_2$. Sample a uniform binary $r_0$ by $n$ matrix $H$. Both questions contain $X,H$. Send a uniform $r_0$-bit string $U$ to Merlin and $U+HV$ to Nimue. Using the preceding simultaneous message construction, the parties jointly evaluate
+\[
+  r(X)+\operatorname{dec}_H(HV+Hr(X)) .
+\]
+Here $r(X)$ is the vector of bin predictions, and the decoder selects the first vector of minimum Hamming weight with the specified image, using a public tie order and returning zero if none exists. Arthur computes the output using only the public formula and the replies and accepts exactly if it is $V$. In particular the decoder of the replies cannot consult the hidden target when handling arbitrary messages.
+
+\paragraph{Completeness.}
+The bits of $V+r(X)$ are independent, identically distributed with probability of one at most $\theta=(1-tv)/2$ on far inputs. Under the Bernoulli product law of parameter $\theta$ the per-bit negative log likelihood is increasing in the bit, has mean $R_f$ and range of length at most $\log_2 3<2$. For the actual errors its mean is no greater. Hoeffding bounds by $\varepsilon/2$ the probability that the negative log likelihood exceeds $n(R_f+D)$. No more than $2^{n(R_f+D)}$ candidates are at least as likely as an error string outside this bad event. Each different string collides under $H$ with probability $2^{-r_0}$. The union bound costs at most $2^{-nD/2}$, proving decoding error at most $\varepsilon$.
+
+\paragraph{Central soundness.}
+Define $c(x)=(p(x)-q(x))/(p(x)+q(x))$, set to zero where undefined. The bit $V_i$ given $X_i=x$ has signed bias $tc(x)$. By convexity of $J$ on $[0,1]$, and $\mathbb E|c(X_i)|=\TV(p,q)$, the mean conditional entropy in bits is at least $R_n$ on near inputs. The conditional surprisals $-\log_2\Pr(V_i\mid X_i)$ are independent with range length at most $\log_2 3$. Except with probability $\varepsilon/2$, the actual word has posterior mass at most $2^{-n(R_n-D)}$ given $X$. For each fixed $X,H,U$, a deterministic central decoder can guess at most $2^{r_0}$ distinct words as the syndrome varies. Its probability of success outside the exception is thus at most $2^{-nD/2}$. Randomisation cannot improve the bound. This argument allows the two parties to pool both questions, so it applies to every nonsignalling kernel as well.
+
+\paragraph{Simulation and costs.}
+Both local shares are uniform given $X,H$. A local simulator draws the samples as Arthur does, generates the local question and shared tape, and computes its reply from its own input. For Arthur simulate all samples and coins, then the simultaneous replies for output $V$. The distance is at most the honest decoding error by coupling. For a fixed public $H$, each candidate image and priority condition uses a balanced Boolean tree. In particular all $2^n$ candidacies can be tested in parallel and a candidate is selected exactly when it passes and all earlier ones fail. The depth is $O(n+\log(2d_0))$. Duplicating subformulas gives the same depth. Thus the reply size is $2^{O(n)}(2d_0)^{O(1)}$, and the questions use $O(n\log(2k)+n^2)$ bits. For fixed parameters this meets the claimed communication and polynomial verifier time. This particular decoder can be exponential in $n$.
+
+\paragraph{One can avoid coding with a longer sample list.}
+Choose $\ell=\max(1,\lceil\log_{4/3}(1/\delta)\rceil)$ and $A=2\ln(\ell/\varepsilon)$. Choose $t_0\ge1$ with $(A+2)(a/v^2)^{t_0}\le1/8$ and take the least odd $M\ge Av^{-2t_0}$. In each of $\ell$ independent experiments use $M$ blocks of $t_0$ samples. For a fair token $W$ send uniform additive shares of $h_g=W+\sum_{j=1}^{t_0}B_{gj}$ for each block $g$. The joint output is the majority of $h_g+\sum_j r(X_{gj})$ over the blocks. Accept when all output bits equal their respective tokens. On far inputs each vote has correlation at least $v^{t_0}$ with its token, independently conditional on that token, giving error at most $\varepsilon/\ell$ per token. Simulate as above.
+
+On near inputs compare $(W,X,h)$ with the law making $W,h$ independent uniform and independent of $X$. The likelihood ratio is
+\[
+     \prod_{g=1}^M\left(1+(-1)^{h_g+W}\prod_{j=1}^{t_0}c(X_{gj})\right).
+\]
+Its second moment under the reference law is $(1+(\mathbb E c(X)^2)^{t_0})^M\le\exp(1/8)$ since $\mathbb E c(X)^2\le a$ and $M a^{t_0}\le1/8$. Thus the variation distance is less than $1/4$ by Cauchy--Schwarz. The best single token guess succeeds with probability at most $3/4$. The posterior factors across independent experiments, so even a central decoder succeeds on all tokens with probability at most $(3/4)^\ell$. The formula depth is logarithmic in $2d_0Mt_0$. For majority, reduce three binary addends to two in constant depth by independent full adders with a shifted carry word. Iteration needs logarithmically many layers, and the final two logarithmic-length words can be added by ripple carry. For fixed $a,e$, $t_0=O_{a,e}(1+\log A)$, so this alternative uses polynomial resources in the logarithms of inverse errors and domain size.
+
+\section{The converse from random pairs}
+Only Arthur's statistical zero knowledge is used. We first treat public positions; the modification for equal sample budgets follows below. We write $\eta$ for a uniform upper bound on the simulation error. All transcript alphabets and tapes used by Arthur may be taken finite for a fixed set of protocol parameters. We allow any classical prover strategies, and more generally any fixed honest nonsignalling kernel for each far input.
+
+\subsection{Two priors on distributions}
+Let $k=2N$, writing a symbol as $(j,z)$ with $j\in[N]$, $z\in\{-1,1\}$. For a hidden vector $\theta$ put
+\[
+ p_\theta(j,z)=\frac{1+z\theta_j}{2N},\qquad
+ q_\theta(j,z)=\frac{1-z\theta_j}{2N}.
+\]
+The distance is $N^{-1}\sum_j|\theta_j|$. Under the far prior the independent coordinates $T_j$ have independent fair signs and magnitudes one with probability $\alpha$, $e$ otherwise. At equality $a=e^2$ choose $\alpha=0$; in the strict case take $\alpha$ from Theorem~\ref{h73thm}, or zero for its second inequality. Every instance is far.
+Let $d=e^2+\alpha(1-e^2)\le a$. Under the preliminary near prior let independent coordinates $Z_j$ have fair signs and magnitudes one with probability $d$, zero otherwise.
+
+The near prior may exceed the distance promise. To obtain actual near inputs, keep at most $\lfloor Na\rfloor$ of its nonzero coordinates and set the excess to zero by a fixed rule. The expected fraction changed is at most $1/(2\sqrt N)+1/N$ by the variance bound for the binomial count. The probability that a verifier using $m$ relevant draws touches a changed position is at most $m$ times this bound, by coupling the uniformly drawn indices. We can keep the original strategy indexed by $Z$ when evaluating the clipped instance. It is a permitted fixed cheating strategy for that instance. Equivalently, average the strategies over preimages given the clipped input; nonsignalling is preserved.
+
+\paragraph{The clean experiment.}
+Let $S$ contain Arthur's private tape and his relevant samples. Use $J$ for the set of pair indices appearing in them. Except with probability at most $\binom m2/N$, these indices are distinct. Call this event of distinctness clean. In both experiments, conditional on being clean the law of $S$ is identical. At a fresh position the observed sign is fair after averaging over the hidden vector. At each observed index $j$ record $u_j=z$ for a $p$ sample and $u_j=-z$ for a $q$ sample. Conditional on any clean $S$, the posterior coordinates are independent. At $j\in J$ multiply the prior probability of a value $t$ by $1+u_j t$; this rule applies under both priors. Unobserved coordinates keep their original independent laws. The factorisation follows by multiplying the likelihoods for the realised sample list, even with adaptive choice of sampling oracle. In particular $T_J$ is a product of noisy observations of $u$, with visible independent reliability one or $e$. The near observation $Z_J$ is a product of erasures retaining each $u_j$ with probability $d$.
+
+\subsection{What an honest-view simulator can reveal}
+Write $Y$ for the pair of honest answers. On the far prior let $P_S$ denote its law given $S$, and let $B_{T_J,Q}$ be its law given also $T_J$, where $Q$ denotes the pair of questions. The latter notation is justified by integrating out $T_{J^c}$ under its independent prior. The kernel depends on $Q,T_J$ and the set $J$, which both questions disclose. Its two marginals likewise depend only on the individual question and $T_J$. The simulator below is not required to simulate extra information about the latent vector. We project its output to $S,Y$.
+
+\begin{lemma}\label{h73stability}
+On the clean far experiment let
+$\zeta=\mathbb E_{S,T_J}\TV(B_{T_J,Q},P_S)$.
+For positive $\alpha$ one has
+$\zeta\le2\eta(1+2/\alpha)+o(1)$.
+For $\alpha=0$ one has
+$\zeta\le2\eta(1+8\sqrt{m+1}/e)+o(1)$.
+\end{lemma}
+\begin{proof}
+Average the statistical simulation guarantee together with the latent input $T$. The real and simulated joint laws of $(T,S,Y)$ have distance at most $\eta$. Parse any malformed simulated output using a fixed valid default. If the simulator draws at most $m_s$ samples, its probability of a collision of pair indices is at most $\binom{m_s}2/N$. Condition on its coins and its entire actual sequence of sample calls and returned values. When these calls have distinct pair indices, the posterior of $T$ again factors by the likelihood rule above.
+
+For a clean reported $S$, call it matched if each $j\in J$ was sampled by the simulator with the same signed value $u_j$ after accounting for the oracle choice. An occurrence with the other oracle and the opposite observed sign counts as a match. If all positions match, the conditional law of $T_J$ is exactly the required posterior given $S$, independently of the reported answers.
+
+If $\alpha>0$ and at least one position is unmatched, select one such position deterministically from the simulator's record. Its conditional probability of $T_j=-u_j$ is at least $\alpha/2$. This event for any reported position has real probability zero. Therefore the total mass of clean, collision-free, mismatched simulator records is at most $2\eta/\alpha$.
+
+For $\alpha=0$ assume $m\ge1$ and put $p_*=(1+e)/2$. Conditional on any real clean $S$, the number of indices with $\operatorname{sign}(T_j)=u_j$ is binomial with parameters $m,p_*$. On collision-free simulator records reporting a clean $S$, the corresponding Bernoulli trials are independent, with parameters at most $p_*$ and at most $1/2$ on any unmatched index. Let $b_*$ be a mode of $\operatorname{Bin}(m-1,p_*)$. Its mass is at least $1/(4\sqrt{m+1})$. Indeed Chebyshev gives probability at least $3/4$ in an interval of radius $\sqrt m$ around the mean, containing at most $2\sqrt m+1$ integers. Thus the conditional probability of at least $b_*+1$ matches in sign drops by at least $e/(8\sqrt{m+1})$ whenever there is any mismatch. This uses monotonicity in every Bernoulli parameter and the exact drop when just one parameter is reduced to $1/2$. For a first bound compare the event that the reported list is clean and this count reaches $b_*+1$. Its probability under the simulator is at most the clean binomial tail minus the stated drop times the bad mass, plus an error due to repeated calls. The real probability is at least the clean tail minus the real collision probability. Hence the mismatched mass is bounded by
+\[
+ \frac{8\sqrt{m+1}}e
+ \left(\eta+\frac{\binom m2+\binom{m_s}2}{N}\right).
+\]
+For the full $o(\sqrt k)$ budget assertion we sharpen the collision terms. Use the indicator of reaching $b_*+1$ minus the clean binomial tail, multiplied by the clean-list indicator. Its range has length one and its real mean is zero, so no term for dirty real lists is needed. On an actual simulator record with $u$ repeated pair indices, replace the signs at those $u$ indices by guaranteed successes to upper bound this statistic. The remaining reported positions are dominated by independent Bernoulli trials of parameter $p_*$, after reducing $u$ if necessary to count only repeated positions present in the reported list. Thus the excess above the clean binomial tail is at most $C_e u/\sqrt{m+1}$. Indeed, if $u<m/2$, increasing $u$ Bernoulli variables to one can cross the threshold only within an interval of at most $u$ values of the remaining binomial count. Its largest atom is $O_e(1/\sqrt{m+1})$ by Stirling's formula, since $0<e<1$. For $u\ge m/2$ use the trivial bound one. The expected number of repetitions is at most $\binom{m_s}2/N$. Dividing the refined estimate by the drop now gives mismatched mass at most $8\sqrt{m+1}\eta/e+O_e(m_s^2/N)$. The case $m=0$ requires no resampling.
+
+Finally replace $T_J$ by an independent draw from the required posterior given $S$ on every clean simulated record. This changes the joint projection $(S,Y,T_J)$ by at most the mismatched mass plus simulator collisions. Leave unclean records unchanged. The resampling kernel contracts total variation, so by using the simulator on both sides the real projected law changes by at most $2\eta$ plus these same errors. The change for the real law is precisely $\Pr(\text{clean})\zeta$. This proves the claims. In removing the clean probability factor one can first truncate the bound on an error probability at one, costing only an additive $o(1)$.
+\end{proof}
+
+\paragraph{Why unobserved coordinates were integrated out.}
+A prover can include an extra independent sample from its input. The simulator can reproduce it with one more sample. That message can remain correlated with the hidden sign at an unobserved coordinate even when the simulation error is zero. The proof uses only $T_J$. If $J$ cannot be recovered from a question, averaging over $T_{J^c}$ may depend on hidden information about the question's origin. The local cheating kernels constructed below would then be unjustified.
+
+\subsection{Transport to the near instance}
+We give the channel comparison explicitly. It is related to the binary symmetric and erasure channel comparison in~\cite{SDPI}. Given a random sign $U$ with mean $\mu$, observing it through a symmetric binary channel of correlation $t$ explains the fraction
+\[
+           \frac{t^2(1-\mu^2)}{1-t^2\mu^2}
+\]
+of its variance, at most $t^2$. This follows by regressing on the binary output; the conditional mean is affine. Degenerate inputs have no variance to explain. Retaining the sign with probability $d$ and otherwise erasing it explains fraction $d$. Revealing the independent reliability, then observing through a channel with that reliability, explains at most the mean squared reliability. This is $d$ for the far prior. The same comparison applies to the mean squared prediction error of any random vector depending on a hidden variable $S$ when the observation depends on $S$ only through $U$. Its conditional mean given $U$ is affine in $U$. Replace one coordinate at a time, conditioning on all other observations. Consequently, for every prior on the hidden signs and with arbitrary public side information fixed before the channel noises, optimal squared prediction error under the near observations is no larger. The argument does not require independence of the hidden signs.
+
+Apply this fact in the clean experiment with the vector $f(S)=\sqrt{P_S}$ of entrywise square roots of probabilities. A predictor seeing $Q,T_J$ can use $\sqrt{B_{T_J,Q}}$. Its expected squared error is at most $2\zeta$. Since $J$ is public, the preceding comparison gives a predictor of equal or smaller error given $Q,Z_J$. Use the conditional mean, which is nonnegative, and normalise it to a unit vector. For nonnegative unit targets the expected squared error after normalisation is at most twice the original optimum, since $2(1-h)\le2(1-h^2)$ for the norm $h$ of the conditional mean. Square coordinates to obtain a joint probability kernel $D$. Using $\TV(P,Q)\le\|\sqrt P-\sqrt Q\|_2$ and Cauchy--Schwarz gives
+\[
+       \mathbb E\TV(D,P_S)\le 2\sqrt{\zeta}.
+\]
+The same calculation for each marginal, using only its own question and $Z_J$, gives local kernels $D_1,D_2$, each within $2\sqrt\zeta$ of the corresponding ideal marginal on average.
+
+For every question pair and fixed near input, draw a pair from $D$ and apply a maximal coupling separately to each coordinate to change its marginal to $D_1$ or $D_2$. These corrections are stochastic maps on that coordinate for the fixed question pair. Extend to zero-probability questions using arbitrary local marginals and a coupling with those marginals. This yields a nonsignalling strategy. Its average distance to $P_S$ is at most $10\sqrt{\zeta}$ by the triangle inequality. The joint approximation costs $2\sqrt\zeta$, and each marginal correction costs at most $4\sqrt\zeta$. No secrecy from the cheating parties about the near input is used. In the central model no correction is needed and the factor is two.
+
+The clean private-data law is common to both experiments. The ideal answers achieve average acceptance at least $c-o(1)$. Accounting for the original collisions and the clipping coupling proves that a near strategy has acceptance at least $c-10\sqrt\zeta-o(1)$. This proves Theorem~\ref{h73thm}.
+
+\paragraph{No extra samples, arbitrary questions.}
+Suppose Arthur uses exactly $m$ draws and the simulator can draw at most $m$ samples in total. On a matched, collision-free record every simulator draw was used to match one of the $m$ positions. In particular the posterior on \emph{all} of $T$ equals the product posterior given $S$. In Lemma~\ref{h73stability} replace $T_J$ by the full $T$ in both the kernel and the resampling step. This kernel is just the original answering strategy, which uses its question and $T$, without requiring knowledge of $J$. In the channel comparison use all $N$ positions, augmenting the signs $u_j$ on unobserved positions with fresh independent fair bits before the channels. Integrating them out gives exactly the required unconditional laws there. The comparison holds for this augmented experiment since arbitrary hidden data may accompany the sign vector. No answering kernel needs to know the artificial signs or which positions received them. This proves the second version of the converse.
+
+\paragraph{Quantifiers.}
+If $a>e^2$, the bound for positive $\alpha$ prohibits an arbitrarily small fixed simulation error at a fixed positive gap, regardless of the dependence of the constant sample budget on that error. At equality, negligible error and polynomial sample dependence on the security parameter suffice. The simulation estimates use the full honest view. The argument does not imply this converse when both the positions are hidden and extra simulator draws are allowed, for the original two separated classical provers, or for general protocols with additional exchanges. The one-round upper bound itself has no restriction on the dishonest answer kernel.
+
+\section{Checks and limits}
+In the strict impossibility direction the rare coordinates of magnitude one serve to detect a sample that has no matching origin. Choosing $\alpha>0$ at $a=e^2$ would make $d>a$. At that boundary the proof instead tests a binomial tail. This distinction matters when the sample budget is allowed to depend arbitrarily on the inverse simulation error. The nonsignalling correction uses one simultaneous answer per party. In particular the proof does not treat adaptive nonsignalling devices as if they were arbitrary single-round kernels.
+
+The source includes a finite checker on lines with prefix \texttt{\% J3 }. Remove the five-character prefix and run with Node.js. It tests 1118480 syndrome identities, 37448 minimum-weight choices, 25543 binary variance comparisons, 1440 binomial tail inequalities, and 7680 marginal corrections. It counts 270258 ordered collisions, as predicted by uniform binary matrices with two rows. These checks are independent of the asymptotic proofs.
+\paragraph{Related results.} The statistical zero-knowledge question also appears as Open Problem~3 in the second ECCC revision~\cite{ECCC}.
+
+\begin{thebibliography}{9}
+\bibitem{CPSTY} C. L. Canonne, S. Polgar, A. V. Singh, S. A. Thyagarajan and J. Q. Yang.
+\href{https://arxiv.org/pdf/2611.26951v1}{Verification of Statistical Properties: Redefining the Possible}. arXiv:2611.26951v1, 20 November 2026. Definitions 1.4, 1.6, 1.7, Theorem 5.2 and Open Problem 4.
+\bibitem{ECCC} The same authors, \href{https://eccc.weizmann.ac.il/report/2025/199/revision/2/download/}{ECCC TR25-199, revision 2}. Section 5.2.1, Open Problem 3.
+\bibitem{GHR} O. Goldreich, T. Herman, G. Rothblum, \href{https://eccc.weizmann.ac.il/report/2025/201/}{Interactive proof systems for FARNESS}. TR25-201.
+\bibitem{PSM} B. Applebaum, T. Holenstein, M. Mishra, O. Shayevitz, \href{https://eccc.weizmann.ac.il/report/2018/033/}{The Communication Complexity of Private Simultaneous Messages, Revisited}. TR18-033.
+\bibitem{SDPI} Y. Polyanskiy and Y. Wu, \href{https://arxiv.org/pdf/1508.06025}{Strong data-processing inequalities for channels and Bayesian networks}. arXiv:1508.06025.
+\end{thebibliography}
+\end{document}
+% J3 "use strict";
+% J3 let comps=0,decodes=0,ranks=0,covers=0,glues=0,channels=0;
+% J3 function ok(u){if(!u)throw Error("check failed")}
+% J3 const pc=x=>x?1+pc(x&(x-1)):0;
+% J3 const list=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+% J3 for(let n=1;n<=5;n++){
+% J3  let k=1<<n;
+% J3  for(let a=0;a<k;a++)for(let b=0;b<k;b++){
+% J3  let H=x=>(pc(x&a)&1)+2*(pc(x&b)&1);
+% J3  let D=list(4,()=>null);
+% J3  for(let x=0;x<k;x++)if(D[H(x)]===null||pc(x)<pc(D[H(x)]))D[H(x)]=x;
+% J3  for(let x=0;x<k;x++){
+% J3  let d=D[H(x)];ok(pc(d)<=pc(x)&&H(d)===H(x));ranks++;
+% J3  for(let r=0;r<k;r++){ok(((r^D[H(x^r)^H(r)])===(x^r))===(x===d));decodes++}
+% J3  }
+% J3  for(let x=0;x<k;x++)for(let y=0;y<k;y++)if(x!==y&&H(x)===H(y))comps++
+% J3  }}
+% J3 let exact=0;for(let n=1;n<=5;n++)exact+=(1<<n)**3*((1<<n)-1)/4;ok(comps===exact);
+% J3 // Erasure and symmetric observations of a non-uniform sign.
+% J3 for(let s=2;s<=42;s++)for(let h=1;h<s;h++)for(let v=0;v<=s;v++){
+% J3  let mu=(2*h-s)/s,t=v/s,post=0;
+% J3  for(let z of [-1,1]){let y=(1+mu)*(1+t*z)/4,n=(1-mu)*(1-t*z)/4;post+=(y-n)**2/(y+n)}
+% J3  ok(post-mu*mu<=t*t*(1-mu*mu)+1e-10);channels++}
+% J3 // Binomial tail change by explicit convolution.
+% J3 for(let n=1;n<=72;n++)for(let a=1;a<=20;a++){
+% J3  let p=.5+a/42;
+% J3  let v=[1];for(let i=1;i<n;i++)v=list(i+1,j=>(v[j]||0)*(1-p)+(v[j-1]||0)*p);
+% J3  let m=v.indexOf(Math.max(...v));
+% J3  let tail=q=>list(n+1,j=>(v[j]||0)*(1-q)+(v[j-1]||0)*q).slice(m+1).reduce((x,y)=>x+y,0);
+% J3  ok(tail(p)-tail(.5)+1e-10>=(2*p-1)/(8*Math.sqrt(n+1)));covers++}
+% J3 // Couple arbitrary binary marginals to a four-outcome distribution.
+% J3 for(let x=0;x<=7;x++)for(let y=0;y<=7-x;y++)for(let z=0;z<=7-x-y;z++)
+% J3 for(let a=0;a<=7;a++)for(let b=0;b<=7;b++){
+% J3  let P=[x,y,z,7-x-y-z].map(x=>x/7),D=[0,0,0,0];
+% J3  let p=P[2]+P[3],q=P[1]+P[3];
+% J3  let flip=(i,p,a)=>a>=p?(i||p>=1?1:(a-p)/(1-p)):(i?a/p:0);
+% J3  for(let r=0;r<4;r++)if(P[r]){
+% J3  let l=flip(r>>1,p,a/7),t=flip(r&1,q,b/7);
+% J3  for(let s=0;s<4;s++)D[s]+=P[r]*(s>>1?l:1-l)*(s&1?t:1-t)}
+% J3  ok(Math.abs(D[2]+D[3]-a/7)+Math.abs(D[1]+D[3]-b/7)<1e-9);
+% J3  ok(D.reduce((u,d,i)=>u+Math.abs(d-P[i]),0)<=2*(Math.abs(a/7-p)+Math.abs(b/7-q))+1e-9);glues++}
+% J3 console.log(JSON.stringify({decodes,ranks,comps,channels,covers,glues}));

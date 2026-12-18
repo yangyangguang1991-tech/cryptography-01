@@ -1,0 +1,120 @@
+{
+  "identifier": "CRY-01-Q17",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C153",
+      "argv": [
+        "verify-clifford-stability.py"
+      ],
+      "suite": "stability",
+      "extended": false,
+      "output": "repro/receipts/stability/verify-clifford-stability.py.txt",
+      "published_reports": {
+        "clifford-stability-verification.json": "10b7ec036ad9650bf37b3057372bde5b046fe2eeda0352aefe6f95b27df4ea3b"
+      },
+      "status": "PASS",
+      "utc": "2026-12-18T20:57:38Z",
+      "end": "2026-12-18T20:57:48Z",
+      "code": 0,
+      "seconds": 9.953,
+      "program_sha256": "2378ec36a888e8ac2915ac87d3079c7e3f1dec62776850fc220ca95dfd46b425",
+      "generated": [
+        "clifford-stability-verification.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "e8c1fae32de91fc5a1982a40bdfe67a6adee48cf28a8043fbdc0170009d4fded",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/stability/verify-clifford-stability.py.txt",
+      "replay_sha256": "9e1b1bc1a939626cbe88d29b86ca823d65169aea305289f8523927a58bf97173",
+      "published_log_sha256": "9e1b1bc1a939626cbe88d29b86ca823d65169aea305289f8523927a58bf97173"
+    },
+    {
+      "id": "C180",
+      "argv": [
+        "verify-frontier.py",
+        "--write",
+        "frontier.json"
+      ],
+      "suite": "rains",
+      "extended": false,
+      "output": "repro/receipts/rains/verify-frontier.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:58:43Z",
+      "end": "2026-12-18T20:58:48Z",
+      "code": 0,
+      "seconds": 4.891,
+      "program_sha256": "077072a2a7fd1f39913b185786730fbd8e7c7ab0db835cdea0a26606db3ef677",
+      "generated": [
+        "frontier.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "85ba3bc4778fdff13e1f93548c2fc78c1c6b6dc71de8253626010e84767b245c",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/rains/verify-frontier.py.txt",
+      "replay_sha256": "76b7951cb38afe77e375c51cfa55abeb9a55995dfb87b4bbe586aaa2a24f6016",
+      "published_log_sha256": "76b7951cb38afe77e375c51cfa55abeb9a55995dfb87b4bbe586aaa2a24f6016"
+    },
+    {
+      "id": "C181",
+      "argv": [
+        "verify-resource-rates.py",
+        "--write",
+        "resources.json"
+      ],
+      "suite": "rains",
+      "extended": false,
+      "output": "repro/receipts/rains/verify-resource-rates.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:58:41Z",
+      "end": "2026-12-18T20:58:48Z",
+      "code": 0,
+      "seconds": 6.422,
+      "program_sha256": "bafd0f614ae85dc0e938a9433cb08d7f50727f4df488f4758e71a530713f61f2",
+      "generated": [
+        "resources.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "001fae4ddbee505055cb38a929a01db31cf397702d749b0bca50c4371a842b99",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/rains/verify-resource-rates.py.txt",
+      "replay_sha256": "4dfcf760aa3149b6c8602654dc2d89f3ba68fae42deca8133c22dcb30d848b7a",
+      "published_log_sha256": "4dfcf760aa3149b6c8602654dc2d89f3ba68fae42deca8133c22dcb30d848b7a"
+    },
+    {
+      "id": "C182",
+      "argv": [
+        "partial.py"
+      ],
+      "suite": "partial",
+      "extended": false,
+      "output": "repro/receipts/partial/partial.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:48Z",
+      "end": "2026-12-18T20:59:50Z",
+      "code": 0,
+      "seconds": 1.531,
+      "program_sha256": "91ca2a6f14656ca93e6187e0dab799f490523266abab78ac6a043cd6fe8c5cac",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "e180897d4ae63a4ba4c285c3733992ed0a9cdc85589484f759886ad63a954336",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/partial/partial.py.txt",
+      "replay_sha256": "fddb5d4c3785f1e4336188e2579b2a04e12942d278c89e70c997f8987119558d",
+      "published_log_sha256": "fddb5d4c3785f1e4336188e2579b2a04e12942d278c89e70c997f8987119558d"
+    }
+  ],
+  "supplementary": []
+}

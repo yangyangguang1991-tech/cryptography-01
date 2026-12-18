@@ -1,0 +1,197 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={One round of farness verification costs two addresses per effective sample below disjointness},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{two-addresses-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 165}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tv}{d_{\rm TV}}
+\newcommand{\bern}{\operatorname{Bin}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\title{One round of farness verification costs two addresses per effective sample below disjointness}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We prove a sharp first-order communication bound for simultaneous verification of distributional farness. It holds even with an input-independent entangled state and commuting measurements in the honest strategy. A random mass at each address hides the source of a sample from either local distribution alone. To handle quantum correlations, we bound the even moments of an operator averaged over query tapes. A tape disjoint from all the others makes the product vanish. This gives a dimension-free bound on the benefit of learning a few lightly queried variables, including after arbitrary measurements of the other share. The proof charges actual question and answer lengths and permits free message boundaries.
+\end{abstract}
+
+\section{Statement}
+The verifier has only independent sample access to two distributions on $[k]$. It makes at most $m$ draws in total, choosing the oracle adaptively, with $m$ fixed as $k$ grows. It sends one binary string to each prover before either answer, then receives one binary string from each, and decides. It may sample further after the answers within the same budget. A prover has no access to the other question. In the notation of Canonne et al.~\cite{cpsty}, the far promise is $\tv(P_0,P_1)\ge e$ and the near promise is $\tv(P_0,P_1)\le a$ for $0\le a<e\le1$. Privacy is not required for the lower bound.
+
+We require a single pair of honest local rules on the entire input family. Each measurement may depend arbitrarily on the corresponding distribution and question. The joint strategy uses one input-independent state and commuting local measurement algebras. This includes arbitrary prior entanglement and private or shared classical coins. The soundness class must allow those same rules with any fixed pair of inputs hardwired. The verifier has no prior correlation with the provers. We impose a worst-case bound $C_k$ on the sum of the four actual string lengths, allowing lengths to be observed free of charge. A length bound on all formal paths suffices. With a bound only on the honest paths used here, we assume it holds for the fixed local rules on every distribution pair. This avoids any assumption about zero-probability branches outside the legal message format.
+
+Fix $0\le s<c\le1$ and put $\pi_z=(1+z)/2$. For $b\in[0,1]^{d+1}$ let
+\[
+   B_{d,b}(p)=\E_{Z\sim\bern(d,p)} b_Z,\qquad
+   J=\min\{d:\exists b,\ B_{d,b}(\pi_e)\ge c,\ B_{d,b}(\pi_a)\le s\}.
+\]
+Write $J=\infty$ if there is no such $d$.
+\begin{thm}\label{cost}
+Suppose the honest far acceptance is at least $c-o(1)$ and every near acceptance is at most $s+o(1)$, with uniform errors. Then $m\ge J$. For $e<1$ and finite $J$,
+\[
+                              C_k\ge 2J\log_2 k-O(1).
+\]
+For $e=1$ and finite $J$ one has $C_k\ge J\log_2 k-O(\log\log k)$, with loss only $O(1)$ for fixed message lengths or a bit tree. Constants may depend on $m,a,e,c,s$.
+\end{thm}
+The sample bound and the stated endpoint bound follow from the transcript theorem in the companion paper~\cite{short}, by counting the four strings. We prove the factor of two. The same companion proves that factor for arbitrary interaction with fixed classical local strategies. The present argument uses simultaneity and allows quantum strategies.
+
+For $J=\infty$ the sample statement with vanishing losses follows by taking a convergent subsequence of the degree-$m$ test vectors in $[0,1]^{m+1}$ from the paired-sign family of~\cite{short}. At $e=1$, a tape absent at the far endpoint might allow a longer transcript under the frozen strategy when only honest lengths are bounded. For the counting argument stop the experiment at the first string that would exceed $C_k$, retaining its predecessors and the overflow position, and reject. Honest far acceptance is unchanged and near acceptance can only decrease. The prefix probability still factors into a verifier consistency indicator and a frozen strategy probability. An overflowing question is detected by the verifier, and an overflowing answer is summed over all strings longer than the remaining budget at that prefix. There are $O(2^{C_k}(1+C_k)^3)$ records including these prefixes, or $O(2^{C_k})$ for fixed lengths or a binary communication tree.
+
+The local-rule requirement matters for interpreting the existential completeness quantifier in~\cite{cpsty}. If an honest algorithm may be chosen jointly for each pair and can hardwire \emph{both} distributions, testing alone costs only $J\lceil\log_2 k\rceil+O(1)$ bits. Send the $J$ sample names, each drawn from an independent fair choice of oracle, to a single prover. It guesses the more likely origin for each sample, with arbitrary tie-breaking. Apply the nondecreasing count test to its successes. Conditional on the names, the true origins are independent. The most likely guesses separately maximize every coordinate's success probability, hence maximize the acceptance probability even against a joint randomized guessing rule. Their unconditional success count is binomial with parameter $(1+\tv(P_0,P_1))/2$. This observation makes no privacy claim.
+
+\begin{cor}\label{tight}
+For fixed $m\ge J$ with $J<\infty$, the infimum of $\limsup C_k/\log_2 k$ with the above vanishing losses is $2J$ if $e<1$ and $J$ if $e=1$. These rates are still achievable with classical honest strategies, commuting-operator soundness, individual honest-prover privacy and full honest-verifier simulation error at most $1-c+o(1)$. At $e=1$ the last error can be zero.
+\end{cor}
+Indeed the likelihood ratio orders the binomial counts, so a nondecreasing test suffices. Apply the simultaneous protocol of~\cite{round} at $J$ draws with the vanishing internal loss specified in~\cite{short}. For $e=1$ use the support protocol in~\cite{short}. The rate assertion concerns the communication needed at the stated testing guarantees. It does not determine the minimum simulation error at every fixed sample budget.
+
+\section{An operator estimate for sparse observations}
+Here is the replacement argument used below. Let $V=(V_i)_{i\le k}$ have independent entries in finite sets. A random tape $X$, independent of $V$, selects a subset $S_X$ of at most $m$ coordinates. Suppose $\Pr(i\in S_X)\le\theta$ for every $i$. For each possible answer $y$ let $H_y(X,V)$ be a self-adjoint operator depending on $V$ only through $V_{S_X}$, with
+\[
+         \E_V H_y(X,V)=0\quad\text{for each fixed }X,\qquad
+         \|H_y(X,V)\|\le K.
+\]
+The answer alphabet has size at most $2^p$ for some integer $p\ge1$. For each $V$ let $B_y(V)\ge0$ sum to at most $I$. Each $B_y(V)$ commutes with the algebra containing the $H$ operators. Write $\omega$ for a fixed state.
+\begin{lemma}\label{mom}
+With $D_y(V)=\E_X H_y(X,V)$,
+\[
+ \left|\E_V\sum_y\omega\!\left(B_y(V)D_y(V)\right)\right|
+       \le 2\sqrt2 K(2pm\theta)^{1/(m+1)} .
+\]
+\end{lemma}
+\begin{proof}
+For each $V,y$ the functional $D\mapsto\omega(B_y(V)D)$ is positive on the opposite algebra. Integrating the spectral laws of $D_y(V)$ against these functionals gives total mass at most one. Put the missing mass at zero and use Jensen. Equivalently one can apply the scalar power inequality on each commutative algebra generated by $D_y(V)$ and then average. The $2p$-th power of the left side is bounded by
+\[
+        \E_V\sum_y\omega(B_y(V)D_y(V)^{2p})
+                  \le \sum_y\E_V\omega(D_y(V)^{2p}).
+\]
+The removal of the effects before using independence is important. There is no commutativity assumption among the different $H$ operators.
+
+Expand a term on the right with $2p$ independent tapes, retaining the order of multiplication. If some selected set is disjoint from all other selected sets, integrating its variables first kills the product. An empty set also gives zero. Call a row a hit if it intersects an earlier row. The non-hit rows are pairwise disjoint. If no row is isolated, each non-hit row is met by at least one later hit, and each hit can meet at most $m$ earlier non-hit rows. Thus at least $2p/(m+1)$ rows are hits. Conditional on the preceding rows, the next row is a hit with probability at most $2pm\theta$ by the union bound. Taking a union over all subsets of designated hit rows shows that the surviving probability is at most
+\[
+                   2^{2p}(2pm\theta)^{2p/(m+1)}
+\]
+when $2pm\theta\le1$, and the same upper bound is trivial otherwise. Each ordered product has norm at most $K^{2p}$. Sum over at most $2^p$ answers and take the $2p$-th root.
+\end{proof}
+All uses can be made with finite tapes by grouping tape outcomes by their induced classical trees. For general verifier randomness one may integrate bounded scalar coefficients of the finitely many effects in those trees.
+
+\section{Proof of the communication bound}
+Assume $e<1$ and put $j=J<\infty$. There is no degree-$j-1$ test attaining $(c,s)$ at $(\pi_e,\pi_a)$. By compactness and continuity, choose $e<e'<1$ and $a'\le a$, with $0\le a'<a$ when $a>0$ and $a'=0$ otherwise, for which this nonattainment persists. Suppose for contradiction along a subsequence
+\begin{equation}\label{small}
+                          h_k=2^{C_k/2}/k^j\longrightarrow0 .
+\end{equation}
+
+\paragraph{The hidden input.}
+We give the mass construction of~\cite{short} for clarity. Fix an integer $L\ge2$, take $R=(1+e')/(1-e')$, and draw independently at each address a fair sign $\sigma_i$ and a height $d_i$ with probability proportional to $R^{-d_i}$ on $\{0,\ldots,L-1\}$. Put
+\[
+  w_i=R^{d_i}/\E R^{d_i},\qquad
+  U_i=w_i(1+e'\sigma_i),\quad V_i=w_i(1-e'\sigma_i).
+\]
+Write $W=\max w_i$ over possible heights. At a single address, after weighting its law by $w_i$, the height and sign are uniform. Up to common scaling, $U_i$ equals $R^{d_i+\ind_{\{\sigma_i=1\}}}$. Its two endpoint exponents $0,L$ have total weighted probability $1/L$. At every interior value $\E[w_i\sigma_i\mid U_i]=0$. The same holds for $V_i$. Moreover the pair $(U_i,V_i)$ determines the height and sign.
+
+For $z\in[-1,1]$ let oracle $\ell\in\{0,1\}$ draw from masses proportional to $w_i(1+(-1)^\ell z\sigma_i)$. If the sum is zero use the uniform law. Operate the honest strategies with their local inputs frozen at $z=e'$ throughout, so the local measurements depend only on $U$ and $V$, respectively, and the local question. The state is independent of $U,V$. The average acceptance $F(p)$ at $p=(1+z)/2$ is at least $c-o(1)$ for $z=e'$ and at most $s+o(1)$ for $z=a'$. Indeed the normalizing factors
+\[
+ Z_\ell(z)=k^{-1}\sum_i w_i(1+(-1)^\ell z\sigma_i)
+\]
+differ from one by at most $D=|k^{-1}\sum_i w_i-1|+|k^{-1}\sum_i w_i\sigma_i|$, with $\E D=O_L(k^{-1/2})$. The distance differs from $|z|$ by at most $2D$, and is zero at $z=0$. Thus the respective promises hold with probability tending to one. On a near instance, playing both frozen measurements is an allowed strategy.
+
+\paragraph{The reference tape.}
+In the reference experiment the verifier uses $m$ independent uniform addresses $I_l$ in place of its samples, padding unused calls privately, together with its independent coins. Denote this entire tape by $X$. The questions are functions of $X$. The oracle index $\ell_l$ can depend on the previous observations, including both answers for later calls. For every decision the true probability differs uniformly in $p$ by $O_{L,m}(k^{-1/2})$ from the reference expectation weighted by
+\[
+               L_p=\prod_{l=1}^m w_{I_l}(1+(-1)^{\ell_l}z\sigma_{I_l}).
+\]
+In fact this weight is the true likelihood times $\prod_l Z_{\ell_l}(z)$, also when a visited denominator vanishes. Conditional on the hidden input the true likelihood has mean one. The error is bounded by $\E[(1+D)^m-1]$ and $D$ is bounded for fixed $L$. The answer probabilities cancel from the likelihood because the same frozen strategies are used.
+
+\paragraph{Heavy positions and bit accounting.}
+Partition tapes according to the shorter of the two questions with fixed tie-breaking. Consider the tapes assigned to Bob and a possible question $q$ to Bob of length $l$. Condition on this assignment and question, prior to any exclusions below. Put $C=C_k$, $p_q=C-2l+1$ (taking $C$ integral) and $\theta_q=\delta/p_q$ with $\delta=h_k^{1/(2j)}$. Every answer on Bob's side has length at most $C-2l$ and so the number of strings is less than $2^{p_q}$. In bounding the set of possible answers it suffices that this holds for the measurements considered on the selected paths. In particular, for every $V$ that can occur there is a compatible input on Alice's side, and Bob's marginal depends only on $V$ and $q$. Any zero-probability effects may be omitted.
+
+Call an address heavy for this question and assignment if the conditional probability that it appears among the $m$ indices is at least $\theta_q$. The set $H_q$ of heavy addresses has size at most $m/\theta_q$. Each light address appears with probability at most $\theta_q$. Discard repeated indices and paths with at least $j$ distinct heavy hits. Before conditioning, the union bound over both sides and all questions gives discarded reference probability at most
+\[
+ \binom m2/k+
+ 2\binom mj\left(\frac m{k\delta}\right)^j
+ \sum_{l=0}^{\lfloor C/2\rfloor}2^l (C-2l+1)^j
+ = O_{m,j}(k^{-1}+h_k\delta^{-j}).
+\]
+Indeed each prescribed set of $j$ positions hits a fixed $H_q$ with probability at most $(|H_q|/k)^j$ before restricting to the question. The sum is bounded by $2^{C/2}\sum_{t\ge0}2^{-t/2}(t+1)^j$. This is where the answer length is charged. The likelihood costs at most $(2W)^m$ times the discarded reference mass.
+
+On Bob's part also discard tapes sampling an endpoint of $U$ and on Alice's part discard endpoints of $V$. On distinct indices the total cost for both parts under $L_p$ is at most $2^{m+1}m/L$. This follows by majorizing the likelihood by $2^m\prod_l w_{I_l}$ and using the weighted endpoint probabilities before conditioning on the questions. In particular this cost has no factor $W^m$.
+
+\paragraph{The replacement.}
+Return to Bob's part at a fixed $q$. Condition on $U$ and the values of $V$ on $H_q$. The unexposed $V_i$ remain independent with the conditional one-address laws given $U_i$. The tape has its question-conditioned law, independently of these variables. Let $a,y$ denote the answers of Alice and Bob. For a fixed decision bit $b$ define
+\[
+      f_{X,a,y}(V)=\ind_{\{\text{retained tape and decision }b\}}L_p .
+\]
+All exclusions are indicators here. We do not renormalize the tape after any exclusion. Given $X,a,y$, this scalar uses the remaining $V_i$ only on the light indices of $X$. Let $\overline f_{X,a,y}$ be its expectation over those variables in the conditional product law. With $A_{X,a}$ the effect for Alice's question and input, define
+\[
+       H_y(X,V)=\sum_a(f_{X,a,y}(V)-\overline f_{X,a,y})A_{X,a}.
+\]
+For each fixed $X$, $\E_V H_y(X,V)=0$. The norm is at most $(2W)^m$ since the effects are positive with sum at most the identity and both scalar terms lie between zero and $(2W)^m$. The POVM for Bob is $B_y(V)$ for this question and the frozen heavy values. Thus the difference in the conditional weighted probabilities before and after substitution of $\overline f$ is precisely the expression in Lemma~\ref{mom}. Its absolute value is bounded by
+\[
+                       2\sqrt2(2W)^m(2m\delta)^{1/(m+1)} .
+\]
+This is uniform in the conditioning and tends to zero for fixed $L$. We average it with the reference probabilities of the question events. The proof does not sum an error bound of this size once for every question.
+
+\paragraph{Return to a binomial test.}
+For every retained tape, the distinct light factors in the replacement average to $\E[w_i\mid U_i]$, independently of $p$, because no sampled $U_i$ is an endpoint. At most $j-1$ factors remain, each a nonnegative multiple of $p$ or $1-p$. No measurement operator depends on $p$. Since products of the commuting effects have nonnegative expectations, the replacement gives a nonnegative combination of the Bernstein basis of degree $j-1$, after multiplying each lower-degree monomial by an appropriate power of $p+(1-p)$. On the other part exchange the roles of $U,V$.
+
+Write $Q_1,Q_0$ for the resulting summed polynomials for the two decisions. Both have nonnegative Bernstein coefficients. Uniformly on $[0,1]$ the errors in approximating $F$ and $1-F$ are bounded by $2^{m+1}m/L+o_{k\to\infty;L}(1)$. Choose successively larger $L$ and then sufficiently large $k$ in the subsequence so both errors vanish. Since the degree is fixed, uniform convergence of $Q_0+Q_1$ to one implies convergence of its Bernstein coefficients to one, by evaluation at $j$ distinct points. A subsequence of the coefficients of $Q_1$ therefore tends to a vector in $[0,1]^j$. Its test attains the forbidden pair at $\pi_{e'},\pi_{a'}$, a contradiction. This completes the proof.
+
+\paragraph{Additional tradeoff.}
+The argument also gives a lower bound with arbitrary answer length budgets $B_q$ depending only on the shorter question and its side. The sum over these side-question pairs of $(1+B_q)^j$ must be $\Omega(k^j)$. Indeed take $\theta_q=\delta/(1+B_q)$ and run the same argument if that sum is $o(k^j)$. In particular, if each answer uses at most $B$ bits, the maximum sum of question lengths is at least $2j\log_2(k/(B+1))-O(1)$, using the shorter question and counting all binary strings up to half that maximum. This statement does not cover questions chosen after receiving the other prover's answer.
+
+\paragraph{Verification and limitations.}
+The companion program \texttt{check.py} enumerates ordered intersections, tests the operator calculation on noncommuting effects and checks the weighted interior cancellation and variable-length sum. These tests supplement the proof. Input-dependent joint advice is outside the doubled lower bound. We make no claim about an arbitrary number of rounds for quantum honest strategies, nor about non-signalling devices.
+
+\begin{thebibliography}{9}
+\bibitem{cpsty} C. Canonne, S. Polgar, A. V. Singh, S. A. Thyagarajan and J. Q. Yang.
+\emph{Verification of Statistical Properties: Redefining the Possible}.
+\href{https://arxiv.org/pdf/2611.26951v1\#page=8}{arXiv:2611.26951v1}, Definitions 1.4--1.7 and Open Problem 4.
+\bibitem{short} Yang-Guang Yang. \emph{How many samples can a short transcript use? A converse for farness verification}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F11/papers/short-transcripts/main.pdf}{CRY-01-F11}.
+\bibitem{round} Yang-Guang Yang. \emph{One simultaneous round for private farness verification with commuting-operator soundness}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F01/papers/quantum-soundness/main.pdf}{CRY-01-F01}.
+\end{thebibliography}
+\end{document}

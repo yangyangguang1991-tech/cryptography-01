@@ -1,0 +1,176 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={An entanglement lower bound from correlations with anticommuting measurements},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{entanglement-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 043}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ER}{E_{\rm R}}
+\newcommand{\SEP}{\operatorname{Sep}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{An entanglement lower bound from correlations with anticommuting measurements}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We give a fourth-power bound on correlations between anticommuting reflections on one system and arbitrary binary observables on another. A two-copy exponential moment controls the regularised relative entropy of entanglement even when each factor of a separable comparison state is entangled across arbitrarily many repetitions. As a consequence, beating random joint guessing in the Clifford monogamy game by a constant requires extensive entanglement between the referee and each receiver.
+\end{abstract}
+
+\section*{Relation to prior work}
+The joint guessing problem follows Botteron et al. The partial transpose is taken on a specified marginal. Conclusions about entanglement depend on this choice of cut~\cite{prior1}.
+
+\section{Statement and relation to known quantities}
+
+Work in finite dimensions with natural logarithms. For a state $\rho$ on $A\otimes B$ define
+\[
+ \ER(\rho)=\inf_{\sigma\in\SEP(A:B)}D(\rho\Vert\sigma),\qquad
+ \ER^\infty(\rho)=\inf_{N\ge1}\frac{\ER(\rho^{\otimes N})}{N},
+\]
+where $D(\rho\Vert\sigma)=\Tr\rho(\log\rho-\log\sigma)$ on nested supports and $+\infty$ otherwise. At block length $N$, separability is across $A^N:B^N$. The infimum over lengths equals the limit by subadditivity, using tensor products of separable candidates and additivity of $D$ on products. Relative entropy of entanglement and its regularisation are established quantities. See \href{https://arxiv.org/abs/quant-ph/9707035}{Vedral and Plenio} for relative entropy methods in entanglement theory and \href{https://arxiv.org/pdf/0904.0281\#page=6}{Brand\~ao and Plenio, p.~6} for the regularised definition. We require no asymptotic hypothesis-testing theorem.
+
+\begin{theorem}\label{main}
+Let $\Gamma_1,\ldots,\Gamma_K$ be pairwise anticommuting Hermitian unitaries on $A$. For arbitrary Hermitian contractions $B_i$ on $B$, set
+$c_i=\Tr\rho(\Gamma_i\otimes B_i)$. Then
+\[
+             \sum_{i=1}^K c_i^4\le 8\ER^\infty(\rho)+2\log 2 .
+\]
+\end{theorem}
+The result also holds after independently maximising the absolute correlation for each $i$, since the proof allows arbitrary $B_i$. For a separable state the elementary second-power bound $\sum_i c_i^2\le1$ is stronger. Indeed $\|\sum_i v_i\Gamma_i\|=\|v\|_2$ for real coefficients by squaring. This puts every single-system expectation vector in the Euclidean unit ball, and the product-state argument extends to mixtures by convexity. See \href{https://arxiv.org/abs/0710.1185}{Wehner and Winter} for anticommuting uncertainty relations.
+
+\section{A moment estimate allowing correlations within each side}
+
+We need the following inequality for arbitrary states on many copies of the first system. For $N$ sites and $S=(S_1,\ldots,S_N)$ with $S_j\subseteq[K]$, write
+\[
+  G_S=\bigotimes_{j=1}^N\prod_{i\in S_j}^{\nearrow}\Gamma_i,\qquad
+  z_S=\prod_{j=1}^N\prod_{i\in S_j}z_i,\qquad
+  O(S)=\{j:|S_j|\text{ is odd}\}.
+\]
+The arrow fixes increasing order. A superscript $[j]$ means that an operator acts on site $j$ with identities at other sites.
+
+\begin{lemma}\label{phase}
+For any state $\alpha$ on $A^N$ and nonnegative $z_i$,
+\[
+     \sum_S z_S |\Tr\alpha G_S|^2
+         \le 2^{N/2}\prod_i(1+z_i^2)^{N/2}.
+\]
+\end{lemma}
+\begin{proof}
+For signs $\varepsilon_j\in\{-1,1\}$ consider the complex scalar
+\[
+ f(\varepsilon)=\Tr\!\left[
+   \alpha^{\otimes2}\prod_{j=1}^N\prod_{i=1}^K
+   (I+\mathrm i\varepsilon_j z_i\,
+      \Gamma_i^{[j]}\otimes\Gamma_i^{[j]})\right].
+\]
+Each factor is a unitary times $\sqrt{1+z_i^2}$, so $|f|\le\prod_i(1+z_i^2)^{N/2}$. Reversal of a word of $k$ distinct Clifford letters introduces the sign $(-1)^{k(k-1)/2}$. Consequently
+\[
+ f(\varepsilon)=
+   \sum_{J\subseteq[N]}\mathrm i^{|J|}\prod_{j\in J}\varepsilon_j
+     \sum_{S:O(S)=J} z_S|\Tr\alpha G_S|^2.
+\]
+Indeed $\mathrm i^k(-1)^{k(k-1)/2}$ equals $1$ for even $k$ and $\mathrm i$ for odd $k$. Parseval on the sign cube bounds the sum of squares of the inner sums by $\prod_i(1+z_i^2)^N$. Apply Cauchy--Schwarz to their sum over $2^N$ parity sets.
+\end{proof}
+
+Put $M_i=\Gamma_i\otimes B_i$ and for $u_i\ge0$ define a Hermitian operator on two copies of $(A\otimes B)^N$ by
+\[
+          J_u=\sum_{j=1}^N\sum_{i=1}^K
+                   u_i M_i^{[j]}\otimes M_i^{[j]} .
+\]
+\begin{lemma}\label{mgf}
+For every $\sigma\in\SEP(A^N:B^N)$,
+\[
+        \Tr\sigma^{\otimes2}e^{J_u}
+           \le 2^{N/2}\exp\!\left(N\sum_i u_i^2\right).
+\]
+\end{lemma}
+\begin{proof}
+Expand the two copies of a separable decomposition independently. Consider a term $(\alpha\otimes\beta)\otimes(\alpha'\otimes\beta')$ with arbitrary states on $A^N$ and $B^N$ respectively, regrouping tensor factors in the natural order. Expand the exponential in its absolutely convergent power series as a sum over ordered words in the pairs $(j,i)$. Bob's letters need not commute. Both Bob traces of a word have modulus at most one since every $B_i$ is a contraction. On the first system each word reduces up to sign to $G_S$, where the subset at site $j$ records odd multiplicities. Thus the modulus of its state expectation, after removing the scalar coefficient, is at most
+$|\Tr\alpha G_S|\,|\Tr\alpha' G_S|$.
+
+The scalar coefficients of all words with the same multiplicities sum to the product of $u_i^{k_{ji}}/k_{ji}!$ over label-site pairs, by the multinomial formula. Summing even and odd multiplicities separately gives the bound
+\[
+   \prod_i(\cosh u_i)^N
+     \sum_S z_S |\Tr\alpha G_S|\,|\Tr\alpha' G_S|,
+          \qquad z_i=\tanh u_i .
+\]
+By Cauchy--Schwarz and Lemma~\ref{phase} this is at most
+$2^{N/2}\prod_i\cosh(2u_i)^{N/2}$. Finally $\log\cosh x\le x^2/2$. Averaging over both independent mixture indices gives the lemma.
+\end{proof}
+
+\section{Proof of Theorem~\ref{main}}
+
+For any states $\tau,\xi$ and Hermitian $J$ one has
+\[
+         \Tr\tau J\le D(\tau\Vert\xi)+\log\Tr\xi e^J .
+\]
+Indeed perform the spectral measurement of $J$ on both states. Relative entropy cannot increase under the measurement, and the classical inequality follows from nonnegativity of relative entropy against the second distribution tilted by $e^J$ and renormalised. See also \href{https://arxiv.org/abs/1512.02615}{Berta, Fawzi and Tomamichel} on measured relative entropy and its variational form.
+
+Take $\tau=(\rho^{\otimes N})^{\otimes2}$ and $\xi=\sigma^{\otimes2}$ for an arbitrary $\sigma\in\SEP(A^N:B^N)$. Using $J_u$ and Lemma~\ref{mgf} gives
+\[
+       N\sum_i u_i c_i^2
+         \le 2D(\rho^{\otimes N}\Vert\sigma)
+                 +\tfrac N2\log2+N\sum_i u_i^2 .
+\]
+Divide by $N$, take the two infima and set $u_i=c_i^2/2$. This proves the claim. In particular, the comparison allowed arbitrary local correlations across the $N$ sites. Restricting $\sigma$ to a product over sites would have bounded only the unregularised quantity.
+
+\section{Consequence for the Clifford monogamy game}
+
+In the game of \href{https://arxiv.org/html/2410.23064v2\#S3.SS3}{Botteron et al., Conjecture 1}, let $\omega$ be the joint success probability of a fixed strategy with uniform labels. The shared state is $\rho_{ABC}$. Each receiver's marginal probability of agreeing with the referee is at least $\omega$. For Bob it equals $(1+K^{-1}\sum_i c_i)/2$ for the correlations of $\rho_{AB}$. Write $\delta=\max(0,2\omega-1)$. By convexity,
+\[
+ K\delta^4\le\sum_i c_i^4,\qquad
+ \min\{\ER^\infty(\rho_{AB}),\ER^\infty(\rho_{AC})\}
+       \ge\frac{K\delta^4-2\log 2}{8}.
+\]
+The bound for Charlie uses his own contractions and the same argument. This supplies a necessary condition for any fixed positive absolute advantage.
+
+For a receiver $B$, $\ER^\infty(\rho_{AB})\le S(\rho_B)\le\log\dim B$, where $S$ is the von Neumann entropy in nats. To verify the first inequality, purify $\rho_{AB}$ and dephase the pure state in its Schmidt basis across $B$ versus everything else. The resulting separable state has relative entropy from the pure state equal to $S(\rho_B)$. Discard the purifying system and apply data processing, then $\ER^\infty\le\ER$. In particular $\dim B$ and $\dim C$ are both at least $\exp((K\delta^4-2\log2)/8)$. The entanglement formulation also applies when the marginals have large entropy from classical randomness.
+
+This argument does not establish the conjectured $1/\sqrt K$ scale of the bias. The condition is useful when $K\delta^4$ exceeds the additive constant. It makes no claim about the novelty of the underlying relative entropy or uncertainty relations.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. \emph{Towards Unconditional Uncloneable Encryption}. \href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}. \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=12}{p. 12}.
+\end{thebibliography}
+\end{document}

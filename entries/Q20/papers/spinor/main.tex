@@ -1,0 +1,396 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={An exact small-block reduction for equiangular spinor strategies in anticommuting monogamy games},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{spinor-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 155}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\I}{I}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{An exact small-block reduction for equiangular spinor strategies in anticommuting monogamy games}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+For every even $K\ge4$, a physical family with all three local dimensions
+$2^{K/2}$ admits a complete spectral reduction to real matrices of size at
+most $4(K-1)$. The sum of the sizes of the distinct blocks is $K^2$.
+The two receiver families may have any constant off-diagonal Clifford
+Gram parameter in $[-1/(K-1),1]$, independently. The reduction is exact
+for the entire spectrum and any real weight on the receiver-agreement
+term. It makes exponentially large physical strategies accessible to
+numerical searches. It is not an upper bound for unrestricted receiver
+observables, nor a solution of the general monogamy conjecture.
+\end{abstract}
+
+\section{Physical family and scope}
+Let Alice's $\Gamma_i$ be $K$ anticommuting Hermitian involutions.
+For a tripartite strategy put
+\[
+ H_\alpha=\sum_{i=1}^K\bigl(\Gamma_i B_i+\Gamma_i C_i+\alpha B_iC_i\bigr).
+\]
+Tensor identities are implicit. The original conjecture is
+$\lambda_{\max}(H_1)\le K+2\sqrt K$ for every physical choice of the
+receiver observables and dimensions; its winning probability is
+$1/4+\lambda_{\max}(H_1)/(4K)$ \cite{BDF}.
+This spectral reduction applies only to the specified family.
+
+Choose a real orthogonal matrix $O$ whose row $0$ is
+$(1,\ldots,1)/\sqrt K$. For $K$-generator Clifford frames
+$\beta_0,\ldots,\beta_{K-1}$ and $\chi_0,\ldots,\chi_{K-1}$ on Bob and
+Charlie, respectively, define
+\begin{align}
+ B_i&=\frac b{\sqrt K}\beta_0+s\sum_{j=1}^{K-1}O_{ji}\beta_j,\\
+ C_i&=\frac c{\sqrt K}\chi_0+t\sum_{j=1}^{K-1}O_{ji}\chi_j .
+\end{align}
+These are reflections exactly when
+\begin{equation}\label{ellipses}
+ b^2+(K-1)s^2=K,\qquad c^2+(K-1)t^2=K.
+\end{equation}
+Their Gram parameters for $i\ne j$ are
+\[
+ \tfrac12\{B_i,B_j\}=\tau_B\I,\quad
+ \tau_B=(b^2-s^2)/K,\qquad
+ \tfrac12\{C_i,C_j\}=\tau_C\I,\quad
+ \tau_C=(c^2-t^2)/K.
+\]
+Taking $b,s,c,t\ge0$ covers every
+$\tau_B,\tau_C\in[-1/(K-1),1]$. Equivalently,
+$b=\sqrt K\,u$, $s=\sqrt{K(1-u^2)/(K-1)}$ with $0\le u\le1$,
+and analogously for $c,t,v$.
+Only this specified family is optimized in the numerical work.
+
+Let $L=K-2$ and $d'=2^{L/2}$. Take a standard even Clifford frame
+$g_1,\ldots,g_L$ on $\mathbb C^{d'}$, and append
+$g_{L+1}=(-\mathrm i)^{L/2}g_1\cdots g_L$.
+The spinor coupling relations have antecedents in Wenzl~\cite{wenzl}.
+Brown~\cite{brown} identifies the ordinary, signed and dual cube adjacency
+operators appearing below and their module structure. We use these known
+structures for the physical receiver family and keep the chirality terms.
+For the usual Jordan--Wigner convention the last matrix is a tensor
+product of Pauli $Z$ matrices. Choose the rotated local frames
+\[
+ a_0=X\otimes\I,\quad a_j=Z\otimes g_j,\qquad
+ \beta_0=\chi_0=X\otimes\I,\quad
+ \beta_j=\chi_j=Z\otimes g_j^{\mathsf T}\quad (1\le j\le L+1).
+\]
+Here $a_j=\sum_iO_{ji}\Gamma_i$; alternatively this equation defines
+an explicit Alice frame $\Gamma_i=\sum_jO_{ji}a_j$.
+Every local dimension is $2d'=2^{K/2}$.
+
+Write the three child couplings as
+\[
+ A=\sum_jg_j\otimes g_j^{\mathsf T}\otimes\I,\quad
+ B=\sum_jg_j\otimes\I\otimes g_j^{\mathsf T},\quad
+ C=\sum_j\I\otimes g_j^{\mathsf T}\otimes g_j^{\mathsf T}.
+\]
+After regrouping the three explicit qubits before the child systems,
+orthogonality of $O$ gives the exact operator
+\begin{align}\label{H8}
+ H_\alpha={}&
+ (bX_AX_B+cX_AX_C+\alpha bcX_BX_C)\otimes\I\\
+ &+sZ_AZ_B\otimes A+tZ_AZ_C\otimes B
+       +\alpha stZ_BZ_C\otimes C.\nonumber
+\end{align}
+This calculation uses the same transformation on the key index in
+all three sums, not a rotation of one party in isolation.
+
+\section{Exact child-coordinate transform}
+For an ordered subset $S\subseteq[L]$, let $g_S$ be the increasing
+ordered product, and let $\Phi=d'^{-1/2}\sum_x|x,x\rangle$.
+The vectors
+\begin{equation}\label{basis}
+ |S,v\rangle=(g_S\otimes\I)|\Phi\rangle\otimes g_S^{\mathsf T}|v\rangle
+ \quad(S\subseteq[L],\ v=1,\ldots,d')
+\end{equation}
+are an orthonormal basis. Indeed the even Clifford monomials form an
+orthogonal unitary matrix basis; for equal $S$ the last factors are
+orthonormal. There are $2^Ld'=d'^3$ vectors.
+
+Put $P|S\rangle=(-1)^{|S|}|S\rangle$ and
+$F|S\rangle=|S^c\rangle$. On the subset coordinate, define $T,Q,D$ by
+\begin{align}
+ T|S\rangle&=\sum_{i=1}^L|S\triangle\{i\}\rangle,\\
+ Q|S\rangle&=\sum_{i=1}^L(-1)^{|S|-\mathbf1_{i\in S}}
+                    |S\triangle\{i\}\rangle,\\
+ D|S\rangle&=(-1)^{|S|}(L-2|S|)|S\rangle.
+\end{align}
+All three child couplings act trivially on the $v$ coordinate, and
+\begin{equation}\label{cube}
+ A=D+P,\qquad B=Q+\varepsilon PF,\qquad
+ C=T+\varepsilon F,\qquad \varepsilon=(-1)^{L/2}.
+\end{equation}
+
+Here are the signs explicitly. For the first $L$ generators,
+$g_i g_S g_i=(-1)^{|S|-\mathbf1_{i\in S}}g_S$.
+In the $A$--$C$ action, left multiplication $g_i g_S$ on the first
+factor and the transposed right multiplication
+$(g_Sg_i)^{\mathsf T}$ on the third factor have product sign
+$(-1)^{|S|-\mathbf1_{i\in S}}$.
+For the $B$--$C$ action both products are the same right
+multiplication, so their signs square to $1$.
+For the appended chirality generator, its scalar prefactor squares
+to $\varepsilon$. Left and right multiplication by $g_{[L]}$
+have relative sign $(-1)^{|S|}$, whereas two identical right
+multiplications again have identical signs. Thus the added terms
+are respectively $P,\varepsilon PF,\varepsilon F$.
+This proves \eqref{cube}, including the transpose conventions.
+
+\section{Complete permutation reduction}
+The operators in \eqref{cube} are symmetric in the $L$ subset bits.
+The usual spin decomposition of $(\mathbb C^2)^{\otimes L}$ consists
+of spin $n/2$ sectors, where
+\[
+ r=0,\ldots,L/2,\qquad n=L-2r,\qquad
+ m_r=\binom{L}{r}-\binom{L}{r-1}.
+\]
+The last binomial is zero for $r=0$. One concrete copy is obtained
+from $r$ disjoint singlets and the symmetric subspace on the remaining
+$n$ bits. Permuting these copies gives the full decomposition.
+The multiplicity formula also follows by subtracting the dimensions
+of successive weight spaces in the spin decomposition.
+These are ordinary finite tensor products; no limiting
+representation or exchangeability assumption is involved.
+
+Use the normalized Dicke coordinate $\ell=0,\ldots,n$ on that copy.
+Let
+\[
+ P_\ell=(-1)^{r+\ell},\quad
+ a_\ell=\sqrt{(\ell+1)(n-\ell)},\quad
+ R_{\ell m}=\mathbf1_{\ell+m=n},\quad
+ e_r=(-1)^{L/2+r}.
+\]
+Define real symmetric matrices of size $n+1$:
+\begin{align}\label{blocks}
+ (A_r)_{\ell\ell}&=P_\ell(n+1-2\ell),\\
+ B_r&=Q_r+e_rP_rR,\qquad
+ (Q_r)_{\ell,\ell+1}=(Q_r)_{\ell+1,\ell}=P_\ell a_\ell,\\
+ C_r&=T_r+e_rR,\qquad
+ (T_r)_{\ell,\ell+1}=(T_r)_{\ell+1,\ell}=a_\ell .
+\end{align}
+Other tridiagonal entries are zero. If a reversal entry overlaps an
+existing entry, the contributions are added, not substituted.
+
+To verify these formulas without normalized square roots, take the
+unnormalized singlet--Dicke vectors $w_\ell$. Their squared norms are
+$2^r\binom{n}{\ell}$. The upward and downward coefficients of $T$ are
+$\ell+1$ and $n-\ell+1$. Those of $Q$ are respectively
+$P_\ell(\ell+1)$ and $-P_\ell(n-\ell+1)$.
+Normalization gives the $a_\ell$ in \eqref{blocks}.
+Finally $F w_\ell=(-1)^r w_{n-\ell}$, because each singlet changes
+sign under simultaneous bit flip. This proves the reversal signs.
+Since $n$ is even, $P_\ell=P_{n-\ell}$, so $P_rR$ is symmetric.
+The discarded $v$ coordinate in \eqref{basis} multiplies every
+sector multiplicity by $d'$.
+
+\section{The reduced physical matrix}
+Let $J$ be the ordered even-parity qubit basis
+$(000,011,101,110)$, and denote the restriction of an $8$ by $8$
+matrix $M$ to this basis by $[M]_J$. Define
+\begin{align}
+ \mathcal H_r={}&[bX_AX_B+cX_AX_C+\alpha bcX_BX_C]_J\otimes\I\\
+ &+s[Z_AZ_B]_J\otimes A_r
+   +t[Z_AZ_C]_J\otimes B_r
+   +\alpha st[Z_BZ_C]_J\otimes C_r.\nonumber
+\end{align}
+
+\begin{theorem}\label{main}
+For even $K\ge4$, arbitrary real $b,c,s,t,\alpha$, the spectrum of
+\eqref{H8} is the union of the spectra of $\mathcal H_r$,
+each repeated $2d'm_r$ times. In particular this is the entire
+physical spectrum whenever \eqref{ellipses} holds.
+The largest reduced size is $4(K-1)$ and the sum of the distinct
+reduced sizes is $K^2$.
+\end{theorem}
+\begin{proof}
+The preceding two sections block diagonalize the child operators
+simultaneously. Every explicit-qubit term in \eqref{H8} preserves
+$Z_AZ_BZ_C$ parity. The unitary $X_AX_BX_C$ commutes with all these
+terms and exchanges the two parity sectors; hence their spectra are
+identical. This gives the factor $2$ and the restriction to $J$.
+The dimension check is
+\[
+ \sum_r4(n+1)\,2d'm_r=8d'2^L=2^{3K/2}.
+\]
+The maximum size is at $r=0$, and
+$\sum_{r=0}^{L/2}4(L-2r+1)=4(L/2+1)^2=K^2$.
+\end{proof}
+
+\begin{corollary}
+Fix even $K\ge4$ and two parameters
+$\tau_B,\tau_C\in[-1/(K-1),1]$. Among all finite-dimensional
+families of Hermitian receiver reflections satisfying the scalar anticommutator conditions
+$\{B_i,B_j\}=2\tau_B\I$ and $\{C_i,C_j\}=2\tau_C\I$ for $i\ne j$,
+the largest possible value of $H_\alpha$ is exactly
+$\max_r\lambda_{\max}(\mathcal H_r)$ with the corresponding
+nonnegative coefficients in \eqref{ellipses}.
+\end{corollary}
+\begin{proof}
+In the interior of the parameter interval the Gram matrix has rank
+$K$. Dividing the orthogonal key combinations by their positive
+lengths produces an even $K$-generator Clifford frame. Its complex
+algebra is the full matrix algebra on $2^{K/2}$ dimensions, so every
+finite-dimensional representation is an amplification of the frame
+used here. This also applies to Alice.
+At the lower endpoint the rank is $K-1$. The odd Clifford algebra
+has two irreducible summands, distinguished by the chirality sign.
+The restriction of our even frame to its last $K-1$ generators
+contains both, since these generators are $Z\otimes g_j^{\mathsf T}$.
+At the upper endpoint all observables coincide and the algebra has
+the two scalar summands $+1,-1$; $X\otimes\I$ contains both.
+Thus arbitrary endpoint representations can only remove or amplify
+the summands already present in the displayed physical realization.
+The maximum is attained in that realization. These elementary
+Clifford representation facts follow by the orthogonal monomial
+matrix basis in the even case, and by fixing the central chirality
+in the odd case.
+\end{proof}
+
+The same supremum of expectations holds for Hermitian contractions with the displayed off-diagonal relations. Indeed $[B_i^2,B_j]=[B_i,\{B_i,B_j\}]=0$. Choose auxiliary pairwise anticommuting reflections $Z,E_1,\ldots,E_K$. Then
+\[
+ \widehat B_i=B_i\otimes Z+\sqrt{\I-B_i^2}\otimes E_i
+\]
+squares to the identity. The commuting square roots and opposite auxiliary signs cancel the new off-diagonal anticommutators. Compression to any fixed positive eigenvector of $Z$ gives $B_i$ since every $E_i$ interchanges the eigenspaces. Dilate the other receiver independently. Each term in the objective contains at most one observable per receiver, so the embedded state preserves its expectation. This argument does not transfer the entire spectrum.
+
+The earlier family $B_i=\cos\theta_B\,Z_B+\sin\theta_B\,\gamma_i^B$
+with $K+1$ anticommuting directions has off-diagonal Gram parameter
+$\cos^2\theta_B$. Its common direction can be rotated locally into
+$\beta_0$, giving
+$b=\sqrt{K\cos^2\theta_B+\sin^2\theta_B}$ and
+$s=\sin\theta_B$; likewise for Charlie.
+Thus its spectra are covered by Theorem~\ref{main}.
+The extra range $\tau<0$ is a real extension of the search family.
+
+\section{An exactly solvable endpoint}
+For completeness, the isotropic endpoint $B_i=g_i^{\mathsf T}$,
+$C_i=g_i^{\mathsf T}$ with an even number $K\ge2$ of generators
+admits an elementary full tradeoff:
+\begin{equation}\label{isotropic}
+ \lambda_{\max}(H_\alpha)=\alpha+\sqrt{K(K+2)+\alpha^2},
+ \qquad 0\le\alpha\le1 .
+\end{equation}
+Here $g_i$ are the full $K$-generator frames, not the odd child frame
+above. Apply \eqref{basis} with $L=K$ and omit the chirality addition.
+On a spin-$n/2$ block the three pair couplings are $D,Q,T$ and satisfy
+\[
+ \{D,Q\}=2T,\quad\{D,T\}=2Q,\quad\{Q,T\}=2D,\qquad
+ D^2+Q^2+T^2=n(n+2)\I.
+\]
+These identities follow directly from the displayed diagonal and
+nearest-neighbor entries. For $S=D+Q$ this implies
+\[
+ \{S,T-\I\}=0,\qquad S^2+(T-\I)^2=(n+1)^2\I.
+\]
+Consequently
+\[
+ (S+\alpha T-\alpha\I)^2
+ =(n+1)^2\I-(1-\alpha^2)(T-\I)^2
+ \preceq\bigl(n(n+2)+\alpha^2\bigr)\I,
+\]
+since $T$ has the even-integer spectrum $-n,-n+2,\ldots,n$.
+For $n\ge2$, the $T=0$ and $T=2$ eigenspaces are coupled by $S$
+with nonzero magnitude $\sqrt{n(n+2)}$. The resulting two by two
+matrix has top eigenvalue
+$\alpha+\sqrt{n(n+2)+\alpha^2}$.
+The $n=K$ block exists and maximizes this quantity; the $n=0$
+block contributes only $0$. This proves \eqref{isotropic}.
+
+At $\alpha=1$ the value is $K+2$, strictly below $K+2\sqrt K$ for
+$K>1$. No assertion of novelty is made for this endpoint.
+The scalar-Casimir identity in this paragraph is \emph{not} valid
+for the odd child matrices \eqref{blocks}; their chirality terms
+must be retained.
+
+\section{Checks, finite searches, and open obligations}
+The independent standard-library verifier uses bit-mask Pauli actions
+and Gaussian integers. It checks 14,040 child pair actions on complete
+bases for $L=2,4,6,8$, and 417 singlet--Dicke block actions through
+$L=12$. It additionally checks 132 exact matrix identities for the
+even isotropic endpoint; twelve independently constructed full-matrix
+numerical endpoint checks pass. These are finite diagnostics for the analytic proof.
+A separate numerical implementation compares eight entire physical
+spectra at $K=4,6$ to the complete reduced multiset, and compares
+eighty spectra before and after the local-axis and parity reduction.
+
+The initial high-dimensional grid used $K=22,42,100,256,1024$ and
+$r=0,1$. Its $130$ Ritz outputs are Rayleigh lower bounds, with
+some appreciable residuals. An extended $300$-block search includes
+all $r$ for selected angles at $K=8,22,42$ and four chosen $r$ values
+at $K=256,1024$; restarted Ritz iteration still reaches its cap on
+some high-$K$ instances. No numerical excess over the original
+conjecture larger than roundoff was found.
+
+A second, entirely dense grid used $u,v$ from the thirteen-point set
+$\{0,0.1,\ldots,0.9,0.96,0.99,1\}$, with $u\le v$, all $r$, and
+$K=4,6,8,12,22,42$. At each $K$ the tested weight was
+$\alpha_*=\sqrt{1-1/K}-1/\sqrt K$, the sharp threshold already
+proved in the one-classical-receiver problem.
+This comprises $4277$ reduced blocks. It does not prove that this
+threshold is sufficient for two quantum receivers.
+In particular, a grid, small residual, or absence of a counterexample
+cannot establish an all-angle or unrestricted upper bound.
+
+Even an all-parameter upper bound within the
+family of this paper would remain a restricted result. A recent
+characterization of Pauli measurement compatibility \cite{MFP}
+concerns a common parent measurement, and supplies no automatic
+bound on this tripartite objective.
+
+\begin{thebibliography}{9}
+\bibitem{wenzl} H. Wenzl, \emph{Dualities for spin representations},
+Lemma 1.3, \url{https://arxiv.org/abs/2005.11299}.
+\bibitem{brown} G. M. F. Brown, \emph{Hypercubes, Leonard triples and the
+anticommutator spin algebra}, Theorem 11.6 and Proposition 13.4,
+\url{https://arxiv.org/abs/1301.0652}.
+\bibitem{BDF} P. Botteron, S. Designolle, O. Fawzi,
+\emph{Pauli Encodings \& Unclonable Encryption}, 2026, v2.
+\url{https://arxiv.org/html/2607.28602v2}.
+\bibitem{MFP} D. McNulty, P. Facchi, S. Pascazio,
+\emph{Compatibility of Pauli Observables}, 2026, v1.
+\url{https://arxiv.org/abs/2611.06592}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,284 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Shared Clifford controls in the anticommuting splitting game},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{shared-controls-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 141}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.026}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\ii}{\mathrm i}
+\newtheorem{thm}{Theorem}
+\title{Shared Clifford controls in the anticommuting splitting game}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+One auxiliary pair shared across all key labels raises the certified finite-size term of a Clifford splitting strategy from $0.627/K$ to $1.046/K$ above $17/32$. The auxiliary pair carries ordered products of generators indexed by at most two marked leaves. A test at any other leaf sees a relative sign fixed by the number of marks. The resulting physical strategy violates the conjectured value for every $K\ge183$. Two integer finite-difference certificates suffice for the entire range.
+\end{abstract}
+
+\section{Statement and ingredients}
+Let $\Gamma_1,\ldots,\Gamma_K$ be pairwise anticommuting Hermitian unitaries on a finite-dimensional Hilbert space of dimension $d$. A channel splits the ciphertext $(I+(-1)^m\Gamma_i)/d$ before the two separated receivers learn the key $i$. They both have to guess the bit $m$ correctly.
+\begin{thm}
+For every $K\ge183$ and every such family, one key-independent channel and local binary projective measurements give joint success strictly above
+\[
+                 \frac{17}{32}+\frac{1046}{1000K}
+                  >\frac12+\frac1{2\sqrt K}
+\]
+for each key and each bit. The first strict lower bound also holds in the corresponding monogamy game.
+\end{thm}
+The comparison on the right is with Conjecture~1 of \cite{bb}. It follows by squaring at $183$ and using that $x/32+1046/1000-\sqrt x/2$ increases there and thereafter. The key count $K=2\lambda+(\lambda\bmod 2)$ of the candidate crosses this sufficient threshold at $\lambda=91$. No optimality assertion is needed.
+
+Use one central register $(R,B,C)$ of dimensions $(2,3,4)$ and $K$ leaves $(F_i,B'_i,C'_i)$ of dimensions $(2,4,3)$. For a single leaf abbreviate the two triples to a centre and a leaf. Use the following reflections $P$ on $BB'$ and $Q$ on $CC'$ from \cite{source}, indexed by $4b+b'$ and $3c+c'$ respectively, starting at zero. The table gives all nonzero strict upper triangular entries of $4P,4Q$. The diagonal vanishes, and the lower entries are obtained by adjoint symmetry.
+\[
+\begin{array}{c|l|l}
+ & 4P & 4Q\\\hline
+ -4\ii&(0,1)&(0,3)\\
+ 4&(6,11),(7,10)&(8,10)\\
+ -4& &(7,11)\\
+ 2&(2,3)&(6,9)\\
+ \sqrt6&(2,5),(2,9),(3,8)&(2,9),(4,6),(5,6)\\
+ -\sqrt6&(3,4)&(1,9)\\
+ 3&(4,5)&(1,4)\\
+ -3&(8,9)&(2,5)\\
+ 1&(5,8)&(2,4)\\
+ -1&(4,9)&(1,5)
+\end{array}
+\]
+Both scaled matrices have pairwise orthogonal columns of squared norm $16$. Define two branches $a=0,1$ with $a=1$ the negative branch. Start each from the displayed matrices. In branch $a$ multiply the upper entries at
+\[
+ \begin{array}{c|ccc}
+ P&(0,1)&(6,11)&(7,10)\\
+ Q&(0,3)&(7,11)&(8,10)
+ \end{array}
+\]
+by the following respective phases. For $P$ they are $(1,-\ii,-\ii)$ in branch zero and $(-1,\ii,\ii)$ in branch one. For $Q$ they are the conjugates. Update the opposite entries by Hermitian symmetry. These entries are isolated two-dimensional blocks. In branch one only, conjugate each matrix by a diagonal unitary, acting as $M\mapsto DMD^*$, with phases
+\[
+ (D_P)_{4b+2t+k}=d_b e_{t(k+1)},\qquad
+ (D_Q)_{6s+3j+h}=\overline{d_{s(j+1)} e_h},\qquad
+ d=(1,1,-1),\quad e=(1,-\ii,\ii).
+\]
+Here and below $j,k,s,t$ are bits and $b,h\in\{0,1,2\}$. Thus the resulting $P_a,Q_a$ are reflections. For two possibly different branches put
+\[
+ \Pi_{ac}=\frac14 (I+Z_RZ_F P_a)(I+X_RX_F Q_c).
+\]
+Each factor before division is twice a projection, and these projections commute. Indeed the two Pauli signs cancel and $P_a,Q_c$ act on disjoint spaces.
+
+\section{The auxiliary pair and the sign at a test}
+Bob and Charlie have auxiliary registers $D_B,D_C$ of dimension $2^K$ each. This is one pair for all keys. On each side put
+\[
+ G_i=Z^{\otimes(i-1)}\otimes X\otimes I^{\otimes(K-i)},
+ \qquad E_{i,a}=(I+(-1)^a G_i)/2 .
+\]
+These $G_i$ are real symmetric anticommuting reflections. Every nonempty product on distinct indices has trace zero, as the largest index contributes $X$ at its own qubit. Write $\ket{\Omega}$ for the normalized maximally entangled vector on $D_BD_C$ in the computational basis, and $[W]=(W\otimes I)\ket\Omega$.
+
+At label $i$ Bob uses $\widehat P_i=\sum_a E_{i,a}^{D_B}\otimes P_a^{BB'_i}$ and Charlie uses $\widehat Q_i=\sum_c E_{i,c}^{D_C}\otimes Q_c^{CC'_i}$. They are local reflections. The resource test is
+\[
+ \widehat\Pi_i=\frac14(I+Z_RZ_{F_i}\widehat P_i)(I+X_RX_{F_i}\widehat Q_i)
+            =\sum_{a,c}E_{i,a}^{D_B}\otimes E_{i,c}^{D_C}\otimes\Pi_{ac}^{(i)} .
+\]
+We use $S=\sum_i\widehat\Pi_i$. The tests at different labels need not commute.
+
+Suppose a set of marked leaves contributes one generator per mark to a word $W$. The ordering is specified below. Two such words yield orthogonal pair vectors if their index sets differ, by the trace property. During a test at leaf $i$ all marks outside $i$ must agree between source and target for a nonzero matrix element. Indeed on the pair each summand can only insert $G_i$ on the left or right. Write $W_0$ for the common ordered word of the other marks, $e$ for its length modulo two, and $f,g$ for the source and target mark bits at $i$. First move the generator at $i$, if present, to the front in each word. For these reordered words the pair matrix element equals
+\begin{align*}
+ \big\langle[G_i^g W_0],(E_{i,a}\otimes E_{i,c})[G_i^f W_0]\big\rangle
+ &=2^{-K}\operatorname{Tr}(W_0^*G_i^g E_{i,a}G_i^f W_0 E_{i,c})\\
+ &=\tfrac12\,{\bf1}_{c=a\oplus e}\,(-1)^{a(f+g)} .
+\end{align*}
+Here $E_{i,c}^T=E_{i,c}$ and $W_0 E_{i,c}W_0^*=E_{i,c\oplus e}$. Thus the effective matrix before the two reordering signs is
+\begin{equation}\label{eq:block}
+       M_{e,f\oplus g}=\tfrac12\big(\Pi_{0,e}
+                  +(-1)^{f+g}\Pi_{1,1\oplus e}\big).
+\end{equation}
+In particular one mark at another site exchanges the two Charlie branches. This supplies an extra degree of freedom in the single-excitation sector.
+
+\section{The two conserved counts}
+Write $\ket{x_k}=(\ket0+(-1)^k\ket1)/\sqrt2$. In the following reduced basis the centre and leaf vectors are
+\[
+ \ket{r}=\ket{j,b,2s+j},\quad r=(j,b,s),\qquad
+ \ket{k,t,h}_{\rm raw}=\ket{x_k,2t+k,h}.
+\]
+The quantities $j,s,k,t$ are bits and $b,h\in\{0,1,2\}$. Assign the centre the pair of counts $([b>0],s)$ and the leaf the pair $(t,[h>0])$. All transitions of each $P_a$ flip $k$ while preserving $[b>0]+t$, and every transition of each $Q_c$ flips $j$ while preserving $s+[h>0]$. Meanwhile $Z_F$ flips the $X$-basis index $k$ and $X_R$ flips the computational index $j$. Thus the two factors in each test preserve the reduced space and the two total counts. Both conclusions can also be verified directly from the table.
+
+Use the following orthonormal basis $v_0,\ldots,v_{11}$ of the reduced leaf space. Put
+\[
+    v_t=\frac{\ket{0,t,t}_{\rm raw}+\ket{1,t,2t}_{\rm raw}}{\sqrt2},\qquad
+    v_{2+t}=\frac{\ket{0,t,t}_{\rm raw}-\ket{1,t,2t}_{\rm raw}}{\sqrt2},
+    \qquad t=0,1 .
+\]
+Use the eight remaining raw triples, in lexicographic order, for $v_4,\ldots,v_{11}$. Each mode has a well-defined count pair. In particular $v_0,v_1$ have counts $(0,0),(1,1)$.
+
+Extend the mode alphabet to $\ell=0,\ldots,23$. The physical leaf ket is $v_{\ell\bmod 12}$, and $\ell\ge12$ marks this leaf. A string of these symbols specifies both the product of physical leaf kets and an auxiliary pair vector $[W]$. Order the marked sites by \emph{increasing mode number} and take $W$ to be the product of their generators from left to right. We allow only distinct marked mode numbers, so the order never needs a tie rule. Ordered strings give orthonormal kets. If their physical leaf kets agree then either their mark sets differ or the two strings coincide.
+
+Fix $n=\lceil K/2\rceil$ and $m'=K-n$. Both total counts shall equal $n$. A class consists of a centre $r=(j,b,s)$ and an occupation vector $x$ on these 24 modes. Enumerate its list $L$ of exceptional modes in the order
+\[
+             \varnothing,\ (2),\ldots,(23),\
+                \text{then the following 22 pairs in row order}.
+\]
+\begin{center}\small
+\begin{verbatim}
+(4,6) (4,10) (6,9) (6,14) (9,10) (10,14)
+(14,18) (14,19) (14,22) (14,23) (16,18) (16,22)
+(17,18) (17,22) (18,19) (18,20) (18,21) (18,23)
+(19,22) (20,22) (21,22) (22,23)
+\end{verbatim}
+\end{center}
+For each $L$ let $t_L=|L|$ and let $(u,v)$ be the sum of its two-component leaf counts. Enumerate $r$ in lexicographic order retaining exactly the choices for which
+\[
+                      a=[b>0]+u=s+v .
+\]
+Set $x_\ell=1$ for $\ell\in L$ and all other exceptional occupations to zero. Put $x_1=n-a$ and $x_0=m'-t_L+a$. This gives 206 classes.
+
+\section{The amplitudes}
+The following ordered list assigns a Gaussian integer $w$ to each class via its real and imaginary parts. The amplitude of \emph{each ordered string} in that class, with the specified centre and pair vector, is
+\[
+  z_{r,x}=\begin{cases}
+    K(w+5000K\,{\bf1}_{b=s(j+1)})&t_L=0,\\
+    K\sqrt2\, w&t_L=1,\\
+    183w&t_L=2.
+  \end{cases}
+\]
+Sum these terms and normalize to obtain the resource. In particular the pair need not be independent of the leaf strings.
+\begin{center}\scriptsize
+\begin{verbatim}
+(0,0) (242,0) (0,-196) (0,0) (0,196) (242,0) (0,0)
+(0,0) (0,0) (0,0) (0,0) (0,0) (0,0) (0,0)
+(0,0) (0,0) (0,0) (0,0) (-82,-82) (-897,897) (897,897)
+(82,-82) (-864,864) (1861,1861) (1861,-1861) (-864,-864) (1180,-1180) (-1180,-1180)
+(0,-25) (0,-23) (0,0) (0,-25) (0,0) (0,-23) (864,864)
+(1861,-1861) (-1861,-1861) (-864,864) (82,-82) (-897,-897) (-897,897) (82,82)
+(-1180,-1180) (-1180,1180) (0,25) (0,23) (0,0) (0,25) (0,0)
+(0,23) (0,0) (0,0) (0,0) (0,0) (0,0) (0,0)
+(0,0) (0,0) (0,0) (0,0) (0,0) (0,0) (0,-8223)
+(0,6) (4468,0) (0,8223) (4468,0) (0,-6) (0,2) (0,0)
+(-1,0) (0,-2) (-1,0) (0,0) (-136,136) (-901,-901) (901,-901)
+(136,136) (-872,-872) (1929,-1929) (1929,1929) (-872,872) (962,962) (-962,962)
+(3118,0) (12,0) (0,5794) (-3118,0) (0,5794) (-12,0) (872,-872)
+(1929,1929) (-1929,1929) (-872,-872) (136,136) (-901,901) (-901,-901) (136,-136)
+(-962,962) (-962,-962) (3118,0) (12,0) (0,5794) (-3118,0) (0,5794)
+(-12,0) (-125,0) (-111,0) (0,-8) (-125,0) (0,8) (-111,0)
+(0,125) (0,111) (-8,0) (0,125) (8,0) (0,111) (0,-125)
+(0,-111) (8,0) (0,-125) (-8,0) (0,-111) (28,28) (-28,28)
+(-125,0) (-111,0) (0,-8) (-125,0) (0,8) (-111,0) (28,-28)
+(28,28) (-33,33) (33,33) (0,-40) (0,70) (0,0) (0,-40)
+(0,0) (0,70) (-33,-33) (-33,33) (0,-40) (0,70) (0,0)
+(0,-40) (0,0) (0,70) (107,0) (90,0) (0,7) (107,0)
+(0,-7) (90,0) (0,107) (0,90) (-7,0) (0,107) (7,0)
+(0,90) (0,192) (0,192) (-7,0) (0,192) (7,0) (0,192)
+(-192,0) (-192,0) (0,-7) (-192,0) (0,7) (-192,0) (23,23)
+(23,-23) (192,0) (192,0) (0,7) (192,0) (0,-7) (192,0)
+(0,107) (0,90) (-7,0) (0,107) (7,0) (0,90) (23,23)
+(23,-23) (23,-23) (-23,-23) (0,-192) (0,-192) (7,0) (0,-192)
+(-7,0) (0,-192) (107,0) (90,0) (0,7) (107,0) (0,-7)
+(90,0) (-23,23) (23,23)
+\end{verbatim}
+\end{center}
+The list comes from restricting the numerical eigenvector search at $K=183$ to the indicated classes and rounding after conversion from normalized class sums to amplitudes per string. Numerical optimality is irrelevant to the certificate.
+
+\section{Verification for all key counts}
+Let $(q)_j=q(q-1)\cdots(q-j+1)$ with $(q)_0=1$. Multiply all raw class sizes by the common factor $(m'+1)/\binom K n$. The resulting weights are
+\[
+                  F_x=(n)_a(m'+1)_{1+t_L-a}.
+\]
+Indeed each exceptional occupation is one and the class size is $K!/(x_0!x_1!)$. Thus $N=\sum_{r,x} F_x |z_{r,x}|^2$ is the scaled squared norm.
+
+To sum the score consider a source $(r,x)$, an occupied mode $\ell$, and any replacement $h$ with destination $(s',y)$ in the list, where $y=x-\mathbf e_\ell+\mathbf e_h$ and $s'$ denotes a centre label. Write $f=[\ell\ge12]$, $g=[h\ge12]$ and $e=(\sum_{j\ge12}x_j-f)\bmod2$. Define
+\[
+  A(x,\ell)=\sum_{12\le j<\ell} x_j,\qquad
+  \sigma=(-1)^{A(x,\ell)+A(y,h)} .
+\]
+The sums are empty for unmarked modes. They count the swaps required to move the active generator to the front in the source and target words. All other physical leaf modes remain fixed. Together with the constraint on marks proved above, this forces all other symbols to agree and preserves their order in $W_0$. Therefore the scaled score times $512$ is
+\[
+ T=\sum F_x x_\ell\,\overline{z_{s',y}}z_{r,x}\,\sigma
+       \big(512M_{e,f\oplus g}\big)_{(s',h\bmod12),(r,\ell\bmod12)} .
+\]
+The sum runs over the choices just described. There are $x_\ell$ possible tested sites per source string. Each contribution is independent of the site number. At any one fixed site the number of source strings with symbol $\ell$ is the class size times $x_\ell/K$. Hence the normalized score at each key equals $T/(512 K N)$. This counting does not require a literal permutation symmetry of the auxiliary registers.
+
+For $b_0=183,184$, put $K=b_0+2y$ and
+\[
+     D_{b_0}(y)=1000T-(272000 K+512\cdot1046)N.
+\]
+These are polynomials in $y$ of degree at most six. Indeed $F_x$ has degree $1+t_L$, $z_{r,x}$ has degree at most $2-t_L$, and $x_\ell$ has degree at most one. The two remaining counts are positive throughout the range, so the support rules are fixed. Consequently a score term has degree at most $1+t_L+1+2-t_L+2=6$, and the norm term with its prefactor has degree at most six as well.
+
+The following lower bounds on $\Delta^jD_{b_0}(0)$ use $\Delta D(y)=D(y+1)-D(y)$. The last row is exact.
+\[
+\begin{array}{c|rr}
+ j&183&184\\ \hline
+ 0&6418397394946358310124&6619463345769405767064\\
+ 1&1855366894129875059086&1892154153930544209886\\
+ 2&142490504398650298230&144527138353990943652\\
+ 3&6476013209038217167&6536233953223472546\\
+ 4&175306862151228873&176105616785908014\\
+ 5&2213949498307883&2213949498307883\\
+ 6&0&0
+\end{array}
+\]
+Run \texttt{python -B syndrome\_check.py} with the companion \texttt{check.py} in the same directory. It verifies the scaled branches, computes the four matrices $256\Pi_{ac}$ in the reduced basis, and forms the sums above by integer arithmetic in $\mathbb Z[\ii,\sqrt2,\sqrt3]$. For example a raw transition from $(j,k)$ to $(j',k')$ picks up $(-1)^{j'[k\ne k']+k[j\ne j']}$ in addition to the local entries of the two factors. For the final signs the script encloses each real radical by integer square roots at scale $10^{20}$. Newton's identity $D_{b_0}(y)=\sum_{j=0}^6\binom yj\Delta^j D_{b_0}(0)$ proves positivity for every integer $y\ge0$. This proves the required lower bound on the resource test.
+
+\section{The channel}
+We include the lifting argument from \cite{source}. For a copy $A_i$ of the Clifford family on the input put
+\[
+ D_i=A_i Z_R Z_{F_i},\qquad E_i=A_i X_R X_{F_i}.
+\]
+Each family anticommutes at distinct indices. Every $D_i$ commutes with every $E_j$, since two signs cancel. Use increasing order for both products below and apply the isometry
+\[
+ W\phi=2^{-K}\sum_{\alpha,\beta\in\{0,1\}^K}
+   \ket{\alpha}\ket{\beta}\otimes D^\alpha E^\beta\phi .
+\]
+This is an isometry because each controlled word is unitary. Discard the last output. Bob receives the first string, $B$, $D_B$ and every $B_i'$. Charlie receives the second string, $C$, $D_C$ and every $C_i'$. On each string use the reflection
+\[
+         L_i\ket\alpha=(-1)^{\sum_{j>i}\alpha_j}
+                          \ket{\alpha\oplus e_i}.
+\]
+Right multiplication of the controlled words shows that $L_i$ on the first string intertwines with $D_i$, and on the second with $E_i$. Bob measures $L_i\widehat P_i$ and Charlie measures $L_i\widehat Q_i$ on their respective outputs.
+
+\newpage For the splitting game take $A_i=\Gamma_i$. Pulling the two correct-sign projections back through $W$ gives exactly $\widehat\Pi_i$ on the resource, since on the input support $A_i$ equals the correct sign. For the monogamy game use $A_i=\overline{\Gamma_i}$ and apply the channel to half of a maximally entangled pair whose other half is given to the referee. The identity $(\Gamma_i\otimes\overline{\Gamma_i})\ket{\Phi}=\ket{\Phi}$ gives the same joint score. To use a common observable on two isomorphic receiver spaces as in \cite[Eq.~(12)]{bb}, take $U_i=(L_i\widehat P_i)\oplus(L_i\widehat Q_i)$, embedding the two outputs into the respective direct summands. Neither implementation uses postselection. This proves the theorem.
+
+\paragraph{Scope.}
+The shared controls improve the finite-size term and retain the limiting lower bound $17/32$. The \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/five-excitations/main.pdf}{companion paper} on five exceptions covers $K=182$ by a separate certificate. The two strategies together do not determine the asymptotic optimum.
+\begin{thebibliography}{9}
+\bibitem{bb} P. Botteron, A. Broadbent, E. Culf, I. Nechita, C. Pellegrini and D. Rochette.
+\href{https://arxiv.org/pdf/2410.23064v2}{Towards Unconditional Uncloneable Encryption}, Quantum 10, 2157 (2026).
+\bibitem{source} Yang-Guang Yang. \emph{Two complementary sources give a joint guessing probability of $17/32$ for Clifford encryption}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/complementary-labels/main.pdf}{CRY-01-Q01}.
+\end{thebibliography}
+\end{document}

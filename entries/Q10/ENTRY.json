@@ -1,0 +1,121 @@
+{
+  "id": "Q10",
+  "title": "Asymptotically optimal bounds with a dimension constraint on one side",
+  "field": "Quantum guessing, encryption and moment bounds",
+  "classification": "Bounds",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "In the fair encryption game, let one receiver have total dimension at most $b$, including readable classical records, and leave the other unrestricted. If $b\\ge2$ eventually and $b^2\\log b=o(\\sqrt K)$, the optimal uniform joint bias $2\\omega_K-1$ is $(1+o(1))/\\sqrt K$. At $b=1$ it is exactly zero for every $K$.",
+  "status": "The upper bound also holds with a free referee state. In that model a top eigenstate and constant answers attain the benchmark even at dimension one. In encryption, any input-dependent classical flag contributes to the dimension. Dimension counts every readable flag. In the scalar fair-input case optimal bias vanishes even though deliberately opposite answers have negative bias.",
+  "focus": "For a growing receiver of total dimension at least two both relative error terms vanish in the stated regime. The fair encryption and free referee models have different scalar endpoints.",
+  "start_page": 2,
+  "start_heading": "Clifford sums controlled by the trace of their coefficient squares",
+  "primary": "papers/trace-control/main.pdf",
+  "reading_copy": "Q10.pdf",
+  "pages": 22,
+  "papers": [
+    {
+      "path": "papers/trace-control/main.pdf",
+      "title": "Clifford sums controlled by the trace of their coefficient squares",
+      "start": 2,
+      "end": 9,
+      "document": "trace-control"
+    },
+    {
+      "path": "papers/dimension-bound/main.pdf",
+      "title": "A gap-free estimate for anticommuting monogamy with one finite-dimensional receiver",
+      "start": 10,
+      "end": 14,
+      "document": "dimension-bound"
+    },
+    {
+      "path": "papers/entropy-bound/main.pdf",
+      "title": "Entropy along a random unitary semigroup and a cubic logarithmic dimension bound for monogamy",
+      "start": 15,
+      "end": 19,
+      "document": "entropy-bound"
+    },
+    {
+      "path": "papers/sequential-entropy/main.pdf",
+      "title": "Sequential measurements and sharp leading bounds for the Clifford monogamy game",
+      "start": 20,
+      "end": 22,
+      "document": "sequential-entropy"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/trace-control/main.tex",
+    "papers/dimension-bound/main.tex",
+    "papers/entropy-bound/main.tex",
+    "papers/sequential-entropy/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay",
+    "python -B verify.py --supplementary"
+  ],
+  "references": [
+    "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12",
+    "https://doi.org/10.22331/q-2026-07-08-2157"
+  ],
+  "associated_identifiers": [],
+  "source_sha256": "9ada368d47404fdaa060093d3a9b8bf44294fa9c64a8cfe067833c7a0d09d644",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-Q10",
+  "scope": "The upper bound also holds with a free referee state. In that model a top eigenstate and constant answers attain the benchmark even at dimension one. In encryption, any input-dependent classical flag contributes to the dimension. Dimension counts every readable flag. In the scalar fair-input case optimal bias vanishes even though deliberately opposite answers have negative bias.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "We consider the joint guessing problem of Botteron et al. with an explicit restriction on one receiver's dimension. This restriction must be retained when taking limits.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q10/papers/dimension-bound/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q10/papers/entropy-bound/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q10/papers/sequential-entropy/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q10/papers/trace-control/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "Q10.pdf",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/dimension-bound/main.pdf",
+    "papers/dimension-bound/main.tex",
+    "papers/entropy-bound/main.pdf",
+    "papers/entropy-bound/main.tex",
+    "papers/sequential-entropy/main.pdf",
+    "papers/sequential-entropy/main.tex",
+    "papers/trace-control/main.pdf",
+    "papers/trace-control/main.tex",
+    "proofs/example.py",
+    "reader.html",
+    "record.json",
+    "repro/example/q10.py",
+    "repro/receipts/S026-recalculation.txt",
+    "repro/receipts/example/q10.py.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "Every readable flag contributes to the dimension budget. Vanishing optimal advantage does not require each strategy to have zero signed bias.",
+  "checks": "CHECKS.json",
+  "read_sha256": "8ce73b1ec1d0e195365d2e4b5a5b637f0ed13b6975d93444168debb8f0907652",
+  "article_source_sha256": "c480491be060fea8606bf98e0c27aac7151dd53a325f33786abfb54bc56cf90e",
+  "article_pdf_sha256": "54a5341a79f3922dd54ff36da64d1f50449d570f89b2288b04729ea75fec7853",
+  "build_report": "BUILD-REPORT.json"
+}

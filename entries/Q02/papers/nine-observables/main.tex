@@ -1,0 +1,296 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={An Exact Rational Certificate for the Nine-Observable Anticommuting Monogamy-of-Entanglement Game},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{nine-observables-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 098}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Id}{I}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{An Exact Rational Certificate for the Nine-Observable Anticommuting Monogamy-of-Entanglement Game}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We prove that the monogamy-of-entanglement game based on nine pairwise
+anticommuting binary observables has value exactly $2/3$. The upper bound
+is certified by a positive semidefinite $244\times244$ rational Gram
+matrix giving a degree-four noncommutative sum of squares. The supplied
+standalone verifier checks all polynomial coefficients and positivity
+using Python integers only. Floating-point optimization was used to
+discover the certificate, but is not needed to verify it. This settles
+the stated fixed-parameter game; it does not settle the arbitrary-$K$
+conjecture, nor assert equality with the more constrained cloning game.
+\end{abstract}
+
+\section*{Relation to prior work}
+Botteron et al. prove the noiseless bound for $2\le K\le7$ in \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=17}{Section 4.2} and give the first-level value in \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=21}{Theorem 9}. Botteron, Designolle and Fawzi report numerical comparisons through $K=17$ at level two and $K=40$ at level three in \href{https://arxiv.org/pdf/2607.28602v2\#page=24}{their analysis of Pauli encodings}. The moment method builds on the hierarchy of Navascués, Pironio and Acín~\cite{prior1}.
+
+\section{Statement and physical scope}
+Let $\Gamma_1,\ldots,\Gamma_9$ be Hermitian involutions on a
+finite-dimensional Hilbert space $\mathcal H_A$, with
+$\Gamma_i\Gamma_j=-\Gamma_j\Gamma_i$ for $i\ne j$.
+Before an independent uniformly distributed key $i\in\{1,\ldots,9\}$
+is drawn, the players choose an arbitrary state $\sigma_{ABC}$.
+Alice measures $A_{a|i}=(\Id+(-1)^a\Gamma_i)/2$. Bob and Charlie
+receive $i$, use local binary POVMs, and win when both their outputs
+equal Alice's output. They do not communicate after receiving $i$.
+Their finite local dimensions are unrestricted.
+
+\begin{theorem}
+The optimal winning probability of this game is
+\[
+\omega_9=\frac12+\frac1{2\sqrt9}=\frac23.
+\]
+More generally, in every Hilbert-space representation of the relations
+\begin{align}
+b_i^*=b_i,\quad c_i^*=c_i,\quad b_i^2=c_i^2=\Id,&\qquad 1\le i\le9,\label{rel1}\\
+b_ic_i=c_ib_i,\qquad b_ic_j=-c_jb_i&\qquad(i\ne j),\label{rel2}
+\end{align}
+one has
+\begin{equation}\label{bound}
+H_9:=\sum_{i=1}^9(b_i+c_i+b_ic_i)\ \le\ 15\Id.
+\end{equation}
+No same-family relations between different indices are assumed.
+\end{theorem}
+
+To see that the algebraic bound applies to all the stated strategies,
+first dilate Bob's and Charlie's binary POVMs to projective
+measurements on separate local ancillary systems. One common ancillary
+qubit for each party suffices: a Hermitian contraction $T$ is the
+compression of the involution
+\[
+\begin{pmatrix}T&\sqrt{\Id-T^2}\\\sqrt{\Id-T^2}&-T\end{pmatrix}.
+\]
+Use the same fixed embedding for every key. Each winning expression
+contains at most one observable from each party, so all relevant
+expectations are preserved. Denote the dilated involutions by $B_i,C_i$
+and put
+\[
+b_i=\Gamma_i\otimes B_i\otimes\Id,
+\qquad c_i=\Gamma_i\otimes\Id\otimes C_i.
+\]
+These obey \eqref{rel1}--\eqref{rel2}, and expansion of the two
+all-equal outcomes gives
+\[
+\Pr(\mathrm{win})=\frac14+\frac{\Tr(\sigma H_9)}{36}\le\frac23.
+\]
+
+For the reverse inequality, Bob and Charlie always output zero.
+Let $G=\sum_i\Gamma_i$. Anticommutation gives $G^2=9\Id$.
+Each $\Gamma_i$ is traceless, since conjugation by any other
+$\Gamma_j$ changes its sign. Consequently $G$ has a $+3$ eigenvector.
+Choosing Alice's state to be such an eigenvector yields
+\[
+\frac19\sum_i\frac{1+\langle\Gamma_i\rangle}{2}
+=\frac12+\frac3{18}=\frac23.
+\]
+For a concrete family on four qubits, take the eight Jordan--Wigner
+Pauli generators $Z^{\otimes(j-1)}\otimes X\otimes\Id^{\otimes(4-j)}$
+and $Z^{\otimes(j-1)}\otimes Y\otimes\Id^{\otimes(4-j)}$
+for $1\le j\le4$, and append $Z^{\otimes4}$.
+
+\section{Exact Gram identity}
+Order letters as $b_0,\ldots,b_8,c_0,\ldots,c_8$ for the data files;
+this zero-based indexing is only a naming convention.
+Let $v$ be the column consisting of all distinct reduced words of
+length at most two, ordered first by length and then lexicographically.
+Reduction moves every $c$ to the right of every $b$, with a minus sign
+for a crossing of distinct indices, and cancels adjacent identical
+letters. Thus the basis is
+\[
+\{\Id\}\cup\{b_i,c_i\}_i\cup\{b_ib_j,c_ic_j:i\ne j\}
+\cup\{b_ic_j:i,j\},\qquad |v|=244.
+\]
+The companion data file \texttt{moe9-rational-certificate.json}
+specifies an integer symmetric matrix $N$, and
+\[
+d=199039965958707660000000,\qquad Z=N/d.
+\]
+Direct exact expansion gives the identity
+\begin{equation}\label{identity}
+v^*Zv=15\Id-H_9.
+\end{equation}
+The verifier collects all $27\,460$ distinct reduced words occurring
+in the expansion, before applying any index permutation, family swap,
+or reversal averaging. All coefficients of the difference in
+\eqref{identity} are exactly zero. Thus no symmetry-restricted
+optimization argument is required for the certificate's validity.
+
+\section{Exact positivity certificate}
+Here is the entire mathematical justification for the integer
+positivity check. Define an integer matrix $M$ indexed by the basis.
+For $u,v$, take the sequence of indices in $u^*v$, forgetting the
+$b/c$ labels, and reduce it using formal anticommuting Clifford
+generators. If the reduced Clifford word is the empty word with
+sign $s$, set $M_{uv}=3s$; if it has one letter, set $M_{uv}=s$;
+otherwise set $M_{uv}=0$. Define
+\[
+P=\frac{(18\Id-M)(24\Id-M)(36\Id-M)}{15552}.
+\]
+The matrix has integer numerator with denominator $216$ after
+cancellation. The verifier checks, exactly,
+\begin{equation}\label{proj}
+P^T=P,\qquad P^2=P,\qquad PZ=Z,\qquad Z^T=Z.
+\end{equation}
+There is no need to assume spectral properties of $M$: these are
+verified matrix identities.
+
+Put $A=Z+\Id-P$. The data file also contains an integer square matrix
+$B$ and the positive integer $t=10^9$. Using integer matrix
+multiplication and a common denominator, the verifier establishes
+\begin{equation}\label{residual}
+\left\|\frac1{t^2}BAB^T-\Id\right\|_F^2<1.
+\end{equation}
+Its exact squared residual is the rational number recorded in
+\path{moe9-certificate-verification.json}; it is approximately
+$1.02465\cdot10^{-15}$, but this approximation is not used in the
+check. The check compares integer numerator and denominator directly.
+
+\begin{lemma}
+For real symmetric $A$ and a real square matrix $T$, if
+$\|TAT^T-\Id\|_F<1$, then $A\succ0$.
+\end{lemma}
+\begin{proof}
+The operator norm is at most the Frobenius norm, so every eigenvalue
+of $TAT^T$ is strictly positive. This also forces the square matrix
+$T$ to be invertible. Congruence by its inverse proves $A\succ0$.
+\end{proof}
+Apply the lemma with $T=B/t$. Equations \eqref{proj} imply
+$Z=PAP\succeq0$. This proves positivity of the rational Gram matrix.
+For any operator representation, positive semidefiniteness of $Z$
+implies $v^*Zv\succeq0$. Together with \eqref{identity}, this proves
+\eqref{bound} and completes the theorem.
+
+\paragraph{A second positivity proof using small matrices.}
+\mbox{}\\The file \texttt{moe9-symmetry-blocks.json} gives four
+integer column matrices $V_r$ with $244$ rows and respectively
+$7,9,3,3$ columns. Put $G_r=V_r^TV_r$ and $S_r=V_r^TZV_r$.
+Exact rational elimination verifies $G_r\succ0$ and $S_r\succeq0$;
+the latter matrices have ranks $6,8,3,2$. Let $\mathcal R$ denote
+averaging by the permutation matrices that simultaneously relabel
+the nine indices. An exact entrywise reconstruction verifies
+\[
+Z=\sum_{r=1}^4 a_r\,
+\mathcal R\left(V_rG_r^{-1}S_rG_r^{-1}V_r^T\right),
+\qquad (a_1,a_2,a_3,a_4)=(1,8,27,28).
+\]
+Every summand is positive semidefinite. This is a second proof of
+positivity, independent of \eqref{residual}. The recorded column
+matrices, four positive weights, small elimination checks and full
+reconstruction suffice; no representation-theoretic completeness
+claim is required. An independent check using all $148$ ordered
+entry orbits found zero residuals in all $59\,536$ matrix entries.
+The full entrywise comparison is implemented in
+\path{repro/nine-audit/verify-moe9-blocks-independent.py}.
+
+\section{Reproducibility and status}
+The two suites each contain \path{moe9-rational-certificate.json}
+and \path{moe9-symmetry-blocks.json}. In \path{repro/nine}, execute
+\begin{verbatim}
+python -B verify-moe9-certificate.py
+python -B verify-moe9-blocks.py
+\end{verbatim}
+The separate verification in \path{repro/nine-audit} uses
+\begin{verbatim}
+python -B verify-moe9-independent.py
+python -B verify-moe9-blocks-independent.py
+\end{verbatim}
+The latter directory includes the exact residual in
+\path{moe9-certificate-verification.json}. Only the Python standard
+library is required. The verifier does not import the optimization or
+reconstruction programs and does not use floating-point arithmetic.
+The certificate's SHA-256 digest is
+\begin{center}\ttfamily\small
+882ab282ac22a5c91bbf9b94fdb4c9af8399\\
+6136e403635b6be23bb657fea288
+\end{center}
+The two lines are to be concatenated. The stored matrix entries are
+part of the computer-assisted proof; the digest identifies them but
+does not replace verification.
+
+Numerical NPA optimization guided the discovery. The final proof is
+the explicit rational Gram matrix and exact arithmetic checks. This
+is not a proof-assistant formalization or external peer review.
+Independently implemented normal forms and integer verifiers passed.
+No claim of priority is made.
+
+\section{Relation to the literature and limitations}
+Botteron et al.~\cite{original}, Sections 4.2--4.3, give analytical
+proofs through $K=7$ and numerical level-two evidence through $K=17$.
+The later analysis of Botteron, Designolle and Fawzi~\cite{later},
+Section 5.4.3, retains the arbitrary-$K$ conjecture and reports
+numerical agreement through $K=40$ at level three. These prior
+numerical results already predict the fixed $K=9$ value proved here.
+The contribution of this paper is an independently checkable exact
+certificate for this value, subject to unconfirmed priority.
+
+We do not conclude that the optimal cloning-channel strategy has
+value $2/3$: the cloning formulation has an additional marginal
+constraint. Its winning probability is upper-bounded by the MoE
+value, but the MoE lower-bound strategy need not satisfy that
+constraint. Nor do the fixed $K=8$ and $K=9$ results prove the
+asymptotic conjecture or a general security theorem for the protocol.
+
+
+\section*{Comparison for the noiseless game}
+C. Conway, \emph{Exact Operator-Valued NPA Bounds and the 3-dB Unheralded Loss Cliff for Pauli Unclonable Encryption, with Typicality-Sliced Shortened-Hamming Thresholds for Noisy Certified Deletion}, 13 December 2026, Theorem 1(1), p.~8, DOI 10.5281/zenodo.25157931 (record 10.5281/zenodo.25157930).
+At zero noise the sign condition on the second square is $K-2\le 2\sqrt K$.
+For integer $K\ge2$ this is $2\le K\le7$. The author credits an earlier noiseless identity.
+This argument does not supply the interval from eight to seventy or the three level thresholds. The cutoff of a relaxation is distinct from a cutoff for physical strategies.
+\begin{thebibliography}{9}
+\bibitem{original} P. Botteron, A. Broadbent, E. Culf, I. Nechita,
+C. Pellegrini and D. Rochette.
+\emph{Towards Unconditional Uncloneable Encryption}.
+Version checked: arXiv:2410.23064v2, 25 June 2026.
+\href{https://arxiv.org/html/2410.23064v2}{Full text}.
+\bibitem{later} P. Botteron, S. Designolle and O. Fawzi.
+\emph{Pauli Encodings \& Unclonable Encryption}.
+Version checked: arXiv:2607.28602v2, 31 July 2026.
+\href{https://arxiv.org/html/2607.28602v2}{Full text}.
+\bibitem{prior1} Miguel Navascués, Stefano Pironio, Antonio Acín. \emph{A convergent hierarchy of semidefinite programs characterizing the set of quantum correlations}. \href{https://arxiv.org/abs/0803.4290}{arXiv:0803.4290 (2008)}.
+\end{thebibliography}
+\end{document}

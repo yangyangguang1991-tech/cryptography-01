@@ -1,0 +1,131 @@
+{
+  "identifier": "CRY-01-Q12",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C167",
+      "argv": [
+        "verify-local-graph.py"
+      ],
+      "suite": "weighted",
+      "extended": false,
+      "output": "repro/receipts/weighted/verify-local-graph.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:55:16Z",
+      "end": "2026-12-18T20:55:25Z",
+      "code": 0,
+      "seconds": 8.953,
+      "program_sha256": "0b4b2b4908e38365d8dc89bf82c75f9176763952e04e01908643ea082db5d0a6",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "d07fc7dbf4dc2574f5f4e56867275628260be966809602186e47cdd4cf897047",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/weighted/verify-local-graph.py.txt",
+      "replay_sha256": "7cfd4ee4970ea16f0c01852d81a57c123860cd3d3048931939d29298aeac8b05",
+      "published_log_sha256": "7cfd4ee4970ea16f0c01852d81a57c123860cd3d3048931939d29298aeac8b05"
+    },
+    {
+      "id": "C168",
+      "argv": [
+        "verify-weighted-axes.py"
+      ],
+      "suite": "weighted",
+      "extended": false,
+      "output": "repro/receipts/weighted/verify-weighted-axes.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:57:24Z",
+      "end": "2026-12-18T20:57:37Z",
+      "code": 0,
+      "seconds": 13.657,
+      "program_sha256": "8e4689ca18c56d473b9a3a3d0a33210d7f84f78a1370ed18e1df6dbc25d2d822",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "645e7db2d1b0baa7ccfe82c61a1af2edd355ee19e4fecdf92f25b63ab1e0508f",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/weighted/verify-weighted-axes.py.txt",
+      "replay_sha256": "0ea02e619aaaf996621974601ac3d2675c90fd9b7c4691bb8bb53906942aebee",
+      "published_log_sha256": "0ea02e619aaaf996621974601ac3d2675c90fd9b7c4691bb8bb53906942aebee"
+    },
+    {
+      "id": "C169",
+      "argv": [
+        "verify-weighted-graph.py"
+      ],
+      "suite": "weighted",
+      "extended": false,
+      "output": "repro/receipts/weighted/verify-weighted-graph.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:56:36Z",
+      "end": "2026-12-18T20:56:47Z",
+      "code": 0,
+      "seconds": 10.562,
+      "program_sha256": "d125ea1607d9b06317053f2ac5e29ea0b3b0d82450fbc56310d9242126dda53b",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "20eca1ed7e7c7e0d246a693a5f1982f551ae5429beffd752bcbed8b9cd79f124",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/weighted/verify-weighted-graph.py.txt",
+      "replay_sha256": "dd66e9eeb7fc520c0d6920ff7c3eb493c3206e574f203d3a40b11e765376f4c3",
+      "published_log_sha256": "dd66e9eeb7fc520c0d6920ff7c3eb493c3206e574f203d3a40b11e765376f4c3"
+    },
+    {
+      "id": "C170",
+      "argv": [
+        "cones.py"
+      ],
+      "suite": "cones",
+      "extended": false,
+      "output": "repro/receipts/cones/cones.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:57:10Z",
+      "end": "2026-12-18T20:57:19Z",
+      "code": 0,
+      "seconds": 8.438,
+      "program_sha256": "ef7356aca0fc566217c13df77278002a97968555d66767d7d28707cf94914412",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "b9c61efb6685bfeec7278fc9db6febe4a8486141f70f1ac410f48aef2807fa35",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/cones/cones.py.txt",
+      "replay_sha256": "905c233b48a7a0f78595579b3dbf1c75d6ee6e7ca2d29827ebc7935b909356c4",
+      "published_log_sha256": "905c233b48a7a0f78595579b3dbf1c75d6ee6e7ca2d29827ebc7935b909356c4"
+    },
+    {
+      "id": "C171",
+      "argv": [
+        "qubit-receiver.cjs"
+      ],
+      "suite": "manuscript-tests",
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/qubit-receiver.cjs.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T21:00:29Z",
+      "end": "2026-12-18T21:00:30Z",
+      "code": 0,
+      "seconds": 0.922,
+      "program_sha256": "a36ddd2438ea90e918f9229e2077953e77e4fd577617462b36e658b8b685368d",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "ed4feb5cab7c4766c85e85dc5c46d4ce4d8fc99ebc44fe99d7647482afd404f2",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/manuscript-tests/qubit-receiver.cjs.txt",
+      "replay_sha256": "ed4feb5cab7c4766c85e85dc5c46d4ce4d8fc99ebc44fe99d7647482afd404f2",
+      "published_log_sha256": "ed4feb5cab7c4766c85e85dc5c46d4ce4d8fc99ebc44fe99d7647482afd404f2"
+    }
+  ],
+  "supplementary": []
+}

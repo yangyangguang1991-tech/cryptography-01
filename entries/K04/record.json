@@ -1,0 +1,95 @@
+{
+  "id": "K04",
+  "title": "Fixed-blocklength version of KTV Conjecture 7.1",
+  "topic": "Binarization, intrinsic information and processing channels",
+  "category": "Construction",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "uniform-threshold",
+    "channel-geometry",
+    "deterministic-levels",
+    "one-stochastic-bit",
+    "arbitrary-bits",
+    "geometry-asymptotics",
+    "filtering"
+  ],
+  "check_suites": [
+    "manuscript-tests"
+  ],
+  "commands": [
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "arbitrary-bits.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/arbitrary-bits.cjs.txt"
+    },
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "channel-geometry-1.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/channel-geometry-1.cjs.txt"
+    },
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "channel-geometry-2.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/channel-geometry-2.cjs.txt"
+    },
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "deterministic-levels.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/deterministic-levels.cjs.txt"
+    },
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "geometry-asymptotics.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/geometry-asymptotics.cjs.txt"
+    },
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "one-stochastic-bit.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/one-stochastic-bit.cjs.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula. New Properties of Intrinsic Information and Their Relation to Bound Secrecy. arXiv:2308.09031v2 (2023)",
+      "url": "https://arxiv.org/abs/2308.09031v2"
+    },
+    {
+      "title": "Renato Renner, Stefan Wolf. New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction. EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+      "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    },
+    {
+      "title": "arXiv 2308.09031v2, page 16",
+      "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+    }
+  ],
+  "scope": "Conjecture 7.1 requires a single finite $x$ valid for all lengths. The remaining question is $\\sup_n x_n<\\infty$. A monotone sequence of finite numbers may diverge. Appendix H of Pauwels, Gisin and Renner concerns the relevant source.",
+  "dependencies": [
+    "Node.js"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-K04",
+  "collection_id": "CRY-01",
+  "statement": "For each fixed blocklength $n$ there is a finite computable real algebraic threshold $x_n$ sufficient for all pairs of stochastic binary rules on the four-letter source. The thresholds are nondecreasing.",
+  "relation_to_prior_work": "Renner and Wolf introduced the four-letter candidate. Conjecture 7.1 of Khesin, Tung and Vedula requires a single parameter for all blocklengths. The parameter in the present statement may depend on the length."
+}

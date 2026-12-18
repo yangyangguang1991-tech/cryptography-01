@@ -1,0 +1,2 @@
+Replica laws verified at 3 parameters.
+{'words': 54, 'covered': 45, 'zero': 18}

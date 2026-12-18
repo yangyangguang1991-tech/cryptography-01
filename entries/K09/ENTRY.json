@@ -1,0 +1,91 @@
+{
+  "id": "K09",
+  "title": "Vanishing intrinsic information when one side is binary",
+  "field": "Binarization, intrinsic information and processing channels",
+  "classification": "Reduction",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "For a finite source $(X,B,Z)$ with $|X|=m$ and binary $B$, vanishing intrinsic information has a finite semidefinite feasibility test with block order at most $\\lfloor m/2\\rfloor+1$. For two binary terminals second-order cones suffice.",
+  "status": "The test decides vanishing. It does not evaluate an arbitrary positive infimum. A rational input may require irrational transition probabilities.",
+  "focus": "For a fixed posterior target an extreme nonnegative kernel ray needs at most m+1 columns. Polynomial cofactors of degree at most m give a univariate moment block of order at most floor(m/2)+1. Vanishing is the decision predicate here.",
+  "start_page": 2,
+  "start_heading": "An exact conic test for vanishing intrinsic information with a binary terminal",
+  "primary": "papers/binary-cones/main.pdf",
+  "reading_copy": "K09.pdf",
+  "pages": 8,
+  "papers": [
+    {
+      "path": "papers/binary-cones/main.pdf",
+      "title": "An exact conic test for vanishing intrinsic information with a binary terminal",
+      "start": 2,
+      "end": 8,
+      "document": "binary-cones"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/binary-cones/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/2308.09031v2#page=16",
+    "https://arxiv.org/pdf/2607.25838v2#page=14",
+    "https://arxiv.org/abs/2308.09031v2",
+    "https://arxiv.org/abs/2607.25838v2",
+    "https://crypto.ethz.ch/publications/MauWol99a.html",
+    "https://crypto.ethz.ch/publications/files/ChReWo03b.pdf"
+  ],
+  "associated_identifiers": [],
+  "source_sha256": "34e17b1bf3132b97eb20fcc022ddb560717986301e626c32df3165764bed236c",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-K09",
+  "scope": "The test decides vanishing. It does not evaluate an arbitrary positive infimum. A rational input may require irrational transition probabilities.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "Intrinsic information is due to Maurer and Wolf. Christandl, Renner and Wolf give a cardinality bound. Khesin, Tung and Vedula and Pauwels, Gisin and Renner supply the secrecy context. The conic criterion assumes a binary terminal.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K09/papers/binary-cones/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "K09.pdf",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/binary-cones/main.pdf",
+    "papers/binary-cones/main.tex",
+    "proofs/scope.json",
+    "proofs/scope.py",
+    "reader.html",
+    "record.json",
+    "repro/cones/verify.cjs",
+    "repro/receipts/cones/verify.cjs.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "The moment representation uses a finite support reduction before the Hankel constraints. A floating-point approximation alone cannot decide whether an exact boundary determinant vanishes.",
+  "checks": "CHECKS.json",
+  "read_sha256": "0c0bfdeecfbb562b48b828bd751b84f8c1ce63296eb3ff7015d336c48e00ec14",
+  "article_source_sha256": "75fbfb0c6be17b76cc3d308fb1255469470331827310fd7e0035a697ade52742",
+  "article_pdf_sha256": "9126020bde7a067f7a932ec01c9af0444af14cfa0f02c77b1a53ff9fdc830032",
+  "build_report": "BUILD-REPORT.json"
+}

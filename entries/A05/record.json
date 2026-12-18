@@ -1,0 +1,109 @@
+{
+  "id": "A05",
+  "title": "An infinite separation from odd functions and balanced halfspaces",
+  "topic": "Boolean functions, secret sharing and prediction",
+  "category": "Construction",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "two-pair-separation",
+    "face-envelopes"
+  ],
+  "check_suites": [
+    "seven",
+    "eight",
+    "crossings",
+    "pairs"
+  ],
+  "commands": [
+    {
+      "suite": "seven",
+      "argv": [
+        "verify-erasure.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/seven/verify-erasure.py.txt"
+    },
+    {
+      "suite": "seven",
+      "argv": [
+        "verify-envelope.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/seven/verify-envelope.py.txt"
+    },
+    {
+      "suite": "seven",
+      "argv": [
+        "verify-reflection.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/seven/verify-reflection.py.txt"
+    },
+    {
+      "suite": "eight",
+      "argv": [
+        "verify-erasure-eight.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/eight/verify-erasure-eight.py.txt"
+    },
+    {
+      "suite": "eight",
+      "argv": [
+        "verify-faces.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/eight/verify-faces.py.txt"
+    },
+    {
+      "suite": "crossings",
+      "argv": [
+        "crossings.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/crossings/crossings.py.txt"
+    },
+    {
+      "suite": "pairs",
+      "argv": [
+        "verify-pair-swaps.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/pairs/verify-pair-swaps.py.txt"
+    },
+    {
+      "suite": "eight",
+      "argv": [
+        "verify-ties.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/eight/verify-ties.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Paata Ivanisvili, Xinyuan Xie. Counterexample to majority optimality in NICD with erasures. arXiv:2510.20013v1 (2025)",
+      "url": "https://arxiv.org/abs/2510.20013v1"
+    },
+    {
+      "title": "Pritish Kamath, Ravi Kumar, Pasin Manurangsi. When Majority Fails: Tight Bounds for Correlation Distillation Conjectures. ECCC TR26-063 (2026)",
+      "url": "https://eccc.weizmann.ac.il/report/2026/063/"
+    },
+    {
+      "title": "arXiv 2510.20013",
+      "url": "https://arxiv.org/abs/2510.20013"
+    }
+  ],
+  "scope": "The small interval shrinks with dimension. The two-pair finite tests and the eight-bit exhaustive proof have different roles. Earlier majority counterexamples alone do not give separation from every odd function.",
+  "dependencies": [
+    "NumPy"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-A05",
+  "collection_id": "CRY-01",
+  "statement": "Retain each coordinate independently with probability $p$, independently of the input. For every sufficiently large multiple of four $n$, one balanced sign beats every odd sign in erasure prediction throughout $0<p\\le1/(n^5+1)$. Odd signs include the balanced affine thresholds. Separately, eight is the least dimension admitting a strict separation for some $p\\in(0,1/2]$.",
+  "relation_to_prior_work": "Earlier counterexamples to majority optimality are due to Ivanisvili and Xie and to Kamath, Kumar and Manurangsi. The comparison here is with all odd signs, on a dimension-dependent interval."
+}

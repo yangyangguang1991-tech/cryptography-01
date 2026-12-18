@@ -1,0 +1,1 @@
+PASS {'verified': True, 'binary_table_cases': 9910, 'real_predicate_wires': 1287, 'sharing_or_multiplication_rounds': 653, 'tampered_view_detected_by_pairs': 4, 'finite_compiler_lipschitz_pairs': 10000, 'public_rounded_accepted_types': 8775}

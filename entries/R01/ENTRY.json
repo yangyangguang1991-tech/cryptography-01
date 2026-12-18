@@ -1,0 +1,99 @@
+{
+  "id": "R01",
+  "title": "One-way key thresholds for four-letter and Latin-square sources",
+  "field": "Secret-key rates, source models and quantum side information",
+  "classification": "Scoped result",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "For the Latin-square source the one-way rate in either direction is positive exactly at $x<1/3$. Simulation of the legitimate marginal channel from Eve's marginal channel is possible exactly at $x\\ge1/2$. For four letters $x=8a$, giving $1/24$ and $1/16$.",
+  "status": "For four letters the interval $1/24\\le a<\\sqrt2/8$ has zero one-way rate but positive two-way rate using the external two-symbol witness in Appendix H of Pauwels, Gisin and Renner. Simulation requires more noise than vanishing one-way rate.",
+  "focus": "The weak-signal coefficient in bits is (1−t)(1−4t)/(2 ln 2). Its numerator determines the lower threshold. The less-noisy endpoint uses a nonnegative square and interpolation only up to the simulation endpoint. Inverting t gives distinct x thresholds.",
+  "start_page": 3,
+  "start_heading": "Latin-square sources, information and communication",
+  "primary": "papers/latin-sources/main.pdf",
+  "reading_copy": "R01.pdf",
+  "pages": 6,
+  "papers": [
+    {
+      "path": "papers/latin-sources/main.pdf",
+      "title": "Latin-square sources, information and communication",
+      "start": 3,
+      "end": 6,
+      "document": "latin-sources"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/latin-sources/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/2607.25838v2#page=14",
+    "https://arxiv.org/abs/2607.25838v2",
+    "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+    "https://doi.org/10.1109/18.243431",
+    "https://doi.org/10.1109/TIT.1978.1055892",
+    "https://arxiv.org/abs/1304.3658"
+  ],
+  "associated_identifiers": [
+    "R02",
+    "R08",
+    "R09"
+  ],
+  "source_sha256": "2da201ddb5aad2c79540b9b37a0ecdb4e45b068cbd66e80b2cfc0a63691515b6",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-R01",
+  "scope": "For four letters the interval $1/24\\le a<\\sqrt2/8$ has zero one-way rate but positive two-way rate using the external two-symbol witness in Appendix H of Pauwels, Gisin and Renner. Simulation requires more noise than vanishing one-way rate.",
+  "article_pages": 2,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "Renner and Wolf introduce the candidate discussed in Appendix H of Pauwels, Gisin and Renner. The one-way rate formula is due to Csiszár and Körner and Ahlswede and Csiszár, as stated in Sutter, Renes and Renner, Theorem 2. We distinguish positivity from channel simulation for Latin-square sources.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/R01/papers/latin-sources/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "R01.pdf",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/latin-sources/main.pdf",
+    "papers/latin-sources/main.tex",
+    "proofs/scope.json",
+    "proofs/scope.py",
+    "reader.html",
+    "record.json",
+    "repro/latin/verify-entropy.py",
+    "repro/latin/verify-latin.py",
+    "repro/oneway/verify-oneway.py",
+    "repro/receipts/latin/verify-entropy.py.txt",
+    "repro/receipts/latin/verify-latin.py.txt",
+    "repro/receipts/oneway/verify-oneway.py.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "The one-way positivity threshold $x=1/3$ corresponds to $t=1/4$. Marginal channel simulation starts at $x=1/2$. In the four-letter normalization divide these two values of $x$ by eight.",
+  "checks": "CHECKS.json",
+  "read_sha256": "0467410f8aa73537658c53e3973ef7c99b90a5cba9a049cd676e14bfd51720bf",
+  "article_source_sha256": "e7b9598c8a02d9071a2cfd010e4fdbb3564f707694a097d8fbabb5a6c04b21a8",
+  "article_pdf_sha256": "e959a8cd2b9550d6f5b6e48a0b2881ce465bdc303607f2f7ff7a5acea67dda70",
+  "build_report": "BUILD-REPORT.json"
+}

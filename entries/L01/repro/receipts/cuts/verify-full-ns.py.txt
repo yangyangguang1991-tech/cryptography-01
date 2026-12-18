@@ -1,0 +1,1 @@
+{"verified": true, "exact_full_NS_programs": 16, "max_observers": 4, "independently_verified_primal_and_dual": true}

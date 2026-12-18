@@ -1,0 +1,1 @@
+{"verified": true, "exact_gaussian_integer_words": 5461, "max_word_length": 6, "conjugated_basis_matrix_trials": 49, "independent_exponential_factorizations": 15, "maximal_entanglement_equality_cases": 4, "product_state_equality": true, "ppt_moment_checks": 147, "scalar_sharpness_checks": 5}

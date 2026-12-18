@@ -1,0 +1,448 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Clifford sums controlled by the trace of their coefficient squares},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{trace-control-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 161}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cH}{\mathcal H}
+\title{Clifford sums controlled by the trace of their coefficient squares}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We bound the operator norm of a Clifford sum with Hermitian matrix coefficients in terms of the unnormalised trace of the sum of their squares. The proof combines a finite CAR matrix estimate with an exponential moment of two Clifford copies, then uses a decomposition by Schmidt weights. Applied to a conjugation average for the Clifford monogamy game, the bound controls all receiver tuples up to a growing dimension. It does not impose a spectral gap.
+\end{abstract}
+
+\section*{Relation to prior work}
+We consider the joint guessing problem of Botteron et al. with an explicit restriction on one receiver's dimension. This restriction must be retained when taking limits~\cite{prior1}.
+
+\section{Statement}
+Throughout, $\Tr$ denotes the unnormalised trace, $\log$ denotes the natural logarithm and $\|\cdot\|$ denotes the operator norm. The number of labels is arbitrary. A Clifford tuple consists of Hermitian unitaries $\Gamma_i$ with $\Gamma_i\Gamma_j=-\Gamma_j\Gamma_i$ for $i\ne j$.
+
+\begin{theorem}\label{main}
+Let $(\Gamma_i)_{i=1}^K$ be a Clifford tuple and let $(D_i)_{i=1}^K$ be Hermitian matrices of any common dimension. Assume
+\[
+       \sum_i D_i^2\preceq I,\qquad t=\Tr\sum_i D_i^2 .
+\]
+Then
+\[
+ \left\|\sum_i \Gamma_i\otimes D_i\right\|^2
+   \le \min\left\{2t,\ 80000\, t^{2/3}\log^{1/3}(2+t)\right\}.
+\]
+\end{theorem}
+
+The dimension and the number of labels enter this estimate only through $t$. The constant is chosen to simplify the verification. The $2t$ estimate uses no assumption on the sum of the squares. Indeed, for complex scalars $z_i$,
+\[
+        \left\|\sum_i z_i\Gamma_i\right\|^2\le2\sum_i|z_i|^2
+\]
+by separating real and imaginary parts and squaring each real sum. Apply this entrywise in the coefficient system. Cauchy--Schwarz on each block row bounds the squared operator norm of the block matrix by the sum of the squared norms of the blocks.
+
+\section{A CAR matrix estimate}
+
+The matrix estimate used here is the upper-bound part of
+\href{https://arxiv.org/pdf/2606.28648v1\#page=14}{D.~Shlyakhtenko, \emph{Failure of Strong Convergence of Matrices with Fermionic Entries}, Theorem 2, p.~14}.
+The source defines its entries on antisymmetric Fock space on pp.~4--5. Its Section 1.1 on p.~3 describes how ChatGPT contributed to the representation-theoretic proof and points to a partial Lean formalisation. We give a direct verification of precisely the upper bound needed here. No assertion about strong convergence of several matrices is used.
+
+\begin{lemma}\label{car}
+Let $H_1,\ldots,H_{r^2}$ be an orthonormal basis of the real vector space of Hermitian $r$-by-$r$ matrices for $\Tr(H_a H_b)$. For a Clifford tuple of length $r^2$,
+\[
+       \left\|\sum_\alpha H_\alpha\otimes\Gamma_\alpha\right\|^2
+          \le 4r-3 .
+\]
+More generally, if $D_i$ are Hermitian $r$-by-$r$ matrices and their Gram matrix $(\Tr D_iD_j)_{ij}$ is bounded above by $\delta I$, then
+\[
+       \left\|\sum_i D_i\otimes\Gamma_i\right\|\le 2\sqrt{r\delta}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $W=\sum H_\alpha\otimes\Gamma_\alpha=(d_{ij})_{i,j=1}^r$. As the $H_\alpha$ also form a complex Hilbert--Schmidt orthonormal basis of all matrices, completeness gives
+\[
+       d_{ij}^*=d_{ji},\qquad \{d_{ij},d_{kl}\}=2\delta_{il}\delta_{jk} I .
+\]
+Here $\{S,T\}=ST+TS$. These are the entry relations of the source's matrix $\sqrt r\, A_r$.
+Let $T=W^2/2$, $T_{ab}=\tfrac12\sum_k d_{ak}d_{kb}$. Using
+$[XY,Z]=X\{Y,Z\}-\{X,Z\}Y$ yields
+\[
+ [T_{ab},d_{ij}]=\delta_{bi}d_{aj}-\delta_{ja}d_{ib},\qquad
+ [T_{ab},T_{ij}]=\delta_{bi}T_{aj}-\delta_{ja}T_{ib}.
+\]
+The second identity follows by the product rule. With $e_{ab}$ the matrix units, put
+$R_{ab}=I\otimes T_{ab}-e_{ba}\otimes I$.
+The first commutator gives $[R_{ab},W]=0$ block by block. The second gives
+$[R_{cc},R_{ab}]=(\delta_{ca}-\delta_{cb})R_{ab}$.
+
+In the top eigenspace of $T$ choose a unit eigenvector $\xi$ maximising the eigenvalue of the Hermitian operator $\sum_c(r-c)R_{cc}$ there. For $a<b$ we have $R_{ab}\xi=0$, since otherwise this vector would stay in the top eigenspace of $T$ and raise the auxiliary eigenvalue by $b-a>0$. Consequently $T_{ab}\xi_j=\delta_{jb}\xi_a$ for its components. If $i$ is the first nonzero component and $\lambda=\|T\|$, then
+\[
+        \lambda \xi_i=T_{ii}\xi_i+(r-i)\xi_i .
+\]
+But $T_{ii}\preceq (r-1/2)I$, since $d_{ii}^2=I$ and $d_{ik}d_{ki}\preceq 2I$ for $k\ne i$. Taking the inner product with $\xi_i$ gives $2\lambda\le 4r-3$.
+
+For the second assertion suppose $\delta>0$. Write $D_i=\sqrt\delta\sum_\alpha M_{i\alpha} H_\alpha$, so $M$ is a real contraction from $\mathbb R^{r^2}$ to $\mathbb R^K$. If necessary we may work with a larger universal Clifford tuple, adding zero coefficients. To justify this step explicitly, take the Majoranas $c_j=a_j^*+a_j$ on the exterior algebra of a space with one basis vector per label, where $a_j^*$ wedges by that vector. The ordered products of distinct $c_j$ are linearly independent by applying them to the vacuum. The Clifford relations reduce every word to a signed ordered product, so mapping the initial generators to the original $\Gamma_i$ gives a unital $*$-homomorphism from their generated algebra. Its norm is contractive. This allows extension to any larger number of labels before estimating the norm.
+
+Now $M$ with zero rows appended has at least as many rows as columns. It is a convex combination of real isometric embeddings, by singular value decomposition and replacing the singular values by random signs of the specified means. For an isometric embedding the combinations $\sum_i M_{i\alpha}\Gamma_i$ form a Clifford tuple. The first assertion and convexity of the norm finish the proof. The case $\delta=0$ is immediate.
+\end{proof}
+
+\section{An estimate for two copies}
+
+For a set of $n$ labels define the Hermitian matrix
+\[
+       J=\sum_{i=1}^n\Gamma_i\otimes\overline{\Gamma_i},
+\]
+where the bar denotes entrywise conjugation in a fixed basis. For a unit vector $\nu$ and $S\subset[n]$ let $\Gamma_S$ be the product in increasing order and $a_S=\langle\nu,\Gamma_S\nu\rangle$.
+
+\begin{lemma}\label{two}
+For every orthogonal projection $P$ of rank $r\ge1$,
+\[
+        \sum_{i=1}^n \Tr(P\Gamma_i P\Gamma_i)
+                 \le 2r\sqrt{n\log(2r)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Consider first the product $\prod_i(I+\mathrm i z\,\Gamma_i\otimes\Gamma_i)$ on two identical copies, with $z\ge0$. Its norm is $(1+z^2)^{n/2}$, because each factor is a scaled unitary. In its expectation on $\nu\otimes\nu$ the term for a set of cardinality $j$ is
+\[
+       \mathrm i^j a_S^2 z^j
+       =\mathrm i^j(-1)^{j(j-1)/2}|a_S|^2 z^j .
+\]
+The phase is one when $j$ is even and $\mathrm i$ when $j$ is odd. The real and imaginary parts are both nonnegative, hence
+\[
+        \sum_S z^{|S|}|a_S|^2\le\sqrt2(1+z^2)^{n/2}.
+\]
+Switch now to conjugate copies. The summands of $J$ commute and square to the identity. Expanding their exponentials for $u\ge0$ gives
+\begin{align*}
+ \langle\nu\otimes\bar\nu,e^{uJ}\nu\otimes\bar\nu\rangle
+   &=(\cosh u)^n\sum_S(\tanh u)^{|S|}|a_S|^2\\
+   &\le\sqrt2(\cosh(2u))^{n/2}\le\sqrt2 e^{nu^2}.
+\end{align*}
+The last inequality follows from $\log\cosh t\le t^2/2$.
+
+For an orthonormal basis $\nu_1,\ldots,\nu_r$ of the range of $P$, put $\Omega=r^{-1/2}\sum_j \nu_j\otimes\bar\nu_j$. Applying the triangle inequality to $e^{uJ/2}\Omega$ gives
+$\langle\Omega,e^{uJ}\Omega\rangle\le\sqrt2 r e^{nu^2}$. By Jensen's inequality on the spectral measure of $J$,
+\[
+   \frac{1}{r}\sum_i\Tr(P\Gamma_iP\Gamma_i)
+   =\langle\Omega,J\Omega\rangle\le nu+\log(2r)/u .
+\]
+Minimise over $u>0$. For $n=0$ the claim is immediate.
+\end{proof}
+
+\section{Compression and a bound with state weights}
+
+\begin{lemma}\label{compression}
+For any orthogonal projection $P$ of rank $r\ge1$,
+\[
+    S(P):=\sum_{i=1}^K\Tr(P\Gamma_iP\Gamma_i)
+           \le 8r^{5/3}\log^{1/3}(2r).
+\]
+Consequently for arbitrary positive matrices $\rho,\sigma$ with traces at most one and operator norms at most $1/r$,
+\begin{equation}\label{mixed}
+      \sum_i\Tr(\rho\Gamma_i\sigma\Gamma_i)
+          \le 26\left(\frac{\log(4r)}{r}\right)^{1/3}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Form the compressions $A_i=P\Gamma_iP$ on the range of $P$, identified with $\mathbb C^r$. Their Gram matrix for the unnormalised trace is real symmetric. An orthogonal change of the label coordinates makes it diagonal, preserves $S(P)$, and preserves the Clifford relations. Use the rotated labels throughout this proof.
+
+Let $S=S(P)$ and split at a parameter $\delta>0$ according to whether $\Tr A_i^2\le\delta$. The sum over the first group is bounded by
+\[
+ \sum_{\rm first}\Tr A_i^2
+   \le r\,\left\|\sum_{\rm first}\Gamma_i\otimes\overline{A_i}\right\|
+   \le 2r^{3/2}\sqrt\delta .
+\]
+The first inequality uses the unit vector $r^{-1/2}\sum_j\nu_j\otimes\bar e_j$, where $\nu_j$ is the range basis of $P$ used for the compressions and $e_j$ is the coordinate basis. The second is Lemma~\ref{car} since the Gram matrix on this group is bounded by $\delta I$. The other group contains at most $S/\delta$ labels, so by Lemma~\ref{two} its contribution is at most
+\[
+             2r\sqrt{S\log(2r)/\delta}
+             \le S/2+2r^2\log(2r)/\delta.
+\]
+Take $\delta=r^{1/3}\log^{2/3}(2r)$ and rearrange to get the first assertion.
+
+For the second, each admissible $\rho$ is a convex combination of matrices $P_1/r$ for projections $P_1$ of rank at most $r$. Indeed after diagonalisation the eigenvalues of $r\rho$ are in the unit cube with sum at most the integer $r$, whose clipped polytope has only binary vertices. Two fractional coordinates could be varied in opposite directions, and one alone cannot saturate the integer sum constraint. Likewise write $\sigma$ as a convex combination of $P_2/r$. For each pair let $Q$ be the projection onto the sum of the two ranges. Then
+\[
+ \sum_i\Tr(P_1\Gamma_i P_2\Gamma_i)
+ =\sum_i\|P_1\Gamma_iP_2\|_{\HS}^2
+ \le S(Q)\le 8(2r)^{5/3}\log^{1/3}(4r).
+\]
+The zero range is harmless. Divide by $r^2$ and use $8\cdot2^{5/3}<26$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{main}}
+
+Write $H_D=\sum_i\Gamma_i\otimes D_i$. Take a unit vector with Schmidt decomposition
+\[
+     \psi=\sum_j\sqrt{\lambda_j}\,u_j\otimes v_j,\qquad
+     \lambda_1\ge\lambda_2\ge\cdots>0.
+\]
+Only the nonzero Schmidt coefficients are used. Let $\psi_I$ denote the unnormalised restriction to an index set $I$ and let $\rho_I=\sum_{j\in I}\lambda_j |u_j\rangle\langle u_j|$.
+
+Consider two index sets $I,J$ contained in $\{r,r+1,\ldots\}$, with at least one of cardinality at most $r$. They need not be disjoint. Their two reduced matrices are bounded by $I_{\cH}/r$ since $r\lambda_r\le1$ when $r$ is in range. Cauchy--Schwarz on the three indices $i,j,k$ gives
+\begin{align*}
+ |\langle\psi_I,H_D\psi_J\rangle|^2
+ &\le\left(\sum_i\Tr(\rho_I\Gamma_i\rho_J\Gamma_i)\right)
+       \left(\sum_i\sum_{j\in I,k\in J}
+                         |\langle v_j,D_i v_k\rangle|^2\right)\\
+ &\le 26\left(\frac{\log(4r)}r\right)^{1/3}\min(r,t).
+\end{align*}
+The first factor uses \eqref{mixed}. The second is bounded by the total trace $t$ and also by each of $|I|$ and $|J|$ because $\sum D_i^2\preceq I$ and each $D_i$ is Hermitian.
+
+For $r=1,2,4,\ldots$, let $\phi_r$ be the restriction of $\psi$ to indices at least $r$, and $\eta_r=\phi_r-\phi_{2r}$. Then
+\[
+ \langle\phi_r,H_D\phi_r\rangle-\langle\phi_{2r},H_D\phi_{2r}\rangle
+   =\langle\eta_r,H_D\phi_r\rangle+\langle\phi_{2r},H_D\eta_r\rangle .
+\]
+Every term on the right has one set of cardinality at most $r$ and both sets are in the same tail. Telescoping gives
+\[
+ |\langle\psi,H_D\psi\rangle|
+   \le 2\sqrt{26}\sum_{r=1,2,4,\ldots}
+       \sqrt{\min(r,t)}\left(\frac{\log(4r)}r\right)^{1/6}.
+\]
+This argument sums blocks against whole tails, with no extra factor for the number of pairs of blocks.
+
+Suppose $t\ge1$ and let $2^j\le t<2^{j+1}$. For $r\le t$ the sum without its prefactor is bounded by
+$5t^{1/3}\log^{1/6}(4t)$ using $\sum_{s\ge0}2^{-s/3}<5$. For $r=2^{j+s}$, $s\ge1$, we have $r\ge 2^{s-1}t$ and $\log(4r)\le(1+s/2)\log(4t)$. Thus the remainder of the sum is at most $19t^{1/3}\log^{1/6}(4t)$ because
+\[
+  \sum_{s\ge1}2^{-(s-1)/6}(1+s/2)^{1/6}
+   \le\sum_{s\ge1}(9/10)^{s-1}(1+s/12)<19 .
+\]
+Squaring, using $\log(4t)\le 2\log(2+t)$ and $4\cdot26\cdot24^2\cdot 2^{1/3}<80000$ proves the assertion. For $0\le t<1$ the $2t$ estimate suffices.
+
+\paragraph{A separate two-piece check.}
+A simpler argument verifies sublinear growth at a weaker exponent. For an integer $r\ge1$ split the Schmidt vector into the first $r$ terms and the remaining tail. For a unit product vector $u\otimes v$,
+\[
+ \|H_D(u\otimes v)\|^2\le2\sum_i\|D_i v\|^2\le2 ,
+\]
+by expansion of the second factor in a basis and the complex scalar Clifford bound. Thus $H_D$ applied to the head has norm at most $\sqrt{2r}$ by Cauchy--Schwarz. The two terms involving the head in the difference of quadratic forms cost at most $2\sqrt{2r}$. The tail against itself costs at most $\sqrt{26t}(\log(4r)/r)^{1/6}$ by \eqref{mixed}. Taking $r=\lceil t^{3/4}\log^{1/4}(2+t)\rceil$ for $t\ge1$ gives $\|H_D\|^2=O(t^{3/4}\log^{1/4}(2+t))$ without the dyadic summation.
+
+\section{A stronger exponent by compression with random phases}
+
+\begin{theorem}\label{strong}
+Under the hypotheses of Theorem~\ref{main}, with unnormalised $t=\Tr\sum_i D_i^2$,
+\[
+   \left\|\sum_i\Gamma_i\otimes D_i\right\|^2
+       \le 60000\,t^{1/2}\log^{1/4}(2+t).
+\]
+\end{theorem}
+
+We give the stronger argument separately to keep the preceding two estimates independently checkable. The additional randomness below is finite. All probabilistic bounds are averages of identities or inequalities over fourth roots of unity.
+
+\subsection{Two estimates for compressed Clifford matrices}
+
+Fix a projection $P$ of rank $r$ and identify its range with $\mathbb C^r$. Set
+\[
+   A_i=P\Gamma_iP\big|_{P\cH},\quad
+   S=\sum_i\Tr A_i^2,\quad T=\sum_{i,j}|\Tr A_i A_j|^2,\quad
+   B=\sum_i A_i^2,\quad L=\log(4r).
+\]
+Then
+\begin{equation}\label{mom0}
+       T\le 4r^2L,\qquad \Tr B^2\le 2r S .
+\end{equation}
+For the second inequality, the complex Clifford bound gives
+$\sum_i|\langle v,\Gamma_i u\rangle|^2\le2$ for any two unit vectors, by Euclidean duality. Sum over a basis $v$ of the range of $P$ to get $B\preceq2r I$.
+
+For the first inequality diagonalise the real Gram matrix of the $A_i$ by an orthogonal rotation of the labels, with resulting diagonal $g_i=\Tr A_i^2\ge0$. Now $T=\sum_i g_i^2$. The calculation in Lemma~\ref{two} works with a separate $z_i\ge0$ in each factor, since the phases still depend only on subset size. Use $z_i=\tanh(u g_i)$ to get
+\[
+  \big\langle\Omega,\exp\big(u\sum_i g_i\Gamma_i\otimes\bar\Gamma_i\big)
+       \Omega\big\rangle
+       \le \sqrt2\,r\prod_i\cosh(2u g_i)^{1/2}
+       \le \sqrt2\,r e^{u^2 T}.
+\]
+The first moment in $\Omega$ is $T/r$. Thus $T/r\le2\sqrt{T\log(2r)}$, proving \eqref{mom0}.
+
+For any complex $r$-by-$d$ matrix $W$, the Hermitian matrices $R_i=W^*A_iW$ have real Gram matrix $G(W)_{ij}=\Tr(R_i R_j)$. We claim that
+\begin{equation}\label{trroot}
+        \Tr\sqrt{G(W)}\le2\sqrt d\,\Tr W^*W .
+\end{equation}
+Indeed, rotate the Clifford labels by a real orthogonal matrix diagonalising $G(W)$ and use the rotated notation. Write $J_i=R_i/\|R_i\|_{\HS}$ for nonzero $R_i$, with $J_i=0$ otherwise. Their real Gram matrix is at most $I$. Let $\xi=\sum_{a=1}^d W e_a\otimes \bar e_a$ with the first tensor factor embedded into the range of $P$. Then
+\[
+ \Tr\sqrt{G(W)}=\sum_i\Tr(R_i J_i)
+     =\langle\xi,\sum_i\Gamma_i\otimes\overline{J_i}\,\xi\rangle
+     \le 2\sqrt d\,\|\xi\|^2 .
+\]
+This uses Lemma~\ref{car} for the conjugated Hermitian coefficient matrices, whose real Gram matrix agrees with the original.
+
+\subsection{A real Gram matrix for rectangular compressions}
+
+Let $U,V$ be independent $r$-by-$k$ matrices with independent entries uniform in $\{1,-1,\mathrm i,-\mathrm i\}/\sqrt r$. For $W=[U\ V]$ put $X_i=U^* A_i V$ and
+\[
+     G_{ij}=\operatorname{Re}\Tr(X_i^* X_j),\qquad
+     S'=\Tr G,\qquad T'=\sum_{i,j}|\Tr(X_i^*X_j)|^2.
+\]
+The matrix $G$ is real positive semidefinite, because it is the Gram matrix on the real space of complex matrices with real Hilbert--Schmidt inner product. We do not apply the CAR lemma to $X_i$. Rather,
+\[
+  W^*A_iW=\begin{pmatrix}U^*A_iU&X_i\\X_i^*&V^*A_iV\end{pmatrix}
+\]
+is Hermitian, and $G(W)-2G$ is the sum of the two real Gram matrices of the diagonal blocks. It is positive semidefinite. Since $\Tr W^*W=2k$, eigenvalue monotonicity and \eqref{trroot} give $\Tr\sqrt G\le4 k^{3/2}$. Applying H\"older to the nonnegative eigenvalues of $G$ gives the pointwise inequality
+\begin{equation}\label{holder2}
+          (S')^3\le(\Tr\sqrt G)^2\Tr G^2\le16 k^3 T'.
+\end{equation}
+
+\subsection{Phase moments and optimisation}
+
+For $M=UU^*$ and any complex $r$-by-$r$ matrix $C$,
+\begin{align}
+ \E M&=(k/r)I,\nonumber\\
+ \E|\Tr MC|^2
+   &=\frac{k^2|\Tr C|^2+k\|C\|_{\HS}^2-k\sum_a|C_{aa}|^2}{r^2},
+                                                         \label{phase1}\\
+ \E M C M
+   &=\frac{k^2 C+k(\Tr C)I-k\operatorname{diag}(C)}{r^2}.
+                                                         \label{phase2}
+\end{align}
+Here $\operatorname{diag}(C)$ retains only the diagonal. To verify both formulas, for one column $v$ the moment
+$r^2\E[v_a\bar v_b v_c\bar v_d]$ equals
+$\delta_{ab}\delta_{cd}+\delta_{ad}\delta_{bc}-\mathbf 1_{\{a=b=c=d\}}$.
+Indeed each phase index must have the same multiplicity in conjugated and unconjugated factors. Different columns factor independently. Expanding the sums and separating equal and distinct columns gives the stated formulas.
+
+Write $N=VV^*$. Then $\E S'=k^2 S/r^2$. To estimate $T'$ note that
+$\Tr X_i^* X_j=\Tr(N A_i M A_j)$. First condition on $M$ and apply \eqref{phase1} to $N$. This bounds its mean squared absolute value by
+\[
+   \frac{k^2}{r^2}\E|\Tr M A_j A_i|^2
+      +\frac{k}{r^2}\E\Tr(A_j M A_i^2 M A_j).
+\]
+Use \eqref{phase1} with $C=A_j A_i$ in the first term and \eqref{phase2} with $C=A_i^2\succeq0$ in the second. The two discarded diagonal terms both have the correct sign. Summing over $i,j$ gives
+\[
+         \E T'\le\frac{k^4 T+2k^3\Tr B^2+k^2 S^2}{r^4}.
+\]
+Jensen's inequality and \eqref{holder2} now yield
+\[
+           S^3\le16r^2\left(k T+2\Tr B^2+S^2/k\right).
+\]
+If $S>r\sqrt L$, choose $k=\lceil S/(r\sqrt L)\rceil\le2S/(r\sqrt L)$. By \eqref{mom0} the expression in parentheses is bounded by
+$8rS\sqrt L+4rS+rS\sqrt L\le13rS\sqrt L$. We obtain
+\begin{equation}\label{strongcompression}
+        S(P)\le 15r^{3/2}\log^{1/4}(4r).
+\end{equation}
+The same conclusion is immediate for $S\le r\sqrt L$ since $\log(4r)\le4r^2$.
+
+\subsection{Returning to the Schmidt decomposition}
+
+Use \eqref{strongcompression} on the joint span of rank-at-most-$r$ projections just as in Lemma~\ref{compression}. The new bound for \eqref{mixed} is
+\[
+      \sum_i\Tr(\rho\Gamma_i\sigma\Gamma_i)
+            \le43\, r^{-1/2}\log^{1/4}(8r),
+\]
+using $15\cdot 2^{3/2}<43$. The identical tail decomposition from Theorem~\ref{main} implies
+\[
+     \|H_D\|\le 2\sqrt{43}
+        \sum_{r=1,2,4,\ldots}\sqrt{\min(r,t)}\,r^{-1/4}\log^{1/8}(8r).
+\]
+For $t\ge1$, the sum is at most $16 t^{1/4}\log^{1/8}(8t)$. Indeed the portion $r\le t$ has coefficient at most $\sum_{s\ge0}2^{-s/4}<7$. For the remaining terms the coefficient is at most
+\[
+ \sum_{s\ge1}2^{-(s-1)/4}(1+s/3)^{1/8}
+ \le\sum_{s\ge1}(17/20)^{s-1}(1+s/24)<9 .
+\]
+Finally $\log(8t)\le3\log(2+t)$ for $t\ge1$ and
+$4\cdot43\cdot16^2\cdot3^{1/4}<60000$. Squaring proves Theorem~\ref{strong}. For $t<1$ use the $2t$ estimate directly.
+
+\section{An application to the anticommuting monogamy game}
+
+Here is one direct use of Theorem~\ref{main}. This application can be strengthened by treating several coefficients jointly. We include the separate-scale version to specify the gain over a trace-only estimate.
+
+Use the setting of \href{https://arxiv.org/html/2410.23064v2\#S3.SS3}{Botteron et al., Conjecture 1}. Bob has dimension $b$, Charlie is unrestricted and $B_i,C_i$ are their reflections on separate factors. All averages in this section are uniform. Put $q=K^{-1/2}$ and define
+\[
+ H=\E_i\left[\tfrac12(I+\Gamma_i B_i)(I+\Gamma_i C_i)-I\right],
+ \quad Z(U)=\E_i\Gamma_i U_i,\quad
+ \mathcal L=\E_i(\id-\operatorname{Ad} B_i)/2.
+\]
+We use the conjugation estimates established in the local note
+\href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q10/papers/dimension-bound/main.pdf}{\emph{A gap-free estimate for anticommuting monogamy with one finite-dimensional receiver}}.
+For $A_i(t)=e^{-t\mathcal L}B_i$, they give
+\[
+ H\preceq Z(A(t))+8bq^2t I,\qquad
+ \|\mathcal C(A(s),A(t))\|\le7b q^2\sqrt{s/t}\quad(1\le s\le t),
+\]
+where
+\[
+ \mathcal C(U,V)=\tfrac12\{Z(U),Z(V)\}
+                   -\tfrac{q^2}2\E_i\{U_i,V_i\}.
+\]
+The $A_i(t)$ are contractions. These estimates are used only in this application.
+
+Take $U_l=A(R^l)$ for $0\le l\le m+1$, $R\ge2$, $m\ge2$. Let $\bar U=m^{-1}\sum_{l=1}^m U_l$, $W_l=U_l-U_{l+1}$ for $0\le l\le m$, and $t_l=\Tr\E_i W_{l,i}^2$. The scalar drops of $e^{-R^l\lambda}$ are nonnegative with sum at most one. Their squares also sum to at most one. The spectral calculus of the positive self-adjoint $\mathcal L$ on the Hilbert--Schmidt space thus gives $\sum_l t_l\le b$.
+
+Theorem~\ref{main} applied to $D_i=q W_{l,i}/2$ gives
+\[
+ \|Z(W_l)\|^2\le 4q^2\cdot80000
+          (t_l/4)^{2/3}\log^{1/3}(2+t_l/4).
+\]
+Indeed $\sum_i D_i^2\preceq I$, and $Z(W_l)=2qH_D$. By H\"older and concavity of the logarithm,
+\[
+ \sum_l\|Z(W_l)\|^2
+     =O\left(q^2 b^{2/3}(m+1)^{1/3}
+                         \log^{1/3}(2+b/(m+1))\right).
+\]
+When expanding $\mathcal C(\bar U,\bar U)$, the distinct pairs cost at most $14 bq^2/[m(\sqrt R-1)]$ in total. For each equal pair, bilinearity gives
+\begin{align*}
+ \mathcal C(U_l,U_l)
+ &=\mathcal C(U_{l-1},U_l)+\mathcal C(U_l,U_{l+1})
+       -\mathcal C(U_{l-1},U_{l+1})\\
+ &\quad-\mathcal C(W_{l-1},W_l).
+\end{align*}
+The first three terms together cost at most $21 bq^2/\sqrt R$. The last is bounded in norm by
+$\tfrac12(\|Z(W_{l-1})\|^2+\|Z(W_l)\|^2)+4q^2$.
+Combining these bounds in $Z(\bar U)^2=q^2\E_i\bar U_i^2+\mathcal C(\bar U,\bar U)$ and using the trial bound gives
+\[
+ H\preceq q\left[1+O\left(
+     \frac{b}{m(\sqrt R-1)}+
+     \frac{b^{2/3}\log^{1/3}(2+b/m)}{m^{5/3}}
+     +\frac1m+bqR^m\right)\right]I .
+\]
+For $L=\log(1/q)$ large, $m=\lfloor L/(8\log L)\rfloor$, $R=m^4$, this gives $H\preceq q(1+o(1))I$ whenever $b=o(m^{5/2}/\sqrt{\log m})$. This is an asymptotic bound with a growing dimension allowance. It does not prove the unrestricted finite-$K$ conjecture.
+
+\paragraph{Source and verification boundary.}
+The external matrix result used for motivation is
+D.~Shlyakhtenko, \href{https://arxiv.org/abs/2606.28648v1}{arXiv:2606.28648v1}, 26 June 2026. Its exact norm formula concerns one self-adjoint CAR matrix. Our use of convex combinations in Lemma~\ref{car} treats a single linear sum and does not assert joint convergence for any collection. Theorem~\ref{main} and its auxiliary bounds above have self-contained proofs. No verification of originality or machine formalisation of these new deductions is claimed.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. \emph{Towards Unconditional Uncloneable Encryption}. \href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}. \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=12}{p. 12}.
+\end{thebibliography}
+\end{document}

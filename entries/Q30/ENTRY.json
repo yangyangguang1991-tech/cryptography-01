@@ -1,0 +1,92 @@
+{
+  "id": "Q30",
+  "title": "Error tolerance for repeated anticommuting measurements",
+  "field": "Quantum guessing, encryption and moment bounds",
+  "classification": "Literature corollary",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "We derive a corollary of the monogamy and concentration bounds. Let $N$ count positions where two receivers both guess correctly for independent uniform keys on $n$ referee registers. For $v=1/K+(1-1/K)/\\sqrt2$ and $v<q\\le1$, $\\Pr(N\\ge nq)\\le\\exp[-nD(q\\Vert v)]$.",
+  "status": "This corollary allows errors in the answers. The referee uses ideal projective measurements, with independent uniform questions independent of the initial state. Receivers may make joint measurements over the entire question string and the initial state may correlate registers. The tail parameter is not a claimed exact one-shot value.",
+  "focus": "Expand the product of 1 plus (exp(t)-1) times each win indicator. Positive coefficients allow the subset bound at every order with no independence of wins. The limiting optimization at q=1 gives v to power n.",
+  "start_page": 3,
+  "start_heading": "Subset bounds and upper tails for two parallel tests",
+  "primary": "papers/subset-tails/main.pdf",
+  "reading_copy": "Q30.pdf",
+  "pages": 4,
+  "papers": [
+    {
+      "path": "papers/subset-tails/main.pdf",
+      "title": "Subset bounds and upper tails for two parallel tests",
+      "start": 3,
+      "end": 4,
+      "document": "subset-tails"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/subset-tails/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12",
+    "https://doi.org/10.22331/q-2026-07-08-2157",
+    "https://arxiv.org/abs/1210.4359",
+    "https://arxiv.org/abs/2611.09504",
+    "https://doi.org/10.1137/S0097539793250767",
+    "https://eccc.weizmann.ac.il/report/2010/072/",
+    "https://arxiv.org/abs/2611.05943v1"
+  ],
+  "associated_identifiers": [
+    "F19"
+  ],
+  "source_sha256": "d2422425845ebf12d04fd70fc061b06f045ebe02a13450879b52b8a819245b1b",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-Q30",
+  "scope": "This corollary allows errors in the answers. The referee uses ideal projective measurements, with independent uniform questions independent of the initial state. Receivers may make joint measurements over the entire question string and the initial state may correlate registers. The tail parameter is not a claimed exact one-shot value.",
+  "article_pages": 2,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "This is a literature corollary. Tomamichel et al., Theorem 4, supply the all-correct estimate. Escolà-Farràs and Speelman, Theorem 5, give the general implication for threshold games. Their argument uses the generalized Chernoff bound of Panconesi and Srinivasan as stated by Impagliazzo and Kabanets, Theorem 1.1. Beigi and Tomamichel also study the BB84 threshold.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q30/papers/subset-tails/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "Q30.pdf",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/subset-tails/main.pdf",
+    "papers/subset-tails/main.tex",
+    "reader.html",
+    "record.json",
+    "repro/example/q30.py",
+    "repro/receipts/example/q30.py.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "For distinct anticommuting questions the sandwich identity yields a factor of one half. The generating function uses nonnegative tilt. At the all-win threshold no independence of the win indicators is required.",
+  "checks": "CHECKS.json",
+  "read_sha256": "eb3a6e38766499d021ce030ba498e6f666523c053aba31fd4c166054c2fd72aa",
+  "article_source_sha256": "7af235b75a8d9e5a281beafad1c5ba7b3dad74ea5a5e56b653b4aed2517a14d0",
+  "article_pdf_sha256": "ff826f4ff5ffeec700b7586a76b2df93bb54e1ba0f75018eb46cefd0c3a89dd3",
+  "build_report": "BUILD-REPORT.json"
+}

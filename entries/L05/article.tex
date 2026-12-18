@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Finite cutoffs for noncommuting or entangled quantum inputs},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{L05-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-L05}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Finite cutoffs for noncommuting\\ or entangled quantum inputs}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+For two players receiving independent copies of a fair binary source with conditional joint states positive definite on the entire finite local tensor product, collective local measurements and independent shared entanglement eventually give simultaneous parity success exactly $1/2$. Write $\lambda$ for the smaller joint minimum eigenvalue. It suffices that $(1-\lambda/4)^n\le\sqrt2-1$.
+\end{abstract}
+
+\section{Argument}
+Simulate the source by independent binary flips of probability $b=\lambda/8$, with $a=1-b$. Pre-share $\tau_0\otimes\tau_1$. Each player keeps the register indexed by its noisy bit. For each side $J$ put $u_s^J=(a\rho_s^J-b\rho_{1-s}^J)/(a-b)$ and $R=u_0^B\otimes u_1^C+u_1^B\otimes u_0^C$. Set $\tau_s=(a^2\rho_s-b^2\rho_{1-s}-ab(a^2-b^2)R)/(a^4-b^4)$. The marginals are $u_s^J$ by the invertible two-by-two equations. They are states since $a\lambda>b$. The numerator is bounded below by $(a^2\lambda-b^2-2ab(a^2-b^2))I>0$. Normalization follows by taking traces. The resulting mixture is exactly $\rho_s$. The classical parity coupling bounds the joint value by the larger of $1/2$ and $(1+(1-2b)^n)^2/4$.
+
+For a noncommuting product example take $U,V$ the projectors onto $(1,0)$ and $(7,24)/25$. The single-receiver states are $(9U+V)/10$ and $(U+9V)/10$. Independent flips give the upper cutoff four. Measuring $(U-V)/(24/25)$ gives $(1+(96/125)^n)^2/4>1/2$ through three copies.
+
+\section{Scope and limitations}
+Full-rank marginals alone do not imply the required joint support. The constant strategy uses the fair prior and only one parity bit.
+
+\section{Relation to prior work}
+The local discrimination framework follows Majenz et al. and Escolà-Farràs et al. We consider the parity of independent labels when the conditional joint states have full support on the entire local tensor product~\cite{prior1,prior2}.
+
+\paragraph{Supporting manuscript.} See~\cite{cry1} for details and the scope of the argument.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Simultaneous parity guesses with classical and quantum signals}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/L05/papers/parity-cutoffs/main.pdf}{CRY-01-L05}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Llorenç Escolà-Farràs, Jaròn Has, Maris Ozols, Christian Schaffner, Mehrdad Tahmasbi. \emph{Parallel repetition of local simultaneous state discrimination}. \href{https://arxiv.org/abs/2211.06456v2}{arXiv:2211.06456v2 (2025)}. \href{https://arxiv.org/pdf/2211.06456v2\#page=4}{p. 4}, \href{https://arxiv.org/pdf/2211.06456v2\#page=33}{Theorem C.6}.
+\bibitem{prior2} Christian Majenz, Maris Ozols, Christian Schaffner, Mehrdad Tahmasbi. \emph{Local simultaneous state discrimination}. \href{https://arxiv.org/abs/2111.01209}{Physical Review A 109 (2024), 052217. Preprint, Proposition 3.3}.
+\end{thebibliography}
+\end{document}

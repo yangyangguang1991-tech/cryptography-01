@@ -1,0 +1,223 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={The cost of limited prior entanglement in farness verification with unrestricted feedback},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{two-links-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 166}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-1.7ex plus -1ex minus -.2ex}{0.8ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tv}{d_{\rm TV}}
+\newtheorem{thm}{Theorem}
+\newtheorem{cor}[thm]{Corollary}
+\title{The cost of limited prior entanglement in farness verification with unrestricted feedback}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\linespread{0.954}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+For fixed local algorithms with $J$ the Bernoulli testing threshold, each individual link needs at least $J\log_2(k/r)-O(1)$ classical bits when the initial state is a mixture of vectors of Schmidt rank at most $r$. Arbitrary shared classical randomness and arbitrarily many rounds are allowed. A fixed small average tail of the squared Schmidt coefficients can be discarded. This gives the leading coefficient $2J$ when the mean entropy of entanglement is sublogarithmic, and the bound $2J\log_2 k-O(1)$ for all classical strategies. The argument uses a trace bound on the number of addresses detected by an operator-valued measurement. We give an obstruction to replacing single-address control by a bound on the probability of each pair of addresses.
+\end{abstract}
+
+\section{Parameters and theorem}
+Use the fixed-schedule sample-only model of \cite{int}, with the separate local inputs of \cite{cpsty}. A private-coin classical verifier draws at most $m$ independent samples in total, choosing the source adaptively from two laws on $[k]$. The cost is
+$C=q_A+q_B+b_A+b_B$, with $q_i,b_i$ the prescribed total question and answer lengths on link $i$. There is no restriction on feedback across the links. For $0\le a<e<1$ and $0\le s<c\le1$ the honest strategy must attain acceptance at least $c-o(1)$ at distance at least $e$, and all allowed strategies must have acceptance at most $s+o(1)$ at distance at most $a$. Distance means total variation and errors are uniform. Soundness must allow hardwiring the honest algorithms at any fixed inputs. The honest algorithms are fixed local rules given their respective input laws and an input-independent shared state. No privacy hypothesis is used.
+
+Write $\pi_z=(1+z)/2$ and
+\[
+ B_{d,b}(p)=\sum_{i=0}^d\binom di b_i p^i(1-p)^{d-i},\qquad
+ J=\min\{d:\exists b\in[0,1]^{d+1},\
+ B_{d,b}(\pi_a)\le s,\ B_{d,b}(\pi_e)\ge c\}.
+\]
+Take $1\le J\le m$ and fix these parameters while $k$ grows. Put $d=J-1$. Define the positive gap
+\[
+ \Delta=\min_{b\in[0,1]^{d+1}}
+       \max\{B_{d,b}(\pi_a)-s,\ c-B_{d,b}(\pi_e)\}>0.
+\]
+Indeed any shorter test can be elevated to $d$ by ignoring trials, and the minimum exists by compactness. All communication and entropy logarithms have base two.
+
+\paragraph{Order of the completeness quantifiers.}
+Definition 1.4 of \cite[PDF p.~7]{cpsty} writes a separate existence quantifier for the prover strategies after quantifying over the input tuple. The surrounding description and Figure 1 on p.~8 also specify local access to the respective distributions. We impose one pair of local rules for all far inputs at each $k$, with prior resources independent of the input. In particular the rule used at Alice's local law cannot change with Bob's law. This is essential for conditioning on one hidden input below.
+
+If the displayed existence quantifier is instead read as permitting arbitrary strategy selection separately for every input, a simple upper bound is $J\lceil\log_2 k\rceil+J$ bits and $J$ samples. Indeed choose a nondecreasing $J$-trial test meeting $(s,c)$ at $(\pi_a,\pi_e)$. Such a threshold test with possible randomization at one count exists since the likelihood ratio is strictly increasing in the count, so moving acceptance mass under $\pi_a$ to larger counts can only raise the power. The verifier draws independent fair origin bits, samples once from each chosen law, and sends just the $J$ sample names to the first prover. It receives $J$ guessed origins and tests the number correct. The second prover is idle.
+
+For each far input the selected strategy can hardwire the table of most likely origins, one bit for every domain element, breaking ties arbitrarily. Before conditioning, its correctness indicators are independent with mean $(1+\tv)/2$ where $\tv$ is the distance of the two laws. On near inputs the origins conditional on the names are independent, and every joint guess string is dominated in its count of correct guesses by choosing a most likely origin separately at every position. This follows by coupling each Bernoulli success with a common uniform variable, and also covers randomized responses. Thus the test has the required soundness. A dyadic approximation to its randomization with error $o(1)$ suffices. This comparison uses no privacy requirement. The hardwired table can depend on both laws through the strategy choice, an option excluded by the fixed rules used here.
+
+The prior state on the tensor product of the two local Hilbert spaces may be entangled. Allow input-independent mixtures of strategies. For each component $\omega$ of a pure-state ensemble let $(\lambda_i^\omega)_{i\ge1}$ be the squared Schmidt coefficients in decreasing order, of sum one. Algorithms may depend on the component if this information is available to the parties. Local private memory and randomness are free. Write
+\[
+            \tau_r=\E_\omega\sum_{i>r}\lambda_i^\omega .
+\]
+The state, ensemble and integer $r\ge1$ may depend on $k$.
+
+\begin{thm}\label{rate}
+Suppose $\tau_r\le\Delta^2/16$ for some such ensemble. Then on each link $i$,
+\[
+   q_i+J\log r+4mJ\log(1+b_i)\ge J\log k-O(1),\qquad
+   q_i+b_i\ge J\log(k/r)-O(1).
+\]
+Consequently $C\ge 2J\log(k/r)-O(1)$. The implied constants depend only on the fixed testing parameters and sample budget.
+\end{thm}
+\begin{cor}\label{entropy}
+For classical honest strategies, even with arbitrary shared randomness, $C\ge2J\log k-O(1)$. More generally if $E$ is the mean entropy of entanglement in any ensemble as above, then
+\[
+                 C\ge2J\log k-\frac{32J}{\Delta^2}E-O(1).
+\]
+The leading coefficient is at least $2J$ whenever $E=o(\log k)$. For ordinary finite-dimensional mixed states the entropy term may be replaced by entanglement of formation.
+\end{cor}
+\begin{proof}[Proof of the corollary]
+Classical random tapes can be conditioned upon and the remaining state has rank one. For $i>r$ the ordering implies $\lambda_i^\omega\le1/(r+1)$. Summing $-\lambda_i^\omega\log\lambda_i^\omega$ over that tail and averaging gives $\tau_r\log(r+1)\le E$. For finite $E$ take $r=\lceil 2^{16E/\Delta^2}\rceil$. If the parties have only the mixed state, the argument works for any pure-state decomposition with unchanged local rules. Taking the infimum gives the last assertion.
+\end{proof}
+
+\section{Proof of Theorem~\ref{rate}}
+Truncate each initial vector to its first $r$ Schmidt terms and renormalize. For a pure vector, trace distance from its truncation is the square root of the discarded squared norm, by diagonalizing the difference of the two rank-one projections on their span. Any interactive protocol at fixed input laws is a measurement on its initial state. Thus the variation error averaged over the ensemble is at most $\sqrt{\tau_r}\le\Delta/4$. We use this only to compare probabilities. There is no need to assume the truncated strategy belongs to the soundness class. Conditional on the component, all terminal local effects may be compressed to the two initial Schmidt supports without changing the truncated probabilities. The causal identities are linear and persist. In particular both local supports now have dimension at most $r$, irrespective of the dimensions used during the protocol.
+
+\paragraph{Reference experiment.}
+Choose fixed $e<e'<1$ and $0\le a'\le a$ with $a'<a$ if $a>0$ so close that the analogous gap at $\pi_{a'},\pi_{e'}$ is at least $3\Delta/4$. This uses uniform continuity on the compact coefficient cube. Use the height construction of \cite{short,int}. At each of $k$ independent addresses draw a fair sign $\sigma_i$ and an independent height $h_i$ of probability proportional to $R^{-h_i}$ on $\{0,\ldots,L-1\}$, where $R=(1+e')/(1-e')$, $L\ge2$. Set
+\[
+ w_i=R^{h_i}/\E R^{h_i},\qquad
+ U_i=w_i(1+e'\sigma_i),\qquad V_i=w_i(1-e'\sigma_i).
+\]
+Write $W=\max w_i$ over all heights. Freeze the local strategies on the separately normalized vectors $U,V$. For $p\in[0,1]$, $z=2p-1$, use oracle masses proportional to $w_i(1+(-1)^\ell z\sigma_i)$ for $\ell=0,1$, with uniform fallback at total mass zero.
+
+On a reference tape $X$ containing all private verifier coins and $m$ independent uniform addresses $I_l$, pad unused samples by dummy calls. Use the unnormalized path likelihood
+\[
+     L_p=\prod_{l=1}^m w_{I_l}(1+(-1)^{\ell_l}z\sigma_{I_l})
+                    \le K=(2W)^m.
+\]
+The oracle choices $\ell_l$ precede their respective samples. The averaged error in using this likelihood is $O_{m,L}(k^{-1/2})$, uniformly in $p$ and the decision. Indeed put
+$D=|k^{-1}\sum_i w_i-1|+|k^{-1}\sum_i w_i\sigma_i|$.
+The likelihood above equals the true likelihood times the product of the $m$ per-call normalizers, each within $D$ of one. This equality also holds at fallback. Conditional on the instance the true likelihood integrates to one, giving error at most $\E[(1+D)^m-1]$. The assertion follows by independence and boundedness at fixed $L$. Similarly the distance differs from $|z|$ by at most $2D$ by comparing each normalized law with its unnormalized version, and is zero at $z=0$. At $p=\pi_{e'}$ the original frozen strategy is honest. At $p=\pi_{a'}$ it is an allowed hardwired strategy. Hence the truncated curve at these two points has power at least $c-\Delta/4-o(1)$ and size at most $s+\Delta/4+o(1)$ for each fixed $L$.
+
+Condition on $U$ and on the component of the ensemble. Up to a constant $U_i$ is $R^{h_i+\ind_{\{\sigma_i=1\}}}$. We call exponents $0,L$ endpoints. Weighting by $w_i$ makes the height uniform, leaving the sign fair, and thus $\E[w_i\sigma_i\mid U_i]=0$ at interior values. The $V_i$ are independent given $U$, each with at most two values, and $U_i,V_i$ determine $w_i,\sigma_i$. Remove tapes with repeated addresses or with sampled endpoints of $U$. Averaged over the conditioning data, their combined weighted mass is at most
+\[
+            K\binom m2/k+2^m m/L .
+\]
+Indeed the endpoint mass under $w_i$ is $1/L$. On distinct indices use $L_p\le2^m\prod_l w_{I_l}$ and independence. No renormalization is made.
+
+\paragraph{A rank bound for the heavy addresses.}
+Cut Bob's link and write $t$ for a complete transcript of questions and answers on that link. His effect is $B_t(V)$. For a full internal answer path $a_0$ on Alice's link, her effect at $X,t$ is $A_{t,a_0}(X)$, set to zero for inconsistency with the verifier. We suppress the fixed $U$. Causality means that at each local path prefix the sum of the effects for the possible next replies equals the prefix effect for every next question. The root effect is the identity. Thus
+\[
+       A_t(X)=\sum_{a_0}A_{t,a_0}(X)\preceq I,\qquad
+       \sum_t B_t(V)=2^{q_B}I,\qquad
+       \sum_t A_t(X)=2^{b_B}I .
+\]
+For the last identity prescribe each possible sequence of Bob's replies, ignoring its probability. The verifier and Alice then form a complete local tree, with the questions to Bob determined along the path. For the second identity prescribe his question sequence instead. The conditional reference probability of a path is $\phi(A_{t,a_0}(X)B_t(V))$, where $\phi$ denotes the initial truncated vector state, with the tensor factors understood.
+
+Set $R_t=\E_X A_t(X)$ with the unconditional reference law of the tape, including the removed tapes. Work on its support, omitting zero $R_t$. Since the effects are positive, all $A_{t,a_0}(X)$ vanish on $\ker R_t$ almost surely. Define
+\[
+     G_{t,X}=R_t^{-1/2}A_t(X)R_t^{-1/2},\qquad
+     G_{t,i}=\E_X[\ind_{\{i\ {\rm sampled}\}}G_{t,X}].
+\]
+The inverses here and below are on the support. We have
+$\E_X G_{t,X}=I$ there and $\sum_i G_{t,i}\preceq mI$.
+Declare $i$ heavy for $t$ if $\|G_{t,i}\|>\theta$. Positivity gives
+\[
+       \#\{i:\text{heavy for }t\}\le
+        \theta^{-1}\sum_i\Tr G_{t,i}\le mr/\theta .
+\]
+For each candidate $t$ this uses $U$ and the component, with no access to the remaining $V$ values. Discard paths with $J$ or more heavy hits. Their weighted mass is at most
+\begin{equation}\label{heavy}
+        K 2^{q_B}\binom mJ (mr/(k\theta))^J.
+\end{equation}
+At each $t$ discard Alice's effect by its upper bound $I$ and bound the unconditional tape probability of the heavy event by a union bound. Then use the sum identity for $B_t(V)$.
+
+\paragraph{Replacement of all other addresses.}
+We use the operator moment lemma of \cite[Section 3]{int}. In the notation needed here, suppose $G_X$ is positive with $\E_X G_X\preceq I$, and a tape chooses a set of at most $m$ coordinates of independent binary variables, independently of their values. Suppose $\E_X[\ind_{\{i\ {\rm chosen}\}}G_X]\preceq\theta I$ for every coordinate. If a self-adjoint $H_X$ depends only on these variables at the chosen coordinates, has mean zero over them at fixed tape, and satisfies $-K G_X\preceq H_X\preceq K G_X$, then for positive integers $P$,
+\[
+             \|\E_{\rm bits}(\E_X H_X)^{2P}\|^{1/(2P)}
+                    \le C_m K P^{2m}\sqrt\theta.
+\]
+It allows deterministic coordinates. In particular the norm of $G_X$ itself requires no uniform bound over the tapes.
+
+For either decision let $g_{t,a_0}$ be the likelihood times the indicators of that decision and retention on this path. Given the heavy $V_i$ for $t$, let $\bar g_{t,a_0}$ average over all light $V_i$ with their original conditional product law. Define
+\[
+ H_{t,X}(V)=R_t^{-1/2}
+        \left[\sum_{a_0}(g_{t,a_0}-\bar g_{t,a_0})A_{t,a_0}(X)\right]
+           R_t^{-1/2},\qquad Y_t(V)=\E_X H_{t,X}(V).
+\]
+At fixed tape and heavy values the only light variables used are at the sampled light addresses. The order bounds hold with $G_X=G_{t,X}$ and the conditional mean is zero. Thus the lemma bounds $\|\E_{\rm light}Y_t^{2P}\|^{1/(2P)}$ uniformly in the heavy values.
+
+The positive linear functionals
+$Z\mapsto\phi(B_t R_t^{1/2}Z R_t^{1/2})$
+have total mass one after summing over $t$, for every $V$, by averaging the normalized path law over $X$. Jensen's inequality for the scalar spectral measures therefore bounds the absolute replacement error by
+\begin{align*}
+ &\left|\sum_t\E_V\phi(B_t R_t^{1/2}Y_t R_t^{1/2})\right|\\
+ &\qquad\le
+     \left(\sum_t \E_V\phi(B_t R_t^{1/2}Y_t^{2P}R_t^{1/2})\right)^{1/(2P)}
+       \le 2^{b_B/(2P)} C_m K P^{2m}\sqrt\theta.
+\end{align*}
+In the last step first drop $B_t\preceq I$ by commutation and positivity. Then apply the moment bound and $\sum_t R_t=2^{b_B} I$. No conditional law given the actual transcript is used.
+
+Take $P=1+b_B$ and $h_k=2^{q_B}r^J P^{4mJ}/k^J$. If this tends to zero on a subsequence, choose $\theta=P^{-4m}h_k^{1/(2J)}$. The two errors from \eqref{heavy} and replacement are respectively $O_m(K\sqrt{h_k})$ and $O_m(K h_k^{1/(4J)})$. Each retained path now contributes a nonnegative multiple of a product of at most $J-1$ factors $p$ or $1-p$. Indeed each light likelihood factor becomes $\E[w_i\mid U_i]$ independently of $p$ by interior centering. Distinctness makes this replacement multiplicative. The original path probabilities multiplying these factors remain nonnegative and independent of $p$. These statements persist on averaging over all hidden inputs and components.
+
+Taking $k$ large at fixed $L$ along this subsequence, then increasing $L$ by a diagonal choice, gives two nonnegative Bernstein combinations of degree at most $d$, for acceptance and rejection, summing uniformly to $1+o(1)$. Elevate both to $d$ by multiplication by powers of $p+(1-p)$. Evaluation at $d+1$ distinct points shows that the coefficients of their sum tend to one. Along a further subsequence the acceptance coefficients converge into $[0,1]^{d+1}$, with power at least $c-\Delta/4$ and size at most $s+\Delta/4$ at the displaced parameters. This contradicts the displaced gap. Thus $h_k$ is bounded away from zero, proving the first assertion. Its constant can be chosen uniformly in the protocols, since the error estimates depend only on the displayed parameters once the promise errors are sufficiently small. Since $4mJ\log(1+b_B)-b_B$ is bounded above, the second assertion follows. Exchanging the parties proves the claim on the other link.
+
+\section{Why a joint hit bound alone does not suffice}
+The preceding proof counts individual addresses by a trace bound. One might try to reduce the rank loss by counting only address pairs for terms of degree at least two in the centered expansion. The following example rules out the corresponding moment estimate with any polynomial loss in $P$.
+
+Let $k\ge2$, and choose an unordered pair $\{i,j\}$ uniformly among distinct addresses. Let $E_{ij}$ denote a matrix unit on $\mathbb C^k$ and let $\sigma_i$ be independent fair signs. Use
+\[
+  G_{\{i,j\}}=\tfrac k2(E_{ii}+E_{jj}),\qquad
+  H_{\{i,j\}}=\tfrac k2\sigma_i\sigma_j(E_{ij}+E_{ji}).
+\]
+Here $\E_X G_X=I$, $-G_X\preceq H_X\preceq G_X$, and $H_X$ is purely of degree two. For every particular pair the norm of the mean $G_X$ restricted to that pair is $1/(k-1)$. Nevertheless, writing $\sigma$ for the sign column,
+\[
+   D=\E_X H_X=\frac{\sigma\sigma^*-I}{k-1},\qquad
+   \E_\sigma D^{2P}
+      =\left(\frac1k+\frac{1-1/k}{(k-1)^{2P}}\right)I .
+\]
+Indeed the eigenvalue on $\sigma$ is one and that on the complement is $-1/(k-1)$, while $\E_\sigma\sigma\sigma^*=I$. For $P=\lceil\log_2 k\rceil$ the moment root is at least $2^{-1/2}$. A bound polynomial in $P$ times any fixed positive power of the joint restriction norm would tend to zero. This example is compatible with single-address control since the restriction to all pairs containing $i$ has norm one.
+
+The example concerns an operator estimate and supplies no verification protocol. The masking constructions of \cite{mask} show separately why a reduction of ordinary polynomial degree does not by itself give an admissible shorter Bernoulli test. The leading coefficient for unlimited prior entanglement and feedback outside the cases of \cite{int,roc} remains open here.
+
+\begin{thebibliography}{9}
+\bibitem{cpsty} C. Canonne, S. Polgar, A. V. Singh, S. A. Thyagarajan and J. Q. Yang.
+\href{https://arxiv.org/pdf/2611.26951v1\#page=7}{Verification of Statistical Properties: Redefining the Possible}.
+\bibitem{short} Yang-Guang Yang. \emph{How many samples can a short transcript use? A converse for farness verification}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F11/papers/short-transcripts/main.pdf}{CRY-01-F11}.
+\bibitem{int} Yang-Guang Yang. \emph{Communication and feedback in interactive farness verification with prior entanglement}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F09/papers/interaction/main.pdf}{CRY-01-F09}.
+\bibitem{roc} Yang-Guang Yang. \emph{Sharp two-link bounds with unrestricted feedback via tests of reduced polynomial degree}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F09/papers/feedback/main.pdf}{CRY-01-F09}.
+\bibitem{mask} Yang-Guang Yang. \emph{Masked origin guesses and the loss of one polynomial degree}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F16/papers/masked-origin/main.pdf}{CRY-01-F16}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,85 @@
+{
+  "identifier": "CRY-01-K24",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C108",
+      "argv": [
+        "check.py"
+      ],
+      "suite": "large",
+      "extended": false,
+      "output": "repro/receipts/large/check.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:52:48Z",
+      "end": "2026-12-18T20:53:14Z",
+      "code": 0,
+      "seconds": 25.718,
+      "program_sha256": "63a9cdb07fda867f7e92c5b75a7c5b48c23271ef80a9feaac93a00daf63c30da",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "ce96e8a04c66da7c0279e2f5a1afda20c3f948e227358cf6ea9e64c9a7ec4462",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/large/check.py.txt",
+      "replay_sha256": "aa3c98400699ccd94413e9868d9c09b9cba45de9fa2d3890b035e9a9c75606b6",
+      "published_log_sha256": "aa3c98400699ccd94413e9868d9c09b9cba45de9fa2d3890b035e9a9c75606b6"
+    },
+    {
+      "id": "C109",
+      "argv": [
+        "exact_check.py"
+      ],
+      "suite": "large",
+      "extended": false,
+      "output": "repro/receipts/large/exact_check.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:54:58Z",
+      "end": "2026-12-18T20:55:10Z",
+      "code": 0,
+      "seconds": 12.079,
+      "program_sha256": "d59f6441da1593140ec65282bfb3a53c001aee972552d3c16cb9c9887394a18f",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "5f16322485e39ec792e2980487cc7c2c76d3f3008ed548aa8e2fd62875882799",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/large/exact_check.py.txt",
+      "replay_sha256": "e9bf51ba6f55b3843e6d9339e1bdf39bc4979049635ec8de05169cc398e26f96",
+      "published_log_sha256": "e9bf51ba6f55b3843e6d9339e1bdf39bc4979049635ec8de05169cc398e26f96"
+    },
+    {
+      "id": "C110",
+      "argv": [
+        "check.py"
+      ],
+      "suite": "continuous",
+      "extended": false,
+      "output": "repro/receipts/continuous/check.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T21:00:07Z",
+      "end": "2026-12-18T21:00:08Z",
+      "code": 0,
+      "seconds": 1.016,
+      "program_sha256": "9de15c11c85442d8a19c8db54bc04b90956f009222a824173ce68a1a655f9a45",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "aab39c9c0afeb287fa4f84103ee76d4335e9a29d03d5fd05c2b6bc4adf2f7e94",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/continuous/check.py.txt",
+      "replay_sha256": "a181464633ed3b22d5526ac293eb28c12f6e2be89e1f87355622d172536707d1",
+      "published_log_sha256": "a181464633ed3b22d5526ac293eb28c12f6e2be89e1f87355622d172536707d1"
+    }
+  ],
+  "supplementary": []
+}

@@ -1,0 +1,266 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Control, rank and exact semidefinite programs for two-source Bell guessing},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{matrix-control-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 096}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\vect}{\operatorname{vec}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\title{Control, rank and exact semidefinite programs for two-source Bell guessing}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We reduce the optimum of an independent-source construction for anticommuting encryption to four positive matrices and two unitaries. Controlling one of the unitaries from a specified input factor forces the success probability down to at most one half. A quantitative version applies to compressions and mixtures. In particular each of the two unitaries in a successful construction above one half must have operator Schmidt rank at least three. For the physical reflections the threshold is exactly four. An explicit pair of real reflections attains it simultaneously. When the peripheral source and Charlie's observable are fixed, optimization over the central source and Bob's observable is a single finite semidefinite program. We distinguish the restrictions with and without coherent local labels and give a strict separation.
+\end{abstract}
+
+\section{The two-source problem}
+Measure $Z_R Z_F$ and $X_R X_F$ on two qubits. Bob guesses the first sign from $BB'$ and Charlie the second from $CC'$. The input is a product across $(RBC):(FB'C')$. We allow arbitrary finite dimensions and complex amplitudes. Extra independent shared states may be incorporated into either source, counting their dimensions there. The construction in \cite{two} achieves $17/32$ and supplies strategies for the game in \cite{bb,bdf}. Here we study the independent sources themselves. No reduction of all strategies for the original game to these sources is assumed.
+
+By purification into local registers we may use pure states. For a matrix $U$ let $\vect(U)=\sum U_{bc}\ket{b,c}$. Write the two vectors as
+\[
+  2^{-1/2}\sum_{j=0}^1\ket j_R\vect(U_j)_{BC},\qquad
+  2^{-1/2}\sum_{k=0}^1\ket{x_k}_F\vect(V_k)_{B'C'},
+\]
+where $\ket{x_k}=(\ket0+(-1)^k\ket1)/\sqrt2$. The four matrix dimensions are specified by $U_j\in\mathbb C^{b\times h}$ and $V_k\in\mathbb C^{e\times f}$, and the two sums of squared Hilbert--Schmidt norms are each two. Individual norms need not be one. For Hermitian contraction observables $P,Q$ define
+\[
+   J=Z_R Z_F P,\qquad T=X_R X_F Q,\qquad
+   p=\tfrac14\langle I+J+T+JT\rangle.
+\]
+Separate linearity allows reflections for both observables at a maximum.
+
+\begin{thm}\label{matrix}
+The supremum over the stated class equals the supremum of
+\begin{equation}\label{norm}
+ \frac1{16}\|U_0\otimes V_0+M(U_0\otimes V_1)
+       +(U_1\otimes V_0)N-M(U_1\otimes V_1)N\|_{\HS}^2
+\end{equation}
+over the four matrices above and unitaries $M$ on $\mathbb C^b\otimes\mathbb C^e$, $N$ on $\mathbb C^h\otimes\mathbb C^f$. We can restrict to $b=h$, $e=f$ and all four matrices positive semidefinite. More precisely, fixing $b,f$ suffices to consider $h=b,e=f$, apart from the separate labels used to implement the formula.
+\end{thm}
+\begin{proof}
+Give Charlie a coherent copy of the computational label $j$ and Bob a coherent copy of $k$ in the indicated $X$ basis. This means preparing new independent sources with the extra factors $\ket j$ and $\ket k$ in their corresponding sums. In the objective only Bob's block from $k=1$ to $k=0$ and its adjoint contribute, since $Z_F$ flips $k$. The same holds for Charlie from $j=1$ to $j=0$ since $X_R$ flips $j$. Taking these blocks equal to the former $P,Q$ preserves all three moments. Thus introducing these labels is legitimate when optimizing the sources. This does not assert equality of optima before and after adding labels to a prescribed source.
+
+Take Bob's block to be $M$ and Charlie's to be $N^{\mathsf T}$. Each contraction is allowed since adjoining the adjoint in the opposite block, with zero diagonal, gives a Hermitian contraction. A square contraction is a convex combination of unitaries, by singular value decomposition and writing diagonal entries as averages of signs. The moment expression is separately real affine, so unitaries suffice. The correct-guess projections commute. Restrict to the subspace where each local label agrees with its corresponding qubit index in the indicated basis. It contains the state and is invariant under both signed flips, since each flip changes that index and its label together. In the $j,k$ coordinates on this subspace their common range consists of vectors whose four matrices, in order $00,01,10,11$, have the form
+\[
+               (D,M^*D,DN^*,-M^*DN^*)/2.
+\]
+Indeed the sign for the $k$ flip is $(-1)^j$ and that for the $j$ flip is $(-1)^k$. The display is an isometry in $D$. Applying its adjoint to the input matrices $(U_j\otimes V_k)/2$ proves \eqref{norm}. Conversely the indicated local observables on the labelled sources realize every value of \eqref{norm}. For an unlabelled strategy with reflections one can also set $M=P$, $N=Q^{\mathsf T}$ in the formula by the preserving construction.
+
+Write $U_j=\sqrt{U_jU_j^*}\,R_j$ by polar decomposition. First pad the columns and extend $R_j$ to a coisometry onto $\mathbb C^b$. Multiplying the matrix in \eqref{norm} on the right by $N^*$ if needed, or directly expanding the square, shows that the diagonal terms are unchanged when the coisometries are removed. The cross term between the two $j$ groups then uses the contraction
+$(R_1\otimes I_f)N(R_0^*\otimes I_f)$
+in place of $N$. Replace that contraction by a maximizing unitary in its real linear cross term. Padding here extends $N$ by the identity on the new coordinates before the compression. This gives $h=b$ with positive $U_j$. Similarly write $V_k=L_k\sqrt{V_k^*V_k}$, extend to isometries after row padding, and group by $k$. The cross term uses $(I_b\otimes L_0^*)M(I_b\otimes L_1)$. Again optimize over unitaries, proving the assertion.
+\end{proof}
+
+\section{An obstruction from controlled operations}
+Call a unitary on $\mathcal H\otimes\mathcal F$ controlled from $\mathcal H$ up to local unitaries if it has the form
+\begin{equation}\label{control}
+        \sum_i |a_i\rangle\langle b_i|\otimes D_i
+\end{equation}
+for two orthonormal bases on $\mathcal H$ and unitaries on $\mathcal F$. This includes arbitrary independent local pre- and post-unitaries.
+
+\begin{thm}\label{half}
+Equation \eqref{norm} is at most $1/2$ if $N$ is controlled from $\mathbb C^h$, or $M$ is controlled from $\mathbb C^e$ (the second factor). In particular a unitary of operator Schmidt rank at most two on either side forces this bound. If each $U_j$ has rank at most one, or each $V_k$ has rank at most one, the same bound holds for all measurements. The bound is attained.
+\end{thm}
+\begin{proof}
+Take \eqref{control} for $N$. Absorb the two bases into the columns of $U_1$ and $U_0$ respectively by using the $b_i$ basis at the output. With $u_{1i}=U_1a_i$, $u_{0i}=U_0 b_i$, the $i$ block of output columns before the norm in \eqref{norm} is
+\[
+ u_{0i}\otimes V_0+u_{1i}\otimes V_0 D_i+
+ M(u_{0i}\otimes V_1-u_{1i}\otimes V_1 D_i).
+\]
+Right multiply this block by an eigenbasis of $D_i$. For each column let $\zeta$ be its eigenvalue and $v_0,v_1$ the corresponding transformed columns of $V_0,V_1$. The squared column norm is at most
+\[
+ \big(\|u_{0i}+\zeta u_{1i}\|\,\|v_0\|
+       +\|u_{0i}-\zeta u_{1i}\|\,\|v_1\|\big)^2
+ \le 2(\|u_{0i}\|^2+\|u_{1i}\|^2)(\|v_0\|^2+\|v_1\|^2).
+\]
+Summing first in the eigenbasis specific to $i$ and then over $i$ gives eight. Transpose the whole expression, exchange the tensor factors and interchange $j,k$ to obtain the assertion for $M$. Products of local unitaries satisfy \eqref{control}, and Theorem 6 of Cohen and Yu~\cite{cy} permits either factor as control at operator Schmidt rank two. Here operator Schmidt rank means the least number of product operators in a sum.
+
+If $\operatorname{rank}U_j\le1$ for both $j$, the same coisometry proof as above uses factorizations $U_j=u_j r_j$ with unit row $r_j$, padding arbitrary zero terms. It gives $h=1$ without decreasing the optimum, so the first assertion applies. The transpose proves the other case. Finally take $U_0=\sqrt2,V_0=V_1=1,U_1=0,M=N=1$ in scalar dimensions to attain $1/2$.
+\end{proof}
+
+\paragraph{A quantitative statement.}
+For an arbitrary contraction $N$ define $p(N)$ by the moment expression with the two labelled sources and unitary $M$. Equivalently put
+$Y_j=U_j\otimes V_0+(-1)^jM(U_j\otimes V_1)$ and use
+\[
+       16p(N)=\|Y_0\|_{\HS}^2+\|Y_1\|_{\HS}^2
+                        +2\Re\Tr(Y_0^*Y_1 N).
+\]
+The squared norm in \eqref{norm} by itself is valid for unitary $N$. Let $\eta(N)$ be the infimum of $t\ge1$ such that $N/t$ is a convex combination of compressions of \eqref{control}, allowing independent input and output isometries on the controlling factor, and retaining the same other factor. This set contains every product unitary and is closed under phases, so it absorbs the finite-dimensional space by linear spanning. Such compressions still give $p\le1/2$, as the two isometries simply enlarge the column spaces of $U_0,U_1$ while preserving their norms in the affine expression. We obtain
+\[
+              p(N)\le\frac{\eta(N)}{1+\eta(N)}.
+\]
+Indeed $p(0)\ge p(N)/2$ since $p(-N)\ge0$. Thus $p(N/t)\ge (1+1/t)p(N)/2$. In particular the $17/32$ strategy requires $\eta\ge17/15$ on both sides with the indicated control factors. This is a necessary condition only.
+
+
+\section{The exact rank threshold for physical reflections}
+\begin{thm}\label{physical}
+For the original finite-dimensional product of two sources, with physical reflections $P$ on $BB'$ and $Q$ on $CC'$, the least operator Schmidt rank required on \emph{each} side to exceed $1/2$ is four. Both ranks can be four in the same strategy with real entries. Ranks are taken across $B:B'$ and $C:C'$ respectively, including all local registers in their respective sources.
+\end{thm}
+\begin{proof}
+We first fill a gap between the two possible directions of control. In \eqref{norm} take $N=Q^{\mathsf T}$, a Hermitian unitary. Suppose $N$ is locally equivalent to a unitary controlled from $\mathbb C^f$. In input control coordinates, using the same basis change on both sides of $N$, it has blocks
+\[
+              N_{ji}=C_{ji}D_i,\quad
+              C_{ji}D_i=\overline{C_{ij}}D_j^* ,
+\]
+where $C$ is the unitary changing between output and input control bases, and $D_i$ are unitaries on $\mathbb C^h$. Local unitaries on that factor are absorbed into $D_i$. The common basis change is absorbed into the columns of both $V_k$.
+
+Join $i,j$ when $C_{ji}\ne0$. The second identity makes this relation symmetric. Along each edge $D_j$ is a phase times $D_i^*$. On any connected component, therefore, every $D_i$ is a phase times one fixed unitary or its adjoint. All are diagonal in one basis. Since $C$ preserves the components, on each of them $N$ is controlled from $\mathbb C^h$ in this basis. The bases on this latter space may depend on the component.
+
+The output columns for different components are disjoint. On a component $S$ use the proof of Theorem~\ref{half} with the columns $V_{k,S}$ in that component. The squared norm contributed is at most $4\sum_k\|V_{k,S}\|_{\HS}^2$. Summing gives eight. The transposed argument applies to $M=P$ if the direction of control is reversed. By Theorem 11 of Chen and Yu~\cite{chen}, any bipartite unitary of Schmidt rank three is locally equivalent to a controlled unitary from at least one side. With Theorem~\ref{half} this proves necessity. Transposition preserves both the rank and Hermiticity. The reasoning about the reversed direction uses Hermiticity of the unitary in \eqref{norm}.
+
+For sufficiency, take $(b,h,e,f)=(3,2,2,3)$ and
+\[
+ A_0=\begin{pmatrix}-2&0\\0&-2\\1&11\end{pmatrix},\quad
+ A_1=\begin{pmatrix}0&0\\-4&4\\1&6\end{pmatrix},\quad
+ B_k=(-1)^k A_k^{\mathsf T},\qquad
+ L=\begin{pmatrix}
+ -1&-1\\3&4\\7&4\\5&-6\\0&5\\3&-2
+ \end{pmatrix}.
+\]
+Take $U_j=\sqrt{2/199}\,A_j$, $V_k=\sqrt{2/199}\,B_k$ in the original unlabelled sources, since $\sum_j\|A_j\|_{\HS}^2=199$. Use
+\[
+       P=2L(L^{\mathsf T}L)^{-1}L^{\mathsf T}-I_6,\qquad
+       Q=-\Sigma P\Sigma^{\mathsf T},\qquad
+       \Sigma\ket{a,b}=\ket{b,a}.
+\]
+Both are real symmetric reflections, with $L^{\mathsf T}L=\left(\begin{smallmatrix}93&5\\5&98\end{smallmatrix}\right)$ of determinant $9089$. Each has rank at most four in the operator Schmidt sense because one local factor has dimension two. To verify the score with integer matrices put $W_{jk}=A_j\otimes B_k$, $D=9089$, $P'=DP$, $Q'=DQ$. The three numerators before division by $199^2$ and the displayed powers of $D$ are obtained by taking the real Hilbert--Schmidt inner products of $W_{jk}$ with
+\[
+ (-1)^j P'W_{j,1-k},\quad
+ (-1)^k W_{1-j,k}Q',\quad
+ -(-1)^{j+k}P'W_{1-j,1-k}Q',
+\]
+respectively, and summing over $j,k$. Dividing the first two by $199^2D$ and the third by $199^2D^2$ gives
+\[
+ \langle J\rangle=\langle T\rangle=\frac{136810006}{359933489},
+ \qquad \langle JT\rangle=\frac{790594730272}{3271435481521},
+ \qquad p=\frac{6548962500861}{13085741926084}>\frac12 .
+\]
+The lower bound on rank already proved forces both ranks to be exactly four. Independently, realign $P'$ and $Q'$ using the index pairs of the two-dimensional factor as rows. In lexicographic order the columns $00,01,02,10$ give a minor $-389161722000016$ for each. An independent check uses the joint eigenvectors of $Z\otimes X$ and $X\otimes Z$. In lexicographic order the normalized vector for signs $a,b$ has coordinates $(1,a,b,-ab)/2$. Let $F_{ab}=W_{00}+aW_{01}+bW_{10}-abW_{11}$. The joint probability for referee signs $a,b$ and reported signs $u,v$ is
+\[
+ \frac{\|(DI+uP')F_{ab}(DI+vQ')\|_{\rm HS}^2}
+      {(8\cdot199 D^2)^2}.
+\]
+The factor eight comes from the normalized referee projection and the two local projectors. The independent program \path{proofs/projections.py} computes both minors and all sixteen probabilities using integers and rational numbers. Their sum is one. The four terms with $(u,v)=(a,b)$ sum to the displayed value of $p$.
+\end{proof}
+
+This determines a threshold for a strict advantage. It does not maximize that advantage at fixed rank. For unrestricted flip blocks that are unitaries without Hermiticity, the rank-three lower bound from Theorem~\ref{half} still applies. Dilation of a Hermitian contraction can change its operator Schmidt rank, so the sharp assertion here is for physical reflections.
+
+\section{Fixing one source and one measurement}
+The two optimizations below fix the peripheral coefficient matrices $V_k$ and one of the two unitaries. The central coefficient matrices remain arbitrary. For the unlabelled cases a fixed physical observable is a reflection. A coherent label, when specified, is extra to the displayed dimensions. All programs are over complex Hermitian matrices.
+
+\begin{thm}\label{SDP}
+Fix $h,e,f,V_0,V_1,N$, with $N$ a unitary as in \eqref{norm}. Put
+\[
+ H_k=\begin{pmatrix} I_h\otimes V_k\\ (-1)^k(I_h\otimes V_k)N\end{pmatrix},
+ \qquad G=R\otimes I_e.
+\]
+Optimize over $R\succeq0$ of size $2h$ and trace two, and a square matrix $Z$ of size $2he$. The optimum of $16p$ over the central matrices, all $b$ and Bob's measurement is
+\begin{equation}\label{sdp}
+ \max\Big\{\sum_{k=0}^1\Tr(H_k^*G H_k)+2\Re\Tr(H_0^*Z H_1)\Big\}
+\end{equation}
+with the following respective constraints:
+\begin{alignat*}{2}
+  &\begin{pmatrix}G&Z\\ Z^*&G\end{pmatrix}\succeq0
+       &\quad&\text{if Bob has the coherent label $k$},\\
+  &-G\preceq Z\preceq G
+       &&\text{if he has the prescribed unlabelled source}.
+\end{alignat*}
+Here $N$ can be the ordinary transpose of Charlie's physical reflection, or the transpose of his unitary flip block if $j$ is also recorded. Dimension $b=2h$ suffices.
+\end{thm}
+\begin{proof}
+Write $W=[U_0\ U_1]$, $F=W\otimes I_e$, $R=W^* W$.
+The objective in \eqref{norm} times sixteen is $\|F H_0+M F H_1\|_{\HS}^2$. On expansion put $Z=F^*M F$. The first order constraint is exactly the compression condition for contractions $M$, the second for Hermitian contractions. To see sufficiency, take $W=\sqrt R$, hence $F=\sqrt G$. Both constraints force $Z$ and $Z^*$ to vanish on $\ker G$, by testing the positive forms on null vectors. On the support set $M=G^{-1/2}ZG^{-1/2}$, and extend by zero. The first constraint gives a contraction by the Schur complement, the second a Hermitian contraction. Maximizing the real linear term at fixed $R$ allows replacing this contraction by a unitary or a reflection respectively, as appropriate. Those replacements preserve the optimal objective and recover \eqref{norm}. Compactness follows from the trace bound on $R$ and the compression form.
+\end{proof}
+
+In the labelled case the maximum cross term at fixed $R$ is twice the root fidelity of $H_0^*G H_0$ and $H_1^*G H_1$. We use the convention
+$\mathcal F(S,T)=\|\sqrt S\sqrt T\|_1$ for unnormalised positive matrices, with $\|\cdot\|_1$ the trace norm. Indeed maximizing over $M$ gives twice $\|F H_1 H_0^* F^*\|_1$, and polar decompositions remove the two outer partial isometries on the respective supports.
+
+\paragraph{A separation at fixed input.}
+Take $h=e=1$, $f=2$, $V_0=(1,1)/\sqrt2$, $V_1=\mathrm i V_0$ and $N=\operatorname{diag}(1,-1)$. In both cases Charlie uses the physical reflection $N$ with no $j$ label. Without Bob's label, the peripheral source is a product of $F$ with $C'$ and its qubit has zero $Z_F$ expectation. Charlie's observable acts only on $C'$ and has zero mean. Thus all three signed moments vanish for all central sources and Bob measurements. The optimum is $1/4$. With the label take $U_0=\sqrt2$, $U_1=0$ and $M=-\mathrm i$ in scalar Bob dimensions. The value is $1/2$, optimal by Theorem~\ref{half}. Treating label introduction as harmless for each fixed input would give a wrong answer.
+
+\subsection*{A dual test when Bob is fixed}
+Now fix $b,e,f,V_0,V_1,M$ and allow the $j$ label at Charlie. Write
+\[
+       L_j=I_b\otimes V_0+(-1)^j M(I_b\otimes V_1),\quad
+       S_j=L_j(\rho_j\otimes I_f)L_j^* .
+\]
+Here $\rho_j\succeq0$ are $b$ by $b$ and $\Tr(\rho_0+\rho_1)=2$. For a matrix $H$ on Bob's two registers set
+$K_j(H)=\Tr_{\mathbb C^f} L_j^* H L_j$.
+\begin{prop}
+With arbitrary central matrices and $h$, and optimizing Charlie's flip block,
+\begin{align*}
+  16p_{\max}
+   &=\max_{\rho_0,\rho_1}\{\Tr(S_0+S_1)+2\mathcal F(S_0,S_1)\}\\
+   &=2\inf_{D\succ0}\max\{\|K_0(I+D)\|,\|K_1(I+D^{-1})\|\}.
+\end{align*}
+Here the last norms are operator norms. One may take $h=b$.
+\end{prop}
+\begin{proof}
+Use $Y_j=L_j(U_j\otimes I_f)$ and $\rho_j=U_jU_j^*$. Maximization over $N$ gives the first equality by the same trace norm argument. The choices $U_j=\sqrt{\rho_j}$ realize every pair.
+
+To derive the dual, use a block variable $T\succeq0$ with diagonal blocks $S_0,S_1$ and maximize $\Tr(J_2 T)$ where $J_2$ is the two by two block matrix with every block the identity. The same compression argument with unequal positive diagonal blocks gives the optimum off-diagonal contribution $2\mathcal F(S_0,S_1)$. Dualizing the two equalities for diagonal blocks and the trace condition gives the objective $2t$ with
+\[
+ \begin{pmatrix}D_0&-I\\-I&D_1\end{pmatrix}\succeq0,\qquad
+             K_j(I+D_j)\preceq t I_b .
+\]
+Indeed the two diagonal multipliers are $I+D_j$, so the coefficient of $T$ is $J_2-\operatorname{diag}(I+D_0,I+D_1)$, and that of $\rho_j$ is $K_j(I+D_j)-tI_b$. The primal is feasible and bounded. The dual is strictly feasible by taking $D_j=2I$ and $t$ large, hence finite-dimensional semidefinite strong duality applies. The block inequality forces $D_0\succ0$ and $D_1\succeq D_0^{-1}$. Lowering $D_1$ to that inverse preserves feasibility. This gives the claimed infimum.
+\end{proof}
+Consequently $17/32$ is a universal upper bound for the finite independent-source class if and only if, for every $b,e,f,V_0,V_1,M$ as above and every $\epsilon>0$, there is $D\succ0$ with both partial traces bounded by $(17/4+\epsilon)I_b$. We have not established that condition. Neither program yields a bound on the free dimensions in the unrestricted problem.
+
+\paragraph{Verification and scope.}
+The accompanying \path{repro/bell/check.py} evaluates the four branch matrices and the commuting projections independently. It tests the two Gram representations, the controlled bound, the fixed-source separation and the $17/32$ witness. The witness gives a lower bound on the optimum of the unrestricted problem. The assertions here concern independent finite-dimensional sources. A reduction to a tail model requires further hypotheses and can produce a commuting representation without proving a finite-dimensional realization.
+
+\begin{thebibliography}{9}
+\bibitem{cy} S. M. Cohen and L. Yu. \href{https://arxiv.org/pdf/1211.5201\#page=5}{All unitaries having operator Schmidt rank 2 are controlled unitaries}, Theorem 6, Phys. Rev. A 87, 022329 (2013).
+\bibitem{chen} L. Chen and L. Yu. \href{https://arxiv.org/pdf/1407.5464v2\#page=11}{On the Schmidt-rank-three bipartite and multipartite unitary operator}, Theorem 11, Annals of Physics 351 (2014).
+\bibitem{two} Yang-Guang Yang. \emph{Two complementary sources give a joint guessing probability of $17/32$ for Clifford encryption}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/complementary-labels/main.pdf}{CRY-01-Q01}.
+\bibitem{bb} P. Botteron et al., \href{https://doi.org/10.22331/q-2026-07-08-2157}{Towards Unconditional Uncloneable Encryption}, Quantum 10, 2157 (2026).
+\bibitem{bdf} P. Botteron, S. Designolle and O. Fawzi. \href{https://arxiv.org/abs/2607.28602v2}{Pauli Encodings \& Unclonable Encryption}, Section 5.4.
+\end{thebibliography}
+\end{document}

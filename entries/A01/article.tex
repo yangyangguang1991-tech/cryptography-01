@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Worst-case inner-product extraction with biased seeds in four regimes},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{A01-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-A01}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.055}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Worst-case inner-product extraction\\ with biased seeds in four regimes}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+Let $X\in\mathbb F_2^n$ have $H_{\min}(X)\ge2$, where $n\ge3$ and $t=2^{n-3}$. Assume $S\in\mathbb F_2^n\setminus\{0\}$ is independent of $X$ and $\max_s\Pr[S=s]\le c$ with $1/(8t-1)\le c\le1$. Twice the largest total variation distance of $(S,S\cdot X)$ from $(S,U_1)$ is successively $(3t-1)c$, $(1+(t-1)c)/2$, $(2t-1)c$ and $1$. The transitions occur at the reciprocals of $5t-1$, $3t-1$ and $2t-1$, in that order. For $t=1$ the last transition is at the endpoint $c=1$.
+\end{abstract}
+
+\section{Proof}
+Hold the seed law fixed. The objective is a positive weighted sum of absolute Walsh coefficients. By convexity a maximum over the capped simplex occurs at a vertex, necessarily uniform on four distinct points. Translate one to zero. A plane has $2t-1$ nonzero characters of absolute bias one and no other nonzero bias. For an affinely independent quadruple the three independent differences give eight sign patterns with multiplicity $t$. Excluding the zero seed leaves $t-1$ unit biases and $4t$ half biases. Fill the largest biases up to the cap, then the next ones, and put unused mass on zero biases. More explicitly, write $a_+=\max(a,0)$. Twice the distance for the best seed on a plane is $P=\min(1,(2t-1)c)$. On the independent quadruple it is $J=\min(1,(t-1)c)+\min(4tc,(1-(t-1)c)_+)/2$. These choices are feasible because the full seed capacity is at least one. Moving mass from any smaller bias to any unsaturated larger bias proves their optimality. For $c\le1/(5t-1)$ the second choice gives $(3t-1)c$ and dominates. Thereafter, until the unit biases fill the budget, $J=(1+(t-1)c)/2$. It crosses the unsaturated plane value at $(3t-1)c=1$. The plane reaches one at $(2t-1)c=1$, before the independent unit biases can fill the budget. For $t=1$ those biases are absent and the same comparison holds. The two types exist in every stated dimension, so each branch is attained.
+
+\ifnum\value{page}=1\relax\newpage\fi
+\section{Scope and limitations}
+Independence is imposed throughout the optimization. A pointwise bound on the largest posterior atom implies the same bound on average guessing probability. The reverse need not hold. A distance bound proved under the pointwise hypothesis need not extend to the average constraint alone. The finite check enumerates all quadruples for three and four bits.
+
+\section{Relation to prior work}
+We use the quantum hashing benchmark of Tomamichel et al. Hayashi and Tsurumaru study nonuniform seeds. Doerner and Roy treat biased seeds for oblivious bit-fixing sources. Here the source varies over all laws with the prescribed min-entropy, and the independent seed varies under an atom cap~\cite{prior1,prior2,prior3}.
+
+\paragraph{Related result.} The quantum bound in~\cite{cry1} uses a different entropy budget. The four-point optimization is proved above.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Exact Worst-Case Security of One-Bit Inner-Product Extraction with an Independent Biased Public Seed at One Bit of Conditional Min-Entropy Deficit}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/A01/papers/extraction/main.pdf}{CRY-01-A01}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Marco Tomamichel, Christian Schaffner, Adam Smith, Renato Renner. \emph{Leftover Hashing Against Quantum Side Information}. \href{https://arxiv.org/abs/1002.2436v1}{arXiv:1002.2436v1 (2010)}.
+\bibitem{prior2} Jack Doerner, Lawrence Roy. \emph{Tighter Bounds for the Oblivious Bit-Fixing Inner Product Extractor on Biased Seeds}. \href{https://doi.org/10.4230/LIPIcs.ITC.2026.1}{ITC 2026, LIPIcs 385, 1:1--1:23}.
+\bibitem{prior3} Masahito Hayashi, Toyohiro Tsurumaru. \emph{More Efficient Privacy Amplification With Less Random Seeds via Dual Universal Hash Function}. \href{https://doi.org/10.1109/TIT.2016.2526018}{IEEE Transactions on Information Theory 62 (2016), 2213--2232}.
+\end{thebibliography}
+\end{document}

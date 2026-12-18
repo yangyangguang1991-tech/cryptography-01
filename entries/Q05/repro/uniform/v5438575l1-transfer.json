@@ -1,0 +1,16 @@
+{
+  "verified": true,
+  "additional_uniform_bounds": [],
+  "power_basis_identities": 81,
+  "target": "271928679/500000000",
+  "ordinary_box_margin": "1318818640293553/250000000000000000000000",
+  "pair_probability_margin": "6696337609343132726220709/62500000000000000000000000000000",
+  "target_finite_from": 589566718,
+  "tightened_target": "543857349/1000000000",
+  "tightened_pair_margin": "1167907100766824790085279/125000000000000000000000000000000",
+  "tightened_finite_from": 2920995190,
+  "maximum_collision_degree": 8,
+  "vector_dimension": 3099,
+  "bernstein_coefficients": 9,
+  "grid_denominator": 1000000000
+}

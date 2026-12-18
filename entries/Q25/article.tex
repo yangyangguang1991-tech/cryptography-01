@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={A partial-transpose criterion for assisted Bell guessing},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{Q25-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-Q25}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{A partial-transpose criterion\\ for assisted Bell guessing}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+Let the source be separable across $RA:FB$, where the $d$-dimensional systems $R,F$ are measured in a maximally entangled basis. For every helper outcome $g$ assume that the partial transpose of the joint effect $E_g$ on $AB$ with respect to $A$ is nonnegative on all vectors of Schmidt rank at most two. The average guessing probability is then at most $1/d$.
+\end{abstract}
+
+\section{Argument}
+Decompose the split source into product terms. Move the transpose through the Bell contraction on each summand. The remaining interference inequalities are tested only on the specified rank-two vectors. Positivity there bounds the interference by the diagonal mass. Average over the product decomposition. The attached argument gives the negative witness and the separate heralded construction.
+
+\section{Scope and limitations}
+The example has trigger probability $19/1764$ and joint probability of success and trigger $10/1764$. Their ratio $10/19$ describes only the selected runs. An unconditional comparison also requires the decision on failure.
+
+\section{Relation to prior work}
+We study a Bell-sign task related to the game of Botteron et al. The partial-transpose hypothesis applies to the indicated effect and source decomposition. We distinguish the Peres criterion on states from a condition on an effect~\cite{prior1,prior2}.
+
+\paragraph{Supporting manuscript.} See~\cite{cry1} for details and the scope of the argument.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Partial transpose and Schmidt-rank-two tests for Bell guessing}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q25/papers/partial-transpose/main.pdf}{CRY-01-Q25}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. \emph{Towards Unconditional Uncloneable Encryption}. \href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}. \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=12}{p. 12}.
+\bibitem{prior2} Asher Peres. \emph{Separability Criterion for Density Matrices}. \href{https://arxiv.org/abs/quant-ph/9604005}{Physical Review Letters 77 (1996), 1413--1415}.
+\end{thebibliography}
+\end{document}

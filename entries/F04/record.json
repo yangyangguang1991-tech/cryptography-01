@@ -1,0 +1,89 @@
+{
+  "id": "F04",
+  "title": "Communication near optimal honest-verifier privacy",
+  "topic": "Distribution testing, zero knowledge and communication",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "privacy-cost",
+    "feasibility",
+    "polynomial-table",
+    "variational-formula",
+    "simulation-exponents",
+    "commuting-soundness",
+    "optimum-error",
+    "quantum-soundness",
+    "interaction",
+    "zero-distance",
+    "finite-transcripts",
+    "random-tapes",
+    "short-transcripts",
+    "two-addresses"
+  ],
+  "check_suites": [
+    "sample-cost",
+    "manuscript-tests"
+  ],
+  "commands": [
+    {
+      "suite": "sample-cost",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/sample-cost/check.py.txt"
+    },
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "polynomial-table.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/polynomial-table.cjs.txt"
+    },
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "simulation-exponents.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/simulation-exponents.cjs.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. Verification of Statistical Properties: Redefining the Possible. arXiv:2611.26951v1 (2026)",
+      "url": "https://arxiv.org/abs/2611.26951v1"
+    },
+    {
+      "title": "Tal Herman. The Communication Complexity of Verifying Distribution Properties. ECCC TR26-321 (2026)",
+      "url": "https://eccc.weizmann.ac.il/report/2026/321/"
+    },
+    {
+      "title": "arXiv 2611.26951v1, page 22",
+      "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+    }
+  ],
+  "scope": "The converse uses fixed local algorithms at each alphabet size. For classical strategies selected separately for each far pair, it requires a simulator on each side using the local law and a constant number of opposite samples. Both full-tape simulation errors, including shared coins, must vanish. The endpoint $a=0$ requires separate conditions.",
+  "dependencies": [
+    "Node.js"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "supplementary_examples": [
+    "quantum-soundness/check.py",
+    "random-tapes/check.py",
+    "short-transcripts/check.py",
+    "two-addresses/check.py"
+  ],
+  "global_id": "CRY-01-F04",
+  "collection_id": "CRY-01",
+  "statement": "For fixed $0<a<e<1$, $0<s<c<1$ and sufficiently large fixed sample cap $m$, approaching optimum honest simulation error costs $(2n+o(1))\\log_2 k$ worst-case bits as $k$ grows. Here $n=m$ unless the boundary randomization permits the deletion of one trial, as specified below. We require $B_m(s)>c$ and the finite inequalities in the supporting communication proof, including its test for a randomized boundary. They hold for all sufficiently large $m$ in this interior range. The converse allows a single sampling simulator with worst-case budget $o(\\sqrt{k})$. The construction uses at most $n$ simulator draws. Both communication schedules count all transmitted bits and expose no free timing information.",
+  "relation_to_prior_work": "The farness verification task is from Canonne et al. The communication bounds below are conditional on a specified level of honest-verifier privacy. Herman studies communication lower bounds for verifying distribution properties. The two separated provers and the specified transcript model matter here.",
+  "additional_checks": [
+    "S004"
+  ],
+  "additional_check": "S004"
+}

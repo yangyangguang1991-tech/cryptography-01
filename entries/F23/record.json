@@ -1,0 +1,59 @@
+{
+  "id": "F23",
+  "title": "Private simultaneous comparison with perfect transcript privacy",
+  "topic": "Distribution testing, zero knowledge and communication",
+  "category": "Bounds",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "comparison"
+  ],
+  "check_suites": [
+    "comparison"
+  ],
+  "commands": [
+    {
+      "suite": "comparison",
+      "argv": [
+        "compare.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/comparison/compare.py.txt"
+    },
+    {
+      "suite": "comparison",
+      "argv": [
+        "verify_comparison.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/comparison/verify_comparison.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Kazumasa Shinagawa, Reo Eriguchi, Shohei Satake, Koji Nuida. Private Simultaneous Messages Based on Quadratic Residues. arXiv:2209.01859v2 (2022)",
+      "url": "https://arxiv.org/abs/2209.01859v2"
+    },
+    {
+      "title": "Marshall Ball, Vladimir Podolskii, Morgan Prior. Quasipolynomial-size Private Simultaneous Messages, Improved PIR and LDC. arXiv:2612.15483v1 (2026)",
+      "url": "https://arxiv.org/abs/2612.15483v1"
+    },
+    {
+      "title": "Uri Feige, Joe Kilian, Moni Naor. A minimal model for secure computation (extended abstract). STOC 1994, 554–563",
+      "url": "https://doi.org/10.1145/195058.195408"
+    },
+    {
+      "title": "Benny Applebaum, Thomas Holenstein, Manoj Mishra, Ofer Shayevitz. The Communication Complexity of Private Simultaneous Messages, Revisited. ECCC TR18-033, revision 2",
+      "url": "https://eccc.weizmann.ac.il/report/2018/033/"
+    }
+  ],
+  "scope": "Perfect transcript privacy coexists with nonzero decoding error. Ball, Podolskii and Prior, arXiv:2612.15483v1, consider a different multiparty one-bit-input setting. No zero-error optimum is asserted.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-F23",
+  "collection_id": "CRY-01",
+  "statement": "Two senders each hold an $n$-bit integer. With a shared random tape hidden from the referee, one simultaneous message each gives comparison error below $1/8$ and exact transcript simulation from the true comparison bit. Each link and total encoding randomness have order $n$.",
+  "relation_to_prior_work": "Feige, Kilian and Naor introduced private simultaneous messages. Shinagawa et al. give a ternary comparison example. Ball et al. study general constructions. Our integer comparison allows decoding error while requiring exact transcript simulation. Applebaum et al. study communication in the private simultaneous message model."
+}

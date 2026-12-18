@@ -1,0 +1,73 @@
+{
+  "id": "K02",
+  "title": "Zero-mass rows in KTV Theorem 7.2",
+  "topic": "Binarization, intrinsic information and processing channels",
+  "category": "Possible erratum",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "filtering"
+  ],
+  "check_suites": [
+    "transfer"
+  ],
+  "commands": [
+    {
+      "suite": "transfer",
+      "argv": [
+        "check-ktv.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/transfer/check-ktv.py.txt"
+    },
+    {
+      "suite": "transfer",
+      "argv": [
+        "check-full.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/transfer/check-full.cjs.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula. New Properties of Intrinsic Information and Their Relation to Bound Secrecy. arXiv:2308.09031v2 (2023)",
+      "url": "https://arxiv.org/abs/2308.09031v2"
+    },
+    {
+      "title": "Renato Renner, Stefan Wolf. New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction. EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+      "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    },
+    {
+      "title": "Khesin, Tung and Vedula, version 2, page 17",
+      "url": "https://arxiv.org/pdf/2308.09031v2#page=17"
+    },
+    {
+      "title": "Khesin, Tung and Vedula, version 2, page 19",
+      "url": "https://arxiv.org/pdf/2308.09031v2#page=19"
+    },
+    {
+      "title": "Khesin, Tung and Vedula, version 2, page 16",
+      "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+    },
+    {
+      "title": "Khesin, Tung and Vedula, version 2, page 18",
+      "url": "https://arxiv.org/pdf/2308.09031v2#page=18"
+    }
+  ],
+  "scope": "The two parameter conventions give distinct binary rules. Both admit erasure. The filtering theorem supplies the separate universal step. The proposed reading has no confirmed erratum from the original authors.",
+  "dependencies": [
+    "Node.js"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-K02",
+  "collection_id": "CRY-01",
+  "statement": "Possible correction to the proof of Khesin, Tung and Vedula, Theorem 7.2. For $m_{iw}=\\Pr(X=i,W=w)$ and $q_{iw}=\\Pr(X=i,B=0,W=w)$ test $m_{iw}q_{jw}=m_{jw}q_{iw}$. A zero row needs no conditional probability.",
+  "relation_to_prior_work": "Renner and Wolf introduced the four-letter candidate. Theorem 7.2 and the displayed tables are due to Khesin, Tung and Vedula. The possible correction concerns zero-mass rows and the conventions used to define conditional probabilities. It remains a proposed clarification.",
+  "additional_check": "S041",
+  "additional_checks": [
+    "S041"
+  ]
+}

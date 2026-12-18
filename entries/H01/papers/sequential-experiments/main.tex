@@ -1,0 +1,133 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Exact simulation with four stopping rules},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{sequential-experiments-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 139}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\title{Exact simulation with four stopping rules}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We examine exact sequential simulation of target distributions from repeated observations of an unknown finite law. Inversion of a classification experiment gives a construction, and likelihood ratios describe limitations and the role of repeated trials.
+\end{abstract}
+
+\section*{Relation to prior work}
+Blackwell's comparison of experiments is the fixed-experiment benchmark. Nacu and Peres study simulation from repeated coin flips. We specify support, integrability and stopping assumptions for simultaneous simulation of finitely many target laws~\cite{prior1,prior2,prior3}.
+
+\section{Setting and statement}
+The index $i$ ranges over a nonempty finite set. We observe independent draws from $Q_i$ on a finite alphabet and want one sample from $P_i$ on a standard Borel space. Extra independent randomness and arbitrary probability kernels are free. We count input draws only. Identical input laws must have identical targets, so merge identical inputs. Discard letters never observed. Write $A_i=\supp Q_i$, and $i\preceq j$ when $A_i\subseteq A_j$. Ties of support are allowed.
+\begin{thm}
+Each row is necessary and sufficient. The tests apply to every $i\preceq j$.
+\begin{enumerate}[leftmargin=*]
+\item Almost sure stopping requires $P_i\ll P_j$.
+\item Finite mean requires $D(P_i\Vert P_j)<\infty$.
+\item Some exponential moment of the stopping count requires $P_i\ll P_j$ and $\int (dP_i/dP_j)^\epsilon\,dP_i<\infty$ for some common $\epsilon>0$.
+\item A deterministic cap requires $P_i\le L P_j$ for some finite $L\ge1$. Also, for every letter $x$ there must be a nonzero measure $\nu_x$ below all $P_i$ with $x\in A_i$.
+\end{enumerate}
+\end{thm}
+\begin{proof}[Necessity]
+On a stopped word with its private coins the input likelihood ratio is the product of the one-letter ratios. This follows first for fixed count and then by disjoint union. It is at most $b^N$ on paths of length $N$, with $b$ a finite maximum over comparable pairs and possible letters, enlarged to at least two. Mapping to the output preserves absolute continuity and bounded domination. At finite mean, summing conditional expectations over draws actually requested gives stopped divergence $\E_i N\,D(Q_i\Vert Q_j)$, since log ratios on $A_i$ are bounded. Data processing bounds the output divergence. Conditional Jensen applied to the power $1+\epsilon$ under $j$ bounds the output power integral by $\E_i b^{\epsilon N}$. Choose $\epsilon$ small enough for all pairs. For cap $n$, pad to $n$ draws. The output kernel on $x^n$, multiplied by the smallest positive $Q_i(x)^n$, provides the common submeasure.
+\end{proof}
+\section{Inverting a finite classification experiment}
+Assume the cap conditions. For $n\ge1$, classify the observed word by the closest input law in empirical frequency among those whose support equals the observed set. Break ties deterministically. If no candidate exists, output from $\nu_x/\|\nu_x\|$ using the first letter $x$. Write $F_i$ for the subprobability output from this fallback and $M_{ij}$ for the probability of classification as $j$. Then $M_{ij}=0$ unless $j\preceq i$. The probability of missing any positive letter is exponentially small by a union bound. The distinct frequency vectors have positive separation when there is more than one. Coordinatewise Hoeffding bounds thus give $1-M_{ii}\le\delta=C e^{-cn}$ with constants depending only on the inputs. For $b_0=\max_x1/\|\nu_x\|$ we have $F_i\le b_0\delta P_i$.
+
+Use the maximum absolute row sum norm. Since $\|I-M\|\le2\delta$, choose $2\delta<1$ and put
+\[
+ G=M^{-1}(P-F),\qquad M^{-1}=\sum_{r\ge0}(I-M)^r.
+\]
+Products remain supported on comparable pairs by transitivity. The total variation \emph{measure} of $G_i-P_i$ is at most
+\[
+ L\left(\sum_{r\ge1}(2\delta)^r+
+ b_0\delta\sum_{r\ge0}(2\delta)^r\right)P_i.
+\]
+For large $n$ the coefficient is below one. The $G_i$ are positive and have unit mass since $M\mathbf1=\mathbf1-F(\Omega)$ and $M$ is invertible. On classification as $j$ sample $G_j$. The resulting law is $MG+F=P$. With a common atom of mass at least $1/2$ one may take $b_0=2$ and use $O(1+\log L)$ draws, uniformly over the targets.
+
+\section{Unbounded ratios and repeated trials}
+Assume the first test. Let $d$ be the number of indices and use the mean target law as reference. Choose simultaneous versions of the densities $f_i$. Define, with $0/0=0$,
+\[
+ a_j=\sum_{i\preceq j}\min(f_i,f_j),\qquad
+ h_{ij}=\ind_{\{i\preceq j\}}\frac{f_j\min(f_i,f_j)}{a_j}.
+\]
+Then $f_j\le a_j\le d f_j$, $\sum_i h_{ij}=f_j$, and for comparable $i\preceq j$ the density $h_{ij}$ lies between $\min(f_i,f_j)/d$ and $f_i$. On the support of $f_i$ set
+\[
+ L_i=\max_{i\preceq l}\log^+(f_i/f_l).
+\]
+This is finite $P_i$-almost surely. Set it to zero elsewhere. If $j\preceq l$ then $h_{ij}\le d e^{L_i} h_{il}$, by the lower bound for $h_{il}$ whenever $h_{ij}>0$.
+
+Choose $i$ uniformly and a nonnegative integer $k$ with probabilities $p_{ik}=P_i(E_{ik})$, where $E_{ik}=\{k\le L_i<k+1\}$. Ignore zero masses. For actual input $j$ request the target density
+$\ind_{E_{ik}}h_{ij}/(2p_{ik})$ and put the unused mass at a fresh failure atom. This atom has mass at least $1/2$. The cap construction applies with $L=\max(2,de^{k+1})$. The trial costs at most $C'(1+k)$ draws. Summing over $i,k$ gives successful sublaw $P_j/(2d)$, since $h_{ij}\le f_i$ also handles omitted layers. Restart independently on failure. This stops almost surely and yields exactly $P_j$.
+
+Finite divergence implies $\E_i L_i<\infty$, because $\int f_i\log^+(f_l/f_i)\le\int f_l=1$ and the maximum has only finitely many terms. Hence one trial has finite mean and the sum over trials is bounded by the mean times $2d$. Under the power test $\E_i e^{\epsilon L_i}$ is finite by bounding the maximum by a finite sum plus one. Thus the trial cost $B$ has an exponential moment. For small positive $a$, continuity gives $\E_j[e^{aB}\ind_{\rm failure}]<1$. The exponential moment of the total cost is the product of $\E_j[e^{aB}\ind_{\rm success}]$ with the geometric sum having this failure ratio. This proves all remaining sufficiency assertions. \hfill$\square$
+
+For example, two overlapping incomparable supports with disjoint point targets meet all pairwise tests but fail the common-letter condition. This explains why that condition is separate.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}.
+\bibitem{prior2} David Blackwell. \emph{Equivalent Comparisons of Experiments}. \href{https://doi.org/10.1214/aoms/1177729032}{Annals of Mathematical Statistics 24 (1953), 265--272}.
+\bibitem{prior3} Serban Nacu, Yuval Peres. \emph{Fast simulation of new coins from old}. \href{https://arxiv.org/abs/math/0309222}{arXiv:math/0309222 (2003)}.
+\end{thebibliography}
+\end{document}

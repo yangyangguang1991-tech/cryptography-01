@@ -1,0 +1,71 @@
+{
+  "id": "K01",
+  "title": "KTV Conjecture 7.5 for the four-letter source",
+  "topic": "Binarization, intrinsic information and processing channels",
+  "category": "Candidate answer",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "one-letter",
+    "filtering"
+  ],
+  "check_suites": [
+    "transfer",
+    "manuscript-tests"
+  ],
+  "commands": [
+    {
+      "suite": "transfer",
+      "argv": [
+        "check-ktv.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/transfer/check-ktv.py.txt"
+    },
+    {
+      "suite": "transfer",
+      "argv": [
+        "check-full.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/transfer/check-full.cjs.txt"
+    },
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "one-letter.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/one-letter.cjs.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula. New Properties of Intrinsic Information and Their Relation to Bound Secrecy. arXiv:2308.09031v2 (2023)",
+      "url": "https://arxiv.org/abs/2308.09031v2"
+    },
+    {
+      "title": "Renato Renner, Stefan Wolf. New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction. EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+      "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    },
+    {
+      "title": "arXiv 2308.09031v2, page 16",
+      "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+    },
+    {
+      "title": "arXiv 2308.09031v2, page 19",
+      "url": "https://arxiv.org/pdf/2308.09031v2#page=19"
+    }
+  ],
+  "scope": "Candidate answer to Khesin, Tung and Vedula, Conjecture 7.5. The grid contains 625 binary rules at each of four rational parameter pairs. The analytic construction covers the exact boundary and all real parameters in the stated range.",
+  "dependencies": [
+    "Node.js"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-K01",
+  "collection_id": "CRY-01",
+  "statement": "For the four-letter XOR source ($q=2$), for every $x=8a\\ge\\sqrt2$ and every one-letter binary rule $b_j=\\Pr(B=0\\mid Y=j)$, a stochastic channel chosen by Eve can make $X$ and $B$ conditionally independent. Her action on shared labels is either identity or constant, so at least one of the four shared transitions is zero.",
+  "relation_to_prior_work": "Renner and Wolf introduced the four-letter candidate. Khesin, Tung and Vedula formulate Conjecture 7.5. This proposed resolution addresses the one-letter question. Uniformity over all blocklengths in their Conjecture 7.1 requires a further argument."
+}

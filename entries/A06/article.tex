@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Optimal perturbation by one opposite-sign swap of majority},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{A06-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-A06}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Optimal perturbation\\ by one opposite-sign swap of majority}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+Assume independent fair signs and an independent mask with permutation-invariant law, including independent retention with probability $p$. For odd $n$ exchange the labels of one positive and one negative input of majority. Flipping $u,-u$ with $\sum u_i=1$ maximizes the erasure prediction bias over this entire class simultaneously for every retention probability $0\le p\le1$.
+\end{abstract}
+
+\section{Proof}
+Fix a nonempty revealed set. Sum the magnitudes of the signed completion counts. If the two edited inputs fall in different faces the gain is the average of the gains of their two antipodal edits, by symmetry. If they share a face with sum $D$, they leave it unchanged, whereas the antipodal average contributes a nonnegative difference $|D-2|+|D+2|-2|D|$. The empty view is balanced throughout. It suffices to maximize over antipodal edits.
+
+For a positive input $u$ let $D_I(u)$ be the majority sum over the face matching it on $I$. The two affected faces contribute a change $2(|D_I(u)-2|-|D_I(u)|)$ for a nonempty mask $I$. This is nonincreasing in $D_I(u)$, which increases weakly in each specified sign. Decrease positive coordinates until only a unit positive total remains. Symmetry makes every resulting boundary pair equivalent under the random mask. Averaging proves the claim including both endpoints.
+
+\section{Scope and limitations}
+Gopi's boundary construction and the five-dimensional counterexample of Ivanisvili and Xie precede this comparison. It concerns exactly one exchange. It does not optimize arbitrary balanced truth tables. The finite program also compares small dimensions to a larger majority.
+
+\section{Relation to prior work}
+We use the erasure objective studied by Ivanisvili and Xie and by Kamath, Kumar and Manurangsi. The optimization is restricted to exchanging the values at two inputs~\cite{prior1,prior2}.
+
+\paragraph{Supporting manuscript.} See~\cite{cry1} for details and the scope of the argument.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Antipodal pairing on observed faces}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/A06/papers/face-edits/main.pdf}{CRY-01-A06}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Paata Ivanisvili, Xinyuan Xie. \emph{Counterexample to majority optimality in NICD with erasures}. \href{https://arxiv.org/abs/2510.20013v1}{arXiv:2510.20013v1 (2025)}.
+\bibitem{prior2} Pritish Kamath, Ravi Kumar, Pasin Manurangsi. \emph{When Majority Fails: Tight Bounds for Correlation Distillation Conjectures}. \href{https://eccc.weizmann.ac.il/report/2026/063/}{ECCC TR26-063 (2026)}.
+\end{thebibliography}
+\end{document}

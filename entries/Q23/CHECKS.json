@@ -1,0 +1,367 @@
+{
+  "identifier": "CRY-01-Q23",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C124",
+      "argv": [
+        "check.py"
+      ],
+      "suite": "incidence",
+      "extended": false,
+      "output": "repro/receipts/incidence/check.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:54:36Z",
+      "end": "2026-12-18T20:54:49Z",
+      "code": 0,
+      "seconds": 13.187,
+      "program_sha256": "cceb932036c8c954f0082399a23f8d0abb197001daadb2c23b5735946a7cd9eb",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "940b3806d641b1b6548b6c73d720ffc21c3309d37f386d3db6fd720e9b73980e",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/incidence/check.py.txt",
+      "replay_sha256": "8426f0506e1c23fc0c7a0e4a0530970e625bb8d68cc0b9623c588b5b32e4c6b5",
+      "published_log_sha256": "8426f0506e1c23fc0c7a0e4a0530970e625bb8d68cc0b9623c588b5b32e4c6b5"
+    },
+    {
+      "id": "C165",
+      "argv": [
+        "verify-clifford-overlap.py"
+      ],
+      "suite": "memory-audit",
+      "extended": false,
+      "output": "repro/receipts/memory-audit/verify-clifford-overlap.py.txt",
+      "published_reports": {
+        "clifford-overlap-verification.json": "feff1a776db45c0e3d211790308a4e9268d383423eed58bc07b44bd49fef6eb7"
+      },
+      "status": "PASS",
+      "utc": "2026-12-18T20:55:40Z",
+      "end": "2026-12-18T20:55:52Z",
+      "code": 0,
+      "seconds": 12.86,
+      "program_sha256": "13ace247f5c94e00a24caf1a129f6029bcefa029ccb8e24fec8edb1d355b89f4",
+      "generated": [
+        "clifford-overlap-verification.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "f131b6cf7b9cf47ae370807674c09acb5f492a377adc54559607eb8e0ffe2ed2",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/memory-audit/verify-clifford-overlap.py.txt",
+      "replay_sha256": "abca581b979c0db0997a57bdffbd04bc2595bb495050025e5085d19537f984e0",
+      "published_log_sha256": "abca581b979c0db0997a57bdffbd04bc2595bb495050025e5085d19537f984e0"
+    },
+    {
+      "id": "C166",
+      "argv": [
+        "verify-clifford-memory.py"
+      ],
+      "suite": "memory-audit",
+      "extended": false,
+      "output": "repro/receipts/memory-audit/verify-clifford-memory.py.txt",
+      "published_reports": {
+        "clifford-memory-verification.json": "0c44b6ccc0e02d3ef75d0f85a96fe1d06de959f514ba09757dcca159ebf140b2"
+      },
+      "status": "PASS",
+      "utc": "2026-12-18T20:53:42Z",
+      "end": "2026-12-18T20:54:04Z",
+      "code": 0,
+      "seconds": 22.437,
+      "program_sha256": "2db931bf18c4d66939ee8f651dfe54aeeeb51f94c828936e010bf213ad5da373",
+      "generated": [
+        "clifford-memory-verification.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "bcbd69e0a0b30915490027e52c1c81812f18239f7eb8bf431a99f749e77dd12e",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/memory-audit/verify-clifford-memory.py.txt",
+      "replay_sha256": "85c9ed0855534352eba57f99ee08da8ba47efaeca1da3e314d0da2ba7ef5e2b0",
+      "published_log_sha256": "85c9ed0855534352eba57f99ee08da8ba47efaeca1da3e314d0da2ba7ef5e2b0"
+    },
+    {
+      "id": "C172",
+      "argv": [
+        "verify-local-rows.py",
+        "--write",
+        "rows.json"
+      ],
+      "suite": "networks",
+      "extended": false,
+      "output": "repro/receipts/networks/verify-local-rows.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:55:25Z",
+      "end": "2026-12-18T20:55:35Z",
+      "code": 0,
+      "seconds": 10.672,
+      "program_sha256": "c10445b78b541b77e72cc33d303ac10496941fc9adb38915bd2971299152d358",
+      "generated": [
+        "rows.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "d51c898c2d48ce5e86a1f19127978a437dca540606a5e122a4b1e39d65263fe7",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/networks/verify-local-rows.py.txt",
+      "replay_sha256": "161d45e8860ca8212f7985c82f72ff71fb343c072c0a0924bdaa6d8b25b6f641",
+      "published_log_sha256": "161d45e8860ca8212f7985c82f72ff71fb343c072c0a0924bdaa6d8b25b6f641"
+    },
+    {
+      "id": "C173",
+      "argv": [
+        "verify-moments.py",
+        "--write",
+        "moments.json"
+      ],
+      "suite": "networks",
+      "extended": false,
+      "output": "repro/receipts/networks/verify-moments.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:55:52Z",
+      "end": "2026-12-18T20:56:03Z",
+      "code": 0,
+      "seconds": 10.532,
+      "program_sha256": "23cddc8a41fdfe3895f28ba812ccb97f7289adfaf91e0239735b7268f24ecaf1",
+      "generated": [
+        "moments.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "d6ced81e7a87d1976f863372b8640ce57931790906563815541089be6c608693",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/networks/verify-moments.py.txt",
+      "replay_sha256": "c4a319f4185d6dc01e2e5a0536e7f40d8a2be9776edc7f66d15f78a000eae74c",
+      "published_log_sha256": "c4a319f4185d6dc01e2e5a0536e7f40d8a2be9776edc7f66d15f78a000eae74c"
+    },
+    {
+      "id": "C174",
+      "argv": [
+        "verify-tree-parity.py",
+        "--write",
+        "tree.json"
+      ],
+      "suite": "networks",
+      "extended": false,
+      "output": "repro/receipts/networks/verify-tree-parity.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:57:40Z",
+      "end": "2026-12-18T20:57:50Z",
+      "code": 0,
+      "seconds": 10.515,
+      "program_sha256": "21a71dccbc5473b172bbad52f873ef672665f3ef551870c09c3e8258e311f97d",
+      "generated": [
+        "tree.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "1f4214522399317c4b91b0436ff2959ebd0a97287cc462e9e3d09eb8b5306566",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/networks/verify-tree-parity.py.txt",
+      "replay_sha256": "490de65328e85a8d81c2f7dbdaf10df777d69fa6183481cc90fb95d4ecbdf11a",
+      "published_log_sha256": "490de65328e85a8d81c2f7dbdaf10df777d69fa6183481cc90fb95d4ecbdf11a"
+    },
+    {
+      "id": "C175",
+      "argv": [
+        "verify-parity-coupling.py",
+        "--write",
+        "coupling.json"
+      ],
+      "suite": "networks",
+      "extended": false,
+      "output": "repro/receipts/networks/verify-parity-coupling.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:58:58Z",
+      "end": "2026-12-18T20:59:02Z",
+      "code": 0,
+      "seconds": 3.781,
+      "program_sha256": "08f83d8e3f22731c87cfb7d26784d6026245e5c33c03e27e8734e043aecccdff",
+      "generated": [
+        "coupling.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "0302dc67fa9d8b0cfd495ffda711ac353b8c720dcfcea7beb05abbadcf5cd638",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/networks/verify-parity-coupling.py.txt",
+      "replay_sha256": "09691232b7b1326a18d3e5c0f2584f42fb0c14a6089f15f2e63bc2fef0b3ca07",
+      "published_log_sha256": "09691232b7b1326a18d3e5c0f2584f42fb0c14a6089f15f2e63bc2fef0b3ca07"
+    },
+    {
+      "id": "C195",
+      "argv": [
+        "verify-rewiring.py",
+        "--write",
+        "replay.json"
+      ],
+      "suite": "rewire",
+      "extended": false,
+      "output": "repro/receipts/rewire/verify-rewiring.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:29Z",
+      "end": "2026-12-18T20:59:32Z",
+      "code": 0,
+      "seconds": 3.016,
+      "program_sha256": "b2ded9b445e7de34de4d1d85b1da9ddf08498a9c909b6282f0efbd0242bd687c",
+      "generated": [
+        "replay.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "49c0777f8dbb39de164d6cb1d166c4ccc68c34d9409a9005fd979a0ff1145204",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/rewire/verify-rewiring.py.txt",
+      "replay_sha256": "7f8202907fdd65ab37be03acc9c9b143d1a55f0f4b84a943ea603e5c35181747",
+      "published_log_sha256": "7f8202907fdd65ab37be03acc9c9b143d1a55f0f4b84a943ea603e5c35181747"
+    },
+    {
+      "id": "C196",
+      "argv": [
+        "nov19-sector-average-check.py"
+      ],
+      "suite": "sector-transfer",
+      "extended": false,
+      "output": "repro/receipts/sector-transfer/nov19-sector-average-check.py.txt",
+      "published_reports": {
+        "nov19-sector-average-check.json": "ac0d72b3179a325438e667cb22d71f219cc4870d9d596a305e273ab178f618bf"
+      },
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:51Z",
+      "end": "2026-12-18T20:59:54Z",
+      "code": 0,
+      "seconds": 2.109,
+      "program_sha256": "1034c3c3e9bf6fc00266a7830291beda21f41493793071e76b321af6476aac4f",
+      "generated": [
+        "nov19-sector-average-check.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "0fb523e8c66904eb8eca4f5f3dd65c4deef0d3663e485487368390c5a86e3d9b",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/sector-transfer/nov19-sector-average-check.py.txt",
+      "replay_sha256": "3722488498639659bdc93cb0ae2f6e8c51e7ef5b8dfea7f35288d7c449f40496",
+      "published_log_sha256": "3722488498639659bdc93cb0ae2f6e8c51e7ef5b8dfea7f35288d7c449f40496"
+    },
+    {
+      "id": "D031",
+      "argv": [
+        "nov19-center-independent-large.py"
+      ],
+      "suite": "sector-transfer",
+      "extended": true,
+      "output": "repro/receipts/sector-transfer/nov19-center-independent-large.py.txt",
+      "published_reports": {
+        "nov19-center-independent-large-K65536.json": "c71ed91ef1d5b77c1b40cdff221f47532bb71c6fd80b67df8c87185b9a804cee"
+      },
+      "status": "PASS",
+      "utc": "2026-12-18T20:55:26Z",
+      "end": "2026-12-18T20:55:39Z",
+      "code": 0,
+      "seconds": 12.375,
+      "program_sha256": "6d1dc609573e76b49c016e58419e10f23209d586656351ea476166e64afcda35",
+      "generated": [
+        "nov19-center-independent-large-K65536.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "61e41a4dff108b9b9ec4501b5186ed3c42ed704a53b328bdc120a33d0fa491af",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/sector-transfer/nov19-center-independent-large.py.txt",
+      "replay_sha256": "cca27ca9c6b12f4a2d8bcb3c393ecc01d8c859a1a37d12e6bcc56a4f70f7ab6a",
+      "published_log_sha256": "cca27ca9c6b12f4a2d8bcb3c393ecc01d8c859a1a37d12e6bcc56a4f70f7ab6a"
+    },
+    {
+      "id": "D032",
+      "argv": [
+        "nov19-center-independent-extended.py"
+      ],
+      "suite": "sector-transfer",
+      "extended": true,
+      "output": "repro/receipts/sector-transfer/nov19-center-independent-extended.py.txt",
+      "published_reports": {
+        "nov19-center-independent-extended.json": "144f2d572cc424d11b27ff49e32d90843ee02aebb94934190169a5300e32cdb8"
+      },
+      "status": "PASS",
+      "utc": "2026-12-18T20:54:02Z",
+      "end": "2026-12-18T20:54:21Z",
+      "code": 0,
+      "seconds": 18.968,
+      "program_sha256": "6eecec006a33ad5056074ebc63471edd3a44ea7f72a18f1294869414b4f3ddee",
+      "generated": [
+        "nov19-center-independent-extended.json",
+        "nov19-center-independent-large-K65536.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "011df1596ca61225a20119abeb7e1f6be441236e0e6adfdf9639bd838d7d1dc0",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/sector-transfer/nov19-center-independent-extended.py.txt",
+      "replay_sha256": "3f3d491fa8e211b36e56f73325841195870a4d2c9fb01f3de492fd8e198700a1",
+      "published_log_sha256": "3f3d491fa8e211b36e56f73325841195870a4d2c9fb01f3de492fd8e198700a1"
+    },
+    {
+      "id": "D033",
+      "argv": [
+        "verify-moe-degree4-sos.py"
+      ],
+      "suite": "single-sos",
+      "extended": true,
+      "output": "repro/receipts/single-sos/verify-moe-degree4-sos.py.txt",
+      "published_reports": {
+        "moe41-degree4-sos-verification.json": "be29fd0a671eddbbaace8fef7b6455e7b7d00a4908e16506bfbb396fc67c76a4"
+      },
+      "status": "PASS",
+      "utc": "2026-12-18T19:35:27Z",
+      "end": "2026-12-18T20:05:00Z",
+      "code": 0,
+      "seconds": 1772.219,
+      "program_sha256": "d55b7b4900c73dc2589f9e6e3bb8bc68c7f3fba17cbbb1e64ac6e75f032496e8",
+      "generated": [
+        "moe41-degree4-sos-verification.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "1c0bcd62327c3c563f77f7213cfd1a727fafdee72ac885c9dd51b925f512ba80",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/single-sos/verify-moe-degree4-sos.py.txt",
+      "replay_sha256": "4920f954d0d86e646ec989e6a43d197c42c0db31253e3d2449db1109834b59ad",
+      "published_log_sha256": "4920f954d0d86e646ec989e6a43d197c42c0db31253e3d2449db1109834b59ad"
+    }
+  ],
+  "supplementary": [
+    {
+      "id": "Q23",
+      "check_id": "S013",
+      "command": "proofs/support/check.py",
+      "source": "aede041feb9b0efd3eab9f7fc80bad0b972db8079cc61768b2f07422429297a3",
+      "passed": true,
+      "code": 0,
+      "start": "2026-12-18T20:12:39Z",
+      "end": "2026-12-18T20:13:56Z",
+      "output": "repro/receipts/Q23-check.txt",
+      "log_sha256": "f1d72ac5be8a650442553aef6064e52a4e60e082377fd0f01b84a7daae232a31",
+      "replay_output": "repro/receipts/Q23-check.txt",
+      "replay_sha256": "f1d72ac5be8a650442553aef6064e52a4e60e082377fd0f01b84a7daae232a31"
+    },
+    {
+      "id": "Q23",
+      "check_id": "S020",
+      "command": "proofs/endpoint.py",
+      "source": "966fdbea0c49d1346fec37159596ea3184eaa4f60c3d5f027aab3f51102a26a1",
+      "passed": true,
+      "code": 0,
+      "start": "2026-12-18T19:57:56Z",
+      "end": "2026-12-18T19:58:19Z",
+      "output": "repro/receipts/S020-recalculation.txt",
+      "log_sha256": "db79ab009d2ec466813a0c9cf6a57ef3f15f511f254ba32bcdc3ebaea3c8e74d",
+      "replay_output": "repro/receipts/S020-recalculation.txt",
+      "replay_sha256": "db79ab009d2ec466813a0c9cf6a57ef3f15f511f254ba32bcdc3ebaea3c8e74d",
+      "checks": "Exact Schur complement and both endpoint signs"
+    }
+  ]
+}

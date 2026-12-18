@@ -1,0 +1,210 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Sparse matrices between Boolean layers and the spectral profile of Johnson graphs},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{boolean-layers-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 010}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\I}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\title{Sparse matrices between Boolean layers and the spectral profile of Johnson graphs}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+Consider a matrix from one level of the Boolean cube to another. Its entries record whether the column set becomes the row set after a fixed number of deletions and insertions. Allow arbitrary restrictions on the row and column families. At a fixed layer density and fixed exponential rates for the two family sizes, we determine the leading singular value achievable under these restrictions. Only the smaller rate and the entropy of the full layer enter the answer. A path of normalized raising and lowering steps transfers the sharp cube entropy bound to a single incidence operator. A two-block construction attains the bound at every density. We give a finite quantitative estimate and an application to the joint guessing problem in a \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/direct-encoding/main.pdf}{companion note}.
+\end{abstract}
+
+\section{The profile}
+Write $\mathcal L_m=\{x\subseteq [n]:|x|=m\}$ and let $H(x)$ denote the binary entropy in bits, with the usual continuous endpoint values. For $0\le r\le1$ write
+\[
+ x(r)=H^{-1}(r)\in[0,1/2],\qquad c(r)=\sqrt{x(r)(1-x(r))}.
+\]
+For fixed nonnegative integers $a,b$ with $a+b>0$, define $W_{a,b}$ from layer $m$ to layer $m-a+b$ by
+\[
+ W_{a,b}(y,x)=\I\{|x\setminus y|=a,\ |y\setminus x|=b\}.
+\]
+Norms use counting measure. For budgets $s,t\ge1$ let $M_n$ be the maximum spectral norm of a submatrix with at most $s$ columns and $t$ rows. A nonexistent layer gives value zero.
+
+\begin{theorem}\label{profile}
+If $m/n\to\tau\in[0,1]$, $\log_2 s/n\to r$ and $\log_2 t/n\to u$, then
+\[
+ \boxed{\displaystyle \lim_{n\to\infty}\frac{M_n}{n^{a+b}}
+ =\frac{c(\min\{r,u,H(\tau)\})^{a+b}}{a!\,b!}.}
+\]
+For $a=b$ the same limit holds when the two families must be identical and their size is at most $\min(s,t)$.
+\end{theorem}
+
+For example, the incidence norm between adjacent layers has leading coefficient $c$. For the graph joining $m$-sets at Johnson distance $j$ the leading coefficient of the maximum induced spectral radius is $c^{2j}/(j!)^2$. At $\tau=1/2$, a small family can use two groups of coordinates with opposite density biases. Concentrating all of its weight on the first few coordinates generally misses this bound.
+
+\newpage
+\section{From the cube to a single step}
+Let $U$ add a single element, with all allowed entries equal to one, $D=U^*$, and $A=U+D$ on the whole cube. We include the cube estimate of Samorodnitsky~\cite{sam,ps} to specify the normalization.
+
+\begin{lemma}\label{cube}
+For a nonempty set $S$ of vertices the spectral radius of the induced cube is at most
+$2n c(n^{-1}\log_2 |S|)$.
+\end{lemma}
+\begin{proof}
+Use a nonnegative unit vector $f$ supported on $S$ and the random string of law $f^2$. The contribution of bit $i$ to $\ip{f,Af}$ is $\E\,2\sqrt{q_i(1-q_i)}$, where $q_i$ is the conditional chance of a one given all other bits. The function $c$ is increasing and concave. Indeed with $z=1-2x$ its derivative with respect to entropy is a positive constant times
+$z/(\sqrt{1-z^2}\operatorname{arctanh} z)$, increasing in $z$ since $\operatorname{arctanh}z\ge z$. By conditioning and the entropy chain rule,
+$\sum_i \E H(q_i)\le H(f^2)\le\log_2|S|$, where $H(f^2)$ is Shannon entropy. Jensen's inequality gives the claim.
+\end{proof}
+
+\begin{lemma}[A path through neighboring layers]\label{path}
+Let $f$ be any unit vector on a single layer with support size at most $s$. For an integer $0\le d<n$ put
+\[
+ V_j=\sum_{i=0}^{\min(j,n)}\binom ni,\qquad
+ r_d=\min\left\{1,\frac{\log_2(sV_{d+1})}{n}\right\}.
+\]
+For both $R=U$ and $R=D$,
+\[
+ \boxed{\displaystyle
+ \frac{\|Rf\|^2}{n^2}\le \frac dn+
+       \frac{c(r_d)^2}{\cos^2(\pi/(2d+3))}.}
+\]
+\end{lemma}
+\begin{proof}
+Take $R=U$. Replacing $f$ by its modulus only increases the norm. Write $v_0=f$, $a_0=\|Uf\|$ and assume $a_0^2>dn$, since otherwise the claim follows. On layer $l$,
+\[
+  DU-UD=(n-2l)I.
+\]
+Both products have identical off-diagonal entries, and their diagonals are $n-l$ and $l$.
+
+Set $v_1=Uv_0/a_0$. Extend the sequence up to $v_{d+1}$ by normalized applications of $U$ and down to $v_{-d}$ by normalized applications of $D$. Adjacent edge weights $a_j=\ip{v_{j+1},Uv_j}$ satisfy
+\[
+                a_j^2\ge a_0^2-|j|n\qquad(-d\le j\le d).
+\]
+Indeed on the upper side $\|Dv_j\|\ge a_{j-1}$, so $\|Uv_j\|^2\ge a_{j-1}^2-n$. On the lower side $\|Uv_j\|\ge a_j$ implies $\|Dv_j\|^2\ge a_j^2-n$. This induction ensures every step exists, even near an end of the cube.
+
+The vectors are orthonormal by level and supported in the radius $d+1$ neighborhood of $\supp f$. In their span the adjacency matrix compresses to a path on $2d+2$ vertices. Its largest eigenvalue is at least
+$2\sqrt{a_0^2-dn}\cos(\pi/(2d+3))$, by testing the positive sine eigenvector of the unit-weight path. The neighborhood has at most $sV_{d+1}$ vertices. Apply Lemma~\ref{cube} and square. Complementing all bits covers $D$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{profile}}
+\paragraph{Upper bound.}
+For one step, take $d=\lfloor n^{1/3}\rfloor$ in Lemma~\ref{path}. Enlarging a support by a fixed number of steps has subexponential cost. Thus for a sequence of vectors with supports of size at most $2^{Rn+o(n)}$ both operators have norm on those vectors at most $n(c(R)+o(1))$ times the vector norm, uniformly. The full layer size also bounds the initial support by $2^{H(\tau)n+o(n)}$. The identical statements apply to the transpose problem, so we may start from the smaller allowed side.
+
+For a direct extension to many steps the entrywise comparison is
+\[
+                     a!b!\,W_{a,b}\le U^bD^a .
+\]
+Every legal pair has all orders of the specified deletions and insertions. Apply the comparison to nonnegative input vectors and iterate the one-step estimate. The operator on the right has at most $a+b$ steps, each on the required layer. The transpose interchanges $a,b$. This gives the asserted upper bound, including a zero leading coefficient at either endpoint.
+
+\paragraph{Lower bound.}
+Assume $\theta=\min(r,u,H(\tau))>0$. Choose $z\in(0,1/2)$ with $H(z)<\theta$. Then $z<\tau<1-z$. Choose $0<\lambda<1$ so that
+\[
+                   \tau=\lambda z+(1-\lambda)(1-z).
+\]
+Split coordinates into two blocks of lengths $n_1=\lfloor\lambda n\rfloor$ and $n_2=n-n_1$. In a layer $l$ let $e_{l,j}$ be the normalized indicator of the sets with exactly $j$ elements in the first block. For both the source and target layers take the union of classes with indices
+\[
+  j\in I_n=\big\{\lfloor zn_1\rfloor+i:\ |i|\le\lfloor\sqrt n\rfloor\big\}.
+\]
+For large $n$ these classes exist. Their densities in the two blocks approach $z$ and $1-z$ uniformly, since $m/n\to\tau$. The union has size $2^{H(z)n+o(n)}$ and fits both budgets. Use the unit vector $|I_n|^{-1/2}\sum_{j\in I_n}e_{l,j}$ on each side.
+
+Suppose $a_1$ deletions and $b_1$ insertions are in block one, with $a_2=a-a_1$ and $b_2=b-b_1$. A source class with counts $j_1=j$, $j_2=m-j$ goes to the class with counts $j'_i=j_i-a_i+b_i$. The restricted matrix for this choice is biregular. Its coefficient between the normalized indicators is the geometric mean of the forward and backward degrees, namely
+\[
+ \prod_{i=1}^2\left[
+ \binom{j_i}{a_i}\binom{n_i-j_i}{b_i}
+ \binom{j'_i}{b_i}\binom{n_i-j'_i}{a_i}\right]^{1/2}
+ =(1+o(1))\prod_{i=1}^2\frac{(n_i\sqrt{z(1-z)})^{a_i+b_i}}{a_i!b_i!}.
+\]
+For each choice only a bounded number of boundary classes have a target outside $I_n$. Sum over $a_1,b_1$ and use the binomial theorem twice. The resulting bilinear form divided by $n^{a+b}$ tends to
+$[z(1-z)]^{(a+b)/2}/(a!b!)$. If $a=b$ the test vectors and supports coincide. Let $z$ increase to $x(\theta)$ to finish the proof. \hfill$\square$
+
+\newpage
+\section{Quantitative form and boundaries}
+For neighboring layers one can use $d=\lfloor(n/\log_2(2n))^{1/3}\rfloor$ in Lemma~\ref{path}. The function $g=c^2$ has derivative
+$(1-2x)/\log_2((1-x)/x)$ in the interior, at most $(\log_e 2)/2$ by $\operatorname{arctanh} z\ge z$. Since $\log_2 V_{d+1}\le(d+1)\log_2(n+1)$, for $n\ge2$ we obtain
+\[
+ \frac{M_n^2}{n^2}\le
+  g\left(\frac{\log_2 s_0}{n}\right)
+       + O\left(\left(\frac{\log(2n)}{n}\right)^{2/3}\right),
+ \qquad
+ s_0=\min\left(s,t,\binom{n}{m},\binom{n}{m+1}\right)
+\]
+for $a=0,b=1$ and $0\le m<n$. The estimate is one-sided. When a budget is subexponential the vanishing limit in Theorem~\ref{profile} gives no sharp smaller scale. Growing $a,b$ would require new uniform estimates.
+
+\paragraph{A check away from the full slice.}
+At density $1/2$ and budget exponent $H(1/8)$ on both sides, the two blocks can have equal lengths. At block densities $1/8$ and $7/8$ the coefficient for $W_{0,1}$ is $\sqrt7/8$ and for Johnson adjacency it is $7/64$. The full layer gives respectively $1/2$ and $1/4$. The table evaluates the exact normalized bilinear forms of the two-block vectors with a half-window of $\lfloor\sqrt n\rfloor$ and central first-block count $n/16$. These examples have rate $H(1/8)+o(1)$. For a strict budget use the limiting argument in the proof.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & $n=4096$ & $n=65536$ & $n=1048576$\\
+\midrule
+Incidence & 0.328527 & 0.330341 & 0.330635\\
+Johnson adjacency & 0.108745 & 0.109256 & 0.109348\\
+\bottomrule
+\end{tabular}
+\end{center}
+The script \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q31/repro/boolean/check.py}{\texttt{repro/boolean/check.py} in CRY-01-Q31} (C208), supplied as \texttt{proofs/layers.py} in the other entries containing this paper, also enumerates 6,186 small one-sided restrictions, checking the finite inequality for each, and verifies the commutator and Johnson identities through $n=10$. These finite checks do not establish the asymptotic limit.
+
+\paragraph{Relation to previous work.}
+The whole-cube inequality in Lemma~\ref{cube} is the known fractional edge-isoperimetric bound. The transfer in Lemma~\ref{path} retains the factor of two between an upward step and two-sided adjacency. Applying the cube bound just to the union of two consecutive layers loses that factor. We found the coding-theory discussion in~\cite{whole} relevant to the choice of comparison. Theorem~\ref{profile} concerns restricted fixed-distance operators between two prescribed layers. We derive no improvement to a coding rate bound here. Our search for prior results on this specific profile is incomplete.
+
+\begin{thebibliography}{9}
+\bibitem{sam} A. Samorodnitsky.
+\emph{A modified logarithmic Sobolev inequality for the Hamming cube and some applications}.
+\href{https://arxiv.org/abs/0807.1679}{arXiv:0807.1679}, especially the fractional edge inequality (10).
+\bibitem{ps} Y. Polyanskiy and A. Samorodnitsky.
+\emph{Improved log-Sobolev inequalities, hypercontractivity and uncertainty principle on the hypercube}.
+\href{https://arxiv.org/abs/1606.07491}{arXiv:1606.07491}.
+\bibitem{whole} A. Samorodnitsky.
+\emph{On the OpenAI whole-cube bound}.
+\href{https://arxiv.org/abs/2609.26050}{arXiv:2609.26050}, discussion following Theorem 1.1.
+\end{thebibliography}
+\end{document}

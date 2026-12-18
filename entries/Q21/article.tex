@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Odd-polynomial duality with one receiver fixed},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{Q21-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-Q21}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Odd-polynomial duality with one receiver fixed}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+Fix the referee observables and Bob's reflections in a monogamy-of-entanglement game. With no prescribed referee marginal, the odd-polynomial dual equals twice the optimal joint success probability over shared states and Charlie's finite-dimensional binary measurements. Compressing each generator before forming products can change the optimum.
+\end{abstract}
+
+\section{Mathematical setting}
+The referee measures one of the pairwise anticommuting Hermitian involutions $\Gamma_i$ with probability $p_i>0$, where $\sum_i p_i=1$. Bob and Charlie learn the index and must both predict the sign without communicating. Bob's space and reflections $B_i$ are fixed. The shared state on the three spaces is unrestricted. Write $\omega(B)$ for the resulting optimum.
+
+\section{Argument}
+For each density on the referee and Bob, a single purification lets Charlie optimize all responses by spectral signs. Maximizing over that density gives $\omega(B)$. Odd polynomials encode the required signed part. For a projection $P$ the difference $PABP-PAPBP=PA(I-P)BP$ need not vanish. Hence a procedure using only separately compressed generators can lose terms needed by the dual. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q21/papers/odd-dual/main.pdf}{The dual formulation} treats the exceptional points and the balanced general-position recovery.
+
+\section{Scope and limitations}
+The order of fixing, optimizing and compressing is part of the statement. The recovery on a nondegenerate locus does not imply continuity at every degenerate representation. Take equiprobable tests $X,Z$ on a qubit and $B_1=B_2=I$. Charlie can always report $+1$, since Bob wins only on that sign. With referee marginal $I/2$ the value is $1/2$. With a free marginal the top eigenvector of $X+Z$ gives $(1+1/\sqrt2)/2$, the largest eigenvalue of $I/2+(X+Z)/4$. A flag changing Bob's responses would change the fixed menu.
+
+\section{Relation to prior work}
+The measurements come from the operator problem of Botteron et al.~\cite{prior1}. We fix Bob's responses while allowing the referee marginal to vary.
+
+\paragraph{Supporting manuscript.} See~\cite{cry1} for details and the scope of the argument.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{An exact odd-polynomial dual for anticommuting monogamy-of-entanglement games}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q21/papers/odd-dual/main.pdf}{CRY-01-Q21}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. \emph{Towards Unconditional Uncloneable Encryption}. \href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}. \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=12}{p. 12}.
+\end{thebibliography}
+\end{document}

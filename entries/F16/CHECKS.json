@@ -1,0 +1,54 @@
+{
+  "identifier": "CRY-01-F16",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C042",
+      "argv": [
+        "check.py"
+      ],
+      "suite": "masked",
+      "extended": false,
+      "output": "repro/receipts/masked/check.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:55:08Z",
+      "end": "2026-12-18T20:55:23Z",
+      "code": 0,
+      "seconds": 14.813,
+      "program_sha256": "7d6a58d7f86f986e173d043f69ea7b804b46a25eae0f49e3f0ff31f3347fe0c3",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "0ab62b234952b67ee9ecc393caaedde8d254115ae9ff9659ca57844a0e6cc7b7",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/masked/check.py.txt",
+      "replay_sha256": "4c77a440bd309a11d9e3b59ef01c80b9d23da3e8e0af6db05a97a7c7cffcfafb",
+      "published_log_sha256": "4c77a440bd309a11d9e3b59ef01c80b9d23da3e8e0af6db05a97a7c7cffcfafb"
+    }
+  ],
+  "supplementary": [
+    {
+      "id": "F16",
+      "check_id": "S009",
+      "command": "proofs/examples/run.py",
+      "source": "7e0242a28713c0313304ddb8ce7d060708d18e6f5aa93aed5588ac32e4239728",
+      "passed": true,
+      "code": 0,
+      "start": "2026-12-18T20:21:47Z",
+      "end": "2026-12-18T20:23:11Z",
+      "output": "repro/receipts/F16-run.txt",
+      "log_sha256": "c5c2d148bdbb1a59cb59d3c63a4ca3be5083a6798903fd02d61b54a0dc83a71a",
+      "replay_output": "repro/receipts/F16-run.txt",
+      "replay_sha256": "c5c2d148bdbb1a59cb59d3c63a4ca3be5083a6798903fd02d61b54a0dc83a71a"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+basis vectors checked: 32
+variance sum, H on eta, J on xi: 57/64 3/5 5/8
+nonzero G entry = 3 i sqrt(13)/32; separation verified

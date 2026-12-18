@@ -1,0 +1,195 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Exact optimal simulation error at finite sample budgets for positive near thresholds},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{optimum-error-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 102}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{d_{\rm TV}}
+\newtheorem{theorem}{Theorem}
+\title{Exact optimal simulation error at finite sample budgets for positive near thresholds}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+For any fixed positive near threshold, separated-prover farness verification has an exact optimal simulation error for all sufficiently large finite sample budgets. It is the error approached by publicly thinning an optimally split binomial test in the masked threshold construction. The lower bound uses a heterogeneous family of far inputs which retains the exact binomial likelihood ratio against a suitably reweighted near family. A statistic that scores both acceptance and rejection detects incompatible sample origins. The infimum is uniform over domain sizes. The positive near threshold is essential to the marker argument used here.
+\end{abstract}
+
+\section{Model and statement}
+We use the honest-view conventions in the sampling model of Canonne et al.~\cite{cpsty} and the companion \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F06/papers/simulation-exponents/main.pdf}{CRY-01-F06} note on optimal simulation error. The verifier has only independent sample access to two distributions and uses at most $m$ calls in total. Oracle choice may be adaptive. There is no restriction on the number of rounds or communication in the converse. On every input at total variation distance at least $e$ the honest acceptance probability is at least $c$. On every input at distance at most $a$ any cheating strategy is accepted with probability at most $s$. The soundness model must allow the provers to follow the honest strategy for an agreed different pair of distributions. A single simulator, with only sample access, must approximate the verifier's full view on every far input with total variation error at most $\eta$. The view includes coins, sample records and messages and determines the decision. At each fixed $m$ the guarantee is uniform over all domain sizes $k$, with worst-case simulator sample budget $m_s(k)=o(\sqrt k)$. The lower bound also holds for a uniform expected budget $o(\sqrt k)$ by truncating at an intermediate budget still $o(\sqrt k)$ and absorbing the vanishing probability of truncation.
+
+Fix
+\[
+       0<a<e<1,\qquad 0<s<c<1,\qquad
+       p=(1+a)/2,\quad q=(1+e)/2 .
+\]
+Write $P=\operatorname{Bin}(m,p)$, $Q=\operatorname{Bin}(m,q)$ and
+\[
+ R(u)=\min_{b:\{0,\ldots,m\}\to[0,1],\ \E_P b\le u}
+                    \E_Q(1-b).
+\]
+The likelihood ratio $Q_i/P_i$ is strictly increasing. Exchanging equal $P$-mass shows that an upper tail with one possibly split boundary atom is optimal. Write $\eta_m^*(c,s)$ for the infimum simulation error for separated classical provers under these conventions.
+
+Assume the strict feasibility condition $R(s)<1-c$. Define
+\[
+       G(d)=d[1-R(s/d)],\qquad
+       d_*=\inf\{d\in[c,1]:G(d)>c\}.
+\]
+The function $G$ is continuous, with $G(c)<c<G(1)$, so $c<d_*<1$ and $G(d_*)=c$. Put $u=s/d_*$. Choose any split index $j$ with $P(K>j)\le u\le P(K\ge j)$ for $K$ distributed according to $P$, and define
+\[
+   \lambda=Q_j/P_j,\qquad f(i)=\min(1,\lambda P_i/Q_i),\qquad
+   r=\E_Q f,\qquad \alpha=\frac{a(1+e)}{1+a}.
+\]
+In particular $f$ is nonincreasing. Direct summation on the two sides of the split gives
+\begin{equation}\label{dual}
+     R(u)=r-\lambda u,\qquad
+     d_*(1-r)=c-\lambda s,\qquad
+     d_*r-\lambda s=d_*-c .
+\end{equation}
+
+\begin{theorem}\label{exact}
+If $R(s)<1-c$ and the split above satisfies
+\[
+                             r\le \min(1/2,\alpha),
+\]
+then
+\[
+                 \boxed{\displaystyle\eta_m^*(c,s)=d_*-c .}
+\]
+The same infimum holds with commuting-operator soundness and perfect individual honest-prover privacy, using the companion \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04} upper bound. For every fixed $a,e,c,s$ as above, both hypotheses hold for all sufficiently large integers $m$.
+\end{theorem}
+
+This is an equality of infima. The approximation of arbitrary real cutoffs by finite protocols does not require an exact real-valued coin. It is not an equality asserted at a fixed finite alphabet size.
+
+\section{A far family with hidden markers}
+Let the alphabet be $[2N]\times\{-1,1\}$. Choose a uniform hidden subset $L$ of $N$ indices and set both distributions to zero outside $L$. Inside $L$ mark a uniform subset of $\lfloor\alpha N\rfloor$ indices. Define
+\[
+  \alpha_N=\lfloor\alpha N\rfloor/N,\qquad t_0=\frac{e-a}{1-ae},
+  \qquad t_N=\frac{e-\alpha_N}{1-\alpha_N}.
+\]
+The identity $(e-t_0)/(1-t_0)=a(1+e)/(1+a)=\alpha$ and monotonicity in $\alpha_N$ give $t_N\ge t_0>0$. Give marked indices magnitude $t_j=1$ and every other supported index magnitude $t_j=t_N$. Thus $\E_{j\in L}t_j=e$. Choose independent fair hidden signs $T_j$ on $L$. In the far family the two probabilities at $(j,z)$ are
+\[
+                 \frac{1+zT_j t_j}{2N},\qquad
+                 \frac{1-zT_j t_j}{2N}.
+\]
+They sum to one separately and have distance $e$.
+
+For the near family set
+\[
+  c_+=\frac{1+a}{1+e},\qquad c_-=\frac{1-a}{1-e},\qquad
+  w_j(1+t'_j)=c_+(1+t_j),\quad
+  w_j(1-t'_j)=c_-(1-t_j).
+\]
+Here $w_j>0$ and $0\le t'_j\le1$. Indeed the first right hand side is at least the second exactly when $t_j\ge t_0$. The mean of $w_j$ over $L$ is one, and that of $w_jt'_j$ is $a$. Use probabilities $w_j(1\pm zT_jt'_j)/(2N)$ on $L$, with the two signs for the two distributions. The resulting distance is exactly $a$. This reweighting keeps the likelihood ratio constant within each of the two score classes, even at a marker.
+
+\section{A test of the full view}
+Pad any stopped verifier to exactly $m$ samples without changing the decision, and append the same fresh padding rule to the simulator's view. This costs at most $m$ additional simulator draws and does not increase total variation. Let an adjusted sample value be $u_i=z_i$ for the first oracle and $u_i=-z_i$ for the second, and let $J_i$ be its index. Write $A$ for the acceptance indicator. For a supported list put
+\[
+                         K=\sum_{i=1}^m{\bf1}_{u_i=T_{J_i}} .
+\]
+The latent sets and signs are used only to compare laws. Both real experiments use the same honest prover strategy for the far pair, a legitimate cheating strategy on the near pair. Conditional on the hidden input, each new success has probability $q$ on the far experiment and $p$ on the near experiment, regardless of the history. This gives the laws $Q,P$ for $K$. For every real execution of positive probability the ratio of far to near probabilities is $c_+^{-K}c_-^{-(m-K)}=Q_K/P_K$, since the strategy and all coin laws coincide. Unsupported observations and contradictions at markers have probability zero in both experiments. Thus
+\begin{equation}\label{moment}
+   \E_{\rm far} A\ge c,\qquad
+   \E_{\rm far} \big[A f(K)\big]\le
+             \lambda \E_{\rm near}A\le\lambda s .
+\end{equation}
+
+Define a statistic $\Psi$ on the hidden input and the view. Give it value one on malformed lists, repeated indices, unsupported indices or a contradiction $u_i\ne T_{J_i}$ at a marked index. On all remaining lists set
+\[
+     \Psi=\begin{cases}
+                f(K),& A=1,\\[2mm]
+                \displaystyle\frac r{1-r}\bigl(1-f(K)\bigr),& A=0 .
+           \end{cases}
+\]
+This is a $[0,1]$-valued statistic since $r\le1/2$. The repeated-index override in the real far experiment costs at most $\binom m2/N$. By~\eqref{moment} and~\eqref{dual},
+\begin{align}
+ \E_{\rm real}\Psi
+  &\le \lambda s+\frac r{1-r}(1-r-c+\lambda s)
+                   +\binom m2/N \notag\\
+  &=\lambda s+r(1-d_*)+\binom m2/N. \label{real}
+\end{align}
+
+Now condition on the simulator's tape and its entire record of actual calls and observations. The reported list and decision are fixed. The actual calls have distinct indices except with probability at most $\binom{m_s+m}{2}/N$, where $m_s$ is the original worst-case budget. On a distinct-call record the posterior of the support $L$ is uniform among all size-$N$ subsets containing the actual indices. Within it the markers remain uniform of the prescribed count. Indeed on each new index the sign orientation averages the signed value to a fair bit independently of the marker. Adaptive choices and stopping do not alter this likelihood computation.
+
+If a reported index was never sampled, its conditional probability of being unsupported is at least $1/2$. If every reported index was sampled but an adjusted value was reversed, the first such index is marked with probability $\alpha_N$. On a marker its actual adjusted value equals the hidden sign, so its reported reversal gives statistic one. Thus in both cases the conditional expected statistic is at least $r-1/N$. A malformed report or a repeated reported index already has value one.
+
+In the remaining case all reported indices are distinct and match actual adjusted values. Given the marker pattern, the hidden signs at these indices are independent, agreeing with the reported values with probabilities $(1+t_j)/2$. The types of the $m$ reported indices are sampled without replacement from the $N$ types on $L$. Their law is within $\binom m2/N$ in total variation of sampling types independently with replacement, by the usual collision coupling. Under independent sampling the score has law $Q$. Each branch of the statistic then has expectation $r$, since $\E_Q f=r$ and $\E_Q[r(1-f)/(1-r)]=r$. There is no marker contradiction in a matched report. We have proved
+\[
+       \E_{\rm sim}\Psi\ge r-
+          \frac{1+\binom m2+\binom{m_s+m}2}{N}.
+\]
+Averaging the simulation guarantee jointly with the latent input bounds the difference of the expectations by $\eta$. Subtract~\eqref{real} and take $N\to\infty$ for this fixed $m$ to obtain
+\[
+                 \eta\ge d_*r-\lambda s=d_*-c .
+\]
+No limit in $m$ was taken here.
+
+\section{Matching construction and range}
+The construction uses the following established property of the companion \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04} and \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F06/papers/simulation-exponents/main.pdf}{CRY-01-F06} proofs. For any split upper-tail test $b$ on $m$ origin guesses, the masked threshold protocol with $m$ total selected draws can achieve near acceptance at most $\E_P b+\varepsilon$ and both far rejection and honest-view simulation error at most $\E_Q(1-b)+\varepsilon$, for every $\varepsilon>0$. To recall the reduction, the verifier chooses independent fair origin bits and draws only from the selected distribution at each position. The optimal mode score is binomial with success probability $(1+\TV)/2$, where $\TV$ denotes the distance of the two input distributions. Public randomisation splits a boundary atom. The quantisation, comparison tags and hash security parameter can have arbitrarily small error at each fixed $m$. The \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04} Fourier proof bounds cheating by the optimal conditional mode success plus the vanishing hash error. The honest simulator substitutes the target token, so it only incurs the honest prediction and comparison errors. The individual simulators are exact. The commuting-operator extension provides the stated stronger soundness.
+
+Choose $d\to d_*$ with $G(d)>c$, and enter the protocol with public probability $d$, rejecting otherwise. Reduce the test size slightly from $s/d$ so both the honest acceptance and soundness constraints have strict slack. Then approximate the cutoff, public probability and protocol parameters to sufficiently high precision. Taking limits gives
+\[
+               \eta_m^*(c,s)\le d_*R(s/d_*)=d_*-c .
+\]
+
+Finally a fixed cutoff fraction strictly between $p$ and $q$ has both binomial errors vanishing exponentially, so strict feasibility holds eventually. Since $s/d_*\in[s,s/c]$ stays in a compact subinterval of $(0,1)$, any split point has $j/m\to p$ by concentration. Thus
+\[
+     m^{-1}\log \lambda\ \longrightarrow\
+        p\log(q/p)+(1-p)\log((1-q)/(1-p))<0 .
+\]
+Also $R(s/d_*)\le R(s)$ vanishes exponentially. By~\eqref{dual}, $r=R(s/d_*)+\lambda s/d_*$ tends to zero, which proves the last assertion of Theorem~\ref{exact}.
+
+\paragraph{Scope.}
+When $a=0$, the admissible marker fraction in this construction vanishes. The argument does not give the same finite equality there. It also does not prescribe a uniform bit complexity for implementing a test with arbitrarily small strict slack.
+
+\paragraph{Related results.} We compare the communication construction in~\cite{h70} with the simulation-error analysis in~\cite{h73}.
+
+\begin{thebibliography}{9}
+\bibitem{cpsty} C. L. Canonne, S. Polgar, A. V. Singh, S. A. Thyagarajan and J. Q. Yang.
+\href{https://arxiv.org/pdf/2611.26951v1}{Verification of Statistical Properties: Redefining the Possible}. arXiv:2611.26951v1, 20 November 2026.
+\bibitem{h70} Yang-Guang Yang. \emph{Polynomial communication for private verification of distribution farness with entangled soundness}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04}.
+\bibitem{h73} Yang-Guang Yang. \emph{Optimal simulation error for statistical zero knowledge in distribution farness verification}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F06/papers/simulation-exponents/main.pdf}{CRY-01-F06}, Sections 2--3.
+\end{thebibliography}
+\end{document}

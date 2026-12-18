@@ -1,0 +1,6 @@
+{
+  "four_row_factor": "2401/256",
+  "masks_per_pair": 64,
+  "secret_and_point_pairs": 168,
+  "sharp_row_factor_at_k3_N4": "7/4"
+}

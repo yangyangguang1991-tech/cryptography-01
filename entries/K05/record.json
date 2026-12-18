@@ -1,0 +1,58 @@
+{
+  "id": "K05",
+  "title": "A uniform necessary lower bound for randomized bits on both sides",
+  "topic": "Binarization, intrinsic information and processing channels",
+  "category": "Bounds",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "unrestricted-tests",
+    "polynomial-dual"
+  ],
+  "check_suites": [
+    "manuscript-tests"
+  ],
+  "commands": [
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "polynomial-dual.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/polynomial-dual.cjs.txt"
+    },
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "unrestricted-tests.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/unrestricted-tests.cjs.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula. New Properties of Intrinsic Information and Their Relation to Bound Secrecy. arXiv:2308.09031v2 (2023)",
+      "url": "https://arxiv.org/abs/2308.09031v2"
+    },
+    {
+      "title": "Renato Renner, Stefan Wolf. New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction. EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+      "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    },
+    {
+      "title": "arXiv 2308.09031v2, page 16",
+      "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+    }
+  ],
+  "scope": "The decimal $1.0434299580$ is a sufficient point for the specific rule, not an upper bound on the universal threshold. The proof supplies directed comparisons and separates the earlier same-rule transport estimate.",
+  "dependencies": [
+    "Node.js"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-K05",
+  "collection_id": "CRY-01",
+  "statement": "For the four-letter XOR source in the two-bit stochastic model the universal thresholds satisfy $x_n>1.0434299577$ for all $n\\ge1$.",
+  "relation_to_prior_work": "We use the four-letter source of Renner and Wolf as studied by Khesin, Tung and Vedula. A necessary lower bound for universal erasure has a different quantifier from a sufficient threshold for one specified rule."
+}

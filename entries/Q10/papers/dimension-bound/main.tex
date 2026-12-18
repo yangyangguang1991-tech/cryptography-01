@@ -1,0 +1,248 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={A gap-free estimate for anticommuting monogamy with one finite-dimensional receiver},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{dimension-bound-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 037}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ad}{\mathrm{Ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A gap-free estimate for anticommuting monogamy with one finite-dimensional receiver}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+For arbitrary measurements on a receiver of dimension $b$, we prove the conjectured leading constant for the anticommuting monogamy game whenever $b=o((\log K/\log\log K)^2)$. The second receiver is unrestricted. The convergence is polynomial in $K$ for each fixed $b$, uniformly over all measurement tuples, even when their spectral gaps degenerate. We average conjugations by a random word of reflections. The commutator of averages at well-separated times is small. A second difference estimate pays for pairs at coincident times. The result gives a dimension requirement for a putative violation of fixed relative size. It does not preclude smaller violations.
+\end{abstract}
+
+\section*{Relation to prior work}
+We consider the joint guessing problem of Botteron et al. with an explicit restriction on one receiver's dimension. This restriction must be retained when taking limits~\cite{prior1}.
+
+\section{Game and quantitative statements}
+We use the anticommuting game of \href{https://arxiv.org/html/2410.23064v2#S3.SS3}{Botteron et al., Conjecture 1}. Write $q=1/\sqrt K$. Let $\Gamma_i$ be pairwise anticommuting referee reflections, $B_i$ Bob's reflections on a complex space of dimension $b$, and $C_i$ Charlie's reflections. The three parties act on separate tensor factors. Write
+\[
+ X_i=\Gamma_i B_i,\qquad Y_i=\Gamma_i C_i,\qquad
+ W_i=\tfrac14(I+X_i)(I+Y_i),\qquad H=\E_i(2W_i-I),
+\]
+where the index is uniform on $[K]$. All assertions bound $\lambda_{\max}(H)$ or the corresponding supremum of vector expectations. The game value is at most $(1+\lambda_{\max}(H))/2$. Binary POVMs in Bob's given dimension are included by independent convex decompositions of the corresponding Hermitian contractions into reflections. Charlie's dimension is unrestricted. If Bob's reflections admit common blocks of dimensions at most $b$ the result holds by taking the bound on each block.
+
+\begin{theorem}\label{thm}
+For integers $m\ge2$ and real $R\ge 2$,
+\[
+ H\preceq q\left(1+\frac{2b}{m^2}
+       +\frac{20b}{m(\sqrt R-1)}+8bqR^m\right)I .
+\]
+For $K>1$ a separate bound is
+\[
+ H\preceq q\left(1+4b\,q^{1/(8(b^2+1))}+8b\sqrt q\right)I .
+\]
+In particular, when $q$ tends to zero, the first bound is
+\[
+ H\preceq q\left(1+O\left(b\frac{(\log\log K)^2}{(\log K)^2}\right)\right)I.
+\]
+\end{theorem}
+With a free referee state the leading value $q$ is attained with fixed sign guesses on both sides and a corresponding maximum eigenstate of the signed Clifford sum divided by $K$. For $K\ge2$ this sum has symmetric spectrum and square $q^2I$. A violation $\lambda_{\max}(H)\ge (1+\epsilon)q$ would force both local dimensions to be at least $\Omega(\epsilon(\log K/\log\log K)^2)$ for large $K$. For a fair ciphertext and a scalar receiver the optimal joint bias is zero, since the receiver has no information about the sign. The upper bound continues to hold.
+
+\section{A trial using a conjugation semigroup}
+Use the normalised Hilbert--Schmidt inner product $\langle D,F\rangle=b^{-1}\mathrm{Tr}(D^* F)$ and norm $|D|_2$ on Bob's matrices. Without a subscript the norm is the operator norm. Set
+\[
+ P_i=(\id-\ad B_i)/2,\qquad \mathcal L=\E_i P_i,\qquad
+ A_j(t)=e^{-t\mathcal L}B_j,\quad D_j(t)=\int_0^t A_j(s)\,ds .
+\]
+The $P_i$ are orthogonal projections on the matrix Hilbert space, so $0\le \mathcal L\le\id$. Moreover $e^{-t\mathcal L}$ is an average of conjugations by products of independent uniformly sampled $B_i$, with the word length Poisson of mean $t/2$. This follows by expanding $e^{-t/2}\exp((t/2)\E_i\ad B_i)$. Consequently $\|A_j(t)\|\le1$, $\|D_j(t)\|\le t$ and $\mathcal L D_j=B_j-A_j$.
+
+For a tuple $D=(D_i)$ define $Z(D)=\E_i\Gamma_iD_i$ and $\|D\|_{\rm av}^2=\E_i|D_i|_2^2$. The bound
+\begin{equation}\label{basic}
+      \|Z(D)\|\le q\sqrt{2b}\,\|D\|_{\rm av}
+\end{equation}
+follows by working entrywise in Bob's basis. A Clifford sum with real scalar coefficients has norm the Euclidean length of those coefficients. For complex scalars separate real and imaginary parts for a factor $\sqrt2$. Sum squared operator norms of the $b^2$ blocks, which bounds the squared norm of the block matrix by Cauchy--Schwarz.
+
+\begin{lemma}\label{trial}
+At every $t\ge0$, $H\preceq Z(A(t))+8bq^2tI$.
+\end{lemma}
+\begin{proof}
+Suppress $t$ and put $T_i=\sum_{j\ne i}q^2\Gamma_j P_iD_j$. Each $T_i$ commutes with $X_i$ and anticommutes with $Y_i$. The square of $Y_i+2T_i$ is $I+4T_i^2$. Taking the positive square root and using $\sqrt{1+4x^2}\le1+2x^2$ gives $Y_i\preceq I-2T_i+2T_i^2$. Compress by $(I+X_i)/2$. It follows that
+\[
+ H\preceq Z(B)-\E_i T_i-\E_i X_iT_i+2\E_i T_i^2.
+\]
+The first two terms total $Z(A)+\sum_i q^4\Gamma_iP_iD_i$, whose correction has norm at most $q^2t$. As $B_iP_iD_j=[B_i,D_j]/2$,
+\[
+ \E_i X_iT_i=\{Z(B),Z(D)\}/2-\sum_i q^4\{B_i,D_i\}/2.
+\]
+This has norm at most $(2b+1)q^2t$ by \eqref{basic}. Finally
+\[
+ \E_i\|T_i\|^2\le2bq^2\E_j\langle D_j,\mathcal L D_j\rangle\le2bq^2t .
+\]
+The last inequality follows by spectral calculus from
+$\lambda((1-e^{-t\lambda})/\lambda)^2\le t$ with the continuous convention at zero and $|B_j|_2=1$. Adding these estimates proves the lemma.
+\end{proof}
+
+\section{Controlling different averaging times}
+Define the symmetric bilinear expression
+\[
+ \mathcal C(U,V)=\tfrac12\{Z(U),Z(V)\}
+              -\tfrac{q^2}2\E_i\{U_i,V_i\}.
+\]
+Here $U,V$ are Hermitian tuples. Directly from \eqref{basic} and Cauchy--Schwarz,
+\begin{equation}\label{cheap}
+ \|\mathcal C(U,V)\|\le 3bq^2\|U\|_{\rm av}\|V\|_{\rm av}.
+\end{equation}
+Indeed $\E_i\|U_i V_i\|\le b\|U\|_{\rm av}\|V\|_{\rm av}$ by an immediate estimate.
+
+\begin{lemma}\label{cross}
+For independent uniform indices $i,j$,
+\[
+ \|\mathcal C(U,V)\|\le\sqrt2\, b q^2
+        \left(\E_{i,j}|[U_i,V_j]|_2^2\right)^{1/2}.
+\]
+In particular, if $1\le s\le t$ and $E(t)=\E_j\langle A_j(t),\mathcal L A_j(t)\rangle$, then
+\[
+ \|\mathcal C(A(s),A(t))\|\le bq^2 \sqrt{48 s E(t)}
+                 \le 7 bq^2\sqrt{s/t}.
+\]
+\end{lemma}
+\begin{proof}
+The expansion of $\mathcal C$ is
+\[
+ \frac{q^4}4\sum_{i,j}\Gamma_i\Gamma_j\big([U_i,V_j]+[V_i,U_j]\big).
+\]
+At a fixed Bob matrix entry $(a,c)$ the index matrix $M_{ij}=[U_i,V_j]_{ac}$ has rank at most $2b$, by factoring each product through its inner matrix index. The displayed coefficient matrix is proportional to $M-M^{\mathsf T}$. For any complex coefficient matrix $L$, singular value decomposition and the complex Clifford bound in \eqref{basic} give
+$\|\sum_{ij}L_{ij}\Gamma_i\Gamma_j\|\le2\|L\|_1$ with Schatten trace norm. Thus the block norm is at most $q^4\sqrt{2b}\|M\|_F$, where the Frobenius norm is unnormalised. Summing squared block bounds proves the first claim. This calculation keeps the diagonal in $M$ before antisymmetrising, which is necessary for the rank bound.
+
+For the second claim fix $D=A_j(t)$. Jensen's inequality and the Poisson word $U$ at time $s$ give
+\begin{align*}
+ \E_i|[A_i(s),D]|_2^2
+ &\le \E_{U,i}|[B_i,U^*DU]|_2^2\\
+ &\le 2\E_i|[B_i,D]|_2^2+8\E_U|U^*DU-D|_2^2\\
+ &\le (8+16s)\langle D,\mathcal L D\rangle .
+\end{align*}
+Indeed the first commutator average equals $4\langle D,\mathcal L D\rangle$. The second expectation equals $2\langle D,(\id-e^{-s\mathcal L})D\rangle$, since reversing the word preserves its distribution. Finally $E(t)\le1/t$ by $\lambda e^{-2t\lambda}\le1/t$. This proves the lemma.
+\end{proof}
+
+\section{The two bounds}
+Let $U_l=A(R^l)$ for $0\le l\le m+1$ and put $\bar U=m^{-1}\sum_{l=1}^m U_l$. By Lemma~\ref{trial}, $H\preceq Z(\bar U)+8bq^2 R^m I$. The two endpoint tuples serve only for estimates. The sum of the norms of $\mathcal C(U_l,U_j)$ over distinct $1\le l,j\le m$ is bounded by $14 b q^2m/(\sqrt R-1)$ by Lemma~\ref{cross}.
+
+For the coincident times, the bilinear identity
+\begin{align*}
+ \mathcal C(U_l,U_l)
+ &=\mathcal C(U_{l-1},U_l)+\mathcal C(U_l,U_{l+1})
+   -\mathcal C(U_{l-1},U_{l+1})\\
+ &\quad+\mathcal C(U_l-U_{l-1},U_l-U_{l+1})
+\end{align*}
+controls the first three terms by $21 bq^2/\sqrt R$ combined. The last term, summed in norm over $l$, is at most $3bq^2$ by \eqref{cheap} and
+\[
+ \sum_{l=0}^{m}\|U_l-U_{l+1}\|_{\rm av}^2\le1 .
+\]
+To see this, at each eigenvalue of $\mathcal L$ the real sequence $e^{-R^l\lambda}$ is nonincreasing in $[0,1]$, so its sum of squared successive drops is at most one. Integrate against the spectral weights of the tuple. Since every $\bar U_i$ is a contraction,
+\[
+ Z(\bar U)^2\preceq q^2\left(1+\frac{35b}{m(\sqrt R-1)}
+                              +\frac{3b}{m^2}\right)I .
+\]
+Taking the square root proves the first bound with room in its constants. With $L=\log(1/q)$ large, choose $m=\lfloor L/(4\log L)\rfloor$ and $R=m^2$. Then $R^m\le e^{L/2}$, giving the asserted asymptotic estimate.
+
+For the other bound let $T=q^{-1/2}$. In $[0,\log T]$ mark every $\log(1/\lambda)$ in this interval for positive eigenvalues of $\mathcal L$. There are at most $b^2$ such marks. Let $\log t$ be the midpoint of a longest intervening interval, including the endpoints $0,\log T$ in determining intervals. For every eigenvalue, either $t\lambda\le1/D$ or $t\lambda\ge D$, where $D=T^{1/(2(b^2+1))}$. Hence $tE(t)\le1/D$, using $x^2 e^{-2x}\le1$ when $x\ge D$. By Lemma~\ref{cross} at equal times and the square-root estimate,
+\[
+ \|Z(A(t))\|\le q(1+4b/\sqrt D).
+\]
+Lemma~\ref{trial} gives the remaining assertion.
+
+\paragraph{Limitations.}
+The chosen averaging times depend on $K$ and possibly on Bob's actual measurements. They are dual estimates and are never questions in the game. Even a dimension threshold for fixed relative advantage does not give the exact finite-$K$ value, and no upper limit on Bob's dimension is part of the original conjecture.
+
+\section{Extension to diffuse priors}
+The proof also treats nonuniform positive priors $p_i$ summing to one. Now let $q=\|p\|_2$, $w_i=p_i^2/q^2$, $\kappa=\max_i p_i/q^2$, $\gamma=\kappa q$, and set $H=\sum_i p_i(2W_i-I)$. The outer factor $q$ in both finite estimates of Theorem~\ref{thm} is unchanged. Inside the parentheses replace $q$ by $\gamma$ (with $\gamma<1$ for the second estimate). Thus at fixed $b$ the claimed leading coefficient holds whenever $\max_i p_i=o(\|p\|_2)$.
+
+Here are the changes in detail. In $Z$, $\mathcal L$, the trial sum over $j\ne i$ and the expectation over $i$ in Lemma~\ref{trial}, use $p_i$. In tuple norm squares use $w_i$. In \eqref{basic} the entry sum of squares is controlled by $p_i^2=q^2w_i$. The two diagonal corrections use $p_i^2$ in place of $q^4$, whose sum is $q^2$. For the quadratic trial cost the outer average on $i$ uses $p_i$ and the inner squared norm uses $w_j$, so the proof of Lemma~\ref{trial} remains valid. In $\mathcal C$ use $q^2\E_w$ for the diagonal subtraction. The commutator expansion uses $p_i p_j$ instead of $q^4$, giving the same rank bound with these diagonal scalings. Both indices in the commutator squared norm and the index in $E(t)$ then use $w$. Since $w_i\le\kappa p_i$, the Poisson estimate becomes
+\[
+ \E_{i\sim w}|[A_i(s),D]|_2^2
+       \le (8\kappa+16s)\langle D,\mathcal L D\rangle .
+\]
+The same time comparisons hold for $s\ge\kappa$. Start the geometric progression at $\kappa$ instead of one. The relative trial cost becomes $8b\gamma R^m$. For the longest-gap proof use $\log t$ from $\log\kappa$ to $\log\kappa+\log(\gamma^{-1/2})$. This gives the second stated replacement. No dimension bound is needed for Charlie.
+
+\section{A faster rate by retaining the contraction defect}
+We improve the second estimate of Theorem~\ref{thm}. This argument uses a bound on every vector, so the dimension of the other receiver does not enter. Use the notation of the diffuse-prior extension. Uniform priors have $\gamma=q$ and $\kappa=1$.
+
+\begin{theorem}\label{faster}
+For $m\ge2b$ and any $R>1$,
+\[
+ H\preceq q\left(1+\frac{7b}{(m-1)(\sqrt R-1)}
+                         +8b\gamma R^{m-1}\right)I .
+\]
+Consequently for $b\gamma<1$, writing $x=(b\gamma)^{1/(4b-1)}$, one has
+\[
+                   H\preceq q\left(1+\frac{15x}{1-x}\right)I .
+\]
+In particular for fixed $b$ and uniform priors the relative excess over $q$ is at most $O_b(K^{-1/(8b-2)})$.
+\end{theorem}
+\begin{proof}
+For any Hermitian tuple $D$ there is a positive-operator estimate
+\[
+           Z(D)^2\preceq 2bq^2 \E_{i\sim w} D_i^2 .
+\]
+To verify it on a unit vector $\psi$, use a Bob basis in which the corresponding components $\psi_c$ on the remaining registers are pairwise orthogonal. Such a basis diagonalises the Bob marginal of $\psi$. In output component $a$, use Cauchy--Schwarz over the $b$ input components and apply the complex Clifford bound to each separately:
+\[
+ \|Z(D)\psi\|^2
+ \le b\sum_{a,c}\left\|\sum_i p_i (D_i)_{ac}\Gamma_i\psi_c\right\|^2
+ \le 2b\sum_{i,a,c}p_i^2|(D_i)_{ac}|^2\|\psi_c\|^2 .
+\]
+By orthogonality the last expression equals $2bq^2\langle\psi,\E_w D_i^2\psi\rangle$. Hence $\mathcal C(D,D)\preceq (2b-1)q^2\E_w D_i^2$.
+
+Let $U_l=A(\kappa R^l)$ for $0\le l<m$, $\bar U=m^{-1}\sum_l U_l$, and $D_l=U_l-\bar U$. Define $S=m^{-1}\sum_l\E_w (D_l)_i^2$. Then $\E_w\bar U_i^2+S=m^{-1}\sum_l\E_w (U_l)_i^2\preceq I$. Bilinearity gives the exact identity
+\[
+ \mathcal C(\bar U,\bar U)=
+ \frac{\sum_{l\ne j}\mathcal C(U_l,U_j)}{m(m-1)}
+       +\frac{\sum_l\mathcal C(D_l,D_l)}{m(m-1)} .
+\]
+The distinct times in the first sum cost at most $14bq^2/((m-1)(\sqrt R-1))$ after division. The second fraction is at most $(2b-1)q^2S/(m-1)$. Thus the negative term $-q^2S$ from the diagonal part of $Z(\bar U)^2$ absorbs the second fraction as soon as $m\ge2b$. Take the square root and average Lemma~\ref{trial} at the indicated times. This gives the first estimate. For the second take $m=2b$, $R=x^{-2}$ and use $b/(2b-1)\le1$. The estimates using the geometric series only need $R>1$.
+\end{proof}
+
+The argument is uniform across closing spectral gaps. It also gives a finite rate when the spectrum changes with the number of labels. The first estimate of Theorem~\ref{thm} is still useful for larger growing dimensions.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. \emph{Towards Unconditional Uncloneable Encryption}. \href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}. \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=12}{p. 12}.
+\end{thebibliography}
+\end{document}

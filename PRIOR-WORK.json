@@ -1,0 +1,4005 @@
+{
+  "scope": "Principal comparisons for the entry articles. Technical papers include additional references.",
+  "unique_records": 84,
+  "entries": {
+    "A01": {
+      "global_id": "CRY-01-A01",
+      "interpretation": "We use the quantum hashing benchmark of Tomamichel et al. Hayashi and Tsurumaru study nonuniform seeds. Doerner and Roy treat biased seeds for oblivious bit-fixing sources. Here the source varies over all laws with the prescribed min-entropy, and the independent seed varies under an atom cap.",
+      "works": [
+        {
+          "authors": "Marco Tomamichel, Christian Schaffner, Adam Smith, Renato Renner",
+          "title": "Leftover Hashing Against Quantum Side Information",
+          "edition": "arXiv:1002.2436v1 (2010)",
+          "url": "https://arxiv.org/abs/1002.2436v1",
+          "locations": []
+        },
+        {
+          "authors": "Jack Doerner, Lawrence Roy",
+          "title": "Tighter Bounds for the Oblivious Bit-Fixing Inner Product Extractor on Biased Seeds",
+          "edition": "ITC 2026, LIPIcs 385, 1:1–1:23",
+          "url": "https://doi.org/10.4230/LIPIcs.ITC.2026.1",
+          "locations": []
+        },
+        {
+          "authors": "Masahito Hayashi, Toyohiro Tsurumaru",
+          "title": "More Efficient Privacy Amplification With Less Random Seeds via Dual Universal Hash Function",
+          "edition": "IEEE Transactions on Information Theory 62 (2016), 2213–2232",
+          "url": "https://doi.org/10.1109/TIT.2016.2526018",
+          "locations": []
+        }
+      ]
+    },
+    "A02": {
+      "global_id": "CRY-01-A02",
+      "interpretation": "Tomamichel et al. and Hayashi and Tsurumaru supply the privacy-amplification context. We compare three side-information models for one fixed seven-seed ensemble and guessing budget.",
+      "works": [
+        {
+          "authors": "Marco Tomamichel, Christian Schaffner, Adam Smith, Renato Renner",
+          "title": "Leftover Hashing Against Quantum Side Information",
+          "edition": "arXiv:1002.2436v1 (2010)",
+          "url": "https://arxiv.org/abs/1002.2436v1",
+          "locations": []
+        },
+        {
+          "authors": "Masahito Hayashi, Toyohiro Tsurumaru",
+          "title": "More Efficient Privacy Amplification With Less Random Seeds via Dual Universal Hash Function",
+          "edition": "IEEE Transactions on Information Theory 62 (2016), 2213–2232",
+          "url": "https://doi.org/10.1109/TIT.2016.2526018",
+          "locations": []
+        }
+      ]
+    },
+    "A03": {
+      "global_id": "CRY-01-A03",
+      "interpretation": "We use weak privacy in the sense of Beimel and Franklin. Beimel et al. discuss large thresholds. In the ePrint version of Bogdanov and Chen, Theorem 1 supplies the ordinary four-symbol upper bound, whereas Proposition 7 assumes anonymity and at least five parties. Section 6 reports plain six-party searches. Our ordered four-party exclusion is certified separately. The polynomial construction uses Shamir interpolation. We claim no priority for these bounds.",
+      "works": [
+        {
+          "authors": "Andrej Bogdanov, Yanbo Chen",
+          "title": "New Imperfect High Threshold and Slice Secret Sharing Schemes",
+          "edition": "TCC 2026, LNCS 17191, 38–59",
+          "url": "https://doi.org/10.1007/978-3-032-43588-0_2",
+          "locations": [
+            {
+              "label": "IACR ePrint 2026/2008",
+              "url": "https://eprint.iacr.org/2026/2008"
+            },
+            {
+              "label": "Theorem 1",
+              "url": "https://opencryptology.org/2026/2008.pdf#page=2"
+            },
+            {
+              "label": "Proposition 7",
+              "url": "https://opencryptology.org/2026/2008.pdf#page=3"
+            },
+            {
+              "label": "Sections 5 and 6",
+              "url": "https://opencryptology.org/2026/2008.pdf#page=12"
+            },
+            {
+              "label": "Anonymous search program",
+              "url": "https://github.com/yanbo-chen/search-for-weak-threshold-secret-sharing/blob/299538d188e24478663106adfec58b2b32b23bb8/awptss.py"
+            }
+          ]
+        },
+        {
+          "authors": "Amos Beimel, Matthew Franklin",
+          "title": "Weakly-Private Secret Sharing Schemes",
+          "edition": "TCC 2007, 253–272",
+          "url": "https://doi.org/10.1007/978-3-540-70936-7_14",
+          "locations": [
+            {
+              "label": "Definition 3",
+              "url": "https://www.cs.bgu.ac.il/~beimel/Papers/BFTCC.pdf#page=6"
+            }
+          ]
+        },
+        {
+          "authors": "Amos Beimel, Yuval Ishai, Eyal Kushilevitz, Hanjun Li",
+          "title": "Cryptography with Weak Privacy",
+          "edition": "IACR ePrint 2025/1978, p. 7",
+          "url": "https://eprint.iacr.org/2025/1978",
+          "locations": []
+        },
+        {
+          "authors": "Adi Shamir",
+          "title": "How to Share a Secret",
+          "edition": "Communications of the ACM 22 (1979), 612–613",
+          "url": "https://doi.org/10.1145/359168.359176",
+          "locations": []
+        }
+      ]
+    },
+    "A04": {
+      "global_id": "CRY-01-A04",
+      "interpretation": "Ivanisvili and Xie gave a five-bit counterexample at $p=0.4$. Kamath, Kumar and Manurangsi analyzed the broader majority conjectures. The question here concerns the entire finite envelope for each of two fixed dimensions.",
+      "works": [
+        {
+          "authors": "Paata Ivanisvili, Xinyuan Xie",
+          "title": "Counterexample to majority optimality in NICD with erasures",
+          "edition": "arXiv:2510.20013v1 (2025)",
+          "url": "https://arxiv.org/abs/2510.20013v1",
+          "locations": []
+        },
+        {
+          "authors": "Pritish Kamath, Ravi Kumar, Pasin Manurangsi",
+          "title": "When Majority Fails: Tight Bounds for Correlation Distillation Conjectures",
+          "edition": "ECCC TR26-063 (2026)",
+          "url": "https://eccc.weizmann.ac.il/report/2026/063/",
+          "locations": []
+        }
+      ]
+    },
+    "A05": {
+      "global_id": "CRY-01-A05",
+      "interpretation": "Earlier counterexamples to majority optimality are due to Ivanisvili and Xie and to Kamath, Kumar and Manurangsi. The comparison here is with all odd signs, on a dimension-dependent interval.",
+      "works": [
+        {
+          "authors": "Paata Ivanisvili, Xinyuan Xie",
+          "title": "Counterexample to majority optimality in NICD with erasures",
+          "edition": "arXiv:2510.20013v1 (2025)",
+          "url": "https://arxiv.org/abs/2510.20013v1",
+          "locations": []
+        },
+        {
+          "authors": "Pritish Kamath, Ravi Kumar, Pasin Manurangsi",
+          "title": "When Majority Fails: Tight Bounds for Correlation Distillation Conjectures",
+          "edition": "ECCC TR26-063 (2026)",
+          "url": "https://eccc.weizmann.ac.il/report/2026/063/",
+          "locations": []
+        }
+      ]
+    },
+    "A06": {
+      "global_id": "CRY-01-A06",
+      "interpretation": "We use the erasure objective studied by Ivanisvili and Xie and by Kamath, Kumar and Manurangsi. The optimization is restricted to exchanging the values at two inputs.",
+      "works": [
+        {
+          "authors": "Paata Ivanisvili, Xinyuan Xie",
+          "title": "Counterexample to majority optimality in NICD with erasures",
+          "edition": "arXiv:2510.20013v1 (2025)",
+          "url": "https://arxiv.org/abs/2510.20013v1",
+          "locations": []
+        },
+        {
+          "authors": "Pritish Kamath, Ravi Kumar, Pasin Manurangsi",
+          "title": "When Majority Fails: Tight Bounds for Correlation Distillation Conjectures",
+          "edition": "ECCC TR26-063 (2026)",
+          "url": "https://eccc.weizmann.ac.il/report/2026/063/",
+          "locations": []
+        }
+      ]
+    },
+    "A07": {
+      "global_id": "CRY-01-A07",
+      "interpretation": "The weighted-majority stability question originates in Benjamini, Kalai and Schramm, Remark 3.7. Ivanisvili and Xie and Kamath, Kumar and Manurangsi study related majority comparisons. We constrain the Hamming distance from majority.",
+      "works": [
+        {
+          "authors": "Pritish Kamath, Ravi Kumar, Pasin Manurangsi",
+          "title": "When Majority Fails: Tight Bounds for Correlation Distillation Conjectures",
+          "edition": "ECCC TR26-063 (2026)",
+          "url": "https://eccc.weizmann.ac.il/report/2026/063/",
+          "locations": []
+        },
+        {
+          "authors": "Paata Ivanisvili, Xinyuan Xie",
+          "title": "Counterexample to majority optimality in NICD with erasures",
+          "edition": "arXiv:2510.20013v1 (2025)",
+          "url": "https://arxiv.org/abs/2510.20013v1",
+          "locations": []
+        },
+        {
+          "authors": "Itai Benjamini, Gil Kalai, Oded Schramm",
+          "title": "Noise Sensitivity of Boolean Functions and Applications to Percolation",
+          "edition": "arXiv:math/9811157v2, Remark 3.7",
+          "url": "https://arxiv.org/abs/math/9811157v2",
+          "locations": []
+        }
+      ]
+    },
+    "A08": {
+      "global_id": "CRY-01-A08",
+      "interpretation": "Conjecture 2 of Kamath, Kumar and Manurangsi is the premise. Ivanisvili and Xie treat the original erasure problem. The target is the Benjamini–Kalai–Schramm conjecture, in the degree-zero-plus-one formulation of Fang and Wang, Conjecture 3. Only the implication is asserted. The tie-free homogenization is Fang and Wang, Observation 1 on page 11. The dimension-free target appears in O'Donnell's Conjecture 5.3. This implication concerns the constant alone.",
+      "works": [
+        {
+          "authors": "Pritish Kamath, Ravi Kumar, Pasin Manurangsi",
+          "title": "When Majority Fails: Tight Bounds for Correlation Distillation Conjectures",
+          "edition": "ECCC TR26-063 (2026)",
+          "url": "https://eccc.weizmann.ac.il/report/2026/063/",
+          "locations": []
+        },
+        {
+          "authors": "Paata Ivanisvili, Xinyuan Xie",
+          "title": "Counterexample to majority optimality in NICD with erasures",
+          "edition": "arXiv:2510.20013v1 (2025)",
+          "url": "https://arxiv.org/abs/2510.20013v1",
+          "locations": []
+        },
+        {
+          "authors": "Itai Benjamini, Gil Kalai, Oded Schramm",
+          "title": "Noise Sensitivity of Boolean Functions and Applications to Percolation",
+          "edition": "arXiv:math/9811157v2, Remark 3.7",
+          "url": "https://arxiv.org/abs/math/9811157v2",
+          "locations": []
+        },
+        {
+          "authors": "Xuan Fang, Tianyu Wang",
+          "title": "A Two-regime Khintchine Inequality and an Improved Bound on the Degree-1 Fourier Weight for Linear Threshold Functions",
+          "edition": "arXiv:2608.27908v2 (2026), Conjecture 3",
+          "url": "https://arxiv.org/abs/2608.27908v2",
+          "locations": [
+            {
+              "label": "Observation 1, p. 11",
+              "url": "https://arxiv.org/pdf/2608.27908v2#page=11"
+            }
+          ]
+        },
+        {
+          "authors": "Ryan O'Donnell",
+          "title": "Analysis of Boolean Functions",
+          "url": "https://arxiv.org/pdf/2105.10386#page=115",
+          "edition": "arXiv:2105.10386 (2021)",
+          "locations": [
+            {
+              "url": "https://arxiv.org/pdf/2105.10386#page=115",
+              "label": "Conjecture 5.3"
+            }
+          ]
+        }
+      ]
+    },
+    "A09": {
+      "global_id": "CRY-01-A09",
+      "interpretation": "Tomamichel et al. and Hayashi and Tsurumaru treat privacy amplification. Bach, Moreno Babuglia and Brask study bad-seed probabilities. Doerner and Roy consider oblivious bit fixing. Our functional averages trace distance over a prescribed independent seed law under a guessing constraint.",
+      "works": [
+        {
+          "authors": "Marco Tomamichel, Christian Schaffner, Adam Smith, Renato Renner",
+          "title": "Leftover Hashing Against Quantum Side Information",
+          "edition": "arXiv:1002.2436v1 (2010)",
+          "url": "https://arxiv.org/abs/1002.2436v1",
+          "locations": []
+        },
+        {
+          "authors": "Asker Friis Bach, Isabel Moreno Babuglia, Jonatan Bohr Brask",
+          "title": "On the Failure Probability of Quantum Leftover Hashing with Bad Seeds",
+          "edition": "arXiv:2611.03484v1 (2026)",
+          "url": "https://arxiv.org/abs/2611.03484v1",
+          "locations": []
+        },
+        {
+          "authors": "Masahito Hayashi, Toyohiro Tsurumaru",
+          "title": "More Efficient Privacy Amplification With Less Random Seeds via Dual Universal Hash Function",
+          "edition": "IEEE Transactions on Information Theory 62 (2016), 2213–2232",
+          "url": "https://doi.org/10.1109/TIT.2016.2526018",
+          "locations": []
+        },
+        {
+          "authors": "Jack Doerner, Lawrence Roy",
+          "title": "Tighter Bounds for the Oblivious Bit-Fixing Inner Product Extractor on Biased Seeds",
+          "edition": "ITC 2026, LIPIcs 385, 1:1–1:23",
+          "url": "https://doi.org/10.4230/LIPIcs.ITC.2026.1",
+          "locations": []
+        }
+      ]
+    },
+    "A10": {
+      "global_id": "CRY-01-A10",
+      "interpretation": "The geometric assertion is Conjecture 23 of Bogdanov and Chen in IACR ePrint 2026/2008. Adams and Hyde, Proposition 6.1, imply it at the first iterate. Micheli, Propositions 3.1 and 3.3, supplies the split-fibre and genus estimates. Chen and Mesnager give a related Laurent-series argument. We spell out the conversion to the weighted probability in Conjecture 12. No priority is claimed.",
+      "works": [
+        {
+          "authors": "Andrej Bogdanov, Yanbo Chen",
+          "title": "New Imperfect High Threshold and Slice Secret Sharing Schemes",
+          "edition": "TCC 2026, LNCS 17191, 38–59",
+          "url": "https://doi.org/10.1007/978-3-032-43588-0_2",
+          "locations": [
+            {
+              "label": "IACR ePrint 2026/2008",
+              "url": "https://eprint.iacr.org/2026/2008"
+            },
+            {
+              "label": "Weighted splitting probability",
+              "url": "https://opencryptology.org/2026/2008.pdf#page=5"
+            },
+            {
+              "label": "Conjecture 12",
+              "url": "https://opencryptology.org/2026/2008.pdf#page=6"
+            },
+            {
+              "label": "Conjecture 23",
+              "url": "https://opencryptology.org/2026/2008.pdf#page=16"
+            }
+          ]
+        },
+        {
+          "authors": "Ophelia Adams, Trevor Hyde",
+          "title": "Profinite Iterated Monodromy Groups of Unicritical Polynomials",
+          "edition": "arXiv:2504.13028v1 (2025)",
+          "url": "https://arxiv.org/abs/2504.13028v1",
+          "locations": [
+            {
+              "label": "p. 50",
+              "url": "https://arxiv.org/pdf/2504.13028v1#page=50"
+            }
+          ]
+        },
+        {
+          "authors": "Giacomo Micheli",
+          "title": "Constructions of Locally Recoverable Codes which are Optimal",
+          "edition": "arXiv:1806.11492v2 (2019), Propositions 3.1 and 3.3",
+          "url": "https://arxiv.org/abs/1806.11492v2",
+          "locations": []
+        },
+        {
+          "authors": "Ruikai Chen, Sihem Mesnager",
+          "title": "A Function Field Approach Toward Good Polynomials for Further Results on Optimal LRC Codes",
+          "edition": "arXiv:2103.15443v3 (2022), Lemmas 3 and 10",
+          "url": "https://arxiv.org/abs/2103.15443v3",
+          "locations": []
+        }
+      ]
+    },
+    "F01": {
+      "global_id": "CRY-01-F01",
+      "interpretation": "Canonne et al. pose the statistical zero-knowledge question as Open Problem 4 in their arXiv version and Open Problem 3 in ECCC revision 2. Their Lemma 5.7 in the latter version covers flat inputs with honest individual-prover privacy. The full-view simulation requirement must be checked separately. Their arXiv Theorem 5.7 gives perfect honest-verifier simulation at disjointness. Private simultaneous messages originate with Feige, Kilian and Naor.",
+      "works": [
+        {
+          "authors": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang",
+          "title": "Verification of Statistical Properties: Redefining the Possible",
+          "edition": "arXiv:2611.26951v1 (2026)",
+          "url": "https://arxiv.org/abs/2611.26951v1",
+          "locations": [
+            {
+              "label": "p. 22",
+              "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+            },
+            {
+              "label": "Theorem 5.7",
+              "url": "https://arxiv.org/pdf/2611.26951v1#page=23"
+            }
+          ]
+        },
+        {
+          "authors": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang",
+          "title": "Verification of Statistical Properties: Redefining the Possible",
+          "edition": "ECCC TR25-199, revision 2 (2026)",
+          "url": "https://eccc.weizmann.ac.il/report/2025/199/revision/2/download/",
+          "locations": []
+        },
+        {
+          "authors": "Uri Feige, Joe Kilian, Moni Naor",
+          "title": "A minimal model for secure computation (extended abstract)",
+          "edition": "STOC 1994, 554–563",
+          "url": "https://doi.org/10.1145/195058.195408",
+          "locations": []
+        }
+      ]
+    },
+    "F02": {
+      "global_id": "CRY-01-F02",
+      "interpretation": "Canonne et al., Open Problem 2, ask about verifier privacy beyond the honest model. Bhattacharya and Valiant study unequal sample sizes, and Jiao, Han and Weissman study distance estimation. We distinguish the sample caps of the deviating verifier and simulator. Goldreich, Herman and Rothblum consider a different access model with a single prover.",
+      "works": [
+        {
+          "authors": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang",
+          "title": "Verification of Statistical Properties: Redefining the Possible",
+          "edition": "arXiv:2611.26951v1 (2026)",
+          "url": "https://arxiv.org/abs/2611.26951v1",
+          "locations": [
+            {
+              "label": "p. 22",
+              "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+            },
+            {
+              "label": "Open Problem 2",
+              "url": "https://arxiv.org/pdf/2611.26951v1#page=11"
+            }
+          ]
+        },
+        {
+          "authors": "Bhaswar B. Bhattacharya, Gregory Valiant",
+          "title": "Testing Closeness With Unequal Sized Samples",
+          "edition": "arXiv:1504.04599",
+          "url": "https://arxiv.org/abs/1504.04599",
+          "locations": []
+        },
+        {
+          "authors": "Jiantao Jiao, Yanjun Han, Tsachy Weissman",
+          "title": "Minimax Estimation of the $L_1$ Distance",
+          "edition": "arXiv:1705.00807",
+          "url": "https://arxiv.org/abs/1705.00807",
+          "locations": []
+        },
+        {
+          "authors": "Oded Goldreich, Tal Herman, Guy Rothblum",
+          "title": "Interactive proof systems for FARNESS",
+          "edition": "ECCC TR25-201 (2025)",
+          "url": "https://eccc.weizmann.ac.il/report/2025/201/",
+          "locations": []
+        }
+      ]
+    },
+    "F03": {
+      "global_id": "CRY-01-F03",
+      "interpretation": "Canonne et al. give a perfect honest-verifier protocol at the disjoint endpoint in Theorem 5.7. We compare malicious-verifier and simulator budgets. The classical testing benchmarks are due to Bhattacharya and Valiant and to Diakonikolas et al. Goldreich, Herman and Rothblum consider a different access model with a single prover. The ordinary tolerant-testing obstruction for equal numerical caps uses Corollary 3.3 of Canonne, Jain, Kamath and Li.",
+      "works": [
+        {
+          "authors": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang",
+          "title": "Verification of Statistical Properties: Redefining the Possible",
+          "edition": "arXiv:2611.26951v1 (2026)",
+          "url": "https://arxiv.org/abs/2611.26951v1",
+          "locations": [
+            {
+              "label": "p. 22",
+              "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+            },
+            {
+              "label": "Theorem 5.7",
+              "url": "https://arxiv.org/pdf/2611.26951v1#page=23"
+            },
+            {
+              "label": "Open Problem 2",
+              "url": "https://arxiv.org/pdf/2611.26951v1#page=11"
+            }
+          ]
+        },
+        {
+          "authors": "Bhaswar B. Bhattacharya, Gregory Valiant",
+          "title": "Testing Closeness With Unequal Sized Samples",
+          "edition": "arXiv:1504.04599",
+          "url": "https://arxiv.org/abs/1504.04599",
+          "locations": []
+        },
+        {
+          "authors": "Ilias Diakonikolas, Themis Gouleakis, Daniel M. Kane, John Peebles, Eric Price",
+          "title": "Optimal Testing of Discrete Distributions with High Probability",
+          "edition": "arXiv:2009.06540v1, Theorem 1.2",
+          "url": "https://arxiv.org/abs/2009.06540v1",
+          "locations": []
+        },
+        {
+          "authors": "Oded Goldreich, Tal Herman, Guy Rothblum",
+          "title": "Interactive proof systems for FARNESS",
+          "edition": "ECCC TR25-201 (2025)",
+          "url": "https://eccc.weizmann.ac.il/report/2025/201/",
+          "locations": []
+        },
+        {
+          "authors": "Clément L. Canonne, Ayush Jain, Gautam Kamath, Jerry Li",
+          "title": "The Price of Tolerance in Distribution Testing",
+          "edition": "arXiv:2106.13414, Corollary 3.3, p. 14",
+          "url": "https://arxiv.org/pdf/2106.13414#page=14",
+          "locations": [
+            {
+              "label": "Corollary 3.3, p. 14",
+              "url": "https://arxiv.org/pdf/2106.13414#page=14"
+            }
+          ]
+        }
+      ]
+    },
+    "F04": {
+      "global_id": "CRY-01-F04",
+      "interpretation": "The farness verification task is from Canonne et al. The communication bounds below are conditional on a specified level of honest-verifier privacy. Herman studies communication lower bounds for verifying distribution properties. The two separated provers and the specified transcript model matter here.",
+      "works": [
+        {
+          "authors": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang",
+          "title": "Verification of Statistical Properties: Redefining the Possible",
+          "edition": "arXiv:2611.26951v1 (2026)",
+          "url": "https://arxiv.org/abs/2611.26951v1",
+          "locations": [
+            {
+              "label": "p. 22",
+              "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+            }
+          ]
+        },
+        {
+          "authors": "Tal Herman",
+          "title": "The Communication Complexity of Verifying Distribution Properties",
+          "edition": "ECCC TR26-321 (2026)",
+          "url": "https://eccc.weizmann.ac.il/report/2026/321/",
+          "locations": []
+        }
+      ]
+    },
+    "F05": {
+      "global_id": "CRY-01-F05",
+      "interpretation": "We use the sampling model of Canonne et al. Finite transcript counts enter through additional constraints on the possible simulations.",
+      "works": [
+        {
+          "authors": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang",
+          "title": "Verification of Statistical Properties: Redefining the Possible",
+          "edition": "arXiv:2611.26951v1 (2026)",
+          "url": "https://arxiv.org/abs/2611.26951v1",
+          "locations": [
+            {
+              "label": "p. 22",
+              "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+            }
+          ]
+        }
+      ]
+    },
+    "F06": {
+      "global_id": "CRY-01-F06",
+      "interpretation": "The distributional task follows Canonne et al. The optimization concerns the simulation error at a prescribed finite sample budget.",
+      "works": [
+        {
+          "authors": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang",
+          "title": "Verification of Statistical Properties: Redefining the Possible",
+          "edition": "arXiv:2611.26951v1 (2026)",
+          "url": "https://arxiv.org/abs/2611.26951v1",
+          "locations": [
+            {
+              "label": "p. 22",
+              "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+            }
+          ]
+        }
+      ]
+    },
+    "F07": {
+      "global_id": "CRY-01-F07",
+      "interpretation": "Canonne et al. supply the verification problem. Diakonikolas et al., Theorem 1.2, give the high-confidence sample order for ordinary closeness testing. We keep correctness and full-view simulation errors separate in a two-prover protocol.",
+      "works": [
+        {
+          "authors": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang",
+          "title": "Verification of Statistical Properties: Redefining the Possible",
+          "edition": "arXiv:2611.26951v1 (2026)",
+          "url": "https://arxiv.org/abs/2611.26951v1",
+          "locations": [
+            {
+              "label": "p. 22",
+              "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+            }
+          ]
+        },
+        {
+          "authors": "Ilias Diakonikolas, Themis Gouleakis, Daniel M. Kane, John Peebles, Eric Price",
+          "title": "Optimal Testing of Discrete Distributions with High Probability",
+          "edition": "arXiv:2009.06540v1, Theorem 1.2",
+          "url": "https://arxiv.org/abs/2009.06540v1",
+          "locations": []
+        }
+      ]
+    },
+    "F08": {
+      "global_id": "CRY-01-F08",
+      "interpretation": "The sampling and simulation roles are those of the farness problem of Canonne et al. We fix the honest-verifier budget before taking the indicated limits.",
+      "works": [
+        {
+          "authors": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang",
+          "title": "Verification of Statistical Properties: Redefining the Possible",
+          "edition": "arXiv:2611.26951v1 (2026)",
+          "url": "https://arxiv.org/abs/2611.26951v1",
+          "locations": [
+            {
+              "label": "p. 22",
+              "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+            }
+          ]
+        }
+      ]
+    },
+    "F09": {
+      "global_id": "CRY-01-F09",
+      "interpretation": "The verification problem is adapted from Canonne et al. The communication accounting includes the information exposed by the complete random tapes. Herman studies communication lower bounds for verifying distribution properties. The two separated provers and the specified transcript model matter here.",
+      "works": [
+        {
+          "authors": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang",
+          "title": "Verification of Statistical Properties: Redefining the Possible",
+          "edition": "arXiv:2611.26951v1 (2026)",
+          "url": "https://arxiv.org/abs/2611.26951v1",
+          "locations": [
+            {
+              "label": "p. 22",
+              "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+            }
+          ]
+        },
+        {
+          "authors": "Tal Herman",
+          "title": "The Communication Complexity of Verifying Distribution Properties",
+          "edition": "ECCC TR26-321 (2026)",
+          "url": "https://eccc.weizmann.ac.il/report/2026/321/",
+          "locations": []
+        }
+      ]
+    },
+    "F10": {
+      "global_id": "CRY-01-F10",
+      "interpretation": "The starting point is distribution verification as studied by Canonne et al. Allowing multiple rounds, feedback or entanglement changes the admissible strategies. Herman studies communication lower bounds for verifying distribution properties. The two separated provers and the specified transcript model matter here.",
+      "works": [
+        {
+          "authors": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang",
+          "title": "Verification of Statistical Properties: Redefining the Possible",
+          "edition": "arXiv:2611.26951v1 (2026)",
+          "url": "https://arxiv.org/abs/2611.26951v1",
+          "locations": [
+            {
+              "label": "p. 22",
+              "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+            }
+          ]
+        },
+        {
+          "authors": "Tal Herman",
+          "title": "The Communication Complexity of Verifying Distribution Properties",
+          "edition": "ECCC TR26-321 (2026)",
+          "url": "https://eccc.weizmann.ac.il/report/2026/321/",
+          "locations": []
+        }
+      ]
+    },
+    "F11": {
+      "global_id": "CRY-01-F11",
+      "interpretation": "The verifier and provers are as in the distributional problem of Canonne et al. The converse restricts the total number of possible classical transcripts. Herman studies communication lower bounds for verifying distribution properties. The two separated provers and the specified transcript model matter here.",
+      "works": [
+        {
+          "authors": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang",
+          "title": "Verification of Statistical Properties: Redefining the Possible",
+          "edition": "arXiv:2611.26951v1 (2026)",
+          "url": "https://arxiv.org/abs/2611.26951v1",
+          "locations": [
+            {
+              "label": "p. 22",
+              "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+            }
+          ]
+        },
+        {
+          "authors": "Tal Herman",
+          "title": "The Communication Complexity of Verifying Distribution Properties",
+          "edition": "ECCC TR26-321 (2026)",
+          "url": "https://eccc.weizmann.ac.il/report/2026/321/",
+          "locations": []
+        }
+      ]
+    },
+    "F12": {
+      "global_id": "CRY-01-F12",
+      "interpretation": "Canonne et al. state the general question in Open Problem 4 of the cited arXiv version. ECCC revision 2 numbers it Open Problem 3 and gives a flat-input protocol in Lemma 5.7. We distinguish individual-prover privacy from simulation of the verifier's entire view. Canonne et al., arXiv Theorem 5.7, already cover honest-verifier perfect simulation at disjointness.",
+      "works": [
+        {
+          "authors": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang",
+          "title": "Verification of Statistical Properties: Redefining the Possible",
+          "edition": "arXiv:2611.26951v1 (2026)",
+          "url": "https://arxiv.org/abs/2611.26951v1",
+          "locations": [
+            {
+              "label": "p. 22",
+              "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+            },
+            {
+              "label": "Theorem 5.7",
+              "url": "https://arxiv.org/pdf/2611.26951v1#page=23"
+            }
+          ]
+        },
+        {
+          "authors": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang",
+          "title": "Verification of Statistical Properties: Redefining the Possible",
+          "edition": "ECCC TR25-199, revision 2 (2026)",
+          "url": "https://eccc.weizmann.ac.il/report/2025/199/revision/2/download/",
+          "locations": []
+        }
+      ]
+    },
+    "F13": {
+      "global_id": "CRY-01-F13",
+      "interpretation": "Canonne et al., Open Problem 2, motivate the stronger simulation requirement. Feige, Kilian and Naor introduced private simultaneous messages. The conversion assumes effective access to the bounded verifier.",
+      "works": [
+        {
+          "authors": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang",
+          "title": "Verification of Statistical Properties: Redefining the Possible",
+          "edition": "arXiv:2611.26951v1 (2026)",
+          "url": "https://arxiv.org/abs/2611.26951v1",
+          "locations": [
+            {
+              "label": "p. 22",
+              "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+            },
+            {
+              "label": "Open Problem 2",
+              "url": "https://arxiv.org/pdf/2611.26951v1#page=11"
+            }
+          ]
+        },
+        {
+          "authors": "Uri Feige, Joe Kilian, Moni Naor",
+          "title": "A minimal model for secure computation (extended abstract)",
+          "edition": "STOC 1994, 554–563",
+          "url": "https://doi.org/10.1145/195058.195408",
+          "locations": []
+        }
+      ]
+    },
+    "F14": {
+      "global_id": "CRY-01-F14",
+      "interpretation": "The verification task is from Canonne et al. We use the private simultaneous message model of Feige, Kilian and Naor and count the table size for a specified two-exchange realization. Applebaum et al. study communication in the private simultaneous message model.",
+      "works": [
+        {
+          "authors": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang",
+          "title": "Verification of Statistical Properties: Redefining the Possible",
+          "edition": "arXiv:2611.26951v1 (2026)",
+          "url": "https://arxiv.org/abs/2611.26951v1",
+          "locations": [
+            {
+              "label": "p. 22",
+              "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+            }
+          ]
+        },
+        {
+          "authors": "Uri Feige, Joe Kilian, Moni Naor",
+          "title": "A minimal model for secure computation (extended abstract)",
+          "edition": "STOC 1994, 554–563",
+          "url": "https://doi.org/10.1145/195058.195408",
+          "locations": []
+        },
+        {
+          "authors": "Benny Applebaum, Thomas Holenstein, Manoj Mishra, Ofer Shayevitz",
+          "title": "The Communication Complexity of Private Simultaneous Messages, Revisited",
+          "edition": "ECCC TR18-033, revision 2",
+          "url": "https://eccc.weizmann.ac.il/report/2018/033/",
+          "locations": []
+        }
+      ]
+    },
+    "F15": {
+      "global_id": "CRY-01-F15",
+      "interpretation": "Canonne et al. formulate the distribution farness problem. The result here depends on the adversarial model. In particular, a nonsignalling strategy need not have a quantum realization. Goldreich, Herman and Rothblum consider a different access model with a single prover.",
+      "works": [
+        {
+          "authors": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang",
+          "title": "Verification of Statistical Properties: Redefining the Possible",
+          "edition": "arXiv:2611.26951v1 (2026)",
+          "url": "https://arxiv.org/abs/2611.26951v1",
+          "locations": [
+            {
+              "label": "p. 22",
+              "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+            }
+          ]
+        },
+        {
+          "authors": "Oded Goldreich, Tal Herman, Guy Rothblum",
+          "title": "Interactive proof systems for FARNESS",
+          "edition": "ECCC TR25-201 (2025)",
+          "url": "https://eccc.weizmann.ac.il/report/2025/201/",
+          "locations": []
+        }
+      ]
+    },
+    "F16": {
+      "global_id": "CRY-01-F16",
+      "interpretation": "The polynomial gives the probability of the complement of the event in Wästlund, Example 4.2. Equation (8) there gives the finite-string counting criterion. We reproduce this example and explicitly allow independent randomization, for which the admissible coefficients need only lie in the unit interval. The separation itself is prior work. The Bernoulli factory originates with Keane and O'Brien.",
+      "works": [
+        {
+          "authors": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang",
+          "title": "Verification of Statistical Properties: Redefining the Possible",
+          "edition": "arXiv:2611.26951v1 (2026)",
+          "url": "https://arxiv.org/abs/2611.26951v1",
+          "locations": [
+            {
+              "label": "p. 22",
+              "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+            }
+          ]
+        },
+        {
+          "authors": "Johan Wästlund",
+          "title": "Functions Arising by Coin Flipping",
+          "edition": "May 1999, Section 4, equation (8) and Example 4.2",
+          "url": "https://www.math.chalmers.se/~wastlund/coinFlip.pdf",
+          "locations": []
+        },
+        {
+          "authors": "Serban Nacu, Yuval Peres",
+          "title": "Fast simulation of new coins from old",
+          "edition": "Annals of Applied Probability 15 (2005), 93–115",
+          "url": "https://arxiv.org/abs/math/0309222",
+          "locations": []
+        },
+        {
+          "authors": "M. S. Keane, George L. O'Brien",
+          "title": "A Bernoulli factory",
+          "edition": "ACM Transactions on Modeling and Computer Simulation 4 (1994), 213–219",
+          "url": "https://doi.org/10.1145/175007.175019",
+          "locations": []
+        }
+      ]
+    },
+    "F17": {
+      "global_id": "CRY-01-F17",
+      "interpretation": "Molina and Watrous study hedging in independently administered tests. Artstein gives the random-selection criterion. We use a single classical prover and ask which outcome laws and payoffs follow from individual acceptance intervals. Canonne et al. motivate the verification setting.",
+      "works": [
+        {
+          "authors": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang",
+          "title": "Verification of Statistical Properties: Redefining the Possible",
+          "edition": "arXiv:2611.26951v1 (2026)",
+          "url": "https://arxiv.org/abs/2611.26951v1",
+          "locations": [
+            {
+              "label": "p. 22",
+              "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+            }
+          ]
+        },
+        {
+          "authors": "Abel Molina, John Watrous",
+          "title": "Hedging bets with correlated quantum strategies",
+          "edition": "arXiv:1104.1140v2 (2011)",
+          "url": "https://arxiv.org/abs/1104.1140v2",
+          "locations": []
+        },
+        {
+          "authors": "Zvi Artstein",
+          "title": "Distributions of random sets and random selections",
+          "edition": "Israel Journal of Mathematics 46 (1983), 313–324",
+          "url": "https://doi.org/10.1007/BF02762891",
+          "locations": []
+        }
+      ]
+    },
+    "F18": {
+      "global_id": "CRY-01-F18",
+      "interpretation": "The comparison uses the independent-test setting of Molina and Watrous and the random-set perspective of Artstein. Canonne et al. motivate the verification question. Here one classical prover coordinates responses to a nonmonotone reward.",
+      "works": [
+        {
+          "authors": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang",
+          "title": "Verification of Statistical Properties: Redefining the Possible",
+          "edition": "arXiv:2611.26951v1 (2026)",
+          "url": "https://arxiv.org/abs/2611.26951v1",
+          "locations": [
+            {
+              "label": "p. 22",
+              "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+            }
+          ]
+        },
+        {
+          "authors": "Abel Molina, John Watrous",
+          "title": "Hedging bets with correlated quantum strategies",
+          "edition": "arXiv:1104.1140v2 (2011)",
+          "url": "https://arxiv.org/abs/1104.1140v2",
+          "locations": []
+        },
+        {
+          "authors": "Zvi Artstein",
+          "title": "Distributions of random sets and random selections",
+          "edition": "Israel Journal of Mathematics 46 (1983), 313–324",
+          "url": "https://doi.org/10.1007/BF02762891",
+          "locations": []
+        }
+      ]
+    },
+    "F19": {
+      "global_id": "CRY-01-F19",
+      "interpretation": "The character expansion follows the method of generalized XOR games. The subset-to-tail implication is the generalized Chernoff bound of Panconesi and Srinivasan, stated by Impagliazzo and Kabanets as Theorem 1.1.",
+      "works": [
+        {
+          "authors": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang",
+          "title": "Verification of Statistical Properties: Redefining the Possible",
+          "edition": "arXiv:2611.26951v1 (2026)",
+          "url": "https://arxiv.org/abs/2611.26951v1",
+          "locations": [
+            {
+              "label": "p. 22",
+              "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+            }
+          ]
+        },
+        {
+          "authors": "Ravishankar Ramanathan, Remigiusz Augusiak, Gláucia Murta",
+          "title": "Generalized XOR games with $d$ outcomes and the task of non-local computation",
+          "edition": "arXiv:1502.02974v2 (2016)",
+          "url": "https://arxiv.org/abs/1502.02974v2",
+          "locations": []
+        },
+        {
+          "authors": "Alessandro Panconesi, Aravind Srinivasan",
+          "title": "Randomized Distributed Edge Coloring via an Extension of the Chernoff–Hoeffding Bounds",
+          "edition": "SIAM Journal on Computing 26 (1997), 350–368",
+          "url": "https://doi.org/10.1137/S0097539793250767",
+          "locations": []
+        },
+        {
+          "authors": "Russell Impagliazzo, Valentine Kabanets",
+          "title": "Constructive Proofs of Concentration Bounds",
+          "edition": "ECCC TR10-072 (2010), Theorem 1.1",
+          "url": "https://eccc.weizmann.ac.il/report/2010/072/",
+          "locations": []
+        }
+      ]
+    },
+    "F20": {
+      "global_id": "CRY-01-F20",
+      "interpretation": "The sampling problem of Canonne et al. motivates the experiment. We compute Bayes risk for a particular pair of priors and do not identify it with unrestricted minimax risk.",
+      "works": [
+        {
+          "authors": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang",
+          "title": "Verification of Statistical Properties: Redefining the Possible",
+          "edition": "arXiv:2611.26951v1 (2026)",
+          "url": "https://arxiv.org/abs/2611.26951v1",
+          "locations": [
+            {
+              "label": "p. 22",
+              "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+            }
+          ]
+        }
+      ]
+    },
+    "F21": {
+      "global_id": "CRY-01-F21",
+      "interpretation": "The verification setting is due to Canonne et al. We distinguish the communication model from noisy information processing and from private simultaneous messages, for which the relevant comparisons are Feige et al. and Ball et al. Private simultaneous messages originate with Feige, Kilian and Naor.",
+      "works": [
+        {
+          "authors": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang",
+          "title": "Verification of Statistical Properties: Redefining the Possible",
+          "edition": "arXiv:2611.26951v1 (2026)",
+          "url": "https://arxiv.org/abs/2611.26951v1",
+          "locations": [
+            {
+              "label": "p. 22",
+              "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+            }
+          ]
+        },
+        {
+          "authors": "Uriel Feige, Prabhakar Raghavan, David Peleg, Eli Upfal",
+          "title": "Computing with Noisy Information",
+          "edition": "SIAM Journal on Computing 23 (1994), 1001–1018",
+          "url": "https://doi.org/10.1137/S0097539791195877",
+          "locations": []
+        },
+        {
+          "authors": "Marshall Ball, Vladimir Podolskii, Morgan Prior",
+          "title": "Quasipolynomial-size Private Simultaneous Messages, Improved PIR and LDC",
+          "edition": "arXiv:2612.15483v1 (2026)",
+          "url": "https://arxiv.org/abs/2612.15483v1",
+          "locations": []
+        },
+        {
+          "authors": "Uri Feige, Joe Kilian, Moni Naor",
+          "title": "A minimal model for secure computation (extended abstract)",
+          "edition": "STOC 1994, 554–563",
+          "url": "https://doi.org/10.1145/195058.195408",
+          "locations": []
+        }
+      ]
+    },
+    "F22": {
+      "global_id": "CRY-01-F22",
+      "interpretation": "The problem and privacy definitions are adapted from Canonne et al. We analyze the communication of a two-stage construction under its stated resource assumptions. Canonne et al., arXiv Theorem 5.7, already cover honest-verifier perfect simulation at disjointness. Private simultaneous messages originate with Feige, Kilian and Naor.",
+      "works": [
+        {
+          "authors": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang",
+          "title": "Verification of Statistical Properties: Redefining the Possible",
+          "edition": "arXiv:2611.26951v1 (2026)",
+          "url": "https://arxiv.org/abs/2611.26951v1",
+          "locations": [
+            {
+              "label": "p. 22",
+              "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+            },
+            {
+              "label": "Theorem 5.7",
+              "url": "https://arxiv.org/pdf/2611.26951v1#page=23"
+            }
+          ]
+        },
+        {
+          "authors": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang",
+          "title": "Verification of Statistical Properties: Redefining the Possible",
+          "edition": "ECCC TR25-199, revision 2 (2026)",
+          "url": "https://eccc.weizmann.ac.il/report/2025/199/revision/2/download/",
+          "locations": []
+        },
+        {
+          "authors": "Uri Feige, Joe Kilian, Moni Naor",
+          "title": "A minimal model for secure computation (extended abstract)",
+          "edition": "STOC 1994, 554–563",
+          "url": "https://doi.org/10.1145/195058.195408",
+          "locations": []
+        }
+      ]
+    },
+    "F23": {
+      "global_id": "CRY-01-F23",
+      "interpretation": "Feige, Kilian and Naor introduced private simultaneous messages. Shinagawa et al. give a ternary comparison example. Ball et al. study general constructions. Our integer comparison allows decoding error while requiring exact transcript simulation. Applebaum et al. study communication in the private simultaneous message model.",
+      "works": [
+        {
+          "authors": "Kazumasa Shinagawa, Reo Eriguchi, Shohei Satake, Koji Nuida",
+          "title": "Private Simultaneous Messages Based on Quadratic Residues",
+          "edition": "arXiv:2209.01859v2 (2022)",
+          "url": "https://arxiv.org/abs/2209.01859v2",
+          "locations": []
+        },
+        {
+          "authors": "Marshall Ball, Vladimir Podolskii, Morgan Prior",
+          "title": "Quasipolynomial-size Private Simultaneous Messages, Improved PIR and LDC",
+          "edition": "arXiv:2612.15483v1 (2026)",
+          "url": "https://arxiv.org/abs/2612.15483v1",
+          "locations": []
+        },
+        {
+          "authors": "Uri Feige, Joe Kilian, Moni Naor",
+          "title": "A minimal model for secure computation (extended abstract)",
+          "edition": "STOC 1994, 554–563",
+          "url": "https://doi.org/10.1145/195058.195408",
+          "locations": []
+        },
+        {
+          "authors": "Benny Applebaum, Thomas Holenstein, Manoj Mishra, Ofer Shayevitz",
+          "title": "The Communication Complexity of Private Simultaneous Messages, Revisited",
+          "edition": "ECCC TR18-033, revision 2",
+          "url": "https://eccc.weizmann.ac.il/report/2018/033/",
+          "locations": []
+        }
+      ]
+    },
+    "F24": {
+      "global_id": "CRY-01-F24",
+      "interpretation": "Brakensiek, Gopi and Makam provide the higher-order coding context. Ramanathan, Augusiak and Murta give the generalized XOR-game framework. The criterion concerns the specified affine encodings.",
+      "works": [
+        {
+          "authors": "Joshua Brakensiek, Sivakanth Gopi, Visu Makam",
+          "title": "Generic Reed-Solomon Codes Achieve List-decoding Capacity",
+          "edition": "arXiv:2206.05256v4 (2024)",
+          "url": "https://arxiv.org/abs/2206.05256v4",
+          "locations": []
+        },
+        {
+          "authors": "Ravishankar Ramanathan, Remigiusz Augusiak, Gláucia Murta",
+          "title": "Generalized XOR games with $d$ outcomes and the task of non-local computation",
+          "edition": "arXiv:1502.02974v2 (2016)",
+          "url": "https://arxiv.org/abs/1502.02974v2",
+          "locations": []
+        }
+      ]
+    },
+    "F25": {
+      "global_id": "CRY-01-F25",
+      "interpretation": "The Helly theorem for Hamming balls is due to Alon, Jin and Sudakov. We use it as an input to the fixed-radius encoding argument.",
+      "works": [
+        {
+          "authors": "Noga Alon, Zhihan Jin, Benny Sudakov",
+          "title": "The Helly number of Hamming balls and related problems",
+          "edition": "arXiv:2405.10275v2 (2024)",
+          "url": "https://arxiv.org/abs/2405.10275v2",
+          "locations": []
+        }
+      ]
+    },
+    "H01": {
+      "global_id": "CRY-01-H01",
+      "interpretation": "Sample-based verification in Canonne et al. motivates the privacy constraint. The forced-one set family and its null distribution specify a separate finite decision problem.",
+      "works": [
+        {
+          "authors": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang",
+          "title": "Verification of Statistical Properties: Redefining the Possible",
+          "edition": "arXiv:2611.26951v1 (2026)",
+          "url": "https://arxiv.org/abs/2611.26951v1",
+          "locations": [
+            {
+              "label": "p. 22",
+              "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+            }
+          ]
+        }
+      ]
+    },
+    "H02": {
+      "global_id": "CRY-01-H02",
+      "interpretation": "The verification setting motivates the model. We study the asymptotic constants for a fixed family and specify when rationality of the input data is required.",
+      "works": [
+        {
+          "authors": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang",
+          "title": "Verification of Statistical Properties: Redefining the Possible",
+          "edition": "arXiv:2611.26951v1 (2026)",
+          "url": "https://arxiv.org/abs/2611.26951v1",
+          "locations": [
+            {
+              "label": "p. 22",
+              "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+            }
+          ]
+        }
+      ]
+    },
+    "H03": {
+      "global_id": "CRY-01-H03",
+      "interpretation": "We use a hidden-set formulation of the verification question. The fractional cover is the standard relaxation of a hitting-set problem. The sampling bound depends on the assumed null law.",
+      "works": [
+        {
+          "authors": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang",
+          "title": "Verification of Statistical Properties: Redefining the Possible",
+          "edition": "arXiv:2611.26951v1 (2026)",
+          "url": "https://arxiv.org/abs/2611.26951v1",
+          "locations": [
+            {
+              "label": "p. 22",
+              "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+            }
+          ]
+        }
+      ]
+    },
+    "H04": {
+      "global_id": "CRY-01-H04",
+      "interpretation": "The underlying detection problem is a finite special case motivated by sample verification. The objective is to include one hidden position in a list of prescribed size.",
+      "works": [
+        {
+          "authors": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang",
+          "title": "Verification of Statistical Properties: Redefining the Possible",
+          "edition": "arXiv:2611.26951v1 (2026)",
+          "url": "https://arxiv.org/abs/2611.26951v1",
+          "locations": [
+            {
+              "label": "p. 22",
+              "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+            }
+          ]
+        }
+      ]
+    },
+    "H05": {
+      "global_id": "CRY-01-H05",
+      "interpretation": "Blackwell supplies the comparison of experiments. Keane and O'Brien and subsequently Nacu and Peres study the Bernoulli factory. We allow a finite family of finite-alphabet experiments and distinguish almost sure stopping from integrable stopping times.",
+      "works": [
+        {
+          "authors": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang",
+          "title": "Verification of Statistical Properties: Redefining the Possible",
+          "edition": "arXiv:2611.26951v1 (2026)",
+          "url": "https://arxiv.org/abs/2611.26951v1",
+          "locations": [
+            {
+              "label": "p. 22",
+              "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+            }
+          ]
+        },
+        {
+          "authors": "David Blackwell",
+          "title": "Equivalent Comparisons of Experiments",
+          "edition": "Annals of Mathematical Statistics 24 (1953), 265–272",
+          "url": "https://doi.org/10.1214/aoms/1177729032",
+          "locations": []
+        },
+        {
+          "authors": "Serban Nacu, Yuval Peres",
+          "title": "Fast simulation of new coins from old",
+          "edition": "Annals of Applied Probability 15 (2005), 93–115",
+          "url": "https://arxiv.org/abs/math/0309222",
+          "locations": []
+        },
+        {
+          "authors": "M. S. Keane, George L. O'Brien",
+          "title": "A Bernoulli factory",
+          "edition": "ACM Transactions on Modeling and Computer Simulation 4 (1994), 213–219",
+          "url": "https://doi.org/10.1145/175007.175019",
+          "locations": []
+        }
+      ]
+    },
+    "H06": {
+      "global_id": "CRY-01-H06",
+      "interpretation": "Sample-based verification motivates the model. Local balance suffices for the size-based layer formula. Other priors can permit different scalar recursions.",
+      "works": [
+        {
+          "authors": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang",
+          "title": "Verification of Statistical Properties: Redefining the Possible",
+          "edition": "arXiv:2611.26951v1 (2026)",
+          "url": "https://arxiv.org/abs/2611.26951v1",
+          "locations": [
+            {
+              "label": "p. 22",
+              "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+            }
+          ]
+        }
+      ]
+    },
+    "K01": {
+      "global_id": "CRY-01-K01",
+      "interpretation": "Renner and Wolf introduced the four-letter candidate. Khesin, Tung and Vedula formulate Conjecture 7.5. This proposed resolution addresses the one-letter question. Uniformity over all blocklengths in their Conjecture 7.1 requires a further argument.",
+      "works": [
+        {
+          "authors": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula",
+          "title": "New Properties of Intrinsic Information and Their Relation to Bound Secrecy",
+          "edition": "arXiv:2308.09031v2 (2023)",
+          "url": "https://arxiv.org/abs/2308.09031v2",
+          "locations": [
+            {
+              "label": "p. 16",
+              "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+            },
+            {
+              "label": "p. 19",
+              "url": "https://arxiv.org/pdf/2308.09031v2#page=19"
+            }
+          ]
+        },
+        {
+          "authors": "Renato Renner, Stefan Wolf",
+          "title": "New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction",
+          "edition": "EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+          "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+          "locations": []
+        }
+      ]
+    },
+    "K02": {
+      "global_id": "CRY-01-K02",
+      "interpretation": "Renner and Wolf introduced the four-letter candidate. Theorem 7.2 and the displayed tables are due to Khesin, Tung and Vedula. The possible correction concerns zero-mass rows and the conventions used to define conditional probabilities. It remains a proposed clarification.",
+      "works": [
+        {
+          "authors": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula",
+          "title": "New Properties of Intrinsic Information and Their Relation to Bound Secrecy",
+          "edition": "arXiv:2308.09031v2 (2023)",
+          "url": "https://arxiv.org/abs/2308.09031v2",
+          "locations": [
+            {
+              "label": "p. 17",
+              "url": "https://arxiv.org/pdf/2308.09031v2#page=17"
+            },
+            {
+              "label": "p. 19",
+              "url": "https://arxiv.org/pdf/2308.09031v2#page=19"
+            },
+            {
+              "label": "p. 16",
+              "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+            },
+            {
+              "label": "p. 18",
+              "url": "https://arxiv.org/pdf/2308.09031v2#page=18"
+            }
+          ]
+        },
+        {
+          "authors": "Renato Renner, Stefan Wolf",
+          "title": "New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction",
+          "edition": "EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+          "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+          "locations": []
+        }
+      ]
+    },
+    "K03": {
+      "global_id": "CRY-01-K03",
+      "interpretation": "Renner and Wolf introduced the four-letter candidate. Khesin, Tung and Vedula state Conjecture 7.11 by reference to their Theorem 7.10. We analyze the interpretations separately and specify which maps and quantifiers enter each calculation.",
+      "works": [
+        {
+          "authors": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula",
+          "title": "New Properties of Intrinsic Information and Their Relation to Bound Secrecy",
+          "edition": "arXiv:2308.09031v2 (2023)",
+          "url": "https://arxiv.org/abs/2308.09031v2",
+          "locations": [
+            {
+              "label": "p. 21",
+              "url": "https://arxiv.org/pdf/2308.09031v2#page=21"
+            }
+          ]
+        },
+        {
+          "authors": "Renato Renner, Stefan Wolf",
+          "title": "New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction",
+          "edition": "EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+          "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+          "locations": []
+        }
+      ]
+    },
+    "K04": {
+      "global_id": "CRY-01-K04",
+      "interpretation": "Renner and Wolf introduced the four-letter candidate. Conjecture 7.1 of Khesin, Tung and Vedula requires a single parameter for all blocklengths. The parameter in the present statement may depend on the length.",
+      "works": [
+        {
+          "authors": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula",
+          "title": "New Properties of Intrinsic Information and Their Relation to Bound Secrecy",
+          "edition": "arXiv:2308.09031v2 (2023)",
+          "url": "https://arxiv.org/abs/2308.09031v2",
+          "locations": [
+            {
+              "label": "p. 16",
+              "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+            }
+          ]
+        },
+        {
+          "authors": "Renato Renner, Stefan Wolf",
+          "title": "New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction",
+          "edition": "EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+          "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+          "locations": []
+        }
+      ]
+    },
+    "K05": {
+      "global_id": "CRY-01-K05",
+      "interpretation": "We use the four-letter source of Renner and Wolf as studied by Khesin, Tung and Vedula. A necessary lower bound for universal erasure has a different quantifier from a sufficient threshold for one specified rule.",
+      "works": [
+        {
+          "authors": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula",
+          "title": "New Properties of Intrinsic Information and Their Relation to Bound Secrecy",
+          "edition": "arXiv:2308.09031v2 (2023)",
+          "url": "https://arxiv.org/abs/2308.09031v2",
+          "locations": [
+            {
+              "label": "p. 16",
+              "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+            }
+          ]
+        },
+        {
+          "authors": "Renato Renner, Stefan Wolf",
+          "title": "New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction",
+          "edition": "EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+          "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+          "locations": []
+        }
+      ]
+    },
+    "K06": {
+      "global_id": "CRY-01-K06",
+      "interpretation": "Renner and Wolf introduced the four-letter candidate. The one-letter problem is extracted from the binarization questions of Khesin, Tung and Vedula. One party retains the entire opposite letter in the comparison.",
+      "works": [
+        {
+          "authors": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula",
+          "title": "New Properties of Intrinsic Information and Their Relation to Bound Secrecy",
+          "edition": "arXiv:2308.09031v2 (2023)",
+          "url": "https://arxiv.org/abs/2308.09031v2",
+          "locations": [
+            {
+              "label": "p. 16",
+              "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+            }
+          ]
+        },
+        {
+          "authors": "Renato Renner, Stefan Wolf",
+          "title": "New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction",
+          "edition": "EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+          "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+          "locations": []
+        }
+      ]
+    },
+    "K07": {
+      "global_id": "CRY-01-K07",
+      "interpretation": "Renner and Wolf introduced the four-letter candidate. The binarization question follows Khesin, Tung and Vedula. We distinguish deterministic rules from randomization and compare the formulation with the bound-information work of Pauwels, Gisin and Renner.",
+      "works": [
+        {
+          "authors": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula",
+          "title": "New Properties of Intrinsic Information and Their Relation to Bound Secrecy",
+          "edition": "arXiv:2308.09031v2 (2023)",
+          "url": "https://arxiv.org/abs/2308.09031v2",
+          "locations": [
+            {
+              "label": "p. 16",
+              "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+            }
+          ]
+        },
+        {
+          "authors": "Jef Pauwels, Nicolas Gisin, Renato Renner",
+          "title": "Bipartite Bound Information Exists",
+          "edition": "arXiv:2607.25838v2 (2026)",
+          "url": "https://arxiv.org/abs/2607.25838v2",
+          "locations": [
+            {
+              "label": "p. 14",
+              "url": "https://arxiv.org/pdf/2607.25838v2#page=14"
+            }
+          ]
+        },
+        {
+          "authors": "Renato Renner, Stefan Wolf",
+          "title": "New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction",
+          "edition": "EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+          "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+          "locations": []
+        }
+      ]
+    },
+    "K08": {
+      "global_id": "CRY-01-K08",
+      "interpretation": "Renner and Wolf introduced the four-letter candidate. We use the all-length formulation motivated by Khesin, Tung and Vedula. The conversion between private randomization and deterministic outputs uses additional independent copies.",
+      "works": [
+        {
+          "authors": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula",
+          "title": "New Properties of Intrinsic Information and Their Relation to Bound Secrecy",
+          "edition": "arXiv:2308.09031v2 (2023)",
+          "url": "https://arxiv.org/abs/2308.09031v2",
+          "locations": [
+            {
+              "label": "p. 16",
+              "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+            }
+          ]
+        },
+        {
+          "authors": "Renato Renner, Stefan Wolf",
+          "title": "New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction",
+          "edition": "EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+          "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+          "locations": []
+        }
+      ]
+    },
+    "K09": {
+      "global_id": "CRY-01-K09",
+      "interpretation": "Intrinsic information is due to Maurer and Wolf. Christandl, Renner and Wolf give a cardinality bound. Khesin, Tung and Vedula and Pauwels, Gisin and Renner supply the secrecy context. The conic criterion assumes a binary terminal.",
+      "works": [
+        {
+          "authors": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula",
+          "title": "New Properties of Intrinsic Information and Their Relation to Bound Secrecy",
+          "edition": "arXiv:2308.09031v2 (2023)",
+          "url": "https://arxiv.org/abs/2308.09031v2",
+          "locations": [
+            {
+              "label": "p. 16",
+              "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+            }
+          ]
+        },
+        {
+          "authors": "Jef Pauwels, Nicolas Gisin, Renato Renner",
+          "title": "Bipartite Bound Information Exists",
+          "edition": "arXiv:2607.25838v2 (2026)",
+          "url": "https://arxiv.org/abs/2607.25838v2",
+          "locations": [
+            {
+              "label": "p. 14",
+              "url": "https://arxiv.org/pdf/2607.25838v2#page=14"
+            }
+          ]
+        },
+        {
+          "authors": "Ueli Maurer, Stefan Wolf",
+          "title": "Unconditionally Secure Key Agreement and the Intrinsic Conditional Information",
+          "edition": "IEEE Transactions on Information Theory 45 (1999), 499–514",
+          "url": "https://crypto.ethz.ch/publications/MauWol99a.html",
+          "locations": []
+        },
+        {
+          "authors": "Matthias Christandl, Renato Renner, Stefan Wolf",
+          "title": "A Property of the Intrinsic Mutual Information",
+          "edition": "ISIT 2003",
+          "url": "https://crypto.ethz.ch/publications/files/ChReWo03b.pdf",
+          "locations": []
+        }
+      ]
+    },
+    "K10": {
+      "global_id": "CRY-01-K10",
+      "interpretation": "The distribution is the specialization at $\\alpha=4$ of Example 3 of Gisin and Wolf (2000), after relabelling. Gisin, Renner and Wolf give a later treatment. The two-copy calculation concerns deterministic binary rules in Conjecture 6.1 of Khesin, Tung and Vedula.",
+      "works": [
+        {
+          "authors": "Nicolas Gisin, Stefan Wolf",
+          "title": "Linking Classical and Quantum Key Agreement: Is There “Bound Information”?",
+          "edition": "arXiv:quant-ph/0005042 (2000)",
+          "url": "https://arxiv.org/pdf/quant-ph/0005042#page=14",
+          "locations": [
+            {
+              "label": "Example 3, p. 14",
+              "url": "https://arxiv.org/pdf/quant-ph/0005042#page=14"
+            }
+          ]
+        },
+        {
+          "authors": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula",
+          "title": "New Properties of Intrinsic Information and Their Relation to Bound Secrecy",
+          "edition": "arXiv:2308.09031v2 (2023)",
+          "url": "https://arxiv.org/abs/2308.09031v2",
+          "locations": [
+            {
+              "label": "p. 12",
+              "url": "https://arxiv.org/pdf/2308.09031v2#page=12"
+            }
+          ]
+        },
+        {
+          "authors": "Nicolas Gisin, Renato Renner, Stefan Wolf",
+          "title": "Linking Classical and Quantum Key Agreement: Is There a Classical Analog to Bound Entanglement?",
+          "edition": "Algorithmica 34 (2002), 389–412",
+          "url": "https://crypto.ethz.ch/publications/GiReWo02.html",
+          "locations": []
+        }
+      ]
+    },
+    "K11": {
+      "global_id": "CRY-01-K11",
+      "interpretation": "Renner and Wolf introduced the four-letter candidate. We specialize the processing question of Khesin, Tung and Vedula to a filtered table. The rejection step and the elimination argument use the stated support constraints.",
+      "works": [
+        {
+          "authors": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula",
+          "title": "New Properties of Intrinsic Information and Their Relation to Bound Secrecy",
+          "edition": "arXiv:2308.09031v2 (2023)",
+          "url": "https://arxiv.org/abs/2308.09031v2",
+          "locations": [
+            {
+              "label": "p. 16",
+              "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+            }
+          ]
+        },
+        {
+          "authors": "Renato Renner, Stefan Wolf",
+          "title": "New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction",
+          "edition": "EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+          "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+          "locations": []
+        }
+      ]
+    },
+    "K12": {
+      "global_id": "CRY-01-K12",
+      "interpretation": "The source is due to Renner and Wolf. Khesin, Tung and Vedula study its binarizations. We impose a common processing map for a whole subspace of rules and state the associated normalization.",
+      "works": [
+        {
+          "authors": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula",
+          "title": "New Properties of Intrinsic Information and Their Relation to Bound Secrecy",
+          "edition": "arXiv:2308.09031v2 (2023)",
+          "url": "https://arxiv.org/abs/2308.09031v2",
+          "locations": [
+            {
+              "label": "p. 16",
+              "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+            }
+          ]
+        },
+        {
+          "authors": "Renato Renner, Stefan Wolf",
+          "title": "New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction",
+          "edition": "EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+          "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+          "locations": []
+        }
+      ]
+    },
+    "K13": {
+      "global_id": "CRY-01-K13",
+      "interpretation": "Renner and Wolf introduced the four-letter candidate. The four-letter table follows Khesin, Tung and Vedula. We impose parallel difference constraints on one-letter rules and retain the other party's entire observation.",
+      "works": [
+        {
+          "authors": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula",
+          "title": "New Properties of Intrinsic Information and Their Relation to Bound Secrecy",
+          "edition": "arXiv:2308.09031v2 (2023)",
+          "url": "https://arxiv.org/abs/2308.09031v2",
+          "locations": [
+            {
+              "label": "p. 16",
+              "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+            }
+          ]
+        },
+        {
+          "authors": "Renato Renner, Stefan Wolf",
+          "title": "New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction",
+          "edition": "EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+          "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+          "locations": []
+        }
+      ]
+    },
+    "K14": {
+      "global_id": "CRY-01-K14",
+      "interpretation": "We use the Renner–Wolf source as formulated by Khesin, Tung and Vedula to compare product processing and joint processing. The class of partitions available to the eavesdropper is an explicit parameter.",
+      "works": [
+        {
+          "authors": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula",
+          "title": "New Properties of Intrinsic Information and Their Relation to Bound Secrecy",
+          "edition": "arXiv:2308.09031v2 (2023)",
+          "url": "https://arxiv.org/abs/2308.09031v2",
+          "locations": [
+            {
+              "label": "p. 16",
+              "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+            }
+          ]
+        },
+        {
+          "authors": "Renato Renner, Stefan Wolf",
+          "title": "New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction",
+          "edition": "EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+          "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+          "locations": []
+        }
+      ]
+    },
+    "K15": {
+      "global_id": "CRY-01-K15",
+      "interpretation": "Renner and Wolf introduced the source studied in Section 7 of Khesin, Tung and Vedula. We require posterior independence of both complete class words and distinguish joint from sequential processing.",
+      "works": [
+        {
+          "authors": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula",
+          "title": "New Properties of Intrinsic Information and Their Relation to Bound Secrecy",
+          "edition": "arXiv:2308.09031v2 (2023)",
+          "url": "https://arxiv.org/abs/2308.09031v2",
+          "locations": [
+            {
+              "label": "p. 16",
+              "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+            }
+          ]
+        },
+        {
+          "authors": "Renato Renner, Stefan Wolf",
+          "title": "New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction",
+          "edition": "EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+          "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+          "locations": []
+        }
+      ]
+    },
+    "K16": {
+      "global_id": "CRY-01-K16",
+      "interpretation": "Renner and Wolf introduced the four-letter candidate. We work in the binarization framework of Khesin, Tung and Vedula. Appending a parity block changes the tested output and the required length.",
+      "works": [
+        {
+          "authors": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula",
+          "title": "New Properties of Intrinsic Information and Their Relation to Bound Secrecy",
+          "edition": "arXiv:2308.09031v2 (2023)",
+          "url": "https://arxiv.org/abs/2308.09031v2",
+          "locations": [
+            {
+              "label": "p. 16",
+              "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+            }
+          ]
+        },
+        {
+          "authors": "Renato Renner, Stefan Wolf",
+          "title": "New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction",
+          "edition": "EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+          "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+          "locations": []
+        }
+      ]
+    },
+    "K17": {
+      "global_id": "CRY-01-K17",
+      "interpretation": "Renner and Wolf introduced the four-letter candidate. The question originates in the search for obstructions to the erasure problem of Khesin, Tung and Vedula. We impose explicit smoothness and support hypotheses on the witnesses.",
+      "works": [
+        {
+          "authors": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula",
+          "title": "New Properties of Intrinsic Information and Their Relation to Bound Secrecy",
+          "edition": "arXiv:2308.09031v2 (2023)",
+          "url": "https://arxiv.org/abs/2308.09031v2",
+          "locations": [
+            {
+              "label": "p. 16",
+              "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+            }
+          ]
+        },
+        {
+          "authors": "Renato Renner, Stefan Wolf",
+          "title": "New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction",
+          "edition": "EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+          "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+          "locations": []
+        }
+      ]
+    },
+    "K18": {
+      "global_id": "CRY-01-K18",
+      "interpretation": "Renner and Wolf introduced the four-letter candidate. Khesin, Tung and Vedula ask for exact erasure. We quantify the error of a single channel that is required to apply to multiple rules.",
+      "works": [
+        {
+          "authors": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula",
+          "title": "New Properties of Intrinsic Information and Their Relation to Bound Secrecy",
+          "edition": "arXiv:2308.09031v2 (2023)",
+          "url": "https://arxiv.org/abs/2308.09031v2",
+          "locations": [
+            {
+              "label": "p. 16",
+              "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+            }
+          ]
+        },
+        {
+          "authors": "Renato Renner, Stefan Wolf",
+          "title": "New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction",
+          "edition": "EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+          "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+          "locations": []
+        }
+      ]
+    },
+    "K19": {
+      "global_id": "CRY-01-K19",
+      "interpretation": "Renner and Wolf introduced the four-letter candidate. We use the four-letter table of Khesin, Tung and Vedula. Comparisons of posterior covariance depend on which observations are retained.",
+      "works": [
+        {
+          "authors": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula",
+          "title": "New Properties of Intrinsic Information and Their Relation to Bound Secrecy",
+          "edition": "arXiv:2308.09031v2 (2023)",
+          "url": "https://arxiv.org/abs/2308.09031v2",
+          "locations": [
+            {
+              "label": "p. 16",
+              "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+            }
+          ]
+        },
+        {
+          "authors": "Renato Renner, Stefan Wolf",
+          "title": "New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction",
+          "edition": "EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+          "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+          "locations": []
+        }
+      ]
+    },
+    "K20": {
+      "global_id": "CRY-01-K20",
+      "interpretation": "Renner and Wolf introduced the four-letter candidate. The underlying problem is the binarization question of Khesin, Tung and Vedula. We analyze a restricted family of harmonic tests and the information certified by that family.",
+      "works": [
+        {
+          "authors": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula",
+          "title": "New Properties of Intrinsic Information and Their Relation to Bound Secrecy",
+          "edition": "arXiv:2308.09031v2 (2023)",
+          "url": "https://arxiv.org/abs/2308.09031v2",
+          "locations": [
+            {
+              "label": "p. 16",
+              "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+            }
+          ]
+        },
+        {
+          "authors": "Renato Renner, Stefan Wolf",
+          "title": "New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction",
+          "edition": "EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+          "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+          "locations": []
+        }
+      ]
+    },
+    "K21": {
+      "global_id": "CRY-01-K21",
+      "interpretation": "The source is due to Renner and Wolf and analyzed by Khesin, Tung and Vedula. We compare one-copy phase bounds with the secrecy criteria of Pauwels, Gisin and Renner and of Mishra and Senthilkumar.",
+      "works": [
+        {
+          "authors": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula",
+          "title": "New Properties of Intrinsic Information and Their Relation to Bound Secrecy",
+          "edition": "arXiv:2308.09031v2 (2023)",
+          "url": "https://arxiv.org/abs/2308.09031v2",
+          "locations": [
+            {
+              "label": "p. 16",
+              "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+            }
+          ]
+        },
+        {
+          "authors": "Renato Renner, Stefan Wolf",
+          "title": "New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction",
+          "edition": "EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+          "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+          "locations": []
+        },
+        {
+          "authors": "Jef Pauwels, Nicolas Gisin, Renato Renner",
+          "title": "Bipartite Bound Information Exists",
+          "edition": "arXiv:2607.25838v2 (2026)",
+          "url": "https://arxiv.org/abs/2607.25838v2",
+          "locations": []
+        },
+        {
+          "authors": "Ansh Mishra, Aryan Senthilkumar",
+          "title": "Resolution of the BB84 bound-secrecy problem and exact limits of classical key distillation",
+          "edition": "arXiv:2612.06566v1 (2026)",
+          "url": "https://arxiv.org/abs/2612.06566v1",
+          "locations": []
+        }
+      ]
+    },
+    "K22": {
+      "global_id": "CRY-01-K22",
+      "interpretation": "Renner and Wolf introduced the four-letter candidate. Khesin, Tung and Vedula and Pauwels, Gisin and Renner give the source and secrecy context. We optimize a phase-based agreement and leakage criterion. Mishra and Senthilkumar, Lemma 1, give a related zero-rate criterion.",
+      "works": [
+        {
+          "authors": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula",
+          "title": "New Properties of Intrinsic Information and Their Relation to Bound Secrecy",
+          "edition": "arXiv:2308.09031v2 (2023)",
+          "url": "https://arxiv.org/abs/2308.09031v2",
+          "locations": [
+            {
+              "label": "p. 16",
+              "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+            }
+          ]
+        },
+        {
+          "authors": "Jef Pauwels, Nicolas Gisin, Renato Renner",
+          "title": "Bipartite Bound Information Exists",
+          "edition": "arXiv:2607.25838v2 (2026)",
+          "url": "https://arxiv.org/abs/2607.25838v2",
+          "locations": [
+            {
+              "label": "p. 14",
+              "url": "https://arxiv.org/pdf/2607.25838v2#page=14"
+            }
+          ]
+        },
+        {
+          "authors": "Renato Renner, Stefan Wolf",
+          "title": "New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction",
+          "edition": "EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+          "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+          "locations": []
+        },
+        {
+          "authors": "Ansh Mishra, Aryan Senthilkumar",
+          "title": "Resolution of the BB84 bound-secrecy problem and exact limits of classical key distillation",
+          "edition": "arXiv:2612.06566v1 (2026)",
+          "url": "https://arxiv.org/abs/2612.06566v1",
+          "locations": []
+        }
+      ]
+    },
+    "K23": {
+      "global_id": "CRY-01-K23",
+      "interpretation": "Renner and Wolf introduced the four-letter candidate. The source and its secrecy motivation follow Khesin, Tung and Vedula and Pauwels, Gisin and Renner. We examine the support size of a posterior representation of the stated optimum. Mishra and Senthilkumar, Lemma 1, give a related zero-rate criterion.",
+      "works": [
+        {
+          "authors": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula",
+          "title": "New Properties of Intrinsic Information and Their Relation to Bound Secrecy",
+          "edition": "arXiv:2308.09031v2 (2023)",
+          "url": "https://arxiv.org/abs/2308.09031v2",
+          "locations": [
+            {
+              "label": "p. 16",
+              "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+            }
+          ]
+        },
+        {
+          "authors": "Jef Pauwels, Nicolas Gisin, Renato Renner",
+          "title": "Bipartite Bound Information Exists",
+          "edition": "arXiv:2607.25838v2 (2026)",
+          "url": "https://arxiv.org/abs/2607.25838v2",
+          "locations": [
+            {
+              "label": "p. 14",
+              "url": "https://arxiv.org/pdf/2607.25838v2#page=14"
+            }
+          ]
+        },
+        {
+          "authors": "Renato Renner, Stefan Wolf",
+          "title": "New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction",
+          "edition": "EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+          "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+          "locations": []
+        },
+        {
+          "authors": "Ansh Mishra, Aryan Senthilkumar",
+          "title": "Resolution of the BB84 bound-secrecy problem and exact limits of classical key distillation",
+          "edition": "arXiv:2612.06566v1 (2026)",
+          "url": "https://arxiv.org/abs/2612.06566v1",
+          "locations": []
+        }
+      ]
+    },
+    "K24": {
+      "global_id": "CRY-01-K24",
+      "interpretation": "The model follows the treatment of the Renner–Wolf source by Khesin, Tung and Vedula. A fixed nonnegative rank-one decomposition used to compare absolute moments need not be obtainable by processing the original labels.",
+      "works": [
+        {
+          "authors": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula",
+          "title": "New Properties of Intrinsic Information and Their Relation to Bound Secrecy",
+          "edition": "arXiv:2308.09031v2 (2023)",
+          "url": "https://arxiv.org/abs/2308.09031v2",
+          "locations": [
+            {
+              "label": "p. 16",
+              "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+            }
+          ]
+        },
+        {
+          "authors": "Renato Renner, Stefan Wolf",
+          "title": "New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction",
+          "edition": "EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+          "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+          "locations": []
+        }
+      ]
+    },
+    "K25": {
+      "global_id": "CRY-01-K25",
+      "interpretation": "Renner and Wolf introduced the four-letter candidate. We work with the four-letter table of Khesin, Tung and Vedula. The product-score comparison is a restricted optimization over rank-one mixtures.",
+      "works": [
+        {
+          "authors": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula",
+          "title": "New Properties of Intrinsic Information and Their Relation to Bound Secrecy",
+          "edition": "arXiv:2308.09031v2 (2023)",
+          "url": "https://arxiv.org/abs/2308.09031v2",
+          "locations": [
+            {
+              "label": "p. 16",
+              "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+            }
+          ]
+        },
+        {
+          "authors": "Renato Renner, Stefan Wolf",
+          "title": "New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction",
+          "edition": "EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+          "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+          "locations": []
+        }
+      ]
+    },
+    "K26": {
+      "global_id": "CRY-01-K26",
+      "interpretation": "The source is due to Renner and Wolf. Khesin, Tung and Vedula study its binarizations. The comparison distinguishes a joint mixture on three copies from products of one-copy mixtures.",
+      "works": [
+        {
+          "authors": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula",
+          "title": "New Properties of Intrinsic Information and Their Relation to Bound Secrecy",
+          "edition": "arXiv:2308.09031v2 (2023)",
+          "url": "https://arxiv.org/abs/2308.09031v2",
+          "locations": [
+            {
+              "label": "p. 16",
+              "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+            }
+          ]
+        },
+        {
+          "authors": "Renato Renner, Stefan Wolf",
+          "title": "New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction",
+          "edition": "EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+          "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+          "locations": []
+        }
+      ]
+    },
+    "L01": {
+      "global_id": "CRY-01-L01",
+      "interpretation": "Majenz et al., Proposition 3.3, prove equality for two players with binary observations and a binary target. Escolà-Farràs et al., Theorem C.6, prove the corresponding three-player theorem. Their Section 1.2 asks about more players. Here the common target remains binary and each finite observation alphabet is unrestricted.",
+      "works": [
+        {
+          "authors": "Llorenç Escolà-Farràs, Jaròn Has, Maris Ozols, Christian Schaffner, Mehrdad Tahmasbi",
+          "title": "Parallel repetition of local simultaneous state discrimination",
+          "edition": "arXiv:2211.06456v2 (2025)",
+          "url": "https://arxiv.org/abs/2211.06456v2",
+          "locations": [
+            {
+              "label": "p. 4",
+              "url": "https://arxiv.org/pdf/2211.06456v2#page=4"
+            },
+            {
+              "label": "Theorem C.6",
+              "url": "https://arxiv.org/pdf/2211.06456v2#page=33"
+            }
+          ]
+        },
+        {
+          "authors": "Christian Majenz, Maris Ozols, Christian Schaffner, Mehrdad Tahmasbi",
+          "title": "Local simultaneous state discrimination",
+          "edition": "Physical Review A 109 (2024), 052217. Preprint, Proposition 3.3",
+          "url": "https://arxiv.org/abs/2111.01209",
+          "locations": []
+        }
+      ]
+    },
+    "L02": {
+      "global_id": "CRY-01-L02",
+      "interpretation": "We use the discrimination model of Majenz et al. and the binary-target setting of Escolà-Farràs et al. The conflict graph is bipartite. The computation applies the max-flow min-cut theorem of Ford and Fulkerson.",
+      "works": [
+        {
+          "authors": "Llorenç Escolà-Farràs, Jaròn Has, Maris Ozols, Christian Schaffner, Mehrdad Tahmasbi",
+          "title": "Parallel repetition of local simultaneous state discrimination",
+          "edition": "arXiv:2211.06456v2 (2025)",
+          "url": "https://arxiv.org/abs/2211.06456v2",
+          "locations": [
+            {
+              "label": "p. 4",
+              "url": "https://arxiv.org/pdf/2211.06456v2#page=4"
+            },
+            {
+              "label": "Theorem C.6",
+              "url": "https://arxiv.org/pdf/2211.06456v2#page=33"
+            }
+          ]
+        },
+        {
+          "authors": "Christian Majenz, Maris Ozols, Christian Schaffner, Mehrdad Tahmasbi",
+          "title": "Local simultaneous state discrimination",
+          "edition": "Physical Review A 109 (2024), 052217. Preprint, Proposition 3.3",
+          "url": "https://arxiv.org/abs/2111.01209",
+          "locations": []
+        },
+        {
+          "authors": "L. R. Ford, Jr., D. R. Fulkerson",
+          "title": "Maximal Flow Through a Network",
+          "edition": "Canadian Journal of Mathematics 8 (1956), 399–404",
+          "url": "https://doi.org/10.4153/CJM-1956-045-5",
+          "locations": []
+        }
+      ]
+    },
+    "L03": {
+      "global_id": "CRY-01-L03",
+      "interpretation": "The repeated local discrimination problem is studied by Escolà-Farràs et al. Here a single parity is scored, and the joint noise law may correlate the players and the copies.",
+      "works": [
+        {
+          "authors": "Llorenç Escolà-Farràs, Jaròn Has, Maris Ozols, Christian Schaffner, Mehrdad Tahmasbi",
+          "title": "Parallel repetition of local simultaneous state discrimination",
+          "edition": "arXiv:2211.06456v2 (2025)",
+          "url": "https://arxiv.org/abs/2211.06456v2",
+          "locations": [
+            {
+              "label": "p. 4",
+              "url": "https://arxiv.org/pdf/2211.06456v2#page=4"
+            },
+            {
+              "label": "Theorem C.6",
+              "url": "https://arxiv.org/pdf/2211.06456v2#page=33"
+            }
+          ]
+        },
+        {
+          "authors": "Christian Majenz, Maris Ozols, Christian Schaffner, Mehrdad Tahmasbi",
+          "title": "Local simultaneous state discrimination",
+          "edition": "Physical Review A 109 (2024), 052217. Preprint, Proposition 3.3",
+          "url": "https://arxiv.org/abs/2111.01209",
+          "locations": []
+        }
+      ]
+    },
+    "L04": {
+      "global_id": "CRY-01-L04",
+      "interpretation": "The discrimination question follows Majenz et al. and Escolà-Farràs et al. The proof uses the common-component structure studied by Witsenhausen together with the stated local support hypotheses.",
+      "works": [
+        {
+          "authors": "Llorenç Escolà-Farràs, Jaròn Has, Maris Ozols, Christian Schaffner, Mehrdad Tahmasbi",
+          "title": "Parallel repetition of local simultaneous state discrimination",
+          "edition": "arXiv:2211.06456v2 (2025)",
+          "url": "https://arxiv.org/abs/2211.06456v2",
+          "locations": [
+            {
+              "label": "p. 4",
+              "url": "https://arxiv.org/pdf/2211.06456v2#page=4"
+            },
+            {
+              "label": "Theorem C.6",
+              "url": "https://arxiv.org/pdf/2211.06456v2#page=33"
+            }
+          ]
+        },
+        {
+          "authors": "Christian Majenz, Maris Ozols, Christian Schaffner, Mehrdad Tahmasbi",
+          "title": "Local simultaneous state discrimination",
+          "edition": "Physical Review A 109 (2024), 052217. Preprint, Proposition 3.3",
+          "url": "https://arxiv.org/abs/2111.01209",
+          "locations": []
+        },
+        {
+          "authors": "Hans S. Witsenhausen",
+          "title": "On Sequences of Pairs of Dependent Random Variables",
+          "edition": "SIAM Journal on Applied Mathematics 28 (1975), 100–113",
+          "url": "https://doi.org/10.1137/0128010",
+          "locations": []
+        }
+      ]
+    },
+    "L05": {
+      "global_id": "CRY-01-L05",
+      "interpretation": "The local discrimination framework follows Majenz et al. and Escolà-Farràs et al. We consider the parity of independent labels when the conditional joint states have full support on the entire local tensor product.",
+      "works": [
+        {
+          "authors": "Llorenç Escolà-Farràs, Jaròn Has, Maris Ozols, Christian Schaffner, Mehrdad Tahmasbi",
+          "title": "Parallel repetition of local simultaneous state discrimination",
+          "edition": "arXiv:2211.06456v2 (2025)",
+          "url": "https://arxiv.org/abs/2211.06456v2",
+          "locations": [
+            {
+              "label": "p. 4",
+              "url": "https://arxiv.org/pdf/2211.06456v2#page=4"
+            },
+            {
+              "label": "Theorem C.6",
+              "url": "https://arxiv.org/pdf/2211.06456v2#page=33"
+            }
+          ]
+        },
+        {
+          "authors": "Christian Majenz, Maris Ozols, Christian Schaffner, Mehrdad Tahmasbi",
+          "title": "Local simultaneous state discrimination",
+          "edition": "Physical Review A 109 (2024), 052217. Preprint, Proposition 3.3",
+          "url": "https://arxiv.org/abs/2111.01209",
+          "locations": []
+        }
+      ]
+    },
+    "Q01": {
+      "global_id": "CRY-01-Q01",
+      "interpretation": "Botteron et al. formulate the joint guessing bound in Conjecture 1. The constructions studied by Bhattacharyya, Broadbent and Culf and by Ananth, Ragavan and Sahai address the wider encryption problem. The candidate violation here concerns a specific family of Clifford encodings. Botteron, Designolle and Fawzi and Ragavan also study Pauli encodings. Botteron proves the $17/32$ score and violations for $K\\ge205$ in Theorems 3.1 and 4.2. Appendix A agrees with the local data here after the transformations given in the complementary-labels paper. Relative to that version, the additional finite range covered here is $179\\le K\\le204$. Combining our witness with his Theorem 4.1 places the first violation in $[77,179]$ inclusive. Its exact location is unknown.",
+      "works": [
+        {
+          "authors": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette",
+          "title": "Towards Unconditional Uncloneable Encryption",
+          "edition": "Quantum 10, 2157 (2026)",
+          "url": "https://doi.org/10.22331/q-2026-07-08-2157",
+          "locations": [
+            {
+              "label": "p. 12",
+              "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+            }
+          ]
+        },
+        {
+          "authors": "Archishna Bhattacharyya, Anne Broadbent, Eric Culf",
+          "title": "The uncloneable bit exists",
+          "edition": "arXiv:2603.08916v3 (2026)",
+          "url": "https://arxiv.org/abs/2603.08916v3",
+          "locations": []
+        },
+        {
+          "authors": "Archishna Bhattacharyya, Anne Broadbent, Eric Culf",
+          "title": "Unconditional uncloneable encryption of arbitrary messages",
+          "edition": "arXiv:2607.28561v2 (2026)",
+          "url": "https://arxiv.org/abs/2607.28561v2",
+          "locations": []
+        },
+        {
+          "authors": "Prabhanjan Ananth, Seyoon Ragavan, Amit Sahai",
+          "title": "Unconditional Unclonable Encryption",
+          "edition": "arXiv:2607.21551 (2026)",
+          "url": "https://arxiv.org/abs/2607.21551",
+          "locations": []
+        },
+        {
+          "authors": "Pierre Botteron, Sébastien Designolle, Omar Fawzi",
+          "title": "Pauli Encodings & Unclonable Encryption",
+          "edition": "arXiv:2607.28602v2 (2026)",
+          "url": "https://arxiv.org/abs/2607.28602v2",
+          "locations": []
+        },
+        {
+          "authors": "Seyoon Ragavan",
+          "title": "Efficient Unclonable Encryption from Pauli Eigenstates",
+          "edition": "arXiv:2607.21811v2 (2026)",
+          "url": "https://arxiv.org/abs/2607.21811v2",
+          "locations": []
+        },
+        {
+          "authors": "Pierre Botteron",
+          "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure",
+          "url": "https://arxiv.org/abs/2612.27196v1",
+          "edition": "arXiv:2612.27196v1 (2026)",
+          "locations": [
+            {
+              "label": "Theorem 3.1",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=7"
+            },
+            {
+              "label": "Theorem 4.1",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=8"
+            },
+            {
+              "label": "Theorem 4.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=9"
+            },
+            {
+              "label": "Proposition 5.1 and Theorem 5.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=10"
+            },
+            {
+              "label": "Appendix A",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=16"
+            },
+            {
+              "label": "Appendix B.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=18"
+            }
+          ]
+        }
+      ]
+    },
+    "Q02": {
+      "global_id": "CRY-01-Q02",
+      "interpretation": "Botteron et al., Section 4.2 and Theorem 9, already prove the noiseless bound through seven keys. Conway's Theorem 1(1) explicitly extends their identity to noise. Botteron, Designolle and Fawzi report third-level numerical checks through forty. The claims for larger key counts rely on exact finite certificates. Botteron, Theorem 4.1 and Appendix B.2, gives equality through 76 keys, with degree-five squares for 71 through 76. Our fourth-level proof ends at 70. Combining the two bounds with the construction in CRY-01-Q01 leaves 77 through 178 undecided by this comparison.",
+      "works": [
+        {
+          "authors": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette",
+          "title": "Towards Unconditional Uncloneable Encryption",
+          "edition": "Quantum 10, 2157 (2026)",
+          "url": "https://doi.org/10.22331/q-2026-07-08-2157",
+          "locations": [
+            {
+              "label": "p. 12",
+              "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+            },
+            {
+              "label": "Section 4.2",
+              "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=17"
+            },
+            {
+              "label": "Theorem 9",
+              "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=21"
+            }
+          ]
+        },
+        {
+          "authors": "Pierre Botteron, Sébastien Designolle, Omar Fawzi",
+          "title": "Pauli Encodings & Unclonable Encryption",
+          "edition": "arXiv:2607.28602v2 (2026)",
+          "url": "https://arxiv.org/abs/2607.28602v2",
+          "locations": [
+            {
+              "label": "p. 24",
+              "url": "https://arxiv.org/pdf/2607.28602v2#page=24"
+            },
+            {
+              "label": "Proposition 5.14",
+              "url": "https://arxiv.org/pdf/2607.28602v2#page=22"
+            }
+          ]
+        },
+        {
+          "authors": "Clayton Conway",
+          "title": "Exact Operator-Valued NPA Bounds and the 3-dB Unheralded Loss Cliff for Pauli Unclonable Encryption, with Typicality-Sliced Shortened-Hamming Thresholds for Noisy Certified Deletion",
+          "edition": "Zenodo, version 1.0.0 (2026), Theorem 1(1)",
+          "url": "https://doi.org/10.5281/zenodo.25157931",
+          "locations": [
+            {
+              "label": "Concept record",
+              "url": "https://doi.org/10.5281/zenodo.25157930"
+            }
+          ]
+        },
+        {
+          "authors": "Miguel Navascués, Stefano Pironio, Antonio Acín",
+          "title": "A convergent hierarchy of semidefinite programs characterizing the set of quantum correlations",
+          "edition": "arXiv:0803.4290 (2008)",
+          "url": "https://arxiv.org/abs/0803.4290",
+          "locations": []
+        },
+        {
+          "authors": "Pierre Botteron",
+          "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure",
+          "url": "https://arxiv.org/abs/2612.27196v1",
+          "edition": "arXiv:2612.27196v1 (2026)",
+          "locations": [
+            {
+              "label": "Theorem 3.1",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=7"
+            },
+            {
+              "label": "Theorem 4.1",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=8"
+            },
+            {
+              "label": "Theorem 4.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=9"
+            },
+            {
+              "label": "Proposition 5.1 and Theorem 5.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=10"
+            },
+            {
+              "label": "Appendix A",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=16"
+            },
+            {
+              "label": "Appendix B.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=18"
+            }
+          ]
+        }
+      ]
+    },
+    "Q03": {
+      "global_id": "CRY-01-Q03",
+      "interpretation": "The first-level value is due to Botteron et al., Theorem 9, restated by Botteron, Designolle and Fawzi in Proposition 5.14. Earlier numerical comparisons reached seventeen keys at level two and forty at level three. The rational witness at seventeen distinguishes numerical agreement from equality at level two. Conway's Theorem 1(1) reproduces the noiseless range through seven. Botteron, Section 4 and Appendix B.2, also identifies the cutoffs $7,16,40,70$ and treats 71 through 76 at degree five. We give explicit rational witnesses and propagation of strict gaps beyond the cutoffs at the stated levels. A gap at level four is compatible with physical equality at degree five.",
+      "works": [
+        {
+          "authors": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette",
+          "title": "Towards Unconditional Uncloneable Encryption",
+          "edition": "Quantum 10, 2157 (2026)",
+          "url": "https://doi.org/10.22331/q-2026-07-08-2157",
+          "locations": [
+            {
+              "label": "p. 12",
+              "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+            },
+            {
+              "label": "Section 4.2",
+              "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=17"
+            },
+            {
+              "label": "Theorem 9",
+              "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=21"
+            }
+          ]
+        },
+        {
+          "authors": "Pierre Botteron, Sébastien Designolle, Omar Fawzi",
+          "title": "Pauli Encodings & Unclonable Encryption",
+          "edition": "arXiv:2607.28602v2 (2026)",
+          "url": "https://arxiv.org/abs/2607.28602v2",
+          "locations": [
+            {
+              "label": "p. 24",
+              "url": "https://arxiv.org/pdf/2607.28602v2#page=24"
+            },
+            {
+              "label": "Proposition 5.14",
+              "url": "https://arxiv.org/pdf/2607.28602v2#page=22"
+            }
+          ]
+        },
+        {
+          "authors": "Clayton Conway",
+          "title": "Exact Operator-Valued NPA Bounds and the 3-dB Unheralded Loss Cliff for Pauli Unclonable Encryption, with Typicality-Sliced Shortened-Hamming Thresholds for Noisy Certified Deletion",
+          "edition": "Zenodo, version 1.0.0 (2026), Theorem 1(1)",
+          "url": "https://doi.org/10.5281/zenodo.25157931",
+          "locations": [
+            {
+              "label": "Concept record",
+              "url": "https://doi.org/10.5281/zenodo.25157930"
+            }
+          ]
+        },
+        {
+          "authors": "Miguel Navascués, Stefano Pironio, Antonio Acín",
+          "title": "A convergent hierarchy of semidefinite programs characterizing the set of quantum correlations",
+          "edition": "arXiv:0803.4290 (2008)",
+          "url": "https://arxiv.org/abs/0803.4290",
+          "locations": []
+        },
+        {
+          "authors": "Pierre Botteron",
+          "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure",
+          "url": "https://arxiv.org/abs/2612.27196v1",
+          "edition": "arXiv:2612.27196v1 (2026)",
+          "locations": [
+            {
+              "label": "Theorem 3.1",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=7"
+            },
+            {
+              "label": "Theorem 4.1",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=8"
+            },
+            {
+              "label": "Theorem 4.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=9"
+            },
+            {
+              "label": "Proposition 5.1 and Theorem 5.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=10"
+            },
+            {
+              "label": "Appendix A",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=16"
+            },
+            {
+              "label": "Appendix B.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=18"
+            }
+          ]
+        }
+      ]
+    },
+    "Q04": {
+      "global_id": "CRY-01-Q04",
+      "interpretation": "Botteron et al. provide the game. Broadbent and Culf establish rigidity for the BB84 monogamy game. Here stability is conditioned on agreement certificates, with an additional marginal constraint for channels. Botteron's Theorem 4.1 gives the physical value through 76. Equality of optimal scores alone yields neither our stability constants nor the rigidity assertion for 71 through 76.",
+      "works": [
+        {
+          "authors": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette",
+          "title": "Towards Unconditional Uncloneable Encryption",
+          "edition": "Quantum 10, 2157 (2026)",
+          "url": "https://doi.org/10.22331/q-2026-07-08-2157",
+          "locations": [
+            {
+              "label": "p. 12",
+              "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+            }
+          ]
+        },
+        {
+          "authors": "Anne Broadbent, Eric Culf",
+          "title": "Rigidity for Monogamy-of-Entanglement Games",
+          "edition": "arXiv:2111.08081v2 (2023)",
+          "url": "https://arxiv.org/abs/2111.08081v2",
+          "locations": []
+        },
+        {
+          "authors": "Pierre Botteron",
+          "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure",
+          "url": "https://arxiv.org/abs/2612.27196v1",
+          "edition": "arXiv:2612.27196v1 (2026)",
+          "locations": [
+            {
+              "label": "Theorem 3.1",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=7"
+            },
+            {
+              "label": "Theorem 4.1",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=8"
+            },
+            {
+              "label": "Theorem 4.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=9"
+            },
+            {
+              "label": "Proposition 5.1 and Theorem 5.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=10"
+            },
+            {
+              "label": "Appendix A",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=16"
+            },
+            {
+              "label": "Appendix B.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=18"
+            }
+          ]
+        }
+      ]
+    },
+    "Q05": {
+      "global_id": "CRY-01-Q05",
+      "interpretation": "Botteron et al. determine the first-level bound. Botteron, Designolle and Fawzi analyze its limit and higher relaxations. Here physical strategies and asymptotic estimates for diffuse priors have separate roles. Botteron, Proposition 5.1 and Theorem 5.2, gives the stronger uniform-limit upper bound $0.5437938734$ (strict). The diffuse-prior limit theorem here transfers this improvement to the same limit. It supplies no replacement intercept for the finite-prior estimate. The complementary-labels paper compares the local reflections from Appendix A.",
+      "works": [
+        {
+          "authors": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette",
+          "title": "Towards Unconditional Uncloneable Encryption",
+          "edition": "Quantum 10, 2157 (2026)",
+          "url": "https://doi.org/10.22331/q-2026-07-08-2157",
+          "locations": [
+            {
+              "label": "p. 12",
+              "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+            }
+          ]
+        },
+        {
+          "authors": "Pierre Botteron, Sébastien Designolle, Omar Fawzi",
+          "title": "Pauli Encodings & Unclonable Encryption",
+          "edition": "arXiv:2607.28602v2 (2026)",
+          "url": "https://arxiv.org/abs/2607.28602v2",
+          "locations": [
+            {
+              "label": "p. 24",
+              "url": "https://arxiv.org/pdf/2607.28602v2#page=24"
+            }
+          ]
+        },
+        {
+          "authors": "Pierre Botteron",
+          "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure",
+          "url": "https://arxiv.org/abs/2612.27196v1",
+          "edition": "arXiv:2612.27196v1 (2026)",
+          "locations": [
+            {
+              "label": "Theorem 3.1",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=7"
+            },
+            {
+              "label": "Theorem 4.1",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=8"
+            },
+            {
+              "label": "Theorem 4.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=9"
+            },
+            {
+              "label": "Proposition 5.1 and Theorem 5.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=10"
+            },
+            {
+              "label": "Appendix A",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=16"
+            },
+            {
+              "label": "Appendix B.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=18"
+            }
+          ]
+        }
+      ]
+    },
+    "Q06": {
+      "global_id": "CRY-01-Q06",
+      "interpretation": "The limiting semidefinite programs are studied by Botteron, Designolle and Fawzi. Their symmetry reduction and numerical estimates are prior work. Exact constraints and certified bounds are identified separately. The upper bound $0.5437938734$ in Botteron's Theorem 5.2 concerns the physical limit. The two enclosures here take the number of keys to infinity at a fixed relaxation level.",
+      "works": [
+        {
+          "authors": "Pierre Botteron, Sébastien Designolle, Omar Fawzi",
+          "title": "Pauli Encodings & Unclonable Encryption",
+          "edition": "arXiv:2607.28602v2 (2026)",
+          "url": "https://arxiv.org/abs/2607.28602v2",
+          "locations": [
+            {
+              "label": "p. 24",
+              "url": "https://arxiv.org/pdf/2607.28602v2#page=24"
+            }
+          ]
+        },
+        {
+          "authors": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette",
+          "title": "Towards Unconditional Uncloneable Encryption",
+          "edition": "Quantum 10, 2157 (2026)",
+          "url": "https://doi.org/10.22331/q-2026-07-08-2157",
+          "locations": []
+        },
+        {
+          "authors": "Miguel Navascués, Stefano Pironio, Antonio Acín",
+          "title": "A convergent hierarchy of semidefinite programs characterizing the set of quantum correlations",
+          "edition": "arXiv:0803.4290 (2008)",
+          "url": "https://arxiv.org/abs/0803.4290",
+          "locations": []
+        },
+        {
+          "authors": "Pierre Botteron",
+          "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure",
+          "url": "https://arxiv.org/abs/2612.27196v1",
+          "edition": "arXiv:2612.27196v1 (2026)",
+          "locations": [
+            {
+              "label": "Theorem 3.1",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=7"
+            },
+            {
+              "label": "Theorem 4.1",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=8"
+            },
+            {
+              "label": "Theorem 4.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=9"
+            },
+            {
+              "label": "Proposition 5.1 and Theorem 5.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=10"
+            },
+            {
+              "label": "Appendix A",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=16"
+            },
+            {
+              "label": "Appendix B.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=18"
+            }
+          ]
+        }
+      ]
+    },
+    "Q07": {
+      "global_id": "CRY-01-Q07",
+      "interpretation": "We use the reference probability in Conjecture 1 of Botteron et al. The two calculations concern distinct resources. The exclusion for one resource does not bound all physical strategies. Botteron establishes violations from 205 keys in Theorem 4.2. Our fixed-resource comparison at 179 keys and the exclusion for the original box have separate hypotheses.",
+      "works": [
+        {
+          "authors": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette",
+          "title": "Towards Unconditional Uncloneable Encryption",
+          "edition": "Quantum 10, 2157 (2026)",
+          "url": "https://doi.org/10.22331/q-2026-07-08-2157",
+          "locations": [
+            {
+              "label": "p. 12",
+              "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+            }
+          ]
+        },
+        {
+          "authors": "Pierre Botteron",
+          "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure",
+          "url": "https://arxiv.org/abs/2612.27196v1",
+          "edition": "arXiv:2612.27196v1 (2026)",
+          "locations": [
+            {
+              "label": "Theorem 3.1",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=7"
+            },
+            {
+              "label": "Theorem 4.1",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=8"
+            },
+            {
+              "label": "Theorem 4.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=9"
+            },
+            {
+              "label": "Proposition 5.1 and Theorem 5.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=10"
+            },
+            {
+              "label": "Appendix A",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=16"
+            },
+            {
+              "label": "Appendix B.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=18"
+            }
+          ]
+        }
+      ]
+    },
+    "Q08": {
+      "global_id": "CRY-01-Q08",
+      "interpretation": "The physical problem follows Botteron et al. The symmetry-reduced moment hierarchy is studied by Botteron, Designolle and Fawzi. A separation at a fixed truncation has a different meaning from a physical violation. Botteron's Theorem 4.1 resolves physical equality through 76 keys. The lower witness in this entry concerns a formal functional at 100 keys. It has no implication of physical attainability.",
+      "works": [
+        {
+          "authors": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette",
+          "title": "Towards Unconditional Uncloneable Encryption",
+          "edition": "Quantum 10, 2157 (2026)",
+          "url": "https://doi.org/10.22331/q-2026-07-08-2157",
+          "locations": [
+            {
+              "label": "p. 12",
+              "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+            }
+          ]
+        },
+        {
+          "authors": "Pierre Botteron, Sébastien Designolle, Omar Fawzi",
+          "title": "Pauli Encodings & Unclonable Encryption",
+          "edition": "arXiv:2607.28602v2 (2026)",
+          "url": "https://arxiv.org/abs/2607.28602v2",
+          "locations": [
+            {
+              "label": "p. 24",
+              "url": "https://arxiv.org/pdf/2607.28602v2#page=24"
+            }
+          ]
+        },
+        {
+          "authors": "Miguel Navascués, Stefano Pironio, Antonio Acín",
+          "title": "A convergent hierarchy of semidefinite programs characterizing the set of quantum correlations",
+          "edition": "arXiv:0803.4290 (2008)",
+          "url": "https://arxiv.org/abs/0803.4290",
+          "locations": []
+        },
+        {
+          "authors": "Pierre Botteron",
+          "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure",
+          "url": "https://arxiv.org/abs/2612.27196v1",
+          "edition": "arXiv:2612.27196v1 (2026)",
+          "locations": [
+            {
+              "label": "Theorem 3.1",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=7"
+            },
+            {
+              "label": "Theorem 4.1",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=8"
+            },
+            {
+              "label": "Theorem 4.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=9"
+            },
+            {
+              "label": "Proposition 5.1 and Theorem 5.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=10"
+            },
+            {
+              "label": "Appendix A",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=16"
+            },
+            {
+              "label": "Appendix B.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=18"
+            }
+          ]
+        }
+      ]
+    },
+    "Q09": {
+      "global_id": "CRY-01-Q09",
+      "interpretation": "The underlying conjecture is due to Botteron et al. The additional Clifford-direction restriction at one receiver is essential in the proof. Wehner and Winter give the uncertainty bound for anticommuting observables.",
+      "works": [
+        {
+          "authors": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette",
+          "title": "Towards Unconditional Uncloneable Encryption",
+          "edition": "Quantum 10, 2157 (2026)",
+          "url": "https://doi.org/10.22331/q-2026-07-08-2157",
+          "locations": [
+            {
+              "label": "p. 12",
+              "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+            }
+          ]
+        },
+        {
+          "authors": "Stephanie Wehner, Andreas Winter",
+          "title": "Higher entropic uncertainty relations for anti-commuting observables",
+          "edition": "arXiv:0710.1185v2",
+          "url": "https://arxiv.org/abs/0710.1185v2",
+          "locations": []
+        }
+      ]
+    },
+    "Q10": {
+      "global_id": "CRY-01-Q10",
+      "interpretation": "We consider the joint guessing problem of Botteron et al. with an explicit restriction on one receiver's dimension. This restriction must be retained when taking limits.",
+      "works": [
+        {
+          "authors": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette",
+          "title": "Towards Unconditional Uncloneable Encryption",
+          "edition": "Quantum 10, 2157 (2026)",
+          "url": "https://doi.org/10.22331/q-2026-07-08-2157",
+          "locations": [
+            {
+              "label": "p. 12",
+              "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+            }
+          ]
+        }
+      ]
+    },
+    "Q11": {
+      "global_id": "CRY-01-Q11",
+      "interpretation": "The benchmark is from Botteron et al. The hypotheses below distinguish a Schmidt-number condition across a specified cut from a local dimension bound.",
+      "works": [
+        {
+          "authors": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette",
+          "title": "Towards Unconditional Uncloneable Encryption",
+          "edition": "Quantum 10, 2157 (2026)",
+          "url": "https://doi.org/10.22331/q-2026-07-08-2157",
+          "locations": [
+            {
+              "label": "p. 12",
+              "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+            }
+          ]
+        },
+        {
+          "authors": "Pierre Botteron",
+          "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure",
+          "url": "https://arxiv.org/abs/2612.27196v1",
+          "edition": "arXiv:2612.27196v1 (2026)",
+          "locations": [
+            {
+              "label": "Theorem 3.1",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=7"
+            },
+            {
+              "label": "Theorem 4.1",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=8"
+            },
+            {
+              "label": "Theorem 4.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=9"
+            },
+            {
+              "label": "Proposition 5.1 and Theorem 5.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=10"
+            },
+            {
+              "label": "Appendix A",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=16"
+            },
+            {
+              "label": "Appendix B.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=18"
+            }
+          ]
+        }
+      ]
+    },
+    "Q12": {
+      "global_id": "CRY-01-Q12",
+      "interpretation": "We study the game of Botteron et al. under specified pairwise commutation signs at one receiver. The resulting finite optimization depends on these signs. Xu, Schwonnek and Winter study Pauli numerical ranges via graph parameters.",
+      "works": [
+        {
+          "authors": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette",
+          "title": "Towards Unconditional Uncloneable Encryption",
+          "edition": "Quantum 10, 2157 (2026)",
+          "url": "https://doi.org/10.22331/q-2026-07-08-2157",
+          "locations": [
+            {
+              "label": "p. 12",
+              "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+            }
+          ]
+        },
+        {
+          "authors": "Zhen-Peng Xu, René Schwonnek, Andreas Winter",
+          "title": "Bounding the joint numerical range of Pauli strings by graph parameters",
+          "edition": "arXiv:2308.00753v2 (2024)",
+          "url": "https://arxiv.org/abs/2308.00753v2",
+          "locations": []
+        }
+      ]
+    },
+    "Q13": {
+      "global_id": "CRY-01-Q13",
+      "interpretation": "Botteron et al. prove the case of a common commuting family of receiver reflections in Proposition 2 on page 13. Xu, Schwonnek and Winter study graph bounds for Pauli observables. The present condition concerns bipartite neighborhoods in an anticommutation graph.",
+      "works": [
+        {
+          "authors": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette",
+          "title": "Towards Unconditional Uncloneable Encryption",
+          "edition": "Quantum 10, 2157 (2026)",
+          "url": "https://doi.org/10.22331/q-2026-07-08-2157",
+          "locations": [
+            {
+              "label": "Proposition 2, p. 13",
+              "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=13"
+            }
+          ]
+        },
+        {
+          "authors": "Zhen-Peng Xu, René Schwonnek, Andreas Winter",
+          "title": "Bounding the joint numerical range of Pauli strings by graph parameters",
+          "edition": "arXiv:2308.00753v2 (2024)",
+          "url": "https://arxiv.org/abs/2308.00753v2",
+          "locations": []
+        }
+      ]
+    },
+    "Q14": {
+      "global_id": "CRY-01-Q14",
+      "interpretation": "Botteron et al. analyze the uniform level-one problem. We consider a known prior and distinguish optimization of a moment relaxation from attainability by measurements.",
+      "works": [
+        {
+          "authors": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette",
+          "title": "Towards Unconditional Uncloneable Encryption",
+          "edition": "Quantum 10, 2157 (2026)",
+          "url": "https://doi.org/10.22331/q-2026-07-08-2157",
+          "locations": [
+            {
+              "label": "p. 12",
+              "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+            }
+          ]
+        }
+      ]
+    },
+    "Q15": {
+      "global_id": "CRY-01-Q15",
+      "interpretation": "The anticommuting referee measurements are those of Botteron et al. We study a single receiver's prediction region with a bound on the Schmidt number. Wehner and Winter give the uncertainty bound for anticommuting observables.",
+      "works": [
+        {
+          "authors": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette",
+          "title": "Towards Unconditional Uncloneable Encryption",
+          "edition": "Quantum 10, 2157 (2026)",
+          "url": "https://doi.org/10.22331/q-2026-07-08-2157",
+          "locations": [
+            {
+              "label": "p. 12",
+              "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+            }
+          ]
+        },
+        {
+          "authors": "Stephanie Wehner, Andreas Winter",
+          "title": "Higher entropic uncertainty relations for anti-commuting observables",
+          "edition": "arXiv:0710.1185v2",
+          "url": "https://arxiv.org/abs/0710.1185v2",
+          "locations": []
+        }
+      ]
+    },
+    "Q16": {
+      "global_id": "CRY-01-Q16",
+      "interpretation": "The comparison is with the Clifford monogamy inequality proposed by Botteron et al. We specify the measurement dimensions and use a separate real representation for the two-qubit estimates. Wehner and Winter give the uncertainty bound for anticommuting observables. Xu, Schwonnek and Winter study Pauli numerical ranges via graph parameters.",
+      "works": [
+        {
+          "authors": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette",
+          "title": "Towards Unconditional Uncloneable Encryption",
+          "edition": "Quantum 10, 2157 (2026)",
+          "url": "https://doi.org/10.22331/q-2026-07-08-2157",
+          "locations": [
+            {
+              "label": "p. 12",
+              "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+            }
+          ]
+        },
+        {
+          "authors": "Zhen-Peng Xu, René Schwonnek, Andreas Winter",
+          "title": "Bounding the joint numerical range of Pauli strings by graph parameters",
+          "edition": "arXiv:2308.00753v2 (2024)",
+          "url": "https://arxiv.org/abs/2308.00753v2",
+          "locations": []
+        },
+        {
+          "authors": "Stephanie Wehner, Andreas Winter",
+          "title": "Higher entropic uncertainty relations for anti-commuting observables",
+          "edition": "arXiv:0710.1185v2",
+          "url": "https://arxiv.org/abs/0710.1185v2",
+          "locations": []
+        }
+      ]
+    },
+    "Q17": {
+      "global_id": "CRY-01-Q17",
+      "interpretation": "The joint guessing problem follows Botteron et al. The partial transpose is taken on a specified marginal. Conclusions about entanglement depend on this choice of cut. The partial-transpose criterion is due to Peres.",
+      "works": [
+        {
+          "authors": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette",
+          "title": "Towards Unconditional Uncloneable Encryption",
+          "edition": "Quantum 10, 2157 (2026)",
+          "url": "https://doi.org/10.22331/q-2026-07-08-2157",
+          "locations": [
+            {
+              "label": "p. 12",
+              "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+            }
+          ]
+        },
+        {
+          "authors": "Asher Peres",
+          "title": "Separability Criterion for Density Matrices",
+          "edition": "Physical Review Letters 77 (1996), 1413–1415",
+          "url": "https://arxiv.org/abs/quant-ph/9604005",
+          "locations": []
+        }
+      ]
+    },
+    "Q18": {
+      "global_id": "CRY-01-Q18",
+      "interpretation": "The quadratic inequality under examination is a strengthening of a bound for the game of Botteron et al. An obstruction to the strengthening need not violate the underlying conjecture.",
+      "works": [
+        {
+          "authors": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette",
+          "title": "Towards Unconditional Uncloneable Encryption",
+          "edition": "Quantum 10, 2157 (2026)",
+          "url": "https://doi.org/10.22331/q-2026-07-08-2157",
+          "locations": [
+            {
+              "label": "p. 12",
+              "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+            }
+          ]
+        }
+      ]
+    },
+    "Q19": {
+      "global_id": "CRY-01-Q19",
+      "interpretation": "The anticommuting measurement family follows Botteron et al. We optimize over nonsignalling assemblages with several receivers. Physical implementation of such an assemblage is a separate question. Wehner and Winter give the uncertainty bound for anticommuting observables.",
+      "works": [
+        {
+          "authors": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette",
+          "title": "Towards Unconditional Uncloneable Encryption",
+          "edition": "Quantum 10, 2157 (2026)",
+          "url": "https://doi.org/10.22331/q-2026-07-08-2157",
+          "locations": [
+            {
+              "label": "p. 12",
+              "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+            }
+          ]
+        },
+        {
+          "authors": "Stephanie Wehner, Andreas Winter",
+          "title": "Higher entropic uncertainty relations for anti-commuting observables",
+          "edition": "arXiv:0710.1185v2",
+          "url": "https://arxiv.org/abs/0710.1185v2",
+          "locations": []
+        }
+      ]
+    },
+    "Q20": {
+      "global_id": "CRY-01-Q20",
+      "interpretation": "We use the operator formulation of Botteron et al. The equivalences concern suprema over the indicated representations and do not assume a fixed dimension at which the supremum is attained.",
+      "works": [
+        {
+          "authors": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette",
+          "title": "Towards Unconditional Uncloneable Encryption",
+          "edition": "Quantum 10, 2157 (2026)",
+          "url": "https://doi.org/10.22331/q-2026-07-08-2157",
+          "locations": [
+            {
+              "label": "p. 12",
+              "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+            }
+          ]
+        }
+      ]
+    },
+    "Q21": {
+      "global_id": "CRY-01-Q21",
+      "interpretation": "We use the operator problem of Botteron et al. We optimize the shared state and Charlie's measurements for fixed referee and Bob observables. The referee marginal is free.",
+      "works": [
+        {
+          "authors": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette",
+          "title": "Towards Unconditional Uncloneable Encryption",
+          "edition": "Quantum 10, 2157 (2026)",
+          "url": "https://doi.org/10.22331/q-2026-07-08-2157",
+          "locations": [
+            {
+              "label": "p. 12",
+              "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+            }
+          ]
+        }
+      ]
+    },
+    "Q22": {
+      "global_id": "CRY-01-Q22",
+      "interpretation": "The finite game is from Botteron et al. We distinguish conditions from exchangeability and positivity from the existence of a finite-dimensional realizing strategy. The local reflections are compared with Botteron's Appendix A in the complementary-labels paper. His Theorem 5.2 concerns physical success in the uniform limit. The finite four-moment exclusion has a different target. The score exclusion from 68 keys follows from his Theorem 4.1 by averaging.",
+      "works": [
+        {
+          "authors": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette",
+          "title": "Towards Unconditional Uncloneable Encryption",
+          "edition": "Quantum 10, 2157 (2026)",
+          "url": "https://doi.org/10.22331/q-2026-07-08-2157",
+          "locations": [
+            {
+              "label": "p. 12",
+              "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+            }
+          ]
+        },
+        {
+          "authors": "Pierre Botteron",
+          "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure",
+          "url": "https://arxiv.org/abs/2612.27196v1",
+          "edition": "arXiv:2612.27196v1 (2026)",
+          "locations": [
+            {
+              "label": "Theorem 3.1",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=7"
+            },
+            {
+              "label": "Theorem 4.1",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=8"
+            },
+            {
+              "label": "Theorem 4.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=9"
+            },
+            {
+              "label": "Proposition 5.1 and Theorem 5.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=10"
+            },
+            {
+              "label": "Appendix A",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=16"
+            },
+            {
+              "label": "Appendix B.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=18"
+            }
+          ]
+        }
+      ]
+    },
+    "Q23": {
+      "global_id": "CRY-01-Q23",
+      "interpretation": "The reference game is due to Botteron et al. Local perturbations and transfer between key sets supply necessary conditions and bounds for specified subproblems. We apply the subset bound to Botteron's Theorem 4.1 at 76 keys. His Theorem 5.2 gives the stricter asymptotic comparison.",
+      "works": [
+        {
+          "authors": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette",
+          "title": "Towards Unconditional Uncloneable Encryption",
+          "edition": "Quantum 10, 2157 (2026)",
+          "url": "https://doi.org/10.22331/q-2026-07-08-2157",
+          "locations": [
+            {
+              "label": "p. 12",
+              "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+            }
+          ]
+        },
+        {
+          "authors": "Pierre Botteron",
+          "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure",
+          "url": "https://arxiv.org/abs/2612.27196v1",
+          "edition": "arXiv:2612.27196v1 (2026)",
+          "locations": [
+            {
+              "label": "Theorem 3.1",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=7"
+            },
+            {
+              "label": "Theorem 4.1",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=8"
+            },
+            {
+              "label": "Theorem 4.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=9"
+            },
+            {
+              "label": "Proposition 5.1 and Theorem 5.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=10"
+            },
+            {
+              "label": "Appendix A",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=16"
+            },
+            {
+              "label": "Appendix B.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=18"
+            }
+          ]
+        }
+      ]
+    },
+    "Q24": {
+      "global_id": "CRY-01-Q24",
+      "interpretation": "Cohen and Yu and Chen and Yu give structure theorems for low operator Schmidt rank. We use them for a Bell-sign task motivated by Botteron et al. The rank obstruction depends on the specified cut and independence of the sources.",
+      "works": [
+        {
+          "authors": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette",
+          "title": "Towards Unconditional Uncloneable Encryption",
+          "edition": "Quantum 10, 2157 (2026)",
+          "url": "https://doi.org/10.22331/q-2026-07-08-2157",
+          "locations": [
+            {
+              "label": "p. 12",
+              "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+            }
+          ]
+        },
+        {
+          "authors": "Scott M. Cohen, Li Yu",
+          "title": "All unitaries having operator Schmidt rank 2 are controlled unitaries",
+          "edition": "arXiv:1211.5201",
+          "url": "https://arxiv.org/abs/1211.5201",
+          "locations": []
+        },
+        {
+          "authors": "Lin Chen, Li Yu",
+          "title": "On the Schmidt-rank-three bipartite and multipartite unitary operator",
+          "edition": "arXiv:1407.5464v2",
+          "url": "https://arxiv.org/abs/1407.5464v2",
+          "locations": []
+        }
+      ]
+    },
+    "Q25": {
+      "global_id": "CRY-01-Q25",
+      "interpretation": "We study a Bell-sign task related to the game of Botteron et al. The partial-transpose hypothesis applies to the indicated effect and source decomposition. We distinguish the Peres criterion on states from a condition on an effect.",
+      "works": [
+        {
+          "authors": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette",
+          "title": "Towards Unconditional Uncloneable Encryption",
+          "edition": "Quantum 10, 2157 (2026)",
+          "url": "https://doi.org/10.22331/q-2026-07-08-2157",
+          "locations": [
+            {
+              "label": "p. 12",
+              "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+            }
+          ]
+        },
+        {
+          "authors": "Asher Peres",
+          "title": "Separability Criterion for Density Matrices",
+          "edition": "Physical Review Letters 77 (1996), 1413–1415",
+          "url": "https://arxiv.org/abs/quant-ph/9604005",
+          "locations": []
+        }
+      ]
+    },
+    "Q26": {
+      "global_id": "CRY-01-Q26",
+      "interpretation": "The Haar-random encoding is compared with the uncloneable-bit construction of Bhattacharyya, Broadbent and Culf. The memory restriction is part of the optimization.",
+      "works": [
+        {
+          "authors": "Archishna Bhattacharyya, Anne Broadbent, Eric Culf",
+          "title": "The uncloneable bit exists",
+          "edition": "arXiv:2603.08916v3 (2026)",
+          "url": "https://arxiv.org/abs/2603.08916v3",
+          "locations": []
+        }
+      ]
+    },
+    "Q27": {
+      "global_id": "CRY-01-Q27",
+      "interpretation": "The guessing objective follows Botteron et al. We apply the weighted projective two-design identity discussed by Scott. Our measurement precedes the key, and the equality statement concerns one balanced bit.",
+      "works": [
+        {
+          "authors": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette",
+          "title": "Towards Unconditional Uncloneable Encryption",
+          "edition": "Quantum 10, 2157 (2026)",
+          "url": "https://doi.org/10.22331/q-2026-07-08-2157",
+          "locations": [
+            {
+              "label": "p. 12",
+              "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+            }
+          ]
+        },
+        {
+          "authors": "A. J. Scott",
+          "title": "Tight informationally complete quantum measurements",
+          "edition": "arXiv:quant-ph/0604049",
+          "url": "https://arxiv.org/abs/quant-ph/0604049",
+          "locations": []
+        }
+      ]
+    },
+    "Q28": {
+      "global_id": "CRY-01-Q28",
+      "interpretation": "The objective is that of the game studied by Botteron et al. The optimization fixes the pair of helper sources. Its conclusion is specific to that pair. The $17/32$ achievement also appears in Botteron's Theorem 3.1. See the comparison of the local tables with his Appendix A. The upper bound here fixes both helper sources and allows additional input-independent entanglement.",
+      "works": [
+        {
+          "authors": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette",
+          "title": "Towards Unconditional Uncloneable Encryption",
+          "edition": "Quantum 10, 2157 (2026)",
+          "url": "https://doi.org/10.22331/q-2026-07-08-2157",
+          "locations": [
+            {
+              "label": "p. 12",
+              "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+            }
+          ]
+        },
+        {
+          "authors": "Pierre Botteron",
+          "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure",
+          "url": "https://arxiv.org/abs/2612.27196v1",
+          "edition": "arXiv:2612.27196v1 (2026)",
+          "locations": [
+            {
+              "label": "Theorem 3.1",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=7"
+            },
+            {
+              "label": "Theorem 4.1",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=8"
+            },
+            {
+              "label": "Theorem 4.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=9"
+            },
+            {
+              "label": "Proposition 5.1 and Theorem 5.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=10"
+            },
+            {
+              "label": "Appendix A",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=16"
+            },
+            {
+              "label": "Appendix B.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=18"
+            }
+          ]
+        }
+      ]
+    },
+    "Q29": {
+      "global_id": "CRY-01-Q29",
+      "interpretation": "The comparison is with Clifford encodings and the Pauli framework of Botteron and coauthors. The representation argument preserves the commutation signs and the specified incidence constraints. Ragavan studies a related Pauli encryption protocol. Botteron's Appendix A gives equivalent local reflection data for the two-source score. The calculation here treats the graph-dependent sign relations and the resulting weighted score.",
+      "works": [
+        {
+          "authors": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette",
+          "title": "Towards Unconditional Uncloneable Encryption",
+          "edition": "Quantum 10, 2157 (2026)",
+          "url": "https://doi.org/10.22331/q-2026-07-08-2157",
+          "locations": [
+            {
+              "label": "p. 12",
+              "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+            }
+          ]
+        },
+        {
+          "authors": "Pierre Botteron, Sébastien Designolle, Omar Fawzi",
+          "title": "Pauli Encodings & Unclonable Encryption",
+          "edition": "arXiv:2607.28602v2 (2026)",
+          "url": "https://arxiv.org/abs/2607.28602v2",
+          "locations": [
+            {
+              "label": "p. 24",
+              "url": "https://arxiv.org/pdf/2607.28602v2#page=24"
+            }
+          ]
+        },
+        {
+          "authors": "Seyoon Ragavan",
+          "title": "Efficient Unclonable Encryption from Pauli Eigenstates",
+          "edition": "arXiv:2607.21811v2 (2026)",
+          "url": "https://arxiv.org/abs/2607.21811v2",
+          "locations": []
+        },
+        {
+          "authors": "Pierre Botteron",
+          "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure",
+          "url": "https://arxiv.org/abs/2612.27196v1",
+          "edition": "arXiv:2612.27196v1 (2026)",
+          "locations": [
+            {
+              "label": "Theorem 3.1",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=7"
+            },
+            {
+              "label": "Theorem 4.1",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=8"
+            },
+            {
+              "label": "Theorem 4.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=9"
+            },
+            {
+              "label": "Proposition 5.1 and Theorem 5.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=10"
+            },
+            {
+              "label": "Appendix A",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=16"
+            },
+            {
+              "label": "Appendix B.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=18"
+            }
+          ]
+        }
+      ]
+    },
+    "Q30": {
+      "global_id": "CRY-01-Q30",
+      "interpretation": "This is a literature corollary. Tomamichel et al., Theorem 4, supply the all-correct estimate. Escolà-Farràs and Speelman, Theorem 5, give the general implication for threshold games. Their argument uses the generalized Chernoff bound of Panconesi and Srinivasan as stated by Impagliazzo and Kabanets, Theorem 1.1. Beigi and Tomamichel also study the BB84 threshold.",
+      "works": [
+        {
+          "authors": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette",
+          "title": "Towards Unconditional Uncloneable Encryption",
+          "edition": "Quantum 10, 2157 (2026)",
+          "url": "https://doi.org/10.22331/q-2026-07-08-2157",
+          "locations": [
+            {
+              "label": "p. 12",
+              "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+            }
+          ]
+        },
+        {
+          "authors": "Marco Tomamichel, Serge Fehr, Jędrzej Kaniewski, Stephanie Wehner",
+          "title": "A Monogamy-of-Entanglement Game with Applications to Device-Independent Quantum Cryptography",
+          "edition": "arXiv:1210.4359, Theorem 4",
+          "url": "https://arxiv.org/abs/1210.4359",
+          "locations": []
+        },
+        {
+          "authors": "Llorenç Escolà-Farràs, Florian Speelman",
+          "title": "Sharp error tolerance of the monogamy-of-entanglement game",
+          "edition": "arXiv:2611.09504v2 (2026), Lemma 1, Theorems 3 and 5 (p. 5)",
+          "url": "https://arxiv.org/abs/2611.09504",
+          "locations": []
+        },
+        {
+          "authors": "Alessandro Panconesi, Aravind Srinivasan",
+          "title": "Randomized Distributed Edge Coloring via an Extension of the Chernoff–Hoeffding Bounds",
+          "edition": "SIAM Journal on Computing 26 (1997), 350–368",
+          "url": "https://doi.org/10.1137/S0097539793250767",
+          "locations": []
+        },
+        {
+          "authors": "Russell Impagliazzo, Valentine Kabanets",
+          "title": "Constructive Proofs of Concentration Bounds",
+          "edition": "ECCC TR10-072 (2010), Theorem 1.1",
+          "url": "https://eccc.weizmann.ac.il/report/2010/072/",
+          "locations": []
+        },
+        {
+          "authors": "Salman Beigi, Marco Tomamichel",
+          "title": "Norm Bounds on Sums of Positive Operators with Applications to Monogamy Games and Quantum Key Distribution",
+          "edition": "arXiv:2611.05943v1 (2026)",
+          "url": "https://arxiv.org/abs/2611.05943v1",
+          "locations": []
+        }
+      ]
+    },
+    "Q31": {
+      "global_id": "CRY-01-Q31",
+      "interpretation": "We use cube estimates by Samorodnitsky and joint work by Polyanskiy and Samorodnitsky. Here the two layers are linked by $a$ deletions and $b$ insertions. Their sizes can differ by more than one, or coincide.",
+      "works": [
+        {
+          "authors": "Alex Samorodnitsky",
+          "title": "A modified logarithmic Sobolev inequality for the Hamming cube and some applications",
+          "edition": "arXiv:0807.1679v1 (2008)",
+          "url": "https://arxiv.org/abs/0807.1679v1",
+          "locations": []
+        },
+        {
+          "authors": "Yury Polyanskiy, Alex Samorodnitsky",
+          "title": "Improved log-Sobolev inequalities, hypercontractivity and uncertainty principle on the hypercube",
+          "edition": "arXiv:1606.07491v3 (2019)",
+          "url": "https://arxiv.org/abs/1606.07491v3",
+          "locations": []
+        },
+        {
+          "authors": "Alex Samorodnitsky",
+          "title": "On the OpenAI whole-cube bound",
+          "edition": "arXiv:2609.26050v1 (2026)",
+          "url": "https://arxiv.org/abs/2609.26050v1",
+          "locations": []
+        }
+      ]
+    },
+    "Q32": {
+      "global_id": "CRY-01-Q32",
+      "interpretation": "The encoding and moment framework follows Botteron and coauthors. The storage analysis restricts the admissible branch states and counts the specified local registers. The local data agree with Botteron's Appendix A as detailed in the complementary-labels paper. The memory statement here measures the actual supports in the specified encoding. Equivalence of the tables alone supplies no dimension converse.",
+      "works": [
+        {
+          "authors": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette",
+          "title": "Towards Unconditional Uncloneable Encryption",
+          "edition": "Quantum 10, 2157 (2026)",
+          "url": "https://doi.org/10.22331/q-2026-07-08-2157",
+          "locations": [
+            {
+              "label": "p. 12",
+              "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+            }
+          ]
+        },
+        {
+          "authors": "Pierre Botteron, Sébastien Designolle, Omar Fawzi",
+          "title": "Pauli Encodings & Unclonable Encryption",
+          "edition": "arXiv:2607.28602v2 (2026)",
+          "url": "https://arxiv.org/abs/2607.28602v2",
+          "locations": [
+            {
+              "label": "p. 24",
+              "url": "https://arxiv.org/pdf/2607.28602v2#page=24"
+            }
+          ]
+        },
+        {
+          "authors": "Pierre Botteron",
+          "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure",
+          "url": "https://arxiv.org/abs/2612.27196v1",
+          "edition": "arXiv:2612.27196v1 (2026)",
+          "locations": [
+            {
+              "label": "Theorem 3.1",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=7"
+            },
+            {
+              "label": "Theorem 4.1",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=8"
+            },
+            {
+              "label": "Theorem 4.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=9"
+            },
+            {
+              "label": "Proposition 5.1 and Theorem 5.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=10"
+            },
+            {
+              "label": "Appendix A",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=16"
+            },
+            {
+              "label": "Appendix B.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=18"
+            }
+          ]
+        }
+      ]
+    },
+    "Q33": {
+      "global_id": "CRY-01-Q33",
+      "interpretation": "The target is the inequality in Botteron et al., Conjecture 1. The rational construction is evaluated in the original ciphertext model. Other encryption protocols obey their own security definitions. Botteron gives the same pointwise $17/32$ score in Theorem 3.1 and violations from 205 keys in Theorem 4.2. Our focus is the real rational implementation and its four-moment correction. We claim no priority for a counterexample.",
+      "works": [
+        {
+          "authors": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette",
+          "title": "Towards Unconditional Uncloneable Encryption",
+          "edition": "Quantum 10, 2157 (2026)",
+          "url": "https://doi.org/10.22331/q-2026-07-08-2157",
+          "locations": [
+            {
+              "label": "p. 12",
+              "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+            }
+          ]
+        },
+        {
+          "authors": "Pierre Botteron, Sébastien Designolle, Omar Fawzi",
+          "title": "Pauli Encodings & Unclonable Encryption",
+          "edition": "arXiv:2607.28602v2 (2026)",
+          "url": "https://arxiv.org/abs/2607.28602v2",
+          "locations": []
+        },
+        {
+          "authors": "Pierre Botteron",
+          "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure",
+          "url": "https://arxiv.org/abs/2612.27196v1",
+          "edition": "arXiv:2612.27196v1 (2026)",
+          "locations": [
+            {
+              "label": "Theorem 3.1",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=7"
+            },
+            {
+              "label": "Theorem 4.1",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=8"
+            },
+            {
+              "label": "Theorem 4.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=9"
+            },
+            {
+              "label": "Proposition 5.1 and Theorem 5.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=10"
+            },
+            {
+              "label": "Appendix A",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=16"
+            },
+            {
+              "label": "Appendix B.2",
+              "url": "https://arxiv.org/pdf/2612.27196v1#page=18"
+            }
+          ]
+        }
+      ]
+    },
+    "R01": {
+      "global_id": "CRY-01-R01",
+      "interpretation": "Renner and Wolf introduce the candidate discussed in Appendix H of Pauwels, Gisin and Renner. The one-way rate formula is due to Csiszár and Körner and Ahlswede and Csiszár, as stated in Sutter, Renes and Renner, Theorem 2. We distinguish positivity from channel simulation for Latin-square sources.",
+      "works": [
+        {
+          "authors": "Jef Pauwels, Nicolas Gisin, Renato Renner",
+          "title": "Bipartite Bound Information Exists",
+          "edition": "arXiv:2607.25838v2 (2026)",
+          "url": "https://arxiv.org/abs/2607.25838v2",
+          "locations": [
+            {
+              "label": "p. 14",
+              "url": "https://arxiv.org/pdf/2607.25838v2#page=14"
+            }
+          ]
+        },
+        {
+          "authors": "Renato Renner, Stefan Wolf",
+          "title": "New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction",
+          "edition": "EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+          "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+          "locations": []
+        },
+        {
+          "authors": "Rudolf Ahlswede, Imre Csiszár",
+          "title": "Common Randomness in Information Theory and Cryptography. I. Secret Sharing",
+          "edition": "IEEE Transactions on Information Theory 39 (1993), 1121–1132",
+          "url": "https://doi.org/10.1109/18.243431",
+          "locations": []
+        },
+        {
+          "authors": "Imre Csiszár, János Körner",
+          "title": "Broadcast Channels with Confidential Messages",
+          "edition": "IEEE Transactions on Information Theory 24 (1978), 339–348",
+          "url": "https://doi.org/10.1109/TIT.1978.1055892",
+          "locations": []
+        },
+        {
+          "authors": "David Sutter, Joseph M. Renes, Renato Renner",
+          "title": "Efficient One-Way Secret-Key Agreement and Private Channel Coding via Polarization",
+          "edition": "arXiv:1304.3658",
+          "url": "https://arxiv.org/abs/1304.3658",
+          "locations": []
+        }
+      ]
+    },
+    "R02": {
+      "global_id": "CRY-01-R02",
+      "interpretation": "Renner and Wolf introduced the four-letter example. We use the bound-information setting studied by Pauwels, Gisin and Renner. The quantity evaluated for the Latin-square family is intrinsic information, an upper bound on distillable key. Intrinsic information is due to Maurer and Wolf.",
+      "works": [
+        {
+          "authors": "Jef Pauwels, Nicolas Gisin, Renato Renner",
+          "title": "Bipartite Bound Information Exists",
+          "edition": "arXiv:2607.25838v2 (2026)",
+          "url": "https://arxiv.org/abs/2607.25838v2",
+          "locations": [
+            {
+              "label": "p. 14",
+              "url": "https://arxiv.org/pdf/2607.25838v2#page=14"
+            }
+          ]
+        },
+        {
+          "authors": "Renato Renner, Stefan Wolf",
+          "title": "New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction",
+          "edition": "EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+          "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+          "locations": []
+        },
+        {
+          "authors": "Ueli Maurer, Stefan Wolf",
+          "title": "Unconditionally Secure Key Agreement and the Intrinsic Conditional Information",
+          "edition": "IEEE Transactions on Information Theory 45 (1999), 499–514",
+          "url": "https://crypto.ethz.ch/publications/MauWol99a.html",
+          "locations": []
+        }
+      ]
+    },
+    "R03": {
+      "global_id": "CRY-01-R03",
+      "interpretation": "Gohari, Günlü and Kramer, Theorem 4, already give a rectangular characterization of positivity. The statement here reformulates the finite-block criterion in terms of conditional covariance and compares it with a weighted test.",
+      "works": [
+        {
+          "authors": "Amin Gohari, Onur Günlü, Gerhard Kramer",
+          "title": "Coding for Positive Rate in the Source Model Key Agreement Problem",
+          "edition": "arXiv:1709.05174v7 (2020)",
+          "url": "https://arxiv.org/abs/1709.05174v7",
+          "locations": [
+            {
+              "label": "Theorem 4",
+              "url": "https://arxiv.org/pdf/1709.05174v7#page=9"
+            }
+          ]
+        },
+        {
+          "authors": "Jef Pauwels, Nicolas Gisin, Renato Renner",
+          "title": "Bipartite Bound Information Exists",
+          "edition": "arXiv:2607.25838v2 (2026)",
+          "url": "https://arxiv.org/abs/2607.25838v2",
+          "locations": [
+            {
+              "label": "p. 14",
+              "url": "https://arxiv.org/pdf/2607.25838v2#page=14"
+            }
+          ]
+        },
+        {
+          "authors": "Ueli Maurer, Stefan Wolf",
+          "title": "Unconditionally Secure Key Agreement and the Intrinsic Conditional Information",
+          "edition": "IEEE Transactions on Information Theory 45 (1999), 499–514",
+          "url": "https://crypto.ethz.ch/publications/MauWol99a.html",
+          "locations": []
+        }
+      ]
+    },
+    "R04": {
+      "global_id": "CRY-01-R04",
+      "interpretation": "Renner and Wolf introduced the four-letter example. The four-letter setting follows Pauwels, Gisin and Renner. The proposed reduction preserves the unrestricted zero-rate question and leaves the value at the critical source undecided. Pauwels, Gisin and Renner, Appendix H, give the positive-rate regime below the transition.",
+      "works": [
+        {
+          "authors": "Jef Pauwels, Nicolas Gisin, Renato Renner",
+          "title": "Bipartite Bound Information Exists",
+          "edition": "arXiv:2607.25838v2 (2026)",
+          "url": "https://arxiv.org/abs/2607.25838v2",
+          "locations": [
+            {
+              "label": "p. 14",
+              "url": "https://arxiv.org/pdf/2607.25838v2#page=14"
+            }
+          ]
+        },
+        {
+          "authors": "Renato Renner, Stefan Wolf",
+          "title": "New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction",
+          "edition": "EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+          "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+          "locations": []
+        }
+      ]
+    },
+    "R05": {
+      "global_id": "CRY-01-R05",
+      "interpretation": "Renner and Wolf introduced the four-letter example. We use the positivity framework of Gohari, Günlü and Kramer in the four-letter setting studied by Pauwels, Gisin and Renner. Exclusion of bounded supports leaves larger supports to be analyzed.",
+      "works": [
+        {
+          "authors": "Jef Pauwels, Nicolas Gisin, Renato Renner",
+          "title": "Bipartite Bound Information Exists",
+          "edition": "arXiv:2607.25838v2 (2026)",
+          "url": "https://arxiv.org/abs/2607.25838v2",
+          "locations": [
+            {
+              "label": "p. 14",
+              "url": "https://arxiv.org/pdf/2607.25838v2#page=14"
+            }
+          ]
+        },
+        {
+          "authors": "Amin Gohari, Onur Günlü, Gerhard Kramer",
+          "title": "Coding for Positive Rate in the Source Model Key Agreement Problem",
+          "edition": "arXiv:1709.05174v7 (2020)",
+          "url": "https://arxiv.org/abs/1709.05174v7",
+          "locations": [
+            {
+              "label": "p. 9",
+              "url": "https://arxiv.org/pdf/1709.05174#page=9"
+            }
+          ]
+        },
+        {
+          "authors": "Renato Renner, Stefan Wolf",
+          "title": "New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction",
+          "edition": "EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+          "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+          "locations": []
+        }
+      ]
+    },
+    "R06": {
+      "global_id": "CRY-01-R06",
+      "interpretation": "Renner and Wolf introduced the four-letter example. The rectangular criterion of Gohari, Günlü and Kramer motivates the filter tests. The one-copy threshold and the finite exclusions have separate hypotheses on weights, lengths and supports. Pauwels, Gisin and Renner, Appendix H, already obtain positive rate below the critical parameter.",
+      "works": [
+        {
+          "authors": "Jef Pauwels, Nicolas Gisin, Renato Renner",
+          "title": "Bipartite Bound Information Exists",
+          "edition": "arXiv:2607.25838v2 (2026)",
+          "url": "https://arxiv.org/abs/2607.25838v2",
+          "locations": [
+            {
+              "label": "p. 14",
+              "url": "https://arxiv.org/pdf/2607.25838v2#page=14"
+            }
+          ]
+        },
+        {
+          "authors": "Amin Gohari, Onur Günlü, Gerhard Kramer",
+          "title": "Coding for Positive Rate in the Source Model Key Agreement Problem",
+          "edition": "arXiv:1709.05174v7 (2020)",
+          "url": "https://arxiv.org/abs/1709.05174v7",
+          "locations": [
+            {
+              "label": "p. 9",
+              "url": "https://arxiv.org/pdf/1709.05174#page=9"
+            }
+          ]
+        },
+        {
+          "authors": "Renato Renner, Stefan Wolf",
+          "title": "New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction",
+          "edition": "EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+          "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+          "locations": []
+        }
+      ]
+    },
+    "R07": {
+      "global_id": "CRY-01-R07",
+      "interpretation": "Renner and Wolf introduced the four-letter example. We use the finite-block positivity question of Gohari, Günlü and Kramer. Bounding the support of the filters on one side gives the parameter in the decision procedure.",
+      "works": [
+        {
+          "authors": "Amin Gohari, Onur Günlü, Gerhard Kramer",
+          "title": "Coding for Positive Rate in the Source Model Key Agreement Problem",
+          "edition": "arXiv:1709.05174v7 (2020)",
+          "url": "https://arxiv.org/abs/1709.05174v7",
+          "locations": [
+            {
+              "label": "p. 9",
+              "url": "https://arxiv.org/pdf/1709.05174#page=9"
+            }
+          ]
+        },
+        {
+          "authors": "Jef Pauwels, Nicolas Gisin, Renato Renner",
+          "title": "Bipartite Bound Information Exists",
+          "edition": "arXiv:2607.25838v2 (2026)",
+          "url": "https://arxiv.org/abs/2607.25838v2",
+          "locations": [
+            {
+              "label": "p. 14",
+              "url": "https://arxiv.org/pdf/2607.25838v2#page=14"
+            }
+          ]
+        },
+        {
+          "authors": "Renato Renner, Stefan Wolf",
+          "title": "New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction",
+          "edition": "EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+          "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+          "locations": []
+        }
+      ]
+    },
+    "R08": {
+      "global_id": "CRY-01-R08",
+      "interpretation": "Renner and Wolf introduced the four-letter example. The secrecy problem follows Pauwels, Gisin and Renner. The converse applies to interaction under a specified sublinear bound on the information revealed about the light symbols.",
+      "works": [
+        {
+          "authors": "Jef Pauwels, Nicolas Gisin, Renato Renner",
+          "title": "Bipartite Bound Information Exists",
+          "edition": "arXiv:2607.25838v2 (2026)",
+          "url": "https://arxiv.org/abs/2607.25838v2",
+          "locations": [
+            {
+              "label": "p. 14",
+              "url": "https://arxiv.org/pdf/2607.25838v2#page=14"
+            }
+          ]
+        },
+        {
+          "authors": "Renato Renner, Stefan Wolf",
+          "title": "New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction",
+          "edition": "EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+          "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+          "locations": []
+        }
+      ]
+    },
+    "R09": {
+      "global_id": "CRY-01-R09",
+      "interpretation": "Renner and Wolf introduced the four-letter example. Pauwels, Gisin and Renner provide the four-letter context. The formula extends the partition calculation under a class-preservation assumption, with a separate simulation for the stated quotient maps.",
+      "works": [
+        {
+          "authors": "Jef Pauwels, Nicolas Gisin, Renato Renner",
+          "title": "Bipartite Bound Information Exists",
+          "edition": "arXiv:2607.25838v2 (2026)",
+          "url": "https://arxiv.org/abs/2607.25838v2",
+          "locations": [
+            {
+              "label": "p. 14",
+              "url": "https://arxiv.org/pdf/2607.25838v2#page=14"
+            }
+          ]
+        },
+        {
+          "authors": "Renato Renner, Stefan Wolf",
+          "title": "New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction",
+          "edition": "EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+          "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+          "locations": []
+        },
+        {
+          "authors": "Ueli Maurer, Stefan Wolf",
+          "title": "Unconditionally Secure Key Agreement and the Intrinsic Conditional Information",
+          "edition": "IEEE Transactions on Information Theory 45 (1999), 499–514",
+          "url": "https://crypto.ethz.ch/publications/MauWol99a.html",
+          "locations": []
+        }
+      ]
+    },
+    "R10": {
+      "global_id": "CRY-01-R10",
+      "interpretation": "Renner and Wolf discuss the associated quantum state in Section 5. The positive-partial-transpose family appears after partial transposition in Badziąg et al., Eqs. (13)–(15). Singh's Theorem III.4 also detects entanglement. The explicit decompositions after deletion of a line within a class are treated separately, without a priority claim.",
+      "works": [
+        {
+          "authors": "Jef Pauwels, Nicolas Gisin, Renato Renner",
+          "title": "Bipartite Bound Information Exists",
+          "edition": "arXiv:2607.25838v2 (2026)",
+          "url": "https://arxiv.org/abs/2607.25838v2",
+          "locations": [
+            {
+              "label": "p. 14",
+              "url": "https://arxiv.org/pdf/2607.25838v2#page=14"
+            }
+          ]
+        },
+        {
+          "authors": "Renato Renner, Stefan Wolf",
+          "title": "New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction",
+          "edition": "EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+          "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+          "locations": []
+        },
+        {
+          "authors": "Asher Peres",
+          "title": "Separability Criterion for Density Matrices",
+          "edition": "Physical Review Letters 77 (1996), 1413–1415",
+          "url": "https://arxiv.org/abs/quant-ph/9604005",
+          "locations": []
+        },
+        {
+          "authors": "Michal Horodecki, Pawel Horodecki, Ryszard Horodecki",
+          "title": "Separability of Mixed States: Necessary and Sufficient Conditions",
+          "edition": "Physics Letters A 223 (1996), 1–8",
+          "url": "https://arxiv.org/abs/quant-ph/9605038",
+          "locations": []
+        },
+        {
+          "authors": "Piotr Badziąg, Časlav Brukner, Wiesław Laskowski, Tomasz Paterek, Marek Żukowski",
+          "title": "Experimentally friendly geometrical criteria for entanglement",
+          "edition": "Physical Review Letters 100, 140403 (2008)",
+          "url": "https://doi.org/10.1103/PhysRevLett.100.140403",
+          "locations": [
+            {
+              "label": "Eqs. (13)–(15)",
+              "url": "https://arxiv.org/pdf/0711.4282#page=3"
+            }
+          ]
+        },
+        {
+          "authors": "Satvik Singh",
+          "title": "Can entanglement hide behind triangle-free graphs?",
+          "edition": "Physical Review A 103, 032436 (2021)",
+          "url": "https://doi.org/10.1103/PhysRevA.103.032436",
+          "locations": [
+            {
+              "label": "Theorem III.4",
+              "url": "https://arxiv.org/pdf/2010.11891#page=4"
+            }
+          ]
+        }
+      ]
+    },
+    "R11": {
+      "global_id": "CRY-01-R11",
+      "interpretation": "Sun, Bhatti and Elkouss analyze six-state bound secrecy. Mishra and Senthilkumar analyze the BB84 problem. The criterion stated here imposes diagonal symmetrizability and a product representation of the Gram overlaps.",
+      "works": [
+        {
+          "authors": "Shin Sun, Daniel Bhatti, David Elkouss",
+          "title": "Existence of bound secrecy in six-state quantum key distribution",
+          "edition": "arXiv:2611.37185v2 (2026)",
+          "url": "https://arxiv.org/abs/2611.37185v2",
+          "locations": []
+        },
+        {
+          "authors": "Ansh Mishra, Aryan Senthilkumar",
+          "title": "Resolution of the BB84 bound-secrecy problem and exact limits of classical key distillation",
+          "edition": "arXiv:2612.06566v1 (2026)",
+          "url": "https://arxiv.org/abs/2612.06566v1",
+          "locations": []
+        },
+        {
+          "authors": "Igor Devetak, Andreas Winter",
+          "title": "Distillation of secret key and entanglement from quantum states",
+          "edition": "arXiv:quant-ph/0306078",
+          "url": "https://arxiv.org/abs/quant-ph/0306078",
+          "locations": []
+        }
+      ]
+    },
+    "R12": {
+      "global_id": "CRY-01-R12",
+      "interpretation": "The comparison uses the classical positivity criterion of Gohari, Günlü and Kramer and the flag models in the recent QKD literature. The key-generation implication of the cycle test is restricted to the indicated short cycles. The separability equivalence follows also from Tomar, Lemmas 6.3 and 7.4, in coherence rank one. We give the specialization explicitly in the directed-cycles paper. Zero intrinsic information and positive key for short violations require the separate classical arguments.",
+      "works": [
+        {
+          "authors": "Amin Gohari, Onur Günlü, Gerhard Kramer",
+          "title": "Coding for Positive Rate in the Source Model Key Agreement Problem",
+          "edition": "arXiv:1709.05174v7 (2020)",
+          "url": "https://arxiv.org/abs/1709.05174v7",
+          "locations": [
+            {
+              "label": "p. 9",
+              "url": "https://arxiv.org/pdf/1709.05174#page=9"
+            }
+          ]
+        },
+        {
+          "authors": "Shin Sun, Daniel Bhatti, David Elkouss",
+          "title": "Existence of bound secrecy in six-state quantum key distribution",
+          "edition": "arXiv:2611.37185v2 (2026)",
+          "url": "https://arxiv.org/abs/2611.37185v2",
+          "locations": []
+        },
+        {
+          "authors": "Ansh Mishra, Aryan Senthilkumar",
+          "title": "Resolution of the BB84 bound-secrecy problem and exact limits of classical key distillation",
+          "edition": "arXiv:2612.06566v1 (2026)",
+          "url": "https://arxiv.org/abs/2612.06566v1",
+          "locations": []
+        },
+        {
+          "authors": "Ueli Maurer, Stefan Wolf",
+          "title": "Unconditionally Secure Key Agreement and the Intrinsic Conditional Information",
+          "edition": "IEEE Transactions on Information Theory 45 (1999), 499–514",
+          "url": "https://crypto.ethz.ch/publications/MauWol99a.html",
+          "locations": []
+        },
+        {
+          "authors": "Tejasvi Singh Tomar",
+          "title": "The PPT² conjecture through a qutrit: diagonal-unitary twirls when the coherence matrix has rank at most two",
+          "url": "https://www.mefyi.com/papers/ppt2-qutrit-twirls/",
+          "edition": "Public manuscript",
+          "locations": [
+            {
+              "label": "Lemma 6.3",
+              "url": "https://www.mefyi.com/papers/ppt2-qutrit-twirls/ppt2-qutrit-twirls.pdf#page=37"
+            },
+            {
+              "label": "Lemma 7.4",
+              "url": "https://www.mefyi.com/papers/ppt2-qutrit-twirls/ppt2-qutrit-twirls.pdf#page=40"
+            }
+          ]
+        }
+      ]
+    },
+    "R13": {
+      "global_id": "CRY-01-R13",
+      "interpretation": "Mishra and Senthilkumar give an arithmetic mean in Eq. (S20) of Supplementary Lemma S4. Using Cauchy–Schwarz across the components in Eq. (S21) gives a geometric mean here. Their Lemma S5 analyzes phase saturation for a critical three-symbol family. The present argument tracks support, directional balance and subset moments for arbitrary finite alphabets.",
+      "works": [
+        {
+          "authors": "Shin Sun, Daniel Bhatti, David Elkouss",
+          "title": "Existence of bound secrecy in six-state quantum key distribution",
+          "edition": "arXiv:2611.37185v2 (2026)",
+          "url": "https://arxiv.org/abs/2611.37185v2",
+          "locations": []
+        },
+        {
+          "authors": "Ansh Mishra, Aryan Senthilkumar",
+          "title": "Resolution of the BB84 bound-secrecy problem and exact limits of classical key distillation",
+          "edition": "arXiv:2612.06566v1 (2026)",
+          "url": "https://arxiv.org/abs/2612.06566v1",
+          "locations": []
+        }
+      ]
+    }
+  }
+}

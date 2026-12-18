@@ -1,0 +1,39 @@
+{
+  "identifier": "CRY-01-K07",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C078",
+      "argv": [
+        "separation.py"
+      ],
+      "suite": "separation",
+      "extended": false,
+      "output": "repro/receipts/separation/separation.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T21:00:10Z",
+      "end": "2026-12-18T21:00:10Z",
+      "code": 0,
+      "seconds": 0.766,
+      "program_sha256": "ceb6718fb64acf1ae225e4b5dfcf772272bfea73691739860513855adcc9ced5",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "74ee6017449058e053e0291779d243f3c64676e6b42bb5e37d56dcac23f60ec4",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/separation/separation.py.txt",
+      "replay_sha256": "002b812cbe63f82de433a80a36c093b90669be74b81243734a1e69b8459fe315",
+      "published_log_sha256": "002b812cbe63f82de433a80a36c093b90669be74b81243734a1e69b8459fe315"
+    }
+  ],
+  "supplementary": []
+}

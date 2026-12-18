@@ -1,0 +1,138 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Cycle products for a common match flag},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{directed-cycles-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 039}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\title{Cycle products for a common match flag}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We study a source for which the eavesdropper receives one flag on agreement and the ordered pair on disagreement. A directed-cycle criterion relates zero certificates to the diagonal masses and the weights assigned to errors.
+\end{abstract}
+
+\section*{Relation to prior work}
+The comparison uses the classical positivity criterion of Gohari, Günlü and Kramer and the flag models in the recent QKD literature. The key-generation implication of the cycle test is restricted to the indicated short cycles~\cite{prior1,prior2,prior3,prior4}.
+
+The quantum equivalence is also a rank-one case of Tomar~\cite[Lemmas 6.3 and 7.4]{tomar}.
+In his notation take $A=P$, $z_i=\sqrt{d_i}$ and $B=zz^*$.
+A one-column frame gives $K_{ij}=\sqrt{d_i d_j}$.
+The two-cycle inequalities imply positivity of the off-diagonal entries
+when the alphabet has at least two letters. Thus the cycle hypothesis
+of Lemma 6.3 is exactly the product test here, since each diagonal
+factor occurs twice under a square root. Conversely, separability in
+this diagonal-unitary family gives pairwise complete positivity.
+Lemma 7.4 gives $z_i=x_i y_i$ with $|x_i|^2|y_j|^2\le P_{ij}$ for $i\ne j$.
+Multiplication around a cycle gives the required inequality.
+For one letter both statements hold trivially. The classical
+degradation and short-cycle key protocols below are separate arguments.
+
+\section{The zero certificate}
+Let $P$ be a finite joint probability table, $d_i=P_{ii}>0$. Eve sees one common match flag and every ordered off-diagonal pair separately. Write
+\[
+ \psi=\sum_i\sqrt{d_i}\ket{ii},\qquad
+ \rho=\ket{\psi}\bra{\psi}+\sum_{i\ne j}P_{ij}\ket{ij}\bra{ij}.
+\]
+Zero intrinsic information, separability of $\rho$, and the inequalities $\prod_{i\to j\in C}P_{ij}\ge\prod_{i\in C}d_i$ on every simple directed cycle are equivalent.
+
+Indeed a zero off-diagonal entry violates a two-cycle. Otherwise assign length $\ln(P_{ij}/d_i)$ to each directed edge. If all cycle inequalities hold there is no negative closed walk by decomposition into simple cycles. Add a source with zero-length edges to all vertices and take shortest distances $u_i$, finite since cycles can be removed. Then $t_i=e^{u_i}$ gives $Q_{ij}=d_i t_j/t_i\le P_{ij}$. This rank-one table has the desired diagonal. Pool the common flag with fraction $Q_{ij}/P_{ij}$ of each error. Every resulting conditional table is a product, proving zero intrinsic information. For the state, average projectors on
+\[
+ \left(\sum_i\sqrt{d_i/t_i}\,\zeta_i\ket i\right)
+ \otimes\left(\sum_j\sqrt{t_j}\,\overline{\zeta_j}\ket j\right)
+\]
+over independent uniform cube roots of unity. All nonconstant powers vanish as exponents have modulus at most two. The diagonal subspace gives the coherent projector and the remaining terms have masses $Q_{ij}$ on errors. Add the residual product projectors.
+
+Conversely the intrinsic infimum is attained for finite alphabets. To see this, express a degradation as a mixture of posteriors on Eve's alphabet with fixed barycenter. Conditional mutual information averages a continuous function of those posteriors. Its graph has a compact convex hull, and a finite minimizing mixture gives a channel by Bayes' rule. At zero each positive slice $Q^a$ is rank one with diagonal $s_a d_i$, where $s_a$ is the output probability given the match flag. For a separable state take a finite pure product decomposition instead. Its projections on the diagonal subspace must all be multiples of $\psi$ since their positive sum has rank one there. The individual computational-basis masses again give rank-one tables with this diagonal, now with $s_a$ the squared proportionality factors. In both cases $\sum_a s_a=1$. On a cycle of length $m$, rank one and H\"older give
+\[
+ \left(\prod_{i\in C} d_i\right)^{1/m}
+ =\sum_a\left(\prod_{i\to j\in C}Q^a_{ij}\right)^{1/m}
+ \le\prod_{i\to j\in C}\left(\sum_a Q^a_{ij}\right)^{1/m}.
+\]
+This is necessity. A conditional product degradation also rules out secret key, since conditioning on independent degraded records and the public transcript preserves the factorization of the parties' views, so reliability forces predictability.
+
+\section{A strict short cycle}
+Use the finite binary overlap test of \href{https://doi.org/10.1109/TIT.2020.2990750}{Gohari, G\"unl\"u and Kramer, Theorem 4}. With two disjoint sets on each side write $p_{ab}(z)$ for matched or crossed masses at record $z$, and $p_{ab}$ for their sums. Positive rate follows from $\sum_z\sqrt{p_{00}(z)p_{11}(z)}>\sqrt{p_{01}p_{10}}$. For a violating two-cycle take its two singleton letters on each side.
+
+For a violating oriented triple $i,j,k$ suppose all two-cycles pass. Keep only the three rotations of $(i,j,k)$ over three samples on each side. Matched rotations have common flag and weight $A=d_id_jd_k$. Off-diagonals reveal the ordered rotations and have cyclic weights $C=P_{ij}P_{jk}P_{ki}<A$ and $B=P_{ji}P_{kj}P_{ik}$. Since $BC\ge A^2$, we have $B>A>C>0$. Orient logical labels in $\mathbb F_3$ so differences $0,1,2$ have weights $A,B,C$.
+
+\newpage Use the coset filter of \href{https://arxiv.org/html/2607.25838v2#A9.SS5}{Pauwels, Gisin and Renner, Lemma I.1}. Repeat every symbol $r$ times. For length $m$ divisible by three let $C_j$ denote words of sum $j$ modulo three, encoded by this repetition. Take Alice's sets $C_0,C_2$ and Bob's $C_2,C_1$. For difference words of sum $j$ let $S_j$ be the sum of their weights with single-coordinate weights $A^r,B^r,C^r$, and $T_j$ the portion with no zero coordinate. Each admissible difference gives $3^{m-1}$ pairs in the corresponding rectangle. On a difference with a zero coordinate add two to both symbols at its first zero. This bijects the matched rectangles preserving weights and Eve records. With no zero Eve identifies both words, so the matched records there are disjoint. The binary test is therefore exactly $(S_2-T_2)^2>S_1S_0$.
+
+Choose $r$ so $x=(A/B)^r$ and $t=(C/A)^r$ are at most $1/64$. Normalize the single weights to $x,1,xt$. Put $m=3\lceil1/(48x)\rceil$, so $u=mx\in[1/16,1/8]$. Changing a single $1$ to $0$ gives $S_2-T_2\ge u$. Total weight is at most $e^{u(1+t)}<7/6$ by $u(1+t)\le65/512$ and $e^z\le1/(1-z)$ here. To obtain sum one with one change requires a two, with two changes requires two zeros. Bound three or more changes by the exponential tail. Thus
+\[
+ S_1\le ut+u^2/2+e^{u(1+t)}[u(1+t)]^3/6
+ <(1/4+1/2+1/32)u^2.
+\]
+Here $t/u\le1/4$ and $(7/6)(1/8)(65/64)^3/6<1/32$. Multiplying by $S_0<7/6$ gives strictly less than $u^2$. All filters have positive acceptance at fixed finite length, proving positive rate. This settles at most three letters. For four cyclic letters with weights by displacement $1,1/2,4,4$, the two-cycle products are at least two, and a three-cycle with two forward steps has product one, the other orientation larger. Four forward steps have product $1/16$. The short-cycle proof does not decide positivity in that case.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Amin Gohari, Onur Günlü, Gerhard Kramer. \emph{Coding for Positive Rate in the Source Model Key Agreement Problem}. \href{https://arxiv.org/abs/1709.05174v7}{arXiv:1709.05174v7 (2020)}. \href{https://arxiv.org/pdf/1709.05174\#page=9}{p. 9}.
+\bibitem{prior2} Shin Sun, Daniel Bhatti, David Elkouss. \emph{Existence of bound secrecy in six-state quantum key distribution}. \href{https://arxiv.org/abs/2611.37185v2}{arXiv:2611.37185v2 (2026)}.
+\bibitem{prior3} Ansh Mishra, Aryan Senthilkumar. \emph{Resolution of the BB84 bound-secrecy problem and exact limits of classical key distillation}. \href{https://arxiv.org/abs/2612.06566v1}{arXiv:2612.06566v1 (2026)}.
+\bibitem{prior4} Ueli Maurer, Stefan Wolf. \emph{Unconditionally Secure Key Agreement and the Intrinsic Conditional Information}. \href{https://crypto.ethz.ch/publications/MauWol99a.html}{IEEE Transactions on Information Theory 45 (1999), 499--514}.
+\bibitem{tomar} Tejasvi Singh Tomar. \emph{The PPT$^2$ conjecture through a qutrit: diagonal-unitary twirls when the coherence matrix has rank at most two}. \href{https://www.mefyi.com/papers/ppt2-qutrit-twirls/}{Public manuscript}, \href{https://www.mefyi.com/papers/ppt2-qutrit-twirls/ppt2-qutrit-twirls.pdf\#page=37}{Lemmas 6.3 and 7.4, pp.~37--40}.
+\end{thebibliography}
+\end{document}

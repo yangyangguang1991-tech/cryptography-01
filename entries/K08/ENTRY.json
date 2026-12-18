@@ -1,0 +1,88 @@
+{
+  "id": "K08",
+  "title": "Eliminating private randomness across all blocklengths",
+  "field": "Binarization, intrinsic information and processing channels",
+  "classification": "Reduction",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "For any finite independent-copy source, vanishing intrinsic information after every deterministic bit pair at every blocklength is equivalent to the same property allowing independent local coins. The pair is fixed before the channel is chosen. A deterministic realization may increase the blocklength.",
+  "status": "The blocklength changes. The equivalence is consistent with strict separation at a given length.",
+  "focus": "Averaging squared random-table errors produces the posterior collision powers on disjoint auxiliary blocks. The continuity bound uses the binary output alphabet, so it stays uniform as the degradation alphabet grows.",
+  "start_page": 2,
+  "start_heading": "Separating one copy and eliminating local coins on blocks",
+  "primary": "papers/private-coins/main.pdf",
+  "reading_copy": "K08.pdf",
+  "pages": 4,
+  "papers": [
+    {
+      "path": "papers/private-coins/main.pdf",
+      "title": "Separating one copy and eliminating local coins on blocks",
+      "start": 2,
+      "end": 4,
+      "document": "private-coins"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/private-coins/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/2308.09031v2#page=16",
+    "https://arxiv.org/abs/2308.09031v2",
+    "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+  ],
+  "associated_identifiers": [
+    "K07"
+  ],
+  "source_sha256": "d12bb675ee974376169450d234b6b321d4e7ae115c124e4934c73e7b88cfcd34",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-K08",
+  "scope": "The blocklength changes. The equivalence is consistent with strict separation at a given length.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "Renner and Wolf introduced the four-letter candidate. We use the all-length formulation motivated by Khesin, Tung and Vedula. The conversion between private randomization and deterministic outputs uses additional independent copies.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K08/papers/private-coins/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "K08.pdf",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/private-coins/main.pdf",
+    "papers/private-coins/main.tex",
+    "reader.html",
+    "record.json",
+    "repro/example/k08.py",
+    "repro/receipts/example/k08.py.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "At a fixed auxiliary record a nonzero Fourier character can have conditional mean of magnitude one. Its average absolute conditional mean is $(x/(1+x))^{32}$. Permitting an increase of blocklength is essential.",
+  "checks": "CHECKS.json",
+  "read_sha256": "075ae43d3e0b9be0ab87945555ff5e046c0fd9072a0ea2614d0a58c31ea3cb1d",
+  "article_source_sha256": "c1bdf12c59dcd87ad76e1d4953a14cd2c529b46b6db6233770683d122d006a2c",
+  "article_pdf_sha256": "c52f1df4b6b210cee2d4b974456d4d238e9ba51a781acdb4fd7a8876b5f63c79",
+  "build_report": "BUILD-REPORT.json"
+}

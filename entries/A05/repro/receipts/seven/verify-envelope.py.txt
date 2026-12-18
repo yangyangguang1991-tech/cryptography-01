@@ -1,0 +1,4 @@
+1 1 1 0 [{'m': 1, 'verified': True, 'max_depth': 0}]
+3 2 2 0 [{'m': 3, 'verified': True, 'max_depth': 0}]
+5 7 6 0 [{'m': 5, 'winner': 1, 'strict_failure_at_p': '2/7'}, {'m': 7, 'verified': True, 'max_depth': 0}]
+7 1007 293 3 [{'m': 7, 'winner': 1, 'strict_failure_at_p': '3/23'}, {'m': 9, 'winner': 1, 'strict_failure_at_p': '5/13'}, {'m': 11, 'winner': 2, 'strict_failure_at_p': '27/67'}, {'m': 13, 'winner': 3, 'strict_failure_at_p': '3/7'}, {'m': 15, 'verified': True, 'max_depth': 0}]

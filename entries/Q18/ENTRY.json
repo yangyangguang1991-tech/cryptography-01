@@ -1,0 +1,102 @@
+{
+  "id": "Q18",
+  "title": "Exact scope of the quadratic comparison",
+  "field": "Quantum guessing, encryption and moment bounds",
+  "classification": "Limitation",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "A proposed quadratic comparison for the anticommuting game fails on physical reflection families. Its valid-prior restrictions and the conjugate Clifford spectrum describe the reach of this proof method.",
+  "status": "Invalidating this intermediate comparison alone does not disprove the original monogamy inequality. A physical counterexample to the game must compare its actual joint winning probability with the benchmark.",
+  "focus": "For five keys the sign replacement changes the tested penalty by at most 4 times 5 times 10^-5. The excess remains above 199/5000, while the strict slack in the unpenalized inequality survives separately.",
+  "start_page": 2,
+  "start_heading": "Weighted moment optima and the exact scope of a square comparison",
+  "primary": "papers/weighted-squares/main.pdf",
+  "reading_copy": "Q18.pdf",
+  "pages": 9,
+  "papers": [
+    {
+      "path": "papers/weighted-squares/main.pdf",
+      "title": "Weighted moment optima and the exact scope of a square comparison",
+      "start": 2,
+      "end": 4,
+      "document": "weighted-squares"
+    },
+    {
+      "path": "papers/penalty/main.pdf",
+      "title": "A Sharp Anticommuting Tradeoff with a Classical Receiver and Exact Obstructions to a Stronger MoE Penalty",
+      "start": 5,
+      "end": 9,
+      "document": "penalty"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/weighted-squares/main.tex",
+    "papers/penalty/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12",
+    "https://doi.org/10.22331/q-2026-07-08-2157"
+  ],
+  "associated_identifiers": [
+    "Q14"
+  ],
+  "source_sha256": "2f074cbed191c7eb6bd1365c5933836df5a3f8b43bf2eb8ab3899348ccc8204b",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-Q18",
+  "scope": "Invalidating this intermediate comparison alone does not disprove the original monogamy inequality. A physical counterexample to the game must compare its actual joint winning probability with the benchmark.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "The quadratic inequality under examination is a strengthening of a bound for the game of Botteron et al. An obstruction to the strengthening need not violate the underlying conjecture.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q18/papers/penalty/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q18/papers/weighted-squares/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "Q18.pdf",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/penalty/main.pdf",
+    "papers/penalty/main.tex",
+    "papers/weighted-squares/main.pdf",
+    "papers/weighted-squares/main.tex",
+    "reader.html",
+    "record.json",
+    "repro/penalty/moe-penalty-obstruction-certificate.json",
+    "repro/penalty/verify-moe-penalty-obstruction.py",
+    "repro/receipts/penalty/moe-penalty-obstruction-verification.json",
+    "repro/receipts/penalty/verify-moe-penalty-obstruction.py.txt",
+    "repro/receipts/square/verify-square.py.txt",
+    "repro/square/verify-square.py",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "The adjacent-layer squared norm is $(K-s)(s+1)$. A sign change of the comparison term between ten and twelve keys invalidates the intermediate estimate. A physical score requires an independent calculation.",
+  "checks": "CHECKS.json",
+  "read_sha256": "aae05c26ed63dca9dab301625f23b52ef960306d14bce56acd462fd3e196ad1a",
+  "article_source_sha256": "02ceb967ba7ab8076a76e1bfcba02463bb8a2dd0bac74781bcb8801bbb429959",
+  "article_pdf_sha256": "bad71ac90380954a4f914bdb423a39d914d2187c2b25cb0eb0587e26fb609ae8",
+  "build_report": "BUILD-REPORT.json"
+}

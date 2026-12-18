@@ -1,0 +1,79 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={The 512 deterministic binary maps of a three-letter source},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{K10-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-K10}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{The 512 deterministic binary maps\\ of a three-letter source}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+For two copies of the three-letter source of Gisin and Wolf as presented by Khesin, Tung and Vedula in Section 6, all 512 deterministic binary rules on one side admit an exact erasing channel when the other party retains the full input.
+\end{abstract}
+
+\section{Argument}
+There are $3^2=9$ words. Apply independent cyclic shifts in each coordinate, coordinate exchange and output complementation. Select the least binary string among the 36 transforms. The 22 representatives and sparse rational transitions are stored after the document terminator in the supplied source. The checker recomputes each canonical representative and orbit size, verifies transition totals, and checks every nonzero row against its target. The independent count is 512 rules, 22 representative channels and 1,410 nonzero entries.
+
+\section{Scope and limitations}
+The calculation permits those deterministic two-copy maps. Taking convex combinations of rules with different channels need not give one channel for every stochastic rule. The end of the local paired-channels TeX source contains the finite certificate.
+
+\section{Computational evidence}
+The verifier reads the 22 representatives embedded in the local TeX file. Its orbit and complement checks cover all 512 maps.
+
+\section{Relation to prior work}
+The source appears at $\alpha=4$ in Example~3 of Gisin and Wolf~\cite{gw}. Gisin, Renner and Wolf give a later treatment~\cite{prior2}. We use the presentation in Section~6 of Khesin, Tung and Vedula~\cite{prior1} and address deterministic binary rules on two copies in Conjecture~6.1.
+
+\paragraph{Supporting manuscript.} See~\cite{cry1} for details and the scope of the argument.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Two copies of the three-letter source under every deterministic binary map}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K10/papers/paired-channels/main.pdf}{CRY-01-K10}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Andrey Boris Khesin, Andrew Tung, Karthik Vedula. \emph{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. \href{https://arxiv.org/abs/2308.09031v2}{arXiv:2308.09031v2 (2023)}. \href{https://arxiv.org/pdf/2308.09031v2\#page=12}{p. 12}.
+\bibitem{prior2} Nicolas Gisin, Renato Renner, Stefan Wolf. \emph{Linking Classical and Quantum Key Agreement: Is There a Classical Analog to Bound Entanglement?}. \href{https://crypto.ethz.ch/publications/GiReWo02.html}{Algorithmica 34 (2002), 389--412}.
+
+\bibitem{gw} Nicolas Gisin and Stefan Wolf. \emph{Linking Classical and Quantum Key Agreement: Is There \textquotedblleft Bound Information\textquotedblright?} \href{https://arxiv.org/pdf/quant-ph/0005042\#page=14}{arXiv:quant-ph/0005042 (2000), Example~3}.
+\end{thebibliography}
+\end{document}

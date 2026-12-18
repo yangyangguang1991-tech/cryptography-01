@@ -1,0 +1,1 @@
+{"verified": true, "three_label_families": 127, "local_comparisons": 2976, "full_support_equalities": 2292, "strict_boundary_jumps": 12, "explicit_branch_coefficients": 12, "exact_schedule_comparisons": 3069}

@@ -1,0 +1,129 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={A finite certificate for the uniform spectral bound},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{uniform-transfer-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 172}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\title{A finite certificate for the uniform spectral bound}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We derive a uniform asymptotic bound for the anticommuting monogamy game by reducing the argument to an eigenvalue estimate. Exact finite coefficients and a rational witness control the limiting interval.
+\end{abstract}
+
+\section*{Relation to prior work}
+Botteron et al. determine the first-level bound. Botteron, Designolle and Fawzi analyze its limit and higher relaxations. Here physical strategies and asymptotic estimates for diffuse priors have separate roles~\cite{prior1,prior2}.
+
+\section{Reduction to a single eigenvalue}
+For $K$ equiprobable keys let the referee use pairwise anticommuting Hermitian involutions $\Gamma_i$. The receivers use arbitrary local binary measurements, with arbitrary shared finite dimensional state. Dilate each local observable $B$ to the involution with diagonal $B,-B$ and off-diagonal $\sqrt{I-B^2}$, using the same embedding for every input. With tensor identities suppressed set $b_i=\Gamma_i B_i$, $c_i=\Gamma_i C_i$. The average win operator is
+\[
+ W=(I+K^{-1}\sum_i(b_i+c_i+b_ic_i))/4.
+\]
+Each letter squares to one and $c_i b_j=(-1)^{[i\ne j]}b_jc_i$. We prove
+\[
+ \|W\|\le v=543857349/10^9 \qquad(K\ge K_0=2920995190).
+\]
+The papers on complementary labels and finite priors provide the separate lower construction and prior-dependent estimate.
+
+If violated, replace each receiver involution by its direct sum with its negative. The original pair of summands still gives the violation. Each menu now consists of balanced reflections, so by continuous unitary conjugations it is connected to a menu constant in the key. At the constant end the opposite-answer blocks vanish and the equal-answer blocks are $(I\pm\sum_i\Gamma_i/K)/2$. Their joint top eigenvalue is $(1+1/\sqrt K)/2<v$ by anticommutation. Continuity gives a top eigenvector with eigenvalue exactly $v$.
+
+Take real vector expectations on that eigenvector and average over label permutations and receiver exchange on formal words. The objective polynomial is invariant, so the right eigenvector equations survive. Write $y_w$ for these moments, reducing by moving $b$ left with signs and cancelling adjacent identical generators. Reversal preserves the real part. An orbit with a negative stabilizer has value zero. All other coordinates have modulus at most one, $y_1=1$, $y_b=y_c=a$ and $y_{bc}=4v-1-2a$ for a common key. The two mixed sign probabilities of the commuting pair equal $(1+a)/2-v$ and the double negative probability is $v-a$. Thus $2v-1\le a\le v$.
+
+\section{Exact finite coefficients}
+For a word $w$ of length at most six using $r$ labels, write $h_i=b_i+c_i+b_ic_i$, with $*$ a fresh label. For $t=1/K$ the equation is
+\[
+ y_{wh_*}-(4v-1)y_w+t\sum_{i\in\supp w}(y_{wh_i}-y_{wh_*})=0
+\]
+by partitioning the sum over keys. Extend the notation linearly to polynomials.
+
+The Gram matrix on words of length at most four is positive by taking squared norms. Its compressed rows are obtained as follows. For each $j=0,\ldots,4$ reserve $j$ disjoint ordered pairs of keys. For a word type of arity $r$, choose an ordered injection of $j$ marks into its distinct label slots. Sum the corresponding word vectors over injective labellings, requiring mark $i$ to take one member of pair $i$. Give the vector coefficient $2^{-j/2}K^{j-r}$ times the product of signs of those choices, first positive and second negative. Use real inner products.
+
+In a pair of rows of arities $r,s$ let $\pi$ be the exact partial matching of slots, $u=|\pi|$. Marked-to-marked matches must have the same mark index. Denote their number by $f$. The sign is $(-1)^{j-f}$ and the $2^j$ choices cancel the two normalization factors. The $2j-f$ different marked labels are fixed, leaving $r+s-u-2j+f$ distinct free labels in order. Counting their injections and including the powers of $K$ gives
+\[
+ (-1)^{j-f}t^{u-f}\prod_{k=2j-f}^{r+s-u-1}(1-kt).
+\]
+Multiply by the reduced moment of the reversed first word followed by the second and sum over matchings. These five matrices $M_j$ are positive for every physical state. Necessity alone suffices.
+
+\section{Exact arithmetic witness}
+The finite part of the proof is the local \texttt{uniform} suite in the reproduction table. Here is the certificate test independently of any search procedure. For each stored integer row factor $X_j$ with scale $P$, take the matrix inner product of $M_j$ with $X_jX_j^T/P^2$. Sum, add $2a+y_{bc}-(4v-1)$ and subtract the listed eigenvector equations with their signed rational multipliers. The resulting expression $R(t,v)\cdot y$ must be nonnegative. The program reconstructs each matching, checks the constant term against the supplied table and matches the equations by their full coefficient lists. Dependence on $v$ is affine in the constant term alone, so translating the stored target is exact.
+
+Write $R=\sum_{h=0}^8R_h t^h$. For each $i=0,\ldots,8$ form
+\[
+ B_i=\sum_{h=0}^i\frac{\binom ih}{\binom8h}K_0^{-h}R_h.
+\]
+Then $R$ is their convex combination with weights $\binom8i z^i(1-z)^{8-i}$ at $z=K_0t$, by the binomial theorem. For each row the exact comparison executed by \texttt{verify-transfer.py} is
+\[
+ \max_{a\in\{2v-1,v\}}\big[B_{i,1}+aB_{i,b}+(4v-1-2a)B_{i,bc}\big]
+ +\sum_{w\notin\{1,b,bc\}}|B_{i,w}|<0.
+\]
+The nine tests pass at the displayed target and cutoff. The support test follows from affinity on an interval and the independent unit boxes. Hence $R\cdot y<0$, a contradiction. The threshold search is dispensable for validity. The final rational test covers the entire interval, including its endpoint zero. Taking the upper limit gives the asserted uniform asymptotic bound.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. \emph{Towards Unconditional Uncloneable Encryption}. \href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}. \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=12}{p. 12}.
+\bibitem{prior2} Pierre Botteron, Sébastien Designolle, Omar Fawzi. \emph{Pauli Encodings \& Unclonable Encryption}. \href{https://arxiv.org/abs/2607.28602v2}{arXiv:2607.28602v2 (2026)}. \href{https://arxiv.org/pdf/2607.28602v2\#page=24}{p. 24}.
+\end{thebibliography}
+\end{document}

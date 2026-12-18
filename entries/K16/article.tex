@@ -1,0 +1,79 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Exact decorrelation by an appended parity block},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{K16-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-K16}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{0.946}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Exact decorrelation by an appended parity block}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+In the four-letter XOR source with $x>1$, fix prefix scores $F,G$ and append class parities. The minimum positive suffix length admitting erasure differs from the first length that passes the necessary test by at most a constant depending only on $x$. The test itself depends on $F,G$.
+\end{abstract}
+
+\section{Mathematical setting}
+In the basic source each side has $q$ light and $q$ heavy letters. A light pair has weight one and a shared Eve label from a Latin square. A matched heavy pair of index $j$ has weight $q$ and the same label $j$. Other heavy pairs are absent. Each ordered light-heavy or heavy-light pair has weight $x$ and its own Eve label. Divide by $2q^2(1+x)$. For four letters the light indices are $0,1$, the heavy letters $2,3$, the Latin square is XOR and $x=8a$. Intrinsic information minimizes $I(X;Y\mid W)$ over channels from Eve's record $Z$ to $W$. Put $r=\mathbb E[FG]$. At $r=0$ the constant record suffices because both parity-modulated means and their joint moment vanish. At $r<0$ negate $G$. For $r>0$ the necessary test is $\lambda^d r\le B_{\nu^d}$, with $\lambda=(x-1)/(x+1)$, $\nu=x/(x+1)$ and the grouping functional $B$ defined in the class-parity paper.
+
+\section{Argument}
+The parity block provides opposite signed posterior contributions. The allocation must leave enough positive and negative mass. In the proof of the class-parity result use $\nu^2-\lambda=1/(x+1)^2>0$ to infer $\delta=\lambda^d<\theta^2$ when $\theta=\nu^d$. With $\theta\le1/5$ the negative reserve is at least $(1-\theta^2)/2-\theta\ge7/25$ and the positive reserve at least $3/10$. The weaker estimate $\delta\le\theta$ alone would not give a quarter. The allocation is proved directly in \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K16/papers/class-parity/main.pdf}{the class-parity argument} and checked again in \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K16/papers/covariance/main.pdf}{the covariance analysis}.
+
+\section{Scope and limitations}
+The suffix changes the functions being binarized. Ignoring extra samples does not confer the same benefit.
+
+\section{Relation to prior work}
+Renner and Wolf introduced the four-letter candidate. We work in the binarization framework of Khesin, Tung and Vedula. Appending a parity block changes the tested output and the required length~\cite{prior1,prior2}.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2,cry3}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Exact erasure by a class parity in the four-letter source}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K16/papers/class-parity/main.pdf}{CRY-01-K16}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{A partial-transpose proof of covariance domination for all powers of a four-letter source}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K16/papers/covariance/main.pdf}{CRY-01-K16}, \emph{Cryptography, Volume I}.
+\bibitem{cry3} Yang-Guang Yang. \emph{A sharp tensor remainder and a harmonic test for the four-letter source}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K16/papers/harmonic-remainder/main.pdf}{CRY-01-K16}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Andrey Boris Khesin, Andrew Tung, Karthik Vedula. \emph{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. \href{https://arxiv.org/abs/2308.09031v2}{arXiv:2308.09031v2 (2023)}. \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{p. 16}.
+\bibitem{prior2} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\end{thebibliography}
+\end{document}

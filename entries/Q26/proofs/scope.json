@@ -1,0 +1,9 @@
+{
+  "eigenvalues": [
+    "1/2",
+    "3/2"
+  ],
+  "new_rank_sum": 2,
+  "old_rank_sum": 3,
+  "trace_sum": 2
+}

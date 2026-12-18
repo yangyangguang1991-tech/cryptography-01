@@ -1,0 +1,81 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Closed form for intrinsic information of Latin-square sources},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{R02-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-R02}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.055}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Closed form for intrinsic information\\ of Latin-square sources}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+For order $q$ put $t=x/(1+x)$. Intrinsic information in bits equals $(1-t)\log_2(q)/2+f(t)$, where $f(t)=1-h_2(t)$ for $t\le1/2$ and zero thereafter.
+\end{abstract}
+
+\section{Mathematical setting}
+In the basic source each side has $q$ light and $q$ heavy letters. A light pair has weight one and a shared Eve label from a Latin square. A matched heavy pair of index $j$ has weight $q$ and the same label $j$. Other heavy pairs are absent. Each ordered light-heavy or heavy-light pair has weight $x$ and its own Eve label. Divide by $2q^2(1+x)$. For four letters the light indices are $0,1$, the heavy letters $2,3$, the Latin square is XOR and $x=8a$. Intrinsic information minimizes $I(X;Y\mid W)$ over channels from Eve's record $Z$ to $W$.
+
+\section{Argument}
+Condition on an arbitrary degraded Eve output. Let $e$ be the posterior cross probability and $z$ the difference of the two cross masses. Both diagonal classes have mass $(1-e)/2$ and share a posterior distribution on labels. The light block contributes $\log_2 q$ minus its label entropy and the heavy block contributes that entropy. Drop nonnegative cross terms in the chain rule. The mutual information of the two class bits is $1-h_2(e)-2d(z)+e d(z/e)$ where $d(v)=1-h_2((1+v)/2)$. At $e=0$ define $e\,d(z/e)$ by continuity as zero since $|z|\le e$. The positive even-power series for $d$ gives $e d(z/e)\ge2d(z)$ when $e\le1/2$. Otherwise use nonnegativity. Average and apply Jensen to the convex function $f$.
+
+For $x\le1$ erase every flag. For $x\ge1$ pool every shared label with a fraction $1/x$ of each cross label and keep all remaining cross labels distinct. For $x\ge1$ the pooled classes are independent and the singleton slices cost zero. These channels achieve the lower bound.
+
+\ifnum\value{page}=1\relax\newpage\fi
+\section{Scope and limitations}
+For four letters at $x\ge1$ the answer is $1/[2(1+x)]$. This is a key-rate upper bound. Its strict positivity cannot decide distillability.
+
+\section{Relation to prior work}
+Renner and Wolf introduced the four-letter example. We use the bound-information setting studied by Pauwels, Gisin and Renner. The quantity evaluated for the Latin-square family is intrinsic information, an upper bound on distillable key. Intrinsic information is due to Maurer and Wolf~\cite{prior1,prior2,prior3}.
+
+\paragraph{Supporting manuscript.} See~\cite{cry1} for details and the scope of the argument.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Latin-square sources, information and communication}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/R02/papers/latin-sources/main.pdf}{CRY-01-R02}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Jef Pauwels, Nicolas Gisin, Renato Renner. \emph{Bipartite Bound Information Exists}. \href{https://arxiv.org/abs/2607.25838v2}{arXiv:2607.25838v2 (2026)}. \href{https://arxiv.org/pdf/2607.25838v2\#page=14}{p. 14}.
+\bibitem{prior2} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\bibitem{prior3} Ueli Maurer, Stefan Wolf. \emph{Unconditionally Secure Key Agreement and the Intrinsic Conditional Information}. \href{https://crypto.ethz.ch/publications/MauWol99a.html}{IEEE Transactions on Information Theory 45 (1999), 499--514}.
+\end{thebibliography}
+\end{document}

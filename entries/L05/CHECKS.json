@@ -1,0 +1,62 @@
+{
+  "identifier": "CRY-01-L05",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C118",
+      "argv": [
+        "verify-cutoff.py"
+      ],
+      "suite": "signals",
+      "extended": false,
+      "output": "repro/receipts/signals/verify-cutoff.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:56:55Z",
+      "end": "2026-12-18T20:57:07Z",
+      "code": 0,
+      "seconds": 11.828,
+      "program_sha256": "da9d0ee86fb4a788e6e3c63b381555edd5a765d929389775989fefdd5f4c5287",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "064e2da3259edd2084437832d7c9fb43d5780f5c5cbdc6a46407077ed53483db",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/signals/verify-cutoff.py.txt",
+      "replay_sha256": "b1b8e4cf96f41a789d31e0b2e39a7d50aae758b39380eb63d7b1dba464a9fd73",
+      "published_log_sha256": "b1b8e4cf96f41a789d31e0b2e39a7d50aae758b39380eb63d7b1dba464a9fd73"
+    },
+    {
+      "id": "C119",
+      "argv": [
+        "verify-joint.py"
+      ],
+      "suite": "signals",
+      "extended": false,
+      "output": "repro/receipts/signals/verify-joint.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:56:22Z",
+      "end": "2026-12-18T20:56:33Z",
+      "code": 0,
+      "seconds": 11.907,
+      "program_sha256": "3d118636196f9cb4ec90301acc30ffbbd869ebbf7ad235ad840e8d4e545452b8",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "6d6c4a73b97711f1c892f4234f05a13eb963454fa34e784932689fe3fc30fdae",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/signals/verify-joint.py.txt",
+      "replay_sha256": "68e152c0dd8afd20a362a0333f837aa1f441cead132b981168885825ed171e11",
+      "published_log_sha256": "68e152c0dd8afd20a362a0333f837aa1f441cead132b981168885825ed171e11"
+    }
+  ],
+  "supplementary": []
+}

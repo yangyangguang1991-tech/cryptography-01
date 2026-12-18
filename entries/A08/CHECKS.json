@@ -1,0 +1,80 @@
+{
+  "identifier": "CRY-01-A08",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C016",
+      "argv": [
+        "verify-chow.py"
+      ],
+      "suite": "chow",
+      "extended": false,
+      "output": "repro/receipts/chow/verify-chow.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:56:21Z",
+      "end": "2026-12-18T20:56:35Z",
+      "code": 0,
+      "seconds": 14.578,
+      "program_sha256": "d680d8a2df5488e3de7a76e8d8d0ec60372657d9f0430e56121bb654e16acbe1",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "46f9820c64848aa1ee960ee7833c0511d0933e9494cba68525825abc9e099fb1",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/chow/verify-chow.py.txt",
+      "replay_sha256": "cd6d25e3bc714cee2eee094ecfbab370a8f9ec24c02870f3f07b2f9c3586c46f",
+      "published_log_sha256": "cd6d25e3bc714cee2eee094ecfbab370a8f9ec24c02870f3f07b2f9c3586c46f"
+    },
+    {
+      "id": "C017",
+      "argv": [
+        "verify-limits.py"
+      ],
+      "suite": "chow",
+      "extended": false,
+      "output": "repro/receipts/chow/verify-limits.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:58:18Z",
+      "end": "2026-12-18T20:58:24Z",
+      "code": 0,
+      "seconds": 5.781,
+      "program_sha256": "a2ae0c2ae2a96765ae18df53916d59d5df0034be36bac6d5065c630cd283292a",
+      "generated": [
+        "limit-checks.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "3e3bf30704e166b1f0420b18cb0f6617810d15976ef31151c33c6bf3d833d22c",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/chow/verify-limits.py.txt",
+      "replay_sha256": "38ee8d6ef4d60cad5a5aee27123d2b760333869caee7138055bae572aedaddf2",
+      "published_log_sha256": "38ee8d6ef4d60cad5a5aee27123d2b760333869caee7138055bae572aedaddf2"
+    }
+  ],
+  "supplementary": [
+    {
+      "id": "A08",
+      "check_id": "S036",
+      "command": "proofs/lifts.py",
+      "source": "644e62cd6c34e68a85fb7e61c291d92c6338c1e0e546cb1ea0881a45ade7287e",
+      "passed": true,
+      "code": 0,
+      "start": "2026-12-18T20:04:28Z",
+      "end": "2026-12-18T20:04:36Z",
+      "output": "repro/receipts/S036-recalculation.txt",
+      "log_sha256": "d8f59858659b020b85a541fcad4a8f76431fe26b238d87446acc58effe687c7b",
+      "replay_output": "repro/receipts/S036-recalculation.txt",
+      "replay_sha256": "d8f59858659b020b85a541fcad4a8f76431fe26b238d87446acc58effe687c7b",
+      "checks": "Check the lift coefficients for twenty threshold functions and sixty exact erasure comparisons."
+    }
+  ]
+}

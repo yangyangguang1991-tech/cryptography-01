@@ -1,0 +1,302 @@
+{
+  "identifier": "CRY-01-Q04",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C136",
+      "argv": [
+        "agreement.py"
+      ],
+      "suite": "seventy",
+      "extended": false,
+      "output": "repro/receipts/seventy/agreement.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:50:59Z",
+      "end": "2026-12-18T20:51:50Z",
+      "code": 0,
+      "seconds": 51.203,
+      "program_sha256": "13c53ae730c800bb7ebc4d60ef0b126dced0c2b5388ba24da6fc32d8a366bfaa",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "18df12169cb5e8efc71a6a927c53c46c460f64315ef91d244050909c6bffa3d0",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/seventy/agreement.py.txt",
+      "replay_sha256": "c601a1dc184fb6a7000a77f59428ab6e497c2d25e0e568fd311a6352edf1ea38",
+      "published_log_sha256": "c601a1dc184fb6a7000a77f59428ab6e497c2d25e0e568fd311a6352edf1ea38"
+    },
+    {
+      "id": "C137",
+      "argv": [
+        "exact.py"
+      ],
+      "suite": "forty",
+      "extended": false,
+      "output": "repro/receipts/forty/exact.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:46:19Z",
+      "end": "2026-12-18T20:48:09Z",
+      "code": 0,
+      "seconds": 109.328,
+      "program_sha256": "48f09666b72f7b692bc62f91bf223516d0ecbf201da06f2e864a9903caf8b5e8",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "a963ae75d6efc5123797f8ba2c06654c90f2cddbf0a4258de8cd44da408364f4",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/forty/exact.py.txt",
+      "replay_sha256": "af9598ba49049d01ad903b4858b9d7fcb4d2d03cdab2ce8ad750fa32c9771118",
+      "published_log_sha256": "af9598ba49049d01ad903b4858b9d7fcb4d2d03cdab2ce8ad750fa32c9771118"
+    },
+    {
+      "id": "C142",
+      "argv": [
+        "check.py"
+      ],
+      "suite": "level-two",
+      "extended": false,
+      "output": "repro/receipts/level-two/check.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:53:44Z",
+      "end": "2026-12-18T20:54:05Z",
+      "code": 0,
+      "seconds": 21.313,
+      "program_sha256": "4827871388a5e9a64b3b18b631c2e01cb5bbafa9bd874869035d0caa32aebd94",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "c5bc115aeb29b00aaa2000247ac298efbd38cf35903bfcebfcdb4107c4ad6c5a",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/level-two/check.py.txt",
+      "replay_sha256": "7918bf723cbbba85ca9a1000630eaccf230ec3aeeefc90d86346e364b69c824e",
+      "published_log_sha256": "7918bf723cbbba85ca9a1000630eaccf230ec3aeeefc90d86346e364b69c824e"
+    },
+    {
+      "id": "C143",
+      "argv": [
+        "fixed.py"
+      ],
+      "suite": "level-two",
+      "extended": false,
+      "output": "repro/receipts/level-two/fixed.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:55:42Z",
+      "end": "2026-12-18T20:55:52Z",
+      "code": 0,
+      "seconds": 10.438,
+      "program_sha256": "b4e5281280b83e0c96a995df1f7533840cc16840c22bfe4b93800fe5b58c3384",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "02ed2c8d6c689d8a0db72816baccd3e52c775f0556e00d12ee8a3866be340ac9",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/level-two/fixed.py.txt",
+      "replay_sha256": "5ed0315b5bf0b589663c723d73e49dc23fd00b998633b625a0f93b1594be76e2",
+      "published_log_sha256": "5ed0315b5bf0b589663c723d73e49dc23fd00b998633b625a0f93b1594be76e2"
+    },
+    {
+      "id": "C146",
+      "argv": [
+        "npa17_author_model_audit.py"
+      ],
+      "suite": "levels-audit",
+      "extended": false,
+      "output": "repro/receipts/levels-audit/npa17_author_model_audit.py.txt",
+      "published_reports": {
+        "npa17-author-model-audit.json": "e20dce6b86ec723fed1328130765760f7e886d0cabdc8abb1219ebf787d7f0bb"
+      },
+      "status": "PASS",
+      "utc": "2026-12-18T20:53:39Z",
+      "end": "2026-12-18T20:54:01Z",
+      "code": 0,
+      "seconds": 22.484,
+      "program_sha256": "db6496c209ab7612afc7e0fb8d628d826bcd637eacb1d058e53e9479d0b80c02",
+      "generated": [
+        "npa17-author-model-audit.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "2cb6392a56291464857dc73f6c4496b79448609e8c65b2ce48cb192747891815",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/levels-audit/npa17_author_model_audit.py.txt",
+      "replay_sha256": "6947f943cd1344f46b8d596a78ae8954e0f2894dfb1430edcab5ca3ade8939d7",
+      "published_log_sha256": "6947f943cd1344f46b8d596a78ae8954e0f2894dfb1430edcab5ca3ade8939d7"
+    },
+    {
+      "id": "C147",
+      "argv": [
+        "npa17_full_reynolds.py"
+      ],
+      "suite": "levels-audit",
+      "extended": false,
+      "output": "repro/receipts/levels-audit/npa17_full_reynolds.py.txt",
+      "published_reports": {
+        "npa17-full-reynolds-verification.json": "3cbcfb44d4cdbed6622cd46ccdf76a7327739c5d94e9235d603fba8cb745de9a"
+      },
+      "status": "PASS",
+      "utc": "2026-12-18T20:52:31Z",
+      "end": "2026-12-18T20:52:53Z",
+      "code": 0,
+      "seconds": 22.766,
+      "program_sha256": "5eb16a5139451b7f06589dd9ad0656314101b36cfd0b4cc2dfe37344c7b1143c",
+      "generated": [
+        "npa17-full-reynolds-verification.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "fb8f120033ea41f2f716f1a2f2d46d7d224636eff0695de524e5f4a01540fbf1",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/levels-audit/npa17_full_reynolds.py.txt",
+      "replay_sha256": "ce7adc309c2771167c8d0424201a1a4686d6a03b85955965c58245139947c5ea",
+      "published_log_sha256": "ce7adc309c2771167c8d0424201a1a4686d6a03b85955965c58245139947c5ea"
+    },
+    {
+      "id": "C148",
+      "argv": [
+        "verify-moe8-16-duals-independent.py"
+      ],
+      "suite": "levels-audit",
+      "extended": false,
+      "output": "repro/receipts/levels-audit/verify-moe8-16-duals-independent.py.txt",
+      "published_reports": {
+        "moe8-16-duals-independent-verification.json": "8cf5b85eb153a4ba27863d3b7d38f14bcff6866981e19e4d7a637ce1a9d99e7d"
+      },
+      "status": "PASS",
+      "utc": "2026-12-18T20:54:50Z",
+      "end": "2026-12-18T20:55:03Z",
+      "code": 0,
+      "seconds": 13.157,
+      "program_sha256": "c9bfbe1635e5215dc2e543aa93f7f75c55ddb4ed7888d98de6dc5f7bd4ecea30",
+      "generated": [
+        "moe8-16-duals-independent-verification.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "f6b9454b3e488204a4f57fc30c08a99def5cdb71b4383c246c38f21e0eee1acf",
+      "temporary_paths_normalized": true,
+      "replay_output": "repro/receipts/levels-audit/verify-moe8-16-duals-independent.py.txt",
+      "replay_sha256": "488cc401384e830989876cb94367bbfeacb2bcad4b66e183b5aa53265c55336c",
+      "published_log_sha256": "488cc401384e830989876cb94367bbfeacb2bcad4b66e183b5aa53265c55336c"
+    },
+    {
+      "id": "C149",
+      "argv": [
+        "face_alt.py"
+      ],
+      "suite": "face-audit",
+      "extended": false,
+      "output": "repro/receipts/face-audit/face_alt.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:52:22Z",
+      "end": "2026-12-18T20:52:41Z",
+      "code": 0,
+      "seconds": 19.5,
+      "program_sha256": "7ab2ae82b577bf3e1d2e0864005aacdc9f55addf20c0e5468867c79b2e6e1c79",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "4fed55cfc58ba3d1be52e26c08981033e0c4a1706e31e066f582487e3e6434fe",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/face-audit/face_alt.py.txt",
+      "replay_sha256": "56f2454729a2d94b288aa5048246e0ff12449511c6640c74f68d6b8ec4f2aba8",
+      "published_log_sha256": "56f2454729a2d94b288aa5048246e0ff12449511c6640c74f68d6b8ec4f2aba8"
+    },
+    {
+      "id": "C153",
+      "argv": [
+        "verify-clifford-stability.py"
+      ],
+      "suite": "stability",
+      "extended": false,
+      "output": "repro/receipts/stability/verify-clifford-stability.py.txt",
+      "published_reports": {
+        "clifford-stability-verification.json": "10b7ec036ad9650bf37b3057372bde5b046fe2eeda0352aefe6f95b27df4ea3b"
+      },
+      "status": "PASS",
+      "utc": "2026-12-18T20:57:38Z",
+      "end": "2026-12-18T20:57:48Z",
+      "code": 0,
+      "seconds": 9.953,
+      "program_sha256": "2378ec36a888e8ac2915ac87d3079c7e3f1dec62776850fc220ca95dfd46b425",
+      "generated": [
+        "clifford-stability-verification.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "e8c1fae32de91fc5a1982a40bdfe67a6adee48cf28a8043fbdc0170009d4fded",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/stability/verify-clifford-stability.py.txt",
+      "replay_sha256": "9e1b1bc1a939626cbe88d29b86ca823d65169aea305289f8523927a58bf97173",
+      "published_log_sha256": "9e1b1bc1a939626cbe88d29b86ca823d65169aea305289f8523927a58bf97173"
+    },
+    {
+      "id": "D003",
+      "argv": [
+        "check.py"
+      ],
+      "suite": "seventy",
+      "extended": true,
+      "output": "repro/seventy/range.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T19:35:26Z",
+      "end": "2026-12-18T20:17:06Z",
+      "code": 0,
+      "seconds": 2499.265,
+      "program_sha256": "07dd211beeeda600d3718183f0d02398c8b43ec9029c3f712c5fc58cb8baad42",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "0e583773d6a24254028ace02898ce787fe0fa97b9ce79d55ace32fde4577e232",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/D003-recalculation.txt",
+      "replay_sha256": "009d6cc4c52c79ad1f63f1dbff34f8aa756248d975a71aea5c8a1479030582f1",
+      "published_log_sha256": "5195fe8e34ab5454e84dea3f79508417d2cc50bee9ced5eb342c3a511fdcfcde"
+    },
+    {
+      "id": "D004",
+      "argv": [
+        "check.py",
+        "70"
+      ],
+      "suite": "seventy",
+      "extended": true,
+      "output": "repro/seventy/endpoint.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:17:07Z",
+      "end": "2026-12-18T20:21:45Z",
+      "code": 0,
+      "seconds": 278.109,
+      "program_sha256": "07dd211beeeda600d3718183f0d02398c8b43ec9029c3f712c5fc58cb8baad42",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "a95a4500912d9d9f74cc142b4bcf2565ff748073b892bf430893546a857ec459",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/D004-recalculation.txt",
+      "replay_sha256": "74107cac4dff55fb6d53abaa6ddaa7239f6c9a9f35859b7d468d370c5e985306",
+      "published_log_sha256": "dbffac490ecf2545b94a3d79f374d1dd0a0dd4797f0edd53e9930c028ce2cce9"
+    }
+  ],
+  "supplementary": [
+    {
+      "id": "Q04",
+      "check_id": "S019",
+      "command": "proofs/reserve.py",
+      "source": "6dbc8c0db25eebf26607af18461c7264daccb227402e9bf64363d0424339db88",
+      "passed": true,
+      "code": 0,
+      "start": "2026-12-18T19:55:10Z",
+      "end": "2026-12-18T19:57:56Z",
+      "output": "repro/receipts/S019-recalculation.txt",
+      "log_sha256": "f67cbcc50c3258115c1c8ae8098512c5d52b7bf3c56686ab7332555f8378f8b2",
+      "replay_output": "repro/receipts/S019-recalculation.txt",
+      "replay_sha256": "f67cbcc50c3258115c1c8ae8098512c5d52b7bf3c56686ab7332555f8378f8b2",
+      "checks": "K=41 through 70 with strengthened terminal reserve"
+    }
+  ]
+}

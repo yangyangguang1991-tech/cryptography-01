@@ -1,0 +1,226 @@
+{
+  "status": "All exact finite sanity checks passed; the general theorem rests on the analytic proof.",
+  "coverage": {
+    "flat_tensor_identity": 196,
+    "full_transcript_TV_and_joint_cheating_optimum": 98,
+    "one_time_pad_plaintexts": 510,
+    "xor_distance_identity": 48,
+    "polarized_pointwise_likelihoods": 12210,
+    "exact_parameter_inequalities": 30
+  },
+  "sample_parameter_examples": [
+    {
+      "near": "0",
+      "far": "1/5",
+      "security": 1,
+      "base_tensor": 1,
+      "total_samples": 16200
+    },
+    {
+      "near": "0",
+      "far": "1/5",
+      "security": 2,
+      "base_tensor": 1,
+      "total_samples": 24500
+    },
+    {
+      "near": "0",
+      "far": "1/5",
+      "security": 4,
+      "base_tensor": 1,
+      "total_samples": 71500
+    },
+    {
+      "near": "0",
+      "far": "1/5",
+      "security": 8,
+      "base_tensor": 1,
+      "total_samples": 256500
+    },
+    {
+      "near": "0",
+      "far": "1/5",
+      "security": 16,
+      "base_tensor": 1,
+      "total_samples": 998200
+    },
+    {
+      "near": "1/10",
+      "far": "1/2",
+      "security": 1,
+      "base_tensor": 1,
+      "total_samples": 3317760
+    },
+    {
+      "near": "1/10",
+      "far": "1/2",
+      "security": 2,
+      "base_tensor": 1,
+      "total_samples": 5017600
+    },
+    {
+      "near": "1/10",
+      "far": "1/2",
+      "security": 4,
+      "base_tensor": 1,
+      "total_samples": 14643200
+    },
+    {
+      "near": "1/10",
+      "far": "1/2",
+      "security": 8,
+      "base_tensor": 1,
+      "total_samples": 252149760
+    },
+    {
+      "near": "1/10",
+      "far": "1/2",
+      "security": 16,
+      "base_tensor": 1,
+      "total_samples": 981270528
+    },
+    {
+      "near": "2/5",
+      "far": "1/2",
+      "security": 1,
+      "base_tensor": 4,
+      "total_samples": 116704504347508997721585333504
+    },
+    {
+      "near": "2/5",
+      "far": "1/2",
+      "security": 2,
+      "base_tensor": 4,
+      "total_samples": 657284565589507838130166590600
+    },
+    {
+      "near": "2/5",
+      "far": "1/2",
+      "security": 4,
+      "base_tensor": 4,
+      "total_samples": 66594810013938064546618581826560
+    },
+    {
+      "near": "2/5",
+      "far": "1/2",
+      "security": 8,
+      "base_tensor": 4,
+      "total_samples": 39876138886659007444088554278281880
+    },
+    {
+      "near": "2/5",
+      "far": "1/2",
+      "security": 16,
+      "base_tensor": 4,
+      "total_samples": 29337482129006487720097954772967438544
+    },
+    {
+      "near": "4/5",
+      "far": "9/10",
+      "security": 1,
+      "base_tensor": 1,
+      "total_samples": 61270976038613740770921597417285216
+    },
+    {
+      "near": "4/5",
+      "far": "9/10",
+      "security": 2,
+      "base_tensor": 1,
+      "total_samples": 512488100131301339878978186641715500
+    },
+    {
+      "near": "4/5",
+      "far": "9/10",
+      "security": 4,
+      "base_tensor": 1,
+      "total_samples": 132871403737106493096100729843434235950
+    },
+    {
+      "near": "4/5",
+      "far": "9/10",
+      "security": 8,
+      "base_tensor": 1,
+      "total_samples": 356396567009997600772636360616546737242780
+    },
+    {
+      "near": "4/5",
+      "far": "9/10",
+      "security": 16,
+      "base_tensor": 1,
+      "total_samples": 1030184026454164337719321639482674202869393513
+    },
+    {
+      "near": "9/10",
+      "far": "99/100",
+      "security": 1,
+      "base_tensor": 1,
+      "total_samples": 79524
+    },
+    {
+      "near": "9/10",
+      "far": "99/100",
+      "security": 2,
+      "base_tensor": 1,
+      "total_samples": 129654
+    },
+    {
+      "near": "9/10",
+      "far": "99/100",
+      "security": 4,
+      "base_tensor": 1,
+      "total_samples": 423280
+    },
+    {
+      "near": "9/10",
+      "far": "99/100",
+      "security": 8,
+      "base_tensor": 1,
+      "total_samples": 1784160
+    },
+    {
+      "near": "9/10",
+      "far": "99/100",
+      "security": 16,
+      "base_tensor": 1,
+      "total_samples": 8307163
+    },
+    {
+      "near": "1/2",
+      "far": "1",
+      "security": 1,
+      "base_tensor": 1,
+      "total_samples": 3888
+    },
+    {
+      "near": "1/2",
+      "far": "1",
+      "security": 2,
+      "base_tensor": 1,
+      "total_samples": 5880
+    },
+    {
+      "near": "1/2",
+      "far": "1",
+      "security": 4,
+      "base_tensor": 1,
+      "total_samples": 20020
+    },
+    {
+      "near": "1/2",
+      "far": "1",
+      "security": 8,
+      "base_tensor": 1,
+      "total_samples": 71820
+    },
+    {
+      "near": "1/2",
+      "far": "1",
+      "security": 16,
+      "base_tensor": 1,
+      "total_samples": 319424
+    }
+  ],
+  "arithmetic": "Python Fraction, exact integer enumeration; no floating point",
+  "script_sha256": "4ba2c475d77bee54f93c9d3e0312775c66cef72bb372461c12330664614b6b8d",
+  "seconds": 11.334
+}

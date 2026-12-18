@@ -1,0 +1,242 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={An optimal continuous mixture for one-copy absolute moments at small cross-cell mass},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{continuous-mixtures-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 030}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Inj}{\operatorname{Inj}}
+\newcommand{\gram}{M}
+\newcommand{\E}{\mathbb E}
+\title{An optimal continuous mixture for one-copy absolute moments at small cross-cell mass}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+A distribution of cancellation tests and a continuous family of nonnegative rank-one summands give matching bounds for the four-letter source. The one-copy factor grows as the reciprocal of the scaled mass. A shifted mixture extends the exact product-test range at every length.
+\end{abstract}
+
+Our source model is the four-letter example of \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf\#page=15}{Renner and Wolf, Section 5}, as studied in \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{Khesin, Tung and Vedula, Section 7}.
+
+\section{Comparison and formula}
+Use the scaling of \cite{sharp}. Write $x=8a$ in the convention of \cite[Section 7]{ktv} and $\tau=x/\sqrt2$. Each parenthesized label occurs on three cells. The bracketed labels are distinct.
+\[
+ P=\begin{pmatrix}
+  1(0)&1(1)&\tau[02]&\tau[03]\\
+  1(1)&1(0)&\tau[12]&\tau[13]\\
+  \tau[20]&\tau[21]&1(0)&0\\
+  \tau[30]&\tau[31]&0&1(1)
+ \end{pmatrix}.
+\]
+Write $M_z$ for the matrix on label $z$, so that $\sum_z M_z=P$. Take the infimum $C_1$ of the factors $c$ over integrable mixtures $\int L_\omega\,d\mu=P$ of entrywise nonnegative matrices of rank at most one such that for all real $U,V$,
+\[
+     \int |U^\top L_\omega V|\,d\mu
+           \le c\sum_z |U^\top M_zV|.
+\]
+These mixtures need not be postprocessings of the labels.
+
+Let $l_0>0$ be the unique root of $\sqrt{1+l_0^2}\arctan l_0=1$.
+\begin{thm}
+Suppose $0<\tau\le l_0/2$. There is a unique $l\in(0,l_0]$ with
+\[
+        \tau=\frac{l}{1+\sqrt{1+l^2}\arctan l}.
+\]
+The exact one-copy factor is attained and equals $C_1=C=\sqrt{1+l^2}/l$. In particular $C_1\sim1/\tau$ as $\tau\downarrow0$.
+\end{thm}
+Write $R_z=\sqrt{1+z^2}$ and $R=R_l$. The defining function of $l_0$ increases from zero to infinity. The derivative of $l/(1+R\arctan l)$ has the sign of $1+(\arctan l-l)/R>0$. We will use
+\begin{equation}\label{id}
+ \tau^{-1}=C\arctan l+1/l,\qquad 2\tau/l\ge1,\qquad C^2-1=1/l^2 .
+\end{equation}
+
+\section{A continuum of cancellation tests}
+Use just the submatrix of rows and columns $0,2$. Write the entries of one summand in this order as
+$\left(\begin{smallmatrix}r&s\\ u&w\end{smallmatrix}\right)$,
+so $rw=su$ and all entries are nonnegative. For $0\le z\le l$ put $t=R_z-z$. Use
+\[
+             U=e_0+\epsilon t e_2,\qquad V=-e_0+\epsilon t^{-1}e_2
+\]
+and their transposes, averaging over the two orientations and $\epsilon=\pm1$. The raw sum is $2\tau R_z$ in each case. The light and heavy diagonal contributions cancel on their shared label. The mean absolute contribution of this summand is at least
+\[
+                 \max\{|w-r|,z(s+u)\}.
+\]
+Indeed averaging the sign gives $\max(|w-r|,|s/t-ut|)$ for the first orientation and interchange of $s,u$ for the second. Use convexity and $1/t-t=2z$.
+
+Choose $z$ with density $R_z^{-3}$ on $[0,l]$ and an atom $1-l/R$ at $l$. For $y\ge0$,
+\[
+        \E\max(y,z)\ge R_y-(R-l).
+\]
+There is equality on $[0,l]$ since both sides agree at $l$ and have derivative $y/R_y$ on the interior. Beyond $l$ the left side has derivative one. Taking $y=|w-r|/(s+u)$ and using $(s+u)^2\ge4rw$, the contribution is at least
+\[
+                        r+w-(R-l)(s+u).
+\]
+For $s+u=0$ this follows from $rw=0$. Integrate, using the four known entries of $P$. All exchanges follow from bounded scores and integrability of the finite matrix entries. Since $\E R_z=\arctan l+R-l$, the comparison factor must be at least
+\[
+   \frac{1/\tau-(R-l)}{\arctan l+R-l}= C .
+\]
+The last identity uses $(C+1)(R-l)=1/l$.
+
+\section{A matching mixture}
+Let $y$ have density $C/(2R_y^3)$ on $[-l,l]$, a probability law. Its absolute first moment is $C(1-1/R)$ and $\E R_y=C\arctan l$. Write
+\[
+ r=\tau(R_y-y),\quad w=\tau(R_y+y),\qquad
+ b=\E r=\E w=\tau C\arctan l=1-\tau/l\le1/2.
+\]
+For each $h=2,3$ integrate the following rank-one matrix on $0,1,h$ with this law:
+\[
+             \begin{pmatrix}r&r&\tau\\r&r&\tau\\\tau&\tau&w\end{pmatrix}.
+\]
+Indeed $rw=\tau^2$. Add $(1-b)e_he_h^\top$ for each heavy letter and one constant light block of entry $1-2b$. This gives precisely $P$.
+
+We need the following support bound. For real $z$ one has $\E|y+z|\le C R_z-1/l$. At zero both sides agree. For $0\le z\le l$ both derivatives are $Cz/R_z$. Beyond $l$ the right derivative is at least one. Apply evenness for $z<0$. Thus for every measurable $\sigma(y)\in[-1,1]$ with mean $\rho$,
+\begin{equation}\label{support}
+   \E[\sigma(r-w)]\le 2\tau\left(\sqrt{C^2-\rho^2}-1/l\right).
+\end{equation}
+Indeed $\E[-\sigma y]\le \E|z-y|-\rho z$. Minimize the upper bound over $z$, taking $z=\rho/\sqrt{C^2-\rho^2}$.
+
+\section{All real scores}
+By homogeneity normalize $U_0+U_1=V_0+V_1=1$. Continuity then handles the excluded zero sums, including zero denominators. Write
+\[
+ X=|U_0|+|U_1|,\quad Y=|V_0|+|V_1|,\quad
+ \lambda=(U_0-U_1)(V_0-V_1),\quad M=\max(1,|\lambda|).
+\]
+Thus $X,Y\ge1$, $XY\ge M$, and the light contributions to the shared labels are $W_2=(1+\lambda)/2$, $W_3=(1-\lambda)/2$. For each heavy $h$, abbreviate $W=W_h$, $u=U_h$, $v=V_h$, $H=uv$. The excess of the scaled raw budget over this heavy part of the mixture is
+\[
+ F=C|W+H|+C\tau(X|v|+Y|u|)
+       -\E|r+wH+\tau(u+v)|-(1-b)|H|.
+\]
+We must show $F_2+F_3\ge1-2b$, covering the remaining light block.
+
+Take $\sigma(y)$ to be a sign realizing the absolute value inside the expectation and $\rho=\E\sigma$. The private budget after subtracting $\rho\tau(u+v)$ is bounded below by
+\[
+ 2\tau\sqrt{|H|}\begin{cases}
+ \sqrt{(C-|\rho|)(CM-|\rho|)}, &H\ge0,\\
+ \sqrt{(C-|\rho|)(CM+|\rho|)}, &H<0 .
+ \end{cases}
+\]
+This follows by arithmetic-geometric mean on the two costs. For like signs use $X+Y\le XY+1$ and for opposite signs use $|X-Y|\le XY-1$, then substitute $XY\ge M$. Thus, for fixed $\sigma$, a lower bound on $F$ is this expression plus
+\[
+           C|W+H|-\E[\sigma(r+wH)]-(1-b)|H|.
+\]
+The bound is concave on intervals cut by $0,-W$, and grows to infinity at either end since $C>1$ and $\E w=b$. It suffices to check the two endpoints uniformly for every $\sigma$. At $H=0$ the lower bound is at least $C|W|-b$.
+
+First suppose $M=1$. It suffices to give $F\ge W-b$ for $0\le W\le1$. At $H=0$ this holds. At $H=-W$ the lower bound minus $W-b$ is concave in $W$, for every fixed $\sigma$. At $W=0$ it is nonnegative since $\E[\sigma r]\le b$. At $W=1$ this follows from \eqref{support} and $2\tau/l=2(1-b)$.
+
+If $M>1$, the weights are $p=1+q,-q$ with $q>0$, $M=1+2q$. We prove the respective lower bounds $1-b,-b$. Both hold at $H=0$. At $W=p,H=-p$ the square of the private radical including $\sqrt p$ satisfies
+\[
+ p(C-|\rho|)(CM+|\rho|)\ge p^2(C^2-\rho^2),
+\]
+because $2C\ge C+|\rho|$. Relative to the bound at $W=1,H=-1,M=1$ the private term therefore gains at least $2\tau q/l\ge q$, while the two subtracted terms increase by at most $q(\E w+1-b)=q$. At $W=-q,H=q$ the private term is at least
+\[
+       2\tau q\sqrt{2C(C-1)}\ge 2\tau q/l\ge q .
+\]
+The subtracted terms total at most $b+q$, as required. This proves the comparison and the theorem. \qed
+
+\section{Product lower bound for every positive mass}\label{sec:tensorbound}
+We prove the product lower bound directly. No product structure inside a rank-one summand is assumed. Let a finite factor $c$ work at length $n$ on every real product test. Write $L$ for a nonnegative rank-at-most-one summand. At a fixed position take $(e_0-e_1,e_0+e_1)$ or its reversal and at all other positions use arbitrary pairs of basis vectors. Every raw contraction vanishes. By nonnegativity of the integrated absolute value, outside one null set all these finitely many tests vanish on $L$. Thus, fixing all letters outside the chosen position, its light block has equal row sums and equal column sums. Rank at most one and nonnegativity force all four entries equal. Also each structural zero of the total matrix is zero almost surely in $L$.
+
+At any position write $H_X,H_Y$ for the heavy letters occurring in a positive row and a positive column respectively of $L$. Each nonzero row meets every nonzero column in a positive entry. Since unequal heavy letters cannot meet, either one set is empty or both are the same singleton. In particular $|H_X|+|H_Y|\le2$. For $0<t<1$ choose independent uniform light indices $i,j$ and put $h=2+(i\oplus j)$. Equiprobably take the local pair
+\[
+ (e_i+t e_h,-e_j+t^{-1}e_h),\qquad
+ (-e_i+t^{-1}e_h,e_j+t e_h).
+\]
+Make these draws independently across sites. The raw cost is $[\tau(t+t^{-1})]^n$ because the selected shared entries cancel. In the first orientation set a sign $s$ to $+1$ if $h\in H_Y$ and $-1$ otherwise. In the second use $H_X$ instead. For fixed $L$, lower bound its absolute contraction by its contraction times the product of these signs. Averaging yields the entrywise pairing of $L$ with the tensor product of the local matrices $D=\E[sUV^\top]$.
+
+Each used heavy diagonal has coefficient $1/2$. In each used private cell the coefficient is at least $(t^{-1}-t)/8$ because the indicated pair of light indices has probability $1/4$ and the two signed terms are $t^{-1}$ and at least $-t$. In light cell $(i,j)$ the coefficient is $(1-\mathbf1_{\{h\in H_X\}}-\mathbf1_{\{h\in H_Y\}})/4$. Its sum over the light block is $1-(|H_X|+|H_Y|)/2\ge0$. In the tensor contraction we may replace every light block by its constant average, one position at a time. Indeed each corresponding light slice of $L$ is constant at fixed other indices, irrespective of the signs of the other coefficients. The new factors on every supported entry are nonnegative, so we may drop all light entries and lower the private coefficients to their common bound. The resulting tensor lower estimate is independent of the supports. Integrating $L$ now gives
+\[
+ c[\tau(t+t^{-1})]^n\ge [1+\tau(t^{-1}-t)]^n.
+\]
+Choose the unique $0<t<1$ with $t^{-1}-t=4\tau$. Squaring the ratio and using $(t^{-1}+t)^2=4+16\tau^2$ gives $c\ge(1+1/(4\tau^2))^{n/2}$.
+
+\section{\texorpdfstring{Closing the interval up to $\tau=1/2$}{Closing the interval up to tau=1/2}}
+Let $C_n$ have the analogous definition at length $n$ with real product scores and rank-one mixtures across the two whole words, as in \cite{sharp}.
+\begin{thm}
+For $l_0/2\le\tau\le1/2$,
+\[
+                  C_n=\left(1+\frac{1}{4\tau^2}\right)^{n/2}
+                  \quad(n\ge1).
+\]
+\end{thm}
+\begin{proof}
+The lower bound is the tensor obstruction in Section~\ref{sec:tensorbound}. To attain it put $l=2\tau$, $C=R/l$, and again take density $C/(2R_y^3)$ on $[-l,l]$. The preceding mixture would use too much light mass. Instead set
+\[
+           h=R\arctan l,\qquad y'=\sinh(\operatorname{arsinh} y+\log h).
+\]
+Here $1\le h\le\sqrt2\,\pi/4<\sqrt2$, so $y'\ge y$. Since $R_{y'}\pm y'=h^{\pm1}(R_y\pm y)$, replacing $r,w$ by $\tau(R_{y'}-y'),\tau(R_{y'}+y')$ gives
+\[
+       b_r=\E r=\tfrac12,\qquad b_w=\E w=h^2/2<1 .
+\]
+The two rank-one families fill the light block exactly, and only singleton heavy masses $1-b_w$ remain to be added.
+
+For every real $z$, $|z-y'|-y'\le |z-y|-y$. Thus \eqref{support} holds with its right side increased by $2\tau\E y'=b_w-b_r$. In particular, since $2\tau/l=1$,
+\[
+       \E[\sigma(r-w)]+1-b_w\le
+           2\tau\sqrt{C^2-\rho^2}-\tfrac12.
+\]
+In the preceding endpoint proof use $1-b_w$ for the heavy singleton coefficient and $b_r$ for the light mean. At $H=0$ the bound is $C|W|-1/2$. At $W=1,H=-1$ the last display gives $1/2$. Concavity on $0\le W\le1$ gives $W-1/2$ as before. For $M>1$ the private gain is at least $q$ and the increase of the cost is at most $q(b_w+1-b_w)=q$. At $W=-q,H=q$ the subtracted terms total at most $1/2+q$. Thus the two lower bounds add to at least zero, as required since no residual light mass remains. Taking products proves the result.
+\end{proof}
+
+\section{The intermediate masses}
+For completeness we give the bridge from $1/2\le\tau\le\sqrt{153}/8$ in the same normalization as the preceding argument, following \cite{sharp}. Put $T=\sqrt{\tau^2+1/4}$ and $C=T/\tau$. For each heavy letter use matrices with light block constant $1/2$. For $\tau^2\ge1/2$, let $d=\sqrt{\tau^2-1/2}$ and use a heavy diagonal of one, private column $\tau\pm d$ and private row $\tau\mp d$ at equal weights. They have rank one since $\tau^2-d^2=1/2$. For $\tau^2<1/2$, take private entries $\tau$ in both directions and heavy diagonal $w=2\tau^2$, adding the unused heavy mass $1-w$ as a singleton. The two families together sum to $P$.
+
+Use $X,Y,\lambda,M,W,H,u,v$ as in the real-score proof above and put $k_\pm^2=(T-\tau)(TM\mp\tau)$. In the first case the cost for one heavy letter is $\max(|1/2+H+\tau(u+v)|,d|u-v|)$. In the second it is $|1/2+wH+\tau(u+v)|+(1-w)|H|$. Subtract from $C|W+H|+T(X|v|+Y|u|)$. For the terms containing $u+v$ the private difference is at least $2\sqrt{|H|}k_{\operatorname{sign}H}$ by the same arithmetic-geometric mean estimate as above. For the other branch of the maximum use $2(T-d)\sqrt{|H|}$. These lower bounds together with the remaining constant and absolute-value terms are concave between $0,-W$ and on the outer rays, and grow at infinity. At $H=0$ we have a lower bound $C|W|-1/2$. At $H=-W$ the bounds are
+\[
+ -|1/2-wW|-(1-w)|W|+2\sqrt{|W|}k_{\operatorname{sign}(-W)},
+ \qquad 2(T-d)\sqrt{|W|},
+\]
+where $w=1$ in the first case and the last expression is used only there. The value of a radical term at $W=0$ is zero. In that case of two branches, $T-d\ge1/4$ follows from $T^2-d^2=3/4$ and $d\le11/8$.
+
+For $M=1$ each bound is concave on $[0,1]$, at least $-1/2$ at zero and at least $1/2$ at one since $2k_-=1$ and $w\ge1/2$. Thus each majorizes $W-1/2$. Otherwise write $M=1+2q$, with weights $p=1+q,-q$. Here $4k_-^2=1+2Cq/(C+1)\ge p$ and $4k_+^2=(C-1+2Cq)/(C+1)\ge q$. Substitution gives bounds $1/2,-1/2$ respectively, since $wp\ge1/2$. In either case the sum is nonnegative. Continuity removes the normalization. Taking products and applying the preceding tensor bound gives equality throughout this intermediate interval.
+
+\paragraph{Scope.}
+Taking independent products of these mixtures proves the upper bound $C^n$ on real product tests at every length. The one-site lower estimate involves a negative coefficient on the private entries. A product lower bound for arbitrary mixtures on words does not follow by multiplying those estimates. The adjacent exact range in \cite{sharp} starts at $\tau=1/2$ and covers all lengths. Together these results determine $C_1$ throughout $0<\tau\le\sqrt{153}/8$, and $C_n$ from $l_0/2$ to that upper endpoint. Neither comparison resolves the quantifiers of \cite[Conjecture 7.1]{ktv}.
+
+\begin{thebibliography}{9}
+\bibitem{ktv} A. B. Khesin, A. Tung and K. Vedula.
+\href{https://arxiv.org/pdf/2308.09031v2\#page=16}{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}.
+
+\bibitem{sharp} Yang-Guang Yang. \emph{Sharp absolute-moment comparison for real product scores in a range containing the phase threshold}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K25/papers/sharp-comparison/main.pdf}{CRY-01-K25}.
+\end{thebibliography}
+\end{document}

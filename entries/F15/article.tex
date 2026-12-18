@@ -1,0 +1,85 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Cheating beyond entanglement and hidden positions},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{F15-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-F15}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Cheating beyond entanglement and hidden positions}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+For each target error choose a finite verifier budget, then hold it fixed over alphabet sizes. Sampling precedes the questions. At each size $2N$ one full-view simulator must work on every far input using $o(\sqrt N)$ samples. For fixed thresholds $0\le a<e\le1$, the one-round region for arbitrarily small constant errors against pooled or nonsignalling answers is $a<e^2$. The construction has fixed sample budgets independent of alphabet size. For $a\ge e^2$, fixed verifier budget and one simulator using $o(\sqrt N)$ samples on alphabets of size $2N$, the completeness and nonsignalling soundness probabilities satisfy $c-s\le5\sqrt{13\eta}+o(1)$ at uniform full-view error $\eta$. A time-ordered nonsignalling response also defeats one specified staged test.
+\end{abstract}
+
+\section{Mathematical setting}
+In the distribution farness problem, the two sources are probability distributions $P,Q$ on a finite alphabet. Total variation is $\frac12\sum_x|P(x)-Q(x)|$. The promise separates a close case from a far case. The honest verifier accesses the distributions by sampling. A simulated full view includes the private randomness and sample record available to the verifier as well as the messages. Sample budgets and the adversary model are part of the statement.
+
+\section{Argument}
+The random linear construction hides a noisy origin string behind a syndrome. For the converse, use the sparse-support argument in \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F15/papers/hidden-surplus/main.pdf}{the study of hidden sample positions}. One support size controls posterior concentration for both local questions and the joint question. A second restriction limits the simulator's overlap with diffuse sample positions. Transfer square roots of the three predictions using matching moments, then correct the two answer marginals. The short bounded-budget proof has 12 in place of 13. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F15/papers/commuting-soundness/main.pdf}{The commuting-operator analysis} gives the separate staged counterexample.
+
+\section{Scope and limitations}
+These are distinct adversarial models. The sparse-support bound permits hidden positions and extra draws for a fixed verifier budget. It gives no corresponding impossibility for ordinary classical or entangled cheaters, or for arbitrary growth of the verifier budget with the domain. The exhibited response is specific to its original protocol.
+
+\section{Relation to prior work}
+Canonne et al. formulate the distribution farness problem. The result here depends on the adversarial model. In particular, a nonsignalling strategy need not have a quantum realization. Goldreich, Herman and Rothblum consider a different access model with a single prover~\cite{prior1,prior2}.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2,cry3,cry4,cry5,cry6,cry7,cry8,cry9}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{A threshold for one-round statistical zero knowledge in distribution farness verification}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F15/papers/pooled-questions/main.pdf}{CRY-01-F15}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{Hidden sample positions in one-round farness verification with a bounded surplus of simulator draws}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F15/papers/hidden-positions/main.pdf}{CRY-01-F15}, \emph{Cryptography, Volume I}.
+\bibitem{cry3} Yang-Guang Yang. \emph{Commuting-operator soundness and a separation for two-exchange farness verification}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F15/papers/commuting-soundness/main.pdf}{CRY-01-F15}, \emph{Cryptography, Volume I}.
+\bibitem{cry4} Yang-Guang Yang. \emph{Nonattainment of the binomial testing boundary at positive near distance and unsplit cutoffs}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F15/papers/testing-boundary/main.pdf}{CRY-01-F15}, \emph{Cryptography, Volume I}.
+\bibitem{cry5} Yang-Guang Yang. \emph{A finite-transcript obstruction to exact binomial testing with classical or entangled honest provers}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F15/papers/finite-transcripts/main.pdf}{CRY-01-F15}, \emph{Cryptography, Volume I}.
+\bibitem{cry6} Yang-Guang Yang. \emph{Posterior resampling for one-round verification with hidden positions}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F15/papers/resampling/main.pdf}{CRY-01-F15}, \emph{Cryptography, Volume I}.
+\bibitem{cry7} Yang-Guang Yang. \emph{A transfer of verification scores with hidden sample positions and unrestricted simulator surplus}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F15/papers/score-transfer/main.pdf}{CRY-01-F15}, \emph{Cryptography, Volume I}.
+\bibitem{cry8} Yang-Guang Yang. \emph{Hidden sample positions in one-round zero-knowledge verification of distribution farness}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F15/papers/hidden-surplus/main.pdf}{CRY-01-F15}, \emph{Cryptography, Volume I}.
+\bibitem{cry9} Yang-Guang Yang. \emph{Polynomial communication for private verification of distribution farness with entangled soundness}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F15/papers/polynomial-table/main.pdf}{CRY-01-F15}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}.
+\bibitem{prior2} Oded Goldreich, Tal Herman, Guy Rothblum. \emph{Interactive proof systems for FARNESS}. \href{https://eccc.weizmann.ac.il/report/2025/201/}{ECCC TR25-201 (2025)}.
+\end{thebibliography}
+\end{document}

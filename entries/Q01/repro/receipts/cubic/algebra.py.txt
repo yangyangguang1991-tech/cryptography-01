@@ -1,0 +1,1 @@
+Cubic polynomial identities, rational constants and physical tables passed.

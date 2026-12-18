@@ -1,0 +1,325 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={The sharp small-leakage constant for the complex phase test},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{small-leakage-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 151}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ii}{\mathrm i}
+\newtheorem{thm}{Theorem}
+\title{The sharp small-leakage constant for the complex phase test}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+For finite classical protocols passing the complex phase test at the blocklength in use, we determine the largest asymptotic agreement advantage of two output bits given the total variation leakage of the first. The sharp supremum of the correlation is $(3/4+o(1))(2\delta)^{2/3}$ as leakage $\delta$ vanishes. We also determine the exact supremum for every sufficiently small positive leakage. It is attained by a binary source with five eavesdropper labels. The proof treats all complex scores and does not require tensor stability of the examples.
+\end{abstract}
+
+The general results concern finite sources subject to their stated phase conditions. One motivating example is the four-letter source of \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf\#page=15}{Renner and Wolf, Section 5}, as studied in \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{Khesin, Tung and Vedula, Section 7}.
+
+\section{The protocol inequality}
+Let $(X,Y,Z)$ be a finite source and let Eve observe $Z$. On $n$ independent copies write $\Phi_n=1$ for the property
+\begin{equation}\label{phase}
+ \left|\E[\overline{U(X^n)}V(Y^n)]\right|
+ \le \E\left|\E[U(X^n)V(Y^n)\mid Z^n]\right|
+ \qquad\text{for all complex functions }U,V.
+\end{equation}
+Consider a finite classical protocol with independent private coins and public randomness independent of the source. All communication is public. Acceptance is determined by the public transcript $T$, including the public randomness, and has positive probability. On acceptance let the outputs be signs $A,B$. In the accepted law let $e=\Pr(A\ne B)$ and
+\[
+ \delta=\tfrac12\E|\E[A\mid Z^n,T]|.
+\]
+Thus $\delta$ is total variation distance from a fair bit independent of Eve and the transcript, keeping their marginal fixed. Let $\mathcal R(d)$ be the supremum of $1-2e$ over all such sources, blocklengths and protocols satisfying \eqref{phase} and $2\delta\le d$.
+
+\begin{thm}\label{sharp}
+For $0<d\le1$ one has
+\[
+ \mathcal R(d)\le \tfrac34 d^{2/3}+\tfrac12 d^{4/3},
+ \qquad
+ \lim_{d\downarrow0} \frac{\mathcal R(d)}{d^{2/3}}=\tfrac34.
+\]
+Also $\mathcal R(0)=0$. For each fixed $0<c<3/4$ and all sufficiently small $d>0$, correlation $c d^{2/3}$ is possible with $2\delta=d$, $n=1$, binary observations, no communication and unconditional acceptance.
+\end{thm}
+
+We recall the upper bound of \cite[Theorem 1]{phasepaper}. Fix public randomness and an accepted transcript of positive conditional probability. The probabilities of the transcript and the two local signs given the two words factor as $p_a(X^n)q_b(Y^n)$, since consistency with the fixed messages and outputs constrains separate private coins. For $\alpha>0$ use in \eqref{phase}
+\[
+ U=p_+-p_-+\ii\alpha(p_++p_-),\qquad
+ V=q_+-q_-+\ii\alpha^{-1}(q_++q_-).
+\]
+After dividing by the transcript probability, the real part inside the left modulus is $1+\E[AB\mid T]$. For conditional means $a,b,r$ of $A,B,AB$ given Eve and the transcript, the right side averages
+\[
+ |r-1+\ii(\alpha b+\alpha^{-1}a)|
+ \le \sqrt{1+\alpha^2}(1-r)+(\alpha+\alpha^{-1})|a|,
+\]
+since $|b-a|\le1-r$. Averaging with the conditional transcript probabilities on acceptance yields, with $R=1-2e$,
+\[
+ 1+R\le\sqrt{1+\alpha^2}(1-R)+(\alpha+\alpha^{-1})d,
+ \qquad R\le\tfrac14\alpha^2+\tfrac12(\alpha+\alpha^{-1})d .
+\]
+Take $\alpha=d^{1/3}$ for $d>0$, or let $\alpha\downarrow0$ for $d=0$. Independent fair bits attain zero at $d=0$.
+
+\section{Six labels}
+Fix $0<\mu<1$ and $0<c<3\mu^{1/3}/4$. For small $d>0$ set
+\[
+ R=c d^{2/3},\qquad
+ p=\tfrac12(1-\mu-2d+R),\qquad q=\tfrac12(1-\mu-R).
+\]
+Both $p$ and $q$ tend to the positive number $(1-\mu)/2$. Let $X=A$, $Y=B$ take values in $\{+1,-1\}$, with the following conditional laws.
+\[
+\begin{array}{c|c|l}
+ Z&\text{probability}&\text{conditional law}\\\hline
+ 0&p&A\text{ fair},\ B=A\\
+ 1&q&A\text{ fair},\ B=-A\\
+ 2_\pm&\mu/2\text{ each}&A\text{ fair},\ B=\pm1\\
+ 3_\pm&d/2\text{ each}&A=B=\pm1
+\end{array}
+\]
+The marginals are fair, $\E AB=p-q+d=R$ and $2\delta=d$. We prove \eqref{phase} for all sufficiently small $d$ at these fixed $\mu,c$.
+
+If either score is constant, the triangle inequality suffices. Otherwise by separate complex scalings the scores are $U=A+u$, $V=B+v$ for arbitrary $u,v\in\mathbb C$. Write
+\[
+ a=|u|,\quad b=|v|,\quad w=uv,\quad t=|w|=ab,\qquad
+ L(z)=\tfrac12(|z+1|+|z-1|),
+\]
+\[
+ K=\tfrac12\bigl(|u+1||v+1|+|u-1||v-1|\bigr).
+\]
+The two sides of \eqref{phase} are
+\[
+ N=|\bar u v+R|,\qquad
+ D=p|w+1|+q|w-1|+\mu a L(v)+d K.
+\]
+Put $m=\min(p,q)$, bounded below by a positive constant for small $d$. Then
+\begin{equation}\label{slack}
+ D-|w+R|\ \ge\
+  2m(L(w)-t)+\mu a(L(v)-b)+d(K-|w+1|).
+\end{equation}
+Indeed $K\ge|w+1|$ by the triangle inequality. After subtracting the right side from $D$, the result dominates the modulus of
+$(p-m+d)(w+1)+(q-m)(w-1)+(\mu+2m)w=w+R$.
+Each displayed term is nonnegative.
+
+\section{Uniform control over complex scores}
+Suppose to the contrary that a sequence $d\downarrow0$ admits violations $N>D$, with $u,v$ allowed to vary arbitrarily. All asymptotics below refer to that sequence or a subsequence. Since $N-|w+R|\le2R$ and $L(w)\ge1$, \eqref{slack} forces $t\ge1-o(1)$. In particular $u,v$ are nonzero eventually. Let $\theta,\varphi$ be their arguments and write
+\[
+ S=|\sin\theta|,\qquad H=|\sin\varphi|,\qquad C=|\sin(\theta+\varphi)|.
+\]
+The identity $N^2-|w+R|^2=4tR\sin\theta\sin\varphi$ shows that $SH>0$ and
+\begin{equation}\label{gap}
+ 0\le D-|w+R|< N-|w+R|\le(2+o(1))R S H,
+\end{equation}
+using $N+|w+R|\ge2(t-R)$.
+
+For $z\ne0$ one has
+\[
+ L(z)-|z|\ge \frac{\sin^2(\arg z)}{2(1+|z|)} .
+\]
+In fact, subtract $|z|\pm\cos(\arg z)$ from $|z\pm1|$ and use the difference of squares, with the zero-sine case immediate. Consequently the first two terms in \eqref{slack} together are at least
+\begin{equation}\label{first}
+ \frac{m C^2}{1+t}+\frac{\mu a H^2}{2(1+b)} .
+\end{equation}
+
+\paragraph{First, $b\to\infty$.}
+If $b$ were bounded on a subsequence, $a$ would be bounded below and $a/(1+t)$ would also be bounded below because $t\ge1-o(1)$. By applying the arithmetic--geometric mean inequality to the first and half of the second term in \eqref{first}, the sum is at least a positive constant times $CH+H^2$. Since $S\le C+H$, this contradicts \eqref{gap}.
+
+\paragraph{Next, $a\to0$.}
+Suppose $a\ge\epsilon>0$ along a subsequence. By \eqref{first} and \eqref{gap},
+\begin{equation}\label{small}
+ \frac{aH}{bS}=O(R)=o(1).
+\end{equation}
+Write $x=w+1$, $y=u+v$, so $K=(|x+y|+|x-y|)/2$. For $x\ne0$, rotating $x$ to the positive real axis and applying the triangle inequality to the two vectors with their imaginary parts aligned gives
+\[
+ K^2\ge |x|^2+\frac{|\Im(y\bar x)|^2}{|x|^2}.
+\]
+Thus for $K>0$,
+\[
+ K-|x|\ge\frac{|\Im(y\bar x)|^2}{2K^3},
+\]
+which also holds if $x=0$. Here
+\[
+ \Im(y\bar x)=(1-b^2)a\sin\theta+(1-a^2)b\sin\varphi .
+\]
+By \eqref{small}, the second term has modulus at most
+$(1+\epsilon^{-2})a^2 b H=o(ab^2 S)$. The first has modulus $(1-o(1))ab^2 S$. In particular $K>0$ eventually. Also $K\le(1+a)(1+b)=O_\epsilon(ab)$. It follows that $d(K-|x|)$ dominates a positive constant times $d(b/a)S^2$. Combining with the second term of \eqref{first}, the slack is bounded below by a positive constant times $\sqrt d\,SH$. This contradicts \eqref{gap}, since $R=o(\sqrt d)$.
+
+\paragraph{The limiting regime.}
+Now $K\ge |u+v|\ge b-a$ and $|w+1|\le ab+1=o(b)$. Equations \eqref{slack}--\eqref{gap} give
+\begin{equation}\label{asymp}
+ (2+o(1))c d^{2/3} SH
+ \ \ge\ (1-o(1))\left(d b+\frac{\mu t H^2}{2 b^2}\right).
+\end{equation}
+The expression in parentheses is at least $\tfrac32 d^{2/3}(\mu t H^2)^{1/3}$ by minimization over $b>0$. Divide by $d^{2/3}SH>0$ to obtain
+\[
+ c\ \ge\ (1-o(1))\frac{3\mu^{1/3}}4
+        \frac{t^{1/3}}{S H^{1/3}}
+ \ \ge\ (1-o(1))\frac{3\mu^{1/3}}4 .
+\]
+This contradicts the choice of $c$. Hence every complex pair passes the phase test for all sufficiently small $d$. For each $c<3/4$ with $c>0$, fix $\mu<1$ sufficiently close to one before taking $d\downarrow0$. This proves Theorem~\ref{sharp}.
+
+\paragraph{Scope.}
+The four slices with labels $2_\pm,3_\pm$ span the entire real space of two-by-two matrices. The two deterministic slices span the two diagonal cells, and subtracting diagonal terms from the fixed-$B$ slices gives both off-diagonal cells. Thus the equivalence for a two-dimensional span of product matrices in \cite{phasepaper} does not apply. In fact, no processing of $Z$ can make the bits independent for small $d$. If such a processing $W$ existed, conditional independence and the Markov property would give
+\[
+ R=\E[\E[A\mid W]\E[B\mid W]]
+ \le\E|\E[A\mid W]|\le\E|\E[A\mid Z]|=d,
+\]
+contrary to $c d^{2/3}>d$ for sufficiently small $d$. We make no claim that \eqref{phase} persists on further independent copies of these sources or that the source family has any specified asymptotic secret-key rate.
+
+\section{Exact attainment for all sufficiently small positive leakage}
+The next argument attains the full family of upper bounds simultaneously in the sense of its minimum. It uses five labels, omitting the uniform anticorrelated component. The positive lower bound on $m$ used in the preceding proof is therefore unavailable.
+
+\begin{thm}\label{exact}
+For every sufficiently small $d>0$,
+\begin{equation}\label{value}
+ \begin{aligned}
+ \mathcal R(d)&=R_*(d):=\min_{0<s<1}\left(s^2+\frac{d(1+s^2)^2}{4s}\right)
+ =\frac{s_*^2(3-s_*^2)}{1-3s_*^2},
+ \\
+ d&=\frac{8s_*^3}{(1+s_*^2)(1-3s_*^2)},\quad 0<s_*<1/\sqrt3 .
+\end{aligned}
+\end{equation}
+The supremum is attained with binary observations on a single copy, without communication.
+\end{thm}
+\begin{proof}
+The protocol inequality gives
+\[
+ R\le \inf_{\alpha>0}
+ \frac{\sqrt{1+\alpha^2}-1+d(\alpha+\alpha^{-1})}{1+\sqrt{1+\alpha^2}}=R_*(d)
+\]
+by substituting $\alpha=2s/(1-s^2)$. The function of $s$ in \eqref{value} is strictly convex. Its derivative vanishes at the stated $s_*$, giving the expression for the minimum. In particular, writing $h=d^{1/3}$, the minimizer satisfies $s_*\sim h/2$ and $R_*(d)\sim3h^2/4$.
+
+Use the source in Section 2 with $R=R_*(d)$, $p=R-d$, $q=0$ and $\mu=1-R$. These are admissible for small $d$ and give the required correlation and leakage. Suppose there are violating scores on a sequence $d\downarrow0$. We use the same notation $u,v,a,b,t,w,K,S,H$ as above, with $S=|\sin\theta|$, $H=|\sin\varphi|$. Put
+\[
+ X_0=|1+w|,\qquad Y_0=|1+\bar u v|,\qquad
+ W=\mu a(L(v)-b),\qquad E=\mu t+R Y_0-N .
+\]
+Here $E\ge0$ by the triangle inequality. In fact
+\[
+ D-N=W+d(K-X_0)+E-R(Y_0-X_0).
+\]
+Thus a violation implies $Y_0>X_0$, so $t>0$ and the sines of the two arguments have the same nonzero sign. We have
+\begin{equation}\label{viol}
+ W+d(K-X_0)+E<R(Y_0-X_0)\le 2R\min(1,t)\min(S,H).
+\end{equation}
+Indeed $Y_0=|1+t e^{\ii(\varphi-\theta)}|$ and $X_0=|1+t e^{\ii(\varphi+\theta)}|$. Subtracting moduli costs at most the distance between the two complex numbers, giving $2tS$, or $2tH$ after conjugating the first number. Writing the same moduli with $t$ as the constant term gives $2S$ and $2H$.
+
+\paragraph{A separate estimate for the angular terms.}
+We claim that along every violating sequence there is a choice of sign at each step such that
+\begin{equation}\label{other}
+ W+d(K-X_0)+\frac{\mu t R\,|\sin(\theta\pm\varphi)|^2}{2(t+R)(1+t)}
+       < 6R\min(t,1)S H .
+\end{equation}
+For $t\le1/2$, $Y_0+X_0\ge 2(1-t)\ge1$, so $Y_0-X_0\le4tSH$. Here use $E$ and the minus sign. For $t>1/2$, use instead $E'=\mu t+R X_0-|w+R|$ and the plus sign. In this case
+\[
+ W+d(K-X_0)+E'< N-|w+R|
+ =\frac{4tRSH}{N+|w+R|}
+ \le \frac{2tRSH}{t-R}.
+\]
+For sufficiently small $d$ the last quantity is at most $6R\min(t,1)SH$. Both triangle remainders $E,E'$ admit the same lower bound. For $z=t e^{\ii\gamma}$,
+\[
+ \mu t+R|1+z|-|z+R|
+ =\frac{2\mu t R(|1+z|-t-\cos\gamma)}
+         {\mu t+R|1+z|+|z+R|}
+ \ge\frac{\mu tR\sin^2\gamma}{2(t+R)(1+t)}.
+\]
+This proves \eqref{other} with the absolute constant $6$.
+
+If $b$ stays bounded on a subsequence, then $W\ge \mu aH^2/(2(1+b))$ is at least a fixed positive multiple of $tH^2$. The geometric mean of this lower bound and the angular term in \eqref{other} is bounded below by a fixed positive multiple of
+$\sqrt R\min(t,1)H|\sin(\theta\pm\varphi)|$. Since $S\le H+|\sin(\theta\pm\varphi)|$, we have a contradiction. Hence $b\to\infty$. If $a\ge\epsilon>0$ along a subsequence, \eqref{other} gives $aH/(bS)=O(R)$. The geometric estimate for $K$ in Section 3 applies without change. Together $W+d(K-X_0)$ are bounded below by a positive multiple of $\sqrt d\,SH$, again impossible. Thus $a\to0$.
+
+\paragraph{Localization.}
+As above $K-X_0\ge(1-o(1))b$. Hence \eqref{viol} gives
+\[
+ (1-o(1))\left(db+\frac{tH^2}{2b^2}\right)
+   < (3/2+o(1))h^2\min(1,t)\min(S,H).
+\]
+The parenthetical quantity is at least $3h^2(tH^2)^{1/3}/2$. Dividing by $H>0$ shows
+$t^{1/3}/\min(1,t)\le(1+o(1))H^{1/3}$. Therefore $t\to1$, $H\to1$, and then $S\to1$. Also $bh\to1$ since $y+1/(2y^2)$ on $y>0$ tends to infinity at both ends and has unique minimum at $y=1$. Conjugate both scores as needed. We may now write
+\[
+ \theta=\pi/2+\lambda,\qquad \varphi=\pi/2+\kappa,\qquad
+ r=t-1,\qquad (\lambda,\kappa,r)\longrightarrow (0,0,0).
+\]
+
+\paragraph{The last neighborhood.}
+We compare with $t=1$ and $\lambda=\kappa=0$, retaining the actual $b$. The definition of $R$, with $\alpha=1/b$, gives
+\[
+ W_0+dK_0\ge 2R,\qquad
+ W_0=\mu(\sqrt{1+b^{-2}}-1),\qquad K_0=b+b^{-1}.
+\]
+The following estimates are uniform as the displayed parameters tend to their limits.
+\begin{align*}
+ X_0&=|1-t e^{\ii(\lambda+\kappa)}|\ge |r|,
+       &|\lambda+\kappa|&=O(X_0),\\
+ Y_0&=2+r-(1/4+o(1))(\lambda-\kappa)^2,\\
+ W-W_0&=h^2\bigl[(1/2+o(1))r-(1/2+o(1))\kappa^2\bigr],\\
+ K-K_0&=O\bigl(b^{-1}(|r|+\lambda^2+\kappa^2)\bigr).
+\end{align*}
+For the first line use $X_0^2=r^2+2t(1-\cos(\lambda+\kappa))$. The second follows by squaring $Y_0$. For the other estimates put $\beta=1/b\sim h$ and use the smooth formulas
+\begin{align*}
+ L(v)/b&=\tfrac12\sum_{\pm}\sqrt{1+\beta^2\pm2\beta\cos\varphi},\\
+ K/b&=\tfrac12\sum_{\pm}
+ \sqrt{1+t^2\beta^2\pm2t\beta\cos\theta}
+ \sqrt{1+\beta^2\pm2\beta\cos\varphi}.
+\end{align*}
+Both functions are even in $\beta$ and equal one at $\beta=0$. After subtracting one and dividing by $\beta^2$, they remain smooth with zero first angular derivatives at $\lambda=\kappa=0$. The first quotient at $\beta=0$ equals $\sin^2\varphi/2$. Since $W=\mu t(L(v)/b-1)$, Taylor expansion in $\kappa$ and linearity in $t$ give the third estimate. The second quotient has bounded derivatives on a neighborhood, giving the fourth.
+
+Now $(\lambda-\kappa)^2=4\kappa^2+o(X_0)$, with the error bounded in modulus by a vanishing factor times $X_0$, and $\lambda^2=O(\kappa^2+X_0^2)$. Using $E\ge0$ yields
+\begin{align*}
+ D-N
+ &\ge W_0+dK_0-2R\\
+ &\quad+h^2\left(\tfrac34 X_0-\tfrac14 r+\tfrac14\kappa^2
+                     +o(1)(X_0+\kappa^2)\right)\\
+ &\ge h^2\left(\tfrac12 X_0+\tfrac14\kappa^2
+                     +o(1)(X_0+\kappa^2)\right)\ge0
+\end{align*}
+eventually, including the case $X_0=\kappa=0$. This contradicts the violation and proves exact attainment.
+\end{proof}
+
+The five-label examples still have the four slices spanning the full matrix space discussed in Section 3. Also $R_*(d)>d$ for sufficiently small $d$, so the same argument excludes conditional independence by processing Eve's label.
+
+\paragraph{Reproducibility.}
+Run \texttt{python -B check.py} for independent rational checks of the slice algebra, the geometric inequalities, and the extremal asymptotics along explicit scores. The limit and the universal quantifier over scores use the proof above.
+
+\begin{thebibliography}{9}
+\bibitem{phasepaper} Yang-Guang Yang. \emph{Complex phases as a test for conditional independence and a bound on classical secret-bit protocols}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K21/papers/complex-phases/main.pdf}{CRY-01-K21}.
+\end{thebibliography}
+\end{document}

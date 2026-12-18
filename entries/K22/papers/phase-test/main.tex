@@ -1,0 +1,261 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={The exact one-copy complex phase test for the four-letter source and extensions to nonproduct scores},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{phase-test-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 113}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\bal}{\mathcal B}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\title{The exact one-copy complex phase test for the four-letter source and extensions to nonproduct scores}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+For the four-letter source of Khesin, Tung and Vedula, the least factor comparing a complex correlation with the mean modulus of the raw conditional product is $\max(1,\sqrt2/(8a))$ on one copy, for unrestricted scores. After fixing the two shared products, the private terms can be minimized over reciprocal rescalings and simultaneous signs. The resulting objective is concave in a logarithmic light-letter weight. Both endpoints reduce to a missing light letter. The argument works over an auxiliary source and yields sharp inequalities for several families of nonproduct scores on words. We distinguish these tests from conditional independence of binarizations.
+\end{abstract}
+
+Our source model is the four-letter example of \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf\#page=15}{Renner and Wolf, Section 5}, as studied in \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{Khesin, Tung and Vedula, Section 7}.
+
+\section{Model and statements}
+Use the source in \cite[Section 7, Conjecture 7.1]{ktv}, with $x=8a>0$. The unnormalized masses, summing to $8(1+x)$, are
+\[
+\begin{array}{c|cccc}
+ X\backslash Y&0&1&2&3\\\hline
+ 0&1(0)&1(1)&x[02]&x[03]\\
+ 1&1(1)&1(0)&x[12]&x[13]\\
+ 2&x[20]&x[21]&2(0)&0\\
+ 3&x[30]&x[31]&0&2(1)
+\end{array}
+\]
+The two labels of $Z$ in parentheses each occur on three cells. Each bracketed label identifies its cell. Letters $0,1$ are called light and $2,3$ heavy. Swapping the parties only relabels the private cells.
+
+On $n$ independent copies, for arbitrary complex scores $U(X^n),V(Y^n)$ put
+\[
+ N_n(U,V)=|\E[\overline U V]|,\qquad
+ D_n(U,V)=\E|\E[UV\mid Z^n]|.
+\]
+Let $\Phi_n(x)$ be the least $c\ge1$ such that $N_n\le cD_n$ for every pair, or $+\infty$ if no such $c$ exists. This includes the test at zero denominator.
+
+\begin{thm}\label{one}
+For every $x>0$ one has
+\[
+                   \Phi_1(x)=\max\{1,\sqrt2/x\}.
+\]
+\end{thm}
+Unlike the special-case result of~\cite{phase}, this covers all four complex values of each score simultaneously. The same factor to the $n$th power suffices on substantial tensor subspaces, as follows.
+
+A coordinate slice of $U$ means the four functions obtained by fixing its letter at this coordinate and retaining all other arguments. Write these functions as $A,B,C/\sqrt2,D/\sqrt2$ in order. Define $a',b',c'/\sqrt2,d'/\sqrt2$ similarly for $V$. All relations between slices are required as identities of functions, with the same scalar coefficients for every remaining input. Call a coordinate admissible if it meets at least one of the following conditions.
+\begin{enumerate}
+\item[(i)] $A,B$ are linearly dependent over $\C$, and so are $a',b'$.
+\item[(ii)] On one side alone, the two light slices are nonnegative multiples of a common vector, or there exist $\mu,\nu,\theta\in[0,1]$ such that, with $W=A+B+C+D$,
+\[
+                      C+\mu A+\nu B=\theta W .
+\]
+Use the corresponding primed relation if this side is the second.
+\item[(iii)] On one side alone there is a common vector
+\[
+ L=C+\mu A+\nu B=A+u C+v D=B+u' C+v' D
+\]
+with $\mu,\nu,u,v,u',v'\in[0,1]$.
+\end{enumerate}
+
+\begin{thm}\label{words}
+Suppose all but at most one coordinate are admissible. When $0<x<\sqrt2$, require those same coordinates to remain admissible after negating the heavy slices of both parties at the coordinate in question. Then
+\[
+               N_n(U,V)\le\max\{1,\sqrt2/x\}^{\,n}D_n(U,V).
+\]
+The optimal uniform factor for this class is exactly the displayed one.
+\end{thm}
+For instance, on each of $n-1$ coordinates of each party choose any fixed nonzero direction in $\C^2$ for the light values. Each score is free in a complex tensor subspace of dimension $4\cdot3^{n-1}$. The coefficients in these subspaces can be arbitrary, including nonproduct tensors. The chosen light directions can differ between parties and across coordinates. The assertion about the optimal factor concerns the whole class, not every fixed pair of subspaces.
+
+Here are further examples of one-sided hypotheses. A common ray for the two heavy slices gives (ii) with $\mu=\nu=\theta$. The one-sided conclusion for a common light ray follows from the missing-letter argument below. Also $C-D=l(A-B)$ for real $l$ gives (ii) if $|l|\le1$ by taking $\theta=1/2$, $\mu=(1-l)/2$ and $\nu=(1+l)/2$. For $l\ge1$ use (iii) with $L=B+C=A+(1-1/l)C+D/l$. For $l\le-1$ exchange the roles of $A,B$.
+
+\section{An extension by one letter}
+Let $\mathcal E,\mathcal F$ be complex vector spaces of allowed suffix scores. On them write $B_*(U,V)$ for the sesquilinear correlation, conjugate linear in $U$, and $\calT(U,V)$ for the vector of unnormalized conditional products, bilinear in its two arguments. Concretely the entry at a suffix label $z$ is $\E[UV\mathbf1_{\{Z=z\}}]$. Write
+\[
+                    d_*(U,V)=\|\calT(U,V)\|_1 .
+\]
+Assume $|B_*(U,V)|\le d_*(U,V)$ on all such pairs. Any preexisting finite comparison factor can be absorbed by dividing $B_*$ by it. The argument below only uses these algebraic properties.
+
+First take $x=\sqrt2$. Suppress the common positive normalization of the new coordinate. To avoid primes write $a,b,c,d$ for the four scaled slices of the second score in this proof. Put $S=A+B$, $t=a+b$. The new correlation and denominator are
+\begin{align}
+ R_*={}&B_*(S,t)+B_*(C,c)+B_*(D,d)
+                 +B_*(S,c+d)+B_*(C+D,t),\label{R}\\
+ M_0={}&\calT(A,a)+\calT(B,b)+\calT(C,c),\nonumber\\
+ M_1={}&\calT(A,b)+\calT(B,a)+\calT(D,d),\nonumber\\
+ D_*={}&\|M_0\|_1+\|M_1\|_1
+       +\sum_{\substack{J\in\{A,B\}\\ j\in\{c,d\}}}d_*(J,j)
+       +\sum_{\substack{J\in\{C,D\}\\ j\in\{a,b\}}}d_*(J,j).
+ \label{D}
+\end{align}
+The sums count positions even for coincident slices. These expressions follow directly from the ten labels. In particular the rescaling of the two heavy slices on \emph{each} side turns the weight $2$ on their diagonal into one and the weight $\sqrt2$ on private cells into one.
+
+\begin{lem}\label{missing}
+If $B=0$ then $|R_*|\le D_*$ with no restriction on the second score. The conclusion also holds when $A,B$ are nonnegative multiples of a common vector, and with the two parties interchanged.
+\end{lem}
+\begin{proof}
+For $B=0$ expand the new correlation as
+\[
+ B_*(A+C,a+c)+B_*(A+D,b+d)+B_*(D,a)+B_*(C,b).
+\]
+Use the suffix inequality on these four terms. In the first term the vector inside the norm is $M_0+\calT(A,c)+\calT(C,a)$, and in the second it is $M_1+\calT(A,d)+\calT(D,b)$. The triangle inequality and the last two terms give exactly the available budget.
+
+When $A=\gamma S$, $B=(1-\gamma)S$ with $0\le\gamma\le1$, replace $A,B$ by $S,0$ and $a,b$ by $\gamma a+(1-\gamma)b,(1-\gamma)a+\gamma b$. Both $M_j$ and $R_*$ are unchanged. The private budget can only decrease by the triangle inequality. The zero pair is immediate. To exchange the parties take the conjugate correlation and interchange the arguments of the product map.
+\end{proof}
+
+\begin{lem}\label{conc}
+Suppose $A,B$ are linearly dependent and $a,b$ are linearly dependent. Then $|R_*|\le D_*$.
+\end{lem}
+\begin{proof}
+By continuity we may take both sums $S,t$ nonzero. For example if $A=-B\ne0$, change the coefficient of $A$ by a factor tending to one, and similarly for the opposite side. A zero light pair is already covered. Write
+\[
+ A=(1+P)S/2,\quad B=(1-P)S/2,\qquad
+ a=(1+p)t/2,\quad b=(1-p)t/2,\quad P,p\in\C .
+\]
+Use the scalar function $L(z)=(|1+z|+|1-z|)/2\ge1$. Put
+\[
+                 X=L(P),\qquad Y=L(p),\qquad \lambda=Pp,\qquad l=L(\lambda).
+\]
+Then $XY\ge l$. Indeed the two light coefficients entering the shared labels are the sums of the two diagonal and the two off-diagonal products respectively. The triangle inequality gives the bound. More explicitly,
+\[
+ M_0=\frac{1+\lambda}{2}\calT(S,t)+\calT(C,c),\qquad
+ M_1=\frac{1-\lambda}{2}\calT(S,t)+\calT(D,d).
+\]
+We shall keep $\lambda,S,t$ fixed.
+
+Fix any unit complex number $\zeta$ and consider $D_*-\Re(\zeta R_*)$. Outside the shared labels and the first three terms of \eqref{R}, the contribution of the pair $(C,c)$ is
+\[
+          X u+Y v-r-s,\quad
+ u=d_*(S,c),\quad v=d_*(C,t),\quad
+ r=\Re(\zeta B_*(S,c)),\quad s=\Re(\zeta B_*(C,t)).
+\]
+Here $|r|\le u$ and $|s|\le v$. Independently on this pair we may replace
+\[
+                (C,c)\ \longmapsto\ (\epsilon C/h,\epsilon h c)
+                \qquad (\epsilon\in\{-1,1\},\ h>0).
+\]
+Both $\calT(C,c)$ and $B_*(C,c)$ stay unchanged. The infimum of the displayed contribution under these replacements is
+\begin{align}
+ f_{C,c}(X,Y)
+ &=\inf_{\epsilon,h}\big\{h(Xu-\epsilon r)+h^{-1}(Yv-\epsilon s)\big\}\nonumber\\
+ &=2\sqrt{XYuv+rs-|Xus+Yvr|}.\label{root}
+\end{align}
+All factors under the geometric mean are nonnegative for $X,Y\ge1$. The infimum formula includes zero factors by taking a limit in $h$. The pair $(D,d)$ gives an independent expression $f_{D,d}$. Each function in \eqref{root} is nondecreasing in each argument by the infimum representation.
+
+Write
+\[
+ J=\|M_0\|_1+\|M_1\|_1
+       -\Re\!\left(\zeta[B_*(S,t)+B_*(C,c)+B_*(D,d)]\right).
+\]
+We have reduced the desired lower bound to showing $J+f_{C,c}(X,Y)+f_{D,d}(X,Y)\ge0$. We can first decrease $X,Y$ to a pair with product $l$ and both coordinates at least one. For instance choose $X'=\min(X,l)$ and $Y'=l/X'$.
+
+Write $(X',Y')=(e^w,l e^{-w})$ for $0\le w\le\log l$. Each function in \eqref{root} is now concave in $w$. In fact $|a_0 e^w+b_0 e^{-w}|$ is convex for arbitrary real $a_0,b_0$. Where the inner expression is nonzero the second derivative equals the absolute value. At a zero the derivative can only jump upwards, and the identically zero case is immediate. Subtraction from the constant $luv+rs$ followed by the increasing concave square root proves the assertion. Thus the minimum is at an endpoint. The intermediate points need not be realized by new light slices.
+
+At $(1,l)$ take $P=1$, $p=\lambda$, so $B=0$. This realizes the required weights and preserves the shared coefficients. Lemma~\ref{missing} holds for every independent sign and reciprocal rescaling of the two heavy pairs. Taking the infimum over both proves that $J+f_{C,c}(1,l)+f_{D,d}(1,l)\ge0$. The endpoint $(l,1)$ follows by exchanging the parties. This also handles $l=1$. Maximizing the real part over $\zeta$ completes the proof.
+\end{proof}
+
+\begin{lem}\label{linear}
+Each of the remaining one-sided hypotheses in (ii) and (iii) also gives $|R_*|\le D_*$.
+\end{lem}
+\begin{proof}
+Put $W=S+C+D$ and $L=C+\mu A+\nu B$. In case (ii) with $L=\theta W$, expand
+\[
+ R_*=B_*(W,t+\theta c+(1-\theta)d)
+     +B_*((1-\mu)A+(1-\nu)B,c)+B_*(\mu A+\nu B,d).
+\]
+The first product map equals
+\[
+ M_0+M_1+\calT(C+D,t)+\calT(\mu A+\nu B,c)
+                           +\calT((1-\mu)A+(1-\nu)B,d).
+\]
+Use the suffix inequality and the triangle inequality. The private weights on each position add to one, so the bound is $D_*$.
+
+In case (iii) expand instead
+\[
+ R_*=B_*(L,t+c)+B_*(W-L,t+d)
+      +B_*((1-\mu)A+(1-\nu)B,c)+B_*(\mu A+\nu B,d).
+\]
+For the first product map use $L=A+uC+vD$ against $a$, $L=B+u'C+v'D$ against $b$, and $L=C+\mu A+\nu B$ against $c$. This places $M_0$ in the first product map. The complementary expressions for $W-L$ place $M_1$ in the second. Again all remaining private weights are nonnegative and sum to one at each position.
+\end{proof}
+
+\section{Normalization, tensor induction and sharpness}
+Changing $x$ multiplies just the private terms by $\tau=x/\sqrt2$. For $\tau\ge1$ the extra private contribution is controlled cell by cell by the suffix inequality. If $0<\tau<1$, apply the estimates at one to both the original slices and the ones with \emph{all four} heavy slices $C,D,c,d$ negated. The shared products and the shared part of the correlation are unchanged, and the private part of the correlation changes sign. Under the additional hypothesis in Theorem~\ref{words} both estimates apply. Thus, writing $R_{\rm s},R_{\rm p}$ for the two correlation terms and $D_{\rm s},D_{\rm p}$ for the two nonnegative budgets at one, convexity gives
+\[
+   |R_{\rm s}+\tau R_{\rm p}|\le D_{\rm s}+D_{\rm p}
+                              \le \tau^{-1}(D_{\rm s}+\tau D_{\rm p}).
+\]
+
+For scalar inputs the suffix spaces are $\C$ with $B_*(u,v)=\bar u v$, $\calT(u,v)=uv$. Hypothesis (i) is automatic including after the sign change. This proves the upper bound of Theorem~\ref{one}. For Theorem~\ref{words}, fix witnessing coefficients for all the admissible coordinates, including the sign-changed relations where needed. Each such choice is a system of homogeneous linear conditions on that party's slices. For dependent pairs fix the common direction in $\C^2$ of all light evaluations, choosing any direction for the zero pair. Remove an admissible coordinate first, leaving the possibly unrestricted coordinate until last. The suffix conditions still hold on every slice and every linear combination of slices because the same coefficients work for all values of the removed coordinate. Thus the suffix spaces are linear, and the inductive bound on them can be used in the extension lemmas. The one-copy result supplies the last step.
+
+Constants attain ratio one. For $0<x<\sqrt2$ take $U=V=(1,0,\ii/\sqrt2,0)$ on one copy. Both shared product sums vanish, the unnormalized denominator is $\sqrt2 x$, and the numerator is two. Their products are in the admissible class and attain $(\sqrt2/x)^n$. This completes both proofs.
+
+\section{Scope and unsuccessful extensions}
+The original conjecture in~\cite{ktv} asks for \emph{one} parameter that works at every length, allowing a stochastic Eve processing for each pair of stochastic bit rules. If that processing makes the two bits conditionally independent, write $F,G$ for their probability scores. Then $N_n\le D_n$ for every complex affine choice $U=a+bF$, $V=c+dG$. In fact, conditioning first on the processed label factors both product moments. Their moduli are then equal, and Jensen's inequality gives the claim. This implication does not turn passing the phase test into a stochastic processing. A counterexample to that converse on a different binary source is given in~\cite{phase}. The witness below the threshold in Theorem~\ref{one} takes three noncollinear complex values, so its violation alone is not an obstruction for two bit rules. The exact one-letter threshold in~\cite{letter} concerns a single stochastic bit versus the full opposite letter.
+
+For a fixed $U$ the one-copy inequality for every $V$ does have an interpretation as a complex multiplier. At $x\ge\sqrt2$ there exists $h(Z)$ with $|h|\le1$ and $\E[Uh\mid Y]=\E[\bar U\mid Y]$. Indeed $\E[UV\mid Z]\mapsto\E[\bar U V]$ is then well defined and has norm at most one in $L^1$. Extend this linear functional without increasing its norm and use the finite-dimensional $L^1$ dual. A complex multiplier need not be a nonnegative channel.
+
+For unrestricted word scores the scalar $\lambda$ in Lemma~\ref{conc} generally cannot be defined. If $A,B$ are independent functions, the difference $A-B$ can point in a different direction from $S$. A possible substitute would estimate the change in the shared norms when deleting such a difference by controlling the overlap of two suffix product vectors using their crossed products. Even the following form fails for every finite $K$:
+\[
+ \sum_z\sqrt{|\calT_z(f,g)\calT_z(h,k)|}
+       \ \le\ K\sqrt{d_*(f,k)d_*(h,g)}.
+\]
+Indeed on a one-letter suffix take $f=g=(1,1,0,0)$ and $h=k=(1,-1,0,0)$. The unnormalized vectors on the two shared labels are $(2,2)$ and $(2,-2)$, while both crossed product vectors vanish. This rules out the proposed estimate, without violating the phase inequality.
+
+The supplied \texttt{check.py} uses integer arithmetic for the light compression, the heavy-pair minimization and direct label calculations, together with enclosures for square roots. Finite searches neither establish the unrestricted tensor claim nor resolve Conjecture 7.1.
+
+\begin{thebibliography}{9}
+\bibitem{ktv} A. B. Khesin, A. Tung and K. Vedula.
+\href{https://arxiv.org/pdf/2308.09031v2\#page=16}{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}, Section 7.
+\bibitem{phase} Yang-Guang Yang. \emph{Complex phases as a test for conditional independence and a bound on classical secret-bit protocols}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K21/papers/complex-phases/main.pdf}{CRY-01-K21}.
+\bibitem{letter} Yang-Guang Yang. \emph{The sharp universal one-letter threshold against the full opposite letter}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K01/papers/one-letter/main.pdf}{CRY-01-K01}.
+\end{thebibliography}
+\end{document}

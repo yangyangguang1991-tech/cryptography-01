@@ -1,0 +1,62 @@
+{
+  "identifier": "CRY-01-K05",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C076",
+      "argv": [
+        "polynomial-dual.cjs"
+      ],
+      "suite": "manuscript-tests",
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/polynomial-dual.cjs.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T21:00:21Z",
+      "end": "2026-12-18T21:00:22Z",
+      "code": 0,
+      "seconds": 1.219,
+      "program_sha256": "22839b49ca9cfea4e83ddcc6872d3e8ceff49adef97f79b746df0a2e0f2fa001",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "7ac2cedcc40d94a9fd77ec9a3f64f8bb7f4a7ce8e8d6494d2774cc466bb526d7",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/manuscript-tests/polynomial-dual.cjs.txt",
+      "replay_sha256": "7ac2cedcc40d94a9fd77ec9a3f64f8bb7f4a7ce8e8d6494d2774cc466bb526d7",
+      "published_log_sha256": "7ac2cedcc40d94a9fd77ec9a3f64f8bb7f4a7ce8e8d6494d2774cc466bb526d7"
+    },
+    {
+      "id": "C077",
+      "argv": [
+        "unrestricted-tests.cjs"
+      ],
+      "suite": "manuscript-tests",
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/unrestricted-tests.cjs.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T21:00:30Z",
+      "end": "2026-12-18T21:00:30Z",
+      "code": 0,
+      "seconds": 0.797,
+      "program_sha256": "abcabd46b8fa14b71d652c52f7cc7c6871fcb2a6f64310451e54c1a7f8a12dc8",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "319f6f2b1f90c4e144d30271dc10fafc851895642e93ca575efcedf84f25e9aa",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/manuscript-tests/unrestricted-tests.cjs.txt",
+      "replay_sha256": "319f6f2b1f90c4e144d30271dc10fafc851895642e93ca575efcedf84f25e9aa",
+      "published_log_sha256": "319f6f2b1f90c4e144d30271dc10fafc851895642e93ca575efcedf84f25e9aa"
+    }
+  ],
+  "supplementary": []
+}

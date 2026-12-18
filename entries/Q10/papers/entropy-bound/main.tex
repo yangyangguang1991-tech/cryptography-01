@@ -1,0 +1,279 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Entropy along a random unitary semigroup and a cubic logarithmic dimension bound for monogamy},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{entropy-bound-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 044}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Entropy along a random unitary semigroup and a cubic logarithmic dimension bound for monogamy}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We bound the operator square function of a matrix along any finite increasing sequence of times of a symmetric random unitary semigroup. A binary decomposition charges changes of reference state to entropy production. Applying the result to a single rectangular matrix of successive differences saves a power of the number of time steps in a Clifford norm estimate. For the anticommuting monogamy game the conjectured upper bound on the leading coefficient follows when either receiver has dimension $o((\log K)^3/(\log\log K)^5)$.
+\end{abstract}
+
+\section*{Relation to prior work}
+We consider the joint guessing problem of Botteron et al. with an explicit restriction on one receiver's dimension. This restriction must be retained when taking limits~\cite{prior1}.
+
+\section{A discrete operator square function}
+Let $P_t$ be a self-adjoint semigroup for the trace inner product on $b$ by $b$ matrices. Suppose $P_0$ is the identity and each $P_t$ is an average of unitary conjugations. For every Hermitian contraction $A$ put $A_t=P_t A$. Write $S(\rho)=-\Tr\rho\log\rho$ for the von Neumann entropy using natural logarithms.
+
+\begin{lemma}\label{square}
+At arbitrary times $0\le t_0<\cdots<t_N$ with $N\ge1$, put $d=\max(1,\lceil\log_2 N\rceil)$. Then
+\[
+ \sum_{l=0}^{N-1}(A_{2t_{l+1}}-A_{2t_l})^2
+ \preceq M I,\qquad
+ M=2\exp(1)(1+2d^2\log b)+8\log b.
+\]
+\end{lemma}
+\begin{proof}
+Fix any density matrix $\rho$ and set $\rho_u=P_u\rho$. For $v=u+h$ let $U$ be a random unitary implementing $P_h$ as $\E\,U(\cdot)U^*$. Thus $\sigma=U\rho_u U^*$ has expectation $\rho_v$. With unnormalised Hilbert--Schmidt norm,
+\[
+ \E\|\sqrt\sigma-\sqrt{\rho_v}\|_2^2
+ \le \E\Tr\sigma(\log\sigma-\log\rho_v)
+ = S(\rho_v)-S(\rho_u)=:\Delta_{uv}.
+\]
+The inequality follows by applying $x\log(x/y)\ge2(x-\sqrt{xy})$ to eigenvalues in the two spectral bases, weighted by squared overlaps, and using the two unit traces. One can first mix $\rho$ with a positive amount of $I/b$ and take a limit. In particular for any positive matrix $T$, even depending on $U$, and any $\epsilon>0$,
+\begin{equation}\label{charge}
+ \E\Tr\sigma T\le (1+\epsilon)\E\Tr\rho_v T+
+     (1+\epsilon^{-1})\sup_U\|T\|\,\Delta_{uv}.
+\end{equation}
+This is the squared triangle inequality applied to $\sqrt T\sqrt\sigma$.
+
+Define $W_{uv}=P_h(A_u^2)-A_v^2$ and $L_{uv}=\Tr\rho_v W_{uv}$. The variance identity
+\[
+                W_{uv}=\E(UA_uU^*-A_v)^2
+\]
+shows $0\preceq W_{uv}\preceq I$. The adjoint average $\E\,U^*(\cdot)U$ is also $P_h$. Thus
+\[
+ A_{2u}-A_{2v}=P_u\E\big[U^*(UA_uU^*-A_v)U\big].
+\]
+By Jensen's inequality for the square of a Hermitian matrix, followed by \eqref{charge} with $\epsilon=1$ and $T=(UA_uU^*-A_v)^2$, we obtain
+\[
+ \Tr\rho (A_{2u}-A_{2v})^2\le \E\Tr\sigma T
+                                  \le 2L_{uv}+8\Delta_{uv}.
+\]
+
+For a split $u<w<v$ the identity $W_{uv}=P_{v-w}W_{uw}+W_{wv}$ is exact. Apply \eqref{charge} to the transition from $w$ to $v$ with $T=UW_{uw}U^*$. Its left side is $L_{uw}$ and $\E\Tr\rho_v T=L_{uv}-L_{wv}$. Consequently
+\[
+          L_{uw}+L_{wv}\le (1+\epsilon)L_{uv}
+                                   +(1+\epsilon^{-1})\Delta_{wv}.
+\]
+Bisect the list of elementary time intervals by index until only single intervals remain. At each of at most $d$ levels the right halves of all splits are disjoint, so their total entropy increase is at most $\log b$. Unsplit leaves can be carried to the next level. Taking $\epsilon=1/d$ and using $L_{t_0 t_N}\le1$ yields
+\[
+       \sum_l L_{t_l t_{l+1}}\le\exp(1)(1+2d^2\log b).
+\]
+Sum the preceding estimate on squared differences and vary $\rho$. This proves the lemma.
+\end{proof}
+
+This proof only uses finite matrices and elementary inequalities. For background on related continuous square functions and subordinated semigroups see \href{https://arxiv.org/abs/2401.08731}{arXiv:2401.08731}. We make no claim of optimality for the logarithmic factors of Lemma~\ref{square}.
+
+\section{The application}
+Use the notation of the local paper \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q10/papers/dimension-bound/main.pdf}{\emph{A gap-free estimate for anticommuting monogamy with one finite-dimensional receiver}}. The $K$ referee reflections $\Gamma_i$ pairwise anticommute. Bob has dimension $b$ and Charlie is arbitrary. Let $p_i>0$ be the question probabilities, $q=\|p\|_2$, $\kappa=\max_i p_i/q^2$, $\gamma=\kappa q$, and $w_i=p_i^2/q^2$. The game operator $H$ is twice the joint success operator minus the identity. Put $Z(U)=\sum_i p_i\Gamma_i U_i$ and $A_i(t)=P_t B_i$ for Bob's reflections $B_i$, where
+\[
+ P_t=\exp(-t\mathcal L),\qquad
+ \mathcal L D=\tfrac12\sum_i p_i(D-B_iDB_i).
+\]
+This is a self-adjoint random unitary semigroup by the Poisson expansion. We use the Clifford estimate of the local paper \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q10/papers/trace-control/main.pdf}{\emph{Clifford sums controlled by the trace of their coefficient squares}}, Theorem 1, in the following form. For Hermitian matrices $D_i$ with $\sum_iD_i^2\preceq I$, writing $T=\Tr\sum_iD_i^2$,
+\begin{equation}\label{input}
+       \left\|\sum_i\Gamma_i\otimes D_i\right\|^2
+          \le C\, T^{2/3}\log^{1/3}(2+T)
+\end{equation}
+with a universal constant. No dimension appears separately.
+
+\begin{theorem}\label{result}
+For $m\ge2$, $R\ge2$, take $M$ of Lemma~\ref{square} with $N=m+1$. For a universal constant $C'$,
+\[
+ H\preceq q\left(1+\frac{20b}{m(\sqrt R-1)}+8b\gamma R^m
+       +\frac{C'M^{1/3}b^{2/3}\log^{1/3}(2+b)}{m^2}\right)I.
+\]
+For uniform priors, if $b=o((\log K)^3/(\log\log K)^5)$ then $H\preceq (1+o(1))I/\sqrt K$. For any fixed $\epsilon>0$, a relative excess $\epsilon$ in the bias would require both local dimensions to be $\Omega_\epsilon((\log K)^3/(\log\log K)^5)$ as $K\to\infty$.
+\end{theorem}
+\begin{proof}
+Write $U_l=A(\kappa R^l)$ for $0\le l\le m+1$, $V_l=U_l-U_{l+1}$ for $0\le l\le m$, and $\bar U=m^{-1}\sum_{l=1}^m U_l$. Stack all $V_{li}$ in a single block column $F_i$ for each $i$. Lemma~\ref{square} at half the indicated times gives $F_i^*F_i\preceq MI$, hence also $F_iF_i^*\preceq MI$ on the larger space. The spectral theorem for $\mathcal L$ gives the stronger trace bound
+\[
+                \sum_iw_i\Tr F_i^*F_i\le b .
+\]
+Indeed the sum of squares of the successive drops of $e^{-\kappa R^l\lambda}$ is at most one at every $\lambda\ge0$, and $\Tr B_i^2=b$.
+
+Take $D_i=\sqrt{w_i/M}\left(\begin{smallmatrix}0&F_i^*\\F_i&0\end{smallmatrix}\right)$. Then $\sum_iD_i^2\preceq I$ and $T\le 2b/M$. The squared norm of the stacked Clifford column is the norm of the sum of its positive squares. Thus \eqref{input} gives
+\[
+ \left\|\sum_{l=0}^m Z(V_l)^2\right\|
+       \le C_1 q^2 M^{1/3}b^{2/3}\log^{1/3}(2+b).
+\]
+The factor $q$ before squaring follows from $p_i=q\sqrt{w_i}$. In addition $\sum_{l=0}^m\E_w V_{li}^2\preceq MI$. Its norm is also at most $b$ by the trace bound and hence at most $M^{1/3}b^{2/3}$.
+
+For clarity write $\mathcal C(U,V)=\{Z(U),Z(V)\}/2-q^2\E_w\{U_i,V_i\}/2$. The preceding bounds imply
+\[
+ \left\|\sum_{l=1}^m\mathcal C(V_{l-1},V_l)\right\|
+        \le C_2 q^2 M^{1/3}b^{2/3}\log^{1/3}(2+b)
+\]
+by applying $\pm\{X,Y\}\preceq X^2+Y^2$ to each adjacent pair in both parts. Importantly, the norm is taken after summing. By the unequal-time estimate of the gap-free paper, the off-diagonal terms of $m^2\mathcal C(\bar U,\bar U)$ have total norm at most $14bq^2m/(\sqrt R-1)$. For $1\le l\le m$,
+\[
+ \mathcal C(U_l,U_l)=\mathcal C(U_{l-1},U_l)+\mathcal C(U_l,U_{l+1})
+      -\mathcal C(U_{l-1},U_{l+1})-\mathcal C(V_{l-1},V_l).
+\]
+The first three terms together cost at most $21bq^2/\sqrt R$ per index. Use $\E_w\bar U_i^2\preceq I$, take the square root of the resulting bound on $Z(\bar U)^2$, and apply the averaged trial estimate $H\preceq Z(\bar U)+8bq^2\kappa R^m I$ of that paper. This proves the finite estimate.
+
+For the uniform assertion put $L=\log(1/q)$, $m=\lfloor L/(16\log L)\rfloor$ and $R=m^8$ for sufficiently large $L$. Then $R^m\le \exp(L/2)$. For $b\le m^3$ one has $M=O((\log m)^3)$, so the last relative error is $O((b(\log m)^2/m^3)^{2/3})$. The other two terms tend uniformly to zero in this range. This proves both assertions by symmetry. The same proof works with $L=\log(1/\gamma)$ for diffuse priors. The estimates apply to binary effects by convexity. They concern dimension-restricted strategies in the game of \href{https://arxiv.org/html/2410.23064v2}{Botteron et al.}.
+\end{proof}
+
+\section{A fourth moment bound removes two logarithmic losses}
+The preceding estimate controlled the norm of every column before applying \eqref{input}. It is enough to control the trace of the square of its Gram matrix. This gives a stronger conclusion with a short martingale proof. For context on noncommutative square functions see \href{https://arxiv.org/pdf/math/0505309}{Junge and Xu, Theorem 1}. We give all details for the moment needed here.
+
+\begin{lemma}\label{fourth}
+With the hypotheses of Lemma~\ref{square}, put $G=\sum_{l=0}^{N-1}(A_{2t_{l+1}}-A_{2t_l})^2$. Then $\Tr G\le b$ and $\Tr G^2\le 6b$ for every finite list of times.
+\end{lemma}
+\begin{proof}
+Choose independent unitaries $U_j$ implementing $P_{t_j-t_{j-1}}$ by average conjugation, with $t_{-1}=0$. Write $U=U_N\cdots U_0$ and $S_l=U_N\cdots U_{l+1}$, with an empty product equal to the identity. Then
+\[
+     M_l=S_l A_{t_l} S_l^*,\qquad
+     \E[ M_l\mid U_N,\ldots,U_{l+2}]=M_{l+1}.
+\]
+Thus $X_j=M_{N-j}$ is a matrix martingale starting at $M_N$ and ending at $M_0$, with the filtration revealing one new unitary at a time. All its values are Hermitian contractions. Furthermore
+\[
+        \E U^*M_l U=P_{t_l}^*(A_{t_l})=A_{2t_l}
+\]
+by cancellation of the suffix and self-adjointness.
+
+Let $d_j=X_j-X_{j-1}$ for $1\le j\le N$ and $S=\sum_j d_j^2$. Squaring the averaged increments and summing gives $0\preceq G\preceq \E U^* S U$. Trace monotonicity on positive matrices and Hilbert--Schmidt Jensen imply $\Tr G^2\le \E\Tr S^2$. For trace monotonicity of the square one may use $\Tr(B^2-A^2)=\Tr((B-A)(B+A))\ge0$ for $0\preceq A\preceq B$.
+Conditional orthogonality yields
+\[
+  \E\left[\sum_{k>j}d_k^2\mid\mathcal F_j\right]
+       =\E[X_N^2\mid\mathcal F_j]-X_j^2\preceq I.
+\]
+This follows by expanding $X_k^2$ and conditioning first on $\mathcal F_{k-1}$. At $j=0$ it gives $\E\Tr S\le b$. Since $\|d_j\|\le2$, diagonal terms in $\E\Tr S^2$ cost at most $4\E\Tr S$. By conditioning on $\mathcal F_j$, the two triangular sums of cross terms together cost at most $2\E\Tr S$. This proves both assertions.
+\end{proof}
+
+\begin{theorem}\label{best}
+The finite bound of Theorem~\ref{result} remains true with $M^{1/3}$ replaced by one and a possibly larger universal constant. In particular, for the uniform game the conjectured upper bound on the leading coefficient holds when one receiver has dimension
+\[
+                   b=o\left(\frac{(\log K)^3}{(\log\log K)^{7/2}}\right).
+\]
+For each fixed $\epsilon>0$ a bias at least $(1+\epsilon)/\sqrt K$ requires both local dimensions to be at least a positive constant depending on $\epsilon$ times the displayed scale, for sufficiently large $K$.
+\end{theorem}
+\begin{proof}
+Use the block columns $F_i$ from Theorem~\ref{result}, and set
+\[
+      E_i=\sqrt{w_i}\begin{pmatrix}0& F_i^*\\ F_i&0\end{pmatrix},
+      \qquad \Lambda=\sum_i E_i^2 .
+\]
+Since $F_i^*F_i$ and $F_iF_i^*$ have the same nonzero eigenvalues with multiplicities, Lemma~\ref{fourth} and convexity of the squared Hilbert--Schmidt norm give
+\[
+                        \Tr\Lambda\le 2b,\qquad \Tr\Lambda^2\le12b .
+\]
+In particular $\|\sum_l\E_w V_{li}^2\|\le\sqrt{12b}$ by considering the first diagonal block.
+
+Let $P_j$ be the spectral projection of $\Lambda$ on $[0,2^j]$, $j\ge0$. For $j=0$ use $G_i=P_0 E_i P_0$ in \eqref{input}, since $\sum_iG_i^2\preceq I$ and its trace is at most $2b$. For $j\ge1$, put $r=2^j$, $Q=P_j-P_{j-1}$ and
+\[
+        G_i=P_j E_i P_j-P_{j-1}E_i P_{j-1}
+                    = Q E_i P_j+P_{j-1}E_i Q .
+\]
+Then $\sum_iG_i^2\preceq4rI$ by $(X-Y)^2\preceq2X^2+2Y^2$ and compression of $\Lambda$. The two terms on the right are Hilbert--Schmidt orthogonal. Their total squared norms summed over $i$ are at most $2\Tr Q\Lambda\le4\Tr\Lambda^2/r\le48b/r$. Apply \eqref{input} to $G_i/(2\sqrt r)$ to get
+\[
+   \left\|\sum_i\Gamma_i\otimes G_i\right\|^2
+      \le C_3\,r^{-1/3} b^{2/3}\log^{1/3}(2+b).
+\]
+The same estimate holds for $j=0$ with $r=1$. Summing norms before squaring costs only a universal constant since $\sum_{j\ge0}2^{-j/6}<\infty$. The matrices telescope to $E_i$ and we have proved
+\[
+     \left\|\sum_l Z(V_l)^2\right\|
+        =q^2\left\|\sum_i\Gamma_i\otimes E_i\right\|^2
+        \le C_4 q^2 b^{2/3}\log^{1/3}(2+b).
+\]
+Now repeat the adjacent-pair estimate of Theorem~\ref{result}, using $\sqrt{12b}=O(b^{2/3})$ for the first diagonal block. With the same $m,R$, the last relative error becomes $O((b\sqrt{\log m}/m^3)^{2/3})$ for $b\le m^3$. This proves the theorem and also gives the corresponding diffuse-prior version.
+\end{proof}
+
+\section{Sixth moments and the improved compression estimate}
+Here we additionally use Theorem 2 of \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q10/papers/trace-control/main.pdf}{\emph{Clifford sums controlled by the trace of their coefficient squares}}. Its matrix bound for the same hypotheses as \eqref{input} has right side $C T^{1/2}\log^{1/4}(2+T)$. This section gives the deduction, including the extra moment estimate required for summability.
+
+\begin{lemma}
+In Lemma~\ref{fourth} we also have $\Tr G^3\le64b$.
+\end{lemma}
+\begin{proof}
+Use its martingale notation and let $Y_j=d_j^2$, $B_j=\sum_{k\le j}Y_k$ with $B_0=0$, and $Q_j=\E[\sum_{k>j}Y_k\mid\mathcal F_j]$. Thus $0\preceq Q_j\preceq I$, $0\preceq Y_j\preceq4I$. Write
+\[
+            A=\sum_j\E\Tr B_{j-1}^2 Y_j .
+\]
+Expand $B_{j-1}^2$ as a sum of successive differences and condition on the earlier index. This gives
+\[
+ A=\sum_i\E\Tr\big(Y_i^2+B_{i-1}Y_i+Y_iB_{i-1}\big)Q_i.
+\]
+Cauchy--Schwarz applied to $B_{i-1}\sqrt{Y_i}$ and $Q_i\sqrt{Y_i}$ bounds the two mixed terms in absolute value together by $\tfrac12\Tr B_{i-1}^2Y_i+2\Tr Q_i^2Y_i$. Thus $A\le A/2+6b$, giving $A\le12b$. Also
+$\sum_j\E\Tr B_{j-1}Y_j=\sum_i\E\Tr Y_iQ_i\le b$. By cyclicity of trace the cubic expansion gives
+\[
+ \E\Tr S^3=3A+3\sum_j\E\Tr B_{j-1}Y_j^2+\sum_j\E\Tr Y_j^3
+                \le (36+12+16)b .
+\]
+Now $G\preceq\E U^* S U$ as before. Monotonicity of ordered eigenvalues and convexity of the third power of the Schatten $3$-norm imply the result.
+\end{proof}
+
+\begin{theorem}
+In the estimate of Theorem~\ref{result} replace $M^{1/3}b^{2/3}\log^{1/3}(2+b)$ by $b^{1/2}\log^{1/4}(2+b)$, allowing a change of the absolute constant. In particular the conjectured upper bound on the leading coefficient holds for uniform labels when either receiver has dimension
+\[
+                  b=o\left(\frac{(\log K)^4}{(\log\log K)^{9/2}}\right).
+\]
+\end{theorem}
+\begin{proof}
+With the notation of Theorem~\ref{best}, the new lemma gives $\Tr\Lambda^3\le128b$ by Schatten convexity. At $r=2^j$ for $j\ge1$ we now have
+\[
+       \Tr\sum_i G_i^2\le 2\Tr Q\Lambda
+                        \le 8\Tr\Lambda^3/r^2\le1024b/r^2 .
+\]
+Hence for the normalised tuple the trace parameter is at most $256b/r^3$. Apply the improved compression estimate, obtaining
+\[
+     \left\|\sum_i\Gamma_i\otimes G_i\right\|^2
+       \le C_5 r^{-1/2}b^{1/2}\log^{1/4}(2+b).
+\]
+This works also at $j=0$ using the original trace bound there. Sum the norms using $\sum_{j\ge0}2^{-j/4}<\infty$. The other diagonal block estimate $\sqrt{12b}$ suffices without change. The proof of Theorem~\ref{best} therefore gives the claimed substitution. For large $L=\log(1/q)$ retain $m=\lfloor L/(16\log L)\rfloor$ and $R=m^8$. For $b\le m^4$ the first two relative errors tend uniformly to zero. The final error is $O((b\sqrt{\log m}/m^4)^{1/2})$, proving the claim. Again $L=\log(1/\gamma)$ suffices in the diffuse case.
+\end{proof}
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. \emph{Towards Unconditional Uncloneable Encryption}. \href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}. \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=12}{p. 12}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,316 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={A cubic measurement and a physical violation at 179 anticommuting keys},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{cubic-measurement-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 033}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\E}[1]{\langle #1\rangle}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\title{A cubic measurement and a physical violation at 179 anticommuting keys}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We extend the family of physical violations of Conjecture 1 in \cite{bb} to 179 keys. The local observables use signs of cubic polynomials in a correction to a reflection. A joint fourth-order estimate with a uniform error of $63/200$ times the fourth moments certifies the score using at most two successive applications per party. We also enlarge the state and optimize the two receivers' couplings to the unqueried registers.
+\end{abstract}
+
+\section{Statement}
+Fix $K=179$ and a finite-dimensional family $\Gamma_1,\ldots,\Gamma_K$ of pairwise anticommuting Hermitian unitaries on $\mathbb C^d$. In the game of \cite{bb} a splitting channel receives $(I+(-1)^m\Gamma_i)/d$ before the key is disclosed. Two separated receivers learn $i$ and must both return $m$.
+\begin{thm}\label{claim}
+There is a single splitting channel with local projective measurements whose success for every key and bit satisfies
+\[
+ p>\frac12+\frac{1}{2\sqrt{179}}.
+\]
+The same strict comparison holds in the associated monogamy game.
+\end{thm}
+As a separate consequence when combined with the larger-key constructions in \cite{collective} and its references, this gives a physical violation for every $K\ge179$, including every $\lambda\ge89$ under the choice $K=2\lambda+(\lambda\bmod2)$. The result does not settle the minimum number of keys with a violation. The exclusion at 179 in \cite{ritz} fixes an earlier state, relative correction coefficients and a rule for turning corrections into measurements. All three change here.
+
+\section{A cubic rule}
+Suppose $J,T$ are Hermitian reflections, $X,Y$ are Hermitian, $JX=-XJ$, $TY=-YT$, and the two pairs commute across parties. Set $x=X^2$ and $y=Y^2$. Put
+\[
+       P=J(I-x/2)+X(I-x/8),\qquad Q=T(I-y/2)+Y(I-y/8).
+\]
+Then $P^2=I+x^3/64$ and $Q^2=I+y^3/64$. In particular both are invertible for all corrections, with no norm restriction. Define $F$ by expanding $(I+P)(I+Q)$ and dropping the terms of total degree greater than four in $X,Y$, counting $J,T$ as constants.
+\begin{lem}\label{four}
+In the Hermitian order,
+\[
+   -\frac{63}{200}(x^2+y^2)\preceq (I+\sgn P)(I+\sgn Q)-F
+                 \preceq\frac{63}{200}(x^2+y^2).
+\]
+\end{lem}
+\begin{proof}
+The two squares $x,y$ commute with every operator in the statement. Work in a common eigenspace and denote the nonnegative eigenvalues by the same letters. On this space write $X=\sqrt{x}\,J'$ and $Y=\sqrt{y}\,T'$. For zero eigenvalue take the corresponding primed operator to be zero. In each pair real linear combinations satisfy
+\[
+                      \|uJ+vJ'\|\le\sqrt{u^2+v^2}
+\]
+and likewise for $T,T'$, by anticommutation. A bilinear combination with a real $2\times 2$ coefficient matrix $B$ has norm at most $\sqrt{2}\|B\|_F$. Indeed, a singular value decomposition expresses it as the sum of two products of contractions times the singular values.
+
+Write $D_x=\sqrt{1+x^3/64}$, $D_y=\sqrt{1+y^3/64}$, and $D=D_xD_y$. Replacing $P$ by $\sgn P$ in the one-party term costs $D_x-1\le x^2/32$. Squaring the last inequality reduces to $x^2(x-8)^2\ge0$. The other one-party term costs at most $y^2/32$.
+
+Let $A$ be the coefficient matrix of $PQ$ in the indicated pairs and $M$ its degree-four truncation. Thus
+\[
+ A=\begin{pmatrix}1-x/2\\\sqrt{x}(1-x/8)\end{pmatrix}
+             \begin{pmatrix}1-y/2&\sqrt{y}(1-y/8)\end{pmatrix},
+\]
+\[
+ M=\begin{pmatrix}
+  (1-x/2)(1-y/2) &\sqrt y(1-x/2-y/8)\\
+  \sqrt x(1-x/8-y/2)&\sqrt{xy}(1-x/8-y/8)
+ \end{pmatrix}.
+\]
+Here $\|A\|_F=D$ and $\sgn P\sgn Q$ has coefficient matrix $A/D$. Expanding the squares gives the useful identity
+\[
+      \|A/D-M\|_F^2=(1-1/D)(\|M\|_F^2-D)+\frac{\|A-M\|_F^2}{D}.
+\]
+Put $r=\sqrt{x^2+y^2}$. Directly,
+\[
+ \|M\|_F^2=1+\frac{x^3+y^3-8xy(x+y)+xy(r^2+6xy)}{64}
+           \le 1+\frac{r^3}{64}+\frac{r^4}{32}.
+\]
+Also $1-1/D\le\min(1,(x^3+y^3)/128)\le r/5$, since $(1+u)^{-1/2}\ge1-u/2$ for $u\ge0$ and $5^3\le128$. Thus the first term on the right of the identity is at most $r^4(1/320+1/32)$.
+
+For the second term use
+\[
+ \|A-M\|_F^2=\frac{x^2y^2}{4096}\big(xy+16(x+y)\big).
+\]
+If $xy=0$ it vanishes. Otherwise write $v=\sqrt{xy}/4$. We have $D\ge1+v^3$ by the arithmetic-geometric mean inequality. Since $xy\le r^2/2$ and $x+y\le\sqrt2\,r$,
+\[
+ \frac{x^2y^2}{r^4}(xy+16(x+y))\le4v^2+32v
+       \le (68+40v^3)/3\le23(1+v^3).
+\]
+The middle inequality follows from $3v^2\le1+2v^3$ and $3v\le2+v^3$. Therefore
+\[
+ \|A/D-M\|_F^2\le r^4\left(\frac1{320}+\frac1{32}+\frac{23}{4096}\right)
+             <\frac{r^4}{25}
+\]
+when $r>0$. The estimate at $r=0$ is exact with zero error. Adding the bilinear bound and the two one-party errors gives coefficient $\sqrt2/5+1/32<63/200$.
+\end{proof}
+
+\paragraph{Evaluated moments.}
+Take expectations in a unit vector $\psi$ and write
+\begin{align*}
+ A_0 &=\E{(I+J+X)(I+T+Y)},\\
+ A_1 &=\E{XJ(I+T)X+YT(I+J)Y},\\
+ C &=\E{X^3(I+T)+Y^3(I+J)},\qquad E=\E{xJY+yTX},\\
+ G &=\E{xJT y},\qquad B_4=\E{x^2+y^2}.
+\end{align*}
+Expanding the truncation in Lemma~\ref{four}, the term $-\E{xJ(I+T)+yT(I+J)}/2$ equals $A_1/2$. The only quartic term besides $G/4$ is $-\E{X^3Y+XY^3}/8$, of absolute value at most $B_4/8$ because $X,Y$ commute. Hence
+\begin{equation}\label{score}
+ \frac14\E{(I+\sgn P)(I+\sgn Q)}
+ \ \ge\ \frac14\left(A_0+\frac{A_1}{2}-\frac C8-\frac E2
+                         +\frac G4-\frac{11}{25}B_4\right).
+\end{equation}
+This is the bound used below.
+
+\section{Physical realization}
+Use the centre, leaves, and auxiliary Clifford pair from \cite[Sections 3--5]{collective}. We specify the data and changes here. The centre $(R,B,C)$ has dimensions $(2,3,4)$, each leaf $(F_i,B'_i,C'_i)$ has dimensions $(2,4,3)$. The auxiliary receivers share the vector $\ket\Omega$ maximally entangled in dimension $2^K$. Use Pauli matrices $Z,\mathsf X$ and real symmetric reflections
+\[
+ G_j=Z^{\otimes(j-1)}\otimes\mathsf X\otimes I^{\otimes(K-j)},
+ \qquad E_{i,a}=(I+(-1)^a G_i)/2 .
+\]
+The local branch reflections $M_a$ on $BB'_i$ and on $CC'_i$ are exactly the two tables in \cite[Section 4]{collective} with denominator $D_0=387$, including their phases.
+
+\paragraph{Resource.}
+The file \texttt{repro/cubic/state.dat} specifies 8,500 classes. The first letter selects the centre $\ket{j,b,2s+j}$ via its zero-based index $6j+2b+s$ among the upper-case letters. A subsequent letter selects a leaf symbol by its zero-based lower-case index, with the remaining multiplicities at indices 0 and 1 determined below. Symbols $l$ and $l+12$ use mode $v_l$ and only the latter is marked. Write
+\[
+ [k,t,h]=2^{-1/2}\big(\ket0+(-1)^k\ket1\big)\ket{2t+k,h},\quad
+ v_t=[0,t,t]+[1,t,2t],\qquad v_{2+t}=[0,t,t]-[1,t,2t]
+\]
+for $t=0,1$. Modes $v_4,\ldots,v_{11}$ are the remaining eight triples in lexicographic order. The two counts per leaf are $(t,[h>0])$. Each table suffix gives a multiset of $r$ exceptional symbols with total counts $(u,v)$. Set
+\[
+       x_1=90-[b>0]-u=90-s-v,\qquad x_0=179-r-x_1.
+\]
+There are respectively $6,70,468,1420,3412,2386,738$ classes at $r=0,\ldots,6$. No marked symbol repeats. The interpolation result for five exceptions in \cite{ritz} is not needed here.
+
+For every ordered permutation of the multiset of all 179 symbols, apply the product of the $G_j$ of the marked positions to the first half of $\ket\Omega$, in increasing order of the marked \emph{symbols}. Use this auxiliary vector, the indicated centre ket and the ordered product of the unnormalized leaf modes. The last two signed integers on the line give the real and imaginary parts of the coefficient of each ordered string, with no further factor. Sum all these terms and normalize.
+
+\paragraph{Observables.}
+Each side uses the baseline $L=\sum_a E_{i,a}\otimes M_a$. The file \texttt{repro/cubic/rot.dat} has 1,212 lines in the format of \cite{collective}. For each side, mark-change bit $d$, one-site operator label $w$ and branch $a$, the line sets one entry of a Gaussian integer matrix $Z_{d,w,a}$ by zero-based row and column and the two signed integer parts. For $d=1$ fill branch one by taking the adjoint of branch zero. All other unlisted entries are zero. With the spectator matrix $S_w$ of \cite[Section 4]{collective}, the correction is
+\[
+ A=\sum_{j\ne i}\sum_{d,w,a}
+   G_j^d E_{i,a}\otimes
+   \frac{Z_{d,w,a}-M_{a\oplus d}Z_{d,w,a}M_a}{20000K}\otimes S_w^{(j)} .
+\]
+In particular all four one-site diagonal matrix units are permitted on Bob's side and all three on Charlie's. For $d=0$ the two matrices are Hermitian. Consequently $A=A^*$ and $LA=-AL$, by $G_j^d E_{i,a}=E_{i,a\oplus d} G_j^d$. Use the local reflection
+\[
+             \sgn\big(L(I-A^2/2)+A(I-A^2/8)\big).
+\]
+With subscripts $B,C$ for the two sides, put
+\[
+   J=Z_R Z_{F_i} L_B,\quad X=Z_R Z_{F_i} A_B,\qquad
+   T=\mathsf X_R\mathsf X_{F_i} L_C,\quad Y=\mathsf X_R\mathsf X_{F_i} A_C .
+\]
+The two Pauli signs cancel, so the pairs commute. The resource observables $\sgn P,\sgn Q$ are the local reflections times the corresponding Pauli products. Thus the same isometry as in \cite[Section 7]{collective} implements this test in the original game.
+
+Explicitly, take $D_i=\Gamma_i Z_R Z_{F_i}$ and $U_i=\Gamma_i\mathsf X_R\mathsf X_{F_i}$. The two families commute across families and anticommute on distinct indices within each. Use the key-independent isometry
+\[
+ \phi\longmapsto 2^{-K}\sum_{\alpha,\beta\in\{0,1\}^K}
+          \ket\alpha\ket\beta D^\alpha U^\beta\phi
+\]
+with increasing products, discarding the last output. Give Bob the first string, his auxiliary register, $B$ and the $B'_j$, and give Charlie the second string and his analogous registers. Each measures the local reflection above multiplied by the string reflection $\ket\alpha\mapsto(-1)^{\sum_{j>i}\alpha_j}\ket{\alpha\oplus e_i}$. These string reflections intertwine with $D_i,U_i$ by right multiplication. On the input support $\Gamma_i$ equals the correct sign. Pulling back both success projections therefore gives the left side of \eqref{score} for either message. For monogamy use $\overline{\Gamma_i}$ in the isometry on half a maximally entangled pair and give the other half to the referee. The identity $(\Gamma_i\otimes\overline{\Gamma_i})\ket\Phi=\ket\Phi$ gives the same score. To use identical local tuples in \cite[Eq.~(12)]{bb}, take the direct sum of the two tuples and embed the outputs in their respective summands.
+
+\section{Exact verification}
+The executable \texttt{repro/cubic/integer.py} uses only the Python standard library and the two data files. It follows the fixed-site calculation in \cite{collective}. With $x$ now a spectator occupation vector, store an amplitude for each active centre-leaf coordinate and each auxiliary branch $a$ in the orthogonal basis $\ket{E_{i,a}W}_{\rm aux}$. Here $W$ is the increasing-symbol product on the spectators. The row weight with a common $1/2$ suppressed is
+\[
+             \frac{178!}{\prod_l x_l!}\prod_{l=0}^{23}\|v_{l\bmod12}\|^{2x_l}.
+\]
+A spectator replacement $l\to h$ multiplies the per-string entry by the target multiplicity $x_h+[h\ne l]$. Repeated marked outputs cancel in pairs under exchange of the two positions. Left insertion crosses each lower marked symbol, and right insertion crosses the others instead. These are exactly the signs of \cite[Section 5]{collective}. That proof does not use a limit on the number of exceptional symbols. Thus a single computation applies at every key.
+
+Let $H=40000D_0^2 K$ and let $z$ be the unnormalized stored vector. All actions of $HJ,HT,HX,HY$ in these coordinates are Gaussian integral. With $W_0=H^4\langle z,z\rangle$ the program computes $W_0(A_0,A_1,C,E,B_4)$ by the pairings in \cite{ritz}, keeping the two cubic contributions separate. It also pairs $D_0J(HX)^2z$ with $D_0T(HY)^2z$ to obtain $D_0^2 W_0 G$. Writing
+\[
+   L=D_0^2 W_0(200A_0+100A_1-25C-100E+50G-88B_4),
+\]
+the lower score in \eqref{score} equals $L/(800D_0^2W_0)$. 
+
+The exact outputs below are rounded down after multiplication by $10^{15}$.
+\[
+\begin{array}{c|r}
+       A_0&2151752781473956\\
+       A_1&-4450540800029\\
+       C&22028330443\\
+       E&4239973245\\
+       B_4&41814561938\\
+       G&9959599084\\ \hline
+       L/(800D_0^2W_0)&537376682259633
+\end{array}
+\]
+The two double actions have 165,969 and 211,014 nonzero spectator occupations. Before rounding, the program requires
+\[
+   g=L-400D_0^2W_0>0,\qquad 179g^2>(400D_0^2W_0)^2.
+\]
+These inequalities prove Theorem~\ref{claim}. Even the coarser substitution $G\ge-B_4/2$, from Cauchy--Schwarz, passes the strict comparison. The score exceeds the proposed benchmark by more than $4.92\cdot10^{-6}$. This is a lower guarantee for one strategy.
+
+The short script \texttt{repro/cubic/algebra.py} checks the polynomial identities of Lemma~\ref{four} on an exact interpolation grid larger than their degrees, the rational comparisons and the format of the tables. The independent implementation \texttt{repro/floating/numeric.py} uses normalized occupation modes and the exponent of the distinguished Clifford generator in place of its spectral branch. It constructs the local actions as sparse matrices and gives $0.537376682259634$ for the score bound. This calculation is a numerical cross-check only.
+
+\paragraph{Search.}
+We used the quadratic objective $(A_0+A_1/2)/4$ to choose the two tables. With fixed measurements its matrix on the trial states was diagonalized using sparse products of the corresponding columns. At a fixed state, vary the Hermitian matrices at mark-change zero and the complex branch-zero matrices at mark-change one, restricting entries to those flipping the active bit. Apply the projection onto the anticommuting directions from Section 3. With the other side held fixed, optimizing this same quadratic expression in the real and imaginary coordinates amounts to solving a linear system at a stationary point. We used a quadratic regularizer, alternated the solves and rounded the projected matrices. We also permitted all the diagonal spectator matrix units.
+
+In the 4,000-class subspace of \cite{collective}, optimizing just the state and two overall scales left the quadratic objective below the target. The larger family of measurements put the quadratic estimate slightly above it. We projected the residual of the approximate eigenvector onto previously unused states and used an approximation to the diagonal blocks in the centre coordinates to rank them. Adding 4,500 selected classes gave the present trial space. Its quadratic estimate exceeds the target by about $0.001812/179$. The final argument uses the exact inequality \eqref{score}, independently of stationarity and of all floating calculations.
+
+\section*{Local matrices and proof of the occupation rules}
+These formulas apply to both choices of data at $K=179$. Put $\ket W_{\rm aux}=(W\otimes I)\ket{\Omega}$ and $n_l=\|v_l\|^2$ for $0\le l<12$. The first four values of $n_l$ are two and the others are one. Words for different subsets are orthogonal in the auxiliary space. Indeed their trace inner product reduces to the trace of a nonempty product of distinct generators up to a sign, and its largest index contributes a traceless Pauli factor. In particular splitting off the two projections at the queried index gives orthogonal branches of squared norm $1/2$.
+
+\paragraph{Baseline reflections.}
+For the queried leaf $i$ index $BB'_i$ by $4b+2t+k$ and $CC'_i$ by $6s+3j+h$. Define reflections $P_a,Q_a$ on these respective spaces for $a=0,1$. Start with zero matrices and set the following blocks of $D P_a$ and $D Q_a$ with $D=387$.
+\[
+ \begin{array}{c|cc|c}
+ &\text{rows}&\text{columns}&\text{block}\\\hline
+ P&(2,4,8)&(3,5,9)&
+ \begin{pmatrix}191&238&238\\-238&289&-98\\238&98&-289\end{pmatrix}\\[7pt]
+ Q&(1,2,6)&(4,5,9)&
+ \begin{pmatrix}289&-98&-238\\98&-289&238\\238&238&191\end{pmatrix}
+ \end{array}
+\]
+Set the isolated entries below to $\mathrm{i} D(-1)^a$ times the indicated signs.
+\[
+ \begin{array}{c|ccc}
+ &\multicolumn{3}{c}{(\text{row},\text{column},\text{sign})}\\\hline
+ P&(0,1,-)&(6,11,-)&(7,10,-)\\
+ Q&(0,3,-)&(7,11,-)&(8,10,+)
+ \end{array}
+\]
+Fill the adjoint entries. Finally for $a=1$ conjugate by a diagonal unitary with phases
+\[
+     (D_P)_{4b+2t+k}=\mathrm{i}^{d_b+e_{t(k+1)}},\qquad
+     (D_Q)_{6s+3j+h}=\mathrm{i}^{-d_{s(j+1)}-e_h},
+     \quad d=(0,0,2),\ e=(0,-1,1).
+\]
+Conjugation means $M\mapsto D_P M D_P^*$ or $D_Q M D_Q^*$. The columns of the scaled reflections are orthogonal with squared norm $D^2$.
+
+
+For the spectator operator $S_w$ write $F_{rs}$ for a matrix unit. The label $\mathtt{d}q$ gives $F_{qq}$. The labels $\mathtt{x}q,\mathtt{y}q$ give $F_{rs}+F_{sr},\mathrm{i}(F_{rs}-F_{sr})$ respectively. Use $(r,s)=(q,q+2)$ on Bob's side and $(0,1),(0,2),(1,2)$ for $q=0,1,2$ on Charlie's. Use $A_{d,w,a}$ for the coefficient of $S_w^{(j)}$ after the auxiliary multiplier in the formula for $A$. The two corrections of the fixed-resource family also allow independent real scale factors.
+
+\paragraph{Evaluation at a fixed site.}
+Separate the queried site $i$ from the other $K-1$ leaves. Use raw physical kets on the active leaf. For the remaining ordered string let $x$ be its occupation vector, $W$ its increasing-symbol word and $e=\sum_{\ell\ge12}x_\ell\bmod 2$. Represent the auxiliary state by the orthogonal kets $\ket{E_{i,a}W}_{\rm aux}$ for $a=0,1$, each of squared norm $1/2$. The sign character of Charlie's $G_i$ is $(-1)^{a\oplus e}$, since right multiplication of $W$ by $G_i$ crosses all its generators. For an initial active symbol $\ell$, put $f=[\ell\ge12]$ and
+\[
+          C(x,\ell)=\sum_{12\le q<\ell}x_q.
+\]
+Moving $G_i^f$ to the front gives the factor $(-1)^{C(x,\ell)+af}$ on branch $a$. Expand the active mode into raw kets. The active row and column coordinates are $4b+2t+k$ and $6s+3j+h$, together with $a$. These coordinates suffice because the two local operators only flip $k$ on Bob's side or $j$ on Charlie's side, their respective Pauli factors supplying the same flips. The remaining signs are $(-1)^j$ on Bob's side and $(-1)^k$ on Charlie's. These support conditions follow from the tables and are verified on every local entry. All spectator maps preserve the raw qubit label $k$.
+
+Amplitudes depend only on the active coordinates and spectator occupations. In this representation the following rules evaluate one application of a correction operator.
+\begin{enumerate}
+\item Bob uses branch $a$ of the active matrix $A_{d,w,a}$ and changes $a$ to $a\oplus d$. Charlie uses branch $a\oplus e$ and keeps $a$ fixed. Indeed Bob's auxiliary multiplier acts on the left and Charlie's acts on the right, where transposition reverses the order of the factors. On Charlie's side the projection must therefore be applied before appending the new generator.
+\item Replace a spectator symbol $\ell$ by $h$ with $[\ell\ge12]\oplus[h\ge12]=d$. Use the coefficient
+\[
+      \frac{\langle v_{h\bmod12}, S_w v_{\ell\bmod12}\rangle}{n_{h\bmod12}},
+      \qquad y=x-\mathbf e_\ell+\mathbf e_h.
+\]
+The sign is
+\[
+    (-1)^{C(x,\ell)+C(y,h)+d\,{\bf1}_{\rm Charlie}(e-[\ell\ge12])}.
+\]
+For left multiplication, removing or inserting the active spectator generator crosses the lower marked symbols in the source or target word. When $d=0$ and both symbols are marked, reordering the unchanged generator gives the same rule. For right multiplication with $d=1$, first move the appended generator through all the other marks. This adds $e-[\ell\ge12]$ crossings modulo two.
+\item Omit a replacement that would duplicate a marked symbol. In that case pair the two contributions differing by which of the equal target positions was replaced. All physical coefficients coincide and the generator words differ by transposition of those two distinct generators. Thus the two contributions cancel. In all other cases multiply by $y_h$, the number of possible replaced positions in each \emph{target} string. This gives the amplitude per ordered string, independent of its ordering.
+\end{enumerate}
+The cancellation argument also applies if the two equal target symbols arise by insertion of a new generator into a word. Exchanging the two position labels in the resulting product of distinct generators reverses its sign. These rules prove closure of the representation under successive applications. The baseline operators act on the active coordinates alone, using the same branch and Pauli conventions.
+
+After dropping the common auxiliary factor $1/2$, the weight for the inner product in each spectator occupation is
+\[
+     \frac{(K-1)!}{\prod_\ell x_\ell!}\prod_{\ell=0}^{23}n_{\ell\bmod12}^{x_\ell}.
+\]
+The formulas depend on the queried site only through its role as the active site. Thus the computation holds separately at every key, without assuming an action of permutations on the auxiliary hardware.
+
+\paragraph{Moment pairings.}
+Write $[u,v]=\Re\langle u,v\rangle$ with the row weights above. To recover $A_0$ pair $(I+J+X)z$ with $(I+T+Y)z$. For each $(P,Q,L,M)=(X,Y,J,T),(Y,X,T,J)$ put $u=Pz$ and $v=P^2z$. Sum the following entries over both choices:
+\[
+ \begin{array}{c|c}
+ A_1 &[Lu,u+Mu]\\
+ C &[v,u+Mu]\\
+ E &[v,LQz]\\
+ B_4 &[v,v]
+ \end{array}
+\]
+For $G$ pair $JX^2z$ with $TY^2z$. Divide each result by $[z,z]$. Self-adjointness and cross-party commutation give precisely the moments in the score formula. Clearing the denominators gives the integer calculation. These rules apply before taking any spectral sign and need no approximation to its matrix entries.
+
+\begin{thebibliography}{9}
+\bibitem{bb} P. Botteron, A. Broadbent, E. Culf, I. Nechita, C. Pellegrini and D. Rochette.
+\href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/}{Towards Unconditional Uncloneable Encryption}, Quantum 10, 2157 (2026).
+\bibitem{collective} Yang-Guang Yang. \emph{Coherent use of the other leaves gives physical violations at 180 and 181 keys}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/collective-leaves/main.pdf}{CRY-01-Q01}.
+\bibitem{ritz} Yang-Guang Yang. \emph{Two-sided bounds for collective measurements and a test at 179 anticommuting keys}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q07/papers/fixed-resource/main.pdf}{CRY-01-Q07}.
+\end{thebibliography}
+\end{document}

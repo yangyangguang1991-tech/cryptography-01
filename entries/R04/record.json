@@ -1,0 +1,49 @@
+{
+  "id": "R04",
+  "title": "Reducing the high-noise zero-rate question to a uniform 14-cell source",
+  "topic": "Secret-key rates, source models and quantum side information",
+  "category": "Reduction",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "positive-rectangles"
+  ],
+  "check_suites": [
+    "two-copy"
+  ],
+  "commands": [
+    {
+      "suite": "two-copy",
+      "argv": [
+        "verify-symmetric-two.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/two-copy/verify-symmetric-two.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Jef Pauwels, Nicolas Gisin, Renato Renner. Bipartite Bound Information Exists. arXiv:2607.25838v2 (2026)",
+      "url": "https://arxiv.org/abs/2607.25838v2"
+    },
+    {
+      "title": "Renato Renner, Stefan Wolf. New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction. EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+      "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    },
+    {
+      "title": "arXiv 2607.25838v2, page 14",
+      "url": "https://arxiv.org/pdf/2607.25838v2#page=14"
+    }
+  ],
+  "scope": "The reduction preserves the quantifier over all finite blocklengths. Monotonicity gives an initial interval of positivity. It does not by itself decide membership at a boundary or the uniform source's rate.",
+  "dependencies": [
+    "NumPy"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-R04",
+  "collection_id": "CRY-01",
+  "statement": "Write $S_q(x)$ for the unrestricted two-way rate. For $0\\le x\\le y$, $(1+y)S_q(y)\\le(1+x)S_q(x)$. In the four-letter model zero rate for every $x\\ge\\sqrt2$ is equivalent to zero rate on a single uniform fourteen-cell source.",
+  "relation_to_prior_work": "Renner and Wolf introduced the four-letter example. The four-letter setting follows Pauwels, Gisin and Renner. The proposed reduction preserves the unrestricted zero-rate question and leaves the value at the critical source undecided. Pauwels, Gisin and Renner, Appendix H, give the positive-rate regime below the transition."
+}

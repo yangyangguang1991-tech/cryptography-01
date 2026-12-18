@@ -1,0 +1,148 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={A squared lower bound on the transcript count near the binomial testing frontier},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{leaf-weights-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 086}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\title{A squared lower bound on the transcript count near the binomial testing frontier}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+In the classical communication tree model, a weighting of the leaves improves the transcript-count lower bound in the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F05/papers/finite-transcripts/main.pdf}{companion finite-transcript note}. It holds for classical, entangled and commuting-operator honest provers with an input-independent initial resource. The improvement concerns the quantitative estimate alone.
+\end{abstract}
+
+\section*{Relation to prior work}
+The verification problem of Canonne et al. motivates the statistical experiment. The conclusions depend on the access model, the sample budget and the privacy criterion specified in the statement~\cite{prior1}.
+
+\section{Statement and model}
+Adopt the model and notation of \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F05/papers/finite-transcripts/main.pdf}{\emph{A finite-transcript obstruction to exact binomial testing with classical or entangled honest provers}}. Let $0\le a<e<1$, $m\ge1$, $0<s<1$, $p=(1+a)/2$, $q=(1+e)/2$, and let $c_*$ be the maximum power of a test of size $s$ between $\operatorname{Bin}(m,p)$ and $\operatorname{Bin}(m,q)$. Write $c$ for completeness and $\xi=c_*-c$.
+
+Use the standard classical communication tree convention. Given its private tape and the supplied sample outcomes, the verifier fixes the next communication step from the preceding transcript. A prover reply branches according to a local instrument. Simultaneous replies to fixed questions can be ordered arbitrarily in the tree without revealing the first reply to the second party. They give one ordered pair of edges per pair of replies, with no change in the leaf count, since the two local instruments commute across parties. Observable termination, timing and addressing information is included in the transcript. The verifier and provers have independent initial resources. The provers share a state independent of the two local distribution descriptions. We use the local effects of the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F05/papers/finite-transcripts/main.pdf}{companion note}, on the original common space including all private memories. In particular a branching at one prover sums its child effects to the parent effect and leaves the other prover's effect unchanged. This follows by summing the local instrument over replies, or by conditioning a classical random tape on the local transcript prefix.
+
+\begin{theorem}
+If the number of possible complete classical communication transcripts is bounded by $L$, then for all sufficiently small $\xi>0$,
+\[
+                 L\ge C_{m,a,e,s}\big(\log\log(1/\xi)\big)^2
+\]
+for a strictly positive constant independent of the communication tree and state dimension. Equality $c=c_*$ is impossible for finite $L$. A binary encoding by strings of length at most $b$ therefore requires
+$b\ge2\log_2\log\log(1/\xi)-O_{m,a,e,s}(1)$.
+\end{theorem}
+
+\section{Weighted leaves}
+Fix a deterministic verifier tree with at most $L$ leaves. On inputs $U_i,V_j$, let $A_t(i), B_t(j)$ be the two positive contractions for the local histories up to a node $t$. At the root both are the identity. A deterministic verifier step does not change these effects. Local unreported operations can be absorbed into the next instrument or summed if terminal. Subtrees can be pruned, in which case the child effect sum at a prover may only decrease. All pruning is common to the entire finite list of input pairs under consideration.
+
+\begin{lemma}
+Let $\varphi$ be the common initial state. For arbitrary real leaf weights $|h_\tau|\le1$ independent of $i,j$, define
+\[
+             M_{ij}=\sum_{\tau}h_\tau
+                       \varphi\big(A_\tau(i)B_\tau(j)\big).
+\]
+Then $M_{ij}=\langle v_i,w_j\rangle$ with $\|v_i\|\le1$ and $\|w_j\|\le\sqrt L$.
+\end{lemma}
+\begin{proof}
+For a nonempty subtree rooted at $t$ with $L_t$ retained leaves, choose numbers $\alpha_\tau>0$ for those leaves satisfying
+\[
+             \sum_{\tau\succeq t}\alpha_\tau A_\tau(i)
+                    \le A_t(i),\qquad
+             \sum_{\tau\succeq t}\alpha_\tau^{-1} B_\tau(j)
+                    \le L_t B_t(j).
+\]
+Both inequalities hold simultaneously for all inputs. At a leaf use $\alpha=1$. At a first-prover branch, concatenate the child choices. The first effects sum to at most the parent effect and the second effect is the same for each child. At a second-prover branch, rescale all the choices in each nonempty child $u$ by $L_u/L_t$. For the first effects the rescaling factors sum to one. For the second effects the coefficient $L_u$ in the child bound becomes $L_t$, so the sum is at most $L_t B_t(j)$. A deterministic verifier step simply passes through the child choice.
+
+At the root use the Hilbert space of operator classes with inner product $\langle [R],[S]\rangle=\varphi(R^*S)$, quotienting by the null space and completing. Take
+\[
+ v_i=\bigoplus_\tau \alpha_\tau^{1/2}[A_\tau(i)],\qquad
+ w_j=\bigoplus_\tau h_\tau\alpha_\tau^{-1/2}[B_\tau(j)].
+\]
+Their inner product is $M_{ij}$. The norm bounds follow from the two inequalities at the root and $0\le E^2\le E$ for each effect $E$. The empty tree gives the zero matrix.
+\end{proof}
+
+\section{Forced experiments and possible transcripts}
+We recall the reduction from the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F05/papers/finite-transcripts/main.pdf}{companion note}. Set
+\[
+  B_q=((q,0,1-q),(1-q,0,q)),\qquad
+  \Delta_l=E_{l,X}-E_{l,C_l},\qquad C_0=A,\ C_1=B ,
+\]
+where $E_{l,x}$ changes the indicated cell by one. Let $F_{ij}(H)$ be the acceptance probability with fixed honest descriptions $U_i,V_j$ and actual oracle pair $H$. The sampling-polynomial argument in the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F05/papers/finite-transcripts/main.pdf}{companion note} supplies constants $\gamma,\delta>0$ and $0<r<1$ depending only on $m,a,e,s$. Whenever $\xi\le\min(\delta/2,\gamma r^n/16)$ it produces $n$ inputs per party for which
+\[
+ T_{ij}=(\partial_{\Delta_0}-\partial_{\Delta_1})F_{ij}(B_q),
+ \qquad \operatorname{sgn}(j-i)T_{ij}\ge\gamma/4\quad(i\ne j).
+\]
+All the local input distributions in that construction have full support, and all off-diagonal pairs are far.
+
+For each position $\ell$ among the $m$ padded samples, freeze the verifier tape and all $m-1$ other independent success bits of parameter $q$. These are external bits, converted to binary symbols according to the source actually chosen. Run a deterministic verifier tree for each of two rules at $\ell$. The first returns $X$ and the second returns the correct symbol $C_l$ for the chosen source $l$. In each tree give a leaf weight $+1$ for an acceptance with source zero at $\ell$, $-1$ for an acceptance with source one, and zero for rejection. The source and the decision depend only on the fixed data and the transcript. After an early stop the ignored padding has a fixed source schedule. The product rule for sample probabilities shows that $T$ is the sum over $\ell$ of the expectations of the first matrix minus the second. Indeed the sign selects the difference of the two source derivatives, and the two forced symbols give the positive and negative parts of each derivative. No deterministic outcomes of prover measurements need to be fixed in this calculation.
+
+For precision about the leaf count, fix one of these rules and a success string. The forced sample sequence on each branch is a deterministic function of the past, the chosen sources and the frozen data. Each retained communication transcript thus specifies a unique leaf for that verifier tape. For every off-diagonal pair, its honest sampling distributions have some smallest cell probability $\beta_{ij}>0$. The ordinary verifier on that pair reproduces the dictated sample outcomes on a forced path with probability weight at least $\beta_{ij}^m$ times its forced path weight, conditional on the tape. One can see this by multiplying each of the at most $m$ sample factors along that path. Equivalently the ordinary sampling kernel dominates the deterministic forced kernel at every step by the factor $\beta_{ij}$. Hence for almost every tape, the forced tree under that pair assigns probability zero to communication outside the common list of $L$ possible transcripts. This argument also excludes positive-probability nontermination if the ordinary protocol terminates almost surely. Intersect the full-measure sets for the finitely many off-diagonal pairs, positions, rules and success strings. Keep only leaves on the common list, discarding all other branches for all inputs. This preserves every off-diagonal entry and leaves a tree with at most $L$ leaves. The diagonal entries can be arbitrary because the following estimate ignores them. In particular a zero-probability history at the binary base pair need not be discarded merely because the base pair never supplies $X$.
+
+\section{Conclusion}
+For each fixed tree the vector-valued Fourier inequality of the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F05/papers/finite-transcripts/main.pdf}{companion note} gives
+\[
+          \left|\sum_{i\ne j}\frac{M_{ij}}{j-i}\right|
+           \le \pi\left(\sum_i\|v_i\|^2\right)^{1/2}
+                   \left(\sum_j\|w_j\|^2\right)^{1/2}
+           \le \pi n\sqrt L .
+\]
+Averaging and summing the $2m$ terms gives
+\[
+  \frac{\gamma}{2}\sum_{k=1}^{n-1}\frac{n-k}{k}
+          \le \sum_{i\ne j}\frac{T_{ij}}{j-i}
+          \le 2m\pi n\sqrt L .
+\]
+Consequently
+\[
+  L\ge\left(\frac{\gamma}{4m\pi}
+        \left(\sum_{k=1}^{n-1}\frac1k-\frac{n-1}{n}\right)\right)^2.
+\]
+Take $n$ arbitrarily large for $\xi=0$ and take
+$n=\lfloor\log(\gamma/(16\xi))/\log(1/r)\rfloor$ for sufficiently small $\xi>0$. This proves the theorem.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}.
+\end{thebibliography}
+\end{document}

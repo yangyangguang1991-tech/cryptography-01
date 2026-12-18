@@ -1,0 +1,62 @@
+{
+  "identifier": "CRY-01-K16",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C092",
+      "argv": [
+        "check.py"
+      ],
+      "suite": "raw",
+      "extended": false,
+      "output": "repro/receipts/raw/check.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:58:50Z",
+      "end": "2026-12-18T20:58:55Z",
+      "code": 0,
+      "seconds": 5.016,
+      "program_sha256": "1b9ce7509293f29ad6c6ecda0f9798dfb264e870dea30342fbcba0b52c881901",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "4c8f45cb655b6912828b476e971d541b5dd8c47c67ca71f75cc6e0b1cd57d45d",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/raw/check.py.txt",
+      "replay_sha256": "9eb4ddc9cbdeb5f1b35d208d62fed55a98cc48312d81b9730df75b4dfa4a303f",
+      "published_log_sha256": "9eb4ddc9cbdeb5f1b35d208d62fed55a98cc48312d81b9730df75b4dfa4a303f"
+    },
+    {
+      "id": "C093",
+      "argv": [
+        "check.py"
+      ],
+      "suite": "global",
+      "extended": false,
+      "output": "repro/receipts/global/check.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:53:33Z",
+      "end": "2026-12-18T20:53:52Z",
+      "code": 0,
+      "seconds": 18.953,
+      "program_sha256": "143b36e8a4c1526d476525fa8a2b3ac127d710a01b1e07c32ee7629a121e1f0a",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "8de91494dd16cf805b34e68459930e32fcfd6f1f06454e027bd9693b33802107",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/global/check.py.txt",
+      "replay_sha256": "3341346b6ef344204250fc3250e9d09da719431c9e68a60a7811a832ecb7ed1d",
+      "published_log_sha256": "3341346b6ef344204250fc3250e9d09da719431c9e68a60a7811a832ecb7ed1d"
+    }
+  ],
+  "supplementary": []
+}

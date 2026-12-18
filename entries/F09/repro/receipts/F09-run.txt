@@ -1,0 +1,27 @@
+Running masked-origin/check.py
+facet tests 880 strict dyadic witnesses 355
+mask input-output pairs 21844
+key pairs 1360 centered-input checks passed
+exterior slope pairs 2460
+Running polynomial-table/polynomial-table.cjs
+{"cases":9100,"chains":208736,"hashes":4650,"tests":[{"value":[0.515625,0.5,0.5,0.5],"tail":[0.015625,0,0,0],"negative":0},{"value":[0.5,0.625,0.5,0.625],"tail":[0,0,0,0],"negative":0},{"value":[0.5,0.5,0.4375,0.4375],"tail":[0,0,0,0],"negative":16},{"value":[0.49609375,0.5,0.5,0.5],"tail":[-0.00390625,0,0,0],"negative":0}]}
+Running short-transcripts/check.py
+paths 32000 transcripts 55 good 15360
+full [[Fraction(3, 5), Fraction(7, 15), Fraction(7, 15), Fraction(3, 5)], [Fraction(2, 5), Fraction(8, 15), Fraction(8, 15), Fraction(2, 5)]]
+reduced [[Fraction(6, 25), Fraction(6, 25), Fraction(6, 25)], [Fraction(6, 25), Fraction(6, 25), Fraction(6, 25)]]
+Exact checks passed.
+Weighted cancellation and 2560 normalization cases passed.
+Running simulation-exponents/simulation-exponents.cjs
+{"cuts":900,"records":1816,"events":184320}
+Running two-addresses/check.py
+weighted cancellations 216
+length sums 560
+no isolated row 2 24 36
+no isolated row 4 996 1296
+no isolated row 6 42354 46656
+ordered tuples 47988
+operator test 2 0.0008595810414406802 0.09983649748709736 0.2
+operator test 4 1.3640313288491905e-06 0.018720114371157046 0.044082575395190275
+operator test 6 1.236088683987864e-11 0.006013432662275755 0.015110830534042882
+operator test 8 9.354195975650792e-16 0.0029884420503781635 0.006256850104263856
+Passed 5 supplementary checks.

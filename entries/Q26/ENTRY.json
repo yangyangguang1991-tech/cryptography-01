@@ -1,0 +1,112 @@
+{
+  "id": "Q26",
+  "title": "Finite classical memory for Haar-distributed keys",
+  "field": "Quantum guessing, encryption and moment bounds",
+  "classification": "Scoped result",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "For a Haar-random conjugate of a balanced traceless reflection $D$ in even dimension $d$, suppose one complete receiver marginal is measure-and-prepare with at most $L$ outcomes, where $L\\ge1$ is an integer. The optimal joint bias is $\\max_{r_1+\\cdots+r_L=d}\\sum_j A_{r_j}/d$ over nonnegative integer ranks, with $A_r=\\mathbb E_U|\\operatorname{Tr}(P_r UDU^\\dagger)|$ for any rank-$r$ orthogonal projection $P_r$.",
+  "status": "The restriction is classical outcome count, not preserved quantum memory. A discrete subgroup comparison at the second moment need not persist at higher moments. Zeros pad shorter rank lists. For $d=2$ and $L=1$ the only rank is two, with bias zero by tracelessness.",
+  "focus": "The convex spectral objective is bounded by interpolation at adjacent integer traces. The fractional parts have integral sum, so their simultaneous rounding uses a convex combination of fixed-cardinality subsets. A projective measurement realizes the selected ranks.",
+  "start_page": 2,
+  "start_heading": "Classical outcome budgets for a Haar key",
+  "primary": "papers/haar-memory/main.pdf",
+  "reading_copy": "Q26.pdf",
+  "pages": 8,
+  "papers": [
+    {
+      "path": "papers/haar-memory/main.pdf",
+      "title": "Classical outcome budgets for a Haar key",
+      "start": 2,
+      "end": 3,
+      "document": "haar-memory"
+    },
+    {
+      "path": "papers/overlap/main.pdf",
+      "title": "A Sharp Clifford Overlap Tradeoff and Bounds with One Bounded Quantum Memory",
+      "start": 4,
+      "end": 8,
+      "document": "overlap"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/haar-memory/main.tex",
+    "papers/overlap/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/abs/2603.08916v3"
+  ],
+  "associated_identifiers": [
+    "Q11",
+    "Q23"
+  ],
+  "source_sha256": "d1bc99a63cbdcc6fe1567b6eb3b1257a37fb13047025d01d1efe2af072e361a9",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-Q26",
+  "scope": "The restriction is classical outcome count, not preserved quantum memory. A discrete subgroup comparison at the second moment need not persist at higher moments. Zeros pad shorter rank lists. For $d=2$ and $L=1$ the only rank is two, with bias zero by tracelessness.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "The Haar-random encoding is compared with the uncloneable-bit construction of Bhattacharyya, Broadbent and Culf. The memory restriction is part of the optimization.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/article.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q16/article.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q26/papers/haar-memory/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q26/papers/overlap/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "Q26.pdf",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/haar-memory/main.pdf",
+    "papers/haar-memory/main.tex",
+    "papers/overlap/main.pdf",
+    "papers/overlap/main.tex",
+    "proofs/scope.json",
+    "proofs/scope.py",
+    "reader.html",
+    "record.json",
+    "repro/haar/haar.json",
+    "repro/haar/twirl.json",
+    "repro/haar/verify-haar.py",
+    "repro/haar/verify-twirl.py",
+    "repro/memory-audit/verify-clifford-memory.py",
+    "repro/memory-audit/verify-clifford-overlap.py",
+    "repro/receipts/haar/verify-haar.py.txt",
+    "repro/receipts/haar/verify-twirl.py.txt",
+    "repro/receipts/memory-audit/clifford-memory-verification.json",
+    "repro/receipts/memory-audit/clifford-overlap-verification.json",
+    "repro/receipts/memory-audit/verify-clifford-memory.py.txt",
+    "repro/receipts/memory-audit/verify-clifford-overlap.py.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "With four dimensions and two outputs, two equal ranks give $1/5$ bias. With four outputs the bias is $3/8$. The rounding argument permits a new orthogonal measurement and keeps the total rank fixed.",
+  "checks": "CHECKS.json",
+  "read_sha256": "9b4be9ad91f30eb29ddf472255db0552420614f0be9fe9e5b0eb58e4b36b25e4",
+  "article_source_sha256": "ea98345a3467d209fb6a769065338b8ee9ec27174c82ac2b0fd17b7b8b116971",
+  "article_pdf_sha256": "c4ebe3acb5249193a28ba1b6142f8053c3b63977608703a009f40b7412efbc48",
+  "build_report": "BUILD-REPORT.json"
+}

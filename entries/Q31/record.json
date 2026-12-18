@@ -1,0 +1,61 @@
+{
+  "id": "Q31",
+  "title": "Sparse matrices between Boolean layers and Johnson graphs",
+  "topic": "Quantum guessing, encryption and moment bounds",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "boolean-layers"
+  ],
+  "check_suites": [
+    "boolean"
+  ],
+  "commands": [
+    {
+      "suite": "boolean",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/boolean/check.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Alex Samorodnitsky. A modified logarithmic Sobolev inequality for the Hamming cube and some applications. arXiv:0807.1679v1 (2008)",
+      "url": "https://arxiv.org/abs/0807.1679v1"
+    },
+    {
+      "title": "Yury Polyanskiy, Alex Samorodnitsky. Improved log-Sobolev inequalities, hypercontractivity and uncertainty principle on the hypercube. arXiv:1606.07491v3 (2019)",
+      "url": "https://arxiv.org/abs/1606.07491v3"
+    },
+    {
+      "title": "Alex Samorodnitsky. On the OpenAI whole-cube bound. arXiv:2609.26050v1 (2026)",
+      "url": "https://arxiv.org/abs/2609.26050v1"
+    },
+    {
+      "title": "arXiv 0807.1679",
+      "url": "https://arxiv.org/abs/0807.1679"
+    },
+    {
+      "title": "arXiv 1606.07491",
+      "url": "https://arxiv.org/abs/1606.07491"
+    },
+    {
+      "title": "arXiv 2609.26050",
+      "url": "https://arxiv.org/abs/2609.26050"
+    }
+  ],
+  "scope": "Whole-cube spectral estimates are prior inputs. If either entropy rate is zero, only the normalized leading term vanishes. The argument does not address growing distances or lower-order terms. On the lower branch the inverse binary entropy is convex. The spectral composite is concave. The distance is fixed in the limit.",
+  "dependencies": [
+    "NumPy"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-Q31",
+  "collection_id": "CRY-01",
+  "statement": "Consider two Boolean layers with source density tending to $\\tau$ and base-two log size budgets per coordinate tending to $r,u$. Delete $a$ elements and insert $b$ elements, for fixed nonnegative integers $a,b$ with $a+b>0$. The maximum incidence norm divided by $n^{a+b}$ tends to $[x(1-x)]^{(a+b)/2}/(a!b!)$, where $0\\le x\\le1/2$ and $H_2(x)=\\min(r,u,H_2(\\tau))$.",
+  "relation_to_prior_work": "We use cube estimates by Samorodnitsky and joint work by Polyanskiy and Samorodnitsky. Here the two layers are linked by $a$ deletions and $b$ insertions. Their sizes can differ by more than one, or coincide."
+}

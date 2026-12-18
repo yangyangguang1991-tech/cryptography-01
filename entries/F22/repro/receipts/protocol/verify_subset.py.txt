@@ -1,0 +1,5 @@
+deterministic pairs 256 priors 35
+q=4 diagonal Fourier tests 192
+masked 2-bucket histograms all uniform
+posterior maxima versus binomial tails 20
+PASS

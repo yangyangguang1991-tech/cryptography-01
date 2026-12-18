@@ -1,0 +1,253 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Nonattainment of the entire binomial testing frontier for separated classical honest provers},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{separated-inputs-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 137}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{d_{\rm TV}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Nonattainment of the entire binomial testing frontier for separated classical honest provers}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+For every near threshold, including zero, and every finite sample budget, separated classical honest provers with a finite communication tree cannot attain any nontrivial point of the ordinary binomial testing frontier. This includes genuine randomisation at a boundary score. The impossibility already holds on three symbols, for adaptive verifier decisions and without privacy assumptions. We first fix the prover tapes, compare derivatives of the resulting acceptance polynomial at two binary inputs, and show that exact attainment would predict the order of arbitrarily many scales with a fixed positive advantage. A Fourier integral rules out this prediction.
+\end{abstract}
+
+\section*{Relation to prior work}
+The verification problem of Canonne et al. motivates the statistical experiment. The conclusions depend on the access model, the sample budget and the privacy criterion specified in the statement~\cite{prior1}.
+
+\section{Statement}
+Fix $0\le a<e<1$, $m\ge1$ and $0<s<1$. Put
+\[
+ p=(1+a)/2,\qquad q=(1+e)/2,\qquad
+ P_k=\Pr[\operatorname{Bin}(m,p)=k],\quad
+ Q_k=\Pr[\operatorname{Bin}(m,q)=k].
+\]
+Write
+\[
+ c_*=\max\left\{\sum_{k=0}^m Q_k b_k:
+          0\le b_k\le1,\quad\sum_{k=0}^m P_k b_k\le s\right\}.
+\]
+Since the likelihood ratios increase strictly, an optimum accepts the largest scores first, splitting a single score if needed. Equivalently $c_*=1-R_m(s)$ in the notation of \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F06/papers/simulation-exponents/main.pdf}{CRY-01-F06}.
+
+\begin{theorem}\label{main}
+On a domain of three symbols there is no protocol with all of the following properties.
+\begin{enumerate}
+\item The verifier has only independent sample access to the two distributions and makes at most $m$ total calls, with adaptive choices of source allowed.
+\item Two separated classical honest provers know their respective distribution descriptions. Each prover has only its own input, its tapes and its local history. They may have arbitrary shared and private randomness independent of the inputs. The tree of possible classical messages and termination choices is finite at this fixed domain and budget.
+\item On every pair at total variation distance at least $e$ the honest verifier accepts with probability at least $c_*$. On every pair at distance at most $a$ any cheating strategy is accepted with probability at most $s$.
+\end{enumerate}
+\end{theorem}
+It suffices that soundness applies to all fixed pairs of deterministic response maps, while the honest provers may be randomised. The theorem uses no simulation or privacy assumption. It does not assert a uniform quantitative gap over all finite communication trees.
+
+Combined with the ordinary testing converse and the strictly feasible \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F21/papers/hidden-tree/main.pdf}{CRY-01-F21} construction, this gives an exact attainability criterion for a uniform finite-communication protocol whenever the allowed simulation error is unrestricted. A requested completeness $c$ with $s<c$ must satisfy $c<c_*$. The criterion refers to finite communication at each fixed domain, with no common upper bound across domains needed in the converse.
+
+For sufficiency choose a nondecreasing optimal binomial test $b$ of size at most $s$ and power $c_*>c$. The likelihood ratio is nondecreasing, so moving acceptance mass to the upper counts, with boundary randomization, gives such a test. Choose
+\[
+ c/c_*<\rho<1,\qquad
+ 0<\epsilon<\min\{(1-\rho)s,\rho c_*-c\}.
+\]
+Apply the simultaneous one-round theorem of \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F21/papers/hidden-tree/main.pdf}{CRY-01-F21} to $\rho b$. Near acceptance is at most $\rho s+\epsilon<s$ and far acceptance is at least $\rho c_*-\epsilon>c$. The theorem uses $m$ draws in total, for every alphabet size. No further draws are needed to create the slack.
+
+\section{Finite response maps and the binary experiments}
+Use the alphabet $\{A,X,B\}$, in this order. Pad early stopping with ignored calls to obtain exactly $m$ samples. A deterministic prover profile is a pair of response maps on the two finite sets of local histories. Assign fixed defaults at unspecified histories. There are only finitely many such profiles. Fix one profile and let $F(U,V)$ be its acceptance probability under first and second input distributions $U,V$, averaging only the verifier's randomness.
+
+The function $F$ is a homogeneous polynomial of degree $m$ in the six sample probabilities. To see this, supply an external symbol sequence to the verifier and fix its tape. The sources are then determined by the prior history, and the probability of the path is the product of its $m$ sample probabilities. Sum over symbol sequences and integrate over the verifier tape, grouping terms by the finite set of source sequences. This also specifies the polynomial outside the simplex when a partial derivative is used. All directional derivatives below are on differences of cells in the same row.
+
+Consider the pairs
+\[
+             B_u=\big((u,0,1-u),(1-u,0,u)\big),
+                         \qquad 0<u<1 .
+\]
+In these binary experiments a success means a call returning $A$ from source zero or $B$ from source one. Its probability is $u$ regardless of the history. Thus one can supply independent Bernoulli bits with parameter $u$ and produce the required symbol according to the chosen source. Write $K$ for their total. Given $K=k$ the bit string is uniform on that level, independently of $u$. In particular
+\[
+       F(B_u)=\sum_{k=0}^m \binom mk u^k(1-u)^{m-k} b_k
+\]
+for a single acceptance vector $b$ depending on the profile. Soundness gives $F(B_p)\le s$, whence $F(B_q)\le c_*$. Call a profile optimal if $F(B_q)=c_*$.
+
+Choose a split index $j$ with
+$\Pr_P(K>j)\le s\le\Pr_P(K\ge j)$ and set $\lambda=Q_j/P_j$. For every optimal profile,
+\begin{equation}\label{opt}
+        F(B_p)=s,\qquad b_k=0\ (k<j),\qquad b_k=1\ (k>j).
+\end{equation}
+Indeed all likelihood ratios are positive and strictly increasing, so an optimum exhausts the size constraint and any inversion can be improved by exchanging equal $P$-mass. This proof allows $b_j$ to be zero, one, or strictly between them. In particular the decision is forced outside level $j$ on every bit string, for almost every verifier tape, because every string has positive probability. Also
+\begin{equation}\label{strict}
+ \left.\frac{d}{du}F(B_u)\right|_{u=p}
+    =m\sum_{k=0}^{m-1}\binom{m-1}{k}p^k(1-p)^{m-1-k}
+                            (b_{k+1}-b_k)>0.
+\end{equation}
+The differences are nonnegative and at least one is positive for $0<s<1$.
+
+\section{Two perturbations and their derivatives}
+For source $i\in\{0,1\}$ let $C_i$ be its correct binary symbol, $C_0=A$ and $C_1=B$, and let $W_i$ denote its other binary symbol. Write $E_{i,x}$ for the unit change in the cell of source $i$ and symbol $x$. Define
+\[
+              \Delta_i=E_{i,X}-E_{i,C_i},
+                \qquad \nabla_i=E_{i,X}-E_{i,W_i}.
+\]
+For a direction $v$ write $\partial_v F(B_u)$ for the corresponding directional derivative of the polynomial at $B_u$.
+
+\begin{lemma}\label{direction}
+For every optimal deterministic profile put $d_i=\partial_{\Delta_i}F(B_q)$. There is a constant $\gamma>0$ depending only on $m,p,q,s$ such that
+\[
+                              d_0+d_1\le-\gamma.
+\]
+\end{lemma}
+\begin{proof}
+First we show that
+\begin{equation}\label{change}
+          \partial_{\Delta_i}F(B_q)
+           \le \lambda\,\frac p q\,\partial_{\Delta_i}F(B_p)
+                          \qquad(i=0,1).
+\end{equation}
+Differentiate one sample factor at a time. At a specified call position $\ell$ supply a common verifier tape and $m-1$ external binary success bits for all other positions. If the chosen source at $\ell$ is not $i$, set the contribution to zero. Otherwise compare two executions in which the symbol at $\ell$ is forced to be $X$ or $C_i$, respectively. Use the same remaining external bits in both, generating each later binary symbol according to the source that execution actually chooses. Let $D_\ell$ be the difference of the acceptance indicators, in this order, including the zero convention. The source at $\ell$ depends only on the common prefix and tape. As a result
+\[
+            \partial_{\Delta_i}F(B_u)
+                          =\sum_{\ell=1}^m\E_u D_\ell ,
+\]
+where the expectation uses the $m-1$ independent Bernoulli bits of parameter $u$. This is the product rule for the path probabilities, counting occurrences at different positions separately.
+
+Suppose the remaining bits have $k$ successes. The execution forced to use the correct symbol is an ordinary binary execution with total $k+1$. By~\eqref{opt}, $D_\ell\ge0$ if $k+1<j$ and $D_\ell\le0$ if $k+1>j$, almost surely. No sign is required at equality. The likelihood ratio for the external bits is
+\[
+ L_k=\left(\frac q p\right)^k
+        \left(\frac{1-q}{1-p}\right)^{m-1-k}
+                   =\frac p q\,\frac{Q_{k+1}}{P_{k+1}} .
+\]
+Consequently $(L_k-\lambda p/q)D_\ell\le0$ in every case. Averaging proves~\eqref{change}, including the endpoint cases $j=0,m$.
+
+For the near pair, move a common small positive mass from symbol $A$ to symbol $X$ in both sources. This preserves distance, even at $a=0$. Moving mass from $B$ to $X$ in both sources does so as well. The corresponding directions are $\Delta_0+\nabla_1$ and $\nabla_0+\Delta_1$. Because $F(B_p)=s$, soundness makes their one-sided derivatives nonpositive. Write
+\[
+          D=\sum_i\partial_{\Delta_i}F(B_p),\qquad
+          W=\sum_i\partial_{\nabla_i}F(B_p).
+\]
+Then $D+W\le0$, whereas
+\[
+          W-D=\left.\frac{d}{du}F(B_u)\right|_{u=p}=b'>0
+\]
+by~\eqref{strict}. The value $b'$ is common to all optimal profiles because the optimal count vector is unique. Thus $D\le-b'/2$. Summing~\eqref{change} proves the claim with $\gamma=\lambda p b'/(2q)$. This argument does not require either individual near derivative along $\Delta_i$ to be nonpositive.
+\end{proof}
+
+\section{A family of far inputs at different scales}
+For an arbitrary integer $n\ge2$, choose $0<\tau<1$ and put
+\[
+            z_i=\tau^i\quad(1\le i\le n),\qquad
+            \epsilon=\sqrt\tau .
+\]
+Give the first prover one of the inputs $U_i$ and the second one of the inputs $V_j$, where
+\begin{align*}
+ U_i&=(q-(1-\epsilon)z_i,\ z_i,\ 1-q-\epsilon z_i),\\
+ V_j&=(1-q-\epsilon z_j,\ z_j,\ q-(1-\epsilon)z_j).
+\end{align*}
+All entries are positive for small $\tau$. The gap of the two distributions is positive on $A$ and negative on $B$. For any $i\ne j$ their distance is
+\[
+         e+\epsilon\max(z_i,z_j)-(1-\epsilon)\min(z_i,z_j)\ge e ,
+\]
+since $\min(z_i,z_j)\le\tau\max(z_i,z_j)$. Thus every off-diagonal pair has the far completeness guarantee. For $t_{ij}=\max(z_i,z_j)$ the pairs satisfy
+\begin{equation}\label{directions}
+ (U_i,V_j)=
+  \begin{cases}
+     B_q+t_{ij}\Delta_0+o(t_{ij}), & i<j,\\
+     B_q+t_{ij}\Delta_1+o(t_{ij}), & i>j .
+  \end{cases}
+\end{equation}
+The ratios of the remainders to $t_{ij}$ are $O(\sqrt\tau)$, uniformly in the two indices.
+
+Let $\mathcal M_0,\mathcal M_1$ be the finite sets of deterministic local response maps. On each pair $i,j$ the honest prover tapes induce a random profile $M=(M_0,M_1)$ with acceptance polynomial $F_M$. Allow the distribution of the maps to depend arbitrarily on the inputs through each prover's local information. For every profile, optimal or otherwise, write
+\[
+              d_l(M)=\partial_{\Delta_l}F_M(B_q),\qquad
+              T(M)=d_0(M)-d_1(M).
+\]
+These numbers are uniformly bounded because the set of profiles is finite. In fact $|d_l(M)|\le m$ by the forced-call representation.
+
+Fix an off-diagonal pair and use $l=0$ for $i<j$, $l=1$ for $i>j$. By~\eqref{directions} and the finite list of polynomials,
+\[
+       c_*\le \E F_M(U_i,V_j)
+              =\E F_M(B_q)+t_{ij}\E d_l(M)+o(t_{ij}).
+\]
+Since every profile satisfies $F_M(B_q)\le c_*$, we have $\E d_l(M)\ge-o(1)$. Also the mean deficit $c_*-\E F_M(B_q)$ is $O(t_{ij})$. Every nonoptimal profile has a positive fixed deficit and there are only finitely many profiles, so the probability of a nonoptimal profile is $o(1)$. Lemma~\ref{direction} now gives
+\[
+                   \E[d_0(M)+d_1(M)]\le-\gamma+o(1).
+\]
+The bounds are uniform over the finite family of pairs for fixed $n$ as $\tau\downarrow0$. Subtracting the derivative estimates, we can choose one sufficiently small $\tau$ for this $n$ so that
+\begin{equation}\label{order}
+       \E T(M)\ge\gamma/2\quad(i<j),\qquad
+       \E T(M)\le-\gamma/2\quad(i>j).
+\end{equation}
+
+\section{A Fourier bound for the order comparison}
+We include the elementary matrix estimate to give a self-contained contradiction. For any subsets $I,J\subseteq\{1,\ldots,n\}$,
+\begin{equation}\label{hilbert}
+        \left|\sum_{\substack{i\in I,\ j\in J\\ i\ne j}}
+                          \frac1{j-i}\right|
+            \le\pi\sqrt{|I|\,|J|}\le\pi n.
+\end{equation}
+Indeed, with $\mathrm{i}^2=-1$, the integral
+\[
+        \frac1{2\pi}\int_0^{2\pi}
+             \mathrm{i}(x-\pi)\exp(\mathrm{i}kx)\,dx
+\]
+equals $1/k$ for every nonzero integer $k$ by integration by parts and is zero for $k=0$. Apply the identity at $k=j-i$, factor the two finite exponential sums, use $|x-\pi|\le\pi$, and apply Cauchy--Schwarz and orthogonality. This proves~\eqref{hilbert}.
+
+Couple all $n^2$ honest experiments with common prover tapes, leaving the verifier's tape averaged in each polynomial. At any fixed tapes the first map depends only on $i$, and the second only on $j$. Hence the matrix of $T$ values is constant on each of at most $|\mathcal M_0||\mathcal M_1|$ rectangles $I\times J$. Write $T_{ij}$ for these values before averaging the tapes. Inequality~\eqref{hilbert} gives
+\[
+        \left|\sum_{i\ne j}\frac{\E T_{ij}}{j-i}\right|
+                   \le 2m\pi |\mathcal M_0||\mathcal M_1|\, n .
+\]
+On the other hand~\eqref{order} implies
+\[
+          \sum_{i\ne j}\frac{\E T_{ij}}{j-i}
+              \ge\gamma\sum_{k=1}^{n-1}\frac{n-k}{k}.
+\]
+After division by $n$ the latter bound diverges with $n$, while the former is bounded independently of $n$. The input alphabet still has only three symbols. This contradiction proves Theorem~\ref{main}.
+
+\paragraph{Scope.}
+The proof concerns exact attainability by finite classical communication trees at fixed sample count and fixed alphabet size. The number of response maps may be arbitrarily large but must be finite before the scale family is chosen. The theorem does not give a positive gap uniform over all such trees. It does not cover honest quantum strategies, unbounded communication trees, or a single honest party given both input distributions. The conclusion for $a=0$ uses the two common-symbol mass shifts and the order comparison; neither requires any positive margin at the near input.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}.
+\end{thebibliography}
+\end{document}

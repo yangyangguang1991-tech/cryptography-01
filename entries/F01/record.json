@@ -1,0 +1,91 @@
+{
+  "id": "F01",
+  "title": "One-round statistical zero knowledge for farness of arbitrary distributions",
+  "topic": "Distribution testing, zero knowledge and communication",
+  "category": "Candidate answer",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "fixed-layers",
+    "common-label",
+    "quantum-soundness",
+    "optimum-error",
+    "variational-formula",
+    "simulation-exponents",
+    "polynomial-table",
+    "commuting-soundness"
+  ],
+  "check_suites": [
+    "quantum",
+    "layers",
+    "weights"
+  ],
+  "commands": [
+    {
+      "suite": "quantum",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/quantum/check.py.txt"
+    },
+    {
+      "suite": "layers",
+      "argv": [
+        "check.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/layers/check.cjs.txt"
+    },
+    {
+      "suite": "weights",
+      "argv": [
+        "check.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/weights/check.cjs.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. Verification of Statistical Properties: Redefining the Possible. arXiv:2611.26951v1 (2026)",
+      "url": "https://arxiv.org/abs/2611.26951v1"
+    },
+    {
+      "title": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. Verification of Statistical Properties: Redefining the Possible. ECCC TR25-199, revision 2 (2026)",
+      "url": "https://eccc.weizmann.ac.il/report/2025/199/revision/2/download/"
+    },
+    {
+      "title": "Uri Feige, Joe Kilian, Moni Naor. A minimal model for secure computation (extended abstract). STOC 1994, 554–563",
+      "url": "https://doi.org/10.1145/195058.195408"
+    },
+    {
+      "title": "arXiv 2611.26951v1, page 22",
+      "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+    },
+    {
+      "title": "ECCC 2025/199",
+      "url": "https://eccc.weizmann.ac.il/report/2025/199/"
+    }
+  ],
+  "scope": "Candidate answer to Open Problem 4 on page 22 of arXiv:2611.26951v1. The ECCC numbering differs. Honest-verifier simulation includes all coins and samples. Malicious deviations are a separate question, numbered 2 in that version. The constants need not be uniform as the thresholds approach each other.",
+  "dependencies": [
+    "NumPy",
+    "Node.js"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "supplementary_examples": [
+    "simulation-exponents/simulation-exponents.cjs",
+    "polynomial-table/polynomial-table.cjs"
+  ],
+  "global_id": "CRY-01-F01",
+  "collection_id": "CRY-01",
+  "statement": "Two isolated provers know one distribution each on $k$ letters. For arbitrary fixed $0\\le a<e\\le1$ distinguish total variation at most $a$ from at least $e$. With fixed positive correctness and simulation errors, one simultaneous question and answer per prover suffice with $O(1)$ samples for each of verifier and simulator and $O(\\log k)$ communication. The simulation is for the honest verifier. In the base protocol the perfect individual simulator is given the prover's role.",
+  "relation_to_prior_work": "Canonne et al. pose the statistical zero-knowledge question as Open Problem 4 in their arXiv version and Open Problem 3 in ECCC revision 2. Their Lemma 5.7 in the latter version covers flat inputs with honest individual-prover privacy. The full-view simulation requirement must be checked separately. Their arXiv Theorem 5.7 gives perfect honest-verifier simulation at disjointness. Private simultaneous messages originate with Feige, Kilian and Naor.",
+  "additional_checks": [
+    "S001"
+  ],
+  "additional_check": "S001"
+}

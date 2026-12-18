@@ -1,0 +1,111 @@
+{
+  "id": "F03",
+  "title": "Sample regimes for malicious verifiers with comparable budgets",
+  "topic": "Distribution testing, zero knowledge and communication",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "sample-budgets",
+    "both-privacy",
+    "fixed-layers",
+    "common-label",
+    "quantum-soundness",
+    "five-rounds",
+    "optimum-error",
+    "variational-formula",
+    "reference-tables",
+    "simulation-exponents",
+    "polynomial-table",
+    "commuting-soundness"
+  ],
+  "check_suites": [
+    "budgets",
+    "layers",
+    "weights",
+    "quantum"
+  ],
+  "commands": [
+    {
+      "suite": "budgets",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/budgets/check.py.txt"
+    },
+    {
+      "suite": "layers",
+      "argv": [
+        "check.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/layers/check.cjs.txt"
+    },
+    {
+      "suite": "weights",
+      "argv": [
+        "check.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/weights/check.cjs.txt"
+    },
+    {
+      "suite": "quantum",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/quantum/check.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. Verification of Statistical Properties: Redefining the Possible. arXiv:2611.26951v1 (2026)",
+      "url": "https://arxiv.org/abs/2611.26951v1"
+    },
+    {
+      "title": "Bhaswar B. Bhattacharya, Gregory Valiant. Testing Closeness With Unequal Sized Samples. arXiv:1504.04599",
+      "url": "https://arxiv.org/abs/1504.04599"
+    },
+    {
+      "title": "Ilias Diakonikolas, Themis Gouleakis, Daniel M. Kane, John Peebles, Eric Price. Optimal Testing of Discrete Distributions with High Probability. arXiv:2009.06540v1, Theorem 1.2",
+      "url": "https://arxiv.org/abs/2009.06540v1"
+    },
+    {
+      "title": "Oded Goldreich, Tal Herman, Guy Rothblum. Interactive proof systems for FARNESS. ECCC TR25-201 (2025)",
+      "url": "https://eccc.weizmann.ac.il/report/2025/201/"
+    },
+    {
+      "title": "arXiv 2611.26951v1, page 22",
+      "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+    },
+    {
+      "title": "Clément L. Canonne, Ayush Jain, Gautam Kamath, Jerry Li. The Price of Tolerance in Distribution Testing. arXiv:2106.13414, Corollary 3.3, p. 14",
+      "url": "https://arxiv.org/pdf/2106.13414#page=14"
+    }
+  ],
+  "scope": "The two budgets may have different constant factors. The cap on deviating verifiers remains the verifier budget. We do not require the same numerical cap for the simulator. Changing $a$, $e$ or confidence with $k$ requires the separate inequalities and their constants. No simultaneous time optimum is claimed. The relative-interior polynomial argument needs the far threshold below one. Ignored real draws still contribute to the degree.",
+  "dependencies": [
+    "NumPy",
+    "Node.js"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "supplementary_examples": [
+    "five-rounds/verify-farness-bgw.py",
+    "reference-tables/reference.py",
+    "reference-tables/circuit.py",
+    "simulation-exponents/simulation-exponents.cjs",
+    "polynomial-table/polynomial-table.cjs"
+  ],
+  "global_id": "CRY-01-F03",
+  "collection_id": "CRY-01",
+  "statement": "For the two-distribution malicious-verifier problem, minimize the larger sample budget. At fixed $0\\le a<e<1$ and fixed small errors the order is $k^{2/3}$. At fixed $a<e=1$ it is $\\sqrt k$.",
+  "relation_to_prior_work": "Canonne et al. give a perfect honest-verifier protocol at the disjoint endpoint in Theorem 5.7. We compare malicious-verifier and simulator budgets. The classical testing benchmarks are due to Bhattacharya and Valiant and to Diakonikolas et al. Goldreich, Herman and Rothblum consider a different access model with a single prover. The ordinary tolerant-testing obstruction for equal numerical caps uses Corollary 3.3 of Canonne, Jain, Kamath and Li.",
+  "additional_checks": [
+    "S003"
+  ],
+  "additional_check": "S003"
+}

@@ -1,0 +1,129 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Feasibility, simulation and a dyadic converse for private farness verification},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{feasibility-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 051}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{d_{\rm TV}}
+\title{Feasibility, simulation and a dyadic converse for private farness verification}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+An ordinary binomial test gives an open upper frontier for finite-message verification of distribution farness. We give a second proof of its strictness by comparing two random integers with a common binary prefix. Together with a variational characterization in this collection this determines the feasibility and optimal simulation error for each positive finite sample budget in the stated model.
+\end{abstract}
+
+\section*{Relation to prior work}
+The farness verification task is from Canonne et al. The communication bounds below are conditional on a specified level of honest-verifier privacy~\cite{prior1}.
+
+\section{Combined statement}
+Let $0\le a<e<1$, $0<s<c<1$, $m\ge1$ an integer, and set $p=(1+a)/2$, $q=(1+e)/2$. Write $P,Q$ for the binomial laws with $m$ trials and parameters $p,q$. Put
+\[
+      c_*=\max_{0\le b\le1:\ \E_P b\le s}\E_Q b=1-R_m(s).
+\]
+Here $b$ is a function of the count. The likelihood ratios $Q_j/P_j$ strictly increase, so the unique optimum is an upper-tail test with at most one split atom.
+
+Use the honest-verifier sampling interpretation of \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{Canonne et al., Open Problem 4}. The verifier has at most $m$ draws in total, allowing adaptive choices of the next distribution. Each of two separated honest classical provers has its own distribution and input-independent randomness, possibly shared. At each alphabet size $k$ the classical communication tree is finite. Acceptance must be at least $c$ on all pairs of total variation at least $e$ and at most $s$ against cheating on all pairs at distance at most $a$. For each $k$ one simulator must approximate the full honest verifier view on all far pairs. Its total sample bound is $o(\sqrt k)$ for each fixed $m$. No restriction on the bit count uniform in $k$ is imposed in the optimal-error statement. At a fixed $k$ each honest rule is one function of its local law, coins and received questions, common to all pairs. The tree size may grow with $k$.
+
+\begin{theorem}
+Protocols satisfying the acceptance requirements uniformly for all $k$ exist exactly when $c<c_*$. On that open region the infimum uniform honest-verifier simulation error is the value $\mathcal V$ of the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F06/papers/variational-formula/main.pdf}{CRY-01-F06} variational paper. For rational data it is computable to any prescribed additive accuracy by finite rational linear programs. Perfect individual honest-prover privacy and commuting-operator soundness do not change the infimum for these classical honest protocols.
+\end{theorem}
+The variational paper gives both inequalities for the error on the open region, including the construction and its slack. Its bounds identify an infimum independent of whether the best simulation error itself is attained. For fixed positive $a$ and all sufficiently large $m$ the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F06/papers/optimum-error/main.pdf}{CRY-01-F06} positive-threshold paper further evaluates it as $d_*-c$. The present note supplies an independent necessity argument for the open region. A single alphabet of size three suffices. This is a finite-sample refinement of a different cost question. The $O(\log(2k))$ communication guarantee for fixed thresholds and errors is addressed by the earlier \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04} protocol. Arbitrary approximation to $\mathcal V$ at fixed $m$ need not have that communication cost under the construction here.
+
+\section{A tangent obstruction}
+Pad to $m$ draws. With a fixed pair of deterministic prover response maps and all verifier randomness averaged out, acceptance is a polynomial $F$ of the two input laws. Indeed fix the verifier tape and give it each possible sequence of symbols, assigning that path the product of probabilities for the sources actually chosen. Integrate over the tape. There are only finitely many such polynomials at fixed communication tree. Each deterministic pair can be played against any near input, so $F\le s$ there.
+
+Use the ordered alphabet left, middle, right, and set
+\[
+        B_u=((u,0,1-u),(1-u,0,u)),\qquad f(u)=F(B_u).
+\]
+A correct symbol is left for the first source and right for the second. Regardless of the history the next correctness bit is Bernoulli with parameter $u$. Conditional on the count, histories can be generated from a uniformly random correctness string of that count and the original verifier tape. Thus $f(p)\le s$ implies $f(q)\le c_*$. This already rules out $c>c_*$. For any profile attaining equality, its conditional test at each count is the optimum $b$. In particular $f(p)=s$ and $f'(p)=\beta>0$ is common to all such profiles: differentiating gives $m$ times the expectation of $b(j+1)-b(j)$ under $\operatorname{Bin}(m-1,p)$.
+
+Let $\Delta_i$ in source $i=0,1$ move one unit from its correct symbol to the middle. Fix a split count $j$ of $b$ (an endpoint value of the split probability is allowed). Set $\xi=Q_jp/(P_jq)>0$. At an optimal profile,
+\[
+             \partial_{\Delta_i}F(B_q)\le
+                           \xi\,\partial_{\Delta_i}F(B_p).
+\]
+Indeed differentiate one sample factor at a time. Prescribe the other $m-1$ correctness bits and use the same tape in both continuations. The term is zero unless that position calls source $i$. Otherwise the difference is acceptance after forcing the middle symbol minus acceptance after forcing a correct symbol. When the other count $l$ exceeds $j-1$ this difference is nonpositive almost surely, since the original correct continuation accepts with probability one. When $l<j-1$ it is nonnegative for the analogous reason. Full support of every binary string makes these statements valid for almost every tape. The ratio of weights of that string of $m-1$ bits is
+\[
+      (q/p)^l((1-q)/(1-p))^{m-1-l}.
+\]
+This increases through $\xi$ at $l=j-1$, including the extrapolation to $-1$ if $j=0$. Termwise comparison proves the claim. The argument does not condition on later source choices.
+
+From $B_p$ move $h/2$ out of each bulk symbol in both sources and put $h$ at the middle. The distance remains $a$ for small $h>0$. This is the direction $\Delta_0+\Delta_1+B'_p/2$. Soundness and $F(B_p)=s$ imply that the sum of the two near derivatives is at most $-\beta/2$. With $D_i=\partial_{\Delta_i}F(B_q)$ we have proved
+\[
+                  D_0+D_1\le-\xi\beta/2=:-g<0.
+\]
+
+\section{Why shared randomness cannot attain equality}
+For $n=2^d$ fixed, let $0<\varepsilon<1/2$ tend to zero, put $z_i=\varepsilon^{2i}$, $1\le i\le n$, and use the local inputs
+\[
+ U_i=(q-(1-\varepsilon)z_i,z_i,1-q-\varepsilon z_i),\qquad
+ V_j=(1-q-\varepsilon z_j,z_j,q-(1-\varepsilon)z_j).
+\]
+For $i\ne j$ their distance is $e+\varepsilon\max(z_i,z_j)-(1-\varepsilon)\min(z_i,z_j)\ge e$ for small $\varepsilon$. With $h=\max(z_i,z_j)$ their joint direction from $B_q$, divided by $h$, differs by $O(\varepsilon)$ from $\Delta_0$ for $i<j$ and $\Delta_1$ for $i>j$.
+
+Suppose the honest acceptance is at least $c_*$. Fix all prover tapes jointly for the finite input list. At each pair their maps now determine a profile; the tape distribution is common to every pair. By finiteness, Taylor remainders are uniform and any nonoptimal profiles have a strictly positive minimum deficit from $c_*$. Averaging $F(B_q)+hD_l+O(h\varepsilon)$ gives an expected deficit $O(h)$ and $\E D_l\ge-O(\varepsilon)$, where $l$ denotes the dominant direction. Thus the probability of a nonoptimal profile tends to zero (or is already zero). Put $T=D_0-D_1$ on all profiles. For sufficiently small $\varepsilon$ this gives
+\[
+              \E T_{ij}\ge g/2\quad(i<j),\qquad
+              \E T_{ij}\le -g/2\quad(i>j).
+\]
+The finite table $T$ depends only on response maps. In particular its entries and size are independent of $d$.
+
+Here is a direct discrepancy estimate using binary prefixes. Choose a uniform prefix length in $\{0,\ldots,d-1\}$, a uniform prefix of that length, then draw $I,J$ independently from its left and right halves respectively, using binary order on $[n]$. Always $I<J$. For any subsets $A,B$,
+\[
+  \left|\E[\mathbf1_A(I)\mathbf1_B(J)
+           -\mathbf1_A(J)\mathbf1_B(I)]\right|\le 2/\sqrt d .
+\]
+Indeed at a prefix let $a_0,a_1$ be the two conditional proportions of $A$, and likewise $b_0,b_1$. The absolute conditional difference is at most $|a_0-a_1|+|b_0-b_1|$. For a random prefix the mean square of $a_0-a_1$ averaged over lengths is $4\operatorname{Var}(\mathbf1_A)/d\le1/d$, by summing the squared increments of the conditional expectation of $\mathbf1_A$ as each bit is revealed. Apply Cauchy--Schwarz twice.
+
+At fixed tapes, each pair of local response maps occurs on a rectangle of input indices. Sum the last estimate with absolute weights $|T_{\alpha\beta}|$ over the fixed finite table, then average the tapes. It gives $\E[T_{IJ}-T_{JI}]\le 2\sum_{\alpha,\beta}|T_{\alpha\beta}|/\sqrt d$, contradicting the lower bound $g$ for sufficiently large $d$. This proves strictness without using any simulator assumption or separability of the tape measure. It also separates equality from approach by protocols whose finite tree sizes grow with the requested precision.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}.
+\end{thebibliography}
+\end{document}

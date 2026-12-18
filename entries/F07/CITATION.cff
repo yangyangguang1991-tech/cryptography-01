@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite CRY-01-F07 in Cryptography, Volume I. Cite the underlying papers separately."
+type: dataset
+title: "CRY-01-F07 — Joint costs of near-zero privacy error and correctness"
+version: "1.0.0"
+authors:
+  - family-names: "Yang"
+    given-names: "Yang-Guang"
+    orcid: "https://orcid.org/0000-0001-9236-7544"
+license:
+  - CC-BY-4.0
+  - MIT
+abstract: "We bound the common sample cap for honest simulation over general and flat distributions. The result fixes the distance thresholds and keeps correctness error bounded away from one half."
+url: "https://github.com/yangyangguang1991-tech/cryptography-01/tree/main/entries/F07"

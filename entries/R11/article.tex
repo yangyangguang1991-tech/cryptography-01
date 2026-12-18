@@ -1,0 +1,75 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={A pairwise criterion for multiletter sources with quantum side information},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{R11-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-R11}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{A pairwise criterion for multiletter\\ sources with quantum side information}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+Let $P$ be a finite joint law with $P_{ii}>0$ for every $i$. Suppose Eve receives pure correct states with Gram matrix $G$ and distinct orthogonal error flags also orthogonal to the correct states. Assume the probability matrix can be symmetrized by positive diagonal scaling and phases of the correct vectors can be chosen so that $G_{ij}=\prod_{S:\,|S\cap\{i,j\}|=1}c_S$ for distinct $i,j$, with one factor $c_S\in(0,1]$ per cut. An empty product is one. Positive rate is equivalent to a pair with $|G_{ij}|^2>\sqrt{P_{ij}P_{ji}/(P_{ii}P_{jj})}$.
+\end{abstract}
+
+\section{Argument}
+Use the violating two-letter restriction and complementary accepted blocks. The squared overlap gives the correct-state indistinguishability exponent while the normalized crossed masses give the error exponent. For a block of length $m$ and crossed ratio $r$, the conditional error odds are $r^m$ and the probability is $r^m/(1+r^m)$. Each cut separates zero or two pairs of a fixed triple. The converse assumes strictly positive cut factors. Represent each positive cut factor by independently separating its two classes with a suitable probability. Intersections of the resulting partitions produce nonnegative support weights with first, pair and triple moments. Symmetrization supplies consistent directional ratios. The rank-one components and these moments implement the sufficient zero-rate criterion of Mishra and Senthilkumar.
+
+\section{Scope and limitations}
+The stated structural hypotheses suffice for the converse. We assume positive diagonal masses for the tested letters and do not claim that every structural hypothesis is necessary. The external zero-rate criterion and its application here have distinct scopes. An arbitrary Gram matrix need not have a cut representation.
+
+\section{Relation to prior work}
+Sun, Bhatti and Elkouss analyze six-state bound secrecy. Mishra and Senthilkumar analyze the BB84 problem. The criterion stated here imposes diagonal symmetrizability and a product representation of the Gram overlaps~\cite{prior1,prior2,prior3}.
+
+\paragraph{Supporting manuscript.} See~\cite{cry1} for details and the scope of the argument.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Pair thresholds and critical moment certificates}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/R11/papers/flagged-states/main.pdf}{CRY-01-R11}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Shin Sun, Daniel Bhatti, David Elkouss. \emph{Existence of bound secrecy in six-state quantum key distribution}. \href{https://arxiv.org/abs/2611.37185v2}{arXiv:2611.37185v2 (2026)}.
+\bibitem{prior2} Ansh Mishra, Aryan Senthilkumar. \emph{Resolution of the BB84 bound-secrecy problem and exact limits of classical key distillation}. \href{https://arxiv.org/abs/2612.06566v1}{arXiv:2612.06566v1 (2026)}.
+\bibitem{prior3} Igor Devetak, Andreas Winter. \emph{Distillation of secret key and entanglement from quantum states}. \href{https://arxiv.org/abs/quant-ph/0306078}{arXiv:quant-ph/0306078}.
+\end{thebibliography}
+\end{document}

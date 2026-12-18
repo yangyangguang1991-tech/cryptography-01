@@ -1,0 +1,41 @@
+{
+  "identifier": "CRY-01-R12",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C224",
+      "argv": [
+        "verify-cycles.py"
+      ],
+      "suite": "cycles",
+      "extended": false,
+      "output": "repro/receipts/cycles/verify-cycles.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:55:32Z",
+      "end": "2026-12-18T20:55:44Z",
+      "code": 0,
+      "seconds": 11.609,
+      "program_sha256": "1ce12dadfc9984cebaab9570cf61e45907cca04785875754ec8cad0a17ca1c78",
+      "generated": [
+        "cycle-checks.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "0f1c21901750bc30154cba727811ad967cc0c892c5b222b77d8708322101344f",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/cycles/verify-cycles.py.txt",
+      "replay_sha256": "d2f7c5c707e7b7a4745cd83ffd1bf85abbce632abeee9f6ab7c47d95ba6295a7",
+      "published_log_sha256": "d2f7c5c707e7b7a4745cd83ffd1bf85abbce632abeee9f6ab7c47d95ba6295a7"
+    }
+  ],
+  "supplementary": []
+}

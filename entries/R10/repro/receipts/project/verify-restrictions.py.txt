@@ -1,0 +1,1 @@
+{"proper_rectangles": 896, "complex_sector_projections": 156, "PT_spectra": [{"t": 0.5, "negative_PT_eigenvalues": 4}, {"t": 1, "negative_PT_eigenvalues": 0}, {"t": 1.5, "negative_PT_eigenvalues": 0}, {"t": 3, "negative_PT_eigenvalues": 0}], "coherence_sum": 4, "squared_separable_bound": 8, "range": "all real t >= 1"}

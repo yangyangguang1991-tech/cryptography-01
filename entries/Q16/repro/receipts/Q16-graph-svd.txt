@@ -1,0 +1,83 @@
+{
+  "all_passed": true,
+  "observables": 24,
+  "edge_orbits": 11,
+  "correlation_bound": "81/25",
+  "positive_pivots": 24,
+  "dual_weight_numerators": [
+    13808,
+    10794,
+    16192,
+    8832,
+    23552,
+    27617,
+    13808,
+    13808,
+    16192,
+    24288,
+    8096
+  ],
+  "dual_weight_denominator": 10000,
+  "orbit_representatives": [
+    [
+      0,
+      6
+    ],
+    [
+      0,
+      12
+    ],
+    [
+      0,
+      18
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      3,
+      12
+    ],
+    [
+      3,
+      16
+    ],
+    [
+      3,
+      19
+    ],
+    [
+      12,
+      16
+    ],
+    [
+      15,
+      16
+    ],
+    [
+      15,
+      18
+    ]
+  ],
+  "orbit_sizes": [
+    18,
+    9,
+    18,
+    9,
+    9,
+    9,
+    18,
+    36,
+    18,
+    9,
+    9
+  ],
+  "all_K_traceless_qubit_MoE_bound": "1/2+sqrt(7)/(5sqrt(K))",
+  "scope": "Requires the two exact SVD rotations; neither the sharp bound 3 nor unrestricted receiver dimensions are established",
+  "checker_sha256": "ef7161235ef547404536d2da7838948dc4a229d1973fc8ccb54315fd98e7f20f"
+}

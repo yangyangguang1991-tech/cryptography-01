@@ -1,0 +1,17 @@
+{
+  "output": "checks/qubit/qubit-refinement-results.json",
+  "allChecksPassed": true,
+  "numericalChecks": {
+    "maxUnitNormSquaredResidual": 3.3306690738754696e-16,
+    "meanBlochNorm": 1.3877787807814457e-17,
+    "maxWalshFormulaResidual": 1.1102230246251565e-16,
+    "maxNonzeroWalshNormSquaredResidual": 8.326672684688674e-17,
+    "securityDistance": 0.1889822365046136,
+    "exactSecurityDistanceNumeric": 0.1889822365046136,
+    "attainingPovmSuccess": 0.25,
+    "guessingProbabilityUpperBound": 0.25,
+    "dimensionOneExactMaximum": 0.14285714285714285,
+    "securityDistanceResidual": 0,
+    "povmSuccessResidual": 0
+  }
+}

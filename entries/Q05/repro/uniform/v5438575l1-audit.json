@@ -1,0 +1,19 @@
+{
+  "verified": true,
+  "physical_limsup_at_most": "271928679/500000000",
+  "exact_negative_margin": "1318818640293553/250000000000000000000000",
+  "same_factors_without_eigen_equations_excess": "4466591300649203851795941/500000000000000000000000",
+  "ordered_word_shapes": 597,
+  "nonzero_eigen_multipliers": 298,
+  "gram_dimensions": [
+    48,
+    123,
+    226,
+    252,
+    120
+  ],
+  "finite_K_sufficient_from": 3896011341514,
+  "finite_error_numerator": "321133273748931274518782533/15625000000000000000000",
+  "data_sha256": "65ff56d1daca397a3ca06372169e7ac5f08959ff4c100ece3182b7e8dba379f1",
+  "certificate_sha256": "704b99548c31af137f3f43ff1d0e6c7c7512942b67514c79bcc074c9a94bfc00"
+}

@@ -1,0 +1,63 @@
+{
+  "id": "L01",
+  "title": "Binary local simultaneous state discrimination for any number of players",
+  "topic": "Local state discrimination and simultaneous guesses",
+  "category": "Candidate answer",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "binary-guesses"
+  ],
+  "check_suites": [
+    "cuts"
+  ],
+  "commands": [
+    {
+      "suite": "cuts",
+      "argv": [
+        "verify-binary.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/cuts/verify-binary.py.txt"
+    },
+    {
+      "suite": "cuts",
+      "argv": [
+        "verify-full-ns.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/cuts/verify-full-ns.py.txt"
+    },
+    {
+      "suite": "cuts",
+      "argv": [
+        "verify-robust.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/cuts/verify-robust.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Llorenç Escolà-Farràs, Jaròn Has, Maris Ozols, Christian Schaffner, Mehrdad Tahmasbi. Parallel repetition of local simultaneous state discrimination. arXiv:2211.06456v2 (2025)",
+      "url": "https://arxiv.org/abs/2211.06456v2"
+    },
+    {
+      "title": "Christian Majenz, Maris Ozols, Christian Schaffner, Mehrdad Tahmasbi. Local simultaneous state discrimination. Physical Review A 109 (2024), 052217. Preprint, Proposition 3.3",
+      "url": "https://arxiv.org/abs/2111.01209"
+    },
+    {
+      "title": "arXiv 2211.06456v2, page 4",
+      "url": "https://arxiv.org/pdf/2211.06456v2#page=4"
+    }
+  ],
+  "scope": "Candidate answer to the arbitrary-player question in Section 1.2 of the cited work. For each fixed answer the players' threshold intervals are nested. The two unanimous outcomes are disjoint. The argument requires one common binary target and classical questions.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-L01",
+  "collection_id": "CRY-01",
+  "statement": "For any finite number of players with finite classical questions and any joint prior including a hidden bit, the maximum probability that everyone guesses that bit is the same with classical, entangled and nonsignalling resources independent of the source.",
+  "relation_to_prior_work": "Majenz et al., Proposition 3.3, prove equality for two players with binary observations and a binary target. Escolà-Farràs et al., Theorem C.6, prove the corresponding three-player theorem. Their Section 1.2 asks about more players. Here the common target remains binary and each finite observation alphabet is unrestricted."
+}

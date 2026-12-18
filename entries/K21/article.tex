@@ -1,0 +1,82 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={One-copy constants for complex phase tests},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{K21-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-K21}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.055}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{One-copy constants for complex phase tests}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+For one copy of the four-letter XOR source and arbitrary complex local functions $U,V$, the sharp factor comparing $|\mathbb E[\overline U V]|$ to $\mathbb E|\mathbb E[UV\mid Z]|$ is $\max(1,\sqrt2/x)$ for $x>0$.
+\end{abstract}
+
+\section{Mathematical setting}
+In the basic source each side has $q$ light and $q$ heavy letters. A light pair has weight one and a shared Eve label from a Latin square. A matched heavy pair of index $j$ has weight $q$ and the same label $j$. Other heavy pairs are absent. Each ordered light-heavy or heavy-light pair has weight $x$ and its own Eve label. Divide by $2q^2(1+x)$. For four letters the light indices are $0,1$, the heavy letters $2,3$, the Latin square is XOR and $x=8a$. Intrinsic information minimizes $I(X;Y\mid W)$ over channels from Eve's record $Z$ to $W$.
+
+\section{Argument}
+Collect the complex contributions over each shared flag before taking moduli. The two-label cancellation inequality bounds their deficit by the available crossed terms. The local proof gives the saturating phases and the independent check evaluates the required real identities. At $x=\sqrt2$ both branches equal one. The multicopy argument tensorizes on the function classes specified there.
+
+\section{Scope and limitations}
+Erasing a specific pair of bits with probability scores $F,G$ implies the factor-one inequality for $U=a+bF$ and $V=c+dG$ with complex coefficients. At $x=1$ the choice $U=V=(1,0,\mathrm i/\sqrt2,0)$ has ratio $\sqrt2$, by cancellation on the shared labels. Its three noncollinear values preclude such an affine representation. The general sharp factor does not decide binary erasure. The multicopy result requires the stated restrictions on slices.
+
+\ifnum\value{page}=1\relax\newpage\fi
+\section{Relation to prior work}
+The source is due to Renner and Wolf and analyzed by Khesin, Tung and Vedula. We compare one-copy phase bounds with the secrecy criteria of Pauwels, Gisin and Renner and of Mishra and Senthilkumar~\cite{prior1,prior2,prior3,prior4}.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2,cry3}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{The exact one-copy complex phase test for the four-letter source and extensions to nonproduct scores}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K21/papers/phase-test/main.pdf}{CRY-01-K21}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{Complex phases as a test for conditional independence and a bound on classical secret-bit protocols}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K21/papers/complex-phases/main.pdf}{CRY-01-K21}, \emph{Cryptography, Volume I}.
+\bibitem{cry3} Yang-Guang Yang. \emph{The sharp small-leakage constant for the complex phase test}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K21/papers/small-leakage/main.pdf}{CRY-01-K21}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Andrey Boris Khesin, Andrew Tung, Karthik Vedula. \emph{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. \href{https://arxiv.org/abs/2308.09031v2}{arXiv:2308.09031v2 (2023)}. \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{p. 16}.
+\bibitem{prior2} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\bibitem{prior3} Jef Pauwels, Nicolas Gisin, Renato Renner. \emph{Bipartite Bound Information Exists}. \href{https://arxiv.org/abs/2607.25838v2}{arXiv:2607.25838v2 (2026)}.
+\bibitem{prior4} Ansh Mishra, Aryan Senthilkumar. \emph{Resolution of the BB84 bound-secrecy problem and exact limits of classical key distillation}. \href{https://arxiv.org/abs/2612.06566v1}{arXiv:2612.06566v1 (2026)}.
+\end{thebibliography}
+\end{document}

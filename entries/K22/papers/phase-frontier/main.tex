@@ -1,0 +1,287 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={An exact agreement--leakage tradeoff under the complex phase test},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{phase-frontier-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 112}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ii}{\mathrm i}
+\newtheorem{thm}{Theorem}
+\title{An exact agreement--leakage tradeoff under the complex phase test}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We determine the largest correlation of two output signs from finite public communication protocols under a complex phase inequality, at every total variation leakage of the first sign. Binary observations with five possible eavesdropper labels suffice to attain the bound without communication. A three-disk feasibility problem controls every complex input score. We handle its active constraint by a weighted quadratic minimization and a variance identity. This removes the small-leakage restriction of the earlier analysis.
+\end{abstract}
+
+The general results concern finite sources subject to their stated phase conditions. One motivating example is the four-letter source of \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf\#page=15}{Renner and Wolf, Section 5}, as studied in \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{Khesin, Tung and Vedula, Section 7}.
+
+\section{The tradeoff}
+Let $(X,Y,Z)$ be a finite source and let Eve observe $Z$. On $n$ independent copies write $\Phi_n=1$ for the property
+\begin{equation}\label{phase}
+ \left|\E[\overline{U(X^n)}V(Y^n)]\right|
+ \le \E\left|\E[U(X^n)V(Y^n)\mid Z^n]\right|
+ \qquad\text{for all complex functions }U,V.
+\end{equation}
+Consider a finite classical protocol with independent private coins and public randomness independent of the source. All communication is public. Acceptance is determined by the public transcript $T$, including the public randomness, and has positive probability. On acceptance let the outputs be signs $A,B$. In the accepted law let $e=\Pr(A\ne B)$ and
+\[
+ \delta=\tfrac12\E|\E[A\mid Z^n,T]|.
+\]
+Thus $\delta$ is total variation distance from a fair bit independent of Eve and the transcript, keeping their marginal fixed. Let $\mathcal R(d)$ be the supremum of $1-2e$ over all such sources, blocklengths and protocols satisfying \eqref{phase} and $2\delta\le d$.
+
+\begin{thm}\label{trade}
+For every $0<d\le1$,
+\begin{align}
+ \mathcal R(d)
+ &= \min_{\alpha>0}\frac{\sqrt{1+\alpha^2}-1+d(\alpha+\alpha^{-1})}
+                          {1+\sqrt{1+\alpha^2}} \label{formula}\\
+ &=\min_{0<s<1}\left(s^2+\frac{d(1+s^2)^2}{4s}\right)
+   =\frac{s_*^2(3-s_*^2)}{1-3s_*^2},\qquad
+ d=\frac{8s_*^3}{(1+s_*^2)(1-3s_*^2)},\quad 0<s_*<1/\sqrt3 .
+ \nonumber
+\end{align}
+Also $\mathcal R(0)=0$. All values are attained with $2\delta=d$, binary $X,Y$, at most five labels of $Z$, one copy, no discussion and unconditional acceptance.
+\end{thm}
+
+We recall the upper bound of \cite[Theorem 1]{phasepaper}. Fix public randomness and an accepted transcript of positive conditional probability. The probabilities of the transcript and the two local signs given the two words factor as $p_a(X^n)q_b(Y^n)$, since consistency with the fixed messages and outputs constrains separate private coins. For $\alpha>0$ use in \eqref{phase}
+\[
+ U=p_+-p_-+\ii\alpha(p_++p_-),\qquad
+ V=q_+-q_-+\ii\alpha^{-1}(q_++q_-).
+\]
+After dividing by the transcript probability, the real part inside the left modulus is $1+\E[AB\mid T]$. For conditional means $a,b,r$ of $A,B,AB$ given Eve and the transcript, the right side averages
+\[
+ |r-1+\ii(\alpha b+\alpha^{-1}a)|
+ \le \sqrt{1+\alpha^2}(1-r)+(\alpha+\alpha^{-1})|a|,
+\]
+since $|b-a|\le1-r$. Averaging with the conditional transcript probabilities on acceptance yields, with $R=1-2e$,
+\[
+ 1+R\le\sqrt{1+\alpha^2}(1-R)+(\alpha+\alpha^{-1})d,
+ \qquad R\le\tfrac14\alpha^2+\tfrac12(\alpha+\alpha^{-1})d .
+\]
+Rearranging the first inequality gives the upper bound in \eqref{formula}. The change of variables $\alpha=2s/(1-s^2)$ gives the second minimization. Its strictly convex objective has its derivative zero at the stated $s_*$, giving the value in the theorem.
+
+At $d=0$ the bound follows by $\alpha\downarrow0$ and is attained by independent fair bits. At $d=1$ the minimum equals one, since $\alpha+\alpha^{-1}\ge2$ with equality at one. A fair bit known to both parties and to Eve suffices. From now on take $0<d<1$ and let $R$ denote the right side of \eqref{formula}. We have $d<R<1$. The upper inequality follows by $\alpha=1$. The lower one follows by writing the objective at its minimizer $s_*$ as $(1-d)s_*^2$ plus $d$ times the objective for $d=1$.
+
+\section{The source and a scalar inequality}
+Set
+\[
+ p=R-d,\qquad \mu=1-R,\qquad k=1+R .
+\]
+These numbers are positive. Use the following law with $X=A,Y=B$.
+\[
+\begin{array}{c|c|l}
+Z&\text{probability}& \text{conditional law}\\\hline
+0&p&A\text{ fair},\ B=A\\
+1_\pm&\mu/2\text{ each}& A\text{ fair},\ B=\pm1\\
+2_\pm&d/2\text{ each}& A=B=\pm1
+\end{array}
+\]
+The signs have fair marginals, $2\delta=d$ and $\E AB=p+d=R$. The source is the five-label choice of \cite[Section 4]{sharp}. The rest of the proof verifies \eqref{phase} on one copy for every $d$ in the open interval.
+
+By definition of $R$,
+\begin{equation}\label{scalar}
+ k\le \mu\sqrt{1+a^2}+d(a+1/a)\qquad (a>0).
+\end{equation}
+We will need
+\begin{equation}\label{constants}
+ w_0=\frac{R+p}{1-p},\quad T_0=\sqrt{1+1/w_0},\quad
+ M=(R+p)T_0,\quad C_0=\frac{\mu d}{pR}\ \ge\ 2(1+T_0).
+\end{equation}
+Indeed at $a=\sqrt{w_0}$ multiply \eqref{scalar} by $a/\sqrt{1+a^2}$ and square. The square on the left is
+$k^2a^2/(1+a^2)=(1-p)^2a^2+(R+p)^2$. Subtract $\mu^2a^2+d^2(1+a^2)$ from both sides and use $d=R-p$. This gives
+$4Rp\le2\mu d\, a(\sqrt{1+a^2}-a)=2\mu d/(1+T_0)$.
+Note also $M T_0=k$ and $M-p\ge R$.
+
+\section{Three disks}
+If $U$ is constant or a scalar multiple of a real function, \eqref{phase} follows immediately by the triangle inequality. Otherwise, after complex scaling, $U=A+u$ with $u$ nonreal. Put
+\[
+ a=|u|>0,\qquad c=\Re(u)/a,\qquad
+ r_\pm=|u\pm1|,\qquad L=(r_++r_-)/2 .
+\]
+In particular $-1<c<1$. It suffices to find $h(Z)$ with $|h|\le1$ and
+$\E[Uh\mid B]=\E[\overline U\mid B]$, since multiplying by arbitrary $V(B)$ and taking expectations then proves \eqref{phase}. Write $H=p h(0)$. In the two columns indexed by $B=\pm1$, the other labels contribute independently any complex number in a disk of radius $\mu a+d r_\pm$. Thus the requirements are
+\begin{equation}\label{three}
+ |H|\le p,\qquad
+ |\bar u\pm R-H(u\pm1)|\le\mu a+d r_\pm .
+\end{equation}
+
+First ignore the constraint $|H|\le p$. The other disks have centers $(\bar u\pm R)/(u\pm1)$ and radii $\mu a/r_\pm+d$. Comparing the distance of their centers with the sum of radii reduces intersection to
+\[
+ |\bar u-Ru|/a\le \mu L+d|u^2-1|/a .
+\]
+To see this inequality put $b=\sqrt{1-c^2}$. We have
+$|u^2-1|^2=(1+a^2)^2-4a^2 c^2\ge (1+a^2)^2 b^2$
+and $L^2=(1+a^2+|u^2-1|)/2\ge1+a^2b^2$. The latter bound follows by squaring $|u^2-1|\ge 1-a^2+2a^2b^2$ when its right side is positive. Consequently
+\[
+ \mu L+d|u^2-1|/a
+ \ge\mu\|(c,b\sqrt{1+a^2})\|_2+d(a+1/a)b
+ \ge\|(\mu c,kb)\|_2=|\bar u-Ru|/a,
+\]
+by the Euclidean triangle inequality and \eqref{scalar}.
+
+\paragraph{Enforcing the first disk.}
+Let $f_\pm(H)$ be the squared left side minus the squared right side of the last two constraints in \eqref{three}. For $-1\le\ell\le1$ use weights $(1\pm\ell)/2$ and write $\langle\cdot\rangle$ for this two-point average. It suffices that
+$\min_{|H|\le p}\langle f\rangle\le0$ for each $\ell$. Indeed the set of pairs $(f_+(H),f_-(H))$ for $|H|\le p$, enlarged by the nonnegative quadrant, is closed by compactness and convex by convexity of both functions. If it missed the origin, strict separation would give nonnegative weights, normalizable to sum one, with strictly positive minimum.
+
+Put
+\[
+ A_0=1+a^2+2\ell ac,\quad B_0=\bar u^2+R+k\ell\bar u,\quad
+ F=a^2+R+k\ell ac,\quad Q=4R-k^2\ell^2,\quad T=\langle r\rangle .
+\]
+Here $A_0=\langle r^2\rangle>0$. The quadratic is
+\[
+ \langle f\rangle=A_0|H|^2-2\Re(\bar H B_0)
+       +a^2+R^2+2R\ell ac-\mu^2 a^2-d^2 A_0-2\mu ad T .
+\]
+If $|B_0|\le p A_0$, its free minimizer lies inside the disk, and the two-disk intersection already proved makes the minimum nonpositive. In the other case the minimizer is $H=pB_0/|B_0|$. Substitution reduces the desired bound to
+\begin{equation}\label{boundary}
+ p(F-|B_0|)\le\mu a d(T-a-\ell c).
+\end{equation}
+We may now assume $|B_0|\ge p A_0$. The right side of \eqref{boundary} is nonnegative, since $r_\pm\ge a\pm c$. Direct expansion gives
+\begin{equation}\label{B}
+ F^2-|B_0|^2=a^2(1-c^2)Q.
+\end{equation}
+If $Q\le0$ we are done. Otherwise $F\ge a^2+R-k|\ell|a>0$.
+
+\section{A variance identity and the active constraint}
+The variance of $r_\pm$ with the prescribed weights is
+$A_0-T^2=(1-\ell^2)a^2 c^2/L^2$.
+Also $L^4-(1+a^2)L^2+a^2 c^2=0$, so
+$1-a^2/L^2=(1-c^2)/(L^2-c^2)$. In particular
+\begin{equation}\label{variance}
+ T-a-\ell c
+ =\frac{(1-c^2)(1+J)}{T+a+\ell c},
+ \qquad J=\frac{(1-\ell^2)c^2}{L^2-c^2}.
+\end{equation}
+The denominator is positive since $r_\pm>|a\pm c|$. This identity retains the extra factor $1+J$ even if $T$ in the denominator is bounded above by $\sqrt{A_0}$.
+
+Introduce the positive numbers
+\[
+ z=\frac{2(F+|B_0|)}Q,\qquad w=Rz.
+\]
+By \eqref{B} and \eqref{variance}, to prove \eqref{boundary} it suffices to show
+\begin{equation}\label{target}
+ (\sqrt{A_0}+a)^2-1\le C_0 w(1+J).
+\end{equation}
+Indeed the left side equals $2a(\sqrt{A_0}+a+\ell c)$ and $C_0 w=\mu d z/p$.
+
+Write $u_1=k\ell z/2$, $u_2=ac$. We use the following identities for the active constraint.
+\begin{align}
+ (z-1)(w-a^2)&=(u_1+u_2)^2, \label{key}\\
+ D=w-a^2,\qquad H_0&=D-\frac{4u_1u_2}{kz},
+       & A_0&=1+w-H_0, \nonumber\\
+ |B_0|&=w-R+D-\frac{2u_1(u_1+u_2)}{z}. \label{active}
+\end{align}
+For \eqref{key}, use $|B_0|=Qz/2-F$ in \eqref{B} to get the quadratic $Qz^2/4-Fz+a^2(1-c^2)=0$, then rearrange. The chosen $z$ is its larger root. The left side of \eqref{key} minus its right side as a polynomial in $z$ has positive leading coefficient $Q/4$ and is nonpositive at $1$ and $a^2/R$. Thus $z\ge\max(1,a^2/R)$ and $D\ge0$. In particular
+\begin{equation}\label{H}
+ H_0\ge (u_1-u_2)^2/(kz)\ge0
+\end{equation}
+by $kzD\ge (z-1)D$. The remaining identities follow by substitution. Since $|B_0|\ge p A_0$, \eqref{active} implies
+\begin{equation}\label{project}
+ (1-p)(w_0-w)\le D-\frac{2u_1(u_1+u_2)}{z}+p H_0.
+\end{equation}
+
+Set $t=\sqrt{1+1/w}$. The function $(\sqrt x+\sqrt y)^2$ is concave on the positive quadrant by concavity of the geometric mean. Its tangent at $(1+w,w)$ gives
+\begin{equation}\label{tangent}
+ (\sqrt{A_0}+a)^2-1\le 2w(1+t)-(1+t)D-(1+1/t)H_0 .
+\end{equation}
+For $w\ge w_0$, $t\le T_0$ and \eqref{constants} proves \eqref{target}. Suppose then $w<w_0$. Because
+$2w(t-T_0)=2(w_0-w)/(w_0(t+T_0))$, it suffices by \eqref{tangent} and \eqref{constants} that
+\begin{equation}\label{suff}
+ (1-p)(w_0-w)\le
+ \frac{(R+p)(t+T_0)}2
+ \left[(1+t)D+(1+1/t)H_0+C_0 w J\right].
+\end{equation}
+The prefactor on the right is at least $M$. We have $M T_0=k$, $M-p\ge R$ and $M C_0\ge2k$. Moreover
+\[
+ wJ\ge \frac{\mu^2 u_2^2}{k^3 z}.
+\]
+For this last bound use $1-\ell^2\ge1-4R/k^2=\mu^2/k^2$, $wc^2\ge a^2 c^2=u_2^2$, and $L^2-c^2\le 1+a^2\le1+w\le kz$.
+The right side of \eqref{suff} minus the right side of \eqref{project} is therefore at least
+\[
+ (R+M)D+(M-p)H_0+
+    \frac{2u_1(u_1+u_2)+2\mu^2u_2^2/k^2}{z}.
+\]
+If $R\le1/3$ then $\mu/k\ge1/2$ and the numerator in the fraction is at least $2(u_1+u_2/2)^2$. If $R\ge1/3$, then $M-p\ge R\ge k/4$. By \eqref{H} the second term and the first part of the fraction together are at least
+\[
+ \frac{(u_1-u_2)^2/4+2u_1(u_1+u_2)}{z}
+   =\frac{(3u_1+u_2)^2}{4z}.
+\]
+This proves \eqref{suff}, then \eqref{target} and \eqref{boundary}. All weights in the separation argument have now been covered. The three disks have a common point, establishing \eqref{phase} for every pair of scores and proving Theorem~\ref{trade}.
+
+\section{A necessary condition on accepted output posteriors}
+Suppose an admissible protocol attains $\mathcal R(d)$ with $0<d<1$. For almost every accepted transcript, including public randomness, the output signs have fair marginals. Moreover, one can refine the conditional laws of the two signs given Eve into mixtures of the five laws in Section 2, preserving the leakage. At each such transcript the total weights of these five components must be exactly the five probabilities in that section.
+
+To prove this, condition first on the transcript. The resulting source consisting of the two output signs and Eve's word satisfies the one-copy version of \eqref{phase}. Indeed for any complex functions $f,g$ of one output sign, use $U=\sum_a f(a)p_a$, $V=\sum_b g(b)q_b$ in the rectangle argument of Section 1 and divide by the transcript probability. Let $R_t$ denote the conditional correlation and $d_t$ twice the conditional leakage. At the optimizing $\alpha=2s_* /(1-s_*^2)$ for $d$ the averaged protocol inequality is an equality. Hence $2\delta=d$ and
+\[
+ 1+R_t=\sqrt{1+\alpha^2}(1-R_t)+d_t(\alpha+\alpha^{-1})
+\]
+almost surely on acceptance. Since this bound holds with inequality for every positive parameter at each fixed transcript, this same interior $\alpha$ minimizes the conditional bound. The stationary equation in \eqref{formula} determines $d_t$ uniquely from $s_*$, so $d_t=d$ and $R_t=R$. Also $0<\alpha<1$, since at $d=1$ the unique minimizer is one and the formula for $d$ in terms of $s_*$ is strictly increasing.
+
+At a fixed such transcript denote the conditional means given Eve by $a,b,r$ as in Section 1. Equality in the integrand bound requires that if $a\ne0$, then $r=1$. Otherwise the two terms $r-1+\ii\alpha(b-a)$ and $\ii(\alpha+\alpha^{-1})a$ cannot point in the same direction. If $a=0$, equality requires $|b|=1-r$. When $r=1$, split the law into a fair equal pair of weight $1-|a|$ and a deterministic equal pair of weight $|a|$ with the appropriate sign. In the other case, split it into a fair equal pair of weight $r$ and a fair first sign with fixed second sign of weight $1-r$, choosing the latter sign from $b$. These decompositions follow directly because the three moments determine the two-bit law. They preserve the average absolute first mean. Thus the total weights of the fair equal, fixed-second and deterministic equal types are respectively $p,\mu,d$.
+
+Refining each posterior into these components preserves the phase inequality, because averaging absolute values after refinement can only increase the right side. Write $D$ for the positive minus negative weight of the deterministic equal components and $M_1$ for that difference among the fixed-second components. Then $\E A=D$ and $\E B=D+M_1$ at this transcript. Set $\beta=1/\alpha$ and use scores $U=A+u,\ V=B+v$ with
+\[
+ u=\ii\alpha e^{\ii\theta},\qquad v=\ii\beta e^{-\ii\theta}.
+\]
+At zero the real part of $\E[\overline U V]$ is $1+R$. The refined right side there equals $\mu\sqrt{1+\alpha^2}+d(\alpha+\beta)=1+R$. Thus the imaginary part vanishes, giving $\beta D=\alpha(D+M_1)$. The derivative of the left modulus at zero is consequently $\beta D-\alpha(D+M_1)=0$. Since $uv=-1$ throughout, the fair equal component contributes zero to the right side, the deterministic equal components contribute $d|u+v|$ with derivative zero, and the fixed-second components average the moduli
+$\sqrt{1+\alpha^2\pm2\alpha\sin\theta}$ with their respective weights. Hence the derivative of the right side is $M_1\alpha/\sqrt{1+\alpha^2}$. Equality at zero forces the derivatives to agree. This gives $M_1=0$ and then $D=0$, proving the required balance.
+
+The refinement is a decomposition of output posteriors. It need not be executable by Eve using only her original observation. These necessary conditions do not classify the original sources or protocols, or assert sufficiency for arbitrary coarsenings.
+
+\paragraph{Interpretation.}
+At every interior leakage the example has $R>d$, so Eve cannot process her observation into $W$ that makes the signs conditionally independent. Otherwise
+$R=\E[\E[A\mid W]\E[B\mid W]]\le\E|\E[A\mid Z]|=d$.
+The four slices with fixed $B$ span the full two-by-two matrix space, since the two diagonal cells and their two column sums span that space. Thus the single-copy equivalence for sources with slices in the span of two product matrices in \cite{phasepaper} does not apply. This is a finite-blocklength tradeoff under \eqref{phase}. The example does not establish that its phase inequality holds on all powers or assign any asymptotic secret-key rate.
+
+\paragraph{Checks.}
+Run \texttt{python -B check.py} for exact arithmetic checks of the quadratic identities and the matching scores at rational choices of $s_*$. The proof covers all real parameters, independently of the checks.
+
+\begin{thebibliography}{9}
+\bibitem{phasepaper} Yang-Guang Yang. \emph{Complex phases as a test for conditional independence and a bound on classical secret-bit protocols}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K21/papers/complex-phases/main.pdf}{CRY-01-K21}.
+\bibitem{sharp} Yang-Guang Yang. \emph{The sharp small-leakage constant for the complex phase test}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K21/papers/small-leakage/main.pdf}{CRY-01-K21}.
+\end{thebibliography}
+\end{document}

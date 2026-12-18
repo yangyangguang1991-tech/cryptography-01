@@ -1,0 +1,63 @@
+{
+  "id": "A03",
+  "title": "Four-party thresholds under weak privacy and binary classification",
+  "topic": "Boolean functions, secret sharing and prediction",
+  "category": "Independent certificate",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "ternary-obstruction"
+  ],
+  "check_suites": [
+    "sharing"
+  ],
+  "commands": [
+    {
+      "suite": "sharing",
+      "argv": [
+        "verify-wp-ternary.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/sharing/verify-wp-ternary.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Andrej Bogdanov, Yanbo Chen. New Imperfect High Threshold and Slice Secret Sharing Schemes. TCC 2026, LNCS 17191, 38–59",
+      "url": "https://doi.org/10.1007/978-3-032-43588-0_2"
+    },
+    {
+      "title": "Amos Beimel, Matthew Franklin. Weakly-Private Secret Sharing Schemes. TCC 2007, 253–272",
+      "url": "https://doi.org/10.1007/978-3-540-70936-7_14"
+    },
+    {
+      "title": "Amos Beimel, Yuval Ishai, Eyal Kushilevitz, Hanjun Li. Cryptography with Weak Privacy. IACR ePrint 2025/1978, p. 7",
+      "url": "https://eprint.iacr.org/2025/1978"
+    },
+    {
+      "title": "Adi Shamir. How to Share a Secret. Communications of the ACM 22 (1979), 612–613",
+      "url": "https://doi.org/10.1145/359168.359176"
+    },
+    {
+      "title": "Springer chapter 978-3-032-43588-0_2",
+      "url": "https://link.springer.com/chapter/10.1007/978-3-032-43588-0_2"
+    },
+    {
+      "title": "Bogdanov and Chen, IACR ePrint 2026/2008 (full preprint)",
+      "url": "https://eprint.iacr.org/2026/2008"
+    }
+  ],
+  "scope": "Bogdanov and Chen, Theorem 1, give the four-symbol upper bound. Here the exclusion uses ordered supports without anonymity. Equal supports do not require equal probabilities. We claim no priority.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-A03",
+  "collection_id": "CRY-01",
+  "statement": "In zero-error sharing of a bit with equality of unauthorized supports, the minimum possible largest share alphabet for threshold three out of four is four. Every threshold $3\\le t<n$ requires at least one alphabet of size four or larger. Binary alphabets suffice exactly at $t=1,n$.",
+  "relation_to_prior_work": "We use weak privacy in the sense of Beimel and Franklin. Beimel et al. discuss large thresholds. In the ePrint version of Bogdanov and Chen, Theorem 1 supplies the ordinary four-symbol upper bound, whereas Proposition 7 assumes anonymity and at least five parties. Section 6 reports plain six-party searches. Our ordered four-party exclusion is certified separately. The polynomial construction uses Shamir interpolation. We claim no priority for these bounds.",
+  "additional_checks": [
+    "S018"
+  ],
+  "additional_check": "S018"
+}

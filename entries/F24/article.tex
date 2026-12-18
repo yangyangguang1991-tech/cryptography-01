@@ -1,0 +1,75 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={An affine criterion for preserving table-game values under all priors},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{F24-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-F24}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{An affine criterion for preserving\\ table-game values under all priors}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+In normalized column encodings over a binary extension field the affine-hull criterion preserves table-game values for every prior. For $1\le L\le N$ and field size $q\ge N$, taking all sets of at most $L$ labels among $N$, the least column dimension satisfying the common-intersection criterion for every subfamily is $\min(N,2L)$ except for $N=2L$ with even $L$, when it is one less.
+\end{abstract}
+
+\section{Argument}
+Use a common linear functional taking value one on each column. The proof tests every subfamily with empty intersection and bounds classical and commuting responses by the same value. Vandermonde columns over a field with at least $N$ elements give the ordinary upper bound. In the exceptional case the sole all-ones relation sums to zero on either size-$L$ part in characteristic two. It cannot give two normalized representations. The lower bound analyzes supports of relations subject to that normalization.
+
+\section{Scope and limitations}
+The dimension lower bound concerns this column model only. Checking pairwise intersections misses the condition on arbitrary subfamilies. For fixed $q$ and $L=1$ the exact dimension is $1+\lceil\log_q N\rceil$. Over the four-element field five labels therefore need three coordinates.
+
+\section{Relation to prior work}
+Brakensiek, Gopi and Makam provide the higher-order coding context. Ramanathan, Augusiak and Murta give the generalized XOR-game framework. The criterion concerns the specified affine encodings~\cite{prior1,prior2}.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Compressing a hidden subset test without changing its value}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F24/papers/affine-games/main.pdf}{CRY-01-F24}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{Two exchanges for private verification of distribution farness}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F24/papers/staged-test/main.pdf}{CRY-01-F24}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Joshua Brakensiek, Sivakanth Gopi, Visu Makam. \emph{Generic Reed-Solomon Codes Achieve List-decoding Capacity}. \href{https://arxiv.org/abs/2206.05256v4}{arXiv:2206.05256v4 (2024)}.
+\bibitem{prior2} Ravishankar Ramanathan, Remigiusz Augusiak, Gláucia Murta. \emph{Generalized XOR games with $d$ outcomes and the task of non-local computation}. \href{https://arxiv.org/abs/1502.02974v2}{arXiv:1502.02974v2 (2016)}.
+\end{thebibliography}
+\end{document}

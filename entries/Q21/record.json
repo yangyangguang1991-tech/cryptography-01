@@ -1,0 +1,47 @@
+{
+  "id": "Q21",
+  "title": "Odd-polynomial duality with one receiver fixed",
+  "topic": "Quantum guessing, encryption and moment bounds",
+  "category": "Limitation",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "odd-dual"
+  ],
+  "check_suites": [
+    "example"
+  ],
+  "commands": [
+    {
+      "suite": "example",
+      "argv": [
+        "q21.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/example/q21.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. Towards Unconditional Uncloneable Encryption. Quantum 10, 2157 (2026)",
+      "url": "https://doi.org/10.22331/q-2026-07-08-2157"
+    },
+    {
+      "title": "Botteron et al., Quantum 10, 2157, page 12",
+      "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    }
+  ],
+  "scope": "The order of fixing, optimizing and compressing is part of the statement. The recovery on a nondegenerate locus does not imply continuity at every degenerate representation.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "Illustration of a proof step",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-Q21",
+  "collection_id": "CRY-01",
+  "statement": "Fix the referee observables and Bob's reflections in a monogamy-of-entanglement game. With no prescribed referee marginal, the odd-polynomial dual equals twice the optimal joint success probability over shared states and Charlie's finite-dimensional binary measurements. Compressing each generator before forming products can change the optimum.",
+  "relation_to_prior_work": "We use the operator problem of Botteron et al. We optimize the shared state and Charlie's measurements for fixed referee and Bob observables. The referee marginal is free.",
+  "additional_checks": [
+    "S012"
+  ],
+  "additional_check": "S012"
+}

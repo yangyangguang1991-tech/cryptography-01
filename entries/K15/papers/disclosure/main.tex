@@ -1,0 +1,259 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Sharp disclosure bounds under conditional independence of the two class words},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{disclosure-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 040}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\title{Sharp disclosure bounds under conditional independence of the two class words}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+For the four-letter source of Khesin, Tung and Vedula we characterise the class posteriors attainable by any joint stochastic processing that makes the two full class words conditionally independent. We determine the exact probability of certifying prescribed private orientations and all absolute moments of the posterior mean of a product of light signs. Asymmetric product processing is optimal even against arbitrarily correlated processing. There is a strict exponential loss in the second moment compared with the full observation. These bounds explain a limitation of a proof strategy for Conjecture 7.1.
+\end{abstract}
+
+\section*{Relation to prior work}
+Renner and Wolf proposed the four-letter distribution. Khesin, Tung and Vedula developed the binarization questions for this source in Section 7. The hypotheses on the local rules and on the processing of the side information are specified here for each result~\cite{prior1,prior2}.
+
+\section{Source and posteriors}
+Use the source of \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{Khesin, Tung and Vedula, Conjecture 7.1} with $x=8a\ge1$, independent across $n\ge1$ coordinates. Single-copy masses and Eve's labels are
+\[
+\begin{array}{c|cccc}
+ X\backslash Y&0&1&2&3\\\hline
+ 0&1(0)&1(1)&x[02]&x[03]\\
+ 1&1(1)&1(0)&x[12]&x[13]\\
+ 2&x[20]&x[21]&2(0)&0\\
+ 3&x[30]&x[31]&0&2(1)
+\end{array}
+\]
+with normaliser $8(1+x)$. Letters $0,1$ are light and $2,3$ heavy. Let
+\[
+ A_i=\ind_{\{X_i\text{ light}\}},\qquad B_i=\ind_{\{Y_i\text{ heavy}\}} .
+\]
+Thus Bob's class is flipped. The two private orientations are $(A_i,B_i)=(1,1)$ and $(0,0)$. The joint matrix of the two words $A,B$ is
+\[
+ M=K^{\otimes n},\qquad
+ K=\frac1{2(x+1)}\begin{pmatrix}x&1\\1&x\end{pmatrix}.
+\]
+An admissible record $R$ is any stochastic processing of Eve's entire label word $Z$ for which $A$ and $B$ are conditionally independent given $R$. We use conditional probabilities almost surely. There is no coordinatewise restriction on the processing.
+
+\begin{lemma}\label{char}
+For any admissible record, the conditional joint matrix of $A,B$ is $p_Rp_R^{\mathsf T}$, where
+\[
+ p_R=\bigotimes_{i=1}^n(1-\theta_i,\theta_i)^{\mathsf T},\qquad
+ \theta_i=\Pr(A_i=1\mid R)=\Pr(B_i=1\mid R).
+\]
+Conversely, any probability law on $[0,1]^n$ with $\E[p_Rp_R^{\mathsf T}]=M$ in this formula can be realised by admissible processing.
+\end{lemma}
+\begin{proof}
+Conditionally on a parenthesised label at one site the two off-diagonal class pairs are equally likely. A bracketed label fixes a diagonal pair. Thus, conditional on $Z$, the joint matrix is invariant under swapping $A_i$ with $B_i$ separately for each $i$. Mixtures given $R$ preserve these invariances. Swapping all sites shows that the two conditional word marginals are equal. Conditional independence gives the outer product. Under this product, swapping a single site makes the new $A_i$ independent of $A_{-i}$, so invariance gives that same independence in the original law. This holds for each $i$, which proves the product formula even if some coordinates are deterministic.
+
+For the converse consider the auxiliary joint law given by sampling the proposed parameter vector and then two independent words of the indicated product law. Let $U_i$ distinguish the diagonal pairs $00,11$ and merge the off-diagonal pairs. Eve knows $U$ from $Z$. In this auxiliary law, given $U$ and the parameters, all off-diagonal orientations are independent fair bits. The source given $U$ has precisely that same conditional law, and $U$ has the same marginal in both models since the matrices average to $M$. Eve can sample the parameters from their auxiliary law given $U$. The resulting law is the one prescribed.
+\end{proof}
+
+All mixed moments of the $\theta_i$ with degree at most two in each variable are consequently fixed. Indeed the three entries $(1-t)^2,t(1-t),t^2$ span the quadratic polynomials. Taking their products across sites and averaging uses only the entries of $M$. In particular, for arbitrary quadratic polynomials $Q_i$,
+\begin{equation}\label{mom}
+ \E\prod_i Q_i(\theta_i)=\prod_i \E Q_i(\theta_i),\qquad
+ \E\theta_i=\tfrac12,\qquad \E\theta_i^2=\frac{x}{2(x+1)} .
+\end{equation}
+The parameters themselves need not be independent.
+
+\section{Certifying arbitrary class events}
+Let $\Omega=\{0,1\}^n$. For a nonempty $E\subseteq\Omega$ consider any event $F$ known from $R$ such that $A\in E$ almost surely on $F$. Conditional symmetry implies $B\in E$ there as well.
+
+\begin{theorem}\label{events}
+For $x>1$,
+\[
+ \Pr(F)\le \ind_E^{\mathsf T}
+       \left((M^{-1})_{E,E}\right)^{-1}\ind_E ,
+\]
+where $\ind_E$ is the all-ones vector indexed by $E$. If $E$ fixes any prescribed values on a set $S$ of $k$ coordinates and leaves all others free, the sharp upper bound is
+\[
+                 \gamma^k,\qquad
+ \gamma=\frac{x-1}{2x}=\frac{x-1/x}{2(x+1)} .
+\]
+The latter result also holds at $x=1$, with the value one for $k=0$.
+\end{theorem}
+\begin{proof}
+The matrix $D=\E[\ind_F p_Rp_R^{\mathsf T}]$ is supported on $E\times E$ and $0\preceq D\preceq M$. For $x>1$ the matrix $M$ is positive definite. Taking the Schur complement on $E^c$ in $M-D$ gives $D_{E,E}\preceq((M^{-1})_{E,E})^{-1}$, with the same conclusion immediate if $E=\Omega$. Summing the entries yields the bound. For a face fixing $k$ bits, after permuting sites,
+\[
+ (M^{-1})_{E,E}
+   =\gamma^{-k}(K^{-1})^{\otimes(n-k)}
+\]
+since both diagonal entries of $K^{-1}$ equal $2x/(x-1)$. The free-site matrix $K^{\otimes(n-k)}$ has total mass one. At $x=1$, \eqref{mom} forces $\theta_i=1/2$ almost surely, giving the claim directly.
+
+For sharpness first target $A_i=B_i=1$. Only on the corresponding private orientation does Eve issue a flag, with probability $1-1/x^2$ there. The flag has probability $\gamma$ and fixes both bits to one. On its complement the unnormalised joint matrix is
+\[
+ K-\gamma e_1e_1^{\mathsf T}
+ =\frac{1}{2(x+1)}
+ \begin{pmatrix}x&1\\1&1/x\end{pmatrix}
+ =(1-\gamma)\begin{pmatrix}1-c\\ c\end{pmatrix}
+              \begin{pmatrix}1-c& c\end{pmatrix},\qquad c=\frac1{x+1},
+\]
+where $e_1=(0,1)^{\mathsf T}$. This is admissible. For target zero exchange the two diagonal orientations. Use the corresponding flag independently on each specified site and, for instance, target one on free sites as well. Given all flags the two class words are independent. The event that all specified sites flag has probability $\gamma^k$.
+\end{proof}
+For general $E$ the Schur complement gives an upper bound. We make no sharpness claim for arbitrary unions of faces.
+
+\section{Exact posterior moments of private signs}
+Let $\ell(0)=1$, $\ell(1)=-1$ and $\ell(2)=\ell(3)=0$. On each $i\in S$ independently specify which party's letter $W_i\in\{X_i,Y_i\}$ is to be used, with that choice fixed in advance. Write
+\[
+       L_S=\prod_{i\in S}\ell(W_i).
+\]
+This includes a product of Alice's light signs alone. Put $u_i=\theta_i$ when $W_i=X_i$ and $u_i=1-\theta_i$ when $W_i=Y_i$.
+
+\begin{theorem}\label{moments}
+For all $x\ge1$, $k=|S|$ and real $d\ge1$,
+\[
+ \sup_{R\ {\rm admissible}}\E\big|\E[L_S\mid R]\big|^d
+       =\left[\gamma+(1-\gamma)c^{2d}\right]^k ,
+ \qquad c=\frac1{x+1}.
+\]
+The same record achieves equality for every $d$ for the given choices of parties. For the full observation,
+\[
+       \E\big|\E[L_S\mid Z]\big|^d=\left(\frac{x}{2(x+1)}\right)^k .
+\]
+For $d>1$ and $k>0$ the ratio of these quantities is strictly below one and decays exponentially in $k$ at fixed $x,d$.
+\end{theorem}
+\begin{proof}
+Given a parenthesised label the conditional mean of either light sign is zero. At a bracketed label the sign is known and has magnitude one if and only if the specified party is light. By independence given $Z$, the magnitude of $\E[L_S\mid Z]$ is the indicator of all specified private orientations. This proves the full-observation formula. Taking conditional expectations given $R$ and using Lemma~\ref{char} gives
+\[
+ \big|\E[L_S\mid R]\big|\le
+ \Pr(\text{all specified private orientations}\mid R)=\prod_{i\in S}u_i^2 .
+\]
+Let $Q$ be the quadratic polynomial matching $t^{2d}$ at $c$ and $1$ and its derivative at $c$. It majorises $t^{2d}$ on $[0,1]$. For $d=1$ this is equality. For $d>1$ the third derivative is positive on $(0,1)$, so the Hermite interpolation error has the sign of $(t-c)^2(t-1)$ there by Rolle's theorem. Continuity covers zero. For instance at $d=2$ one has explicitly
+\[
+        Q(t)=t^4+(1-t)(t-c)^2(t+1+2c).
+\]
+Since $Q$ is nonnegative, \eqref{mom} bounds the desired moment by
+\[
+ \E\prod_{i\in S}Q(u_i)=\prod_{i\in S}\E Q(u_i)
+   =[\gamma+(1-\gamma)c^{2d}]^k .
+\]
+In the last equality one may evaluate the quadratic expectations using the flag construction in Theorem~\ref{events}, targeting the specified private orientations so that $u_i$ takes values $1,c$ with probabilities $\gamma,1-\gamma$.
+
+Use those same flags and report one additional sign on each specified site. Report the actual light sign on its targeted private orientation, whether or not the flag was issued. Otherwise report an independent fair sign. Given the classes and flags these reports are independent fair signs because the private light letters are uniform and the flags ignore them. The class posteriors are therefore unchanged. Given the entire record, the conditional mean of $L_S$ is the product of the reported signs times $\prod_{i\in S}u_i^2$. This follows by averaging its conditional mean given $Z$ and the private coins. Both inequalities are equalities. Finally the full-observation base equals $\gamma+(1-\gamma)c^2$, which is strictly larger for $d>1$.
+\end{proof}
+
+\paragraph{Scope.}
+The class independence requirement holds for the symmetric and asymmetric masks used to bound dual witnesses. The source conjecture allows Eve to choose her processing for each particular pair of output rules and requires only independence of those two output bits. The sharp obstruction above applies to the stronger class requirement. It does not rule out more specialised channels for the conjecture.
+
+\paragraph{Verification.}
+The JavaScript embedded below builds the flagged law from raw cells with independent dummy signs. It checks $350$ posterior records for $n=1,2,3$, solves $12$ inverse-matrix systems by elimination, checks $75$ moment identities and samples the majorants at $18825$ points. The maximum identity discrepancy was below $4\cdot10^{-15}$. To replay, extract the lines starting with \texttt{\% KM }, strip those five characters and run with Node.js. These finite checks supplement the proofs.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Andrey Boris Khesin, Andrew Tung, Karthik Vedula. \emph{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. \href{https://arxiv.org/abs/2308.09031v2}{arXiv:2308.09031v2 (2023)}. \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{p. 16}.
+\bibitem{prior2} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\end{thebibliography}
+\end{document}
+% KM "use strict";
+% KM const checks={matrices:0,labels:0,moments:0,powers:0};
+% KM let worst=0;
+% KM function eq(a,b){worst=Math.max(worst,Math.abs(a-b));if(Math.abs(a-b)>1e-9)throw Error([a,b])}
+% KM const pow=(t,n)=>t**n;
+% KM const plus=(a,b)=>a+b,total=a=>a.reduce(plus,0);
+% KM const pop=a=>a?pop(a>>1)+(a&1):0;
+% KM const seq=n=>Array.from({length:n},(_,i)=>i);
+% KM function check(x,n){
+% KM  const c=1/(x+1),p=(x-1)/(2*x),a=x/(2*(x+1)),b=c/2,N=2**n;
+% KM  const M=(i,j)=>pow(a,n-pop(i^j))*pow(b,pop(i^j));
+% KM  // Solve M y = e_0 directly, with elimination independent of the tensor inverse.
+% KM  if(x>1){
+% KM    let A=seq(N).map(i=>[...seq(N).map(j=>M(i,j)),+(i===0)]);
+% KM    for(let k=0;k<N;k++){
+% KM      let d=A[k][k];for(let j=0;j<=N;j++)A[k][j]/=d;
+% KM      for(let i=0;i<N;i++)if(i!==k){
+% KM        let r=A[i][k];for(let j=0;j<=N;j++)A[i][j]-=r*A[k][j];
+% KM      }
+% KM    }
+% KM    eq(1/A[0][N],p**n);checks.matrices++;
+% KM  }
+% KM  // Generate physical cells including dummy coins directly from the source.
+% KM  let atoms=[{x:0,y:0,w:1,z:0,s:1}];
+% KM  for(let k=0;k<n;k++){
+% KM    let next=[];
+% KM    for(let u of atoms)for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+% KM      let ii=+(i<2),jj=+(j>=2);
+% KM      let m=(i<2&&j<2)?1:i===j?2:(i<2)!==(j<2)?x:0;
+% KM      if(!m)continue;
+% KM      function add(t,v){
+% KM        if(!v)return;
+% KM        next.push({x:u.x*2+ii,y:u.y*2+jj,w:u.w*v/(8+8*x),z:u.z*4+t,s:u.s*(i===0?1:i===1?-1:0)})
+% KM      }
+% KM      if(ii&&jj){add(2+i,m*(1-1/(x*x)));add(i,m/(x*x))}
+% KM      else{add(0,m/2);add(1,m/2)}
+% KM    }
+% KM    atoms=next;
+% KM  }
+% KM  let rows=new Map();
+% KM  for(let e of atoms){
+% KM    let r=rows.get(e.z)||{w:0,s:0,Y:seq(N*N).map(()=>0)};
+% KM    r.w+=e.w;r.s+=e.w*e.s;r.Y[e.x*N+e.y]+=e.w;rows.set(e.z,r);
+% KM  }
+% KM  let prob=0,ener=0;
+% KM  for(let [z,r] of rows){
+% KM    let P=seq(N).map(i=>total(r.Y.slice(i*N,(i+1)*N))/r.w);
+% KM    for(let i=0;i<N;i++)for(let j=0;j<N;j++)eq(P[i]*P[j],r.Y[i*N+j]/r.w);
+% KM    eq(Math.abs(r.s)/r.w,P[N-1]**2);
+% KM    if(P[N-1]>.9999999)prob+=r.w;
+% KM    checks.labels++;
+% KM  }
+% KM  eq(prob,p**n);
+% KM  for(let d of [1,1.25,1.5,2,3]){
+% KM     let U=total(Array.from(rows.values()).map(r=>r.w*Math.abs(r.s/r.w)**d));
+% KM     eq(U,(p+(1-p)*c**(2*d))**n);checks.moments++;
+% KM     let deriv=2*d*c**(2*d-1),q=(1-c**(2*d)-deriv*(1-c))/(1-c)**2;
+% KM     for(let i=0;i<=250;i++){
+% KM      let t=i/250;
+% KM      if(t**(2*d)>c**(2*d)+deriv*(t-c)+q*(t-c)**2+1e-12)throw Error("majorant");
+% KM      checks.powers++;
+% KM     }
+% KM  }
+% KM }
+% KM for(let x of [1,1.25,2,3,20])for(let n of [1,2,3])check(x,n);
+% KM console.log(JSON.stringify({checks,worst}));

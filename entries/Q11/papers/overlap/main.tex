@@ -1,0 +1,443 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={A Sharp Clifford Overlap Tradeoff and Bounds with One Bounded Quantum Memory},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{overlap-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 103}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0.5pt}
+\linespread{0.978}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\title{A Sharp Clifford Overlap Tradeoff and Bounds with One Bounded Quantum Memory}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We bound Clifford overlaps by combining a complex Bessel inequality with a purification argument. The resulting tradeoff gives necessary conditions on the dimension of a receiver's quantum memory in a simultaneous guessing task.
+\end{abstract}
+
+\section{Statement}
+Let $\Gamma_1,\ldots,\Gamma_K$ be Hermitian reflections on a
+finite-dimensional Hilbert space $A$, with
+$\Gamma_i\Gamma_j=-\Gamma_j\Gamma_i$ for $i\ne j$.
+Let $\rho_{AB}$ be any state with $\dim B=d$, and let
+$E_1,\ldots,E_{d^2}$ be any real orthogonal basis of Hermitian
+operators on $B$ normalized by
+$\tr(E_aE_b)=d\delta_{ab}$. The identity direction is included.
+\begin{theorem}\label{corr}
+The correlations obey
+\[
+ \sum_{i=1}^K\sum_{a=1}^{d^2}
+       \bigl(\tr\rho_{AB}(\Gamma_i\otimes E_a)\bigr)^2
+ \leq d\bigl(2-\tr\rho_B^2\bigr)\leq 2d-1.
+\]
+\end{theorem}
+The bound is independent of Alice's dimension and the number $K$.
+The constant is attained for $d=2$, $K=3$ by a Bell pair with a
+Pauli triple on Alice. No claim of sharpness for every other $d,K$
+is made.
+Section~\ref{overlapsection} gives the stronger dimension-free overlap
+tradeoff $2\sum_i\tr(\rho\Gamma_i\rho\Gamma_i)+\sum_i(\tr\rho\Gamma_i)^2\leq3$.
+It gives the budget $3d/2$, sharper for $d>2$, equal at $d=2$ and weaker at $d=1$. It solves the
+overlap maximization exactly for every $K$.
+
+\begin{corollary}\label{guess}
+Suppose key $i$ is chosen independently with probability $p_i$,
+where $p_i\geq0$ and $\sum_i p_i=1$. Bob uses any binary POVM
+depending on $i$ to guess the outcome of Alice's $\Gamma_i$
+measurement. Then
+\[
+ P_{\rm guess}\leq
+ \min\left\{1,\ \frac12+
+ \frac12\sqrt{d(2-\tr\rho_B^2)\sum_i p_i^2}\right\}
+ \leq
+ \min\left\{1,\ \frac12+
+ \frac12\sqrt{(2d-1)\sum_i p_i^2}\right\}.
+\]
+The same upper bounds apply to a monogamy-of-entanglement game
+against Bob and a second receiver of arbitrary dimension.
+For uniform keys this gives
+\[
+ \omega\leq\min\left\{1,\ \frac12+\frac{\sqrt{2d-1}}{2\sqrt K}\right\}.
+\]
+\end{corollary}
+The bound depends on the dimensions. For two qubit receivers the sharper result is proved in \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q16/article.pdf}{CRY-01-Q16}. The unrestricted benchmark fails in general, as shown in \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/article.pdf}{CRY-01-Q01}.
+
+\section{A complex Bessel inequality}
+\begin{lemma}\label{complex}
+For any vectors $u,v$,
+\[
+ |\langle u,v\rangle|^2+
+ \sum_i|\langle u,\Gamma_i v\rangle|^2
+ \leq2\|u\|^2\|v\|^2.
+\]
+\end{lemma}
+\begin{proof}
+Use the real inner product $\Rea\langle\cdot,\cdot\rangle$,
+with the complex inner product conjugate-linear in its first input.
+Each of the two lists
+\[
+ iu,\ \Gamma_1u,\ldots,\Gamma_Ku,
+ \qquad
+ u,\ i\Gamma_1u,\ldots,i\Gamma_Ku
+\]
+is orthogonal over the real Hilbert space, with common vector
+length $\|u\|$. This follows because $\langle u,\Gamma_i u\rangle$
+is real and $\Gamma_i\Gamma_j$ is anti-Hermitian for $i\ne j$.
+Applying real Bessel separately to the two lists gives
+\[
+ (\Ima\langle u,v\rangle)^2+
+ \sum_i(\Rea\langle u,\Gamma_i v\rangle)^2
+ \leq\|u\|^2\|v\|^2,
+\]
+\[
+ (\Rea\langle u,v\rangle)^2+
+ \sum_i(\Ima\langle u,\Gamma_i v\rangle)^2
+ \leq\|u\|^2\|v\|^2.
+\]
+Adding proves the lemma; if $u=0$ it is immediate. The two lists
+are not claimed to be mutually orthogonal to one another.
+\end{proof}
+
+\section{Purification and the correlation budget}
+Purify $\rho_{AB}$ into $ARB$ and write, in any orthonormal basis of $B$,
+\[
+ |\psi\rangle=\sum_{b=1}^d |u_b\rangle_{AR}\otimes|b\rangle_B.
+\]
+Extend $\Gamma_i$ to $\Gamma_i\otimes I_R$, still an anticommuting
+reflection family. Put
+\[
+ N=\sum_b\|u_b\|^2,\qquad
+ f_i(b,c)=\langle u_b,\Gamma_i u_c\rangle,\qquad
+ g(b,c)=\langle u_b,u_c\rangle.
+\]
+For the moment allow unnormalized $\psi$, so $N$ need not be one.
+The reduced memory matrix is $g^{\mathsf T}$ and
+\[
+ \tr(\rho_B^2)=\sum_{b,c}|g(b,c)|^2
+\]
+for this unnormalized reduced operator.
+Lemma~\ref{complex}, summed over all ordered pairs $b,c$, gives
+the exact nonnegative deficit
+\[
+\begin{split}
+ 2N^2-\tr(\rho_B^2)-\sum_i\|f_i\|_{\rm HS}^2
+ =\sum_{b,c}\biggl[
+ 2\|u_b\|^2\|u_c\|^2-|g(b,c)|^2
+       -\sum_i|f_i(b,c)|^2\biggr]\geq0.
+\end{split}
+\]
+All $f_i$ are Hermitian. The correlation with $E_a$ is
+$\tr(f_i^{\mathsf T}E_a)$; the transpose is necessary under the
+chosen coefficient convention. Hermitian-basis Parseval gives
+\[
+ \sum_a\bigl(\tr(f_i^{\mathsf T}E_a)\bigr)^2
+       =d\|f_i\|_{\rm HS}^2.
+\]
+Transposition preserves this Hilbert--Schmidt norm. Setting $N=1$
+proves the first bound in Theorem~\ref{corr} for arbitrary mixed
+$\rho_{AB}$, since its purification was used from the start.
+Finally $\tr\rho_B^2\geq1/d$ proves the dimension-only bound.
+
+\section{Guessing and a necessary memory size}
+A binary POVM is described by a Hermitian contraction $B_i$, with
+effects $(I\pm B_i)/2$. Expand
+\[
+ B_i=\sum_a b_{ia}E_a,\qquad
+ \sum_a b_{ia}^2=\frac1d\tr B_i^2\leq1.
+\]
+The probability of a correct guess is
+\[
+ P_{\rm guess}=\frac12+
+ \frac12\sum_i p_i\,\tr\rho_{AB}(\Gamma_i\otimes B_i).
+\]
+Cauchy--Schwarz over $(i,a)$, followed by Theorem~\ref{corr}, yields
+\[
+ \left|\sum_{i,a}p_i b_{ia}
+       \tr\rho_{AB}(\Gamma_i\otimes E_a)\right|
+ \leq
+ \sqrt{\sum_i p_i^2}\,
+ \sqrt{d(2-\tr\rho_B^2)}.
+\]
+This proves Corollary~\ref{guess}, including deterministic measurements
+and arbitrary contractions without a dimension-increasing dilation.
+
+In the MoE game, the event that both receivers guess correctly is
+contained in the event that Bob guesses correctly. Tracing out the
+other receiver therefore proves the stated bound with no restriction
+on that receiver's dimension. It can also be applied with the two
+receivers interchanged.
+
+If a MoE strategy has advantage $\epsilon>0$ over $1/2$,
+then each receiver of local dimension $d_j$ necessarily satisfies
+\[
+ d_j\geq\frac12+\frac{2\epsilon^2}{\sum_i p_i^2}.
+\]
+For uniform keys, $d_j\geq(1+4K\epsilon^2)/2$.
+Thus constant advantage would require both local dimensions to grow
+at least linearly with $K$. This is a necessary condition, not a
+construction of such a strategy.
+
+If the memory's reduced state is supported on an $r$-dimensional
+subspace, all $B_i$ can instead be compressed to that subspace.
+They remain contractions, so $d$ can be replaced by $r$ in the bound.
+Likewise, a common direct-sum decomposition of the measurement algebra
+into blocks of dimension at most $d$ obeys the dimension-only bound
+by conditioning on a block and averaging. This permits an additional
+classical label chosen before the independent key. It does not permit
+unrestricted coherent quantum memory.
+
+\section{A sharp, dimension-free overlap tradeoff}\label{overlapsection}
+For a density matrix $\sigma$ on any representation of the Clifford
+family, write
+\[
+ S(\sigma)=\sum_i\tr(\sigma\Gamma_i\sigma\Gamma_i),\qquad
+ a_i(\sigma)=\tr(\sigma\Gamma_i),\qquad P=\tr\sigma^2.
+\]
+Every term in $S$ is nonnegative, as follows either from an eigenbasis
+expansion or from the Hilbert--Schmidt norm of
+$\sigma^{1/2}\Gamma_i\sigma^{1/2}$.
+\begin{theorem}\label{overlap}
+For every $K\geq1$ and every $\sigma$,
+\[
+ S(\sigma)\leq\min\{2-P,\ 1+P-\|a(\sigma)\|_2^2\},
+ \qquad 2S(\sigma)+\|a(\sigma)\|_2^2\leq3.
+\]
+For every representation of the stated Clifford relations,
+\[
+ \max_\sigma S(\sigma)=
+ \begin{cases}1,&K=1,2,\\3/2,&K\geq3.\end{cases}
+\]
+No bound on the representation dimension is imposed.
+\end{theorem}
+\begin{proof}
+Take a spectral decomposition
+$\sigma=\sum_{b=1}^r\lambda_b|e_b\rangle\langle e_b|$
+with $\lambda_b>0$. Lemma~\ref{complex} applied to the orthonormal
+eigenvectors and summed with weights $\lambda_b\lambda_c$ gives
+$S\leq2-P$.
+
+For any unit vector $v$, the standard Clifford uncertainty inequality
+(see also Wehner--Winter~\cite{WW}) is
+\[
+ \sum_i\langle v,\Gamma_i v\rangle^2\leq1.
+\]
+Indeed, for real $x_i$, $(\sum_i x_i\Gamma_i)^2=\|x\|_2^2I$;
+take $x_i=\langle v,\Gamma_i v\rangle$ and compare its expectation
+with its norm. In particular each vector
+$a(e_b)=(\langle e_b,\Gamma_i e_b\rangle)_i$ has norm at most one.
+
+Choose independent $\zeta_b$ uniformly from $\{1,i,-1,-i\}$, and set
+$v_\zeta=\sum_b\sqrt{\lambda_b}\,\zeta_b e_b$.
+These vectors are normalized. Put
+$D=\sum_b\lambda_b^2\|a(e_b)\|_2^2\leq P$.
+Expanding the fourth moments of these independent phases gives the
+exact identity
+\[
+ \mathbb E_\zeta\sum_i\langle v_\zeta,\Gamma_i v_\zeta\rangle^2
+  =\|a(\sigma)\|_2^2+S(\sigma)-D.
+\]
+The diagonal--diagonal terms give the first summand; the off-diagonal
+terms surviving the phase average are the reversed pairs $(b,c),(c,b)$,
+giving $S-D$. Independence and $\mathbb E\zeta_b^2=0$ eliminate the
+other terms. Thus the left side is at most one, and
+$S\leq1+D-\|a\|_2^2\leq1+P-\|a\|_2^2$.
+Adding this to $S\leq2-P$ proves the tradeoff and $S\leq3/2$.
+
+For $K\geq3$, consider the central chirality reflection
+$J=i\Gamma_1\Gamma_2\Gamma_3$ for the first three generators.
+In any nonzero chirality sector these three generators decompose
+into two-dimensional irreducible Pauli representations. Choose one
+such invariant subspace with projection $Q$ of rank two. Every
+$\Gamma_i$ for $i>3$ anticommutes with $J$, so $Q\Gamma_iQ=0$.
+Taking $\sigma=Q/2$ gives three contributions of $1/2$ and all
+remaining contributions zero, attaining $S=3/2$.
+
+For $K=1$, Hilbert--Schmidt Cauchy gives
+$S=\tr(\sigma\Gamma_1\sigma\Gamma_1)\leq P\leq1$,
+attained by a pure eigenstate. For $K=2$, a unitary change of basis
+puts the generators in the form $X\otimes I$ and $Z\otimes I$.
+Write
+\[
+ \sigma=\tfrac12(I\otimes A+X\otimes B+Y\otimes C+Z\otimes D'),
+\]
+where the four coefficient matrices are Hermitian and
+$A=\tr_{\mathbb C^2}\sigma$ is a density matrix. Then
+\[
+ \Gamma_1\sigma\Gamma_1+\Gamma_2\sigma\Gamma_2
+    =I\otimes A-Y\otimes C,
+ \qquad S=\tr A^2-\tr C^2\leq1.
+\]
+A pure eigenstate of either generator attains one.
+\end{proof}
+
+\begin{corollary}[Equality structure]\label{overlapequality}
+A pure state saturates $2S+\|a\|_2^2=3$ exactly when it is a
+$+1$ eigenstate of $\Gamma(u)=\sum_i u_i\Gamma_i$ for some real
+unit vector $u$. A mixed state saturates the same tradeoff exactly
+when it has rank two and its support is invariant under three
+orthogonal real unit combinations of the generators, which act there
+as an irreducible Pauli triple. Every mixed density matrix on such
+a support saturates the tradeoff. In particular, for $K\geq3$ the
+maximizers of $S$ are precisely $Q/2$ on these supports.
+\end{corollary}
+\begin{proof}
+For a pure state $S=\|a\|_2^2$, so the claim follows from equality
+in the norm proof of Clifford uncertainty.
+
+For a mixed saturating state, equality must hold in both bounds
+combined in Theorem~\ref{overlap}. Consequently $D=P$ and
+$\|a(\sigma)\|_2^2=2P-1$. Since every $\lambda_b>0$, $D=P$
+forces $\|a(e_b)\|_2=1$. Expanding the mean vector norm yields
+\[
+ \sum_{b\ne c}\lambda_b\lambda_c\,
+        a(e_b)\cdot a(e_c)=P-1
+       =-\sum_{b\ne c}\lambda_b\lambda_c.
+\]
+Thus every pair of distinct positive-weight Bloch vectors is
+antipodal. There can be only two, so the rank is two. Write the
+eigenvectors as $u,v$, their unit Bloch vectors as $a,-a$, and
+$c_i=\langle u,\Gamma_i v\rangle$. Equality in $S\leq2-P$
+gives $\sum_i|c_i|^2=2$; also $a\cdot c=0$.
+The uncertainty inequality on $(u+e^{i\theta}v)/\sqrt2$ says
+$\|\Rea(e^{i\theta}c)\|_2\leq1$ for every $\theta$.
+Since $\|\Rea c\|_2^2+\|\Ima c\|_2^2=2$, it follows that
+$\Rea c$ and $\Ima c$ are orthonormal. Together with $a$ they
+give three orthogonal directions whose compressed generators are
+Pauli matrices on $\operatorname{span}\{u,v\}$. A compression of
+a reflection that is itself a reflection has no component leaking
+out of the subspace; thus the support is invariant.
+
+Conversely, on any such support the three combinations act as a
+Pauli triple and all orthogonal generator combinations compress to
+zero, by the chirality argument above. For a density matrix there
+with Bloch vector $r$, $S=(3-\|r\|_2^2)/2$ and $\|a\|_2^2=\|r\|_2^2$.
+This proves the converse and the stated maximizer classification.
+\end{proof}
+
+\section{A stronger memory bound}
+For the purification used above, let $\sigma=\tr_B|\psi\rangle\langle\psi|$
+on $AR$. Its purity is $P=\tr\rho_B^2$, and its Clifford mean vector is
+$a_i=\tr\rho_{AB}(\Gamma_i\otimes I)$. Direct expansion gives
+$\sum_i\|f_i\|_{\rm HS}^2=S(\sigma)$.
+Theorem~\ref{overlap} therefore strengthens Theorem~\ref{corr} to
+\[
+ \sum_{i,a}\bigl(\tr\rho_{AB}(\Gamma_i\otimes E_a)\bigr)^2
+ \leq d\min\{2-P,\,1+P-\|a\|_2^2\}
+ \leq\frac d2(3-\|a\|_2^2)\leq\frac{3d}{2}.
+\]
+Repeating the same Cauchy argument proves
+\[
+ P_{\rm guess},\ \omega_{\rm MoE}
+ \leq\min\left\{1,\ \frac12+
+ \frac12\sqrt{\min\{2d-1,3d/2\}\sum_i p_i^2}\right\}.
+\]
+For $d\geq2$ the improved coefficient is $3d/2$; for $d=1$ the
+earlier coefficient one is smaller. For a uniform-key MoE strategy
+with advantage $\epsilon>0$, each receiver must in particular satisfy
+\[
+ d_j\geq \max\left\{\frac{1+4K\epsilon^2}{2},\,
+                         \frac{8K\epsilon^2}{3}\right\}.
+\]
+Support-rank compression and classical block conditioning remain valid.
+The dimensional factor has been reduced, not eliminated.
+
+\section{Checks and limitations}
+The standalone standard-library program
+\texttt{verify-clifford-memory.py} uses Gaussian integers and rational
+numbers. It verifies the two separate real Bessel Gram identities,
+the complex pairwise deficit, its sum over memory indices, the
+Hermitian-matrix-unit Parseval identity, and weighted guessing bounds
+for explicit rank-one reflections. It checks $192$ states at
+$K=1,\ldots,8$ and $d=1,\ldots,6$, with ancillary purification
+dimensions one and two, including zero columns. Six equality
+examples use a Bell pair with an embedded Pauli triple.
+All $48{,}796$ real Gram entries and $198$ weighted-reflection checks
+passed. These are finite implementation diagnostics; the statements
+for all parameters follow from the analytic proof above.
+
+The second standalone checker, \texttt{verify-clifford-overlap.py},
+independently evaluates the phase identity on $56$ rational spectral
+states with Gaussian-integer orthogonal eigenvectors, including
+non-Clifford rational Givens rotations. All $4{,}360$ phase vectors
+are enumerated exactly, and $14$ equality examples check the two
+small-$K$ optima and balanced/unbalanced Pauli-block states.
+The full equality classification is the analytic argument above;
+these examples are not an exhaustive classification test.
+
+A marginal guessing bound alone cannot prove the unrestricted sharp
+tripartite MoE statement. The dimensional factor here is essential
+to the argument and is not silently removed. No general counterstrategy,
+external review, formal proof-assistant validation, or original-priority
+claim is made. The bounds concern only the stated models.
+
+\paragraph{Related results.} For the encryption problem that motivates the Clifford overlap, see Botteron et al.~\cite{BBC} and Botteron, Designolle and Fawzi~\cite{BDF}.
+
+\begin{thebibliography}{9}
+\bibitem{WW}
+S. Wehner and A. Winter,
+\emph{Higher entropic uncertainty relations for anti-commuting observables},
+Journal of Mathematical Physics 49, 062105, 2008.
+\url{https://arxiv.org/abs/0710.1185v2}.
+This is background for the ordinary squared-expectation uncertainty bound;
+no attribution of the later overlap tradeoff to this paper is assumed.
+\bibitem{BDF}
+P. Botteron, S. Designolle, O. Fawzi,
+\emph{Pauli Encodings \& Unclonable Encryption}, 2026.
+\url{https://arxiv.org/html/2607.28602v2}.
+Sections 4.2 and 5.2 discuss the marginal-bound obstruction and
+bounded-dimension adversaries, respectively. Their Proposition 5.3
+applies to general Pauli families; the present proof specifically
+uses pairwise anticommutation.
+\bibitem{BBC}
+P. Botteron et al.,
+\emph{Towards Unconditional Uncloneable Encryption}, Quantum 10, 2157, 2026.
+\url{https://quantum-journal.org/papers/q-2026-07-08-2157/}.
+The unrestricted anticommuting family is the broader research target.
+\end{thebibliography}
+\end{document}

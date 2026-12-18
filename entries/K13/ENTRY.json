@@ -1,0 +1,88 @@
+{
+  "id": "K13",
+  "title": "Piecewise thresholds for parallel difference rules",
+  "field": "Binarization, intrinsic information and processing channels",
+  "classification": "Scoped result",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "Fix the four-letter XOR source ($q=2$). One channel must work for all one-letter rules satisfying $f_3-f_2=B(f_1-f_0)$, with the other party retaining its full letter. Put $b=|B|$. The least cross mass allowing this simultaneous erasure has four regimes with breakpoints $b^2=2/7,8/21,8/9$.",
+  "status": "At $B=0$ the answer is one. The breakpoints are squared slopes. The opposite party has its full observation, and the channel must work throughout the stated family.",
+  "focus": "Checked the joins at squared slopes 2/7, 8/21 and 8/9 by evaluating both adjacent expressions. At zero slope the first expression gives one. The absolute slope is taken before applying the squared breakpoints.",
+  "start_page": 2,
+  "start_heading": "Exact common erasure thresholds for parallel pairs on the four-letter source",
+  "primary": "papers/parallel-pairs/main.pdf",
+  "reading_copy": "K13.pdf",
+  "pages": 5,
+  "papers": [
+    {
+      "path": "papers/parallel-pairs/main.pdf",
+      "title": "Exact common erasure thresholds for parallel pairs on the four-letter source",
+      "start": 2,
+      "end": 5,
+      "document": "parallel-pairs"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/parallel-pairs/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/2308.09031v2#page=16",
+    "https://arxiv.org/abs/2308.09031v2",
+    "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+  ],
+  "associated_identifiers": [],
+  "source_sha256": "1e67519149b854d6b4725b295d078b26282c92dc8d3bac1355826a4dc20a446e",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-K13",
+  "scope": "At $B=0$ the answer is one. The breakpoints are squared slopes. The opposite party has its full observation, and the channel must work throughout the stated family.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "Renner and Wolf introduced the four-letter candidate. The four-letter table follows Khesin, Tung and Vedula. We impose parallel difference constraints on one-letter rules and retain the other party's entire observation.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K01/papers/one-letter/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K12/papers/common-subspaces/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K13/papers/parallel-pairs/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "K13.pdf",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/parallel-pairs/main.pdf",
+    "papers/parallel-pairs/main.tex",
+    "reader.html",
+    "record.json",
+    "repro/parallel/parallel_check.py",
+    "repro/receipts/parallel/parallel_check.py.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "One common channel works across the constrained four-coordinate family with a full letter on the other side. The three breakpoints are values of the squared absolute slope. At zero slope the threshold is one.",
+  "checks": "CHECKS.json",
+  "read_sha256": "bbbc3aaeb54a4e2ce0a5bd2ad8ade539e9c632cf2908503ecd3a0bf5c8ef2c7e",
+  "article_source_sha256": "9310d655b5bc80b840fec947e166a5f61b17808d7de43d4269c3e1d0f985b03f",
+  "article_pdf_sha256": "d222c20f87d7472b533c8c18a8fc779849ea8a346e7b86a16c4c740e96631cf3",
+  "build_report": "BUILD-REPORT.json"
+}

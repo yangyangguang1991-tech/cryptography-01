@@ -1,0 +1,1 @@
+{"assignment_pairs": 2500, "weighted_exact_inequalities": 7500, "nonzero_saturated_tests": 52, "one_copy_GGK_positive": "a < sqrt(2)/8"}

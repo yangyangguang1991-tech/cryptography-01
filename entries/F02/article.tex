@@ -1,0 +1,88 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Separate sample budgets for a malicious verifier and a simulator},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{F02-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-F02}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Separate sample budgets\\ for a malicious verifier and a simulator}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+Use $M$ for the sample cap on honest and deviating verifiers and $S$ for the simulator. For fixed thresholds, decision error in $(0,1/8]$ and simulation error in $[0,1/8]$, $S=\Omega(M)$. For $0<a<e<1$ also $S=\Omega(\min\{k/\log(2+M),k^2/M^2\})$. For $a=0<e<1$ also $S=\Omega(k/\sqrt M)$.
+\end{abstract}
+
+\section{Mathematical setting}
+In the distribution farness problem, the two sources are probability distributions $P,Q$ on a finite alphabet. Total variation is $\frac12\sum_x|P(x)-Q(x)|$. The promise separates a close case from a far case. The honest verifier accesses the distributions by sampling. A simulated full view includes the private randomness and sample record available to the verifier as well as the messages. Sample budgets and the adversary model are part of the statement.
+
+\section{Argument}
+A deviating verifier can expose its samples, so reproducing the full view already costs order $M$. For each fixed pair of artificial tapes the resulting deviation has one simulator valid for every far input. Different tape pairs may have different simulators. Averaging over both tapes then yields a four-stream test whose lower bounds give the remaining constraints. The proof gives complementary constructions by increasing the two budgets by separate constant factors. At $e=1$ and positive $a$, for some fixed $c>0$ and every sufficiently large $k$ we have $\max\{M/\sqrt{k},S\log(2+M)/k\}\ge c$. At $a=0,e=1$ one needs $S=\Omega(k/M)$.
+
+\section{Scope and limitations}
+Classical capped verifier, $k\ge3$, positive correctness error and possibly zero simulation error. The disjoint endpoint requires its own argument. This is a farness-specific tradeoff. The upper constructions assume the stated exact sampling and cumulative mass access. A draw budget alone bounds neither computational time nor the number of fair random bits.
+
+\section{Relation to prior work}
+Canonne et al., Open Problem 2, ask about verifier privacy beyond the honest model. Bhattacharya and Valiant study unequal sample sizes, and Jiao, Han and Weissman study distance estimation. We distinguish the sample caps of the deviating verifier and simulator. Goldreich, Herman and Rothblum consider a different access model with a single prover~\cite{prior1,prior2,prior3,prior4}.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2,cry3,cry4,cry5,cry6,cry7,cry8,cry9,cry10}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Separate sample budgets for honest verification and malicious-verifier simulation of statistical distance}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F02/papers/sample-budgets/main.pdf}{CRY-01-F02}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{Simultaneous proofs of distribution farness using fixed Hamming layers}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F02/papers/fixed-layers/main.pdf}{CRY-01-F02}, \emph{Cryptography, Volume I}.
+\bibitem{cry3} Yang-Guang Yang. \emph{Private index selection with one common label and a bound on higher Fourier degrees}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F02/papers/common-label/main.pdf}{CRY-01-F02}, \emph{Cryptography, Volume I}.
+\bibitem{cry4} Yang-Guang Yang. \emph{One simultaneous round for private farness verification with commuting-operator soundness}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F02/papers/quantum-soundness/main.pdf}{CRY-01-F02}, \emph{Cryptography, Volume I}.
+\bibitem{cry5} Yang-Guang Yang. \emph{Exact optimal simulation error at finite sample budgets for positive near thresholds}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F02/papers/optimum-error/main.pdf}{CRY-01-F02}, \emph{Cryptography, Volume I}.
+\bibitem{cry6} Yang-Guang Yang. \emph{A variational formula and certified linear programs for optimal finite-sample zero-knowledge error}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F02/papers/variational-formula/main.pdf}{CRY-01-F02}, \emph{Cryptography, Volume I}.
+\bibitem{cry7} Yang-Guang Yang. \emph{Compiling a bounded sampling verifier by private reference tables}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F02/papers/reference-tables/main.pdf}{CRY-01-F02}, \emph{Cryptography, Volume I}.
+\bibitem{cry8} Yang-Guang Yang. \emph{Optimal simulation error for statistical zero knowledge in distribution farness verification}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F02/papers/simulation-exponents/main.pdf}{CRY-01-F02}, \emph{Cryptography, Volume I}.
+\bibitem{cry9} Yang-Guang Yang. \emph{Polynomial communication for private verification of distribution farness with entangled soundness}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F02/papers/polynomial-table/main.pdf}{CRY-01-F02}, \emph{Cryptography, Volume I}.
+\bibitem{cry10} Yang-Guang Yang. \emph{Commuting-operator soundness and a separation for two-exchange farness verification}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F02/papers/commuting-soundness/main.pdf}{CRY-01-F02}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}, \href{https://arxiv.org/pdf/2611.26951v1\#page=11}{Open Problem 2}.
+\bibitem{prior2} Bhaswar B. Bhattacharya, Gregory Valiant. \emph{Testing Closeness With Unequal Sized Samples}. \href{https://arxiv.org/abs/1504.04599}{arXiv:1504.04599}.
+\bibitem{prior3} Jiantao Jiao, Yanjun Han, Tsachy Weissman. \emph{Minimax Estimation of the $L_1$ Distance}. \href{https://arxiv.org/abs/1705.00807}{arXiv:1705.00807}.
+\bibitem{prior4} Oded Goldreich, Tal Herman, Guy Rothblum. \emph{Interactive proof systems for FARNESS}. \href{https://eccc.weizmann.ac.il/report/2025/201/}{ECCC TR25-201 (2025)}.
+\end{thebibliography}
+\end{document}

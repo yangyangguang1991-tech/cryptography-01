@@ -1,0 +1,6 @@
+x,y,GT,positive atoms 0 0 0 768
+x,y,GT,positive atoms 0 1 0 768
+x,y,GT,positive atoms 1 0 1 768
+x,y,GT,positive atoms 1 1 0 768
+full-rank seed distributions 600
+PASS

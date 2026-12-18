@@ -1,0 +1,92 @@
+{
+  "id": "R13",
+  "title": "Critical zero-rate certificates and a five-symbol obstruction",
+  "field": "Secret-key rates, source models and quantum side information",
+  "classification": "Limitation",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "For a pairwise critical source with positive diagonal and mutually orthogonal error flags perpendicular to the span of all matching states, the auxiliary zero-rate certificate exists exactly when the nonzero-overlap components are cliques, their directed triangle products balance, and nonnegative subset weights satisfy the singleton, pair and triple moment equations in each component. Four-letter restrictions may all pass even when the full five-letter source fails.",
+  "status": "The five-letter source and every positive finite tensor power of it fail this certificate test. Each four-letter restriction has a certificate, which also tensors on that restriction. It does not establish positive distillable key for the five-letter example. The error flags must be mutually orthogonal and perpendicular to every matching state. Pairwise orthogonality alone leaves the model underspecified.",
+  "focus": "Mishra and Senthilkumar give the arithmetic-mean estimate in Eq. (S20). Applying Cauchy–Schwarz to the component sum in Eq. (S21) gives the geometric mean. Lemma S5 addresses a critical three-symbol case. The five-letter obstruction persists under tensor powers of the full source and leaves key positivity undecided.",
+  "start_page": 3,
+  "start_heading": "Pair thresholds and critical moment certificates",
+  "primary": "papers/flagged-states/main.pdf",
+  "reading_copy": "R13.pdf",
+  "pages": 6,
+  "papers": [
+    {
+      "path": "papers/flagged-states/main.pdf",
+      "title": "Pair thresholds and critical moment certificates",
+      "start": 3,
+      "end": 6,
+      "document": "flagged-states"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/flagged-states/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/abs/2611.37185v2",
+    "https://arxiv.org/abs/2612.06566",
+    "https://arxiv.org/abs/2612.06566v1"
+  ],
+  "associated_identifiers": [
+    "R11"
+  ],
+  "source_sha256": "741e6147e37093189620f7f957a8c039dacd37ca6b61821b8d451f2e7d1aec5b",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-R13",
+  "scope": "The five-letter source and every positive finite tensor power of it fail this certificate test. Each four-letter restriction has a certificate, which also tensors on that restriction. It does not establish positive distillable key for the five-letter example. The error flags must be mutually orthogonal and perpendicular to every matching state. Pairwise orthogonality alone leaves the model underspecified.",
+  "article_pages": 2,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "Mishra and Senthilkumar give an arithmetic mean in Eq. (S20) of Supplementary Lemma S4. Using Cauchy–Schwarz across the components in Eq. (S21) gives a geometric mean here. Their Lemma S5 analyzes phase saturation for a critical three-symbol family. The present argument tracks support, directional balance and subset moments for arbitrary finite alphabets.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/R13/papers/flagged-states/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "R13.pdf",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/flagged-states/main.pdf",
+    "papers/flagged-states/main.tex",
+    "proofs/edge_cases.json",
+    "proofs/edge_cases.py",
+    "reader.html",
+    "record.json",
+    "repro/critical/verify-estimator.py",
+    "repro/flags/flags.py",
+    "repro/receipts/critical/verify-estimator.py.txt",
+    "repro/receipts/flags/flags.py.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "A binary cut restricts to either a constant partition of a triple or a split of type one plus two. The squared overlap competes with the crossed ratio. The conditional error probability includes the acceptance denominator.",
+  "checks": "CHECKS.json",
+  "read_sha256": "6cbc0cb797537798b5cf34bdcb8c681694b7d01870c37d3a6d56d3186560027c",
+  "article_source_sha256": "a5bfc25da70d7a841ce7bc036672829e6b7a66e038d5406bdc9b4500df19003a",
+  "article_pdf_sha256": "72d129191a9b39361c8bfd83cc7c0423f7412507fa3a14dd834b7336ed7cd041",
+  "build_report": "BUILD-REPORT.json"
+}

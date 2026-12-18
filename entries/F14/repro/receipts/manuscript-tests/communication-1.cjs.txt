@@ -1,0 +1,1 @@
+{"ntests":8634,"overlapChecks":200,"conditionings":2318,"isometries":198,"maxerr":3.189818446120399e-16}

@@ -1,0 +1,28 @@
+Ordered S9 entry orbits: 148
+PASS block size 7 exact rank 6
+PASS block size 9 exact rank 8
+PASS block size 3 exact rank 3
+PASS block size 3 exact rank 2
+{
+  "certificate_sha256": "882ab282ac22a5c91bbf9b94fdb4c9af83996136e403635b6be23bb657fea288",
+  "blocks_sha256": "fc80a77ec58c48bd6db068badcac7dc4ec71f7da66bbb758214f416a765e30ac",
+  "block_sizes": [
+    7,
+    9,
+    3,
+    3
+  ],
+  "block_ranks": [
+    6,
+    8,
+    3,
+    2
+  ],
+  "ordered_entry_orbits": 148,
+  "exact_reconstruction_entries": 59536,
+  "reconstruction_nonzero_residuals": 0,
+  "relies_on_young_completeness": false,
+  "uses_frobenius_certificate": false,
+  "floating_point_arithmetic_used": false,
+  "status": "independent small-block PSD and full reconstruction verified"
+}

@@ -1,0 +1,1 @@
+{"verified": true, "level": 4, "sha256": "65ff56d1daca397a3ca06372169e7ac5f08959ff4c100ece3182b7e8dba379f1", "word_shapes": 48, "normalized_moment_variables": 3099, "block_sizes": [48, 123, 226, 252, 120], "integer_terms": 431035, "all_recovered_overlap_kernels": 54155, "finite_anchor_dimension": 3024, "finite_specialization_tests": 600}

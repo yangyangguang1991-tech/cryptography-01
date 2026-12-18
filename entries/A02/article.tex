@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Classical and quantum gaps in three-bit privacy amplification},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{A02-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-A02}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Classical and quantum gaps\\ in three-bit privacy amplification}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+For a uniform nonzero three-bit seed independent of the joint system of the source and its side information, set the guessing-probability budget to $1/4$. The largest distances from a fair inner-product bit with no, classical and quantum information are $1/7$, $9/56$ and $1/(2\sqrt7)$ respectively. A qubit suffices for the last value.
+\end{abstract}
+
+\section{Argument}
+Without side information the capped simplex has vertices uniform on four distinct points. A plane contributes one unit of nonconstant absolute Walsh bias. An affinely independent quadruple contributes four half units. Convexity gives an upper bound of two, attained in the latter case. Divide by fourteen. Given a classical view let $b$ be the largest posterior probability and divide the posterior by $b$. The sum of absolute unnormalized nonconstant Walsh coefficients of the rescaled vector is convex on the unit cube. At its 256 vertices the maxima by support size are $0,7,6,9,8,9,6,7,0$. Thus the error is at most $9\,\mathbb E[b]/14$. A uniform input with the membership bit of a fixed three-element set attains the bound, since both complementary indicators have sum nine and average guessing probability $1/4$. The quantum result uses the trace bound and the single-qubit realization in the accompanying proofs. Dimension one cannot beat the unassisted optimum.
+
+\section{Scope and limitations}
+The Walsh program checks the two classical statements. The independent quantum argument has separate hypotheses. The three numerical optima refer to this dimension and this entropy budget.
+
+\section{Relation to prior work}
+Tomamichel et al. and Hayashi and Tsurumaru supply the privacy-amplification context. We compare three side-information models for one fixed seven-seed ensemble and guessing budget~\cite{prior1,prior2}.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2,cry3}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{The two classical optima in dimension three}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/A02/papers/walsh-three/main.pdf}{CRY-01-A02}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{Exact Worst-Case Security of One-Bit Inner-Product Extraction with an Independent Biased Public Seed at One Bit of Conditional Min-Entropy Deficit}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/A02/papers/extraction/main.pdf}{CRY-01-A02}, \emph{Cryptography, Volume I}.
+\bibitem{cry3} Yang-Guang Yang. \emph{A Single Qubit Attains the Exact Three-Bit Inner-Product Extraction Bound}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/A02/papers/single-qubit/main.pdf}{CRY-01-A02}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Marco Tomamichel, Christian Schaffner, Adam Smith, Renato Renner. \emph{Leftover Hashing Against Quantum Side Information}. \href{https://arxiv.org/abs/1002.2436v1}{arXiv:1002.2436v1 (2010)}.
+\bibitem{prior2} Masahito Hayashi, Toyohiro Tsurumaru. \emph{More Efficient Privacy Amplification With Less Random Seeds via Dual Universal Hash Function}. \href{https://doi.org/10.1109/TIT.2016.2526018}{IEEE Transactions on Information Theory 62 (2016), 2213--2232}.
+\end{thebibliography}
+\end{document}

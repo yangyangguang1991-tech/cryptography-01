@@ -1,0 +1,358 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Spectral Stability of Sharp Clifford Overlap and a Three-Dimensional Memory Obstruction},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{spectral-stability-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 153}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\title{Spectral Stability of Sharp Clifford Overlap and a Three-Dimensional Memory Obstruction}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We strengthen a Clifford overlap inequality by controlling the largest eigenvalue of the state. The resulting stability estimate constrains near-extremal states of effective rank two and gives a specific obstruction for a three-dimensional quantum memory.
+\end{abstract}
+
+\section{Statement and scope}
+Let $\Gamma_1,\ldots,\Gamma_K$ be pairwise anticommuting Hermitian
+reflections on an arbitrary finite-dimensional complex Hilbert space.
+For a density matrix $\rho$, put
+\[
+ S=\sum_i\tr(\rho\Gamma_i\rho\Gamma_i),\qquad
+ a_i=\tr(\rho\Gamma_i),\qquad P=\tr\rho^2.
+\]
+The \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q11/papers/overlap/main.pdf}{overlap inequality for Clifford observables} establishes $S\leq3/2$, with sharpness
+for every $K\geq3$. Here we strengthen it by a sharp constraint on
+the largest eigenvalue and a dimension-independent approximation
+by a rank-two state. We also give an explicit rank-three state
+showing why the bound three on squared \emph{single-receiver}
+guessing biases cannot extend from a qubit to all memory dimensions.
+
+Neither result resolves the unrestricted anticommuting
+monogamy-of-entanglement (MoE) conjecture. In particular, we do not
+assume that a strategy optimizing MoE also optimizes $S$.
+Approximate rank two does not by itself establish an approximately
+invariant Pauli subspace.
+
+\section{Two overlap identities}
+Write $\rho=\sum_b\lambda_b|e_b\rangle\langle e_b|$ in any
+orthonormal eigenbasis, including zero eigenvalues, and define
+\[
+ a(e_b)_i=\langle e_b,\Gamma_i e_b\rangle,\qquad
+ D=\sum_b\lambda_b^2\|a(e_b)\|_2^2,\qquad \delta=P-D.
+\]
+The ordinary Clifford uncertainty inequality
+$\|a(v)\|_2^2\leq1$ for unit $v$ follows by squaring
+$\sum_i a(v)_i\Gamma_i$. It is established background
+\cite{WW}; in particular $\delta\geq0$.
+
+For completeness, the two ingredients of the overlap theorem are
+repeated here. With complex inner products conjugate-linear in the
+first argument, each of the two real-Hilbert lists
+\[
+ \{iu,\Gamma_1u,\ldots,\Gamma_Ku\},\qquad
+ \{u,i\Gamma_1u,\ldots,i\Gamma_Ku\}
+\]
+is orthogonal, with common norm $\|u\|$.
+Applying real Bessel separately to the lists and adding gives
+\[
+ |\langle u,v\rangle|^2+
+ \sum_i|\langle u,\Gamma_i v\rangle|^2
+ \leq2\|u\|^2\|v\|^2.
+\]
+The two lists are not asserted to be jointly orthogonal.
+Multiplying the inequality for $(e_b,e_c)$ by $\lambda_b\lambda_c$
+and summing yields
+\begin{equation}\label{first}
+ S\leq2-P.
+\end{equation}
+
+For independent uniform fourth roots of unity $\zeta_b$, set
+$v_\zeta=\sum_b\sqrt{\lambda_b}\zeta_b e_b$. This vector has unit
+norm. In expanding the fourth-degree expression, only the
+diagonal--diagonal and reversed off-diagonal phase pairings survive.
+Consequently
+\[
+ \mathbb E_\zeta\sum_i\langle v_\zeta,\Gamma_i v_\zeta\rangle^2
+ =\|a\|_2^2+S-D\leq1.
+\]
+Thus
+\begin{equation}\label{second}
+ S\leq1+P-\delta-\|a\|_2^2,\qquad
+ 3-2S\geq\|a\|_2^2+\delta.
+\end{equation}
+The fourth roots, rather than just real random signs, are needed
+for the stated pairing identity.
+
+\section{A sharp largest-eigenvalue bound}
+For $x\in\mathbb R$ write $x_+=\max\{x,0\}$.
+\begin{theorem}\label{spectral}
+Let $\lambda=\lambda_{\max}(\rho)$. Then
+\[
+ 3-2S\ \geq\ \|a\|_2^2+\delta\
+ \geq (2\lambda-1)_+^2.
+\]
+In particular, whenever $\lambda\geq1/2$,
+\[
+ \boxed{\,S\leq1+2\lambda(1-\lambda)\,}.
+\]
+For every $K\geq3$, every representation of the Clifford family,
+and every prescribed $\lambda\in[1/2,1]$, the last upper bound is
+attained. No sharp fixed-$\lambda$ assertion is made for
+$\lambda<1/2$.
+\end{theorem}
+\begin{proof}
+Choose $e_1$ with eigenvalue $\lambda$, and put $q=1-\lambda$,
+$A=\|a\|_2$. Since each $\|a(e_b)\|_2\leq1$,
+\[
+ \lambda\|a(e_1)\|_2
+ \leq A+\left\|\sum_{b>1}\lambda_b a(e_b)\right\|_2
+ \leq A+q.
+\]
+Also $\delta\geq\lambda^2(1-\|a(e_1)\|_2^2)$. Hence
+\[
+ \delta\geq\max\{0,\lambda^2-(A+q)^2\}.
+\]
+If $\lambda<1/2$, nonnegativity proves the assertion.
+Otherwise set $r=2\lambda-1=\lambda-q\geq0$.
+For $A\geq r$, $A^2+\delta\geq r^2$. For $0\leq A\leq r$,
+\[
+ A^2+\delta\geq
+ \lambda^2-q^2-2Aq
+ \geq \lambda^2-q^2-2rq=r^2.
+\]
+Combine with \eqref{second} and simplify.
+
+For attainment, $J=i\Gamma_1\Gamma_2\Gamma_3$ is a Hermitian
+reflection central for the first three generators. Select a
+two-dimensional irreducible Pauli subspace $Q$ in a nonzero
+chirality sector of $J$. Every later generator anticommutes with
+$J$, so $Q\Gamma_iQ=0$ for $i>3$. On $Q$ choose a density
+matrix with eigenvalues $\lambda,1-\lambda$.
+The Pauli identity gives
+\[
+ S=2-\tr\rho^2=1+2\lambda(1-\lambda).
+\]
+This construction also works for $K=3$, when there are no later
+generators.
+\end{proof}
+
+\section{Quantitative rank-two stability}
+Order the eigenvalues as $\lambda_1\geq\lambda_2\geq\cdots$.
+\begin{theorem}\label{stability}
+Suppose $S\geq3/2-\varepsilon$, with $0\leq\varepsilon<1/2$,
+and put $r=\sqrt{2\varepsilon}$. Let $Q$ project onto any two
+top orthonormal eigenvectors and set $t=\tr((I-Q)\rho)$.
+Then
+\[
+ \frac12-\varepsilon\leq\lambda_1\leq\frac{1+r}{2},
+ \qquad
+ t\leq\frac{2\varepsilon}{1-\lambda_1}
+ \leq\frac{4\varepsilon}{1-r}.
+\]
+In particular the normalized rank-two state
+$\tau=Q\rho Q/(1-t)$ satisfies
+\[
+ \boxed{\,\|\rho-\tau\|_1=2t
+       \leq\frac{8\varepsilon}{1-r}\,},
+\qquad
+ \boxed{\,\|\rho-Q/2\|_1
+       \leq r+\frac{8\varepsilon}{1-r}\,}.
+\]
+These are trace norms, not half trace distances. Each upper bound may be truncated at the maximum trace norm distance of two.
+\end{theorem}
+\begin{proof}
+Equations \eqref{first}--\eqref{second} imply
+\[
+ \frac12-\varepsilon\leq P\leq\frac12+\varepsilon.
+\]
+Since $P\leq\lambda_1$, the lower bound on $\lambda_1$ follows.
+Theorem~\ref{spectral} gives the upper bound if $\lambda_1\geq1/2$;
+it is immediate otherwise. In both cases
+\[
+ (\lambda_1-1/2)^2\leq\varepsilon/2,
+\]
+because $\varepsilon^2\leq\varepsilon/2$.
+In particular $q=1-\lambda_1\geq(1-r)/2>0$.
+Since every eigenvalue after the first is at most
+$\lambda_2=q-t$,
+\[
+ P\leq\lambda_1^2+\lambda_2q
+   =\frac12+2(\lambda_1-\tfrac12)^2-qt
+   \leq\frac12+\varepsilon-qt.
+\]
+Comparing with $P\geq1/2-\varepsilon$ gives $qt\leq2\varepsilon$.
+The state has rank at least two, because a pure state has $S\leq1$.
+
+The matrices $\rho,\tau,Q/2$ commute, so their trace-norm distances
+are sums of absolute eigenvalue differences. Normalization inside
+$Q$ increases its total mass by exactly $t$, while the omitted
+mass is $t$, giving $\|\rho-\tau\|_1=2t$.
+Also $\lambda_2\leq1/2$, and
+\[
+ \|\rho-Q/2\|_1
+ =2t+(2\lambda_1-1)_+
+ \leq2t+r.
+\]
+Substitute the bound on $t$.
+\end{proof}
+
+At $\varepsilon=0$, the state is exactly uniform on a rank-two
+support, which the preceding overlap equality theorem identifies
+as an invariant Pauli-triple subspace. For positive $\varepsilon$,
+the present theorem asserts spectral approximation only; it does
+not supply a bound on the leakage of Clifford generators from $Q$.
+In fact, the standard constant-output MoE strategy takes Alice in
+a pure eigenstate of a unit Clifford direction and has $S=1$,
+while attaining the conjectured game value. Thus near-maximal
+overlap is not a necessary condition for attaining that value.
+Any future use of this theorem for MoE needs a separately justified
+hypothesis on a specifically constructed state, not an identification
+of the two optimization objectives.
+
+\section{An exact obstruction from a three-dimensional memory}
+Let
+\[
+ t_i(\sigma)=\|\sqrt{\sigma}\Gamma_i\sqrt{\sigma}\|_1.
+\]
+A purification of $\sigma$ into a memory of dimension
+$\operatorname{rank}\sigma$ permits optimal single-receiver
+guessing probability $(1+t_i)/2$ for key $i$. Indeed, in a Schmidt
+basis the signed conditional memory state is the transpose of
+$\sqrt{\sigma}\Gamma_i\sqrt{\sigma}$, and maximizing over Hermitian
+contractions gives its trace norm. This concerns one receiver,
+not simultaneous success by two receivers.
+
+\begin{proposition}\label{counter}
+There is a rank-three $\sigma$ for five anticommuting observables
+on $\mathbb C^4$ with
+\[
+ (t_1,t_2,t_3,t_4,t_5)
+   =\left(\tfrac56,\tfrac56,\tfrac56,\tfrac56,\tfrac23\right),
+ \qquad \sum_i t_i^2=\frac{29}{9}>3.
+\]
+Its uniform-key single-receiver guessing probability is $9/10$.
+\end{proposition}
+\begin{proof}
+In the computational basis use
+\[
+ (\Gamma_1,\ldots,\Gamma_5)
+   =(X\otimes I,Y\otimes I,Z\otimes X,Z\otimes Y,Z\otimes Z),
+\quad
+ v=\frac1{\sqrt8}(2,1+i,1+i,0)^{\mathsf T}.
+\]
+Direct multiplication gives
+$a_i=\langle v,\Gamma_i v\rangle=1/2$ for $i\leq4$ and $a_5=0$.
+Set $Q=I-|v\rangle\langle v|$ and $\sigma=Q/3$.
+For any one of these generators $G$, write it in the splitting
+$\mathbb C v\oplus v^\perp$ as
+\[
+ G=\begin{pmatrix}a&w^\dagger\\w&A\end{pmatrix}.
+\]
+The identity $G^2=I$ gives
+$\|w\|^2=1-a^2$, $Aw=-aw$, and $A^2+ww^\dagger=I$.
+Here $|a|<1$, so $w\ne0$. On the two-dimensional orthogonal
+complement of $w$ in $v^\perp$, $A$ is a reflection.
+Since $\tr G=0$, $\tr A=-a$, its other two eigenvalues sum to
+zero and are $1,-1$. Thus the eigenvalues of $QGQ$ on $Q$ are
+$1,-1,-a$, and
+\[
+ t_i=\|Q\Gamma_iQ/3\|_1=(2+|a_i|)/3.
+\]
+The claimed biases, their squared sum, and the success probability
+follow.
+\end{proof}
+
+A slightly larger explicit value is available without claiming
+optimality. Choose $v$ in the $+1$ eigenspace of
+$5^{-1/2}\sum_i\Gamma_i$. Ordinary Clifford uncertainty forces
+$a_i=1/\sqrt5$ for all $i$.
+The same compression calculation for $Q/3$ gives
+\[
+ t_i=\frac{2+1/\sqrt5}{3},\quad
+ \sum_i t_i^2=\frac{21+4\sqrt5}{9},\quad
+ P_{\rm guess}=\frac{5+1/\sqrt5}{6}.
+\]
+The rational example in Proposition~\ref{counter} has been verified
+independently by exact characteristic polynomials. Both examples
+rule out an attempted dimension-free marginal bound of three.
+Neither is a physical counterexample to the tripartite MoE
+conjecture.
+
+\section{Validation and remaining questions}
+The standalone program \texttt{verify-clifford-stability.py} uses
+Gaussian integers and rational arithmetic. It checks the sharpened
+spectral inequalities and both stability estimates on $64$
+rational-spectrum states at $K=3,\ldots,10$, using rational real
+and imaginary Givens rotations of Hadamard bases. All $64$ states
+lie in the stated near-maximum regime. It also checks $24$ sharp
+examples with largest eigenvalue $1/2$, $4/5$, or $7/10$.
+For the rank-three obstruction it computes all five characteristic
+polynomials by Newton identities, without numerical diagonalization.
+
+The bounds concern one quantum memory. They give no complete memory-dimension law or optimal tripartite strategy.
+
+An application to the guessing game requires a separate proof of the overlap hypothesis for the state being tested.
+
+\paragraph{Related results.} For the relationship between Pauli encodings and the anticommuting game, see Botteron, Designolle and Fawzi~\cite{BDF}.
+
+\begin{thebibliography}{9}
+\bibitem{WW} S. Wehner and A. Winter,
+\emph{Higher entropic uncertainty relations for anti-commuting
+observables}, Journal of Mathematical Physics 49, 062105 (2008).
+\url{https://arxiv.org/abs/0710.1185v2}.
+\bibitem{BDF} P. Botteron, S. Designolle, and O. Fawzi,
+\emph{Pauli Encodings \& Unclonable Encryption} (2026), version 2.
+\url{https://arxiv.org/html/2607.28602v2}.
+The unrestricted anticommuting MoE problem is the broader target;
+the results here concern auxiliary overlap and single-memory
+quantities.
+\end{thebibliography}
+\end{document}

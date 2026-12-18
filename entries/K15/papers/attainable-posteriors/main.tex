@@ -1,0 +1,385 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={All attainable parity posteriors and sharp confidence bounds under conditional class independence},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{attainable-posteriors-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 007}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Bin}{\operatorname{Bin}}
+\title{All attainable parity posteriors and sharp confidence bounds under conditional class independence}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+For a four-letter source we require Eve to render the two class words independent conditional on her record. We characterise the attainable posterior means of a prescribed parity on $k$ coordinates by two moments. We obtain exact upper tails for all confidence levels, including simultaneous thresholds on disjoint sets. For exact certification and $x>1,k\ge2$, joint processing strictly beats every strategy which processes each coordinate just once by a locally admissible channel chosen from earlier outputs. A finite binomial thinning construction attains the second-moment upper bound for all $k$. This is an auxiliary disclosure problem. Conjecture 7.1 of Khesin, Tung and Vedula concerns independence of any selected pair of output bits and does not require certification of a class event.
+\end{abstract}
+
+\section*{Relation to prior work}
+Renner and Wolf proposed the four-letter distribution. Khesin, Tung and Vedula developed the binarization questions for this source in Section 7. The hypotheses on the local rules and on the processing of the side information are specified here for each result~\cite{prior1,prior2}.
+
+\section{Precise problem and result}
+The \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{four-letter source} with $x=8a\ge1$ gives the following single-coordinate masses and Eve labels, normalised by $8(1+x)$:
+\[
+\begin{array}{c|cccc}
+ X\backslash Y&0&1&2&3\\\hline
+ 0&1(0)&1(1)&x[02]&x[03]\\
+ 1&1(1)&1(0)&x[12]&x[13]\\
+ 2&x[20]&x[21]&2(0)&0\\
+ 3&x[30]&x[31]&0&2(1)
+\end{array}
+\]
+Consider $n$ independent copies. Write $A_i=1$ for Alice's letter in $\{0,1\}$ and $A_i=-1$ otherwise. Use the opposite convention for Bob, with $B_i=1$ on $\{2,3\}$. The signs are marginally fair, with
+\[
+ \E[A_iB_i]=\lambda=\frac{x-1}{x+1},\qquad
+ \Pr(A_i=a,B_i=b)=\tfrac14(1+\lambda ab).
+\]
+Eve observes the word $Z$ of labels. Call a stochastic processing $R$ of $Z$ admissible if $A$ and $B$ as entire words are conditionally independent given $R$. Fix a nonempty set $S$ of $k$ coordinates and a target sign $\varepsilon\in\{-1,1\}$. A record certifies this target when
+\[
+ \Pr\left(\prod_{i\in S} A_i=\varepsilon\,\middle|\,R\right)=1.
+\]
+Only the designated sign counts as success. A certificate for the other sign earns no credit.
+
+For comparison define a sequential strategy as follows. At each step, based on the transcript so far, choose an unprocessed coordinate and an admissible single-coordinate channel. Reveal that output and never use the coordinate again. The record retains the transcript. The choices use only earlier outputs and independent randomness, with no access to unused or previously hidden raw labels. The process is continued until all sites have been processed. Such a strategy is admissible because the posterior factors over sites given this transcript.
+
+\begin{theorem}\label{result}
+For finite $x\ge1$, the maximal probabilities of certifying the designated sign are
+\[
+ \begin{array}{ll}
+ \displaystyle \frac{\lambda^k}{1+\lambda^k}
+   &\text{among all admissible joint channels},\\[7pt]
+ \displaystyle \frac{\lambda^k}{1+\lambda}
+   &\text{among the sequential strategies defined above}.
+ \end{array}
+\]
+Both maxima are attained by finite channels. The first is strictly greater if $x>1$ and $k\ge2$.
+\end{theorem}
+The distinction is between two explicitly defined classes of processing. The second bound does not cover strategies which revisit earlier raw labels or retain hidden information about them for later steps.
+
+\section{Posterior representation and upper bound}
+For completeness we give the posterior representation in sign coordinates. Conditional on a single shared label, the class orientations $(1,-1)$ and $(-1,1)$ are equally likely. Each private label fixes one diagonal pair. Conditional on the whole $Z$, then on any stochastic processing $R$, the joint word law is invariant under swapping $A_i$ with $B_i$ at any selected sites.
+
+If $R$ is admissible, swapping all sites gives equal conditional marginals. Swapping only $i$ replaces $A_i$ by $B_i$ independent of the remaining $A$ sites given $R$, so the original $A_i$ is also independent of its remaining sites. Thus, given $R$, all $2n$ signs are independent, with common conditional mean $t_i$ for $A_i,B_i$ at each site. In particular
+\begin{equation}\label{mom}
+ \E\prod_{i\in J}t_i\prod_{i\in K}t_i^2
+ =\begin{cases}
+       0 & J\ne\varnothing,\\
+       \lambda^{|K|} & J=\varnothing
+   \end{cases}
+ \qquad (J\cap K=\varnothing).
+\end{equation}
+This follows by taking the mixed moments of $A_i$ for $i\in J$ and $A_iB_i$ for $i\in K$.
+
+Conversely let $t\in[-1,1]^n$ have any law satisfying \eqref{mom}. In an auxiliary model draw $t$ and then all signs independently with those site means. The probability of $(a,b)$ given $t$ is
+\[
+          4^{-n}\prod_{i=1}^n(1+a_it_i)(1+b_it_i).
+\]
+Expanding and using \eqref{mom} recovers the source word matrix. Let $U_i$ specify the diagonal sign if $A_i=B_i$ and a common symbol otherwise. Eve knows $U$ from $Z$. Under the auxiliary law, given $U,t$, all off-diagonal orientations are independent fair coins. This is exactly the source law given $U$. Therefore Eve can sample $t$ by the auxiliary conditional law given $U$, which realises the specified posterior and is admissible. Finite laws require only finite channels. This gives the implementability condition without assuming access to the actual off-diagonal orientations.
+
+Define $T=\varepsilon\prod_{i\in S}t_i$. By \eqref{mom}, $\E T=0$ and $\E T^2=\lambda^k$. The event of certification is precisely $T=1$. Hence
+\[
+ \Pr(T=1)(1+\lambda^k)^2
+  \le \E(T+\lambda^k)^2=\lambda^k(1+\lambda^k).
+\]
+For equality $T$ must equal $-\lambda^k$ on failure. At $x=1$ the upper bound is zero and ignoring all labels is admissible. Below assume $0<\lambda<1$.
+
+\section{A finite thinning construction}
+It suffices to construct the law on the $k$ specified sites. Independent admissible processing on other sites can, for example, reveal $U_i$ only on a random fraction of diagonal labels as described in the last section.
+
+\begin{lemma}\label{thin}
+There is an exchangeable random vector $(q_1,\ldots,q_k)$ in $(0,1]^k$ of finite support such that
+\[
+  \E\prod_{i\in K}q_i=\lambda^{|K|}\quad(K\subseteq[k]),\qquad
+  \prod_{i=1}^k q_i\in\{1,\lambda^{2k}\}.
+\]
+The probability of product one is $\lambda^k/(1+\lambda^k)$.
+\end{lemma}
+\begin{proof}
+Start with all $k$ sites present. Set
+\[
+ p_{k+1}=1,\qquad
+ p_h=\frac{1-\lambda}{1-\lambda^{2k/h}}\quad(1\le h\le k),
+ \qquad p_0=1-\lambda.
+\]
+These satisfy $p_0<p_1<\cdots<p_{k+1}$. At stages $h=k,k-1,\ldots,1$, retain each present site independently with probability $p_h/p_{h+1}$, using fresh randomness. If exactly $h$ sites are present just after stage $h$, stop with this set $D$ and size $H=h$. Otherwise continue. A path reaching stage $h$ has at most $h$ present sites, by induction starting at $k$. A path never stopping in those stages thus ends with the empty set and $H=0$. The rule uses only a finite number of observations.
+
+For analysis let all paths continue independently through the remaining thinning stages down to $0$, ignoring the stop rule thereafter. The final survival indicators $V_i$ are independent Bernoulli variables with parameter $p_0$. Given the stopped history with $H=h>0$, the survival indicators on $D$ are conditionally independent with parameter
+\[
+                    p_0/p_h=1-\lambda^{2k/h}.
+\]
+All other sites are absent. Given $H=0$ none survive. Define $q_i=\lambda^{2k/h}$ on $D$ when $h>0$ and $q_i=1$ elsewhere. The vector is exchangeable. Its product is $\lambda^{2k}$ on $H>0$ and one on $H=0$. Conditional independence after stopping gives
+\[
+ \E\prod_{i\in K}q_i=\Pr(V_i=0\text{ for all }i\in K)=\lambda^{|K|}.
+\]
+Using $K=[k]$ determines $\Pr(H=0)=(\lambda^k-\lambda^{2k})/(1-\lambda^{2k})$ as claimed.
+\end{proof}
+
+For an explicit count recursion let $m_j$ denote the unstopped mass entering stage $h$ with $j$ sites. Initially $m_k=1$ and the other entries vanish. With $r=p_h/p_{h+1}$ compute
+\[
+ b_i=\sum_{j=i}^h m_j \binom{j}{i}r^i(1-r)^{j-i},\qquad
+ \Pr(H=h)=b_h,\qquad m_i\leftarrow b_i\quad(0\le i<h).
+\]
+At the end $\Pr(H=0)=m_0$. Given $H$, the set $D$ is a uniformly random subset of that size.
+
+\paragraph{Choosing the signs.}
+Conditionally on the vector from Lemma~\ref{thin}, choose a uniform vector $\sigma$ of signs with product $\varepsilon$ on $H=0$ and $-\varepsilon$ on $H>0$. Set $t_i=\sigma_i\sqrt{q_i}$. The even moments in \eqref{mom} follow from the lemma. If $\varnothing\ne J\subsetneq[k]$, flipping one sign in $J$ and one outside $J$ leaves the prescribed product unchanged and reverses the mixed moment integrand. Thus its expectation is zero. For $J=[k]$ the set $K$ is empty and
+\[
+ T=\varepsilon\prod_{i=1}^k t_i=
+ \begin{cases}1&H=0,\\ -\lambda^k&H>0.\end{cases}
+\]
+Its mean vanishes by the probability in the lemma. This verifies all mixed moments, so the posterior law is implementable. Its success probability attains the joint bound.
+
+\section{All attainable parity posteriors}
+The construction yields more than the certification optimum. Here and below $T=\varepsilon\E[\prod_{i\in S}A_i\mid R]$ and $v=\lambda^k$. The conditional probability of the designated parity is $(1+T)/2$.
+
+\begin{theorem}\label{alllaws}
+A probability law on $[-1,1]$ occurs as the law of $T$ under admissible joint processing if and only if it has mean zero and second moment $v$. Every such law of finite support has an implementation by a finite channel. The statement for general probability laws allows a standard Borel record space.
+\end{theorem}
+\begin{proof}
+Necessity was proved in \eqref{mom}. If $\lambda=0$ the only law is concentrated at zero, realised by a constant record. Suppose $0<\lambda<1$. For a given candidate law let $\mu$ denote its image under squaring, with mean $v$ on $[0,1]$. We first construct a vector $q$ on the $k$ selected sites with
+\begin{equation}\label{lift}
+  \prod_i q_i\sim\mu,\qquad 0\le q_i\le1,\qquad
+  \E\prod_{i\in K}q_i=\lambda^{|K|}\quad(K\subseteq[k]).
+\end{equation}
+
+For the point mass at $v$ use $q_i=\lambda$. For a two-point law supported at $b<v<a$ set
+\[
+                  L=\lambda/a^{1/k},\qquad z=b/a .
+\]
+Then $0<L<1$ and $0\le z<L^k$. Repeat the thinning proof of Lemma~\ref{thin} with
+\[
+ p_{k+1}=1,\qquad p_h=(1-L)/(1-z^{1/h}),\qquad
+ p_0=1-L .
+\]
+The sequence $p_0,\ldots,p_{k+1}$ is nondecreasing. When $z=0$ several stages have retention probability one, and the same stopping rule applies. Define $\widetilde q_i=z^{1/h}$ on the stopped set of size $h>0$ and $\widetilde q_i=1$ elsewhere. Conditional survival probabilities after stopping are $1-\widetilde q_i$. Thus
+$\E\prod_{i\in K}\widetilde q_i=L^{|K|}$ and the full product is either $1$ or $z$. Now multiply each $\widetilde q_i$ by $a^{1/k}$. The resulting mixed moments are exactly those in \eqref{lift}, and the product has support in $\{b,a\}$ with mean $v$. This determines its two masses uniquely.
+
+For clarity any $\mu$ of mean $v$ is a mixture of the preceding laws. Keep its atom at $v$ and write
+\[
+       m=\int_{b<v}(v-b)\,\mu(db)=\int_{a>v}(a-v)\,\mu(da).
+\]
+When $m=0$ there is nothing else to construct. Otherwise mix the mean-$v$ laws on $\{b,a\}$ using the measure
+\[
+          (a-b)\,\mu(db)\mu(da)/m,\qquad b<v<a .
+\]
+Their masses at $b,a$ are $(a-v)/(a-b)$ and $(v-b)/(a-b)$ respectively. Integrating these masses gives back the portions of $\mu$ below and above $v$, including the correct total mixing mass. All the thinning probabilities are measurable in $b,a$.
+
+Finally, conditional on the obtained product $Q=\prod_iq_i$, draw $T_*$ from the prescribed conditional law given $T_*^2=Q$. Choose signs uniformly given $\prod_i\sigma_i=\varepsilon\operatorname{sgn} T_*$, with either convention at zero, and set $t_i=\sigma_i\sqrt{q_i}$. For any nonempty proper set $J$ of sites with odd exponent, the same two-sign flip as before gives zero mixed moment. For $J=[k]$ the needed equality follows from $\varepsilon\prod_i t_i=T_*$ and $\E T_*=0$. The remaining moments are \eqref{lift}. The posterior representation gives an admissible channel. For a finite target law every mixture used here can be taken finite.
+\end{proof}
+
+\section{Every confidence threshold and disjoint constraints}
+The scalar tail formula is the classical bounded-support two-moment bound of A. De Schepper and B. Heijnen, \emph{General restrictions on tail probabilities} (1995). See \href{https://arxiv.org/pdf/2010.07784\#page=39}{Roos et al., Appendix B, Eq.~(67)} with variable $1+T$, mean one, variance $v$ and upper endpoint two. Theorem~\ref{alllaws} shows that its extremisers can actually be obtained from the constrained record of this source. We give the elementary argument to handle simultaneous constraints as well.
+
+For $0<v<1$ define
+\[
+ B(v,y)=
+ \begin{cases}
+  1 & -1\le y\le -v,\\[2pt]
+  \displaystyle 1-\frac{v+y}{2(1+y)} & -v\le y\le v,\\[6pt]
+  \displaystyle \frac{v}{v+y^2} & v\le y\le 1.
+ \end{cases}
+\]
+The formulas agree at both common endpoints. Set $B(0,y)=\ind_{\{y\le0\}}$.
+
+\begin{theorem}\label{tail}
+For $-1\le y\le1$, the maximum of $\Pr(T\ge y)$ is $B(v,y)$. More generally fix disjoint nonempty sets $S_j$, signs $\varepsilon_j$, and thresholds $y_j\in[-1,1]$. Write $T_j=\varepsilon_j\E[\prod_{i\in S_j}A_i\mid R]$, $v_j=\lambda^{|S_j|}$. Then
+\[
+        \max_R \Pr(T_j\ge y_j\text{ for all }j)
+           =\prod_j B(v_j,y_j).
+\]
+Here the maxima range over admissible joint channels, and finite channels suffice. In particular simultaneous exact certification has optimal probability $\prod_j v_j/(1+v_j)$.
+\end{theorem}
+\begin{proof}
+For $\lambda=0$ all posteriors in question are identically zero. Assume $\lambda>0$. We give a nonnegative quadratic majorant of the threshold indicator on $[-1,1]$ and a matching distribution in each range. Theorem~\ref{alllaws} implements every distribution below.
+
+If $y\le-v$ the constant one suffices. The mean-zero distribution on $\{-v,1\}$ has second moment $v$ and succeeds surely.
+
+If $-v\le y\le v$, use
+\[
+          P(t)=1-\frac{(t-y)(t-1)}{2(1+y)}.
+\]
+On $[y,1]$ it is at least one, and on $[-1,y]$ it is nonnegative by concavity and its endpoint values. Its expectation is the middle expression for $B$. Let $s=(1-v)/(1-y^2)$ and $r=1-s$. Put mass $s$ at $y$, $(r+ys)/2$ at $-1$ and $(r-ys)/2$ at $1$. These are nonnegative since
+$r-|y|s=(v-|y|)/(1-|y|)$. Their mean is zero and second moment $v$. The majorant is tight on this support. At $y=0$ the law has mass $1-v$ at zero and $v/2$ at each endpoint.
+
+If $v\le y\le1$, the majorant
+\[
+           P(t)=\frac{(t+v/y)^2}{(y+v/y)^2}
+\]
+has expectation $v/(v+y^2)$. Place that mass at $y$ and the rest at $-v/y$. Both values lie in the required interval, the two moments agree, and the majorant is tight. When $y^2=v$ the square is deterministic and the two signs are equiprobable. This uses the point mass case of \eqref{lift}. At $y=v$ this law agrees with the middle construction.
+
+For disjoint sets multiply the majorants. Their nonnegativity gives a pointwise upper bound on the simultaneous indicator. Each factor has degree at most two in every $t_i$ and distinct factors have disjoint variables. Consequently \eqref{mom} factors the expectation of their product into the individual expectations, regardless of any dependence of the record across sets. Independent use of the optimal finite channels on each set, with any admissible channel on the remaining coordinates, attains the product.
+\end{proof}
+
+\section{Sequential optimum}
+For a fresh site and a locally admissible channel, $\E t_i^2=\lambda$ gives $\Pr(|t_i|=1)\le\lambda$. The one-site upper bound gives $\Pr(t_i=s)\le\lambda/(1+\lambda)$ for either preassigned sign $s$. Conditional on any previous transcript these bounds still hold for the newly chosen site, because its source law is unchanged. The first $k-1$ selected sites in $S$ must all have deterministic signs to permit certification. Once these signs are known, the last site in $S$ must certify a prescribed sign. Iterated conditioning gives the upper bound $\lambda^{k-1}\lambda/(1+\lambda)$, even with interleaved sites outside $S$.
+
+For each of the first $k-1$ sites, reveal the diagonal sign with probability $2\lambda/(1+\lambda)$ on a diagonal label, and otherwise report a common symbol. Each diagonal orientation has mass $(1+\lambda)/4$. This leaves equal mass $(1-\lambda)/4$ on each of the four class pairs under the common symbol, so the channel is admissible and certifies either sign with total probability $\lambda$. This procedure works on unselected sites as well. On the last selected site use the already proved joint construction for one site with the required target, choosing any target if an earlier step failed. The success probability is exactly $\lambda^k/(1+\lambda)$. This concludes Theorem~\ref{result}.
+
+\paragraph{Scope.}
+The strict improvement quantifies the benefit of joint processing for this auxiliary objective. The required class independence and the reward for a specified parity both differ from the original erasure problem. Neither an erasing channel for arbitrary stochastic rules nor a counterexample to Conjecture 7.1 follows from this comparison.
+
+\paragraph{Checks.}
+The embedded JavaScript runs the count recursion, enumerates every stopped subset and every permitted sign pattern, and reconstructs the posterior mixture matrix. For $k=1$ through $5$, four positive correlations and both targets it covers $5456$ records across $40$ cases. The remaining suite checks $162$ two-point product constructions and $18$ mixtures, $240$ threshold cases including zero correlation and equalities at the breakpoints, and $75$ pairs of disjoint constraints. It samples the majorants on a grid and makes $19480$ numerical equality comparisons. The maximum discrepancy was below $3\cdot10^{-15}$. To replay, extract lines beginning with \texttt{\% KP }, remove those five characters and run with Node.js. The finite checks supplement the proof.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Andrey Boris Khesin, Andrew Tung, Karthik Vedula. \emph{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. \href{https://arxiv.org/abs/2308.09031v2}{arXiv:2308.09031v2 (2023)}. \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{p. 16}.
+\bibitem{prior2} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\end{thebibliography}
+\end{document}
+% KP "use strict";
+% KP let cases=0,checks=0,worst=0,records=0;
+% KP const sum=a=>a.reduce((x,y)=>x+y,0),seq=n=>Array.from({length:n},(_,i)=>i);
+% KP function eq(a,b){worst=Math.max(worst,Math.abs(a-b));checks++;if(Math.abs(a-b)>1e-9)throw Error([a,b])}
+% KP const C=(n,k)=>k?C(n-1,k-1)*n/k:1;
+% KP const bit=(i,k)=>(i>>k)&1,pop=i=>i?pop(i>>1)+(i&1):0;
+% KP function run(k,l,target){
+% KP  let p=1,N=1<<k,m=seq(k+1).map(i=>+(i===k)),stops=m.map(()=>0);
+% KP  let final=m.map(()=>0);
+% KP  for(let h=k;h>=1;h--){
+% KP    let r=(1-l)/(1-l**(2*k/h));
+% KP    let next=m.map(()=>0);
+% KP    for(let j=0;j<=h;j++)for(let i=0;i<=j;i++)
+% KP       next[i]+=m[j]*C(j,i)*(r/p)**i*(1-r/p)**(j-i);
+% KP    p=r;stops[h]=next[h];next[h]=0;m=next;
+% KP  }
+% KP  stops[0]=m[0];
+% KP  eq(sum(stops),1);eq(stops[0],l**k/(1+l**k));
+% KP  let mat=seq(N).map(()=>seq(N).map(()=>0));
+% KP  for(let h=0;h<=k;h++){
+% KP    let a=h?l**(k/h):1;
+% KP    for(let j=0;j<=h;j++)final[j]+=stops[h]*C(h,j)*(1-a*a)**j*a**(2*(h-j));
+% KP    for(let H=0;H<N;H++)if(pop(H)===h)for(let S=0;S<N;S++){
+% KP      if((-1)**pop(S)!==(h?-target:target))continue;
+% KP      records++;
+% KP      let w=stops[h]/(C(k,h)*N/2);
+% KP      let P=seq(N).map(v=>{
+% KP        let z=1;
+% KP        for(let i=0;i<k;i++)z*=(1+(bit(v,i)===bit(S,i)?1:-1)*(bit(H,i)?a:1))/2;
+% KP        return z;
+% KP      });
+% KP      for(let u=0;u<N;u++)for(let v=0;v<N;v++)mat[u][v]+=w*P[u]*P[v];
+% KP    }
+% KP  }
+% KP  for(let j=0;j<=k;j++)eq(final[j],C(k,j)*(1-l)**j*l**(k-j));
+% KP  for(let u=0;u<N;u++)for(let v=0;v<N;v++)
+% KP    eq(mat[u][v],((1-l)/4)**pop(u^v)*((1+l)/4)**(k-pop(u^v)));
+% KP  cases++;
+% KP }
+% KP for(let l of [.1,.5,.7,.9])for(let k=1;k<=5;k++)for(let target of [-1,1])run(k,l,target);
+% KP 
+% KP let tails=0,lifts=0,mixed=0,blocks=0;
+% KP function weights(v,y){
+% KP  if(v===0)return [[0,1]];
+% KP  if(y<=-v)return [[-v,1/(1+v)],[1,v/(1+v)]];
+% KP  if(y>=v)return [[y,v/(v+y*y)],[-v/y,y*y/(v+y*y)]];
+% KP  const r=(v-y*y)/(1-y*y),s=1-r;
+% KP  return [[y,s],[-1,(r+y*s)/2],[1,(r-y*s)/2]];
+% KP }
+% KP function momentLaw(k,l,a,b){
+% KP  const v=l**k;
+% KP  let expect=seq(1<<k).map(()=>0);
+% KP  let p=1,m=seq(k+1).map(i=>+(i===k)),stops=m.map(()=>0);
+% KP  let theta=l/a**(1/k);
+% KP  for(let h=k;h>=1;h--){
+% KP    let r=(1-theta)/(1-(b/a)**(1/h)),next=m.map(()=>0);
+% KP    for(let j=0;j<=h;j++)for(let i=0;i<=j;i++)
+% KP      next[i]+=m[j]*C(j,i)*(r/p)**i*(1-r/p)**(j-i);
+% KP    p=r;stops[h]=next[h];next[h]=0;m=next;
+% KP  }
+% KP  stops[0]=m[0];
+% KP  eq(stops[0],(v-b)/(a-b));eq(sum(stops),1);
+% KP  for(let H=0;H<1<<k;H++){
+% KP    let h=pop(H),w=stops[h]/C(k,h);
+% KP    for(let U=0;U<1<<k;U++){
+% KP      let prod=a**(pop(U)/k)*(h?(b/a)**(pop(U&H)/h):1);
+% KP      expect[U]+=w*prod;
+% KP      if(U===(1<<k)-1)eq(prod,h?b:a);
+% KP    }
+% KP  }
+% KP  for(let U=0;U<1<<k;U++)eq(expect[U],l**pop(U));
+% KP  lifts++;
+% KP }
+% KP function upper(v,y,t){
+% KP  if(v===0)return y<=0?1:(t/y)**2;
+% KP  if(y<=-v)return 1;
+% KP  return y>=v?((t+v/y)/(y+v/y))**2:1-(t-y)*(t-1)/(2*(1+y));
+% KP }
+% KP function probability(v,y){
+% KP  return v===0?+(y<=0):y<=-v?1:y>=v?v/(v+y*y):1-(v+y)/(2*(1+y));
+% KP }
+% KP for(let k=1;k<=6;k++)for(let l of [0,.25,.5,.9]){
+% KP  let v=l**k;
+% KP  for(let y of [-1,-(1+v)/2,-v,-v/2,0,v/2,v,Math.sqrt(v),(1+v)/2,1]){
+% KP    let law=weights(v,y);
+% KP    eq(sum(law.map(([t,p])=>p)),1);
+% KP    eq(sum(law.map(([t,p])=>t*p)),0);eq(sum(law.map(([t,p])=>t*t*p)),v);
+% KP    eq(sum(law.map(([t,p])=>+(t>=y)*p)),probability(v,y));
+% KP    for(let i=-125;i<=125;i++)if(upper(v,y,i/125)+1e-10<+(i/125>=y))throw Error("tail");
+% KP    tails++;
+% KP  }
+% KP  if(!l)continue;
+% KP  for(let b of [0,v/3,v*.9])for(let a of [v+(1-v)/4,(1+v)/2,1])momentLaw(k,l,a,b);
+% KP  let mu=[[0,.25*(1-v)],[v,.75],[1,.25*v]];
+% KP  // Add two further support points with mean v.
+% KP  mu=mu.map(([t,p])=>[t,.5*p]).concat([[v/2,(1-v)/(2-v)], [1,v/(2*(2-v))]]);
+% KP  let mass=seq(mu.length).map(()=>0),M=sum(mu.map(([q,p])=>p*Math.max(q-v,0)));
+% KP  for(let i=0;i<mu.length;i++)for(let j=0;j<mu.length;j++){
+% KP     let [b,p]=mu[i],[a,r]=mu[j];
+% KP     if(!(b<v&&a>v))continue;
+% KP     let w=(a-b)*p*r/M;
+% KP     mass[i]+=w*(a-v)/(a-b);mass[j]+=w*(v-b)/(a-b);
+% KP  }
+% KP  mu.forEach(([q,p],i)=>{if(q===v)mass[i]=p;eq(mass[i],p)});mixed++;
+% KP }
+% KP for(let l of [.25,.5,.9])for(let x of [-.5,0,.2,.8,1])for(let y of [-.3,0,.3,.9,1]){
+% KP  let a=l**2,b=l**3,p=0,q=0;
+% KP  for(let [t,u] of weights(a,x))for(let [z,w] of weights(b,y)){
+% KP    p+=u*w*+(t>=x)*+(z>=y);q+=u*w*upper(a,x,t)*upper(b,y,z);
+% KP  }
+% KP  eq(p,probability(a,x)*probability(b,y));eq(q,p);blocks++;
+% KP }
+% KP console.log(JSON.stringify({cases,checks,records,tails,lifts,mixed,blocks,worst}));

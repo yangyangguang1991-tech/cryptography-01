@@ -1,0 +1,3 @@
+Running hidden-surplus/communication-1.cjs
+{"ntests":8634,"overlapChecks":200,"conditionings":2318,"isometries":198,"maxerr":3.189818446120399e-16}
+Passed 1 supplementary checks.

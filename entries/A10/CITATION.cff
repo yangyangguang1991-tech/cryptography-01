@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite CRY-01-A10 in Cryptography, Volume I. Cite the underlying papers separately."
+type: dataset
+title: "CRY-01-A10 — The constant-field conjecture in the secret-sharing appendix"
+version: "1.0.0"
+authors:
+  - family-names: "Yang"
+    given-names: "Yang-Guang"
+    orcid: "https://orcid.org/0000-0001-9236-7544"
+license:
+  - CC-BY-4.0
+  - MIT
+abstract: "This independent derivation of the geometric splitting-field assertion uses Laurent series and existing results on split fibers. The weighted count keeps the characteristic condition needed for tame ramification."
+url: "https://github.com/yangyangguang1991-tech/cryptography-01/tree/main/entries/A10"

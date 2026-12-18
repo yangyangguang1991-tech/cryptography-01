@@ -1,0 +1,108 @@
+{
+  "identifier": "CRY-01-K19",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C093",
+      "argv": [
+        "check.py"
+      ],
+      "suite": "global",
+      "extended": false,
+      "output": "repro/receipts/global/check.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:53:33Z",
+      "end": "2026-12-18T20:53:52Z",
+      "code": 0,
+      "seconds": 18.953,
+      "program_sha256": "143b36e8a4c1526d476525fa8a2b3ac127d710a01b1e07c32ee7629a121e1f0a",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "8de91494dd16cf805b34e68459930e32fcfd6f1f06454e027bd9693b33802107",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/global/check.py.txt",
+      "replay_sha256": "3341346b6ef344204250fc3250e9d09da719431c9e68a60a7811a832ecb7ed1d",
+      "published_log_sha256": "3341346b6ef344204250fc3250e9d09da719431c9e68a60a7811a832ecb7ed1d"
+    },
+    {
+      "id": "C098",
+      "argv": [
+        "surrogate_check.py"
+      ],
+      "suite": "surrogate",
+      "extended": false,
+      "output": "repro/receipts/surrogate/surrogate_check.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:32Z",
+      "end": "2026-12-18T20:59:35Z",
+      "code": 0,
+      "seconds": 3.656,
+      "program_sha256": "09bd72d22ad28a515fd88fd247821f2c069b429fe9c2594df5737ef773d33a19",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "658848775950fd20028694e7c9a8980e18719a801b192670225dbfaa5083a0ce",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/surrogate/surrogate_check.py.txt",
+      "replay_sha256": "fdbddf21882616bf27fd50d4cf1a570e1d78760baaed2499c0d87f6fb470b196",
+      "published_log_sha256": "fdbddf21882616bf27fd50d4cf1a570e1d78760baaed2499c0d87f6fb470b196"
+    },
+    {
+      "id": "C099",
+      "argv": [
+        "absolute-covariance.cjs"
+      ],
+      "suite": "manuscript-tests",
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/absolute-covariance.cjs.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:58:57Z",
+      "end": "2026-12-18T20:59:01Z",
+      "code": 0,
+      "seconds": 4.188,
+      "program_sha256": "3433ad7152019a3379dff2cd4a3cc20deaf6c5bd1e675443870abd7bea55f6a1",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "1f023d3cb2c6bfbd864cb328ea96ececcda1f5cd1abec0cdec9a47f52d5104db",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/manuscript-tests/absolute-covariance.cjs.txt",
+      "replay_sha256": "1f023d3cb2c6bfbd864cb328ea96ececcda1f5cd1abec0cdec9a47f52d5104db",
+      "published_log_sha256": "1f023d3cb2c6bfbd864cb328ea96ececcda1f5cd1abec0cdec9a47f52d5104db"
+    },
+    {
+      "id": "C100",
+      "argv": [
+        "lipschitz.cjs"
+      ],
+      "suite": "manuscript-tests",
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/lipschitz.cjs.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:56:01Z",
+      "end": "2026-12-18T20:56:20Z",
+      "code": 0,
+      "seconds": 18.094,
+      "program_sha256": "287b8679732599c6234b2d3fca406ca71e05c48c346d940d6f603c8e52db9605",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "7fcad70ca6627c5f25d88e5f6861b5417598e0c2be12122b83fa42c764c41f60",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/manuscript-tests/lipschitz.cjs.txt",
+      "replay_sha256": "7fcad70ca6627c5f25d88e5f6861b5417598e0c2be12122b83fa42c764c41f60",
+      "published_log_sha256": "7fcad70ca6627c5f25d88e5f6861b5417598e0c2be12122b83fa42c764c41f60"
+    }
+  ],
+  "supplementary": []
+}

@@ -1,0 +1,1 @@
+{"verified": true, "complete_unsigned_menus": 4181, "thinning_scalar_identities": 260, "distinct_label_sampling_checks": 84, "maximum_discarded_terms_per_nonempty_parity": 4, "composite_error_bound_numerator": 106}

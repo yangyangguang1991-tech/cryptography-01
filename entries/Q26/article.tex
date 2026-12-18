@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Finite classical memory for Haar-distributed keys},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{Q26-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-Q26}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Finite classical memory for Haar-distributed keys}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+For a Haar-random conjugate of a balanced traceless reflection $D$ in even dimension $d$, suppose one complete receiver marginal is measure-and-prepare with at most $L$ outcomes, where $L\ge1$ is an integer. The optimal joint bias is $\max_{r_1+\cdots+r_L=d}\sum_j A_{r_j}/d$ over nonnegative integer ranks, with $A_r=\mathbb E_U|\operatorname{Tr}(P_r UDU^\dagger)|$ for any rank-$r$ orthogonal projection $P_r$.
+\end{abstract}
+
+\section{Argument}
+The outcome index can be sent to both receivers. A posterior mode is optimal, so the objective is the sum over effects of a convex unitarily invariant function. At fixed trace the extreme eigenvalue lists have at most one fractional entry. Interpolate between the two adjacent integer ranks. The vector of fractional parts has integral sum, so express it as a mixture of binary vectors of that sum. Some integer partition does at least as well. Orthogonal projections of those ranks realize the partition. For example, three qubit trine effects have traces $2/3$ and rank one each. Rounding the traces to $(1,1,0)$ preserves their sum but requires a new orthogonal pair. The projectors onto any two old directions have squared overlap $1/4$, so their sum has eigenvalues $1/2$ and $3/2$. For $L\ge d$ the bias reduces to $\binom d{d/2}2^{-d}$. The auxiliary calculations evaluate the integrals and the separate two-copy twirl.
+
+\section{Scope and limitations}
+The restriction is classical outcome count, not preserved quantum memory. A discrete subgroup comparison at the second moment need not persist at higher moments. Zeros pad shorter rank lists. For $d=2$ and $L=1$ the only rank is two, with bias zero by tracelessness. At $d=4$ the rank-one and rank-two means are $3/8$ and $2/5$. Complementation gives $A_3=A_1$. Enumerating the partitions of four gives biases $0,1/5,23/80,3/8$ for $L=1,2,3,4$, respectively. Convert a bias $b$ to success by $(1+b)/2$.
+
+\section{Relation to prior work}
+The Haar-random encoding is compared with the uncloneable-bit construction of Bhattacharyya, Broadbent and Culf. The memory restriction is part of the optimization~\cite{prior1}.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Classical outcome budgets for a Haar key}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q26/papers/haar-memory/main.pdf}{CRY-01-Q26}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{A Sharp Clifford Overlap Tradeoff and Bounds with One Bounded Quantum Memory}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q26/papers/overlap/main.pdf}{CRY-01-Q26}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Archishna Bhattacharyya, Anne Broadbent, Eric Culf. \emph{The uncloneable bit exists}. \href{https://arxiv.org/abs/2603.08916v3}{arXiv:2603.08916v3 (2026)}.
+\end{thebibliography}
+\end{document}

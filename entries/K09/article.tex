@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Vanishing intrinsic information when one side is binary},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{K09-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-K09}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Vanishing intrinsic information when one side is binary}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+For a finite source $(X,B,Z)$ with $|X|=m$ and binary $B$, vanishing intrinsic information has a finite semidefinite feasibility test with block order at most $\lfloor m/2\rfloor+1$. For two binary terminals second-order cones suffice.
+\end{abstract}
+
+\section{Argument}
+In each degraded slice fix the posterior probability of the binary outcome. Rank one then becomes a system of homogeneous linear constraints on label weights. Extreme rays have support at most $m+1$. Enumerate supports and the intervals where their polynomial generators are nonnegative, then represent the resulting truncated moment cones by semidefinite blocks. The attached argument supplies the endpoints, sparse generators, sharpness example and a verifier for a strict certificate.
+
+\section{Scope and limitations}
+The test decides vanishing. It does not evaluate an arbitrary positive infimum. A rational input may require irrational transition probabilities.
+
+\section{Relation to prior work}
+Intrinsic information is due to Maurer and Wolf. Christandl, Renner and Wolf give a cardinality bound. Khesin, Tung and Vedula and Pauwels, Gisin and Renner supply the secrecy context. The conic criterion assumes a binary terminal~\cite{prior1,prior2,prior3,prior4}.
+
+\paragraph{Supporting manuscript.} See~\cite{cry1} for details and the scope of the argument.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{An exact conic test for vanishing intrinsic information with a binary terminal}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K09/papers/binary-cones/main.pdf}{CRY-01-K09}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Andrey Boris Khesin, Andrew Tung, Karthik Vedula. \emph{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. \href{https://arxiv.org/abs/2308.09031v2}{arXiv:2308.09031v2 (2023)}. \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{p. 16}.
+\bibitem{prior2} Jef Pauwels, Nicolas Gisin, Renato Renner. \emph{Bipartite Bound Information Exists}. \href{https://arxiv.org/abs/2607.25838v2}{arXiv:2607.25838v2 (2026)}. \href{https://arxiv.org/pdf/2607.25838v2\#page=14}{p. 14}.
+\bibitem{prior3} Ueli Maurer, Stefan Wolf. \emph{Unconditionally Secure Key Agreement and the Intrinsic Conditional Information}. \href{https://crypto.ethz.ch/publications/MauWol99a.html}{IEEE Transactions on Information Theory 45 (1999), 499--514}.
+\bibitem{prior4} Matthias Christandl, Renato Renner, Stefan Wolf. \emph{A Property of the Intrinsic Mutual Information}. \href{https://crypto.ethz.ch/publications/files/ChReWo03b.pdf}{ISIT 2003}.
+\end{thebibliography}
+\end{document}

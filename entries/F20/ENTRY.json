@@ -1,0 +1,91 @@
+{
+  "id": "F20",
+  "title": "Optimal risk for a fixed comparison prior",
+  "field": "Distribution testing, zero knowledge and communication",
+  "classification": "Scoped result",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "For two explicitly specified coordinate priors, the optimal Bayes error with a hard budget of $S$ adaptive queries equals one half of the expected minimum of two likelihoods under the fair reference law. The hypotheses have equal prior, and each hidden sign is drawn once and retained. At $a=1$ the two ports have disjoint supports conditional on the signs, yet the hypotheses can have overlapping observation laws. At this endpoint the error is $\\frac12\\mathbb E[2^{J-T}]$, where $T$ counts core records and $J$ counts occupied boxes.",
+  "status": "The proof specifies a fixed equal-prior experiment with retained independent signs. The risk is for this experiment only. The finite calculations test its formulas. No unrestricted minimax or priority claim is made.",
+  "focus": "The Bayes rule integrates the smaller of the two likelihoods under the fair reference measure. At disjointness each occupied box contributes one free sign. Hence the endpoint mass is 2 raised to the difference between occupied boxes and core records, before the prior factor.",
+  "start_page": 2,
+  "start_heading": "Optimal testing risk for two coordinate priors",
+  "primary": "papers/comparison-risk/main.pdf",
+  "reading_copy": "F20.pdf",
+  "pages": 5,
+  "papers": [
+    {
+      "path": "papers/comparison-risk/main.pdf",
+      "title": "Optimal testing risk for two coordinate priors",
+      "start": 2,
+      "end": 5,
+      "document": "comparison-risk"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/comparison-risk/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/2611.26951v1#page=22",
+    "https://arxiv.org/abs/2611.26951v1"
+  ],
+  "associated_identifiers": [],
+  "source_sha256": "9beab8208b27ef09933bbf61175ffe09b456ddc21ce8beaf60b48497526a93f7",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-F20",
+  "scope": "The proof specifies a fixed equal-prior experiment with retained independent signs. The risk is for this experiment only. The finite calculations test its formulas. No unrestricted minimax or priority claim is made.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "The sampling problem of Canonne et al. motivates the experiment. We compute Bayes risk for a particular pair of priors and do not identify it with unrestricted minimax risk.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F20/papers/comparison-risk/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "F20.pdf",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/comparison-risk/main.pdf",
+    "papers/comparison-risk/main.tex",
+    "proofs/scope.json",
+    "proofs/scope.py",
+    "reader.html",
+    "record.json",
+    "repro/receipts/risk/dense.py.txt",
+    "repro/receipts/risk/endpoint.py.txt",
+    "repro/risk/dense.json",
+    "repro/risk/dense.py",
+    "repro/risk/endpoint.json",
+    "repro/risk/endpoint.py",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "The two hypotheses have equal prior and hidden signs persist across queries. At the disjoint endpoint the port supports are disjoint conditional on the signs. The observation laws under the hypotheses can still overlap.",
+  "checks": "CHECKS.json",
+  "read_sha256": "68d3be0cafe86d50ae611dcb9c97e856782de9b58e6836eda294c81cc3ccb95d",
+  "article_source_sha256": "3a7fdabf030a806148cd8f1127a2fc64fb7ca7260d19e1759f71ca20d7089363",
+  "article_pdf_sha256": "7c17b419f591e2a1b7fbe14133f80737783af7235de8d734f678e5835f807454",
+  "build_report": "BUILD-REPORT.json"
+}

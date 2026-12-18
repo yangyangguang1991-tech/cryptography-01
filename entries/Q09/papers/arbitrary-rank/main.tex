@@ -1,0 +1,274 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={An exact bound for every Clifford rank for sufficiently many questions},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{arbitrary-rank-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 006}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{theorem}{Theorem}
+\title{An exact bound for every Clifford rank for sufficiently many questions}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We bound the joint success probability in the anticommuting monogamy game when one receiver measures real Clifford directions and scalar observables. The bound is sharp for sufficiently many questions, uniformly over the Clifford rank. The argument uses a congruence transformation and estimates on the associated covariance matrix.
+\end{abstract}
+
+\section*{Relation to prior work}
+The underlying conjecture is due to Botteron et al. The additional Clifford-direction restriction at one receiver is essential in the proof~\cite{prior1}.
+
+\begin{theorem} There exists an absolute integer $K_0$ such that for every $K\ge K_0$, every referee Clifford tuple, every Bob tuple of real Clifford directions of arbitrary rank together with any number of scalar labels, and every Charlie tuple of reflections, the operator of twice the uniform joint success probability minus one is bounded above by $qI$, where $q=K^{-1/2}$. In particular the bound is exact even if the rank grows as $K$. Bob may also be an orthogonal direct sum of such tuples. This result constrains one receiver. The general conjecture in \href{https://arxiv.org/html/2410.23064v2}{Botteron et al., Eq.~(12)} allows arbitrary reflections at both receivers, beyond the class treated here. This proof gives no numerical value of $K_0$.
+
+\end{theorem}
+\section{Notation and elementary cases}
+
+Write $X_i=\Gamma_i B_i$, $Y_i=\Gamma_i C_i$, $Q_i=(I+X_i)/2$ with tensor identities suppressed. The $\Gamma_i$ are pairwise anticommuting self-adjoint unitaries. Write
+\[
+ b=q^2,\qquad H=\sum_i b\big(Q_i(I+Y_i)-I\big).
+\]
+In a fixed block let $S$ consist of the $m$ nonscalar labels of Bob. On $S$, $B_i=\sum_j n_{ij}\sigma_j$ for real unit vectors $n_i$ and pairwise anticommuting self-adjoint unitaries $\sigma_j$. Define
+\[
+ \mathcal E T_i=\sum_{i\in S} b T_i,\qquad r=mb,\qquad
+ X_0=\sum_{i\notin S} bX_i,\qquad X=\mathcal E X_i.
+\]
+Each scalar label contributes at most $bX_i$, and $X_0^2=q^2(1-r)I$.
+
+If $r\le 2q+2b$, set $U=\mathcal E(X_i+Y_i)/2$, $V=\mathcal E(X_i-Y_i)/2$ and $D=\mathcal E(I-B_i C_i)/2$. Then $H\preceq X_0+U-D$. For $i\ne j$, $X_i$ anticommutes with $Y_j$. Therefore $(X_0+U)^2=q^2I+V^2-2bD$. Cauchy--Schwarz gives $V^2\preceq rD$. Applying $L\preceq(q^2I+L^2)/(2q)$ to $L=X_0+U$ proves $H\preceq qI$.
+
+Henceforth $r>2q+2b$. Define
+\[
+ a=r+2q,\qquad p=r/a\in(1/2,1),\qquad
+ \ell=q/\sqrt r=1/\sqrt m,\qquad z=q/r.
+\]
+We will rule out a sequence of violations with $K\to\infty$. Along such a sequence $\ell\to0$ even when $r\to0$.
+
+\section{An adjustable congruence}
+
+The following computation allows general Bob tuples. Let
+\[
+ A_i=(X+B_i X B_i)/2,\qquad V_i=X-A_i,\qquad A=\mathcal E A_i.
+\]
+The operator $V_i$ commutes with $X_i$ and anticommutes with $Y_i$. This follows by expanding the referee letters, since the coefficient at $i$ vanishes and every other Bob coefficient of $V_i$ anticommutes with $B_i$. Also $\|V_i\|\le r<a$. Conjugating $(aI-V_i)(aI+V_i)^{-1}$ by $Y_i$ gives its inverse, so the positive operator dominates $Y_i$. Indeed for positive invertible $D$ with $Y_i D Y_i=D^{-1}$, the Hermitian $D^{-1/2}Y_iD^{-1/2}$ squares to the identity. This gives
+\[
+ H\preceq X_0-rI+a\,\mathcal E (I+X_i)(aI+V_i)^{-1}.
+\]
+
+Let $P$ be Hermitian, commuting with $X$ and anticommuting with $X_0$. Put $L=X-P$, $F=aI+L$ and assume $\|L\|<a$. Put
+\[
+ \Delta=\mathcal E (A_i-P)(I+X_i)(aI+V_i)^{-1}(A_i-P).
+\]
+Then
+\begin{equation}
+\begin{aligned}
+ F(H-qI)F\preceq{}&(a^2 I-L^2)(X_0-qI)\\
+ &+a\big(2qP+A-P^2+brI+\Delta\big).
+\end{aligned}
+\end{equation}
+To verify (1), substitute $F=(aI+V_i)+(A_i-P)$ into the positive summands. The terms of degree zero and one in $A_i-P$ sum to
+\[
+ (rI+X)(aI+2L)-\mathcal E(I+X_i)V_i
+ =(rI+X)(aI+2L)-rX+A-X^2+brI .
+\]
+Here $\mathcal E X_i V_i=X^2-br I$, by pairing $i\ne j$ in the commutator expansion $\sum_{i,j\in S}b^2\Gamma_i\Gamma_j[B_i,B_j]/2$. Also $F X_0 F=(a^2 I-L^2)X_0$. Collect terms using $2XL-X^2=L^2-P^2$ and $a=r+2q$.
+
+\section{Covariance and diagonal comparison}
+
+Diagonalise $\rho=m^{-1}\sum_{i\in S} n_i n_i^\top$ and rotate the $\sigma_j$ correspondingly. Let $w_j$ denote the positive eigenvalues of $\rho$ with sum one. On the referee define
+\[
+ G_j=(m w_j)^{-1/2}\sum_{i\in S} n_{ij}\Gamma_i .
+\]
+These are anticommuting reflections, so $U_j=G_j\sigma_j$ are commuting reflections. Put
+\[
+ T=\sum_j\sqrt{w_j}U_j,\qquad Y=\sum_j w_j^{3/2}U_j,\qquad h=\sum_j w_j^2 .
+\]
+Here $Y$ is a referee--Bob operator distinct from the individual $Y_i$. The identities $(\sigma_j+B_i\sigma_j B_i)/2=n_{ij}B_i$ give
+\[
+ X=q\sqrt r\,T,\qquad A=q r^{3/2}Y,\qquad
+ A_i^2=br u_i I,\qquad u_i=n_i^\top\rho n_i,\qquad
+ \mathcal E u_i=r h .
+\]
+In particular $\|A_i\|\le q\sqrt r$. All the $U_j$ anticommute with $X_0$. In (1) we will use a real linear combination $P$ of the $U_j$, or a scalar multiple of $A$. Then $A,P,L$ commute and anticommute with $X_0$.
+
+If $\Delta\preceq D_0$ for a matrix $D_0$ diagonal in the $U_j$ and commuting with $X_0$, define
+\[
+ \alpha=\frac{a(br I-P^2+D_0)}{a^2 I-L^2},\qquad
+ \beta=\frac{a(2qP+A)}{a^2 I-L^2}.
+\]
+All fractions of commuting Hermitian operators denote ordinary spectral quotients. Since $\beta$ anticommutes with $X_0$,
+\[
+ X_0+\beta-qI\preceq(\beta^2-q^2rI)/(2q).
+\]
+Consequently it suffices to verify
+\begin{equation}
+   \frac{2\alpha}{qr}+\frac{\beta^2}{q^2r}\preceq I .       
+\end{equation}
+Indeed $a^2 I-L^2$ commutes with all the resulting terms in (1). For a violation there must be a sign sector violating (2) for any such admissible comparison.
+
+Assume now that a sequence of violations exists. By taking subsequences we may assume that $p$ and $w=\max_j w_j$ converge. We use different choices of $P$ in three cases.
+
+\section{Near a pure covariance}
+
+Suppose $w\to1$ and let $\epsilon=1-w$. If $w=1$ the active observables are all signed copies of one reflection. All Bob observables then commute and $H\preceq X_0+X\preceq qI$ by squaring. We can thus take $\epsilon>0$.
+
+Take $P=q\sqrt{rw}\,U_1$ with $w_1=w$. Then $\|L\|\le r\sqrt\epsilon$ by Cauchy--Schwarz and rank at most $m$. Moreover
+\[
+ \|A-rwP\|\le q r^{3/2}\epsilon^{3/2},\qquad
+ \|V_i\|\le r(\sqrt\epsilon+2\ell).
+\]
+The first bound follows by summing the powers $w_j^{3/2}$ off the first coordinate. For the second use $V_i=L+P-A_i$. Since $h\le w^2+\epsilon^2$, we have
+\[
+ \mathcal E (A_i-P)^2=br^2h I-2AP+rP^2
+ \preceq br^2\epsilon(1+2\sqrt\epsilon) I .
+\]
+For all sufficiently large members of the sequence we may use
+\[
+ D_0=\frac{2br^2\epsilon(1+2\sqrt\epsilon)}{a-r(\sqrt\epsilon+2\ell)} I
+\]
+because $0\preceq I+X_i\preceq2I$ and $X_i$ commutes with $V_i$. Setting $d=1-p^2\epsilon$ gives the bounds
+\[
+ \frac{2\alpha}{qr}\preceq
+ \frac{(1-p)\epsilon}{d}
+  \left(1+\frac{2p(1+2\sqrt\epsilon)}{1-p(\sqrt\epsilon+2\ell)}\right)I,\qquad
+ \frac{\|\beta\|}{q\sqrt r}\le
+ \frac{\sqrt w(1-p\epsilon)+p\epsilon^{3/2}}{d}.
+\]
+As $\ell,\epsilon\to0$, the first right side plus the square of the second is
+\[
+ 1+\epsilon\big[(1-p)(1+2p)-1-2p+2p^2\big]+o(\epsilon)
+    =1-p\epsilon+o(\epsilon).
+\]
+All remainders are uniform for $1/2\le p\le1$, since the denominators tend to one uniformly. This is strictly below one, a contradiction.
+
+\section{A common comparison for the remaining cases}
+
+We may assume $\lim w<1$. Set
+\[
+  P=A/r=q\sqrt r\,Y,\quad x=\ell\sum_j\sqrt{w_j}\in[0,1],
+  \quad s=1-x^2,\quad D=1-p^2x^2,\quad v=\min(1,x+\ell).
+\]
+After taking another subsequence we may assume $x$ converges. We have
+\[
+ \|L\|\le q\sqrt r\sum_j\sqrt{w_j}(1-w_j)\le r x,\qquad
+ \|V_i\|\le rv .
+\]
+In particular $F$ is invertible. Since $\mathcal E (A_i-P)^2=br^2(hI-Y^2)$, we can take
+\[
+ D_0=\frac{2br^2(hI-Y^2)}{a-rv}.
+\]
+This is positive by its sum-of-squares representation. In a sector with $Y$-eigenvalue $y=\sum_j\delta_j w_j^{3/2}$, $\delta_j\in\{-1,1\}$, one has $|y|\le\sqrt w\le1$. As $2qP+A=aP$, the left side of (2) is bounded above on the sector by
+\begin{equation}
+    \mathcal R=\frac{y^2}{D^2}
+      +\frac{1-p}{D}\left(1-y^2+\frac{2p(h-y^2)}{1-pv}\right).
+\end{equation}
+A putative violation provides a sector with $\mathcal R>1$ at every member of the sequence. Select such sectors and pass to a subsequence so that $h,y$ converge.
+
+\subsection{Moment bounds}
+
+Pad the coordinates by zeros to length $m$, assigning arbitrary signs at zero. Put $\eta_j=\sqrt{w_j}-\ell x$. Then $\sum_j\eta_j^2=s$ and
+\[
+ \sqrt h\le s+2\ell,\qquad
+ |y|\le s^{3/2}+\ell(1+2s).
+\]
+For the first inequality apply the Euclidean triangle inequality to the squared coordinates. The added terms are bounded by $\ell(2x\sqrt s+x^2)\le2\ell$. For the second use $|y|\le\sum_j w_j^{3/2}$ and expand the unsigned cubes, noting $\sum_j\eta_j=0$. Also
+\[
+ \left|y-\sum_j\delta_j\eta_j^3\right|=O(\ell),\qquad
+ \left|h-\sum_j\eta_j^4\right|=O(\ell).
+\]
+Indeed the maximum coordinate difference between $\sqrt{w_j}$ and $\eta_j$ is at most $\ell$, and both vectors have Euclidean norm at most one. Factoring differences of cubes or fourth powers gives these uniform estimates.
+
+For a real unit vector $u$ and arbitrary signs, with $a_j=u_j^2$,
+\[
+ 2\sum_j u_j^4\le1+\left(\sum_j\delta_j u_j^3\right)^2 .
+\]
+To check this use
+\[
+ 1-2\sum_j a_j^2+\sum_j a_j^3
+   =\sum_j a_j(1-a_j)^2
+   \ge\sum_{j<k} a_ja_k(a_j+a_k)
+   \ge2\sum_{j<k}(a_ja_k)^{3/2},
+\]
+which bounds the possible negative cross terms. Applying the inequality to $\eta/\sqrt s$ shows that when the limiting $s$ is positive, the limiting scalars satisfy
+\begin{equation}
+  y^2\le s^3,\qquad h\le\frac{s^2+y^2/s}{2}.             
+\end{equation}
+
+\subsection{The nonsingular limit}
+
+First assume that the limiting $px$ is less than one. We now use $p,x,s,y,h,D$ for their limits. In (3) the limit of $v$ is $x$. If $s=0$, then $x=1$, $p<1$ and $h=y=0$. Thus (3) tends to $1/(1+p)<1$.
+
+For $s>0$, substitute the upper bound on $h$ from (4). The resulting expression is affine in $y^2\in[0,s^3]$. At $y^2=0$ it is strictly below one. Indeed this is equivalent to
+\[
+   (1-p)s^2<(1-px^2)(1-px).
+\]
+For $x<1$, $(1-px^2)\ge s>0$ and $1-px>(1-p)s$, as $p(1-x)+(1-p)x^2>0$.
+
+At $y^2=s^3$, the gap between one and the expression, multiplied by $D^2/p$, is
+\[
+ D(1-px^2)-s^3[1+p(1-p)x^2]-2(1-p)(1+px)x^2s^2 .
+\]
+Using $D=s+(1-p^2)x^2$ and $1-px^2=s+(1-p)x^2$, this is bounded below by
+\[
+ x^2s^2[1-p(1-p)(2x-x^2)] +(1-p)^2(1+p)x^4\ge0 .
+\]
+For this bound replace $(1-p)(2+p)s x^2$ by $(1-p)(2+p)s^2 x^2$ in the expanded product. The result is strictly positive if $x>0$. If $x=0$ the only endpoint with zero gap is $y^2=1$, which cannot occur since $|y|\le\sqrt w$ and $\lim w<1$. Hence the limiting expression is strictly below one, contradicting the choice of sectors.
+
+\subsection{The singular limit}
+
+It remains to consider $p\to1$, $x\to1$. Then $z\to0$ and $\ell\le z=(1-p)/(2p)$. Since $D=1-p^2+p^2s$, the moment bounds give
+\[
+ \limsup\frac{|y|}{D}
+ \le\limsup\left(\frac{\sqrt s}{p^2}
+            +\frac{1+2s}{2p(1+p)}\right)=\frac14,
+ \qquad \frac hD\to0 .
+\]
+The latter follows from $h\le(s+2\ell)^2$ and $D\ge1-p+p^2s$. Since $(1-p)/(1-pv)\le1$ and $(1-p)/D\le1/(1+p)$, (3) has limit superior at most $1/16+1/2<1$. This last contradiction proves the theorem.
+
+\section{What remains}
+
+The argument treats all asymptotic parameter regimes, with no bound on the number of independent Clifford directions and no limitation on the other receiver. It establishes a finite, unspecified threshold by contradiction. It does not classify the exceptional finite values of $K$. For arbitrary Bob reflections the matrices $A_i^2$ need not be scalar, and $A$ need not commute with $X$. The adjustable congruence (1) is still valid for any admissible $P$, but the reduction to (3) need not apply.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. \emph{Towards Unconditional Uncloneable Encryption}. \href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}. \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=12}{p. 12}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,5 @@
+Running polynomial-table/polynomial-table.cjs
+{"cases":9100,"chains":208736,"hashes":4650,"tests":[{"value":[0.515625,0.5,0.5,0.5],"tail":[0.015625,0,0,0],"negative":0},{"value":[0.5,0.625,0.5,0.625],"tail":[0,0,0,0],"negative":0},{"value":[0.5,0.5,0.4375,0.4375],"tail":[0,0,0,0],"negative":16},{"value":[0.49609375,0.5,0.5,0.5],"tail":[-0.00390625,0,0,0],"negative":0}]}
+Running simulation-exponents/simulation-exponents.cjs
+{"cuts":900,"records":1816,"events":184320}
+Passed 2 supplementary checks.

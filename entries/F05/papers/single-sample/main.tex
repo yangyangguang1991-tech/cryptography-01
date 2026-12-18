@@ -1,0 +1,142 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={The complete one-sample testing boundary with separate classical input descriptions},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{single-sample-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 147}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\TV}{d_{\rm TV}}
+\newtheorem{theorem}{Theorem}
+\title{The complete one-sample testing boundary with separate classical input descriptions}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+With one sample call in total and a finite communication tree, no pair of classical honest provers knowing their respective distributions can attain the ordinary binomial testing boundary. This includes genuine split tests and a zero near threshold. A boundary strategy would yield uncountably many response maps separated by a fixed distance on a standard probability space.
+\end{abstract}
+
+\section*{Relation to prior work}
+The verification problem of Canonne et al. motivates the statistical experiment. The conclusions depend on the access model, the sample budget and the privacy criterion specified in the statement~\cite{prior1}.
+
+\section{Statement}
+Fix $0\le a<e<1$ and put $p=(1+a)/2$, $q=(1+e)/2$. For $0<s<1$ define
+\[
+        c=\begin{cases}
+             qs/p,&s\le p,\\
+             1-(1-q)(1-s)/(1-p),&s\ge p .
+           \end{cases}
+\]
+This is the power of the most powerful test of size $s$ for the two Bernoulli experiments of parameters $p,q$. The honest verifier has only sampling access to the two distributions and may draw at most one sample in total. Two separated classical honest provers know their respective distributions. They may use arbitrary shared and private random-bit tapes independent of the inputs. The protocol has a finite tree of classical communication at the fixed alphabet size. In particular a fixed deterministic first-prover response map on all possible local message histories takes values in a finite set of such maps. All responses at any fixed input and history are measurable functions of the tapes.
+
+\begin{theorem}
+Already on an alphabet of size four there is no such protocol accepting every honest input at total variation distance at least $e$ with probability at least $c$ and accepting at distance at most $a$ with probability at most $s$ against arbitrary cheating strategies. No privacy assumption is needed.
+\end{theorem}
+
+\section{Sharpness forces orientation information}
+Pad unused calls by an ignored call. Fix a far input $(P_0,P_1)$ at distance exactly $e$ and its honest strategy. Let $w_i$ be the probability of calling source $i$. Let $r_i(x)$ be the joint probability of choosing that source and accepting in the execution that supplies symbol $x$ instead of drawing the sample. In this definition the choice is made before receiving the symbol, so $0\le r_i(x)\le w_i$ and $w_0+w_1=1$. On any alternative pair $(D_0,D_1)$ the same fixed prover strategy has acceptance
+\[
+                     \sum_x \bigl[D_0(x)r_0(x)+D_1(x)r_1(x)\bigr].
+\]
+Set
+\[
+       H=\max_x(r_0(x)+r_1(x)),\qquad
+       M_i=\max_x r_i(x),\qquad L=M_0+M_1 .
+\]
+Then $L\le\min(2H,1)$. The near soundness condition implies
+\[
+                      (1-a)H+aL\le s .
+\]
+Indeed place common mass $1-a$ at a maximiser for $H$ and place each remaining mass $a$ at the corresponding individual maximiser. The resulting distance is at most $a$. On the actual far pair, separate the common part $\min(P_0,P_1)$ from the residual masses. This gives
+\[
+                    c\le (1-e)H+eL .
+\]
+Under the preceding constraints the right side has maximum exactly $c$. For clarity, one has
+\[
+   (1-e)H+eL
+     =\frac{1-e}{1-a}\bigl((1-a)H+aL\bigr)
+                        +\frac{e-a}{1-a}L,
+      \qquad L\le\min(2s/(1+a),1).
+\]
+Both coefficients are positive. Hence both bounds in this display are attained, and the actual far acceptance attains the common-part and residual upper bounds separately. In particular if both distributions have full support, then for every symbol $x$,
+\begin{equation}\label{equality}
+     r_0(x)+r_1(x)=H,\qquad
+     P_i(x)>P_{1-i}(x)\ \Longrightarrow\ r_i(x)=M_i .
+\end{equation}
+The values of $H,L$ are the same on all these input pairs, with
+\[
+ H=s/(1+a),\quad L=2H\quad(s\le p),\qquad
+ H=(s-a)/(1-a),\quad L=1\quad(s\ge p).
+\]
+Thus $L-H>0$ even when the optimal one-bit test splits one atom.
+
+\section{An uncountable family}
+Choose $d>0$ so small that $2d<\min(e,1-e)$. For each real $t\in(0,d)$ define a first-prover input
+\[
+                U_t=(t,d-t,q-d/2,1-q-d/2).
+\]
+For $t<u$ in this interval define a common second-prover input
+\[
+ V_{tu}=\left((t+u)/2,\ d-(t+u)/2,\
+            q-e-(d+t-u)/2,\ 1-q+e-(d+u-t)/2\right).
+\]
+These are fully supported probability vectors. In both pairs $(U_t,V_{tu})$ and $(U_u,V_{tu})$ the third symbol has positive first-source gap $e-(u-t)/2$, and the fourth has the opposite gap. The first two symbols have gaps of magnitude $(u-t)/2$. Thus both distances equal $e$. On the first pair the first source is smaller at symbol one and larger at symbol two. On the second pair these comparisons are reversed.
+
+Use the same external rule on both pairs: feed symbol one if the verifier calls the first source, and symbol two if it calls the second. The acceptance probability is $r_0(1)+r_1(2)$. By~\eqref{equality} this equals $2H-L$ on the first pair and $L$ on the second. Therefore the difference is the fixed positive number $2(L-H)$ for \emph{every} pair $t<u$, regardless of their separation.
+
+\section{Separation on the tape space}
+Put all verifier and prover random tapes on a single common probability space. For each $t$, let $F_t$ be the first prover's deterministic response map on all local histories after its tapes are fixed at input $U_t$. Undefined actions on histories outside a strategy's specification can be assigned a fixed default. The maps take values in a single finite set. Run the two forced experiments at the same tapes and common second-prover input $V_{tu}$. Whenever $F_t=F_u$ the complete transcripts and decisions agree. Hence
+\[
+                         \Pr(F_t\ne F_u)\ge2(L-H)>0
+                         \qquad(t<u).
+\]
+
+On a countable product of random-bit tapes, measurable functions taking values in a fixed finite set form a separable space modulo almost sure equality for the metric $\Pr(F\ne G)$. Indeed each event can be approximated in probability by finite cylinder events, since the approximable events form a sigma algebra containing the cylinders. Approximate the finitely many level sets and resolve overlaps in a fixed order. This gives a countable dense family of finite-cylinder maps. A separable metric space has no uncountable subset with a fixed positive pairwise separation, since disjoint balls of a sufficiently small fixed radius must contain different elements of a countable dense set. This contradicts the interval of maps above.
+
+\paragraph{Scope.}
+The argument uses ordinary random-bit tapes, or more generally a separable probability algebra, and a finite communication tree. It does not restrict the dependence of a prover's deterministic map on its own input. It concerns exact attainment for one total call. The companion \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F15/papers/testing-boundary/main.pdf}{CRY-01-F15} boundary note gives a different argument for every unsplit upper-tail point with positive near threshold and arbitrary finite sample count.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}.
+\end{thebibliography}
+\end{document}

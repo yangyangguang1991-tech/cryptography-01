@@ -1,0 +1,1 @@
+{"physical_single_receiver_states": 72, "commuting_pairs_checked": 91, "complete_commutator_identities": 672, "split": {"weights": [2, 3, 1, 4], "unnormalized_optimum_squared": 50}, "five_cycle_uniform_single_bias": "5^(-1/4)"}

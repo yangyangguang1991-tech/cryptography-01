@@ -1,0 +1,83 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Separating deterministic and randomized binarizations},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{K07-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-K07}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.018}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Separating deterministic\\ and randomized binarizations}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+In the four-letter XOR source ($q=2$) the following property holds exactly when $x\ge1$. For every pair of deterministic one-letter binary rules, some Eve channel makes their outputs conditionally independent. For $1\le x\le26/25$ a stochastic one-letter pair and a deterministic 125-copy pair have strictly positive intrinsic information.
+\end{abstract}
+
+\section{Mathematical setting}
+In the basic source each side has $q$ light and $q$ heavy letters. A light pair has weight one and a shared Eve label from a Latin square. A matched heavy pair of index $j$ has weight $q$ and the same label $j$. Other heavy pairs are absent. Each ordered light-heavy or heavy-light pair has weight $x$ and its own Eve label. Divide by $2q^2(1+x)$. For four letters the light indices are $0,1$, the heavy letters $2,3$, the Latin square is XOR and $x=8a$. Intrinsic information minimizes $I(X;Y\mid W)$ over channels from Eve's record $Z$ to $W$.
+
+\section{Argument}
+Testing class bits gives equal diagonal masses in each slice. Taking square roots of the determinant equations and summing forces $4\le4x$. At $x=1$ merging either heavy pair makes the pooled table rank one. If both heavy pairs are separated but one light pair is merged, keep the shared labels and assign cross cells by heavy symbol. Otherwise orient the two heavy bits alike, merge the shared labels and add only unlike cross outputs. Every binary cell then has mass three. Extra cross mass stays private.
+
+For the separating stochastic rule use $(5,13,0,32)/32$ on both sides. Put $U=32A-9,V=32B-9$. The shared polynomials are $F_i=2(t^2+16(-1)^i)+2(H_i-t)^2$, $H=(-9,23)$. Independently of $i$, list $(H'_j,L_j)$ in lexicographic order from $\{-9,23\}\times\{-4,4\}$, starting at $j=0$. Put $G_j=(H'_j-t)(L_j-t)$. Each cross type occurs twice. Use $d=(432053,567947)$ and $C=(21371,152588,205564,101231)$. The eight quadratics $C_jF_i+d_iG_j$ have negative discriminants. Divide by $\min_i F_i/d_i$ and sum over outputs with $t$ the midpoint of conditional means. The resulting expectation is at least $(1000000-961508x)/(8(1+x))>0$, impossible under independence.
+
+For deterministic implementation use one core draw and 62 disjoint auxiliary draws on each side. Multiply the light indicators by the binary matrix of every nonzero five-bit column twice. Each nonzero character uses 32 coordinates. The absolute conditional mean is one if all 32 corresponding labels are private and zero otherwise. Its average is $(x/(1+x))^{32}$. Hence the joint variation error, averaged over Eve’s outputs for each fixed channel, is at most $62(26/51)^{32}$. Compare the resulting five-bit number with the four integer thresholds. The strict polynomial margin survives this perturbation.
+
+\ifnum\value{page}=1\relax\newpage\fi
+\section{Scope and limitations}
+The length 125 is sufficient. No minimum length or positive key rate is claimed. The local program verifies the integer inequalities, including the perturbation margin.
+
+\section{Relation to prior work}
+Renner and Wolf introduced the four-letter candidate. The binarization question follows Khesin, Tung and Vedula. We distinguish deterministic rules from randomization and compare the formulation with the bound-information work of Pauwels, Gisin and Renner~\cite{prior1,prior2,prior3}.
+
+\paragraph{Supporting manuscript.} See~\cite{cry1} for details and the scope of the argument.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Separating one copy and eliminating local coins on blocks}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K07/papers/private-coins/main.pdf}{CRY-01-K07}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Andrey Boris Khesin, Andrew Tung, Karthik Vedula. \emph{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. \href{https://arxiv.org/abs/2308.09031v2}{arXiv:2308.09031v2 (2023)}. \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{p. 16}.
+\bibitem{prior2} Jef Pauwels, Nicolas Gisin, Renato Renner. \emph{Bipartite Bound Information Exists}. \href{https://arxiv.org/abs/2607.25838v2}{arXiv:2607.25838v2 (2026)}. \href{https://arxiv.org/pdf/2607.25838v2\#page=14}{p. 14}.
+\bibitem{prior3} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\end{thebibliography}
+\end{document}

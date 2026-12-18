@@ -1,0 +1,5 @@
+Exact block passed: 7 rank 6
+Exact block passed: 9 rank 8
+Exact block passed: 3 rank 3
+Exact block passed: 3 rank 2
+All fixed-column exact congruence, PSD, symmetry, and reconstruction checks passed

@@ -1,0 +1,172 @@
+{
+  "identifier": "CRY-01-Q20",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C186",
+      "argv": [
+        "verify-cube.py",
+        "--write",
+        "cube.json"
+      ],
+      "suite": "matrix-cube",
+      "extended": false,
+      "output": "repro/receipts/matrix-cube/verify-cube.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:55:19Z",
+      "end": "2026-12-18T20:55:27Z",
+      "code": 0,
+      "seconds": 8.391,
+      "program_sha256": "5c7fdeab36c4d0b88158bec130fa5bafe0df0f26353c83f57e6bb0e6f8aefd0a",
+      "generated": [
+        "cube.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "f3ca8051b0e45299514992b7d5a282c64a4b16b3b618c1eaaf6db6cad2f7da6f",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/matrix-cube/verify-cube.py.txt",
+      "replay_sha256": "ab316146a7f77554d14d9db4e79279293ffabc4ddb7e2bf25fbf172c92f758ac",
+      "published_log_sha256": "ab316146a7f77554d14d9db4e79279293ffabc4ddb7e2bf25fbf172c92f758ac"
+    },
+    {
+      "id": "C187",
+      "argv": [
+        "verify-polar.py",
+        "--write",
+        "polar.json"
+      ],
+      "suite": "matrix-cube",
+      "extended": false,
+      "output": "repro/receipts/matrix-cube/verify-polar.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:56:04Z",
+      "end": "2026-12-18T20:56:20Z",
+      "code": 0,
+      "seconds": 15.985,
+      "program_sha256": "1062262b98dfe4841d192df4f20093bbc7734ea65a5b4d89442b5a298451f6d9",
+      "generated": [
+        "polar.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "db867ba2a616ed3ae98cec0350ed16be7c4a067b1284f8ae3500a30cad7d52a0",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/matrix-cube/verify-polar.py.txt",
+      "replay_sha256": "7a93b2b5dbfb48fc9a91741f55f2e6e033e709d1243b29a59cce72109a7af144",
+      "published_log_sha256": "7a93b2b5dbfb48fc9a91741f55f2e6e033e709d1243b29a59cce72109a7af144"
+    },
+    {
+      "id": "C188",
+      "argv": [
+        "verify-spin.py",
+        "--write",
+        "spin.json"
+      ],
+      "suite": "matrix-cube",
+      "extended": false,
+      "output": "repro/receipts/matrix-cube/verify-spin.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:55:07Z",
+      "end": "2026-12-18T20:55:18Z",
+      "code": 0,
+      "seconds": 10.86,
+      "program_sha256": "810479209bb73d8290045a897f7c097e01eacb46c5ef8e3c839de8d51171ffad",
+      "generated": [
+        "spin.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "03eabffde436ef5b76cb50229e04beef60d086d5e86094d12ba5e509d67956b9",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/matrix-cube/verify-spin.py.txt",
+      "replay_sha256": "4bf3ccef83b4a92c64bf80cef37e7fb59e56fcf95e4b6e6051394ecfdee40da6",
+      "published_log_sha256": "4bf3ccef83b4a92c64bf80cef37e7fb59e56fcf95e4b6e6051394ecfdee40da6"
+    },
+    {
+      "id": "C189",
+      "argv": [
+        "verify-volume.py",
+        "--write",
+        "volume.json"
+      ],
+      "suite": "matrix-cube",
+      "extended": false,
+      "output": "repro/receipts/matrix-cube/verify-volume.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:56:57Z",
+      "end": "2026-12-18T20:57:04Z",
+      "code": 0,
+      "seconds": 6.953,
+      "program_sha256": "8c6c91e3dddc1e3967acd48f863abcad647cacb243d07e363efdf3ba2d42438d",
+      "generated": [
+        "volume.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "8d2b9f816571b2a035f1317cdba3d7d84a124051714ce55e3d62868914b615fb",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/matrix-cube/verify-volume.py.txt",
+      "replay_sha256": "74b964307d73f3fa878006c2e7fe34f188f7c539c9f76ff884cfd79115a9e7fb",
+      "published_log_sha256": "74b964307d73f3fa878006c2e7fe34f188f7c539c9f76ff884cfd79115a9e7fb"
+    },
+    {
+      "id": "C190",
+      "argv": [
+        "check-spins.py"
+      ],
+      "suite": "pauli",
+      "extended": false,
+      "output": "repro/receipts/pauli/check-spins.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:57:32Z",
+      "end": "2026-12-18T20:57:43Z",
+      "code": 0,
+      "seconds": 10.938,
+      "program_sha256": "64cc296933ba25bf5f5f65bb4b18828681d68083b9371feb67601419b883f825",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "283db645caee076487ebf2495bc33dad7076cf05e5d7ccc8d890329e3634e317",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/pauli/check-spins.py.txt",
+      "replay_sha256": "539a2cf0e29672a0e098bb0fb4c40dc065683cea3ac38f69499fe903d736ee33",
+      "published_log_sha256": "539a2cf0e29672a0e098bb0fb4c40dc065683cea3ac38f69499fe903d736ee33"
+    },
+    {
+      "id": "C191",
+      "argv": [
+        "exterior.py",
+        "--write",
+        "exterior.json"
+      ],
+      "suite": "exterior",
+      "extended": false,
+      "output": "repro/receipts/exterior/exterior.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:57:25Z",
+      "end": "2026-12-18T20:57:36Z",
+      "code": 0,
+      "seconds": 10.641,
+      "program_sha256": "a6d45e4bf1a1f3ba31d14b9a97305225ddf272f719a5fb38e149c094d9628f32",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/exterior/exterior.py.txt",
+      "replay_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "supplementary": []
+}

@@ -1,0 +1,116 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Breaking antipodal symmetry by two adjacent pairs},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{two-pair-separation-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 167}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\title{Breaking antipodal symmetry by two adjacent pairs}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We compare erasure prediction for balanced Boolean functions with the optimum over odd signs. A local counting estimate gives a separating construction in sufficiently large dimensions divisible by four, on an interval that depends on the dimension.
+\end{abstract}
+
+\section*{Relation to prior work}
+Earlier counterexamples to majority optimality are due to Ivanisvili and Xie and to Kamath, Kumar and Manurangsi. The comparison here is with all odd signs, on a dimension-dependent interval~\cite{prior1,prior2}.
+
+\section*{Formulation and proof}
+\begin{thm}
+For every sufficiently large multiple of four $n$, a single balanced Boolean sign strictly beats every odd sign for the absolute posterior objective, simultaneously for $0<p\le1/(n^5+1)$.
+\end{thm}
+Here odd means $f(-z)=-f(z)$. Write $x=p/(1-p)$, $L_k=2^{-n}a_k$, with $a_k$ the absolute face sums as defined in the local envelope proof. The objective after multiplication by $(1+x)^n$ is $\sum L_k x^k$.
+
+\begin{proof}
+Flip input coordinates so singleton correlations are nonnegative. For odd $f$ replace all off-middle values by majority, leaving ties unchanged. This preserves oddness. If the edited mass is $\delta$, the sum of singleton correlations gains at least $4\delta$, since every edited input has absolute coordinate sum at least two. Taking absolute values after editing can only increase the new sum. The change at level $k$ has modulus at most $2\delta\binom nk$ by conditional Jensen. Since $\sum_{k\ge2}\binom nk x^k\le (nx)^2 e^{nx}/2<2x$ for the stated range and large $n$, it suffices to dominate odd majority extensions.
+
+Write $T=\{z:\sum z_i=0\}$. Every balanced extension is monotone and has the same $L_1=\E|\sum z_i|$. Write $a_i=\E[fz_i]$ and $b_{ij}=\E[fz_iz_j]$ in this proof. The four conditional means are $a_i z_i+a_j z_j+b_{ij}z_iz_j$. Monotonicity gives $a_i,a_j\ge|b_{ij}|$ by comparing opposite values of one sign. Thus this pair contributes $(a_i+a_j+\max(|a_i-a_j|,|b_{ij}|))/2$ to $L_2$. Off $T$ all singleton coefficients agree and all quadratic contributions vanish by oddness. For odd extensions $b_{ij}=0$. Relabel so $a_i$ decrease. The variable part of $L_2$ is at most $2^{-n-1}\sum_T|L|$, where $L=\sum_{i<j}(z_i-z_j)$. Taking the sign of $L$ on $T$ with opposite tie labels attains at least this bound by choosing the displayed orientation in every absolute difference, hence attains equality.
+
+Replace the differences for $12,34$ by $z_1z_2,z_3z_4$, calling the result $H$. Use the corresponding linear lower bound on each maximum. Assign positive labels to the upper half of $H$ on $T$, with arbitrary balanced tie-breaking. The resulting variable part is at least $2^{-n-1}\min_c\sum_T|H-c|$: subtract any median and pair the upper and lower halves.
+
+Delete the two selected differences from $L$ to obtain $B$. Let $D$ be the number of unequal selected pairs. Then $H=B+2-2D$. Reversing all signs negates $B$ and preserves $D$. Since $|H-B|\le2$, a median lies in $[-2,2]$. On the middle layer $L$ is divisible by four for $4\mid n$ since $L=-2\sum_i i z_i$ and $\sum_i i$ is even. Hence $H$ is two modulo four. It suffices to compare medians $\pm2$. For $D=0,2$ the variable $B$ is divisible by four. For $D=1$ the removed difference is equally often $\pm2$ conditionally on $B,D$, and for $D=2$ the removed sum has probabilities $1/4,1/2,1/4$ at $-4,0,4$. These follow by independently interchanging the unequal pairs. With $C_j=\#\{z\in T:B=0,D=j\}$, averaging the absolute values gives
+\[
+ \sum_T(|H-2|-|L|)=2C_2,\qquad
+ \sum_T(|H+2|-|L|)=4C_0-2C_2 .
+\]
+Indeed by symmetry the $D=1$ contribution is zero, and for $D$ even all $|B|\ge4$ terms have zero change on averaging $B,-B$.
+
+\paragraph{Local counting estimate.}
+For each $j=0,2$ there are four first-four patterns. Given a pattern, the remaining $N=n-4$ positions require a subset of size $N/2+O(1)$ and position sum $N(N+1)/4+O(N)$. To see integrality, write $b_i=(1+z_i)/2$. The required tail position sum before subtracting the index shift of four is
+$(n(n+1)/2-3b_1-3b_2-7b_3-7b_4)/2$,
+an integer in these cases. We justify the estimate without a uniformity assumption about occupancy.
+
+For independent fair indicators $\xi_l$, $1\le l\le N$, put $U=\sum\xi_l$, $V=\sum l\xi_l$. Uniformly for the indicated offsets the point probability is asymptotic to $4\sqrt3/(\pi N^2)$. Indeed the centered characteristic function is $\prod_l\cos((s+lt)/2)$ on $[-\pi,\pi]^2$. Its modulus is bounded by $\exp(-c\sum_l(1-\cos(s+lt)))$ for an absolute $c>0$. When $|t|\ge 2\pi/N$ the geometric sum has modulus at most $\pi/|t|\le N/2$. For $1/N\le|t|\le2\pi/N$ its normalized modulus converges uniformly as a function of $N|t|$ to $|\sin(y/2)/(y/2)|$, bounded below one there. For $|t|<1/N$ let $s'$ be $s+(N+1)t/2$ reduced to $[-\pi,\pi]$. The real geometric sum equals $\cos s'$ times $\sum_l\cos((l-(N+1)/2)t)$, whose second factor is at least $N\cos(1/2)$ and differs from $N$ by at least $c'N^3t^2$ for $N\ge2$. Thus the modulus is bounded by $\exp(-c''(N(s')^2+N^3t^2))$. In Fourier inversion the phase from the offsets tends to one on the scale $s'=u/\sqrt N,t=v/N^{3/2}$. Periodicity of the uncentered integrand permits the shift in $s$. Taylor expansion gives $\exp(-u^2/8-v^2/96)$ in the limit. Integrating with the Gaussian majorant and factor $(2\pi)^{-2}N^{-2}$ proves the point estimate.
+
+Therefore $C_j\sim 4\cdot2^{n-4}4\sqrt3/(\pi n^2)=2^n\sqrt3/(\pi n^2)$. The $L_2$ gain is at least $(\sqrt3/\pi+o(1))/n^2$. The worst higher-level loss after division by $x^2$ is at most $n^3xe^{nx}/6\le(1+o(1))/(6n^2)$. The difference is strictly positive. The chosen extension is independent of $p$.
+\end{proof}
+A balanced strict affine threshold selects exactly the upper half of the values of a homogeneous linear form. Antipodal symmetry forces a gap around zero and opposite answers. Ties under a fixed threshold convention can first be removed by a sufficiently small threshold shift on the finite cube. The conclusion thus covers balanced affine thresholds. The separate finite envelope proof establishes the first possible dimension.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Paata Ivanisvili, Xinyuan Xie. \emph{Counterexample to majority optimality in NICD with erasures}. \href{https://arxiv.org/abs/2510.20013v1}{arXiv:2510.20013v1 (2025)}.
+\bibitem{prior2} Pritish Kamath, Ravi Kumar, Pasin Manurangsi. \emph{When Majority Fails: Tight Bounds for Correlation Distillation Conjectures}. \href{https://eccc.weizmann.ac.il/report/2026/063/}{ECCC TR26-063 (2026)}.
+\end{thebibliography}
+\end{document}

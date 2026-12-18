@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite CRY-01-R09 in Cryptography, Volume I. Cite the underlying papers separately."
+type: dataset
+title: "CRY-01-R09 — Two-way simulation for partitions and finite group quotients"
+version: "1.0.0"
+authors:
+  - family-names: "Yang"
+    given-names: "Yang-Guang"
+    orcid: "https://orcid.org/0000-0001-9236-7544"
+license:
+  - CC-BY-4.0
+  - MIT
+abstract: "Class-preserving partitions lead to a convex envelope over posterior label laws. For the specified group quotients, uniform lifting and reconstruction of the public randomness give a rate comparison."
+url: "https://github.com/yangyangguang1991-tech/cryptography-01/tree/main/entries/R09"

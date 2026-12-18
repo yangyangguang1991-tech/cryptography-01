@@ -1,0 +1,5 @@
+{
+  "distance_after_seed": "3/8",
+  "guessing_probability_before_seed": "1/8",
+  "pairwise_independent": true
+}

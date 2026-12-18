@@ -1,0 +1,39 @@
+{
+  "identifier": "CRY-01-F19",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C045",
+      "argv": [
+        "f19.py"
+      ],
+      "suite": "example",
+      "extended": false,
+      "output": "repro/receipts/example/f19.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T21:00:27Z",
+      "end": "2026-12-18T21:00:27Z",
+      "code": 0,
+      "seconds": 0.703,
+      "program_sha256": "52d6e924f59c009f8a109b376e6ea9b31a49fcde024907945aae0b7ce4bbe436",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "a004bd0c1be73758b06b05a10d8a4b0764a935e7ed7eba091253db2d47c226e0",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/example/f19.py.txt",
+      "replay_sha256": "afc8926dc80a443d20010a797d3bfcc89f749fba24d11d6e26e048fd9bd2094f",
+      "published_log_sha256": "afc8926dc80a443d20010a797d3bfcc89f749fba24d11d6e26e048fd9bd2094f"
+    }
+  ],
+  "supplementary": []
+}

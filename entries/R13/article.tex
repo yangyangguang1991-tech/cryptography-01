@@ -1,0 +1,78 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Critical zero-rate certificates and a five-symbol obstruction},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{R13-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-R13}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.015}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Critical zero-rate certificates\\ and a five-symbol obstruction}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+For a pairwise critical source with positive diagonal and mutually orthogonal error flags perpendicular to the span of all matching states, the auxiliary zero-rate certificate exists exactly when the nonzero-overlap components are cliques, their directed triangle products balance, and nonnegative subset weights satisfy the singleton, pair and triple moment equations in each component. Four-letter restrictions may all pass even when the full five-letter source fails.
+\end{abstract}
+
+\section{Argument}
+Write $P$ for the joint law and $G$ for the Gram matrix of Eve's pure correct states. Pairwise criticality means $|G_{ij}|^2=\sqrt{P_{ij}P_{ji}/(P_{ii}P_{jj})}$ for each $i\ne j$. In each nonzero-overlap component require a clique, balanced forward and reverse triangle probabilities, and sums of weights over subsets containing a specified singleton, pair or triple equal respectively to $1$, $|G_{ij}|^2$ and $G_{ij}G_{jk}G_{ki}$. These constraints arise by saturation of Cauchy-Schwarz in each pair. Rank-one factors force the directional triangle products. A nonreal triple target is impossible.
+
+The argument follows Mishra and Senthilkumar~\cite[Supplementary Lemma S4, Eq.~(S21)]{prior2} through the sum over components. Their displayed Eq.~(S20) uses the arithmetic mean of the directed error masses. Cauchy--Schwarz across rank-one components gives their geometric mean here. Their Lemma S5 analyzes phase saturation for a critical three-symbol family. Here the equality conditions track the support graph, directional balance and subset moments on arbitrary finite alphabets.
+
+Partition five labels into groups of three and two. Set $r=31/32$ and use overlaps $r^5$ within groups and $r^3$ across groups, with diagonal one. The mean block determinant $(1+2r^5)(1+r^5)-6r^6$ is positive and the remaining eigenvalues are $1-r^5$. Normalize the table with diagonal entries one and symmetric errors $G_{ij}^2$ by its total mass. On every four vertices the exponent distances are nonnegative sums of cut semimetrics. Exponentiating with base $r$ yields cut products. Globally the pair moments would make $1-G_{ij}^2$ a nonnegative sum of cuts. For coefficients $(1,1,1,-1,-1)$ the weighted sum on each cut is $t(1-t)\le0$ for integral $t$. The target gives $4(1-r^{10})-6(1-r^6)>0$, a contradiction.
+
+\newpage \section{Scope and limitations}
+The five-letter source and every positive finite tensor power of it fail this certificate test. Each four-letter restriction has a certificate, which also tensors on that restriction. It does not establish positive distillable key for the five-letter example.
+
+\section{Relation to prior work}
+We compare the auxiliary certificate with the zero-rate methods of Sun, Bhatti and Elkouss and of Mishra and Senthilkumar. Failure of this certificate alone does not imply positive key rate~\cite{prior1,prior2}.
+
+\paragraph{Supporting manuscript.} See~\cite{cry1} for details and the scope of the argument.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Pair thresholds and critical moment certificates}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/R13/papers/flagged-states/main.pdf}{CRY-01-R13}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Shin Sun, Daniel Bhatti, David Elkouss. \emph{Existence of bound secrecy in six-state quantum key distribution}. \href{https://arxiv.org/abs/2611.37185v2}{arXiv:2611.37185v2 (2026)}.
+\bibitem{prior2} Ansh Mishra, Aryan Senthilkumar. \emph{Resolution of the BB84 bound-secrecy problem and exact limits of classical key distillation}. \href{https://arxiv.org/abs/2612.06566v1}{arXiv:2612.06566v1 (2026)}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,144 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Nonattainment on the two extreme segments of the binomial testing frontier},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{boundary-rays-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 012}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{d_{\rm TV}}
+\newtheorem{theorem}{Theorem}
+\title{Nonattainment on the two extreme segments of the binomial testing frontier}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+For any finite number of samples, exact attainment on the first and last linear segments of the ordinary farness-testing frontier is impossible with two classical honest provers knowing only their respective distributions and a finite communication tree. The result includes zero near distance, split atoms on these two segments, and the full one-call frontier. The proof uses one-sided likelihood inequalities followed by differentiation of a near-input acceptance or rejection probability.
+\end{abstract}
+
+\section*{Relation to prior work}
+The verification problem of Canonne et al. motivates the statistical experiment. The conclusions depend on the access model, the sample budget and the privacy criterion specified in the statement~\cite{prior1}.
+
+\section{Statement}
+Fix $m\ge1$ and $0\le a<e<1$. Put $p=(1+a)/2$ and $q=(1+e)/2$. A verifier has only independent sampling access to two distributions and makes at most $m$ calls total, with adaptive oracle choices allowed. The two separated classical honest provers know only their respective input distributions. All parties may use random-bit tapes independent of the inputs, including an arbitrary shared tape for the provers. At a fixed alphabet size the tree of classical messages and termination choices is finite. Each local action at fixed input and history is measurable in the tapes.
+
+\begin{theorem}\label{rays}
+On a four-symbol alphabet suppose a protocol has honest acceptance at least $c$ on every pair at total variation distance at least $e$ and acceptance at most $s$ against cheating strategies on every pair at distance at most $a$. Neither of the following two parameter regimes is possible:
+\begin{align*}
+     &0<s\le p^m,\qquad c=s(q/p)^m,\\
+     &1-(1-p)^m\le s<1,\qquad
+               1-c=(1-s)((1-q)/(1-p))^m .
+\end{align*}
+\end{theorem}
+These are exactly the two extreme linear segments of the upper-tail testing frontier for the two binomial laws. When $m=1$ they cover the whole frontier. No privacy assumption is used. The soundness requirement need only include the strategy of following the honest provers for a fixed different pair.
+
+\section{One-sided likelihood bounds}
+Pad unused calls to obtain exactly $m$ without changing the decision. Fix a fully supported far pair $P_0,P_1$ at distance exactly $e$, with no symbol having equal probabilities. Use its honest strategy on all subsequent experiments. A cell means an ordered pair $(i,x)$ of a source index $i$ and a symbol $x$. Call it correct if $P_i(x)>P_{1-i}(x)$ and wrong otherwise.
+
+\paragraph{First segment.}
+Take $\rho=p/q=(1+a)/(1+e)$ and define
+\[
+            D_i(x)=\rho P_i(x)
+                      +\frac{1-\rho}{e}\bigl(P_{1-i}(x)-P_i(x)\bigr)_+.
+\]
+Each distribution sums to one since each one-sided difference has total mass $e$. We have $D_0-D_1=(a/e)(P_0-P_1)$, giving distance $a$. Both distributions are fully supported. The inequality $D_i(x)\ge \rho P_i(x)$ is strict exactly at wrong cells. Write $A$ for the event of acceptance. All randomness except the samples is common across the two experiments. The likelihood of a complete execution under $D$ divided by its likelihood under $P$ is a product over the realised $m$ calls, even when sources are chosen adaptively. Therefore
+\[
+         s\ge\Pr_D(A)\ge\rho^m\Pr_P(A)\ge\rho^m c=s .
+\]
+Equality implies $\Pr_D(A)=s$ and acceptance has zero probability on executions using any wrong cell.
+
+\paragraph{Last segment.}
+Take $\sigma=(1-p)/(1-q)=(1-a)/(1-e)$ and instead define
+\[
+            D_i(x)=\sigma P_i(x)
+                      -\frac{\sigma-1}{e}\bigl(P_i(x)-P_{1-i}(x)\bigr)_+ .
+\]
+Again each distribution sums to one and $D_0-D_1=(a/e)(P_0-P_1)$. Both are positive since at each symbol the smaller original mass is multiplied by $\sigma$, and the orientation is preserved or becomes a tie. Now $D_i(x)\le\sigma P_i(x)$ with strict inequality at every correct cell. Write $A$ in this case for the event of rejection. We obtain
+\[
+        1-s\le\Pr_D(A)\le\sigma^m\Pr_P(A)\le\sigma^m(1-c)=1-s .
+\]
+Thus $\Pr_D(A)=1-s$ and rejection has zero probability on executions using any correct cell.
+
+\section{Differentiation at the near pair}
+Call correct cells eligible on the first segment and wrong cells eligible on the last segment. In each case every symbol belongs to precisely one eligible cell. Let $F(X)$ be the probability of the chosen event $A$ for arbitrary input probabilities $X_i(x)$ with the fixed far strategy. Expose all random tapes and regard the verifier as receiving a sequence of external symbols. For each possible sequence integrate its event indicator times the product of the corresponding sample probabilities over all tapes. Grouping according to the resulting source sequence represents $F$ as a homogeneous polynomial of degree $m$ in the cells $X_i(x)$, with nonnegative coefficients. This representation uses the same strategy for every $X$. Since $P$ is fully supported, the zero-probability statements above imply that every monomial containing an ineligible cell has coefficient zero.
+
+Let $D$ be the corresponding near pair constructed above. By soundness, $F$ is maximised over near inputs at $D$ on the first segment, and minimised there on the last segment. At $D$ the partial derivatives of $F$ with respect to all eligible cells are equal. To see this for $a>0$, note that $D$ is strictly positive and its orientations are strict. Inside a sufficiently small neighbourhood the distance is the total mass of correct cells minus one, equivalently one minus the total mass of wrong cells. Transfer a small signed amount between any two eligible cells, preserving their total. Keep row sums one by compensating in ineligible cells of each affected source, which exist since $P_0-P_1$ has both signs. These two-sided variations preserve distance and positivity. The compensations have zero derivative, proving the assertion by optimality. If $a=0$, then $D_0=D_1$; transfer the same signed amount between the two symbols in both rows. Each symbol has only one eligible cell and the same derivative conclusion follows.
+
+Euler's identity for the homogeneous polynomial now gives the common eligible derivative
+\[
+      \frac{\partial F}{\partial X_i(x)}(D)=
+      \begin{cases}
+        ms/(1+a),&\text{first segment},\\
+        m(1-s)/(1-a),&\text{last segment}.
+      \end{cases}
+\]
+Indeed the total eligible mass is $1+a$ or $1-a$, respectively. Derivatives at ineligible cells are zero identically.
+
+There is a useful probabilistic interpretation. Choose a call position uniformly from the $m$ positions. Force its output symbol to be $x$, without changing the verifier's choice of oracle. At every other position draw from the corresponding law $D$. The probability of both selecting source $i$ at the forced position and producing event $A$ equals $m^{-1}\partial F/\partial X_i(x)$ at $D$. This follows by differentiating the product for every source and symbol history, counting each occurrence of the chosen cell separately. The same interpretation is valid for ineligible cells using arbitrary distributions at all other positions, since their derivatives vanish identically.
+
+\section{An uncountable family of forced experiments}
+Choose $0<d<\min(e,1-e)/2$. For every real $t\in(0,d)$ use the first-prover input
+\[
+           U_t=(t,d-t,q-d/2,1-q-d/2).
+\]
+For $t<u$ use the common second-prover input
+\[
+ V_{tu}=\left((t+u)/2,\ d-(t+u)/2,\
+          q-e-(d+t-u)/2,\ 1-q+e-(d+u-t)/2\right).
+\]
+These are fully supported probability distributions. For either pair $(U_t,V_{tu})$ or $(U_u,V_{tu})$, the last two gaps have opposite signs and magnitude $e-(u-t)/2$. The first two gaps have opposite signs and magnitude $(u-t)/2$. Both distances are exactly $e$, with no ties. Cell $(0,1)$ is correct on the second pair and wrong on the first.
+
+For these two pairs, take the forced experiment for cell $(0,1)$, using at all other positions the near distributions $D$ built from the pair on which this cell is eligible. Use this same external sampling rule in both executions. The probability of the event consisting of $A$ and a first-source call at the forced position equals $s/(1+a)$ on the eligible pair on the first segment, or $(1-s)/(1-a)$ on the eligible pair on the last segment. It is zero on the other pair. Thus a fixed positive difference holds for every $t<u$.
+
+Couple both executions using the same tapes, forced position and sample randomness. For each $t$ let $M_t$ be the first prover's deterministic response map on its possible local message histories after fixing its tapes. This variable takes values in a fixed finite set. Use defaults for unspecified actions at unreachable histories. On $\{M_t=M_u\}$ the forced transcripts and decisions coincide because the second input is the same and all external rules agree. Hence $\Pr(M_t\ne M_u)$ is bounded below by a fixed positive constant for every $t<u$.
+
+This is impossible on a standard random-bit tape space. Finite-valued measurable maps modulo almost-sure equality are separable in the metric $\Pr(M\ne M')$. Indeed every measurable event can be approximated in probability by a finite cylinder event, since the approximable events form a sigma algebra containing the cylinders. Approximate the finitely many level sets and resolve overlaps in a fixed order. This gives a countable dense collection of maps. A separable metric space cannot contain an uncountable uniformly separated family, as disjoint balls of a fixed positive radius must contain different points of a countable dense set. This proves Theorem~\ref{rays}.
+
+\paragraph{Scope.}
+The proof applies to a finite communication tree and ordinary random-bit tapes, or more generally to a separable probability algebra. It uses the two extreme likelihood ratios and does not address genuine splits of interior score levels. It makes no claim for protocols in which a single honest party is given both distributions.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,49 @@
+{
+  "id": "K18",
+  "title": "Approximation error with a common channel",
+  "topic": "Binarization, intrinsic information and processing channels",
+  "category": "Bounds",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "uniform-approximation"
+  ],
+  "check_suites": [
+    "manuscript-tests"
+  ],
+  "commands": [
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "uniform-approximation.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/uniform-approximation.cjs.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula. New Properties of Intrinsic Information and Their Relation to Bound Secrecy. arXiv:2308.09031v2 (2023)",
+      "url": "https://arxiv.org/abs/2308.09031v2"
+    },
+    {
+      "title": "Renato Renner, Stefan Wolf. New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction. EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+      "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    },
+    {
+      "title": "arXiv 2308.09031v2, page 16",
+      "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+    }
+  ],
+  "scope": "The metrics measure approximate independence using a fixed processing. They are distinct from the rank-one decomposition loss $C_n$. A decaying upper bound at increasing noise does not give an exact zero at finite noise. The normalized covariance bounds apply to four letters and nonconstant rules. The denominator uses unconditional standard deviations.",
+  "dependencies": [
+    "Node.js"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-K18",
+  "collection_id": "CRY-01",
+  "statement": "For the four-letter XOR source ($q=2$) with $x\\ge1$, fix a channel before selecting the two binary rules. The minimax normalized conditional covariance lies between $1/[6(x+1)]$ and $1/[2(x+1)]$. The minimax conditional total variation from independence lies between $1/[16(x+1)]$ and $1/[4(x+1)]$. The bounds are uniform over blocklengths.",
+  "relation_to_prior_work": "Renner and Wolf introduced the four-letter candidate. Khesin, Tung and Vedula ask for exact erasure. We quantify the error of a single channel that is required to apply to multiple rules."
+}

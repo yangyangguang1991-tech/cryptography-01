@@ -1,0 +1,258 @@
+{
+  "identifier": "CRY-01-K04",
+  "version": "1.0.0",
+  "author": "Yang-Guang Yang",
+  "scope": "Project manuscripts and original research data use CC BY 4.0. Software and embedded code use MIT. Preserve the terms of third-party material. This record and its own checksum inventory are excluded. Entry folders have separate inventories.",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "56d1bbf937bf04796682060cc1cd22375a8dd258902745c64955df0960dd69a8",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "ffd5b54debcd179ec73a22702103eba0ce175ff103486f01b5f22c5bd752075e",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "BUILD-REPORT.json",
+      "sha256": "1130b917210d92184fc575f5c55d4cbf81b4a2c404fd90f02587d2bd5e04c4c9",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "BUILD.md",
+      "sha256": "3ef84dceedbd83188f8e9135f01e11f1d7bfcce022f4f347106d43e889711d0a",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "CHECKS.json",
+      "sha256": "d40a2e245f1232f1a9e60fc85ff61af0a4aa7e126417035ce078b12172026787",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "CITATION.cff",
+      "sha256": "e440b8bfa7ede97cd7426e6cf0b9ec969aece292b7959db6eab0c984cebbc5cf",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "ENTRY.json",
+      "sha256": "c7460267d1ac8c7705bbb0e0f4b6af87901d973908969899c641d48c52359da6",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "EVIDENCE.md",
+      "sha256": "fb2831c31872afaed2f056438f10e342a40b31eaad9dab6abc5a3c6c7151d3bc",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "K04.pdf",
+      "sha256": "979cc5ec3aa5e36ea14095224a4ba1bb224cbccba56feaee0b96896d908371e2",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "3496e9a30540f1b431e23ab277c46c755b2737d03e2ffe1ff7c396840b46fafb",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "LICENSES/CC-BY-4.0.txt",
+      "sha256": "9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "LICENSES/MIT.txt",
+      "sha256": "403c71a26cd611fad2f1dbbc8ee7e95fe1160a468fd66a9efedbd9b3171d876b",
+      "license": "MIT"
+    },
+    {
+      "path": "README.md",
+      "sha256": "94d19e40d3e8377b88fbaf429475d4031bb5fcf89817248121f37a2ba14f8312",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "REFERENCES.md",
+      "sha256": "db0b771353c1334b7c07f424d20c6629dd59886c1d61dbd30f0d8888fac07d6b",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "REPRODUCE.md",
+      "sha256": "9c02d37007c082a57745f1ecd23bb3b0b19a1873ce30413ec3508f76cf2896bc",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "REVIEW.md",
+      "sha256": "b87d325d88756548b31004658bd41b19ab4c00d07a05e83650656e485e0880cb",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "RIGHTS.md",
+      "sha256": "c34aa1967cc9bf7eb0270ceec5837feb604cc263b1960cb418a1970293259467",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "THIRD_PARTY.md",
+      "sha256": "0849dff5e676c792cb589a9948c9e682a43a812f4b8ddd9922450875ae17e532",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "article.pdf",
+      "sha256": "64fd3ad2693b8f4d5c2a12d85a8336bde26f0f0304525667ef60d4a6c41b8f92",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "article.tex",
+      "sha256": "70a811411c1b392e26eea21d7284a994ff91d8b88c6c4e0b410625e441e3d8cb",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "papers/arbitrary-bits/main.pdf",
+      "sha256": "870888f8a5128189dd3f55e295423576fa6bcce9ceb76038f1a9755130cafc5a",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "papers/arbitrary-bits/main.tex",
+      "sha256": "e4f0b885149ec8be7a357ebaaf7c2a4f6147886d07d9a3be2900faeca47311b5",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "papers/channel-geometry/main.pdf",
+      "sha256": "75e2356fb0c4c088c547d31cf87b41d331487b48a53d260e722e8a267f100ab4",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "papers/channel-geometry/main.tex",
+      "sha256": "0361c8541896d2560bd0f9e27d51517e60eddd4ac9ba468f8515bdd19c28cdb5",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "papers/deterministic-levels/main.pdf",
+      "sha256": "2d5f3a301f3ca49a7b3d09af12ceff3f0e5a9ac6585bc54510d7ce08ff911a6a",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "papers/deterministic-levels/main.tex",
+      "sha256": "c561c52c7088fe21866c8e16807a2225696308b8a96944ea5fb001dc9a93afbc",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "papers/filtering/main.pdf",
+      "sha256": "a21fa6358e61b9771b9c75c3f5e5932b5ffb1602c05f5dae056de01132d27ea1",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "papers/filtering/main.tex",
+      "sha256": "322a134a4a6d393cf0491b447802f273791ccd73c53948f3adec80b6538ad6f3",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "papers/geometry-asymptotics/main.pdf",
+      "sha256": "be3722687187aa6ebdc462c93d8db762412cb71beba9e148ca7d57834dd159c9",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "papers/geometry-asymptotics/main.tex",
+      "sha256": "0dc61be925d21a16d69247ac60f351eac8d833318cbb4c24c8fda371279642e1",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "papers/one-stochastic-bit/main.pdf",
+      "sha256": "69a2fff9e1e20187e2ac54a07ea1f66212871e99f288d67e0025eaeffecfdbad",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "papers/one-stochastic-bit/main.tex",
+      "sha256": "ba280f98d1344c992c8bace54bbc8a8d4fd156ddae01755451f617d5cb0f2acc",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "papers/uniform-threshold/main.pdf",
+      "sha256": "37bd510080ecb718b3d03cf30ddb8d43ec9a8e269d8a1f9b117a8c8b05f4fba2",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "papers/uniform-threshold/main.tex",
+      "sha256": "735db17282de85c2b9fb967c15226ca7b21f7c56c8d45126c9fc24b0b5d84020",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "reader.html",
+      "sha256": "81445dc482f448ac94c865d1186721439121ea06c0d12c0d8b8fc7e83111119e",
+      "license": "CC-BY-4.0 AND MIT"
+    },
+    {
+      "path": "record.json",
+      "sha256": "2be13d4b48a3a33354cf99ed06498dc14843dbe917bfd4ace8e704a1325fd0dd",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "repro/manuscript-tests/arbitrary-bits.cjs",
+      "sha256": "425a97f380ab8c48753eabd051d9807617c00e697ee08ebb099f1b54b986afb6",
+      "license": "MIT"
+    },
+    {
+      "path": "repro/manuscript-tests/channel-geometry-1.cjs",
+      "sha256": "8d5596af73d16176bc34fa9753e81a020d491c51742a699042f56dec14bfd021",
+      "license": "MIT"
+    },
+    {
+      "path": "repro/manuscript-tests/channel-geometry-2.cjs",
+      "sha256": "45df6b6404cfc819668b2afe41a37e98ef6f4caf9aed224b55ad93ba972f882e",
+      "license": "MIT"
+    },
+    {
+      "path": "repro/manuscript-tests/deterministic-levels.cjs",
+      "sha256": "fea1f08888e63c105a61960d5f7f57bf54238b53d18739fee6c2d98ba3a14a46",
+      "license": "MIT"
+    },
+    {
+      "path": "repro/manuscript-tests/geometry-asymptotics.cjs",
+      "sha256": "649e0a4c182e14678f86413d94b9119bce5f90fad0b39f7e20c4bd65df1376a2",
+      "license": "MIT"
+    },
+    {
+      "path": "repro/manuscript-tests/one-stochastic-bit.cjs",
+      "sha256": "330d4d3522fb056e1e2e8425094838da620122ceb0e6d561918cf44fb1d6580d",
+      "license": "MIT"
+    },
+    {
+      "path": "repro/receipts/manuscript-tests/arbitrary-bits.cjs.txt",
+      "sha256": "c6d47b2b8af59ceb884e85dc1b847a75513d858b4d38aecad723f99efd12b16e",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "repro/receipts/manuscript-tests/channel-geometry-1.cjs.txt",
+      "sha256": "43f6df89d23fc8f68634dc905f963d826a0b5c55c1cdf951574a7c0aff7c04ab",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "repro/receipts/manuscript-tests/channel-geometry-2.cjs.txt",
+      "sha256": "46395a15f03ba587033629bae9ccf8b8ff270527c5fc7421c2fa4f7dff602e47",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "repro/receipts/manuscript-tests/deterministic-levels.cjs.txt",
+      "sha256": "1705ac4ab2df54a8b38094ea0155efab3db97c65ab1fa5519ceae55323aa7a44",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "repro/receipts/manuscript-tests/geometry-asymptotics.cjs.txt",
+      "sha256": "64c67f6e3b29d87f49285138f24df297c008487394228b76f20713f09c02c553",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "repro/receipts/manuscript-tests/one-stochastic-bit.cjs.txt",
+      "sha256": "66788dcc01cf8c7d8008a7ed3f035b77105c7a0909fef7e42ece75d8301c4c2f",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "49cffda6dac0c909084aa516875d8c776354053060e9e435b23364aa45bdf3b3",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "verify.py",
+      "sha256": "6992e70f7cde3f81754aee915cc77448f9e4712fa2e6ab060c31f0fce0aca003",
+      "license": "MIT"
+    }
+  ]
+}

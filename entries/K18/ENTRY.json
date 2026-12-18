@@ -1,0 +1,88 @@
+{
+  "id": "K18",
+  "title": "Approximation error with a common channel",
+  "field": "Binarization, intrinsic information and processing channels",
+  "classification": "Bounds",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "For the four-letter XOR source ($q=2$) with $x\\ge1$, fix a channel before selecting the two binary rules. The minimax normalized conditional covariance lies between $1/[6(x+1)]$ and $1/[2(x+1)]$. The minimax conditional total variation from independence lies between $1/[16(x+1)]$ and $1/[4(x+1)]$. The bounds are uniform over blocklengths.",
+  "status": "The metrics measure approximate independence using a fixed processing. They are distinct from the rank-one decomposition loss $C_n$. A decaying upper bound at increasing noise does not give an exact zero at finite noise. The normalized covariance bounds apply to four letters and nonconstant rules. The denominator uses unconditional standard deviations.",
+  "focus": "For the lower order a single active-coordinate obstruction survives padding. For the upper order the product processing must be fixed before selecting the two scores. The uniform error estimate does not force exact independence.",
+  "start_page": 2,
+  "start_heading": "Uniform approximate erasure by a single channel for every binary rule on the four-letter source",
+  "primary": "papers/uniform-approximation/main.pdf",
+  "reading_copy": "K18.pdf",
+  "pages": 4,
+  "papers": [
+    {
+      "path": "papers/uniform-approximation/main.pdf",
+      "title": "Uniform approximate erasure by a single channel for every binary rule on the four-letter source",
+      "start": 2,
+      "end": 4,
+      "document": "uniform-approximation"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/uniform-approximation/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/2308.09031v2#page=16",
+    "https://arxiv.org/abs/2308.09031v2",
+    "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+  ],
+  "associated_identifiers": [
+    "K12"
+  ],
+  "source_sha256": "686038dcd9beeafd154963fabfc1b174f92108fb29f536f7969fc5af29201a3a",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-K18",
+  "scope": "The metrics measure approximate independence using a fixed processing. They are distinct from the rank-one decomposition loss $C_n$. A decaying upper bound at increasing noise does not give an exact zero at finite noise. The normalized covariance bounds apply to four letters and nonconstant rules. The denominator uses unconditional standard deviations.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "Renner and Wolf introduced the four-letter candidate. Khesin, Tung and Vedula ask for exact erasure. We quantify the error of a single channel that is required to apply to multiple rules.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K18/papers/uniform-approximation/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "K18.pdf",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/uniform-approximation/main.pdf",
+    "papers/uniform-approximation/main.tex",
+    "reader.html",
+    "record.json",
+    "repro/manuscript-tests/uniform-approximation.cjs",
+    "repro/receipts/manuscript-tests/uniform-approximation.cjs.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "A single channel is chosen before the two scoring functions. Unconditional variances normalize the covariance. For binary outputs total variation from independence is twice the absolute conditional covariance at a fixed record.",
+  "checks": "CHECKS.json",
+  "read_sha256": "920a711cb313c7f12787726ffd879607690f990e81c74c3b3c768b455282aa52",
+  "article_source_sha256": "3cf2ba5e4adf1aa5b63b636dac4f92225bae4831456b35d477352e491d0dd956",
+  "article_pdf_sha256": "0051fed311e436f29ddcb70de4ea9452d022b9d5ae9f14b17c1e64b05f062606",
+  "build_report": "BUILD-REPORT.json"
+}

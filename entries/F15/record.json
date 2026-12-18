@@ -1,0 +1,72 @@
+{
+  "id": "F15",
+  "title": "Cheating beyond entanglement and hidden positions",
+  "topic": "Distribution testing, zero knowledge and communication",
+  "category": "Limitation",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "pooled-questions",
+    "hidden-positions",
+    "commuting-soundness",
+    "testing-boundary",
+    "finite-transcripts",
+    "resampling",
+    "score-transfer",
+    "hidden-surplus",
+    "polynomial-table"
+  ],
+  "check_suites": [
+    "manuscript-tests"
+  ],
+  "commands": [
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "polynomial-table.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/polynomial-table.cjs.txt"
+    },
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "pooled-questions.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/pooled-questions.cjs.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. Verification of Statistical Properties: Redefining the Possible. arXiv:2611.26951v1 (2026)",
+      "url": "https://arxiv.org/abs/2611.26951v1"
+    },
+    {
+      "title": "Oded Goldreich, Tal Herman, Guy Rothblum. Interactive proof systems for FARNESS. ECCC TR25-201 (2025)",
+      "url": "https://eccc.weizmann.ac.il/report/2025/201/"
+    },
+    {
+      "title": "arXiv 2611.26951v1, page 22",
+      "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+    }
+  ],
+  "scope": "These are distinct adversarial models. The sparse-support bound permits hidden positions and extra draws for a fixed verifier budget. It gives no corresponding impossibility for ordinary classical or entangled cheaters, or for arbitrary growth of the verifier budget with the domain. The exhibited response is specific to its original protocol.",
+  "dependencies": [
+    "Node.js"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "supplementary_examples": [
+    "hidden-surplus/communication-1.cjs"
+  ],
+  "global_id": "CRY-01-F15",
+  "collection_id": "CRY-01",
+  "statement": "For each target error choose a finite verifier budget, then hold it fixed over alphabet sizes. Sampling precedes the questions. At each size $2N$ one full-view simulator must work on every far input using $o(\\sqrt N)$ samples. For fixed thresholds $0\\le a<e\\le1$, the one-round region for arbitrarily small constant errors against pooled or nonsignalling answers is $a<e^2$. The construction has fixed sample budgets independent of alphabet size. For $a\\ge e^2$, fixed verifier budget and one simulator using $o(\\sqrt N)$ samples on alphabets of size $2N$, the completeness and nonsignalling soundness probabilities satisfy $c-s\\le5\\sqrt{13\\eta}+o(1)$ at uniform full-view error $\\eta$. A time-ordered nonsignalling response also defeats one specified staged test.",
+  "relation_to_prior_work": "Canonne et al. formulate the distribution farness problem. The result here depends on the adversarial model. In particular, a nonsignalling strategy need not have a quantum realization. Goldreich, Herman and Rothblum consider a different access model with a single prover.",
+  "additional_checks": [
+    "S008"
+  ],
+  "additional_check": "S008"
+}

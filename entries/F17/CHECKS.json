@@ -1,0 +1,70 @@
+{
+  "identifier": "CRY-01-F17",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C043",
+      "argv": [
+        "verify-repetition.py",
+        "--write",
+        "replay.json"
+      ],
+      "suite": "payoffs",
+      "extended": false,
+      "output": "repro/receipts/payoffs/verify-repetition.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:53:19Z",
+      "end": "2026-12-18T20:53:38Z",
+      "code": 0,
+      "seconds": 18.375,
+      "program_sha256": "399c81733757f16605ff6b77d4da88e9f14298bb47d48ac8f5bc405c15e2bdd4",
+      "generated": [
+        "replay.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "3103b7b4aaf218cd01eea4382e6efe9fa55c37df1400e31ce396ced153d3d7fe",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/payoffs/verify-repetition.py.txt",
+      "replay_sha256": "07397c7e06678c2f8c8f70e94e3b735ca353f20cc64c1eb067318d2ffcbde335",
+      "published_log_sha256": "07397c7e06678c2f8c8f70e94e3b735ca353f20cc64c1eb067318d2ffcbde335"
+    },
+    {
+      "id": "C044",
+      "argv": [
+        "verify-codes.py",
+        "--write",
+        "computed.json"
+      ],
+      "suite": "payoffs",
+      "extended": false,
+      "output": "repro/receipts/payoffs/verify-codes.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:09Z",
+      "end": "2026-12-18T20:59:12Z",
+      "code": 0,
+      "seconds": 3.562,
+      "program_sha256": "d1809f1cd27bf8d617cd6a68d83f9bfb5955e40825098000a745d7c03ba5ddfb",
+      "generated": [
+        "computed.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "66de776d4e5b8be9a2570da0ba2b3972415a88b18bac7a4d163007df5c470139",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/payoffs/verify-codes.py.txt",
+      "replay_sha256": "05fd8d7bb09f90870164c65da1e0d127fc74f0c4d360a18890881dabba491a58",
+      "published_log_sha256": "05fd8d7bb09f90870164c65da1e0d127fc74f0c4d360a18890881dabba491a58"
+    }
+  ],
+  "supplementary": []
+}

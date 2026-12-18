@@ -1,0 +1,6 @@
+branch 32x [[16, 0, 0, 0], [0, 15, 3, 0], [0, 3, 15, 0], [0, 0, 0, 16]]
+physical K 2 joint probabilities 12
+physical K 3 joint probabilities 18
+physical rotation entries by party [456, 444]
+big rotation entries by party [626, 586]
+PASS

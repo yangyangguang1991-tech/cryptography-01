@@ -1,0 +1,107 @@
+{
+  "id": "F24",
+  "title": "An affine criterion for preserving table-game values under all priors",
+  "field": "Distribution testing, zero knowledge and communication",
+  "classification": "Scoped result",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "In normalized column encodings over a binary extension field the affine-hull criterion preserves table-game values for every prior. For $1\\le L\\le N$ and field size $q\\ge N$, taking all sets of at most $L$ labels among $N$, the least column dimension satisfying the common-intersection criterion for every subfamily is $\\min(N,2L)$ except for $N=2L$ with even $L$, when it is one less.",
+  "status": "The dimension lower bound concerns this column model only. Checking pairwise intersections misses the condition on arbitrary subfamilies. For fixed $q$ and $L=1$ the exact dimension is $1+\\lceil\\log_q N\\rceil$. Over the four-element field five labels therefore need three coordinates. The restriction on coefficients at support size twice the list length assumes the full intersection criterion.",
+  "focus": "A nonzero affine relation with support smaller than twice the set size admits a forbidden partial sum. At equality, the intersection condition forces equal coefficients by exchange. The parity obstruction survives only for the full set of 2L labels with even L.",
+  "start_page": 2,
+  "start_heading": "Compressing a hidden subset test without changing its value",
+  "primary": "papers/affine-games/main.pdf",
+  "reading_copy": "F24.pdf",
+  "pages": 13,
+  "papers": [
+    {
+      "path": "papers/affine-games/main.pdf",
+      "title": "Compressing a hidden subset test without changing its value",
+      "start": 2,
+      "end": 7,
+      "document": "affine-games"
+    },
+    {
+      "path": "papers/staged-test/main.pdf",
+      "title": "Two exchanges for private verification of distribution farness",
+      "start": 8,
+      "end": 13,
+      "document": "staged-test"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/affine-games/main.tex",
+    "papers/staged-test/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay",
+    "python -B verify.py --supplementary"
+  ],
+  "references": [
+    "https://arxiv.org/abs/2206.05256v4",
+    "https://arxiv.org/abs/1502.02974",
+    "https://arxiv.org/abs/1502.02974v2"
+  ],
+  "associated_identifiers": [
+    "F14",
+    "F22",
+    "F25"
+  ],
+  "source_sha256": "fbfd4b0bc6976e7ba7afd8a59c3cb24a7646592ccd2ca937c87af02c5eae0934",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-F24",
+  "scope": "The dimension lower bound concerns this column model only. Checking pairwise intersections misses the condition on arbitrary subfamilies. For fixed $q$ and $L=1$ the exact dimension is $1+\\lceil\\log_q N\\rceil$. Over the four-element field five labels therefore need three coordinates. The restriction on coefficients at support size twice the list length assumes the full intersection criterion.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "Brakensiek, Gopi and Makam provide the higher-order coding context. Ramanathan, Augusiak and Murta give the generalized XOR-game framework. The criterion concerns the specified affine encodings.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F14/papers/staged-test/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F24/papers/affine-games/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F24/papers/staged-test/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "F24.pdf",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/affine-games/main.pdf",
+    "papers/affine-games/main.tex",
+    "papers/staged-test/main.pdf",
+    "papers/staged-test/main.tex",
+    "proofs/example.py",
+    "reader.html",
+    "record.json",
+    "repro/affine/verify_affine.py",
+    "repro/manuscript-tests/staged-test.cjs",
+    "repro/receipts/S029-recalculation.txt",
+    "repro/receipts/affine/verify_affine.py.txt",
+    "repro/receipts/manuscript-tests/staged-test.cjs.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "The condition applies to every eligible subfamily. In the boundary dependence case exchanging single columns forces equality of the coefficients. The lower bound has the specified column model as its domain.",
+  "checks": "CHECKS.json",
+  "read_sha256": "11084448ba723b11ec35ba259f5fdcc4533cf88714538e14881bdef2a76e288c",
+  "article_source_sha256": "8b34a480c6199b997531ad122deb2669eb48305d3e283c6a8950fb671b71ecd1",
+  "article_pdf_sha256": "293e82c3c8b7f6bc42dc5efe97f6a7918c03d9ed7f242c2f77f385acaa8f71a1",
+  "build_report": "BUILD-REPORT.json"
+}

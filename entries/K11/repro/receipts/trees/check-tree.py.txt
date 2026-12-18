@@ -1,0 +1,1 @@
+{"verified": true, "exact_arbitrary_filter_inputs": 1024, "positive_local_posteriors": 5564, "raw_three_copy_tensors": 6, "terminal_posteriors_by_tensor": [180, 272, 188, 170, 150, 128], "total_terminal_posteriors": 1088}

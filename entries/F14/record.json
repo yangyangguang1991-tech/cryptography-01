@@ -1,0 +1,96 @@
+{
+  "id": "F14",
+  "title": "Commitments, private comparisons and two-stage quantum soundness",
+  "topic": "Distribution testing, zero knowledge and communication",
+  "category": "Construction",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "communication",
+    "model",
+    "commuting-soundness",
+    "polynomial-table",
+    "staged-test",
+    "allocation-tables",
+    "variational-formula",
+    "simulation-exponents",
+    "feasibility",
+    "zero-distance",
+    "optimum-error",
+    "hidden-surplus"
+  ],
+  "check_suites": [
+    "manuscript-tests"
+  ],
+  "commands": [
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "polynomial-table.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/polynomial-table.cjs.txt"
+    },
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "simulation-exponents.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/simulation-exponents.cjs.txt"
+    },
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "communication-1.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/communication-1.cjs.txt"
+    },
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "communication-2.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/communication-2.cjs.txt"
+    },
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "staged-test.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/staged-test.cjs.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. Verification of Statistical Properties: Redefining the Possible. arXiv:2611.26951v1 (2026)",
+      "url": "https://arxiv.org/abs/2611.26951v1"
+    },
+    {
+      "title": "Uri Feige, Joe Kilian, Moni Naor. A minimal model for secure computation (extended abstract). STOC 1994, 554–563",
+      "url": "https://doi.org/10.1145/195058.195408"
+    },
+    {
+      "title": "Benny Applebaum, Thomas Holenstein, Manoj Mishra, Ofer Shayevitz. The Communication Complexity of Private Simultaneous Messages, Revisited. ECCC TR18-033, revision 2",
+      "url": "https://eccc.weizmann.ac.il/report/2018/033/"
+    },
+    {
+      "title": "arXiv 2611.26951v1, page 22",
+      "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+    }
+  ],
+  "scope": "Two exchanges and a longer masked protocol have different timing. A product value for an independent table game is a separate assertion. A bound on a particular opening length is not a protocol-independent optimum. Individual simulation is for a specified role. A common simulator is given the role explicitly.",
+  "dependencies": [
+    "Node.js"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-F14",
+  "collection_id": "CRY-01",
+  "statement": "For a two-exchange threshold test with $n$ draws per port, $2n$ in total, private comparison and compressed commitments give polynomial transmitted length in $n$ and $\\log k$. The set of possible table indices may still have exponential size.",
+  "relation_to_prior_work": "The verification task is from Canonne et al. We use the private simultaneous message model of Feige, Kilian and Naor and count the table size for a specified two-exchange realization. Applebaum et al. study communication in the private simultaneous message model."
+}

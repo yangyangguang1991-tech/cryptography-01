@@ -1,0 +1,382 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Separate sample budgets for honest verification and malicious-verifier simulation of statistical distance},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{sample-budgets-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 134}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.024}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\I}{\mathbf 1}
+\title{Separate sample budgets for honest verification and malicious-verifier simulation of statistical distance}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+For two-prover verification of farness on $k$ letters we determine the sample tradeoff, up to constant factors in the two budgets, at every pair of fixed thresholds. With fixed positive near threshold and far threshold below one, an honest budget of order $m$ requires a malicious-verifier simulation budget of order at least $\min\{k/\log(2+m),k^2/m^2\}$ in addition to the constraint from replaying actual oracle queries. Both rates are attainable with perfect simulation. At zero near threshold, the first expression is replaced by a single rate $k/\sqrt m$. The endpoints with disjoint supports have separate formulas. A verifier using fixed artificial sample tapes yields a testing problem with two actual and two reference streams. For the logarithmic rate the construction estimates a sign with bounded expectation, and the converse combines a signed interpolation formula with additional random heavy pairs.
+\end{abstract}
+
+\section{Model and tradeoff}
+Let $P,Q$ be arbitrary distributions on $[k]$ and fix thresholds
+$0\le a<e\le1$. The two isolated classical provers know respectively $P$ and $Q$, may share input-independent randomness, and interact with the verifier through classical messages. The verifier has only independent sampling access to the two laws. On $\TV(P,Q)\ge e$ the honest execution must accept with probability at least $1-\delta$. On $\TV(P,Q)\le a$ every strategy must have acceptance probability at most $\delta$. The honest verifier uses at most $M$ samples in total.
+
+Following the malicious extension in \cite{history} of the questions in \cite[Definitions 1.4, 1.6 and Open Problem 2]{cpsty}, consider \emph{every} verifier making at most $M$ actual draws. It may deviate from the code, in particular by hardwiring any pair of artificial sample tapes. For each such verifier and public parameters one simulator must work on all far inputs, using at most $S$ draws from the two laws in total and no descriptions of them. Its output must simulate the full verifier view, including its randomness, actual oracle queries and messages, to total variation error at most $\zeta$. It may have unbounded computation. The honest prover strategies witnessing completeness on an input must be used unchanged when the verifier deviates. Even separate choices of strategy pairs for different far inputs are allowed for the converse. Soundness must include hardwired honest strategies for arbitrary other inputs. No sampling is authenticated. The lower bounds impose no bound on rounds or communication.
+
+Fix $0<\delta\le 1/8$, $0\le\zeta\le 1/8$. We compare budget pairs up to constants depending only on the fixed thresholds and error parameters. This differs from the common-budget question in \cite{history}. The honest-verifier privacy results in \cite{round,order} have no requirement to simulate arbitrary fixed artificial sample tapes.
+
+\begin{thm}\label{rates}
+For $k\ge3$, every achievable pair satisfies $M\ge1$ and $S=\Omega(M)$. In addition the following conditions hold up to a positive constant in each $\Omega$ bound.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Thresholds & Necessary condition\\\midrule
+$0<a<e<1$ & $S=\Omega\big(\min\{k/\log(2+M),k^2/M^2\}\big)$\\[2pt]
+$a=0<e<1$ & $S=\Omega(k/\sqrt M)$\\[2pt]
+$0<a<e=1$ & $\max\{M/\sqrt{k},S\log(2+M)/k\}=\Omega(1)$\\[2pt]
+$a=0,\ e=1$ & $S=\Omega(k/M)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Conversely, replace $M,S$ by positive integers $m,s$ and each $\Omega(f)$ by $\ge f$ in these requirements. Then honest budget $O(m)$ and simulation budget $O(s)$ suffice. The simulator can be perfect. The protocols also have perfect individual prover simulation on the honest verifier. For bounded $m$ one can achieve $O(\log k)$ communication.
+\end{thm}
+
+For example, at $0<a<e<1$, honest budget $\Theta(k^{1/3})$ gives simulation cost $\Theta(k/\log k)$, and honest budget $\Theta(k^{3/5})$ gives $\Theta(k^{4/5})$. At $a=0$ the latter exponent becomes $7/10$. With a sufficiently large constant honest budget the optimum simulator order is linear in every row. For $0<a<e=1$ one fixed positive lower bound on the maximum holds at every sufficiently large size. The active term may alternate, for instance between bounded verifier and linear simulator budgets at even sizes and two square-root budgets at odd sizes. We do not locate a critical leading constant at $M\asymp\sqrt{k}$.
+
+\paragraph{Relation to sampling tests.}
+Unequal-sample closeness testing \cite{bv} gives one construction. The experiment below differs from ordinary equality testing and from the three-stream likelihood-free test \cite{kps}. It also differs from estimating the distance between two unknown distributions \cite{jhw}. Here the near alternative permits arbitrary far reference laws. We give the sampling arguments explicitly, including the sign estimator, since both this freedom and the unequal budgets matter.
+
+\section{From protocols to a four-stream experiment and back}
+
+Consider actual streams $(P,Q)$ and reference streams $(R,T)$, all independent. We distinguish
+\begin{align*}
+ \text{Yes:}\quad &(P,Q)=(R,T),\qquad \TV(R,T)\ge e,\\
+ \text{No:}\quad &\TV(P,Q)\le a,\qquad \TV(R,T)\ge e.
+\end{align*}
+In the upper bounds that use the reference-table construction we allow the no-case reference distance to be merely at least $(a+e)/2$.
+
+\paragraph{Necessity.}
+For each pair of length-$M$ tapes fix a verifier that uses these entries instead of querying the oracles and otherwise executes the honest algorithm. Its view includes the decision, or the latter can be computed from the view. Draw the two tapes from the actual streams and run the corresponding simulator with the reference streams, prefetching $S$ samples from each. There are only finitely many tape pairs and a simulator can be chosen in advance for each. With real provers on $(R,T)$ the yes case has high acceptance. In the no case the prover behavior with $(R,T)$ hardwired is subject to soundness on $(P,Q)$. Averaging the simulation errors over the tapes gives a four-stream test with acceptance gap at least $1-2\delta-2\zeta\ge 1/2$. This argument allows adaptive queries, any choice of local honest strategies shared across verifier deviations, and even prior entanglement if the corresponding hardwired strategies are included in soundness.
+
+With no honest draws the same hardwiring contradicts the gap. To see $S=\Omega(M)$, take far inputs with $Q$ a point mass at 3 and $P$ supported on $\{1,2\}$ with Bernoulli parameter $1/2\pm 2/\sqrt M$ for sufficiently large $M$. A verifier recording $M$ samples of $P$ distinguishes the two signs with error at most $\exp(-8)$ by the sample mean. Its simulator can still distinguish with constant advantage. The relative entropy of $S$ samples is $O(S/M)$ by the binary formula, so Pinsker's inequality gives the claim. With $M\ge1$ even two distinct deterministic first laws force at least one simulated draw. For the remaining converse we can increase the reference budget to $s=\max(M,S)=O(S)$ and put $m=M$.
+
+\paragraph{Sufficiency of the testing interface.}
+Suppose there is a test with at most $m$ actual and $s$ reference draws per stream and both errors at most $\delta/32$, allowing the relaxed no-case condition above. The reference-table protocol in \cite[sections on reference samples and cross-opening]{history} yields a verification protocol with at most $2m$ honest draws and perfect simulation using at most $2s$ additional draws beyond replay. We recall the details of the transfer.
+
+Choose a power of two $N\ge\max(2sk,8k/(e-a))$. For each law the respective honest prover independently creates $s$ rows of $N$ symbols. In one row, place the equally spaced points $(j+U)/N$, $0\le j<N$, in the cumulative mass intervals using a fresh uniform shift $U$ in $[0,1)$. Randomly permute each row independently. Each column has the exact input law and the rows are independent. Each count differs by at most one from the count in the first row, and each empirical law is within $k/(2N)$ of the input. Certify validity, the count condition and distance at least $a+3(e-a)/4$ between the first rows. Honest far tables satisfy all three tests.
+
+After binding these tables privately, obtain one independent uniform column per row and law. On any fixed certified table whose first row on a side has counts $c_i$, the law in each row is bounded pointwise by $(1+k/N)$ times the law $(c_i+1)/(N+k)$. The two latter laws have distance at least $(a+e)/2$, since smoothing reduces the first-row distance by at most $k/N$. Thus the probability of \emph{any} accepting event for near actual inputs with these fixed tables is at most $(1+k/N)^{2s}\delta/32\le \exp(1)\delta/32$. The actual draws and test coins are fresh after binding. Honest reference entries give exactly independent samples. These two arguments use only the testing interface.
+
+Here are the binding and privacy details to specify the hypotheses of the previous construction. Let $F$ be the Boolean table predicate. Use $r$ independent records of a five-party private computation on five uniformly random XOR shares of the same table string, with public output $F$. Each record consists of all five local views. A check opens two views, verifies both local computations and their shared messages, and requires both outputs to be one. Each pair has probability at least $1/16$. If every pair passes in a record, the five views give a consistent computation with a valid table. Otherwise a random check fails with probability at least $1/16$. Each query opens one pair per record as well as the five shares of each requested table position in every record. The positions are the same across records and reconstructed symbols must agree. Choose $r$ with $(15/16)^r\le\delta/8$.
+
+For clarity, the five-party computation uses independent degree-two sharings over the field of eight elements at five fixed nonzero points. A gate computing a product reshapes the five degree-four evaluations into fresh degree-two sharings by independently sharing each evaluation and adding with the public interpolation weights at zero. Addition is local. For any two views each incoming pair of evaluations from an unopened participant is uniform independently of the constant term. At the output all participants broadcast their evaluations to the other participants. Each views the five evaluations as a word of the degree-two code, checks consistency by interpolation and takes the constant term. Two known evaluations and the public constant determine the remaining evaluations. A Boolean negation adds one and a conjunction multiplies, using the binary subfield. This simulates the two views from their own inputs and the output. At the opened table positions first generate all five shares conditionally on the requested symbols. On the other inputs the two visible shares are uniform independent bits. Thus when $F=1$ an entire fixed query can be answered knowing only the requested symbols. All sharing coins are independent of the table once the local inputs are fixed.
+
+Write the $B$ bits of all records as $Z$. The two real provers can use their own distributions to sample their respective rows exactly. Each first prepares its private row bits locally, while the independent coins used for the record sharing and computation can be drawn from the shared tape. The two real provers share fresh uniform $B$-bit strings $X,Y$ and send simultaneous messages revealing only $C=Z\oplus X\oplus Y$. One direct implementation computes each output bit by a product of unit upper triangular binary matrices, with each instruction local to one party or constant. A finite AND/NOT formula suffices, treating the coins as inputs. Give a gate a dyadic interval with endpoints $i,j$ and output $I+v E_{ij}$ for its bit $v$. A leaf is one instruction, NOT appends $I+E_{ij}$, and AND takes a commutator on the two half intervals since $[I+u E_{ih},I+v E_{hj}]=I+uv E_{ij}$. Use enough intervals for the formula depth. For a product $g_1\cdots g_d$, transmit $R_{j-1}^{-1}g_jR_j$ in position $j$, with fresh shared uniform group elements inside and $R_0=R_d=I$. Conditional on all inputs and record coins these messages are uniform with the specified product. The verifier can sample their law given $C$. The simulation can sample both precomputed messages together even if they are sent at different times.
+
+The verifier sends a private uniform string $u$ to the first prover and $v=C\oplus u$ to the second. The committed strings are $x=X\oplus u$, $y=Y\oplus v$. For fresh independent challenges $A,D$ (leading one and $\ell$ fair bits each), the provers send respectively $r_j+A x_j$ and $s_j+D y_j$ at each bit $j$, with independent fresh shared vector masks. The honest verifier then sends a common query to both provers. Each opens the \emph{other} prover's masks at the requested positions. Reject malformed openings and require the recovered XOR bits to satisfy the checks. The verifier never forwards one party's commitment or challenge to the other. Each local prover enforces this message order and answers at most one final query. It checks the challenge prefix, all lengths, the view indices and the single column choice for each row on each side. A query must be one of the specified complete requests. Invalid requests terminate that link.
+
+Fix the cheaters' randomness and the setup before the challenges. For any two queries and a bit, opening the first commitment successfully in different ways forces $A$ to be the XOR of the two returned masks of the second prover, which are independent of $A$ given $D$. The same argument holds with challenges exchanged. If the query set is $\mathcal Q$, take $2B|\mathcal Q|^2 2^{-\ell}\le\delta/8$. Outside this failure event there is a fixed string of recovered XOR bits, determined before the query and actual draws, agreeing with every successful opening. Undefined bits can be completed arbitrarily. Either every record has a failing pair, or a fixed valid table is available in a record with no failing pair. In the latter case acceptance implies the reference symbols agree with that table. This gives the claimed soundness by a union bound, without conditioning the sampling test on passing the checks.
+
+For malicious simulation choose $C$ uniform and simulate the setup. Conditionally the shares $X,Y$ are each uniform with $X\oplus Y=C\oplus Z$. For any choices $u,v$, the XOR of the committed bits is therefore $Z$ shifted by the known $C\oplus u\oplus v$. For each bit and type the earlier of mask and masked commitment is a fresh uniform vector. The second can be filled in using the corresponding share. Even when messages are interleaved, a single share is uniform and reveals nothing about $Z$. Only intersections of the two queries can expose both shares. On the first query privately simulate all its $Z$ fields from one actual sample per row and law using the two-view argument above. No earlier message depends on the tables. Every subsequent intersection is contained in this query. Thus one can use the first-query fields for the intersections, sampling lone shares uniformly elsewhere. Replay any actual draws of the malicious verifier separately. All simulated views are exact on far inputs. Against the honest verifier each prover sees only fresh uniform strings, independent challenges and public-law queries. The local view can be simulated from its own input including the shared tape. This proves the transfer. All tests may use randomized decisions. For fixed thresholds one may use rational inner margins and approximate auxiliary coin probabilities with strict testing slack.
+
+\section{Upper bounds}
+In this section errors can be made smaller than any prescribed fixed positive constant. A constant number of independent repetitions suffices when a preliminary test has a fixed gap. We give the bounds at per-stream sample sizes up to constant factors, using $s\ge m$. Write $\Delta=e-a$.
+
+\paragraph{Constant honest budget.}
+Use a sufficiently large constant number of independent private fair source bits and draw one symbol from the indicated source for each. Send only the list of names to both provers. Each returns its empirical frequencies at those names from a fresh table of $Ck$ private samples of its own law, with $C$ a sufficiently large fixed integer. Guess each source by comparing the two counts. The expected sum of the two empirical $\ell_1$ errors is at most $2/\sqrt C$ by Cauchy--Schwarz. The loss in single-trial prediction probability is at most half this sum conditionally on the tables. With high probability the honest far prediction rate therefore exceeds $(1+a)/2$ by a fixed margin, and the empirical success fraction distinguishes the cases.
+
+Indeed on near inputs, conditional on the list and the provers' replies, the true bits are independent with their original posteriors. The number correct is stochastically bounded by that for the optimal separate guesses, which unconditionally is binomial with parameter $(1+\TV(P,Q))/2$. The verifier simulator draws the two tables and runs the malicious verifier, using fresh samples for its oracle calls. Enforce one bounded-format request per prover. The simulation is perfect, uses $O(k)$ extra draws and communication is $O(\log k)$ for the honest interaction. Individual honest views are simulated with the local law and a constant number of opposite samples to generate the list, as permitted in \cite[Definition 1.7]{cpsty}. In the other constructions below no opposite samples are needed for individual views.
+
+\subsection{Zero near threshold}
+Here the provers can send reference samples before the actual draws. The verifier simulator reproduces the reference lists by independent actual draws, without using any descriptions. Enforce fixed lengths and no other interaction. The individual views are trivial. Under the equality alternative the lists may be arbitrary.
+
+For $e<1$ suppose $s\ge k/\sqrt m$. On honest lists, use independent Poissonized counts $A_i,B_i$ with means $sP_i,sQ_i$ and set $f_i=\sgn(A_i-B_i)$, ties giving zero. A Poissonized list is implemented by the verifier selecting a Poisson-length prefix of a list of length $Cs$, with abort on overflow. The overflow probability can be made arbitrarily small. Against cheating, $|f_i|\le1$ always. Write $d_i=P_i-Q_i$ and $w_i=P_i+Q_i$. For $w_i>0$ we have
+\[
+ \E[d_i f_i]\ \ge\ \frac{d_i^2}{w_i}(1-\exp(-s w_i)).
+\]
+To see this, condition on the total count. Given a nonzero count, the mean majority sign in the more likely direction is at least $|d_i|/w_i$. Indeed, for two equiprobable experiments interchanging the two binomial probabilities, majority with random ties is the likelihood test and is at least as accurate as looking at one draw. Hence Cauchy--Schwarz gives
+\[
+             \E\sum_i d_i f_i \ \ge\
+          \frac{(\sum_i |d_i|)^2}{\sum_{w_i>0}w_i/(1-\exp(-s w_i))}
+                 \ge\frac{4e^2}{2+k/s}
+\]
+on far inputs. By exponential Markov applied to the count difference, the chance of a wrong sign or tie for nonzero $d_i$ is at most
+$\exp(-s(\sqrt{P_i}-\sqrt{Q_i})^2)\le\exp(-s d_i^2/(2w_i))$.
+Thus independence and comparison with the true sign give
+$\Var\sum_i d_i f_i=O(1/s)$. Estimate the sum by the difference of empirical means of $f$ on $m$ fresh draws per stream. The additional variance is at most $2/m$. Since $s\ge m$ and $s\sqrt m\ge k$, averaging a sufficiently large fixed number of independent trials makes both errors small. On near inputs every conditional difference has mean zero, including for arbitrary lists. Overflow aborts can be treated as rejections.
+
+For $e=1$ it suffices that $sm\ge k$. Draw $m$ names independently from private fair choices of source, after receiving $s$ reference names per source. At a name occurring in exactly one reference list guess the corresponding source. Count the number of guesses and require at least one with no incorrect guesses. On disjoint far inputs all guesses are correct. For either true law $P$ the expected covered mass is at least $1/(1+k/s)$ by the same Cauchy--Schwarz argument using $1-(1-P_i)^s\ge 1-\exp(-sP_i)$. We need constant probability of coverage, and obtain this directly by splitting heavy and light names.
+
+If a set of names with $P_i\ge 1/s$ has mass at least $1/2$, then the expected covered mass is at least $(1-\exp(-1))/2$ and there is a constant chance of a correct guess on the first trial. Otherwise let $J=\{i:P_i<1/s\}$ and $v=\sum_{J}P_i^2\ge1/(4k)$. The covered mass $M_J$ on $J$ has mean at least $s v/2$ and variance at most $v$. If $s^2\ge sm\ge k$, the second moment is at most a constant times the square of the mean. Paley--Zygmund gives a fixed positive chance of $M_J\ge s v/4$. A private fair-source trial hits this covered region with probability at least $s/(32k)$ then, so at least one guess occurs with constant probability within $m$ draws. In independent batches the honest verifier can therefore obtain any fixed number of guesses with high probability with only a constant factor more draws. Use the rule that at least this fixed number of guesses are made across the batches and all are correct, with all reference lists sent before sampling. On equality inputs every guessed source is a fresh fair bit conditional on lists and names, proving soundness.
+
+\subsection{The quadratic regime and the disjoint alternative}
+For any $a>0$ we may use the testing interface when $s\ge k^2/m^2$ and $s\ge m$. Compare $P$ to $R$ and $Q$ to $T$ by two asymmetric equality tests \cite{bv}. At least one comparison in the relaxed no case has distance at least $\Delta/4$. The condition $s\ge k^2/m^2$ will be used when $m\ge\sqrt k$. For $m<\sqrt k$ the logarithmic construction below already costs $O(s)$ under this condition.
+
+Here is a direct proof for one pair. Use $s'=\min(s,k)$ preliminary reference draws. Replace each name $i$ by one plus its count many sublabels and split both distributions uniformly among them. The distance is unchanged and the alphabet size is at most $2k$. The squared norm of the split reference $r$ is $O(1/s')$ with high probability since $\E(1+\operatorname{Bin}(s',p))^{-1}\le1/((s'+1)p)$ for $p>0$. Write $p$ for the split actual law. Form two independent empirical differences, each with $m$ fresh samples per stream, and take their inner product. Its mean is $D^2=\|p-r\|_2^2$ and its variance is
+\[
+       O\left(\frac{D^2(\|p\|_2+\|r\|_2)}m+
+                    \frac{(\|p\|_2+\|r\|_2)^2}{m^2}\right).
+\]
+Indeed each difference has covariance bounded in positive order by $\operatorname{diag}(p+r)/m$. Expand around the means and bound the trace of the squared covariance by the squared Frobenius norm of this diagonal bound. Since $\|p\|_2\le D+\|r\|_2$, $m\ge k/\sqrt{s'}$ and $D^2\ge c_\Delta/k$ in the separated case, a threshold $c_\Delta/(2k)$ and a sufficiently large constant multiplier on the fresh batch sizes suffice by Chebyshev.
+
+For $e=1$ and $m\ge\sqrt k$ one can instead dispense with reference samples. Reject if any name occurs in both actual streams. Under the near condition $r_i=\min(P_i,Q_i)$ has sum at least $1-a$. For Poisson batches of mean $t$ per stream the chance of no cross match is at most
+\[
+ \prod_i \big(2\exp(-tr_i)-\exp(-2tr_i)\big)
+       \le\exp\left(-c\frac{t^2(1-a)^2}{k+t}\right).
+\]
+The negative logarithm of each factor is bounded below by $c x^2/(1+x)$ for $x=tr_i$ by its Taylor expansion at zero, growth at infinity and positivity. Apply Cauchy--Schwarz and choose $t$ a sufficiently large constant multiple of $\sqrt k$. Fixed-size lists cover the Poisson batches with arbitrarily small loss. Simulation is exact by replay.
+
+\subsection{The logarithmic regime}
+We now construct a four-stream test with $s=O(k/\log(2+m))$ reference draws per stream for $m\le k^{2/3}$. At $m>k^{2/3}$ the quadratic construction suffices for $s\ge m$. It suffices to treat large $m$, since bounded $m$ was handled directly. Put
+\[
+       n=D k/\log m,\qquad L=A\log m,\qquad d=\lfloor c\log m\rfloor.
+\]
+Here $A$ is a large absolute constant, $c$ a small positive absolute constant, and $D$ a large constant depending also on $\Delta,\delta$. Use two independent Poissonized batches per reference law, of mean $n$ each. The pilot total at $i$ has mean $x_i+y_i$ where $x_i=nR_i,y_i=nT_i$. Declare $i$ light if its pilot count is at most $L/2$. Use fresh reference counts $U_i,V_i$ with these means. On heavy names use $f_i=\sgn(U_i-V_i)$. On light names we use the following polynomial procedure.
+
+\paragraph{A bounded mean estimate.}
+On the circle use the probability kernel
+\[
+ K_d(u)=\frac{1}{2\pi d}
+       \left|\sum_{j=0}^{d-1}\exp(\mathrm i j u)\right|^2.
+\]
+Its mass at circular distance larger than $b\in(0,\pi]$ from zero is $O(1/(db))$ by the geometric sum and $|\sin(u/2)|\ge |u|/\pi$ on $[-\pi,\pi]$. Write $x=L\sin^2(\theta/2)$, $y=L\sin^2(\phi/2)$. Convolve $\sgn(x-y)$ in both angles independently with $K_d$. The result $F(x/L,y/L)$ is a polynomial of degree at most $d$ in each argument, since it is an even trigonometric polynomial in both angles. It is bounded by one on the unit square.
+
+For any fixed small $\epsilon>0$,
+\[
+  |x-y|-(x-y)F(x/L,y/L)
+       \le \epsilon(x+y)+C_\epsilon L/d^2
+                       \qquad (0\le x,y\le L).
+\]
+Indeed the square root of each scaled coordinate is $1/2$-Lipschitz on the circle. With probability at least $1-\epsilon/4$ the shifts are both at most $C'_\epsilon/d$ in absolute value. A larger initial separation of the square roots preserves the sign on this event. Otherwise
+$|x-y|\le(C'_\epsilon/d)\sqrt{2L(x+y)}$, giving the displayed bound by the arithmetic-geometric mean inequality.
+
+Replace each monomial $(x/L)^r(y/L)^j$ by $(U_i)_r(V_i)_j/L^{r+j}$, with falling factorials. If either count exceeds $4L$, set the result to zero. Call the resulting light score $f_i$. Before truncation it has mean $F(x/L,y/L)$. The absolute sum of coefficients of the polynomial is at most $4(d+1)^2 7^{2d}$, by the cosine coefficients bounded by four and the recurrence for Chebyshev polynomials $T_j(1-2z)$, whose coefficient sums are bounded by $7^j$. Thus after truncation $|f_i|\le m^{1/10}$ for $c$ sufficiently small. Uniformly for $x,y\le L$ the bias from truncation is at most $m^{-4}$ for large $A$. Indeed in a Poisson factorial moment the tail indicator is evaluated with the count shifted upwards by the corresponding degree. Since the degree is at most $L/2$, each such tail is exponentially small in $L$ and the scaled moments are at most one. This proves the claim after summing coefficients.
+
+\paragraph{Testing with repeated names.}
+Take $m$ actual samples per side, with counts $C_i,D_i$. If
+\[
+             \sum_{i\ {\rm light}}(C_i+D_i)^2>m^{3/2}
+\]
+reject. Otherwise compare
+\[
+                    \frac{1}{2m}\sum_i (C_i-D_i) f_i
+\]
+to $(a+e)/2$, accepting above threshold. We prove that its errors can be made at most $\delta/32$ by the choices of constants. Condition on the pilot and all heavy scores. Let $g_i$ be the actual score on heavy names and the mean of the fresh score on light names. On the count check the difference between the displayed statistic and its version with $g_i$ has conditional variance at most $m^{1/5}m^{3/2}/(4m^2)=o(1)$ and zero mean, given also the actual counts. This uses independence of the fresh counts across light names. In the no case the check may reject often, which is harmless.
+
+For either case the expected $(P+Q)$-mass of light names with $x_i+y_i>L$ is at most $2\exp(-c_0 L)$ by a Poisson lower-tail bound. On all other names $|g_i|\le1+m^{-4}$. On exceptional names $|g_i|\le m^{1/10}$. Thus with high probability their contribution to $\sum (P_i-Q_i)g_i$ is negligible. The empirical statistic using $g_i$ differs by $o(1)$ in probability from $\frac12\sum(P_i-Q_i)g_i$ by independent sampling and the uniform bound $m^{1/10}$. On near inputs this gives an upper bound $a+o(1)$ with high probability, for arbitrary references.
+
+On yes inputs the expected light squared count sum is
+\[
+      O\big(m+m^2 L/n +m^2\exp(-c_0 L)\big)=o(m^{3/2}).
+\]
+Indeed, except on the same exceptional set, $P_i+Q_i\le L/n$ on light names and the total mass is two. The last estimate uses $m\le k^{2/3}$. Thus the count check succeeds with high probability. The total loss relative to $\sum |P_i-Q_i|$ from light names with $x_i+y_i\le L$ is at most
+\[
+                  2\epsilon+C_\epsilon k L/(nd^2)+2m^{-4}.
+\]
+Choose $\epsilon$ small and $D$ sufficiently large to make this below $\Delta/4$. Heavy names with $x_i+y_i<L/4$ have negligible expected mass by the pilot upper tail. On the other heavy names, the sign loss before division by $n$ is bounded in expectation by $2\E|(U_i-V_i)-(x_i-y_i)|\le2\sqrt{x_i+y_i}$. Summing and dividing by $n$ gives $O(1/\sqrt L)$. Markov's inequality finishes the yes case. Poissonization can again be implemented with fixed caps, and all finite score tables and decisions may be rounded within the strict slack. This proves the upper bounds of Theorem~\ref{rates}.
+
+
+\section{Converse by product experiments}
+\label{converse}
+Take the four-stream tester derived from a protocol. It has a gap of at least $1/2$ with $m=M$ samples on each actual stream and $s=\max(M,S)$ on each reference stream. All lower bounds below hold for arbitrary randomized decisions. Put $K=\lfloor k/2\rfloor$. We may work with arbitrarily large $K$, since for bounded $k$ the conclusions with small enough constants follow from $M,S\ge1$.
+
+\paragraph{A common experiment.}
+Independently for each of $K$ pairs of letters choose a nonnegative reference weight $x$, an actual weight $w$, biases $b,b'\in[0,1]$, and an independent uniform sign $\sigma$. Give the two letters $z=\pm1$ in this pair respective masses
+\[
+       \frac{x(1\pm z\sigma b)}{2K}
+          \quad\hbox{in } R,T,\qquad
+       \frac{w(1\pm z\sigma b')}{2K}
+          \quad\hbox{in } P,Q.
+\]
+The upper signs indicate $R,P$. An unused letter has zero mass. On each stream divide by the total mass to define a genuine input. The reference distance is $\sum_i x_i b_i/\sum_i x_i$ and the actual distance is $\sum_i w_i b_i'/\sum_i w_i$ whenever the totals are positive.
+
+For the comparison only, generate independent Poisson counts for each letter using $Bs$ and $Bm$ times its \emph{unnormalized} masses, respectively. The constant $B$ is sufficiently large and fixed. Write
+\[
+            u=2Bm/K,\qquad v=2Bs/K,\qquad u\le v .
+\]
+Within one pair the numbers $r,h$ of actual and reference hits are conditionally independent with laws $\Pois(uw),\Pois(vx)$. Each hit records an arm $\alpha=\pm1$ and a letter sign $z=\pm1$, with probability $(1+\alpha z\sigma b')/4$ for an actual hit and $(1+\alpha z\sigma b)/4$ for a reference hit. Given the parameters all these marks are independent. The resulting experiment is a product over pairs, even after the unobserved parameters are averaged out.
+
+In all our constructions, with probability at least $0.99$ on each side, both mass totals are at least $1/16$ and the normalized input satisfies the corresponding promise. On that event, for fixed parameters, the Poisson observations can be converted into the required sample lists with failure probability at most $0.01$ by choosing $B$ large. Group the hits by stream, independently permute each stream and take prefixes, rejecting if any is too short. Conditional on the totals of the counts these are independent samples from the normalized laws. A union bound and the Poisson lower tail suffice, even for $m=1$. Hence a tester of gap $1/2$ would imply total variation at least $0.4$ between the two product experiments.
+
+Use $H^2(p,q)=\sum_\omega(\sqrt{p(\omega)}-\sqrt{q(\omega)})^2$.
+Total variation is at most $H$ by Cauchy--Schwarz, and product squared Hellinger distance is at most the sum over factors by multiplication of affinities. Each summand is bounded by both $|p-q|$ and $(p-q)^2/(p+q)$, with $0/0=0$. If $p-q=D_1+D_2$, the summand is at most
+\[
+              2|D_1|+4D_2^2/(p+q)
+\]
+by considering which absolute term is larger.
+
+\subsection{Positive near threshold}
+Suppose, aiming for a contradiction, that for a sufficiently small constant $\gamma>0$ we have
+\[
+ s<\gamma K/\log(2+m),\qquad
+ \begin{cases}
+ s<\gamma K^2/m^2,&e<1,\\
+ m<\gamma\sqrt K,&e=1.
+ \end{cases}
+\]
+Thus $m\le K^{2/3}$ and $v\le1$. Fix $b=(1+e)/2$.
+We first construct a law of light pairs with equal reference behavior and a discrepancy of the actual weights which vanishes against many reference moments.
+
+\paragraph{Signed weights.}
+Take $d=\lceil D\log(2+m)\rceil$ for a fixed $D\ge2$. For a large fixed integer $A$, use the nodes
+\[
+      \mathcal X=\{1,A,A^2,A^3\}\ \cup\
+                  \{A^4 j^2:1\le j\le d\}.
+\]
+Let $\lambda_x=\prod_{y\in\mathcal X\setminus\{x\}} y/(y-x)$.
+Lagrange interpolation at zero gives $\sum_x\lambda_x f(x)=f(0)$ for polynomials of degree at most $d+3$. Uniformly in $d$,
+\[
+ \lambda_1=1+O(1/A),\qquad
+ \sum_{x\ne1}|\lambda_x|=O(1/A),\qquad
+ \sum_x|\lambda_x|x^3=O_A(1).
+\]
+Indeed at each of the first four nodes the product from larger nodes is $1+O(1/A)$ by summing the ratios $x/y$, and each nonempty product from earlier nodes is $O(1/A)$ in absolute value. On the square nodes alone the absolute interpolation weights are
+$2(d!)^2/((d-j)!(d+j)!)\le2$ by factoring differences of squares. The four smaller nodes multiply them by at most $16A^{-10}j^{-8}$. This proves the estimates, including the summable $j^{-2}$ tail in the last one.
+
+In the light-pair law sample a node with probability $p_x=|\lambda_x|/(4x)$ and set
+\[
+  w_x=\begin{cases}
+       0,&\lambda_x>0,\\
+       2x,&\lambda_x<0 .
+      \end{cases}
+\]
+Assign the leftover probability $p_0\ge1/2$ to $x=0$ with $w_0=1/(4p_0)$. Include this index in subsequent sums. Then
+\[
+ \sum_x p_x(x-w_x)f(x)=0\quad (\deg f\le d+3),\qquad
+ \sum_x p_x(x^4+w_x^4)=O_A(1).
+\]
+Both mean weights are at least $1/4$ and $\sum_{x>0}p_x w_x=O(1/A)$.
+In the yes experiment set the actual weight to $x$, and in the no experiment use $w_x$. The reference weight is $x$ in both. Every bias equals $b$ except for the actual no-case bias at $x=0$, which equals zero.
+
+\paragraph{Additional pairs.}
+For $e=1$ use the light law alone. For $e<1$, independently at each pair with probability $\eta v$ replace that law by the following common law. Select an index $x$ with probabilities
+\[
+              \frac{p_x(x^2+w_x^2)}{Z},\qquad
+            Z=\sum_x p_x(x^2+w_x^2).
+\]
+Give all four streams the same weight $z_x=\max(1/v,x)$ and both biases $b$. The constant $Z$ is bounded above and away from zero uniformly in $d$ for fixed $A$. The unconditional expected mass per stream from these additional pairs, summed over all letters, is at most $O_A(\eta(1+v))$ by the third moments of the light law. Choose first $A$ large, then $\eta>0$ small. In each experiment both totals from the light component are at least $1/16$ with probability tending to one by the bounded second moments. The expected actual mass carrying nonzero bias in the no case is at most $O(1/A)+O_A(\eta)$. By Markov it is at most $a/16$ with probability at least $0.995$ after the choices. The actual no-case distance is then at most $a$ whenever its total is at least $1/16$. All references have distance $b$, and actual and reference laws coincide on yes inputs. This verifies the required promise probabilities for large $K$.
+
+\paragraph{Zero or one actual hit.}
+Let $F_{r,x}$ be the probability vector of the reference list of length $\Pois(vx)$ together with $r$ actual marks, using the same random sign and bias $b$ for all marks. For $r=0,1$ this is the correct conditional mark law at the light index $x$ even in the no case. Indeed at $x=0$ there are no reference marks, and a single actual mark is uniform after averaging the sign. Put $q_r(t)=\exp(-t)t^r/r!$. On the slice $r=0$ or $1$ the only difference between the two probability vectors comes from the light component
+\[
+      \sum_x p_x\big(q_r(ux)-q_r(uw_x)\big)F_{r,x}
+\]
+times the light mixing probability. Its linear part is, up to sign and this probability, $u\sum_x p_x(x-w_x)F_{r,x}$.
+
+For fixed $r$, $F_{r,x}=\exp(-vx)\sum_{h\ge0}(vx)^h G_{r,h}/h!$ for probability vectors $G_{r,h}$ independent of $x$. The degree-$d$ Taylor polynomial in $x$ has uniform $\ell_1$ remainder bounded by
+\[
+ \sum_{n>d}\frac{(2v x_{\max})^n}{n!}
+     \le 2\left(\frac{2\exp(1)v x_{\max}}{d+1}\right)^{d+1},
+             \qquad x_{\max}=A^4d^2 .
+\]
+The inequality follows from the ratio of successive terms and the factorial bound, since $vd=O(BD\gamma)$ can be made arbitrarily small. With the other constants fixed we can bound this by $\rho^d$ for arbitrarily small fixed $\rho>0$ by reducing $\gamma$. Moment cancellation therefore bounds the linear part in $\ell_1$ by $O_A(u\rho^d)$.
+
+The remaining part is bounded pointwise by
+$C u^2 \sum_x p_x(x^2+w_x^2) F_{r,x}$ by Taylor expansion of $q_r$. Since $u\max_x\{x,w_x\}=o(1)$, the summed probability vector of the two experiments dominates a positive constant times $\sum_x p_x F_{0,x}$ on $r=0$, and times $u\sum_x p_x(x+w_x) F_{1,x}$ on $r=1$. Cauchy--Schwarz in the sum over $x$ bounds the sum of squared remainders divided by the corresponding total probabilities by
+\[
+   O\left(u^4\sum_x p_x(x^2+w_x^2)^2\right)=O_A(u^4)
+   \quad\hbox{and}\quad
+   O\left(u^3\sum_x p_x\frac{(x^2+w_x^2)^2}{x+w_x}\right)=O_A(u^3)
+\]
+respectively. Together the two slices cost $O_A(u\rho^d+u^3)$ in squared Hellinger distance.
+
+\paragraph{At least two actual hits.}
+For $r\ge3$ the sum of absolute differences is $O_A(u^3)$ by the third factorial moment in the light component. For $e=1$ the same argument with two hits gives $O_A(u^2)$ on $r=2$, which suffices. For $e<1$ write
+\[
+                         J=\sum_x p_x(x^2+w_x^2)F_{2,x}.
+\]
+On $r=2$ the probability difference is bounded in absolute value by $C_b u^2 J$ pointwise. This also covers $x=0$ because $b<1$ gives every two-mark pattern positive probability.
+
+At the additional pair of index $x$ the probability of two actual hits is at least a constant times $(u/v)^2$, since $u/v\le uz_x\le 2$ for large $K$. The probability of any reference length $h$ under $\Pois(vz_x)$ dominates $\exp(-1)$ times that under $\Pois(vx)$ because $z_x\ge x$ and $v(z_x-x)\le1$. The mark distributions agree at fixed lengths. Thus the sum of probabilities of the two experiments dominates $c_{A,\eta}(u^2/v)J$ pointwise after including the mixing probability $\eta v$. The squared Hellinger cost of this slice is $O_{A,b,\eta}(u^2v)$.
+
+Consequently the product squared Hellinger distance is at most a constant times
+\[
+  m\rho^d+
+  \begin{cases}
+           m^2s/K^2,& e<1,\\
+           m^2/K,& e=1 .
+  \end{cases}
+\]
+The constant is independent of $\rho,\gamma$ for sufficiently small $\gamma$. Choose $\rho$ so that $m\rho^{\lceil D\log(2+m)\rceil}$ is uniformly small for $m\ge1$, and then choose $\gamma$ small. The product total variation is below $0.3$, a contradiction.
+
+\subsection{Zero near threshold}
+When $a=0$ suppose $s<\gamma K/\sqrt m$ if $e<1$, and $s<\gamma K/m$ if $e=1$. Again $u\le v\le1$ for small $\gamma$. Use light pairs of unit weight everywhere, reference biases $b=(1+e)/2$, and actual bias $b$ on yes inputs and zero on no inputs. For $e<1$, with probability $\eta v$ per pair replace this by a common pair with weight $1/v$ and all biases zero. For $e=1$ omit this step. Each mass total is at least one. In the first case the light mass exceeds $1/2$ with probability tending to one. The other mass has expectation $\eta$, so choosing $\eta$ sufficiently small makes the reference distance at least $e$ with probability $0.99$ or more. The yes inputs are identical to their references, and on no inputs the two actual laws agree exactly.
+
+On $r=0$ or $(r,h)=(1,0)$ the two experiments agree. At $e=1$ all remaining possibilities cost $O(uv)$ in squared Hellinger distance by the light probability of $r\ge1,\ r+h\ge2$. For $e<1$ the region $r\ge1,\ r+h\ge3$ costs $O(uv^2)$ since $\E[r(r+h-1)(r+h-2)]=u(u+v)^2$ on the light component. For $r=h=1$ the probability difference on any pattern is $O(uv)$. The additional component contributes at least a constant times $\eta u$ on each such pattern, since the Poisson means there are $u/v$ and one and every mark is uniform. This gives squared Hellinger cost $O_\eta(uv^2)$ over the sixteen patterns. For $r=2,h=0$ the difference is $O(u^2)$ and the additional contribution is at least a constant times $\eta u^2/v$, giving cost $O_\eta(u^2v)$. The product cost is $O(ms/K)$ for $e=1$ and $O_\eta(ms^2/K^2)$ otherwise. Both again contradict the required gap for small enough $\gamma$. This finishes the proof of Theorem~\ref{rates}.
+
+\section{Scope and checks}
+The theorem concerns arbitrary distributions and fixed thresholds with constant completeness, soundness and simulation errors. It characterizes two sample budgets for the stated malicious-verifier extension. The original honest-verifier definition asks for simulator complexity within a constant factor of the verifier's. Minimizing the larger budget with separate constants, these rates give $k^{2/3}$ for $e<1$ and $\sqrt{k}$ for $e=1$, recovering the earlier budget orders. The new comparison distinguishes, for example, the zero and positive near thresholds when the budgets have different orders. We make no claim about a general compiler for all problems in \cite[Open Problem 2]{cpsty}, optimal communication under separate budgets, sharp constants, varying thresholds, or computational efficiency of the large table construction.
+
+Several shortcuts fail. A collision lower bound using only single overlaps loses the logarithmic regime. For positive $a$ ordinary equality testing of each matched pair is too expensive at small $m$. Using an unbounded polynomial score directly in a verifier is dangerous since an arbitrary near input may concentrate on a few reference-light names. The squared-count check bounds precisely this source of variance. In the converse, replacing the common additional pairs by unit weights would leave two-actual-hit events too visible. At $e=1$ the two-mark laws lose common support, explaining the separate estimates there.
+
+The ancillary \texttt{check.py} uses rational arithmetic to check interpolation, signed moments, the mark law and polynomial identities on finite instances. These are regression checks. The proofs above give the uniform conclusions.
+
+\begin{thebibliography}{9}
+\bibitem{cpsty}
+C.~Canonne, S.~Polgar, A.~V.~Singh, S.~A.~Thyagarajan and J.~Q.~Yang.
+\href{https://arxiv.org/abs/2611.26951v1}{Verification of Statistical Properties: Redefining the Possible}.
+arXiv:2611.26951v1, 20 November 2026.
+See \href{https://arxiv.org/pdf/2611.26951v1\#page=7}{Definitions 1.4--1.7} and
+\href{https://arxiv.org/pdf/2611.26951v1\#page=11}{Open Problem 2}.
+\bibitem{bv}
+B.~B.~Bhattacharya and G.~Valiant.
+\href{https://arxiv.org/abs/1504.04599}{Testing Closeness With Unequal Sized Samples}.
+\bibitem{jhw}
+J.~Jiao, Y.~Han and T.~Weissman.
+\href{https://arxiv.org/abs/1705.00807}{Minimax Estimation of the $L_1$ Distance}.
+\bibitem{kps}
+G.~Kumar, Y.~Pote and J.~Scarlett.
+\href{https://arxiv.org/abs/2610.29798}{Asymmetric Likelihood-Free Hypothesis Testing}.
+\bibitem{history} Yang-Guang Yang. \emph{Malicious-verifier farness, reference samples and confidence costs. See the corresponding arguments}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F13/papers/reference-tables/main.pdf}{CRY-01-F13 (reference tables)}, \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F07/papers/confidence-costs/main.pdf}{CRY-01-F07 (confidence costs)}.
+
+\bibitem{round} Yang-Guang Yang. \emph{One simultaneous round for private farness verification with commuting-operator soundness}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F01/papers/quantum-soundness/main.pdf}{CRY-01-F01}.
+
+\bibitem{order} Yang-Guang Yang. \emph{The communication cost of optimal verifier privacy in verification of statistical distance}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/privacy-cost/main.pdf}{CRY-01-F04}.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,110 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Adaptive lists for a single forced port},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{ranked-lists-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 126}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.054}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\title{Adaptive lists for a single forced port}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We study the selection of a list of ports when exactly one port always returns one and the remaining ports have independent Bernoulli responses. A finite decision problem characterizes the optimal list, and the message formulation gives a corresponding point-target problem.
+\end{abstract}
+
+\section*{Relation to prior work}
+The underlying detection problem is a finite special case motivated by sample verification. The objective is to include one hidden position in a list of prescribed size~\cite{prior1}.
+
+\section{Exact finite decision problem}
+One unknown port in $[m]$ returns one with certainty. Every other call is a fresh Bernoulli $q$ draw. The prior masses in decreasing order are $\pi_{(j)}$. The procedure may randomize, adaptively make at most $T$ calls and report at most $d$ indices, where $1\le d\le m$.
+\begin{thm}
+For $Z\sim{\rm Bin}(T,1-q)$ the optimal prior probability of including the exceptional port is
+\[
+ \sum_{j=1}^m \pi_{(j)}\Pr(Z\ge j-d).
+\]
+The largest worst-index hit probability is $\E\min(m,d+Z)/m$.
+\end{thm}
+\begin{proof}
+First take $0<q<1$. Pad unused calls and work under the reference law with all ports ordinary. For a transcript, multiply each prior mass by the corresponding likelihood ratio. Querying a mass deletes it on zero and divides it by $q$ on one. This change of measure holds at each node, since the same action kernel is used for every hidden index. Conditional reference expectation of the final sum of listed weights is the unnormalized payoff. With no calls left, list the $d$ largest weights. This is the formula at $T=0$.
+
+For an induction step let $w_1\ge\cdots\ge w_m$ be current weights. Put $a_j=\Pr({\rm Bin}(T-1,1-q)\ge j-d)$ and $a_0=1$. The proposed next coefficients are $b_j=q a_j+(1-q)a_{j-1}$. Query rank $k$. On zero, remove it and move lower ranks up. On one, let the raised weight move up to rank $l\le k$, shifting ranks $l,\ldots,k-1$ down. Relative to $\sum_j b_jw_j$ the resulting expected continuation has difference
+\[
+ w_k(a_l-a_k)-q\sum_{j=l}^{k-1}w_j(a_j-a_{j+1})
+ -(1-q)\sum_{j=1}^k w_j(a_{j-1}-a_j).
+\]
+Monotonicity allows replacing all weights in both subtracted sums by $w_k$. Telescoping leaves $(1-q)w_k(a_l-1)\le0$. Rank one gives equality. This proves the recursion, including ties and zero masses. The endpoint cases follow by continuity because there are finitely many deterministic decision trees, their payoffs are polynomials in $q$ and randomization only mixes them.
+
+\newpage The uniform prior upper bounds the worst-index optimum by the displayed mean, using the tail sum identity. Randomly relabel a Bayes-optimal uniform strategy by a uniform permutation and undo this permutation on output. Every index then has the same hit probability, proving equality.
+\end{proof}
+\section{A message as a point target}
+For a first message required to be the exceptional index, total variation from the desired point mass equals one minus the probability of reporting that index. Taking $d=1$ proves the corresponding optimal average and worst-case distances. Projection to that message gives a lower bound for larger views. Fix the true index $i$. Let $P$ be the target law of the remaining fields and $R(B)$ the simulated probability of reporting $i$ and placing the remaining fields in $B$. The overlap of the full laws is the mass of the common part of $P$ and $R$. This equals the total mass of $R$ exactly when $R(B)\le P(B)$ for every measurable $B$. Thus this domination characterizes equality under projection for the fixed index. Matching the conditional laws when defined is sufficient but is not necessary. 
+
+For instance, take two ports, one query, one reported index and background probability $1/2$. Query a uniformly chosen port. Report it on success and the other port on failure. For either true index the hit probability is $3/4$, attaining the bound above. Append an independent bit which is zero with probability $2/3$, while the target bit is fair. On the correct branch the two masses are $1/2,1/4$, dominated by $1/2,1/2$. Both distances are $1/4$ although the conditional bit laws differ by $1/6$ in total variation.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}.
+\end{thebibliography}
+\end{document}

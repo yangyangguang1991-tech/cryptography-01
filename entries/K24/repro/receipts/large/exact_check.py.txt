@@ -1,0 +1,8 @@
+PASS 0 mass 3.677611 factor 1.0091999452 tests 42 dual pairs 1764
+PASS 0.05 mass 4.222484 factor 1.0073345515 tests 42 dual pairs 1764
+PASS 0.15 mass 5.621446 factor 1.0045386564 tests 42 dual pairs 1764
+PASS 0.25 mass 7.62998 factor 1.0026803505 tests 42 dual pairs 1764
+PASS 0.5 mass 19.132422 factor 1.0005120946 tests 42 dual pairs 1764
+PASS 0.65 mass 41.004266 factor 1.0001226618 tests 42 dual pairs 1764
+PASS 0.8 mass 130.61074 factor 1.0000131893 tests 42 dual pairs 1764
+PASS 0.9 mass 533.831611 factor 1.0000008334 tests 42 dual pairs 1764

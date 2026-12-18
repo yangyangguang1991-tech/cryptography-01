@@ -1,0 +1,47 @@
+{
+  "id": "K13",
+  "title": "Piecewise thresholds for parallel difference rules",
+  "topic": "Binarization, intrinsic information and processing channels",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "parallel-pairs"
+  ],
+  "check_suites": [
+    "parallel"
+  ],
+  "commands": [
+    {
+      "suite": "parallel",
+      "argv": [
+        "parallel_check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/parallel/parallel_check.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula. New Properties of Intrinsic Information and Their Relation to Bound Secrecy. arXiv:2308.09031v2 (2023)",
+      "url": "https://arxiv.org/abs/2308.09031v2"
+    },
+    {
+      "title": "Renato Renner, Stefan Wolf. New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction. EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+      "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    },
+    {
+      "title": "arXiv 2308.09031v2, page 16",
+      "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+    }
+  ],
+  "scope": "At $B=0$ the answer is one. The breakpoints are squared slopes. The opposite party has its full observation, and the channel must work throughout the stated family.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-K13",
+  "collection_id": "CRY-01",
+  "statement": "Fix the four-letter XOR source ($q=2$). One channel must work for all one-letter rules satisfying $f_3-f_2=B(f_1-f_0)$, with the other party retaining its full letter. Put $b=|B|$. The least cross mass allowing this simultaneous erasure has four regimes with breakpoints $b^2=2/7,8/21,8/9$.",
+  "relation_to_prior_work": "Renner and Wolf introduced the four-letter candidate. The four-letter table follows Khesin, Tung and Vedula. We impose parallel difference constraints on one-letter rules and retain the other party's entire observation."
+}

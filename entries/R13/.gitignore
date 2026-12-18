@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.aux
+*.out
+*.synctex.gz
+.venv/
+.DS_Store
+Thumbs.db
+
+!*.log
+!*.zip
+!*.gz

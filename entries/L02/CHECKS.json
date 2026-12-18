@@ -1,0 +1,107 @@
+{
+  "identifier": "CRY-01-L02",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C114",
+      "argv": [
+        "verify-binary.py"
+      ],
+      "suite": "cuts",
+      "extended": false,
+      "output": "repro/receipts/cuts/verify-binary.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:57:49Z",
+      "end": "2026-12-18T20:57:55Z",
+      "code": 0,
+      "seconds": 5.875,
+      "program_sha256": "4efddf2068cd4a1513f13956691b7adeb259d9dfc1ba37f7f32cd13d2ccd185d",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "03d875911fa472be49eb27133f41f24ff9c2301789bbe811554ff65bf2c9cd11",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/cuts/verify-binary.py.txt",
+      "replay_sha256": "9e76abe40a47375ab8f75dde54076988bd5e1de1aa690a53086e6f92ca497780",
+      "published_log_sha256": "9e76abe40a47375ab8f75dde54076988bd5e1de1aa690a53086e6f92ca497780"
+    },
+    {
+      "id": "C115",
+      "argv": [
+        "verify-full-ns.py"
+      ],
+      "suite": "cuts",
+      "extended": false,
+      "output": "repro/receipts/cuts/verify-full-ns.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:19Z",
+      "end": "2026-12-18T20:59:22Z",
+      "code": 0,
+      "seconds": 3.031,
+      "program_sha256": "d55d35d81dd9631ca383d60e10f3218f20872287d50e938543ccc4d1d436ca3f",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "197c38392dd2adc5cc370300e02185af17496991ca20d4ac3dce3a0789f57e53",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/cuts/verify-full-ns.py.txt",
+      "replay_sha256": "ae44c03ed21a7d29e9c5024702c3c40978add8080c44d06bb6abda7c0d02c6bf",
+      "published_log_sha256": "ae44c03ed21a7d29e9c5024702c3c40978add8080c44d06bb6abda7c0d02c6bf"
+    },
+    {
+      "id": "C116",
+      "argv": [
+        "verify-robust.py"
+      ],
+      "suite": "cuts",
+      "extended": false,
+      "output": "repro/receipts/cuts/verify-robust.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:56:44Z",
+      "end": "2026-12-18T20:56:52Z",
+      "code": 0,
+      "seconds": 8.015,
+      "program_sha256": "b20c67231e934da2f034f71b637a8485676742a45c1be595a286cd9954d1e826",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "5c2cc1ea4410cf0b71a5b2936067e0739f24564abbbf751ff0b75b9a8f56e7b9",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/cuts/verify-robust.py.txt",
+      "replay_sha256": "1eb56e585a5819f64e37f126a070b1b54f8828cc89637bcd1a590e2835e726e3",
+      "published_log_sha256": "1eb56e585a5819f64e37f126a070b1b54f8828cc89637bcd1a590e2835e726e3"
+    }
+  ],
+  "supplementary": [
+    {
+      "id": "L02",
+      "check_id": "S031",
+      "command": "proofs/example.py",
+      "source": "61fdd653f5415837b54e63c1ebee0466528f8f9b56b9bb6700eae91e93e335a3",
+      "passed": true,
+      "code": 0,
+      "start": "2026-12-18T20:04:17Z",
+      "end": "2026-12-18T20:04:19Z",
+      "output": "repro/receipts/S031-recalculation.txt",
+      "log_sha256": "5e205031ece24941264b24bbbd41102b1082a10e7267eee8fb9da14c05d450e0",
+      "replay_output": "repro/receipts/S031-recalculation.txt",
+      "replay_sha256": "5e205031ece24941264b24bbbd41102b1082a10e7267eee8fb9da14c05d450e0",
+      "expected_example": {
+        "cut_count": 8,
+        "finite_internal_cut": 2,
+        "minimum": "1/2",
+        "success": "1/2"
+      },
+      "checks": "For two opposite atoms sharing one local observation, enumerate every cut of the five-vertex flow graph. The finite cut through an internal arc has cost two and the minimum has cost one half."
+    }
+  ]
+}

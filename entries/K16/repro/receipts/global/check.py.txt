@@ -1,0 +1,1 @@
+{'local': 4, 'words': 27, 'minors': 315, 'thresholds': 428, 'spikes': 6, 'coefficients': 30}

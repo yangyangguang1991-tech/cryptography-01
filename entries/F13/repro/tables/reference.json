@@ -1,0 +1,13 @@
+{
+  "verified": true,
+  "systematic_laws": 2233,
+  "systematic_histograms": 4300,
+  "pointwise_row_products": 5729,
+  "adaptive_transcript_support": 8192,
+  "delayed_opening_executions": 32768,
+  "distinct_opening_cases": 64,
+  "pair_sharing_fibres": 5120,
+  "degree_four_polynomials": 32768,
+  "detected_transcript_corruptions": 40,
+  "private_group_transcripts": 1024
+}

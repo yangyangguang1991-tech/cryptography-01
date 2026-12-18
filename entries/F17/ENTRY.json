@@ -1,0 +1,93 @@
+{
+  "id": "F17",
+  "title": "Single-prover parallel repetition and arbitrary rewards",
+  "field": "Distribution testing, zero knowledge and communication",
+  "classification": "Scoped result",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "One classical prover answers independent finite tests in parallel. For any coordinatewise nondecreasing reward the optimum is obtained by independent optimal play. For general rewards the stated inclusions hold for every collection of independent tests with the given acceptance intervals. Both bounds are sharp across such collections.",
+  "status": "Independence of verifier experiments and the single-prover model matter. General rewards require the full set comparison. This argument does not solve multiprover parallel repetition.",
+  "focus": "Given independent questions, each conditional acceptance probability has a local maximum. Coupling with independent uniforms proves domination for every increasing payoff. A general payoff needs the conditional feasible sets instead.",
+  "start_page": 2,
+  "start_heading": "What single-test acceptance probabilities determine in classical parallel verification",
+  "primary": "papers/parallel-outcomes/main.pdf",
+  "reading_copy": "F17.pdf",
+  "pages": 5,
+  "papers": [
+    {
+      "path": "papers/parallel-outcomes/main.pdf",
+      "title": "What single-test acceptance probabilities determine in classical parallel verification",
+      "start": 2,
+      "end": 5,
+      "document": "parallel-outcomes"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/parallel-outcomes/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/2611.26951v1#page=22",
+    "https://arxiv.org/abs/2611.26951v1",
+    "https://arxiv.org/abs/1104.1140v2",
+    "https://doi.org/10.1007/BF02762891"
+  ],
+  "associated_identifiers": [
+    "F18"
+  ],
+  "source_sha256": "a81ce5bb2511b75983efeeca33eca7e1da49dff6a5702f80cfe24188ab642ba9",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-F17",
+  "scope": "Independence of verifier experiments and the single-prover model matter. General rewards require the full set comparison. This argument does not solve multiprover parallel repetition.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "Molina and Watrous study hedging in independently administered tests. Artstein gives the random-selection criterion. We use a single classical prover and ask which outcome laws and payoffs follow from individual acceptance intervals. Canonne et al. motivate the verification setting.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F17/papers/parallel-outcomes/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "F17.pdf",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/parallel-outcomes/main.pdf",
+    "papers/parallel-outcomes/main.tex",
+    "reader.html",
+    "record.json",
+    "repro/payoffs/codes.json",
+    "repro/payoffs/repetition.json",
+    "repro/payoffs/verify-codes.py",
+    "repro/payoffs/verify-repetition.py",
+    "repro/receipts/payoffs/verify-codes.py.txt",
+    "repro/receipts/payoffs/verify-repetition.py.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "The exclusive-or values use three equally likely marks. The interval comparison is uniform over independent tests. Convexity assumes arbitrary private mixing by the prover, or closure over finite fair-coin budgets.",
+  "checks": "CHECKS.json",
+  "read_sha256": "a9267ad1debe9edf800a68301fb4390ab3142de769d2fca51b93d4c769940e06",
+  "article_source_sha256": "0250dd709c32f8e8931ef00d88b3ee33f930e1b16c1cc5dd6f489b64bff758fc",
+  "article_pdf_sha256": "976e00c3a6d36a78c7c0c54d1fcd08c92ef8331bf64dc80d12f30b1b0585c66c",
+  "build_report": "BUILD-REPORT.json"
+}

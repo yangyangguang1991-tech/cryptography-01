@@ -1,0 +1,147 @@
+{
+  "identifier": "CRY-01-Q32",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C121",
+      "argv": [
+        "check.py"
+      ],
+      "suite": "collective",
+      "extended": false,
+      "output": "repro/receipts/collective/check.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:39:43Z",
+      "end": "2026-12-18T20:43:35Z",
+      "code": 0,
+      "seconds": 232.532,
+      "program_sha256": "18cf75e648ff174b805080d382e37488f7d28490bced2eec6f1b550b103d3b4a",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "a82c9a5ad6b8bcbe3f98da8df0877eb38d7b3adb36f633de55b27e174abdd558",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/collective/check.py.txt",
+      "replay_sha256": "d0ca122f42053d7bb215600dc9e487468c4264e0c5ee54ca3250513800a2a950",
+      "published_log_sha256": "d0ca122f42053d7bb215600dc9e487468c4264e0c5ee54ca3250513800a2a950"
+    },
+    {
+      "id": "C122",
+      "argv": [
+        "enhanced.py"
+      ],
+      "suite": "collective",
+      "extended": false,
+      "output": "repro/receipts/collective/enhanced.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:27:50Z",
+      "end": "2026-12-18T20:31:37Z",
+      "code": 0,
+      "seconds": 226.968,
+      "program_sha256": "2e66d774013ae64c6674d68a1c452fbfedfa7db875f649d71407f61489d3f626",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "9845e87e2854b8c3e2e90bbc8abe57881bb09b6c38a5d120c326e43eb58c0eab",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/collective/enhanced.py.txt",
+      "replay_sha256": "5e56f680ca0024fe0a7f6e46aa40eba398d5cc99ec366cc388c12bb792481875",
+      "published_log_sha256": "5e56f680ca0024fe0a7f6e46aa40eba398d5cc99ec366cc388c12bb792481875"
+    },
+    {
+      "id": "C123",
+      "argv": [
+        "verify.py"
+      ],
+      "suite": "basis",
+      "extended": false,
+      "output": "repro/receipts/basis/verify.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:55Z",
+      "end": "2026-12-18T20:59:57Z",
+      "code": 0,
+      "seconds": 1.672,
+      "program_sha256": "1289b1c1f1c317e9cdb9f34dee6e66c0afe3f176594bf2d91ee88152d750eb99",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "953f0384023075fa32da7715636ebca65cccf4541f3cd7c71c817cfd43402e1f",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/basis/verify.py.txt",
+      "replay_sha256": "f1204e6bb139ef722d79e2b7e8a9ec11d0c8f7e4204c85458a66eca5c39e9410",
+      "published_log_sha256": "f1204e6bb139ef722d79e2b7e8a9ec11d0c8f7e4204c85458a66eca5c39e9410"
+    },
+    {
+      "id": "C134",
+      "argv": [
+        "check.py"
+      ],
+      "suite": "memory",
+      "extended": false,
+      "output": "repro/receipts/memory/check.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:58:53Z",
+      "end": "2026-12-18T20:58:59Z",
+      "code": 0,
+      "seconds": 5.563,
+      "program_sha256": "96f6b837777422dc93ea26ded49a3f024157e1ad3699b805233c11b3388b8ab3",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "87fd4e2f8c5a46a992fb5cd27eaf928edb151ec6b4c94912bb2a4758f460ca1d",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/memory/check.py.txt",
+      "replay_sha256": "e324e201270923eacd7861b2c44bc3c94122685d7469b67aa451df0a77fcff3e",
+      "published_log_sha256": "e324e201270923eacd7861b2c44bc3c94122685d7469b67aa451df0a77fcff3e"
+    },
+    {
+      "id": "C135",
+      "argv": [
+        "physical.py"
+      ],
+      "suite": "memory",
+      "extended": false,
+      "output": "repro/receipts/memory/physical.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:55:45Z",
+      "end": "2026-12-18T20:56:00Z",
+      "code": 0,
+      "seconds": 15.453,
+      "program_sha256": "7c5e7b350f090c108825885151d89270ae1e3ad9f190844d90207fe5174366a0",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "6a23a736d52b828c59cfdba8b7e270c099c5e4a75fec8f78c05774b93ab331f5",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/memory/physical.py.txt",
+      "replay_sha256": "bcb03faeaaefa66fad8f93e5717ec65236d37d969a812c61126be275e18db2f8",
+      "published_log_sha256": "bcb03faeaaefa66fad8f93e5717ec65236d37d969a812c61126be275e18db2f8"
+    }
+  ],
+  "supplementary": [
+    {
+      "id": "Q32",
+      "check_id": "S043",
+      "command": "proofs/layers.py",
+      "source": "233c47fc8f3ecd0eb74fcfca7ad540d3e0a65f1f8d266ed04d54dc49f2fa4037",
+      "passed": true,
+      "code": 0,
+      "start": "2026-12-18T20:05:00Z",
+      "end": "2026-12-18T20:05:11Z",
+      "output": "repro/receipts/S043-recalculation.txt",
+      "log_sha256": "1686455f71ec427753a02db8f4e221f2efa7d63cafb9264cba1071dff0998a60",
+      "replay_output": "repro/receipts/S043-recalculation.txt",
+      "replay_sha256": "1686455f71ec427753a02db8f4e221f2efa7d63cafb9264cba1071dff0998a60",
+      "checks": "Repeat the 6,186 finite restrictions in Q31 using a self-contained local copy."
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "id": "L03",
+  "title": "Simultaneous parity guessing for arbitrary player and copy counts",
+  "field": "Local state discrimination and simultaneous guesses",
+  "classification": "Scoped result",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "Let $S_i$ be independent fair bits and player $j$ see $S_i+N_{ji}$ modulo two. Put $N_i=(N_{ji})_j$ and take all sums over $\\mathbb F_2$. The entire noise array is independent of the secrets but may be correlated. For the single target $\\sum_i S_i$ the optimum is $\\max(1/2,\\|\\mathcal L(\\sum_i N_i)\\|_\\infty)$.",
+  "status": "For two players with independent flips of probability $1/10$, use $\\max(1/2,(1+(4/5)^n)^2/4)$. The first exact half is at four copies. Guessing every individual bit is a different payoff.",
+  "focus": "The kernel of parity acts transitively on each local parity class even for correlated flips. A constant output caps success at one half. After the common threshold is fixed, winning selects one joint noise atom if every reduced local parity rule is nonconstant. At crossover 0.1 the third and fourth values straddle the cutoff.",
+  "start_page": 2,
+  "start_heading": "Simultaneous parity guesses with classical and quantum signals",
+  "primary": "papers/parity-cutoffs/main.pdf",
+  "reading_copy": "L03.pdf",
+  "pages": 4,
+  "papers": [
+    {
+      "path": "papers/parity-cutoffs/main.pdf",
+      "title": "Simultaneous parity guesses with classical and quantum signals",
+      "start": 2,
+      "end": 4,
+      "document": "parity-cutoffs"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/parity-cutoffs/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/2211.06456v2#page=4",
+    "https://arxiv.org/abs/2211.06456v2",
+    "https://arxiv.org/abs/2111.01209",
+    "https://arxiv.org/pdf/2211.06456v2#page=33"
+  ],
+  "associated_identifiers": [
+    "L04",
+    "L05"
+  ],
+  "source_sha256": "97794142e4a611c9c66f8741b2c0025ecf98528a88fcb7c5c57738aa310b108c",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-L03",
+  "scope": "For two players with independent flips of probability $1/10$, use $\\max(1/2,(1+(4/5)^n)^2/4)$. The first exact half is at four copies. Guessing every individual bit is a different payoff.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "The repeated local discrimination problem is studied by Escolà-Farràs et al. Here a single parity is scored, and the joint noise law may correlate the players and the copies.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/L03/papers/parity-cutoffs/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "L03.pdf",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/parity-cutoffs/main.pdf",
+    "papers/parity-cutoffs/main.tex",
+    "proofs/scope.json",
+    "proofs/scope.py",
+    "reader.html",
+    "record.json",
+    "repro/orbit/game_values.py",
+    "repro/orbit/verify-orbits.py",
+    "repro/receipts/orbit/verify-orbits.py.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "The even-parity action has two local orbits. After reduction, constant outputs and shifted parity outputs require separate checks. The conclusion uses the specified noise symmetry and independence assumptions.",
+  "checks": "CHECKS.json",
+  "read_sha256": "46499b6c9bbc0ddd71cb09575c6ec50c47bc80607eab386e59c25eb072b359ed",
+  "article_source_sha256": "2de616d8bd5ea54ccce835565ebee0f01a62de4b90e99c19e5ef64e332a618a2",
+  "article_pdf_sha256": "01fbdf8805a938896ceb8f7aa1e368573ba83fc26f2cf0fea2a1cdb99770ada8",
+  "build_report": "BUILD-REPORT.json"
+}

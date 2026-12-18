@@ -1,0 +1,47 @@
+{
+  "id": "Q25",
+  "title": "A partial-transpose criterion for assisted Bell guessing",
+  "topic": "Quantum guessing, encryption and moment bounds",
+  "category": "Bounds",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "partial-transpose"
+  ],
+  "check_suites": [
+    "ppt"
+  ],
+  "commands": [
+    {
+      "suite": "ppt",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/ppt/check.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. Towards Unconditional Uncloneable Encryption. Quantum 10, 2157 (2026)",
+      "url": "https://doi.org/10.22331/q-2026-07-08-2157"
+    },
+    {
+      "title": "Asher Peres. Separability Criterion for Density Matrices. Physical Review Letters 77 (1996), 1413–1415",
+      "url": "https://arxiv.org/abs/quant-ph/9604005"
+    },
+    {
+      "title": "Botteron et al., Quantum 10, 2157, page 12",
+      "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    }
+  ],
+  "scope": "The score $10/19$ in the postselected example is conditional. The herald probability and a rule on failure would be needed for an unconditional comparison.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-Q25",
+  "collection_id": "CRY-01",
+  "statement": "Let the source be separable across $RA:FB$, where the $d$-dimensional systems $R,F$ are measured in a maximally entangled basis. For every helper outcome $g$ assume that the partial transpose of the joint effect $E_g$ on $AB$ with respect to $A$ is nonnegative on all vectors of Schmidt rank at most two. The average guessing probability is then at most $1/d$.",
+  "relation_to_prior_work": "We study a Bell-sign task related to the game of Botteron et al. The partial-transpose hypothesis applies to the indicated effect and source decomposition. We distinguish the Peres criterion on states from a condition on an effect."
+}

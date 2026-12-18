@@ -1,0 +1,9 @@
+Running polynomial-table/polynomial-table.cjs
+{"cases":9100,"chains":208736,"hashes":4650,"tests":[{"value":[0.515625,0.5,0.5,0.5],"tail":[0.015625,0,0,0],"negative":0},{"value":[0.5,0.625,0.5,0.625],"tail":[0,0,0,0],"negative":0},{"value":[0.5,0.5,0.4375,0.4375],"tail":[0,0,0,0],"negative":16},{"value":[0.49609375,0.5,0.5,0.5],"tail":[-0.00390625,0,0,0],"negative":0}]}
+Running reference-tables/circuit.py
+PASS {'verified': True, 'binary_table_cases': 9910, 'real_predicate_wires': 1287, 'sharing_or_multiplication_rounds': 653, 'tampered_view_detected_by_pairs': 4, 'finite_compiler_lipschitz_pairs': 10000, 'public_rounded_accepted_types': 8775}
+Running reference-tables/reference.py
+PASS {'verified': True, 'systematic_laws': 2233, 'systematic_histograms': 4300, 'pointwise_row_products': 5729, 'adaptive_transcript_support': 8192, 'delayed_opening_executions': 32768, 'distinct_opening_cases': 64, 'pair_sharing_fibres': 5120, 'degree_four_polynomials': 32768, 'detected_transcript_corruptions': 40, 'private_group_transcripts': 1024}
+Running simulation-exponents/simulation-exponents.cjs
+{"cuts":900,"records":1816,"events":184320}
+Passed 4 supplementary checks.

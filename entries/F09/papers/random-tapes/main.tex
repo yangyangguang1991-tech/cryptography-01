@@ -1,0 +1,237 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={The cost of simulating a prover's random tape in interactive verification of statistical distance},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{random-tapes-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 125}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tv}{d_{\rm TV}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\ROC}{\operatorname{ROC}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\title{The cost of simulating a prover's random tape in interactive verification of statistical distance}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+Consider two classical provers verifying that two unknown distributions are far apart. We permit the joint choice of strategy to depend arbitrarily on the pair of distributions. If one prover's full local view, including the random tape, is simulable on far inputs from its own law and boundedly many samples, the opposite link requires $J\log_2 k-O(1)$ bits for sufficiently small constant simulation error. Here $J$ is the Bernoulli testing threshold. The result allows arbitrary feedback. The simulation error is transferred by a binomial testing curve, using an exact reversal of posterior biases in an auxiliary experiment. Omitting the tape from the simulated views allows a protocol with total communication $J\lceil\log_2 k\rceil+2J+2$.
+\end{abstract}
+
+\section{Quantifiers and view conventions}
+In \cite[Definition 1.4, PDF p.~7]{cpsty} completeness quantifies over inputs before asserting existence of the prover strategy. The accompanying discussion and Figure 1 describe separate local knowledge. Definition 1.7 on PDF p.~9 asks for simulation from the individual prover's perspective. To make the dependence on these conventions explicit, we allow the strategy itself to be selected separately at each input pair, and state exactly which local data must be simulable. This avoids presuming that the selection agrees across different pairs having one law in common. Unlike honest-verifier simulation in Definition 1.6, only a prover's view is used here.
+
+The input consists of laws $P_0,P_1$ on $[k]$. A private-coin verifier has only independent sample access and uses at most $m$ draws in total, with adaptive choices of source. The two provers receive their respective laws. They are classical with a shared random tape independent of the inputs and of the verifier, and may also have independent private coins. A fixed law for the tapes can always be used, with extra fair bits supplied if necessary. For the full local view, all randomness needed to replay this prover's own deterministic rule from the questions is recorded, including the common tape. The local view contains that tape data and the ordered local questions and answers. The upper bound at the end explicitly changes the view. Initially take a fixed schedule and lengths for a given $k$, with no bound on the number of rounds. On link $i\in\{A,B\}$ let $q_i,b_i$ be the total question and reply lengths. The variable-length extension below specifies its coding assumption.
+
+Fix $0\le a<e<1$ and $0\le s<c\le 1$. If $\tv(P_0,P_1)\ge e$, require a selected pair of strategies to accept with probability at least $c-o(1)$. The selection may use both distributions, before the independent random tapes are drawn. For $\tv(P_0,P_1)\le a$ require acceptance at most $s+o(1)$ against all strategies, in particular arbitrary deterministic response tables. All errors are uniform as $k$ grows. The sample bounds $m,M$ are fixed.
+
+For a simulated side we assume that a single procedure for that side, given its own distribution and at most $M$ independent draws from the other law, simulates its full local view within total variation $\delta+o(1)$ for every far pair, under the same selected strategies as in completeness. The procedure can draw arbitrarily from its own known law. The guarantee applies at any fixed simulation parameter $t$ in \cite[Definition 1.7]{cpsty}, or along any choice of parameters with these uniform bounds. No joint simulation of the two views is required. Neither perfect simulation nor a vanishing error follows from monotonicity of an error function alone.
+
+For $0<u<v<1$ and $0\le\alpha\le1$ write
+\[
+ B_{n,b}(x)=\sum_{i=0}^n b_i\binom ni x^i(1-x)^{n-i},
+ \qquad
+ R_n(u,v;\alpha)=\max_{0\le b_i\le1,\ B_{n,b}(u)\le\alpha} B_{n,b}(v).
+\]
+This is the power at size $\alpha$ for $n$ independent Bernoulli trials, allowing randomized tests. Conditioning on the count suffices. The likelihood ratios strictly increase with the count, so an upper threshold randomized at one boundary is optimal. Consequently $R_n$ is continuous in its three arguments, concave and nondecreasing in $\alpha$, and nondecreasing in $n$ by ignoring trials. In particular $R_0(u,v;\alpha)=\alpha$. Put
+\[
+ p=(1+a)/2,\qquad r=(1+e)/2,\qquad
+ J=\min\{n:R_n(p,r;s)\ge c\},
+\]
+with $J=\infty$ for the empty set. A verification protocol as above necessarily has $1\le J\le m$. Indeed, restrict to two letters with inputs $(x,1-x)$ and $(1-x,x)$. Freeze the selected strategies at $r$ and run the verifier with these strategies and source parameter $x$. Each query is a Bernoulli trial with parameter $x$, flipping the letter if required by the chosen source. The two promises at $p,r$ and compactness of the set of $m$-trial tests prove the claim. In particular $s=0$ or $c=1$ precludes every bounded sample budget, since the two trial laws have the same support. Henceforth take $J<\infty$ and put $\Delta=c-R_{J-1}(p,r;s)>0$. Define
+\[
+ \Phi_M(\delta)=\delta+R_M(1-r,r;\delta)
+   \le \left(1+\left(\frac{r}{1-r}\right)^M\right)\delta .
+\]
+
+\begin{thm}\label{main}
+If Alice's full view is simulable and $\Phi_M(\delta)<\Delta$, then
+\[
+ q_B+J\log_2(1+b_B)\ \ge\ J\log_2 k-O(1),
+ \qquad q_B+b_B\ \ge\ J\log_2 k-O(1).
+\]
+The opposite conclusion with $A,B$ interchanged holds under Bob's simulation hypothesis. In particular, simulation for both sides under these conditions implies total communication at least $2J\log_2 k-O(1)$.
+\end{thm}
+
+For variable lengths we allow an adaptive choice of the next link by the verifier. Each link has a local binary protocol tree, with sender and message boundaries determined by the history of bits on that link. The prover sees no extra timing or scheduling information. A transcript on a link includes its two directions of communication and is identified by their bit strings. A local strategy with fixed randomness specifies an answer bit at every reply node. It follows that for given question and reply lengths $q,b$ and a given question string, at most one transcript is consistent with this local deterministic strategy. Prefix codes on the links are allowed. We count transmitted bits and let $C$ denote the worst-case total across both links.
+
+\begin{thm}\label{var}
+In the variable-length model, simulation of Alice as in Theorem~\ref{main} implies that the worst-case length of Bob's link is at least $J\log_2 k-O(1)$. With both simulations, possibly with distinct parameters, if
+$\Phi_{M_A}(\delta_A)+\Phi_{M_B}(\delta_B)<\Delta$, then
+$C\ge2J\log_2 k-O(1)$.
+\end{thm}
+The constants can depend on the fixed parameters and the strict gap in each hypothesis. These statements concern classical random tapes. No analogous replay step for arbitrary shared entanglement is assumed.
+
+\section{A change of law for a simulated view}
+We use the hidden masses and the classical entropy argument of the related analyses \cite{h79,h81}. The redraw step below addresses the additional dependence on the other input allowed by per-pair selection.
+
+Fix $e<e'<1$ and put $r'=(1+e')/2$, $R=r'/(1-r')$. Fix an integer $L\ge2$. At each of $k$ sites independently choose a height $h\in\{0,\ldots,L-1\}$ with probability proportional to $R^{-h}$, and independently a fair sign $\sigma\in\{-1,1\}$. The site variables are
+\[
+ w=\frac{R^h}{\E R^h},\qquad U=w(1+e'\sigma),\qquad V=w(1-e'\sigma).
+\]
+We use the same notation for the corresponding vectors and write $\bar U=U/\sum_i U_i$, $\bar V=V/\sum_i V_i$. All $w_i$ are bounded by a fixed $W$. The normalized pair is far with probability $1-o(1)$. Indeed, the averages of $U_i,V_i,w_i$ converge to one, and the unnormalized distance $k^{-1}\sum_i|U_i-V_i|/2$ is $e'k^{-1}\sum_i w_i$.
+
+Conditional on $U$, the coordinates of $V$ are independent. Each $U_i$ is a fixed multiple of $R^{h_i+\ind_{\{\sigma_i=1\}}}$. At an interior exponent $1,\ldots,L-1$, the conditional probability of $\sigma_i=1$ is $r'$, and the positive-sign height is one less than the negative-sign height. Thus
+\begin{equation}\label{tilt}
+ \E[w_i\sigma_i\mid U_i]=0,\qquad
+ \frac{V_i(\sigma_i=1)}{V_i(\sigma_i=-1)}=R^{-2}.
+\end{equation}
+The two endpoint exponents have deterministic signs. Their combined $w_i$-weighted probability is $1/L$, since weighting makes the height uniform. Interchanging $U,V$ reflects the sign.
+
+For each pair freeze the selected honest response tables at $(\bar U,\bar V)$, with arbitrary tables for pairs outside the far promise. A table takes local questions and local tapes as arguments. Let $G_{U,V}$ be the set of full Alice views consistent with her frozen table. With a fixed tape, consistency means that all her recorded answers agree with the table replayed on her recorded question sequence. Let $V'$ be an independent copy of $V$ conditional on $U$, independent also of all protocol randomness conditional on $U,V$. Write $H$ for Alice's true view.
+
+\begin{lem}\label{swap}
+Under Alice's simulation assumption, for fixed $L,e'$,
+\[
+ \Pr[H\notin G_{U,V'}]\ \le\ \delta+R_M(1-r',r';\delta)+o(1).
+\]
+\end{lem}
+\begin{proof}
+Let $S$ be the simulated view at the true pair, with a fresh simulator tape. Its own-law samples can be generated using this tape and $\bar U$. On non-promised inputs use the same simulator with the same cap on opposite samples and a default output for failure. The probability of non-promised inputs is $o(1)$. Thus
+\[
+ \Pr[S\notin G_{U,V}]\le\delta+o(1),\qquad
+ \Pr[H\notin G_{U,V'}]\le\delta+\Pr[S\notin G_{U,V'}]+o(1).
+\]
+The second inequality uses total variation conditional on the pair and the redraw. We now compare the two simulator events.
+
+Pad the opposite sample list to $M$ independent draws, read sequentially if necessary. Given $U$, this list $I$, and independent coins, $S$ is fixed. Relative to independent uniform names $I_1,\ldots,I_M$ the density, given the hidden pair, is
+\[
+ Z^{-M}\prod_{j=1}^M V_{I_j},\qquad Z=k^{-1}\sum_i V_i.
+\]
+Discarding the factor $Z^{-M}$ costs at most $\E|Z^M-1|=O_{L,M,e'}(k^{-1/2})$ in integrated absolute error, by integrating over $I$ first. This uses boundedness of $Z$ and the variance of its average. Discarding repeated names costs at most $(2W)^M\binom M2/k$ in the unnormalized measure. Normalize the retained measure, of mass $1+o(1)$. These changes affect both simulator events by $o(1)$.
+
+In the retained measure, condition on $U,I$ and the independent coins. The true $V$ has a product posterior with each sampled coordinate weighted by $V_i$. Its sign odds at each sampled interior name change from $R$ to $1/R$ by \eqref{tilt}. The independent redraw $V'$ still has the original conditional law. All remaining coordinates have identical conditional distributions under the two laws. For the fixed event $S\notin G_{U,\cdot}$, if its conditional probability under the posterior is $\alpha$, the probability under the redraw is therefore at most $R_M(1-r',r';\alpha)$. At most $M$ independent sign trials change, and all common coordinates serve only as independent auxiliary randomness. Average and use concavity in $\alpha$, then continuity and the two initial inequalities.
+\end{proof}
+
+
+Replace Alice's table by the one selected at $(\bar U,\overline{V'})$. In a coupling using the original random tapes and samples, the first discrepancy can only occur if the old Alice view fails the new consistency test. For Theorem~\ref{var} with two simulators, also replace Bob's table by the one selected at $(\overline{U'},\bar V)$, where $U'$ is redrawn conditional on $V$. Use fresh independent randomness for both redraws. Again the first discrepancy must fail a consistency test in the original execution. The union bound is sufficient. The average completeness of the comparison at the far inputs is therefore at least
+\[
+ c-\lambda(e')-o(1),\qquad
+ \lambda(e')=\sum_{i\ {\rm replaced}}
+ \bigl[\delta_i+R_{M_i}(1-r',r';\delta_i)\bigr].
+\]
+This comparison is an analytical construction. The raw vector $U$ need not be recoverable from $\bar U$. Once the hidden pair, redraws and prover tapes are fixed, the resulting strategies are just response tables admissible on every near input.
+
+\section{Reduction of the testing budget on a short link}
+Keep these tables frozen. For $z\in[-1,1]$ use the verifier's two sample sources
+\[
+ P_\ell^z(i)=\frac{w_i(1+(-1)^\ell z\sigma_i)}
+                  {\sum_j w_j(1+(-1)^\ell z\sigma_j)}\qquad(\ell=0,1),
+\]
+using any fixed law for a zero denominator. At $z=e'$ these are $\bar U,\bar V$. Write
+\[
+ D=\left|k^{-1}\sum_i w_i-1\right|+
+     \left|k^{-1}\sum_i w_i\sigma_i\right|.
+\]
+Its expectation is $O_{L,e'}(k^{-1/2})$. The normalized distance differs from $|z|$ by at most $2D$ by the triangle inequality, and is exactly zero at $z=0$. Fix $0\le a'\le a$, strictly below $a$ when $a>0$. At $z=a'$ the expected acceptance is at most $s+o(1)$ by soundness for every frozen strategy.
+
+Use a reference verifier tape $X$ with its independent coins and $m$ independent uniform names $I_1,\ldots,I_m$, padding with unused draws. If $\ell_j$ is the source chosen on that path just before draw $j$, use the weight
+\begin{equation}\label{weight}
+ F_z=\prod_{j=1}^m w_{I_j}\bigl(1+(-1)^{\ell_j}z\sigma_{I_j}\bigr)
+ \ \le\ K:=(2W)^m .
+\end{equation}
+Replacing the true density by $F_z$ changes any event probability by $O_{L,e',m}(k^{-1/2})$, uniformly in $z$. Indeed, path by path $F_z$ is the true sequential density times a product of $m$ normalizers, each an empirical mean within $D$ of one. Their product differs from one by at most $m\max(1,2W)^{m-1}D$. The identity still holds when a used normalizer vanishes. This integrated estimate requires no lower bound on the adaptive path probability.
+
+We describe the Bob-link estimate for the experiment in which Alice has been replaced. In the two-replacement case take the part of the experiment where Bob's link has length at most $C/2$. For the complementary part swap sides and use Alice's link, which then has length at most $C/2$. In the one-replacement case use the entire experiment. In each case the branch restriction is imposed on the original reference paths before any integration of hidden coordinates.
+
+Condition on $U$, the random seeds of the redraws and the two prover tapes. The redraws are generated using fixed seeds independent of the hidden pair. Thus Alice is fixed and Bob is an arbitrary deterministic function of $V$ under its product conditional prior. The reference tape $X$ is independent of $V$. A Bob-link transcript $t$ occurs exactly on a rectangle
+\[
+ A_t(X)B_t(V)=1.
+\]
+Here $B_t$ checks Bob's response consistency. The rest of the protocol can be replayed using $X$, the fixed Alice rule, and the recorded Bob replies, including every check of Bob's questions. This defines $A_t$ and determines on $A_t$ the decision, both link lengths and the source choices. In particular, the complementary branch restriction in the swapped estimate also depends only on the replay. Let $u_t=\Pr(B_t=1)$ and $d_t=-\ln u_t$, omitting zero rectangles.
+
+For a fixed length pair $q,b$, each question string contributes total $u_t$ at most one by the deterministic response property. There are at most $2^b$ possible answers per string. The $u_t$-mass with $d_t>b\ln 2+y$ for one string is at most $\exp(-y)$ for $y\ge0$. Integrating this tail shows
+\begin{equation}\label{tail}
+ \sum_{t:\,(q,b)}u_t(1+d_t)^J\le O_J\bigl(2^q(1+b)^J\bigr).
+\end{equation}
+If only a bound $q+b\le H_0$ is known, sum this estimate over lengths. The result is $O_J(2^{H_0})$ since $\sum_{b\ge0}2^{-b}(1+b)^J<\infty$.
+
+Fix $0<\eta\le1$. At $t$, call a name heavy if its chance of occurring anywhere on $X$ conditional on $A_t=1$ exceeds $\eta/(1+d_t)$. There are at most $m(1+d_t)/\eta$ heavy names. The reference mass of paths in the branch with at least $J$ heavy positions is at most
+\begin{equation}\label{hits}
+ \binom mJ\left(\frac{m}{k\eta}\right)^J\sum_{t\ {\rm eligible}}u_t(1+d_t)^J .
+\end{equation}
+Indeed for each transcript, drop $A_t$ after fixing its heavy set and use independent uniform names. The eligible transcripts need only satisfy the length bounds for this branch.
+
+Also discard paths with a repeated name, of weighted mass at most $K\binom m2/k$. Discard paths hitting an endpoint exponent of $U$. These have weighted mass at most $2^m m/L$ on distinct names, averaged over the hidden pair and reference tape. To see this, bound \eqref{weight} by $2^m\prod_j w_{I_j}$ before taking expectations, drop any branch restriction and use the endpoint weight $1/L$. All these exclusions are determined by $X,t,U$ after fixing the auxiliary randomness.
+
+On a positive rectangle the posterior law of $V$ is its conditional prior restricted by $B_t=1$. Its relative entropy from that prior is $d_t$, in natural units. Retain its entire heavy marginal and replace the sampled light variables by independent draws from their original conditional priors, independently of the heavy marginal. This changes the joint law of the retained variables and the conditional tape by at most $\sqrt{\eta/2}$ in total variation. Here are details. Order heavy coordinates first, and let $c_i$ be the contribution of coordinate $i$ in the relative entropy chain rule against the product prior. For a fixed tape, keep all heavy coordinates and just the sampled light set. The divergence from the replacement law is bounded by the sum of the $c_i$ over that light set, because forgetting preceding light coordinates can only reduce the expected conditional divergence by convexity. The conditional tape is independent of the posterior. Averaging the bound costs at most $\eta\sum_i c_i/(1+d_t)\le\eta$. Pinsker's inequality proves the assertion. Apply it before the exclusions, using weights zero for excluded paths. The error for each decision in the weighted branch is at most $K\sqrt{\eta/2}$ after summing the rectangle probabilities.
+
+On retained paths each light factor of \eqref{weight} now integrates to $\E[w_i\mid U_i]$ by \eqref{tilt}, irrespective of $z$. Each remaining factor is a nonnegative multiple of $x=(1+z)/2$ or $1-x$. There are at most $J-1$ such factors. Consequently both decision probabilities, summed over the branches, are approximated by nonnegative linear combinations of $x^i(1-x)^j$ with $i+j\le J-1$.
+
+For completeness we specify the limit argument. Failure of the first inequality in Theorem~\ref{main} gives a subsequence with
+$h_k=2^{q_B}(1+b_B)^J/k^J\to0$. For the first claim of Theorem~\ref{var} use $h_k=2^{H_0}/k^J$ with $H_0$ Bob's worst-case link length. For its second claim use $H_0=C/2$ for both branches. In each case take $\eta=h_k^{1/(2J)}$. By \eqref{tail}--\eqref{hits} the heavy exclusion costs $O_{m,J}(K\sqrt{h_k})$ per branch. For fixed $e',L$ all errors except the endpoint exclusions tend to zero. Take a diagonal subsequence with $L\to\infty$, $e'\downarrow e$, $a'\to a$, choosing $k$ sufficiently large at each step. The two approximations are then uniform with errors tending to zero. Elevate to degree $J-1$ by multiplying by powers of $x+(1-x)$. Their sum converges uniformly to one, so its Bernstein coefficients converge to one, by evaluating at $J$ distinct points. Since the two coefficient vectors are nonnegative, a subsequence converges to a valid test and its complement. This test has size at most $s$ at $p$ and power at least $c-\lambda(e)$ at $r$, contradicting the strict gap. Finally, $J\log_2(1+b)-b$ is bounded above. This proves both theorems.
+
+
+\section{What happens when a tape is missing?}
+These examples use per-input selection. They concern marginal prover simulations, and assert no simulation of the verifier's joint view. They also explain why the convention on randomness matters even if no role label is supplied to a simulator.
+
+\paragraph{Unrecorded common tape.}
+Use $J$ independent fair source labels and sample one name from each chosen source. The verifier sends a random assignment of two roles by one bit to each prover, and sends all names to the first role. Hardwire the same maximum posterior label table in the strategies, breaking ties deterministically. The first role sends the $J$ guesses masked by addition modulo two of a shared uniform $J$-bit string. The second sends the string. With the common tape omitted, a single simulator for either physical prover draws a fair role, produces the corresponding mixture samples if needed, and outputs a uniform reply. This is an exact marginal simulation and requires at most $J$ draws. Total communication is $J\lceil\log_2 k\rceil+2J+2$.
+
+Unmask the guesses and apply an optimal upper threshold test from the definition of $J$ to the number correct. For the honest strategy this count has law $\Bin(J,(1+\tv(P_0,P_1))/2)$. Under any strategies, conditional on names, roles and answers, the source labels are independent with the same individual posteriors as given the names. Thus any guess vector is stochastically dominated in correct count by the maximum posterior choices. This proves both required inequalities.
+
+\paragraph{Two fixed-length examples with the original error levels.}
+Take $a=1/10$, $e=9/10$, $s=1/3$, $c=2/3$. Here $p=11/20$, $r=19/20$ and $J=2$, since $R_1(p,r;s)=19/33<c$ and accepting two correct guesses has $p^2<s$ and $r^2>c$. Send one mixture name to each prover, from independent hidden fair sources. With an unrecorded common tape use independent shared bits $D_0,D_1$. Prover $i$ sends its own maximum posterior guess masked by $D_i$, and also $D_{1-i}$. The simulator for either side draws one mixture name and two independent uniform bits. The verifier unmasks and requires both guesses correct. This costs $2\lceil\log_2 k\rceil+4$ bits.
+
+Alternatively, keep the common tape in the view, unused, but omit the private coins. Each prover replies with a fresh independent draw from the label posterior at its name, using the pair-specific table. The verifier requires both answers correct. For a name distributed as $(P_0+P_1)/2$ put
+\[
+ d(X)=\frac{P_0(X)-P_1(X)}{P_0(X)+P_1(X)}
+\]
+on its support. The chance of a correct answer is $(1+\E[d(X)^2])/2\ge(1+\tv(P_0,P_1)^2)/2$, since $\E|d(X)|=\tv(P_0,P_1)$. On far inputs the chance of two correct answers is at least $(181/200)^2>2/3$. The same maximum posterior domination gives soundness. In either role, the joint distribution of the name and answer is exactly generated by drawing a fair source label and one sample from that source, and outputting that label as the answer. Any common tape is independently simulated. Communication is $2\lceil\log_2 k\rceil+2$. This last example uses arbitrary real response probabilities. Rounding them to dyadic probabilities within $o(1)$ gives finite private tapes and uniform simulation error $o(1)$ with the same promised error levels for large $k$.
+
+\paragraph{Scope.}
+Neither example uses one fixed input-local algorithm on all pairs. In particular, the pair-specific tables play an essential role. The lower bounds use only full prover-view simulation, in addition to the testing promises, and do not settle the arbitrary-entanglement bound for fixed local algorithms.
+
+\begin{thebibliography}{9}
+\bibitem{cpsty} C. Canonne, S. Polgar, A. V. Singh, S. A. Thyagarajan and J. Q. Yang.
+\emph{Verification of Statistical Properties: Redefining the Possible}.
+\href{https://arxiv.org/pdf/2611.26951v1\#page=7}{arXiv:2611.26951v1, Definition 1.4},
+\href{https://arxiv.org/pdf/2611.26951v1\#page=9}{Definition 1.7}.
+\bibitem{h79} Yang-Guang Yang. \emph{Communication and feedback in interactive farness verification with prior entanglement}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F09/papers/interaction/main.pdf}{CRY-01-F09}.
+\bibitem{h81} Yang-Guang Yang. \emph{An interactive communication lower bound by conditioning on groups of sample addresses}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F09/papers/grouped-samples/main.pdf}{CRY-01-F09}.
+\end{thebibliography}
+\end{document}

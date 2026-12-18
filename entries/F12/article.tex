@@ -1,0 +1,83 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Constant-round protocols for arbitrary tolerance and error},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{F12-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-F12}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-1.5ex plus -1ex minus -.2ex}{0.65ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Constant-round protocols\\ for arbitrary tolerance and error}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\linespread{0.945}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+For general distributions on $k\ge2$ letters, $0\le a<e\le1$ and correctness error $0<\delta<1/3$, the minimax total verifier sample count in this model is $\Theta((1-a)\log(1/\delta)/(e-a)^2)$. The upper bound gives perfect simulation of the honest verifier and of each individual honest prover. The latter simulator knows which prover it simulates. The lower bound also applies without privacy.
+\end{abstract}
+
+\section{Mathematical setting}
+In the distribution farness problem, the two sources are probability distributions $P,Q$ on a finite alphabet. Total variation is $\frac12\sum_x|P(x)-Q(x)|$. The promise separates a close case from a far case. The honest verifier accesses the distributions by sampling. A simulated full view includes the private randomness and sample record available to the verifier as well as the messages. For individual privacy, fix the observed role before selecting its simulator.
+
+\section{Argument}
+Sampling from a random origin turns variation distance into a guessing probability. Concentration of the number of errors gives the variance-sensitive numerator near disjointness. A comparison protocol checks local contributions while hiding the other input. The supporting proofs distinguish flat distributions, the general five-round construction and protection of the two prover views.
+
+\section{Scope and limitations}
+The dependence on a narrowing threshold gap must be retained. The one-round fixed-error result has different quantifiers. No uniform communication optimum is inferred.
+
+Equivalently, one simulator can take the role as an explicit input. The initial commitment challenge and the later opening request distinguish the roles. We make no claim about exact simulation with unlabelled roles and only the original ordered sampling ports.
+
+\section{Relation to prior work}
+Canonne et al. state the general question in Open Problem 4 of the cited arXiv version. ECCC revision 2 numbers it Open Problem 3 and gives a flat-input protocol in Lemma 5.7. We distinguish individual-prover privacy from simulation of the verifier's entire view. Canonne et al., arXiv Theorem 5.7, already cover honest-verifier perfect simulation at disjointness~\cite{prior1,prior2}.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2,cry3}.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Five-Round Honest-Verifier Statistical Zero Knowledge for General Tolerant Farness Verification}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F12/papers/five-rounds/main.pdf}{CRY-01-F12}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{General Tolerant Farness Verification with Both Verifier and Prover Privacy}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F12/papers/both-privacy/main.pdf}{CRY-01-F12}, \emph{Cryptography, Volume I}.
+\bibitem{cry3} Yang-Guang Yang. \emph{One-Round Statistical Zero Knowledge for Farness of Flat Distributions}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F12/papers/flat-inputs/main.pdf}{CRY-01-F12}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}, \href{https://arxiv.org/pdf/2611.26951v1\#page=23}{Theorem 5.7}.
+\bibitem{prior2} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://eccc.weizmann.ac.il/report/2025/199/revision/2/download/}{ECCC TR25-199, revision 2 (2026)}.
+\end{thebibliography}
+\end{document}

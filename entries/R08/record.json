@@ -1,0 +1,56 @@
+{
+  "id": "R08",
+  "title": "Information revealed by a public interactive transcript",
+  "topic": "Secret-key rates, source models and quantum side information",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "latin-sources"
+  ],
+  "check_suites": [
+    "discussion",
+    "coarse"
+  ],
+  "commands": [
+    {
+      "suite": "discussion",
+      "argv": [
+        "discussion-checks.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/discussion/discussion-checks.py.txt"
+    },
+    {
+      "suite": "coarse",
+      "argv": [
+        "coarse-checks.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/coarse/coarse-checks.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Jef Pauwels, Nicolas Gisin, Renato Renner. Bipartite Bound Information Exists. arXiv:2607.25838v2 (2026)",
+      "url": "https://arxiv.org/abs/2607.25838v2"
+    },
+    {
+      "title": "Renato Renner, Stefan Wolf. New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction. EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+      "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    },
+    {
+      "title": "arXiv 2607.25838v2, page 14",
+      "url": "https://arxiv.org/pdf/2607.25838v2#page=14"
+    }
+  ],
+  "scope": "The complete letters may be reused at extraction. The restriction applies to public discussion. The interval $1/8\\le a<\\sqrt2/8$ admits an unrestricted positive-rate witness.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-R08",
+  "collection_id": "CRY-01",
+  "statement": "Merge the two light symbols of one party to form $U=u(X)$ and retain both heavy labels. Among protocols with $I(X^n;F\\mid U^n)=o(n)$ for public transcript $F$, the four-letter rate is positive exactly at $a<1/8$.",
+  "relation_to_prior_work": "Renner and Wolf introduced the four-letter example. The secrecy problem follows Pauwels, Gisin and Renner. The converse applies to interaction under a specified sublinear bound on the information revealed about the light symbols."
+}

@@ -1,0 +1,221 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={One unrestricted stochastic bit at fixed blocklength},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{one-stochastic-bit-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 101}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\title{One unrestricted stochastic bit at fixed blocklength}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+For each fixed blocklength we establish a high-noise erasure result when one party uses a deterministic bit and the other uses an unrestricted stochastic bit. The result also permits independent randomization of the deterministic output.
+\end{abstract}
+
+\section*{Relation to prior work}
+Renner and Wolf proposed the four-letter distribution. Khesin, Tung and Vedula developed the binarization questions for this source in Section 7. The hypotheses on the local rules and on the processing of the side information are specified here for each result~\cite{prior1,prior2}.
+
+\section*{Formulation and proof}
+Consider the source of \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{Khesin, Tung and Vedula, Conjecture 7.1}. With $x=8a$ its unnormalised masses and Eve's labels are
+\[
+ \begin{array}{c|cccc}
+ X\backslash Y&0&1&2&3\\\hline
+ 0&1(0)&1(1)&x[02]&x[03]\\
+ 1&1(1)&1(0)&x[12]&x[13]\\
+ 2&x[20]&x[21]&2(0)&0\\
+ 3&x[30]&x[31]&0&2(1)
+ \end{array}
+\]
+Parenthesised labels are shared. Bracketed labels reveal the two letters and will be called private cells. Hence the level of a label word is its number of shared coordinates. We allow unrestricted joint stochastic processing by Eve.
+
+\begin{thm}\label{rw73onesided}
+For every $n\ge1$ and $x\ge32\cdot256^n$, let Alice produce a deterministic bit $f(X^n)$ and Bob produce a bit with any probability $g(Y^n)\in[0,1]$ of one. Some channel $Z^n\to W$ makes these bits conditionally independent given $W$. Alice may further apply any stochastic channel to her bit, covering all bit rules with at most two distinct output probabilities. The parties may be interchanged.
+\end{thm}
+
+\begin{proof}
+For any group of label words define the unnormalised two-bit table using the weights of the source and the actual Bernoulli probabilities on Bob's side. Let $M$ be the full table. If $\det M=0$ Eve can forget everything. Complement Bob's bit if necessary so that $\det M>0$. It suffices to split the label mass among groups of nonpositive determinant, splitting a label in the same proportions for all its constituent cells. Indeed for each group with table $M_i$, continuity gives a finite $\lambda_i\ge0$ such that $\det(M_i+\lambda_i M)=0$. This holds because the leading quadratic coefficient is positive. If $t_i(z)$ is the fraction of label $z$ in group $i$, output $i$ with probability $(t_i(z)+\lambda_i)/(1+\sum_j\lambda_j)$. This is a stochastic map giving singular tables, as required.
+
+If $f$ depends only on the light/heavy pattern, one may erase that pattern against Bob's entire word. For one letter keep the two shared labels separate. At shared label zero add one mass unit from each of $[20],[21]$ and two from $[02]$. At shared label one add one from each of $[30],[31]$ and two from $[03]$. At either output each possible Bob letter sees the two Alice classes with equal probability. Leave unspent private mass at individual outputs and tensor the channels. This works for $x\ge2$.
+
+Otherwise there is an Alice pattern on which both bit values occur. It is connected by private-only cells to every Bob word of complementary pattern. Put
+\[
+ L=\max\{g(y): (u,y)\text{ private-only},\ f(u)=0\},\quad
+ H=\min\{g(y): (u,y)\text{ private-only},\ f(u)=1\}.
+\]
+Here and below words have length $n$. We have $H\le L$. Fix private-only witnesses of types $(f,g)=(0,L),(1,H)$, each of mass $x^n$. Define
+\[
+ d_+(y)=(g(y)-L)_+,\qquad d_-(y)=(H-g(y))_+ .
+\]
+The two strict signs cannot both occur within one light/heavy pattern of $y$. Indeed the complementary Alice pattern would have to consist entirely of ones and entirely of zeros, respectively.
+
+Let $z$ index positive-level labels. Define $P_z,C_z,Q_z,D_z$ by summing the following quantities over cells of $z$ with their source masses:
+\[
+ P_z:\ (1-f)d_+,\qquad C_z:\ (1-f)d_-,\qquad
+ Q_z:\ f d_-,\qquad D_z:\ f d_+ .
+\]
+Write $P=\sum_z P_z,\ Q=\sum_z Q_z,\ R=16^n$. Neither $P$ nor $Q$ has any private-only contribution. A label is mixed if both values of $f$ occur among its cells. Then
+\[
+\begin{aligned}
+ \sum_{z\ {\rm mixed}} D_z&\le R P,&
+ \sum_{z\ {\rm mixed}} C_z&\le R Q,\\
+ \sum_{z:C_z>0}P_z&\le R P/x,&
+ \sum_{z:D_z>0}Q_z&\le R Q/x,\\
+ \sum_{z:C_zD_z>0}D_z&\le R P/x,&
+ \sum_{z:C_zD_z>0}C_z&\le R Q/x.
+\end{aligned} \tag{1}
+\]
+To see this, two cells $(u,y),(u',y')$ of the same label at level $k$ can always be crossed to $(u',y)$ in the support at level at most $k$. A private coordinate is fixed. In a shared coordinate the fibre consists of two light pairs and one heavy diagonal pair. Thus interchanging endpoints gives light pairs, the original heavy pair or private cells. If $y,y'$ differ in class pattern, the level strictly decreases. For the first inequality, each contributing $D_z$ cell has a partner with $f=0$, so crossing gives a cell contributing to $P$ with exactly the same $d_+$. For the second line, a cell contributing to $P_z$ has a partner contributing to $C_z$ when $C_z>0$. Their Bob patterns differ, so crossing gives a $P$ cell at a strictly lower level. In the third line use a partner contributing to $C_z$ for a cell contributing to $D_z$. The other column follows by symmetry. A cell's mass is $a x^{n-k}$ where $a\ge1$, and the sum of the coefficients $a$ over all cells is $R$. Thus even reusing a witness is harmless in these bounds. Each charged term is at most its coefficient times $P$ or $Q$, with the extra factor $1/x$ for a strict level decrease.
+
+We form two groups I and II as follows.
+\begin{enumerate}
+\item Put half of each label with $P_z>0,\ C_z=0$ into I. Put half of each with $Q_z>0,\ D_z=0$ into II. These allocations are compatible.
+\item For each mixed label put its remaining fraction into I if $C_z=0$, otherwise into II if $D_z=0$. If both are positive put it into I when $P\ge Q$, and into II otherwise.
+\item Leave the unallocated mass of each nonmixed label separate. Its determinant is zero.
+\end{enumerate}
+Use subscripts I and II for the resulting weighted sums. The first step and (1) give $P_{\rm I}\ge(1-R/x)P/2$. The only possible contamination $C_{\rm I}$ comes from the both-positive case with $P\ge Q$, hence $C_{\rm I}\le R P/x$. Nonmixed labels contributing to I have $f=0$ identically. Symmetrically for II we obtain
+\[
+ P_{\rm I}-C_{\rm I}\ge P/4,\qquad D_{\rm I}\le RP,\qquad
+ Q_{\rm II}-D_{\rm II}\ge Q/4,\qquad C_{\rm II}\le RQ .
+\]
+These use $x\ge6R$. All positive-level mass together is at most $S=R x^{n-1}$.
+
+Now put $T=x^n/2$ of the private witness $(1,H)$ and $t=x^n/(32 R)$ of $(0,L)$ into I. Put $T$ of $(0,L)$ and $t$ of $(1,H)$ into II. The remaining private-only cells or fractions are left separate. For group I let $m_j$ be its total mass with $f=j$, and $G_j$ the corresponding sum of $g-H$ with masses. We have
+\[
+ m_0\le S+t,\quad m_1\ge T,\quad G_0\ge P/4+t(L-H),\quad
+ G_1\le RP+S(L-H).
+\]
+Indeed $d_+-d_-\le g-H\le d_++L-H$, and the large private witness has $g-H=0$. The determinant of the actual two-bit table equals $m_0G_1-m_1G_0$. This is nonpositive because $S\le t$, $(S+t)R\le T/4$ and $(S+t)S\le Tt$, all consequences of $x\ge32 R^2$. For group II exchange the bits' labels simultaneously, replacing $f,g$ by $1-f,1-g$ and $H,L$ by $1-L,1-H$. This preserves determinant and the same estimates apply. The two groups and all singletons now have the required determinants.
+\end{proof}
+
+\paragraph{Quantifiers.}
+The noise is uniform over the real values in Bob's rule. Its dependence on blocklength and the assumption on Alice remain. The proof uses no access to Bob's random tape. It uses a joint channel on Eve's whole word. It does not resolve Conjecture 7.1 or imply a zero key rate.
+\paragraph{Checks.}
+The embedded integer-arithmetic script, extracted by removing the five-character prefix from lines starting with \texttt{\% OS }, verifies the local crossing rule on the raw fibres of lengths one through three. It checks (1) and the two determinant inequalities on a grid with denominator 1000, including all one-letter deterministic Alice rules paired with all Bob rules taking values in $\{0,1/1000,1\}$, and selected length-two and length-three examples. It records cases when the total determinant is zero or Alice uses only the class pattern separately. Finite tests supplement the proof.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Andrey Boris Khesin, Andrew Tung, Karthik Vedula. \emph{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. \href{https://arxiv.org/abs/2308.09031v2}{arXiv:2308.09031v2 (2023)}. \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{p. 16}.
+\bibitem{prior2} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\end{thebibliography}
+\end{document}
+% OS "use strict"
+% OS const ok=(p,s)=>{if(!p)throw new Error(s)}
+% OS const det=m=>m[0]*m[3]-m[1]*m[2]
+% OS const blank=()=>[0n,0n,0n,0n]
+% OS const plus=(v,w)=>v.map((s,i)=>s+w[i])
+% OS const stats={}
+% OS let seed=751
+% OS function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed>>>31}
+% OS function base(n){
+% OS  const x=32n*256n**BigInt(n),R=16n**BigInt(n),T=x**BigInt(n)/2n,t=T/(16n*R)
+% OS  let cells=[{i:0,j:0,m:1n,k:0,z:""}]
+% OS  for(let l=0;l<n;l++){
+% OS   let next=[]
+% OS   for(let a of cells)for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+% OS    let pr=(i<2)!=(j<2)
+% OS    if(!pr&&i>=2&&i!==j)continue
+% OS    let z=pr?String.fromCharCode(65+4*i+j):String(i>=2?i-2:i^j)
+% OS    next.push({i:4*a.i+i,j:4*a.j+j,m:a.m*(pr?x:i>=2?2n:1n),k:a.k+(pr?0:1),z:a.z+z})
+% OS   }
+% OS   cells=next
+% OS  }
+% OS  let groups=new Map()
+% OS  for(let a of cells){if(!groups.has(a.z))groups.set(a.z,[]);groups.get(a.z).push(a)}
+% OS  let level=new Map(cells.map(a=>[a.i*4**n+a.j,a.k]))
+% OS  for(let g of groups.values())for(let a of g)for(let b of g)ok(level.get(a.i*4**n+b.j)<=a.k,"cross")
+% OS  return function test(f,g){
+% OS   let m=blank()
+% OS   for(let a of cells){let k=2*f[a.i],u=g[a.j];m[k]+=a.m*(1000n-u);m[k+1]+=a.m*u}
+% OS   if(!det(m))return "zero"
+% OS   if(det(m)<0n)g=g.map(x=>1000n-x)
+% OS   const priv=cells.filter(a=>!a.k)
+% OS   if(!priv.some(a=>f[a.i]===0&&priv.some(b=>b.j===a.j&&f[b.i]===1)))return "pattern"
+% OS   let L=0n,H=1000n
+% OS   for(let a of priv){let u=g[a.j];if(f[a.i]){if(u<H)H=u}else if(u>L)L=u}
+% OS   ok(H<=L,'order')
+% OS   const table=(a,b,u)=>{a[2*b]+=1000n-u;a[2*b+1]+=u}
+% OS   let P=0n,Q=0n,mc=0n,md=0n,pc=0n,qd=0n,dc=0n,cd=0n
+% OS   let ls=[]
+% OS   for(let group of groups.values()){
+% OS    if(group[0].k===0)continue
+% OS    let m=blank(),b=blank(),F=new Set()
+% OS    for(let a of group){
+% OS     let j=f[a.i],u=g[a.j],k=2*j
+% OS     F.add(j)
+% OS     m[k]+=a.m*(1000n-u);m[k+1]+=a.m*u
+% OS     if(u>L)b[k+j]+=a.m*(u-L)
+% OS     if(u<H)b[k+1-j]+=a.m*(H-u)
+% OS    }
+% OS    let [p,c,q,d]=b,mix=F.size===2
+% OS    P+=p;Q+=q
+% OS    if(mix){mc+=c;md+=d}
+% OS    if(c)pc+=p;if(d)qd+=q;if(c&&d){cd+=c;dc+=d}
+% OS    ls.push({m,p,c,q,d,mix})
+% OS   }
+% OS   ok(mc<=R*Q&&md<=R*P&&pc*x<=R*P&&qd*x<=R*Q&&cd*x<=R*Q&&dc*x<=R*P,'crossing sums')
+% OS   const fw=(j,g,w)=>{let b=blank();table(b,j,g);return b.map(x=>2n*w*x)}
+% OS   let I=plus(fw(0,L,t),fw(1,H,T)),II=plus(fw(0,L,T),fw(1,H,t))
+% OS   for(let {m,p,c,q,d,mix} of ls){
+% OS    let i=p&&!c?1:0,j=q&&!d?1:0,r=2-i-j
+% OS    if(mix){if(!c||d&&P>=Q)i+=r;else j+=r}else ok(!det(m),'constant')
+% OS    I=plus(I,m.map(x=>x*BigInt(i)));II=plus(II,m.map(x=>x*BigInt(j)))
+% OS   }
+% OS   ok(det(I)<=0n&&det(II)<=0n,'pools')
+% OS   return 'P'+Number(P>0n)+'Q'+Number(Q>0n)+(L===H?'tie':'gap')
+% OS  }
+% OS }
+% OS for(let n=1;n<=3;n++){
+% OS  const test=base(n),N=4**n,vec=f=>Array.from({length:N},(_,i)=>f(i))
+% OS  const check=(f,g)=>{let key=n+":"+test(f,g);stats[key]=(stats[key]||0)+1}
+% OS  if(n===2)for(let h=0;h<24;h++){
+% OS   let tau=BigInt(400+h)
+% OS   let vals=vec(i=>i>=8?(i%4<2?1:0):(i%4>=2?-1:0))
+% OS   check(vec(i=>i<8?(i%4<2?rnd():1):0),vals.map(v=>v>0?1000n:v<0?0n:tau+BigInt(rnd())))
+% OS  }
+% OS  if(n===1)for(let i=0;i<16;i++)for(let j=0;j<81;j++)check(vec(a=>i>>a&1),vec(a=>[0n,1n,1000n][Math.floor(j/(3**a))%3]))
+% OS  for(let h=0;h<100;h++)check(vec(rnd),vec(()=>BigInt(998*rnd()+rnd()+rnd())))
+% OS  for(let i=0;i<(n===3?8:N);i++)for(let j=0;j<(n===3?8:N);j++)check(vec(a=>+(a===i)),vec(a=>a===j?0n:1000n))
+% OS }
+% OS console.log(JSON.stringify(stats))

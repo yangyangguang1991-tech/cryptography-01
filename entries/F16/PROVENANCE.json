@@ -1,0 +1,318 @@
+{
+  "identifier": "CRY-01-F16",
+  "version": "1.0.0",
+  "author": "Yang-Guang Yang",
+  "scope": "Project manuscripts and original research data use CC BY 4.0. Software and embedded code use MIT. Preserve the terms of third-party material. This record and its own checksum inventory are excluded. Entry folders have separate inventories.",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "56d1bbf937bf04796682060cc1cd22375a8dd258902745c64955df0960dd69a8",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "ffd5b54debcd179ec73a22702103eba0ce175ff103486f01b5f22c5bd752075e",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "BUILD-REPORT.json",
+      "sha256": "0afd623de17dfe65580d4c68a885fc95126b3a30be48639bd2129ac0d7df0702",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "BUILD.md",
+      "sha256": "3ef84dceedbd83188f8e9135f01e11f1d7bfcce022f4f347106d43e889711d0a",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "CHECKS.json",
+      "sha256": "b7e9e59b526a2831ca21bc3ae74a854e4122074008529db7ad3c46d908bf7de0",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "CITATION.cff",
+      "sha256": "d2b258bff8f5cb8e43251f74ef2324a97d1763746f26fdf52c73f2a4e00ac9c9",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "ENTRY.json",
+      "sha256": "e1721ce77f9cf5fad4c669331d9372210a72a5e28709750bfe6016547a68de7f",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "EVIDENCE.md",
+      "sha256": "bf687b8e9194b248281d9d3b74436f3ed09cb356ab18584bf8225a7c132a7e69",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "F16.pdf",
+      "sha256": "034f5b1969b352bac5882605633371634f5b00aa816f7df88eaab5f535b93490",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "3496e9a30540f1b431e23ab277c46c755b2737d03e2ffe1ff7c396840b46fafb",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "LICENSES/CC-BY-4.0.txt",
+      "sha256": "9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "LICENSES/MIT.txt",
+      "sha256": "403c71a26cd611fad2f1dbbc8ee7e95fe1160a468fd66a9efedbd9b3171d876b",
+      "license": "MIT"
+    },
+    {
+      "path": "README.md",
+      "sha256": "efc80a22e550c6528d4f152fb8b4838900988e9cfd9b819de0f7c3d64c7e85f1",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "REFERENCES.md",
+      "sha256": "97dc3f9c95f45929cfc3c8e3c1dd72f186c4bc48fc4b7f10d3a1517be2a82464",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "REPRODUCE.md",
+      "sha256": "c20556d9c881f35e52df4cdaeba10c857359e9f6262280187f9de04e6c358c57",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "REVIEW.md",
+      "sha256": "71266628e2420ee5802f17e59dc2efe746f956509577522150906f112d4624a0",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "RIGHTS.md",
+      "sha256": "c34aa1967cc9bf7eb0270ceec5837feb604cc263b1960cb418a1970293259467",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "THIRD_PARTY.md",
+      "sha256": "0849dff5e676c792cb589a9948c9e682a43a812f4b8ddd9922450875ae17e532",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "article.pdf",
+      "sha256": "8ea0c6818f26f75ce84fbdeb464cc7ba8ed791832f201ddb13456368513ffab1",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "article.tex",
+      "sha256": "d9f24f8fed205929eabbd52c189a45c6a7fa74409cf781c2df76005b9f0a9fb0",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "papers/commuting-soundness/main.pdf",
+      "sha256": "b1427835e9561713745a010da06255ebdca3d820ed69110b1158dd110063b4cc",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "papers/commuting-soundness/main.tex",
+      "sha256": "c74a4a436a94b83ac55b942cfc702dc13624440c2250972859909a4b14af835f",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "papers/feedback/main.pdf",
+      "sha256": "110ff24f11728f82b9dff0f36a6f441758494e43e3e4bc1e70ff1e7783c201fb",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "papers/feedback/main.tex",
+      "sha256": "35e709f6dba88e1900797709e69bd9736f34da08b2f5c9721580efb1a29ca743",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "papers/interaction/main.pdf",
+      "sha256": "c3d32411a57c34bc0a1ebabe9e34247d5addd21d46e585586f284d236210e8db",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "papers/interaction/main.tex",
+      "sha256": "ae1aa5fe4d17d1ce93ed316889f86970255d9ad58a9d58726332cd0acf2aaa2b",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "papers/masked-origin/main.pdf",
+      "sha256": "8916e1910033b23dad50e07eef9e96cc3a8be2d15a5c49c038a3e20ec37b2428",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "papers/masked-origin/main.tex",
+      "sha256": "ba6500259189a7ac8e54cdd597801d18569baae9f6772fe0600a061a13e7e001",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "papers/polynomial-table/main.pdf",
+      "sha256": "7e0e3a547d6454e59b4b5277e1b49d01aba4fb199802dbda8b5fb5084393db45",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "papers/polynomial-table/main.tex",
+      "sha256": "c1ef242313082d7c553b852435b6c4c60d01268f8353a4f3817a2ad0b6a3557f",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "papers/quantum-soundness/main.pdf",
+      "sha256": "4f9983ed15ad761a3c477f29c0c3affd82f279037624ce84f199d9a28e566644",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "papers/quantum-soundness/main.tex",
+      "sha256": "735ce9a20f2d4f8f5f5f066072942d4d75b7b47150f39152730d89c3698eaaac",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "papers/short-transcripts/main.pdf",
+      "sha256": "cd5c4ed90ea63afe277ab6bc3b70115454669e1a1b032631ef3cb1e49709c2ee",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "papers/short-transcripts/main.tex",
+      "sha256": "e127bd6b0b379611cf469810ff897ef2a8d1a15e326429a5a412dd6978373c94",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "papers/simulation-exponents/main.pdf",
+      "sha256": "cff87c886daa5879a93f39f500ead47b4d4de1be8032a3760c5571a8e3d32432",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "papers/simulation-exponents/main.tex",
+      "sha256": "78617c741ef5640baa98a00f6aed3838f6fd457e7470b0e1b802f5d25176bee3",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "papers/trial-degree/main.pdf",
+      "sha256": "a7c8e40a8de44c3f5d78c93bba6f1f5e0074b8a6a34f265281ec931c4627b58b",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "papers/trial-degree/main.tex",
+      "sha256": "79c8b435487ef266ab6bed5277ab1e0a9a874aa72b213e7f9ab56c75289b8b34",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "papers/two-addresses/main.pdf",
+      "sha256": "467e11c0aff92565baa43615e9ccf7f6fd052e89b46bc786c29a50ea2b258fb6",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "papers/two-addresses/main.tex",
+      "sha256": "38be10c1e33d905bdb8098319e5035c956cca8cc3a9c625eec94d0567c889dfa",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "papers/variational-formula/main.pdf",
+      "sha256": "41acffe4f4b2c1b29f8cd6bfb3cdc1a4480c356a247ecfc14e806e1922567ffb",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "papers/variational-formula/main.tex",
+      "sha256": "2b7e6dc8290e6bbe7dc82ee3a55535f75dcc7311fa1770e28b78cab934dd60e0",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "proofs/examples/feedback/check.py",
+      "sha256": "eb9a0576366ef488099ac98dc5d66b04d276ff7b0cde463bb24fa1b1bf6e695f",
+      "license": "MIT"
+    },
+    {
+      "path": "proofs/examples/feedback/check.py.txt",
+      "sha256": "bba0ff4f8b5e91419412f8d09e276e80ade2fcce69a8ba74e346b5bf4921226b",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "proofs/examples/polynomial-table/polynomial-table.cjs",
+      "sha256": "65328aa4624a6e2ca649603eb3a248eb0c765f258d98557cf2ee5e812519934e",
+      "license": "MIT"
+    },
+    {
+      "path": "proofs/examples/polynomial-table/polynomial-table.cjs.txt",
+      "sha256": "586556e69af0596de448d4b3631bf19cb160ad560224bb5a5c2ece29d47b5185",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "proofs/examples/quantum-soundness/check.py",
+      "sha256": "fa4770c5cbeef4d338b1f933d97848417bb6ceef9c9831c54c61088accb1f509",
+      "license": "MIT"
+    },
+    {
+      "path": "proofs/examples/quantum-soundness/check.py.txt",
+      "sha256": "40e5307da8d875e6e9759818ac354685591f458bb49ff18e6cff58fc269c9674",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "proofs/examples/run.py",
+      "sha256": "7e0242a28713c0313304ddb8ce7d060708d18e6f5aa93aed5588ac32e4239728",
+      "license": "MIT"
+    },
+    {
+      "path": "proofs/examples/short-transcripts/check.py",
+      "sha256": "a787feb65278033838f6f669da2cecd6bf3fa5985485aef3d8e69dbd168f6777",
+      "license": "MIT"
+    },
+    {
+      "path": "proofs/examples/short-transcripts/check.py.txt",
+      "sha256": "e89b214637597365593686dd779aac6c5621fb92438c52ec27b442f7e76062ab",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "proofs/examples/simulation-exponents/simulation-exponents.cjs",
+      "sha256": "d1c083b720acf155cf59990245e7bf7521ee963bd2dde9f367b02240a72e6b67",
+      "license": "MIT"
+    },
+    {
+      "path": "proofs/examples/simulation-exponents/simulation-exponents.cjs.txt",
+      "sha256": "e79f1648191de81db57a0705fbb78711f5bbeac8d3dff528e3c983b59c98780c",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "proofs/examples/two-addresses/check.py",
+      "sha256": "8917811ca65af540bb9b4cb0b58ee60a95dbb5a3dcb26c633f54aafd1dc51812",
+      "license": "MIT"
+    },
+    {
+      "path": "proofs/examples/two-addresses/check.py.txt",
+      "sha256": "ca847cecf680e56c4300b01f04e9035f2bb538c56a266a56fdbc154cee441077",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "reader.html",
+      "sha256": "5a6fe57b3214d718b34f1c750ae53a5f7331abef0cfe424206bb4952613e6560",
+      "license": "CC-BY-4.0 AND MIT"
+    },
+    {
+      "path": "record.json",
+      "sha256": "4b8953e9ba32bc39bada4d57cc6c0353f4312c8bce8f34e4eb1e3236ed4082a3",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "repro/masked/check.py",
+      "sha256": "7d6a58d7f86f986e173d043f69ea7b804b46a25eae0f49e3f0ff31f3347fe0c3",
+      "license": "MIT"
+    },
+    {
+      "path": "repro/receipts/F16-run.txt",
+      "sha256": "c5c2d148bdbb1a59cb59d3c63a4ca3be5083a6798903fd02d61b54a0dc83a71a",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "repro/receipts/masked/check.py.txt",
+      "sha256": "4c77a440bd309a11d9e3b59ef01c80b9d23da3e8e0af6db05a97a7c7cffcfafb",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "49cffda6dac0c909084aa516875d8c776354053060e9e435b23364aa45bdf3b3",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "verify.py",
+      "sha256": "6992e70f7cde3f81754aee915cc77448f9e4712fa2e6ab060c31f0fce0aca003",
+      "license": "MIT"
+    }
+  ]
+}

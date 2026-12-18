@@ -1,0 +1,114 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Linear simulation cost for a fixed verifier budget},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{fixed-budget-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 062}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\title{Linear simulation cost for a fixed verifier budget}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We analyze distribution farness verification with a fixed bound on the honest verifier's sample count. A prior with variable block masses and a bias correction give a converse for the simulator's sample budget.
+\end{abstract}
+
+\section*{Relation to prior work}
+The verification problem of Canonne et al. motivates the statistical experiment. The conclusions depend on the access model, the sample budget and the privacy criterion specified in the statement~\cite{prior1}.
+
+\section{Statement and construction}
+Fix $0\le e_1<e_2<1$, $0<\delta<1/2$ and a verifier sample cap $s$. The promise is near at $\TV\le e_1$ and far at $\TV\ge e_2$ on $k$ letters. The honest verifier view includes coins, actual samples and communication. A common sample-only simulator must reproduce it within total variation $\eta$ on every far input using at most $T$ draws in expectation uniformly. With completeness and soundness errors at most $\delta$, sufficiently small $\eta$ depending on these fixed parameters forces $T=\Omega(k)$. Conversely a sufficiently large constant $s$ permits $O(k)$ simulator calls with zero simulation error. The decision errors remain at most $\delta$. We use classical isolated provers, which may prearrange randomness, and a verifier with sample access only. For the lower bound the prover responses on a given far pair can be hardcoded on every near pair.
+
+Put $\Delta=e_2-e_1$. Have each honest prover draw $N=\lceil C(k+\log(2/\delta))/\Delta^2\rceil$ private training samples from its own distribution. For $n=\lceil C\log(2/\delta)/\Delta^2\rceil$ independent fair hidden source bits draw one challenge per bit from the selected port. Send the sequence of letters, hiding the bits. Each prover returns its training counts on these letters. Guess the larger-count origin with fixed tie breaking. The Bayes hit probability is $(1+\TV)/2$. The empirical rule loses at most the sum of the two empirical $\ell^1$ errors by comparing its risk under the two laws. Each error has expectation at most $\sqrt{k/N}$ by Cauchy--Schwarz and bounded differences $2/N$, so except with probability $\delta/2$ their sum is below $\Delta/8$ for large $C$. Conditional on the training tables honest scores are independent. On a near pair even joint cheating responses given all letters cannot beat the tail of the coordinatewise Bayes rule because the source bits are conditionally independent. Its unconditional scores are independent. Threshold the hit fraction at $1/2+(e_1+e_2)/4$ and apply Hoeffding. A simulator samples both training tables and replays exactly. The challenge sequence is independently simulable with the same sample access for each individual prover.
+
+\section{A prior with variable block masses}
+Pad the observable arrays to $s$ draws per port with fresh draws, keeping the decision. Apply the same postprocessing to simulated views, defaulting malformed views to fixed records before padding. This preserves the error and costs at most $T'=T+2s$ in expectation. For a fixed honest far strategy the acceptance probability given the arrays is an input-independent kernel once that strategy is hardcoded.
+
+Use $m=\lfloor k/2\rfloor-1$ ordinary binary blocks and an anchor block. Choose $e_2<\rho<1$. For small positive $a,b,\gamma,q$ let $u=(1-a)/m$. On port $t$ ordinary block $h$ has mass $u w_{th}$, where the weights independently vanish with probability $\gamma$ and otherwise are uniform on $[1-2b,1-b]$. The anchor receives the remainder $A_t\ge a$. Use independent fair signs $\sigma_h$ including the anchor. The within-block sign $y$ has probability $(1+\epsilon_t\rho\sigma_h y)/2$, with opposite port signs $\epsilon_t$. The event $y=\sigma_h$ separates the sources by $\rho$ regardless of their masses. Write $G_t$ for the same law without bias and $U$ for the fair law with ordinary masses $u$ and anchor $a$. Then $\E\TV(G_t,U)\le\gamma+2b$.
+
+Let $C_h$ count reported slots of block $h$ among both arrays. Let $n_{th},n_{tA}$ count actual simulator draws in that block and the anchor on port $t$. With parameters fixed put $d_h=\E_{\rm sim}C_h-\E_{\rm real}C_h$. Coupling gives $\sum |d_h|\le4s\eta$. Take a piecewise smooth cutoff $\phi$ equal to $w$ except within endpoint strips of combined length $qb$ in the continuous interval. Taper linearly in relative weight to zero at each endpoint. Then $0\le\phi\le w$, $\|\phi'\|_\infty=O(1/(bq))$. At the atom zero set the function, derivative and ratio to zero. For either port,
+\begin{align*}
+ \E\sum_h C_h n_{th}\frac{\phi(w_{th})}{w_{th}}
+ &=s\sum_h u\E\phi(w_{th})-\E\sum_h\phi'(w_{th})d_h
+   +\E\sum_h C_h n_{tA}u\frac{\phi(w_{th})}{A_t}\\
+ &\le s+4s\|\phi'\|_\infty\eta+2suT'/a .
+\end{align*}
+Indeed on a path the log likelihood derivative in $w_{th}$ is $n_{th}/w_{th}-u n_{tA}/A_t$. First truncate the reported count to zero when more than $n$ draws were made. Differentiate the finite path mixture, integrate by parts against $\phi$ on the continuous interval and use that the true mean derivative is $su$. The boundary terms vanish. Pass to the limit by monotone convergence for both nonnegative count terms and bounded convergence for the derivative term. This avoids differentiating an unbounded stopping rule.
+
+\section{Removing the bias}
+Declare exceptional any array with an anchor, repeated block, either weight of a reported block outside the positive central interval, or a slot whose block was never actually sampled from its reported port. The first three events cost $O_s(a+b+\gamma+q+1/k)+\eta$ by the union bound on real samples and simulation error. For the last event pick the first offending ordinary slot from the simulator trajectory. Given the trajectory and all other parameters, its port weight enters the likelihood only through $A_t^{n_{tA}}$, nonincreasing in that weight. Its posterior probability of zero is at least $\gamma$. A real report of a zero-mass block is impossible. Thus add at most $\eta/\gamma$. Call the resulting exceptional probability $p_0$. Outside it the sum of the two count statistics on the left above is at least $2s$, and at least $2s+1$ if any reported block was sampled again from either port. For the union $B$ of exceptional and repeated-query events,
+\[
+ \Pr(B)\le(2s+1)p_0+8s\|\phi'\|_\infty\eta+4suT'/a .
+\]
+Multiply over reported slots the factors $(1+\epsilon_t\rho\sigma_h y)^{-1}$ and denote the product by $L\le (1-\rho)^{-2s}=D_s$. On a real view this changes the sample law to $G_1,G_2$ with the same hardcoded strategy. On a good simulator trajectory conditional on the weights, the signs of reported blocks have independent posteriors with a single actual observation each. The conditional mean of each factor is one if reported and observed signs match and $(1+\rho^2)/(1-\rho^2)$ otherwise, by the two-point posterior. Thus the conditional mean product is at least one there. Multiply by the simulated acceptance indicator. Transferring to the real law costs at most $D_s\eta$, and simulated acceptance is at least $1-\delta-\eta$. The real reweighted acceptance is at most $\delta+2s(\gamma+2b)$ by comparison to the identical pair $(U,U)$ and soundness. Therefore
+\[
+ 1-2\delta\le(1+D_s)\eta+\Pr(B)+2s(\gamma+2b).
+\]
+First make the four small prior parameters sufficiently small, then choose a sufficiently small positive error threshold, and take large $k$. The remaining term forces $uT'/a$ bounded below by a positive constant. This proves the linear lower bound. The argument requires a fixed cap and a far threshold strictly below one.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}.
+\end{thebibliography}
+\end{document}

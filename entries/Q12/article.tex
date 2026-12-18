@@ -1,0 +1,78 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Finite optimization for arbitrary sign graphs on one side},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{Q12-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-Q12}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.055}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Finite optimization for arbitrary\\ sign graphs on one side}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+When one side's reflection pairs have specified commuting or anticommuting signs, arbitrary-prior optimization reduces to a finite semidefinite program. Complete multipartite graphs with uniform probabilities within each part admit a second-order cone reduction.
+\end{abstract}
+
+\section{Mathematical setting}
+For the base game let $\Gamma_1,\ldots,\Gamma_K$ be pairwise anticommuting Hermitian involutions on a $d$-dimensional space. They are traceless by conjugation when $K\ge2$. For a one-key encoding we require $\operatorname{Tr}\Gamma_1=0$. A uniform sign $b$ is encoded as $(I+b\Gamma_i)/d$. Before the key $i$ is disclosed, a channel distributes two registers. After learning it, both noncommunicating receivers must output $b$. With uniform keys the reference probability is $p_K=(1+1/\sqrt K)/2$. With prior $\pi$ it is $(1+\|\pi\|_2)/2$. A relaxation can give an upper bound without giving a realizable strategy.
+
+\section{Argument}
+Order each word in the generators. The signs and squares reduce it to one of at most $2^K$ ordered monomials with a sign. This makes the universal complex star algebra finite dimensional. Decompose its representations into finitely many matrix blocks. For a fixed block the other receiver's binary responses amount to two positive conditional operators per question whose sum is the same state. Purification realizes all those decompositions. The score is linear, so maximize over the finite blocks. For encryption, let $b_i=\Gamma_i\otimes B_i$ and $c_i=\Gamma_i\otimes C_i$ on the free strategy, with unused factors understood. On ciphertext and ancilla use $\Gamma'_i\otimes b_i$ and $\Gamma'_i\otimes c_i$. The two Clifford signs cancel across parties and the prescribed signs among the $B_i$ are preserved. Split the commuting algebras by measuring their common block label before disclosure and routing the tensor factors. On ciphertext sign $s$ the two answers are those of $s b_i,s c_i$, so joint success equals the free score. The reverse direction uses a maximally entangled input with transposed referee tests.
+
+\newpage \section{Scope and limitations}
+The graph signs are part of the input to this reduction. The special multipartite formula uses uniformity inside parts. This supplies no finite-dimensional algorithm for unrestricted pairs of menus.
+
+\section{Relation to prior work}
+We study the game of Botteron et al. under specified pairwise commutation signs at one receiver. The resulting finite optimization depends on these signs. Xu, Schwonnek and Winter study Pauli numerical ranges via graph parameters~\cite{prior1,prior2}.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Fixed signs and an exact cone program}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q12/papers/signed-menus/main.pdf}{CRY-01-Q12}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{Clifford monogamy with a qubit receiver and bounds in arbitrary Clifford rank}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q12/papers/qubit-receiver/main.pdf}{CRY-01-Q12}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. \emph{Towards Unconditional Uncloneable Encryption}. \href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}. \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=12}{p. 12}.
+\bibitem{prior2} Zhen-Peng Xu, René Schwonnek, Andreas Winter. \emph{Bounding the joint numerical range of Pauli strings by graph parameters}. \href{https://arxiv.org/abs/2308.00753v2}{arXiv:2308.00753v2 (2024)}.
+\end{thebibliography}
+\end{document}

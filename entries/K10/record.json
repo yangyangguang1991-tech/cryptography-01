@@ -1,0 +1,51 @@
+{
+  "id": "K10",
+  "title": "The 512 deterministic binary maps of a three-letter source",
+  "topic": "Binarization, intrinsic information and processing channels",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "paired-channels"
+  ],
+  "check_suites": [
+    "paired"
+  ],
+  "commands": [
+    {
+      "suite": "paired",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/paired/check.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula. New Properties of Intrinsic Information and Their Relation to Bound Secrecy. arXiv:2308.09031v2 (2023)",
+      "url": "https://arxiv.org/abs/2308.09031v2"
+    },
+    {
+      "title": "Nicolas Gisin, Renato Renner, Stefan Wolf. Linking Classical and Quantum Key Agreement: Is There a Classical Analog to Bound Entanglement?. Algorithmica 34 (2002), 389–412",
+      "url": "https://crypto.ethz.ch/publications/GiReWo02.html"
+    },
+    {
+      "title": "arXiv 2308.09031v2, page 12",
+      "url": "https://arxiv.org/pdf/2308.09031v2#page=12"
+    },
+    {
+      "title": "Nicolas Gisin, Stefan Wolf. Linking Classical and Quantum Key Agreement: Is There “Bound Information”?. Example 3, p. 14.",
+      "url": "https://arxiv.org/pdf/quant-ph/0005042#page=14"
+    }
+  ],
+  "scope": "The calculation permits those deterministic two-copy maps. Taking convex combinations of rules with different channels need not give one channel for every stochastic rule.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-K10",
+  "collection_id": "CRY-01",
+  "statement": "For two copies of the three-letter source of Gisin and Wolf as presented by Khesin, Tung and Vedula in Section 6, all 512 deterministic binary rules on one side admit an exact erasing channel when the other party retains the full input.",
+  "relation_to_prior_work": "The distribution is the specialization at $\\alpha=4$ of Example 3 of Gisin and Wolf (2000), after relabelling. Gisin, Renner and Wolf give a later treatment. The two-copy calculation concerns deterministic binary rules in Conjecture 6.1 of Khesin, Tung and Vedula."
+}

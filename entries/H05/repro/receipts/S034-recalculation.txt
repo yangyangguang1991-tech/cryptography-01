@@ -1,0 +1,1 @@
+{"entry": "H05", "example": {"disjoint": true, "ordered_inclusions": [[0, 0], [1, 1]], "samples": 1}, "verified": true}

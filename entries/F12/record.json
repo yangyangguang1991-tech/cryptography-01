@@ -1,0 +1,69 @@
+{
+  "id": "F12",
+  "title": "Constant-round protocols for arbitrary tolerance and error",
+  "topic": "Distribution testing, zero knowledge and communication",
+  "category": "Construction",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "five-rounds",
+    "both-privacy",
+    "flat-inputs"
+  ],
+  "check_suites": [
+    "origin-proof"
+  ],
+  "commands": [
+    {
+      "suite": "origin-proof",
+      "argv": [
+        "verify-farness-bgw.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/origin-proof/verify-farness-bgw.py.txt"
+    },
+    {
+      "suite": "origin-proof",
+      "argv": [
+        "verify-flat-polarization.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/origin-proof/verify-flat-polarization.py.txt"
+    },
+    {
+      "suite": "origin-proof",
+      "argv": [
+        "verify-flat-psm-independent.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/origin-proof/verify-flat-psm-independent.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. Verification of Statistical Properties: Redefining the Possible. arXiv:2611.26951v1 (2026)",
+      "url": "https://arxiv.org/abs/2611.26951v1"
+    },
+    {
+      "title": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. Verification of Statistical Properties: Redefining the Possible. ECCC TR25-199, revision 2 (2026)",
+      "url": "https://eccc.weizmann.ac.il/report/2025/199/revision/2/download/"
+    },
+    {
+      "title": "arXiv 2611.26951v1, page 22",
+      "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+    },
+    {
+      "title": "ECCC 2025/199",
+      "url": "https://eccc.weizmann.ac.il/report/2025/199/"
+    }
+  ],
+  "scope": "The dependence on a narrowing threshold gap must be retained. The one-round fixed-error result has different quantifiers. No uniform communication optimum is inferred. Individual simulation is for a specified role. A common simulator is given the role explicitly.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-F12",
+  "collection_id": "CRY-01",
+  "statement": "For general distributions on $k\\ge2$ letters, $0\\le a<e\\le1$ and correctness error $0<\\delta<1/3$, the minimax total verifier sample count in this model is $\\Theta((1-a)\\log(1/\\delta)/(e-a)^2)$. The upper bound gives perfect simulation of the honest verifier and of each individual honest prover. The latter simulator knows which prover it simulates. The lower bound also applies without privacy.",
+  "relation_to_prior_work": "Canonne et al. state the general question in Open Problem 4 of the cited arXiv version. ECCC revision 2 numbers it Open Problem 3 and gives a flat-input protocol in Lemma 5.7. We distinguish individual-prover privacy from simulation of the verifier's entire view. Canonne et al., arXiv Theorem 5.7, already cover honest-verifier perfect simulation at disjointness."
+}

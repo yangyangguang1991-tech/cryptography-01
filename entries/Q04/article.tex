@@ -1,0 +1,88 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Structure of optimal strategies and robust recovery},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{Q04-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-Q04}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.055}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Structure of optimal strategies and robust recovery}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+For each $2\le K\le70$ at equality in the uniform game, both local sign registers can be recovered up to local isometries. For fixed $K$ the trace-distance exponents in the score deficit are $1/2$ for general-channel Choi states and $1/4$ for the isometric realization analyzed here.
+\end{abstract}
+
+\section{Mathematical setting}
+For the base game let $\Gamma_1,\ldots,\Gamma_K$ be pairwise anticommuting Hermitian involutions on a $d$-dimensional space. They are traceless by conjugation when $K\ge2$. For a one-key encoding we require $\operatorname{Tr}\Gamma_1=0$. A uniform sign $b$ is encoded as $(I+b\Gamma_i)/d$. Before the key $i$ is disclosed, a channel distributes two registers. After learning it, both noncommunicating receivers must output $b$. With uniform keys the reference probability is $p_K=(1+1/\sqrt K)/2$. With prior $\pi$ it is $(1+\|\pi\|_2)/2$. A relaxation can give an upper bound without giving a realizable strategy.
+
+\section{Argument}
+Retain a positive diagonal reserve in the dual identity for both agreement directions. The remaining positive blocks control disagreement. Decompose into sign sectors and control the weight of the bad subspace. Passing from weight loss to state distance costs a square root, and coherent lifting to the isometric model can cost a second one. The separate finite check subtracts $10^{-16}$ from the two relevant diagonal directions before testing positivity. For $K=70$ the stronger subtraction $10^{-10}$ is verified independently in both sectors.
+
+\section{Scope and limitations}
+Constants can depend on $K$. These are Choi-state comparisons in the stated models. The finite reserve check alone gives neither optimality of the exponents nor a worst-input channel norm bound. Sharpness requires the reverse examples.
+
+\section{Computational evidence}
+The supplementary verifier \path{proofs/reserve.py} checks the two congruences for each of the thirty counts, including all $23+61$ diagonal inequalities at $K=70$. The polynomial identities are checked separately.
+
+\ifnum\value{page}=1\relax\newpage\fi
+\section{Relation to prior work}
+Botteron et al. provide the game. Broadbent and Culf establish rigidity for the BB84 monogamy game. Here stability is conditioned on agreement certificates, with an additional marginal constraint for channels~\cite{prior1,prior2}.
+
+Botteron~\cite{bot2026}, Theorem 4.1 gives the physical value through 76. Equality of optimal scores alone yields neither our stability constants nor the rigidity assertion for 71 through 76.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2,cry3,cry4,cry5}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Sharp stability exponents for reference marginal correction in Clifford splitting}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q04/papers/reference-marginal/main.pdf}{CRY-01-Q04}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{A length-four certificate and recovery of both sign registers for seventy anticommuting tests}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q04/papers/seventy-tests/main.pdf}{CRY-01-Q04}, \emph{Cryptography, Volume I}.
+\bibitem{cry3} Yang-Guang Yang. \emph{Spectral Stability of Sharp Clifford Overlap and a Three-Dimensional Memory Obstruction}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q04/papers/spectral-stability/main.pdf}{CRY-01-Q04}, \emph{Cryptography, Volume I}.
+\bibitem{cry4} Yang-Guang Yang. \emph{Exact monogamy values through forty anticommuting tests via a level-three certificate}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q04/papers/forty-tests/main.pdf}{CRY-01-Q04}, \emph{Cryptography, Volume I}.
+\bibitem{cry5} Yang-Guang Yang. \emph{The exact level-two threshold for anticommuting encodings}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q04/papers/level-two/main.pdf}{CRY-01-Q04}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. \emph{Towards Unconditional Uncloneable Encryption}. \href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}. \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=12}{p. 12}.
+\bibitem{prior2} Anne Broadbent, Eric Culf. \emph{Rigidity for Monogamy-of-Entanglement Games}. \href{https://arxiv.org/abs/2111.08081v2}{arXiv:2111.08081v2 (2023)}.
+\bibitem{bot2026} Pierre Botteron. \emph{The Anticommuting Candidate for Unclonable Encryption Is Insecure}. \href{https://arxiv.org/abs/2612.27196v1}{arXiv:2612.27196v1 (2026)}.
+\end{thebibliography}
+\end{document}

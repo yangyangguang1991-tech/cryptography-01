@@ -1,0 +1,55 @@
+{
+  "id": "F21",
+  "title": "Additional communication in one-round farness verification",
+  "topic": "Distribution testing, zero knowledge and communication",
+  "category": "Bounds",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "hidden-tree"
+  ],
+  "check_suites": [
+    "tree"
+  ],
+  "commands": [
+    {
+      "suite": "tree",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/tree/check.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. Verification of Statistical Properties: Redefining the Possible. arXiv:2611.26951v1 (2026)",
+      "url": "https://arxiv.org/abs/2611.26951v1"
+    },
+    {
+      "title": "Uriel Feige, Prabhakar Raghavan, David Peleg, Eli Upfal. Computing with Noisy Information. SIAM Journal on Computing 23 (1994), 1001–1018",
+      "url": "https://doi.org/10.1137/S0097539791195877"
+    },
+    {
+      "title": "Marshall Ball, Vladimir Podolskii, Morgan Prior. Quasipolynomial-size Private Simultaneous Messages, Improved PIR and LDC. arXiv:2612.15483v1 (2026)",
+      "url": "https://arxiv.org/abs/2612.15483v1"
+    },
+    {
+      "title": "Uri Feige, Joe Kilian, Moni Naor. A minimal model for secure computation (extended abstract). STOC 1994, 554–563",
+      "url": "https://doi.org/10.1145/195058.195408"
+    },
+    {
+      "title": "arXiv 2611.26951v1, page 22",
+      "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+    }
+  ],
+  "scope": "General distributions and an honest verifier. The overhead excludes the sample names. Its degree depends on $m$. The two-stage construction achieves a smaller overhead under a different round constraint. Individual simulation is for a specified role. A common simulator is given the role explicitly.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-F21",
+  "collection_id": "CRY-01",
+  "statement": "First choose a nondecreasing binomial test and a draw count $m$ with slack for the target errors. For this fixed $m$ as $k$ grows, the one-round protocol sends two copies of the sample addresses using $2m\\lceil\\log_2 k\\rceil$ bits. Its remaining communication is bounded by $(1+\\log\\log(4k))^{O(m)}$.",
+  "relation_to_prior_work": "The verification setting is due to Canonne et al. We distinguish the communication model from noisy information processing and from private simultaneous messages, for which the relevant comparisons are Feige et al. and Ball et al. Private simultaneous messages originate with Feige, Kilian and Naor."
+}

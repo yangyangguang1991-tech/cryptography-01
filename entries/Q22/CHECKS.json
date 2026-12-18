@@ -1,0 +1,197 @@
+{
+  "identifier": "CRY-01-Q22",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C123",
+      "argv": [
+        "verify.py"
+      ],
+      "suite": "basis",
+      "extended": false,
+      "output": "repro/receipts/basis/verify.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:55Z",
+      "end": "2026-12-18T20:59:57Z",
+      "code": 0,
+      "seconds": 1.672,
+      "program_sha256": "1289b1c1f1c317e9cdb9f34dee6e66c0afe3f176594bf2d91ee88152d750eb99",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "953f0384023075fa32da7715636ebca65cccf4541f3cd7c71c817cfd43402e1f",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/basis/verify.py.txt",
+      "replay_sha256": "f1204e6bb139ef722d79e2b7e8a9ec11d0c8f7e4204c85458a66eca5c39e9410",
+      "published_log_sha256": "f1204e6bb139ef722d79e2b7e8a9ec11d0c8f7e4204c85458a66eca5c39e9410"
+    },
+    {
+      "id": "C193",
+      "argv": [
+        "check.py"
+      ],
+      "suite": "central",
+      "extended": false,
+      "output": "repro/receipts/central/check.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:49Z",
+      "end": "2026-12-18T20:59:51Z",
+      "code": 0,
+      "seconds": 1.5,
+      "program_sha256": "de82e5450c466e6ed9c9ed4d8db5c902a6528d931b4fcd2724f462e773287a17",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "c1dd8ff9293974a965a0e28af5c0039d22c9d8ef5c03071701dee703d23af720",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/central/check.py.txt",
+      "replay_sha256": "249ca3c062822c9fa1d12578e606967e20356564d18ef1f393bba588587636de",
+      "published_log_sha256": "249ca3c062822c9fa1d12578e606967e20356564d18ef1f393bba588587636de"
+    },
+    {
+      "id": "C194",
+      "argv": [
+        "check.py"
+      ],
+      "suite": "finite",
+      "extended": false,
+      "output": "repro/receipts/finite/check.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:57:37Z",
+      "end": "2026-12-18T20:57:48Z",
+      "code": 0,
+      "seconds": 11.141,
+      "program_sha256": "4fb4c10699337de760cc432b7f2de7ccbb75aba6c6a98b91b8c03e7ec44f52f6",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "89332ce5d8dd0d8ca33116334a2f99d51efbb5f1e7ffe3fabba084fa5447ec91",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/finite/check.py.txt",
+      "replay_sha256": "27a91bacaa8a4145bd2381dabc9fd948edf9d49e47c84042def60df9d13eb255",
+      "published_log_sha256": "27a91bacaa8a4145bd2381dabc9fd948edf9d49e47c84042def60df9d13eb255"
+    },
+    {
+      "id": "D024",
+      "argv": [
+        "verify.py",
+        "fine4.json"
+      ],
+      "suite": "orbit-upper",
+      "extended": true,
+      "output": "repro/receipts/orbit-upper/verify.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:49:32Z",
+      "end": "2026-12-18T20:50:47Z",
+      "code": 0,
+      "seconds": 75.156,
+      "program_sha256": "9d7ec1e9d1c9ad33db5ad80b2f3abe38d0fdaf0e01e5e132449de060143aa3c9",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "8ab9dcce2e7d38ac6dd393f4a94a04b51a38fc762bc835e114468026570c8ae5",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/orbit-upper/verify.py.txt",
+      "replay_sha256": "a34032f8cc5199f09295d476b85e33911e68b8975dfab1b9b9f3ad5b1d6e95fb",
+      "published_log_sha256": "a34032f8cc5199f09295d476b85e33911e68b8975dfab1b9b9f3ad5b1d6e95fb"
+    },
+    {
+      "id": "D025",
+      "argv": [
+        "independent.py",
+        "fine4.json"
+      ],
+      "suite": "orbit-upper",
+      "extended": true,
+      "output": "repro/receipts/orbit-upper/independent.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:49:52Z",
+      "end": "2026-12-18T20:51:22Z",
+      "code": 0,
+      "seconds": 89.422,
+      "program_sha256": "f13210f10f09b48889a8703daad5f634fd96bceaf7424a42cb14504bbcd29af5",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "c7a5eb13f6d4140e66e8ade1e622b314ee45fc1cb2510585771e51ecff3b49ac",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/orbit-upper/independent.py.txt",
+      "replay_sha256": "40a3a29afbbec19842870325bbf13ae27b28f638761ee86b59510f12e1b9b0be",
+      "published_log_sha256": "40a3a29afbbec19842870325bbf13ae27b28f638761ee86b59510f12e1b9b0be"
+    },
+    {
+      "id": "D026",
+      "argv": [
+        "permuted.py",
+        "fine4.json"
+      ],
+      "suite": "orbit-upper",
+      "extended": true,
+      "output": "repro/receipts/orbit-upper/permuted.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:49:29Z",
+      "end": "2026-12-18T20:50:58Z",
+      "code": 0,
+      "seconds": 88.891,
+      "program_sha256": "9c7fdd6034a42262713a4900cd68078dee3e3eedb27f5992671fc92a83d431d5",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "e9b756c5b3013caee61356531170562d24332cd74d98540a94de30aecdac3fa4",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/orbit-upper/permuted.py.txt",
+      "replay_sha256": "9e733f9c02552e125c7b87228127425a79c33d5a2736fb8b9c5a27211dacafa7",
+      "published_log_sha256": "9e733f9c02552e125c7b87228127425a79c33d5a2736fb8b9c5a27211dacafa7"
+    },
+    {
+      "id": "D027",
+      "argv": [
+        "second.py",
+        "fine4.json"
+      ],
+      "suite": "orbit-upper",
+      "extended": true,
+      "output": "repro/receipts/orbit-upper/second.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:48:10Z",
+      "end": "2026-12-18T20:49:51Z",
+      "code": 0,
+      "seconds": 101.438,
+      "program_sha256": "66dcf9079182ded67193c5d9fb5fd416fc51c3804a3f0d3c5499ecb768d38179",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "eedfd28554c018307f36f7fcf1546c2c29547c41e420925d8b34c449544685a9",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/orbit-upper/second.py.txt",
+      "replay_sha256": "0f7080ce18db6cffd1b04d6306bd7124428a31a47ae1ae65d4297f871f2f7b4b",
+      "published_log_sha256": "0f7080ce18db6cffd1b04d6306bd7124428a31a47ae1ae65d4297f871f2f7b4b"
+    }
+  ],
+  "supplementary": [
+    {
+      "id": "Q22",
+      "check_id": "S040",
+      "command": "proofs/vectors.py",
+      "source": "cf521a74f2a0a8bebbc582ae7148d9fcbfa302ce4338890267a07b140467cfe4",
+      "passed": true,
+      "code": 0,
+      "start": "2026-12-18T20:04:44Z",
+      "end": "2026-12-18T20:04:47Z",
+      "output": "repro/receipts/S040-recalculation.txt",
+      "log_sha256": "96499d70218fe2dfe7538dda6a8a9f6d4ce5a6aae2493256ed76e1b9b3fa9e0b",
+      "replay_output": "repro/receipts/S040-recalculation.txt",
+      "replay_sha256": "96499d70218fe2dfe7538dda6a8a9f6d4ce5a6aae2493256ed76e1b9b3fa9e0b",
+      "checks": "Reconstruct the coherent and projected vectors in an exact quartic number field."
+    }
+  ]
+}

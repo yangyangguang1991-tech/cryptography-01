@@ -1,0 +1,51 @@
+{
+  "id": "R11",
+  "title": "A pairwise criterion for multiletter sources with quantum side information",
+  "topic": "Secret-key rates, source models and quantum side information",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "flagged-states"
+  ],
+  "check_suites": [
+    "flags"
+  ],
+  "commands": [
+    {
+      "suite": "flags",
+      "argv": [
+        "flags.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/flags/flags.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Shin Sun, Daniel Bhatti, David Elkouss. Existence of bound secrecy in six-state quantum key distribution. arXiv:2611.37185v2 (2026)",
+      "url": "https://arxiv.org/abs/2611.37185v2"
+    },
+    {
+      "title": "Ansh Mishra, Aryan Senthilkumar. Resolution of the BB84 bound-secrecy problem and exact limits of classical key distillation. arXiv:2612.06566v1 (2026)",
+      "url": "https://arxiv.org/abs/2612.06566v1"
+    },
+    {
+      "title": "Igor Devetak, Andreas Winter. Distillation of secret key and entanglement from quantum states. arXiv:quant-ph/0306078",
+      "url": "https://arxiv.org/abs/quant-ph/0306078"
+    },
+    {
+      "title": "arXiv 2612.06566",
+      "url": "https://arxiv.org/abs/2612.06566"
+    }
+  ],
+  "scope": "The stated structural hypotheses suffice for the converse. We assume positive diagonal masses for the tested letters and do not claim necessity of each condition. The external zero-rate criterion and its application here have distinct scopes. An arbitrary Gram matrix need not have a cut representation.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-R11",
+  "collection_id": "CRY-01",
+  "statement": "Let $P$ be a finite joint law with $P_{ii}>0$ for every $i$. Suppose Eve receives pure correct states with Gram matrix $G$ and distinct orthogonal error flags also orthogonal to the correct states. Assume the probability matrix can be symmetrized by positive diagonal scaling and phases of the correct vectors can be chosen so that $G_{ij}=\\prod_{S:\\,|S\\cap\\{i,j\\}|=1}c_S$ for distinct $i,j$, with one factor $c_S\\in(0,1]$ per cut. An empty product is one. Positive rate is equivalent to a pair with $|G_{ij}|^2>\\sqrt{P_{ij}P_{ji}/(P_{ii}P_{jj})}$.",
+  "relation_to_prior_work": "Sun, Bhatti and Elkouss analyze six-state bound secrecy. Mishra and Senthilkumar analyze the BB84 problem. The criterion stated here imposes diagonal symmetrizability and a product representation of the Gram overlaps."
+}

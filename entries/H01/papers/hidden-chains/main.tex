@@ -1,0 +1,126 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Private queries and saturated chains},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{hidden-chains-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 077}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\title{Private queries and saturated chains}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We study adaptive tests for a hidden member of a finite set family when every port in that member must return one. Conditioning on the test history leads to a finite recursion and a specialization for symmetric instances.
+\end{abstract}
+
+\section*{Relation to prior work}
+Sample-based verification in Canonne et al. motivates the privacy constraint. The forced-one set family and its null distribution specify a separate finite decision problem~\cite{prior1}.
+
+\section{Model and value}
+Let $\mathcal F$ be a finite nonempty family of nonempty subsets of $[m]$. On the null each private call to port $i$ gives a fresh bit with success probability $q_i\in(0,1)$. On input $S\in\mathcal F$ ports of $S$ always return one. A prover knows $S$. Only the ordered public messages are visible to it. Time, private calls and replies are hidden. Messages are finite strings. Allow private randomness, arbitrary interaction terminating almost surely and at most $v$ calls by the verifier. Require acceptance with probability one on honest positives and exact simulation of the verifier's entire honest view from calls alone, including its random tape, samples, messages and decision. Minimize the worst null acceptance over provers.
+
+For each maximal $M$ the columns are saturated descending chains from $M$ to minimal members. The row sees $M$ initially. It adaptively queries ports and sees null bits. At a zero in the currently exposed last member $R$, expose successive members up to and including the first omitting that port. Die if none exists. No other observation exposes members. The payoff $H_{A,C}$ for deterministic row $A$ and chain $C$ is the probability of surviving $v$ calls.
+\begin{thm}
+The minimum with almost surely terminating simulation is
+\[
+ \max_{M\ {\rm maximal}} h_v(M),\qquad
+ h_v(M)=\min_{x\in\Delta(\text{rows})}\max_C\sum_A x_A H_{A,C}.
+\]
+It is attained with an exponential tail. It is the infimum over all finite simulator caps, which can grow along an approximating sequence, attained with a finite cap if there is a greatest member.
+\end{thm}
+\begin{proof}
+Restrict first to the members below $M$. Whenever $U\subseteq S$, every finite sample path possible on $S$ has positive likelihood on $U$. By summing over the stopping count, exact simulation implies absolute continuity of the honest view on $S$ with respect to the view on $U$. This applies to public prefixes as well.
+
+Fix a prior over chains. A null prover draws a chain and, at each turn, uses the honest conditional response distribution for the first member along it that permits the public history with positive probability. If none exists it can answer arbitrarily. While alive the exposed $R$ permits all past private observations, because every earlier zero is outside $R$. We show the full prefix is possible there. For precision, freeze finite histories of messages, actions and bits. For each such history the verifier and prover tapes satisfying their respective action constraints form a Cartesian product. The only further likelihood factor is the product of the fixed observation probabilities. Thus an admissible verifier history with positive tape measure can be combined with any positive-measure prover behavior consistent with its public projection, provided the observations are possible. The same reasoning works on measurable subsets of verifier tapes.
+
+Initially the assertion is immediate. Verifier steps keep the property, using absolute continuity down the chain if a zero forces descent. For a prover step the selected member is at or above $R$. Any response drawn with positive probability there gives a public extension possible at $R$ by absolute continuity. The product argument combines this response with the private history. This proves the assertion by induction, ignoring only null events in a countable set of histories. A surviving termination must accept by perfect completeness. In particular the chosen response law can always be found by scanning just the revealed prefix. The row can implement this simulation with its own coins without consulting the hidden suffix. Pad early terminations arbitrarily. Survival after padding implies acceptance. Fixing the row's independent coins gives a deterministic rule on its finite feedback tree. Hence the worst null acceptance is at least the best row payoff against each prior. The finite minimax theorem gives $h_v(M)$.
+
+Conversely the verifier runs an optimal hidden row mixture. Whenever a new member is needed, send the same request for a maximal proper submember of $R$. Check the response and reject if invalid or descent is impossible. Repeat until the offending port disappears. Accept on survival. An honest prover chooses uniformly among such children containing $S$. At each request the offending zero is outside $S$, so such a child exists. For any fixed cheating tape, successive identical requests determine a chain independently of the row and bits. Replacing a first illegal reply by any legal continuation when possible can only improve its payoff. Thus the upper bound holds.
+
+For simulation take as one input draw a full independent vector of port samples. Support inclusion corresponds to reversed containment. For $U\subseteq S$ the honest reports possible on $S$ are possible on $U$ and the view likelihood ratio is at most $|\mathcal F|^{|\mathcal F|}(\min_i q_i)^{-v}$. The law obtained with all replies one and no descent requests, scaled by $(\min_i q_i)^v$, is a common submeasure for the single greatest member case. Apply the bounded simulation theorem in the accompanying proof on sequential experiments. A vector costs $m$ calls.
+
+For several maxima the lower bound follows by restriction. For the upper bound first require a maximal member, chosen honestly uniformly among those containing $S$, then run its protocol. The ratio bound gains at most a factor $|\mathcal F|$. The exponential-moment test therefore applies. To get a cap, add an independent branch of probability $\delta$ accepting before any message. Its view sublaw is common, and the increase in error is at most $\delta$. Let $\delta$ decrease to zero. This branch is a device for the protocol that first announces a maximal member. It need not be necessary for an optimal protocol. With members $\{1,2\}$ and $\{1,3\}$ and common $q$, simply require $v$ ones on port one. The positive view is fixed. On the null the acceptance is $q^v$, optimal because the all-ones path has that probability and can reproduce an honest interaction. Thus even a zero-call simulator can attain the value in a family with several maxima.
+\end{proof}
+\section{A finite recursion and its symmetric specialization}
+For a prior $\mu$ let $z_\pi$ be the mass of chains extending an exposed prefix $\pi$. Let $E(\pi,i)$ contain the possible extensions ending at the first new member omitting $i\in R$. They are disjoint cylinders. Write $u_{\pi,0}=z_\pi$. With $t$ calls left use
+\[
+ u_{\pi,t}=\min_{i\in R}\left(q_i u_{\pi,t-1}
+ +(1-q_i)\sum_{\tau\in E(\pi,i)}u_{\tau,t-1}\right).
+\]
+Indeed the likelihood of the observed bits and chosen actions is identical for every compatible suffix. Posterior weights thus remain proportional to the original cylinder masses. Outside calls give no information and can be discarded, since extra calls never increase minimum survival. This proves the recursion by conditioning. Maximizing the root result over priors gives the dual value above. Rational inputs allow ordinary finite rational linear programming.
+
+Suppose all $q_i=q$, every member at level $j$ has size $n_j$, with $0=n_0<n_1<\cdots<n_h$, every minimal member is at level one, and covers descend exactly one level. Without the bottom-level hypothesis, take the family $\{\{1\},\{2,3\}\}$ with levels one and two. The second member is minimal, so a zero kills immediately and its one-call value is $q$, whereas the two-level formula would give $q+(1-q)/2$. The general prefix recursion still applies in this example. Assume each nonminimal member has a distribution on its children retaining any given port with probability $n_{j-1}/n_j$. Let $a_{0,t}=0$, $a_{j,0}=1$ for $j>0$. Then the value at level $j$ is
+\[
+ a_{j,t}=q a_{j,t-1}+\frac{1-q}{n_j}
+ \sum_{l=1}^j(n_l-n_{l-1})a_{l-1,t-1}.
+\]
+Against any fixed chain, uniform queries in the current member put exactly $n_l-n_{l-1}$ ports in the difference at step $l$. Against any row, a chain sampled from the local distributions retains the chosen port to level $l$ with probability $n_l/n_j$ by telescoping. The remaining suffix is fresh given the exposed prefix. Differencing these probabilities gives the same transition, including death at zero. Induction gives both inequalities. For projective points of subspaces over $\mathbb F_b$, $n_j=(b^j-1)/(b-1)$ by counting nonzero vectors modulo scalars. Uniform hyperplanes have identical retention probability for every point by invertible changes of basis, and summing over points fixes its value. Without balance the cylinder recursion still applies. 
+\paragraph{An unbalanced family with a scalar value.}
+Take the root $\{1,2,3,4,5\}$ and three minimal children $\{1,2\},\{1,3\},\{4,5\}$. Every child contains exactly one of ports one and four. Thus the sum of their retention probabilities is one, precluding the two values $2/5$ required for balance. At the root choose uniformly between these ports at each call. Against each chain a zero descends to a live child with probability $1/2$, and the one branch reveals nothing. Conversely choose the three children with probabilities $1/4,1/4,1/2$. No port is retained with probability greater than $1/2$. Given only ones the prior is unchanged. Each live child has value $q^t$ for $t$ remaining calls. These bounds match and yield root value $w_0=1$ and $w_t=q w_{t-1}+(1-q)q^{t-1}/2$. By comparison a uniform draw from all five ports hits the child with probability $2/5$. On a zero, retention in this minimal child kills the chain. The uniform survival coefficient is therefore $1-2/5=3/5$, compared with the optimum $1/2$.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}.
+\end{thebibliography}
+\end{document}

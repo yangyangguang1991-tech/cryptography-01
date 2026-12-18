@@ -1,0 +1,367 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Binary filtering of the Renner--Wolf source and conditional independence},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{filtering-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 053}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\indep}{\perp\!\!\!\perp}
+\newcommand{\rank}{\operatorname{rank}}
+\title{Binary filtering of the Renner--Wolf source and conditional independence}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We give an affirmative answer to Conjecture 7.5 of Khesin, Tung and Vedula (arXiv:2308.09031v2). For every $a\ge1/(4\sqrt2)$ and every binary channel on one side, an explicit channel for Eve erases the correlation with the uncompressed other side. Its action on the two shared labels is either the identity or a constant. This raises a possible erratum for Theorem 7.2 under the stochastic-channel reading specified below. We have no confirmation from the original authors. Two conditional probabilities used there can have zero denominators. We prove a sharp extension allowing arbitrary input-dependent abort probabilities, and an obstruction for block filters of tree unfolding rank at most two. We give a separate classification of the line transformations in Conjecture 7.11. The unrestricted many-copy key rate of this historical source remains open.
+\end{abstract}
+
+\section{Source and statement}
+Following Renner and Wolf \cite{RW} and Section 7 of Khesin, Tung and Vedula \cite{KTV}, let rows be Alice's $X$ and columns Bob's $Y$. Each entry gives an unnormalised mass followed by Eve's label. The eight labels $[ij]$ are distinct. Put
+\[
+\begin{array}{c|cccc}
+ X\backslash Y&0&1&2&3\\\hline
+ 0&1(0)&1(1)&h[02]&h[03]\\
+ 1&1(1)&1(0)&h[12]&h[13]\\
+ 2&\ell[20]&\ell[21]&c(0)&0\\
+ 3&\ell[30]&\ell[31]&0&c(1)
+\end{array}
+\]
+where $c>0$ and $h,\ell\ge0$. The original parameters are $c=2$, $h=\ell=x=8a$. The unresolved high-noise regime of this particular source is discussed in Appendices H and K of \cite{PGR}. We use the transition model specified in the text and equations on p.~17 of \cite{KTV}. A shared label $0,1$ may go to either shared output. A private label may go to either shared output or itself. We require at least one zero in the two-by-two transition matrix on the shared labels.
+
+Bob uses a channel with two retained outputs $0,1$ and an optional abort. Write $k_{yb}\ge0$ for its retained probabilities and $E$ for acceptance. A common rescaling has no effect on the accepted law. We write $X\indep B\mid W,E$ for conditional independence in that law. A null acceptance event imposes no constraint. A nonnegative joint table with two columns has rank at most one precisely when all its two-row minors vanish.
+
+\begin{theorem}\label{filter}
+For every filter $k$ there exists a channel $Z\to W$ of the prescribed form with $X\indep B\mid W,E$ if and only if $h\ell\ge c$. For each filter under this inequality at least one action works, either retaining the shared labels or merging them. The choice may depend on the filter.
+\end{theorem}
+
+\begin{corollary}
+For $a\ge1/(4\sqrt2)$, Conjecture 7.5 of \cite{KTV} holds. In fact $X$ may be left unprocessed. This also gives the required independence in Conjecture 7.1 at $N=1$.
+\end{corollary}
+Indeed, set $k_{y0}+k_{y1}=1$ for each $y$. Any subsequent independent local channel on $X$ preserves conditional independence. Only the stronger filtering statement is claimed to have the necessary threshold in Theorem~\ref{filter}.
+
+\section{Proof of the filtering theorem}
+\paragraph{Necessity.}
+Let Bob retain only $1,2$ and report which of them occurred. Alice may also restrict to $1,2$ after the asserted independence. The two diagonal cells have the same label. Write $p_w,q_w,r_w$ for the probabilities of sending $0,[12],[21]$ to $w$. The determinant condition is $c p_w^2=h\ell q_wr_w$. Taking square roots, adding over $w$, and applying Cauchy--Schwarz gives $\sqrt c\le\sqrt{h\ell}$.
+
+\paragraph{Normalisation.}
+If either cross mass vanishes, the preceding inequality is impossible since $c>0$. Thus in the sufficient regime both masses are positive. Choose $c/\ell\le t\le h$. Keep cross masses $t$ and $c/t$ in the two directions, routing excess mass to its own private label. The masses retained in the construction factor on the support as row factors $(1,1,c/t,c/t)$ times column factors $(1,1,t,t)$. Row factors preserve rank. Absorb the column factors into $k$. The problem has now reduced to the table in which all fourteen occupied cells have mass one. A fraction of a cross cell used below is a fraction of its retained mass. The unallocated part always goes to its private label.
+
+Assume first that each $k_{y0}+k_{y1}$ is positive. Set
+\[
+ F_y(z)=k_{y1}-z(k_{y0}+k_{y1}),\qquad 0\le z\le1.
+\]
+These functions are strictly decreasing. Write $A_0,A_1$ for the two light columns and $D_0,D_1$ for the two heavy columns. To make the probability of output one equal to $z$ it suffices to make the weighted sum of the corresponding $F_y(z)$ vanish in each row. Let $m$ be the unique zero of the sum of the four functions. Denote their values there by $a_i,d_j$.
+
+\paragraph{Two cases in which merging suffices.}
+If $|a_0-a_1|\ge |d_0-d_1|$, both $-d_j$ lie between $a_0,a_1$, since the two pairs have the same sum. Send both shared labels to a common output with target $m$. Use both cross cells in each light row. In heavy row $j$ use a convex combination of the two light columns giving $-d_j$.
+
+If $|a_0-a_1|<|d_0-d_1|$ and $d_0d_1\ge0$, both $a_i$ have sign opposite to the nonzero $d_j$. Merge again and use all cross cells in each light row. In heavy row $j$ take the fraction $d_j/(d_0+d_1)$ of each light column. The denominator cannot vanish in this case.
+
+\paragraph{The remaining case.}
+Relabel the two heavy columns temporarily by $-,+$ so that $d_-<0<d_+$. Keep their respective shared labels distinct. Set $u^+=\max(u,0)$, $u^-=\min(u,0)$ and define
+\[
+ L(z)=D_-(z)+\sum_i A_i(z)^+,\qquad
+ U(z)=D_+(z)+\sum_i A_i(z)^-.
+\]
+Both functions are strictly decreasing. At $m$ we have $a_i\in[-d_+,-d_-]$, whence
+\[
+ \sum_i a_i^+=\max(0,a_0,a_1,a_0+a_1)\le-d_-.
+\]
+Thus $L(m)\le0\le U(m)$, and the endpoint signs give unique respective zeros $z_-\le m\le z_+$. These are the targets for the two shared outputs.
+
+In the negative heavy row add the full cross cell for every $i$ with $A_i(z_-)>0$ to its own shared output. In the positive heavy row do the same for $A_i(z_+)<0$. The two root equations balance these rows.
+
+In a fixed light row each shared output has one original light column $i$. For its target $z$, if $A_i(z)>0$ take $A_i(z)/(-D_-(z))$ of the negative heavy column. If $A_i(z)<0$ take $-A_i(z)/D_+(z)$ of the positive heavy column. No supplement is needed at zero.
+
+The constraint is that the two outputs draw from the same two cross cells. Starting at $z_-$ and moving right, positive numerators decrease and $-D_-$ increases. The two outputs use distinct original light columns in a given row. Hence the total drawn from the negative heavy column is at most
+\[
+ \sum_i A_i(z_-)^+/(-D_-(z_-))=1.
+\]
+If the denominator is zero all positive parts already vanish at $z_-$ and no demand arises. The same argument from $z_+$ to the left controls the positive column and its possible zero denominator. This verifies all capacities and the channel constraints.
+
+Finally, approximate zero row sums by positive ones. The channel polytope is compact, and the allowed shared actions form a finite set. A convergent subsequence preserves all the vanishing minors, which are polynomial identities in the masses. This proves Theorem~\ref{filter}.\hfill$\square$
+
+\section{The unfiltered claim and the zero rows}
+Here is a short construction directly in the original coordinates when there is no abort. Denote by $b_j$ the probability of bit zero. Order the light letters $l,H$ and heavy letters $u,v$ by increasing $b$. Let $L=b_H-b_l$, $D=b_v-b_u$, and choose $2/x\le t\le x$. In this section we specify masses before the row and column normalisation above. Put
+\[
+ M_{ij}=(b_i+t b_j)/(1+t)=((2/t)b_i+2b_j)/(2/t+2).
+\]
+When $L\le tD$, keep the shared labels unchanged. For $s=u-2$ and $s'=v-2$ use the targets $M_{Hu},M_{lv}$. Send mass $2/t$ from $[uH]$ to $s$ and from $[vl]$ to $s'$. In a light row $i$ let $j=i\oplus s$ and put $\theta=(b_H-b_j)/(tD)$ if $D>0$, or zero otherwise. In this tie $L=D=0$, so every $\theta\in[0,1]$ works, including the midpoint used by one finite check. Send masses $t(1-\theta),t\theta$ from $[iu],[iv]$ to $s$ and the complementary masses $t\theta,t(1-\theta)$ to $s'$. Each populated row has its required mean.
+
+When $L>tD$, merge both shared labels. The target is $(M_{Hu}+M_{lv})/2$. Take $t$ from each heavy column of each light row. In heavy row $j$ take a total of $2/t$ from the light columns, with a fraction $(L+t(b_u+b_v-2b_j))/(2L)$ from $H$. The unused private mass remains private. An unused shared output can alternatively receive a positive amount from just one unused private cell.
+
+\paragraph{Reading the transition tables.}
+Write $\Pr(W=1\mid Z=0)=\alpha$, $\Pr(W=0\mid Z=1)=\beta$. The prose and equations on p.~17 of \cite{KTV} give probabilities $\alpha,1-\beta$ for the heavy diagonal entries in Table II. The printed table repeats $1-\alpha,\beta$ from Table I at those positions. Imposing both tables literally forces $\alpha=\beta=1/2$, incompatible with the zero required in Conjecture 7.5. We use the stochastic channel specified by the prose and equations throughout.
+
+\paragraph{A reproducible check on the proposed witness.}
+Theorem 7.2 of \cite{KTV} asserts that for each positive $a$ some binary channel on $Y$ defeats all the allowed garblings. The proof equates ratios for rows 2 and 3 at both shared outputs. If $m_{iw}=\Pr(X=i,W=w)$ and $q_{iw}=\Pr(X=i,B=0,W=w)$, independence requires
+\[
+              m_{iw}q_{jw}=m_{jw}q_{iw}\qquad\text{for all }i,j,w .
+\]
+It requires equality of ratios only when both denominators are positive. In the split construction row 3 is absent at output 0 and row 2 is absent at output 1.
+
+In the source table on p.~16 of~\cite{KTV}, a heavy diagonal has mass $1/4$ and a cross entry has mass $a$. Multiplying by eight gives $2$ and $x=8a$. The ratios on p.~17 use $2$ alongside $a$. Keeping the original meaning of $a$ would require $8a$ there. We check both readings of the affine rule on the same source.
+
+Specifically, take $a=1/4$, $x=2$ and $t=1$. Using the printed parameter, the proposed affine witness $(0,1,2,3a+3)$ becomes $b=(0,4,8,15)/15$ on normalisation. Keep both shared labels. In the order $[02],[03],[12],[13],[20],[21],[30],[31]$, the probabilities of sending the private labels to the two shared outputs are
+\[
+ \tfrac1{14}(3,4,7,0,0,14,0,0),\qquad
+ \tfrac1{14}(4,3,0,7,0,0,14,0).
+\]
+The rest remain private. Omitting the common factor $1/24$, the two joint tables for $X,B$ are
+\[
+ (2,2,4,0)^{\mathsf T}(2/5,3/5),\qquad
+ (2,2,0,4)^{\mathsf T}(1/2,1/2).
+\]
+For the other reading insert $x=2$ in place of $a$ in the affine rule, giving $(0,1,2,9)/9$. Use the same cell order and the fractions
+\[
+ \tfrac1{14}(6,1,7,0,0,14,0,0),\qquad
+ \tfrac1{14}(1,6,0,7,0,0,14,0).
+\]
+The row masses are unchanged and the bit-zero probabilities become $1/6$ and $1/2$. In each example unused fractions stay on private labels, each determining one row. Both shared outputs have probability $1/3$ and all two-row minors vanish. These computations address two rules. Only the general construction above treats every channel in the proposed correction to Theorem 7.2 under this reading.
+
+\section{Arbitrary block length with a rank condition}
+Represent the two non-abort outputs by a nonnegative tensor $K(y_1,\ldots,y_n,b)$. Choose a rooted tree on the $n$ input positions. For each vertex $i$, let $S_i$ consist of $i$ and its descendants. Form the unfolding matrix with rows $y_{S_i}$ and columns $(y_{S_i^c},b)$. The condition below is existence of a tree for which all such real matrix ranks are at most two.
+
+\begin{theorem}\label{ranks}
+Suppose $h\ell\ge c$. If Bob's filter satisfies the tree condition, some stochastic map of $Z^n$ makes the retained bit independent of the whole $X^n$ given its output on the accepted event. Alice may additionally apply an arbitrary block filter. The roles may be interchanged.
+\end{theorem}
+\begin{proof}
+Take a non-root leaf $i$. Its unfolding has rank at most two. Normalise each nonzero row by its sum. These normalised rows lie on an affine line or at a single point. Select the extreme two rows $R_0,R_1$, allowing repetition. Discard the vacuous all-zero case. Writing $v$ for the other inputs gives
+\[
+             K(y_i,v,b)=\sum_{s=0}^1 k_{y_i s}R_s(v,b),\qquad k_{y_i s}\ge0 .
+\]
+Apply Theorem~\ref{filter} to the weights $k$. At every nonempty output $w$ the local joint table of $(X_i,s)$ factors as $d_w(X_i)\pi_w(s)$, with $\pi_w$ a probability vector. After summing the $i$th sample the residual table is the original product source on the other samples times the weight
+\[
+                    K_w(v,b)=\sum_s\pi_w(s)R_s(v,b)
+\]
+and the separate multiplier $d_w(X_i)$. Each $R_s$ is a scaled original row. Thus $K_w$ is a contraction along the single removed coordinate. For each remaining subtree it acts on one side of the unfolding, so it cannot increase any required rank. Induct on the remaining tree, with the one-vertex case given by Theorem~\ref{filter}. Eve may choose the next channel according to the $w$ she has already generated. She outputs the full sequence of her generated records. Local filtering on the other side preserves each factorisation.
+\end{proof}
+
+A path gives every time-dependent two-state random computation with a third, absorbing abort state. At each prefix the two live state masses determine a nonnegative rank-two factorisation. A general tree can combine multiple child computations and a full local letter at a vertex. In particular the theorem applies to genuine processing of several uncompressed letters.
+
+\paragraph{Sharp threshold for this witness class.}
+When $x<\sqrt2$, retain letters $1,2$ on both sides, thinning each occurrence of $2$ independently with retention probability $1/\sqrt2$. The two diagonal weights are now one and the two off-diagonal weights are $r=x/\sqrt2$. Each party accepts the whole block if all letters survive and are equal on that side, and outputs their common value. Each tensor has at most two nonzero input words, so every tree works. Given joint acceptance $E_n$,
+\[
+ \Pr(A\ne B\mid E_n)=\frac{r^n}{1+r^n},\qquad
+ H(B\mid Z^n,E_n)=\frac{1}{1+r^n}.
+\]
+The two matched words have identical Eve labels and equal mass. The two unmatched words have revealing private labels. Conversely, above and at threshold, if either party meets the tree condition and the bit error is $\epsilon$, Theorem~\ref{ranks} implies
+\[
+ H(B\mid Z^n,E_n)\le H(B\mid W,E_n)
+  = H(B\mid A,W,E_n)\le h_2(\epsilon).
+\]
+Thus this class has a sharp transition for near-perfect secret-bit witnesses with abort. The abort convention is important in the operational formulation \cite{GRW,Rib}.
+
+\paragraph{Any number of rounds.}
+Fix a public transcript $f$ and a key-bit index $j$. For each side take the probability over its private coins that its messages agree with $f$ and its $j$th key bit has a specified value, as a function of its input word and that bit. The two tensors multiply the product source to give the unnormalised joint table for that transcript and the two bits. Public randomness can be included in $f$. Sample $f$ from the actual transcript law and $j$ uniformly from the $m$ key bits. Let $\eta$ be the probability that neither tensor meets the tree condition for any tree. At $x\ge\sqrt2$, if the full-key disagreement probability is $\epsilon\le1/2$, then
+\[
+           m^{-1}H(K_B\mid Z^n,F)\le h_2(\epsilon)+\eta .
+\]
+Apply the preceding conditional-independence argument separately for every good pair $(f,j)$, bounding bad terms by one. Conditional subadditivity and concavity of binary entropy give the inequality. Reliability and normalised secrecy therefore require $\eta\to1$. General joint binarisations can violate the tree condition, and Conjecture 7.1 for unrestricted $N$ remains open.
+
+
+\paragraph{Stability under approximation.}
+The obstruction also survives perturbations of transcript tensors. For a pair $(f,j)$ of positive probability let $P$ be the normalised conditional law of $(A,B,Z^n)$, with $A,B$ the indicated bits. Define $\delta_{fj}$ to be the infimum of $\|P-Q\|_1$ over the following nonnegative, possibly unnormalised arrays $Q$. Replace either party's tensor by any nonnegative tensor meeting the tree condition, keep the other fixed, sum out the raw words and divide by the \emph{original} transcript probability. For each $Q$, Eve can guess $B$ with error mass no greater than $Q(A\ne B)$. Indeed she samples the channel of Theorem~\ref{ranks} and then takes a most likely bit. Conditional independence makes this rule at least as accurate as using $A$. The zero array is trivial.
+
+For this same rule, the difference between its error indicator and $\mathbf1_{\{A\ne B\}}$ has absolute value at most one. Transferring the expectation from $Q$ to $P$ and taking an infimum shows that Eve's optimal bit error under $P$ is at most $P(A\ne B)+\delta_{fj}$. Fano's inequality and concavity therefore give
+\[
+ \frac{H(K_B\mid Z^n,F)}m\le
+ h_2\left(\min\left\{\frac12,\epsilon+\E_{f,j}\delta_{fj}\right\}\right).
+\]
+In particular, reliable keys with normalised conditional entropy tending to one require mean distance at least $1/2-o(1)$, even if the replacement may depend on the transcript and on the bit. All error and entropy statements refer to the actual public transcript law.
+
+\section{A single shared diagonal}
+A separate family illustrates the difference between total channels and filters. Let $p_{ij}\ge0$ be a square table of arbitrary order with strictly positive diagonal, one common diagonal label and a distinct private label for each off-diagonal cell.
+
+\begin{theorem}\label{diag}
+For every binary filter on the column variable an Eve channel makes the bit and the row independent on acceptance if and only if
+\[
+                   p_{ij}p_{ji}\ge p_{ii}p_{jj}\qquad(i\ne j).
+\]
+The same sufficient condition applies to the block filters of Theorem~\ref{ranks}.
+\end{theorem}
+\begin{proof}
+Necessity follows by the two-letter restriction and the square-root argument of Theorem~\ref{filter}. For sufficiency again assume all retained row sums of $k$ positive, using compactness to handle zeros. Use the same functions $F_i(z)$ as before. Take the smallest $z$ satisfying, for every $i$,
+\[
+        p_{ii}\max(F_i(z),0)
+        \le\sum_{j\ne i}p_{ij}\max(-F_j(z),0).
+\]
+This closed feasible set contains $z=1$. If all individual roots coincide, use their common value. Otherwise the smallest feasible $z$ lies strictly between the extreme roots. Indeed at the smallest root a positive term has no negative contribution available, and just below the largest root all rows attaining that root have strict slack from a smaller root. At the minimal feasible value, one index $i$ with $F_i>0$ is tight. Otherwise all positive rows have slack, while a zero row also has slack from a negative row, so a small decrease is possible.
+For this $i$ and any $j$ with $F_j<0$,
+\[
+ p_{ij}(-F_j)\le p_{ii}F_i,\qquad
+ p_{jj}(-F_j)\le p_{ji}F_i .
+\]
+Keep the shared label. In every positive row add enough mass from negative columns to balance it. Each negative row $j$ can be balanced from its own cell in column $i$. The rows do not compete for cells. Keep the remaining private mass separate. The contraction proof of Theorem~\ref{ranks} uses only the one-letter assertion and applies verbatim.
+\end{proof}
+
+\paragraph{Two copies of the three-letter example.}
+Write rows in the order of $X$ (the transpose of the display on p.~12 of \cite{KTV}). The unnormalised matrix and the probability of Bob's bit being zero in their Theorem 6.7 are respectively
+\[
+ p=\begin{pmatrix}2&1&4\\4&2&1\\1&4&2\end{pmatrix},\qquad
+ b=\begin{pmatrix}1&1&0\\0&0&0\\0&0&1\end{pmatrix}.
+\]
+Each $p_{ij}p_{ji}=4$ for $i\ne j$. The two-copy filter in Appendix I.4 of \cite{PGR} (reverse the cyclic order to use their convention) gives positive secret-key rate at this parameter. Its two accepted residue classes and one rejected class have three linearly independent residual rows. It falls outside Theorem~\ref{ranks}. The distinction matters because the two-output map in Conjecture 6.1 of \cite{KTV} has no abort symbol.
+
+Theorem 6.7 of \cite{KTV} concerns their prescribed targets. Here is an exact channel for the same $b$ with targets chosen freely. Order the labels as
+\[
+ *,\ [12],\ [13],\ [23],\ [21],\ [31],\ [32],
+\]
+where $*$ is the common diagonal and the indices are one-based. For the input pair of labels $(s,t)$ let the probability of output $w$ be $Q_w(s,t)/192$. Take $Q_2$ to be the entrywise remainder $192-Q_0-Q_1$, with
+\[
+ Q_0=\begin{pmatrix}
+0&0&0&0&0&0&0\\
+48&192&174&0&0&0&0\\
+0&0&0&0&102&0&0\\
+0&192&0&0&96&192&60\\
+0&0&174&0&0&0&0\\
+0&0&0&192&0&0&0\\
+192&192&72&192&192&192&192
+\end{pmatrix},
+\]
+\[
+ Q_1=\begin{pmatrix}
+192&192&160&192&160&0&192\\
+144&0&0&0&192&192&192\\
+152&0&15&0&90&192&170\\
+0&0&0&0&0&0&0\\
+152&0&0&0&0&192&62\\
+192&192&192&0&64&192&0\\
+0&0&112&0&0&0&0
+\end{pmatrix}.
+\]
+All entries are nonnegative. Let $\lambda(i,j)$ be the label of cell $(i,j)$. Define
+\[
+ M_{w,ik}=\sum_{j,l}p_{ij}p_{kl}Q_w(\lambda(i,j),\lambda(k,l)).
+\]
+The integer sums, in lexicographic order on $ik$, are
+{\small
+\[
+ M=\begin{pmatrix}
+984&1728&96&2976&384&432&3456&5568&5376\\
+4176&6144&8256&3648&3648&5280&5568&3072&2880\\
+4248&1536&1056&2784&5376&3696&384&768&1152
+ \end{pmatrix}.
+\]
+}
+Multiplying each summand by $3b_{jl}$ gives exactly $w M_{w,ik}$ for every entry. Thus the conditional probability of bit zero equals $w/3$ in all nine rows. This calculation concerns a particular channel, with no claim of resolving the unrestricted all-length question for total binary maps.
+
+\section{Line transformations and composition}
+Definitions 7.6--7.8 and Conjecture 7.11 in \cite{KTV} concern a real linear target with weights $w\in\RR^4$ satisfying $\one^{\mathsf T}w=1$. On an array of side length four in $N$ dimensions, let $P_L$ act as $I-\one w^{\mathsf T}$ on a coordinate line $L$ and be zero elsewhere. The line operation is
+\[
+             T_L(d)=I+(d-1)P_L,\qquad d\in\RR .
+\]
+We separate the literal linear-dependence question from the finite-composition question in parentheses in Theorem 7.10 of \cite{KTV}. Both concern operators on real arrays. Neither requires probabilistic feasibility of a proposed target.
+
+\begin{theorem}\label{lines}
+For every $N\ge2$ the family $(P_L)_L$ is linearly independent, as is $(T_L(d_L))_L$ for any selection $d_L\ne1$. Every target line operation, for every line and every real parameter, is a finite composition of operations on other lines if and only if all four weights are nonzero. If instead the weights are strictly positive and every factor must preserve the probability cube, no nonidentity target operation is obtainable this way.
+\end{theorem}
+\begin{proof}
+For each line take an ordered pair of distinct points on it such that the second has nonzero weight. Only that line contributes to the corresponding off-diagonal matrix entry. This proves both independence assertions.
+
+If $w_k=0$, take the target line on which all fixed coordinates equal $k$. Each other line either misses it or meets it at a position of zero weight along that other line. The space of arrays supported on the target line is invariant under these available operations and their restrictions to it are diagonal. The nonidentity target has a nonzero off-diagonal entry.
+
+For the cube constraint each matrix preserves constants and must be entrywise nonnegative, as seen by testing coordinate vectors. With positive weights each affected row of a nonidentity factor has at least three strictly positive entries. Take a point on the line of the leftmost nonidentity factor outside the target. The unit row at that point spreads to at least three points. Each further factor either leaves its support unchanged or spreads a point to at least three. The desired product would fix that unit row, which is impossible.
+
+It remains to construct the unrestricted real compositions for nonzero weights. It suffices to use one coordinate plane containing the target. Call the target row $i_*$, the other row projectors $P_i$, and the four column projectors $Q_j$. Let $H$ be the 15-dimensional kernel of the total mean with product weights $w\otimes w$. All seven projectors kill constants and have image in $H$. Write $\mathfrak g$ for their real Lie algebra, the smallest real linear space containing them and closed under commutators.
+
+For each column let $U_j$ be its three-dimensional mean-zero subspace supported there. Put $U=\bigoplus_j U_j$, and let $C$ be the space of column-constant arrays, $D=C\cap H$. Then $H=U\oplus D$. Write
+\[
+  u_i=e_i-w_i\one,\qquad \phi_i=e_i^{\mathsf T}-w^{\mathsf T}.
+\]
+A superscript indicates the column in which a vector or functional acts.
+
+\paragraph{Operators between column deviations.}
+For distinct $j,k$ we have $Q_jQ_k=0$, so
+\[
+   [Q_j,[P_i,Q_k]]=Q_jP_iQ_k+Q_kP_iQ_j.
+\]
+Bracketing once more with $Q_j$ yields the difference, isolating both terms. Direct multiplication gives
+\[
+ Q_jP_iQ_k=-w_k u_i^{(j)}\phi_i^{(k)},\qquad i\ne i_*.
+\]
+For three distinct columns $j,k,r$,
+\[
+ [u_i^{(j)}\phi_i^{(k)},u_l^{(k)}\phi_l^{(r)}]
+  =(\delta_{il}-w_l)u_i^{(j)}\phi_l^{(r)}.
+\]
+For $i\ne l$ the coefficient is nonzero, and equal indices were already obtained. The only relations among all four vectors and among all four functionals are generated by $\sum_i u_i=0$ and $\sum_i w_i\phi_i=0$, respectively. This follows directly by examining each coordinate. Thus omitting the target index leaves bases of the deviation space and its dual. We obtain all matrix units between distinct columns. Commuting through another column gives within-column off-diagonal units and differences of diagonal units. With the trace-three $Q_j$ this yields all of $\operatorname{End}(U)$, extended by zero on $C$.
+
+\paragraph{Column constants.}
+Let $Q=\sum_j Q_j$. Combining $[Q,P_i]$ and $[Q,[Q,P_i]]$ isolates $QP_i(I-Q)$ and $(I-Q)P_iQ$. The former is injective on $D$, taking column values $v$ to the columns $v_j u_i$. The latter maps $U$ onto $D$, since the $i$th entry in each $U_j$ can be prescribed freely and the resulting row is centred and multiplied by $w_i\ne0$. Commuting with $\operatorname{End}(U)$ gives every rectangular block in both directions, by extension from the injective image or by choosing a right inverse of the surjection. Commuting two such blocks and subtracting the already available $U$ block gives all of $\operatorname{End}(D)$. Consequently $\mathfrak g|_H=\operatorname{End}(H)$.
+
+\paragraph{Exact finite products.}
+For any of the seven projectors $P$ we have $\exp(tP)=I+(e^t-1)P$. Let $G$ be the group of their finite exponential products on $H$, with real $t$. The linear span of all $gPg^{-1}$ for these $P$ and $g\in G$ is invariant under conjugation by $G$. Differentiating along each $\exp(tP)$ shows that this finite-dimensional subspace is closed under bracketing with each generator. By the Jacobi identity it contains the whole generated Lie algebra. Select a basis $A_1,\ldots,A_{225}$ of $\operatorname{End}(H)$ from these conjugates. The map
+\[
+      (t_1,\ldots,t_{225})\mapsto
+        \exp(t_1 A_1)\cdots\exp(t_{225} A_{225})
+\]
+takes values in $G$ and has invertible differential at zero. By the inverse function theorem $G$ is open in the positive-determinant group. That group is connected by polar decomposition and plane rotations. Since all cosets of $G$ are open, $G$ is the whole positive-determinant group.
+
+The target projector and any available projector on $H$ are rank-three idempotents. Choosing bases of their images and kernels conjugates one to the other. Reversing the sign of a basis vector if necessary makes the conjugator $g$ have positive determinant. Hence
+\[
+               T_{L_*}(d)=g T_L(d)g^{-1}.
+\]
+Both outer factors are finite products on available lines, and the middle factor is allowed even for zero or negative $d$. The identity extends from $H$ to the full plane since both sides fix constants. Entries outside the chosen plane are untouched.
+\end{proof}
+
+\paragraph{Why a universal linear probability target fails.}
+Suppose a fixed $w^{\mathsf T}b$ must always be the bit-zero probability of an independent output receiving positive shared mass in the four-letter source. Take $b=\one/2+\delta q$ with $w^{\mathsf T}q=0$ and $\delta>0$ sufficiently small. If both heavy weights are nonzero, choose zero light deviations and nonzero heavy deviations cancelling in weighted sum. In every heavy row receiving shared mass the light columns cannot balance its deviation. Otherwise put deviation one at a zero-weight heavy letter and zero at the other heavy letter. Choose the two light deviations of weighted sum zero with at least one strictly positive. The shared label of the first heavy letter is impossible at this output. The other shared label forces a strictly positive deviation in a light row where neither heavy column can offset it. Thus the algebraic composition result alone does not give a universal linear probability target.
+
+\section{Scope and reproducibility}
+The one-letter conclusions rely on exact constructions and include all stochastic channels, with vanishing rows handled by minors. As arithmetic checks, an independent enumeration used $b_y\in\{0,1/15,\ldots,1\}$ at $a=1/4$ and $t=1$, and a commutator computation reduced the original plane operators modulo 1009. These checks have finite scope. The tree-rank condition is sufficient, and no implication from positive rate with abort to a specific total binary channel is assumed. Conjecture 7.1 with unrestricted block operations and the high-noise secret-key rate of this particular source remain beyond the proof.
+
+\begin{thebibliography}{9}
+\bibitem{RW} R. Renner and S. Wolf. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf}{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. EUROCRYPT 2003.
+\bibitem{KTV} A. B. Khesin, A. Tung and K. Vedula. \href{https://arxiv.org/pdf/2308.09031v2}{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. arXiv:2308.09031v2, 8 October 2023.
+\bibitem{GRW} N. Gisin, R. Renner and S. Wolf. \href{https://crypto.ethz.ch/publications/GiReWo02.html}{Linking Classical and Quantum Key Agreement: Is There a Classical Analog to Bound Entanglement?} Algorithmica, 2002.
+\bibitem{Rib} J. M. L. Ribeiro. \href{https://jmlribeiro.github.io/msc-thesis-eth.pdf#page=95}{Challenges in information-theoretic secret-key agreement}. ETH Zurich, 2017, Definition 4.27.
+\bibitem{PGR} J. Pauwels, N. Gisin and R. Renner. \href{https://arxiv.org/html/2607.25838v2}{Bipartite Bound Information Exists}, arXiv:2607.25838v2, 2026, Appendices H, I and K.
+\end{thebibliography}
+\end{document}

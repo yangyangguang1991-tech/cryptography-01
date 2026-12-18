@@ -1,0 +1,1 @@
+{"exact_prime_log_equalities": 80, "four_symbol_two_output_deterministic_degradations": 8192, "noncyclic_groups": ["Klein four", "S3"], "uses_floating_point": false}

@@ -1,0 +1,94 @@
+{
+  "id": "A09",
+  "title": "Biased-seed extraction with quantum side information of arbitrary dimension",
+  "field": "Boolean functions, secret sharing and prediction",
+  "classification": "Scoped result",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "For an $n$-bit classical $X$ with $n\\ge2$ and quantum side information $E$ of arbitrary finite dimension, assume unsmoothed $H_{\\min}(X\\mid E)\\ge n-1$ and an independent public nonzero binary seed with law $q$. When the optimization ranges over all finite dimensions of $E$, the largest trace distance of the inner product from a fair bit given the seed and side system is $\\|q\\|_2/2$.",
+  "status": "Uniform seeds give $1/(2\\sqrt{2^n-1})$. The three-bit instance is $1/(2\\sqrt7)$. The entropy assumption varies with dimension. Fixed entropy two for an unassisted source defines a different optimization. The upper bound holds in every finite dimension. Its optimum allows the dimension to vary and need not be attained in a prescribed dimension.",
+  "focus": "Both the trace-distance and guessing bounds use the unsmoothed cq state. For a deterministic seed the trace distance reaches 1/2. Concentrating under the cap gives exactly the stated residual atom and also covers a reciprocal integer cap.",
+  "start_page": 2,
+  "start_heading": "Exact Worst-Case Security of One-Bit Inner-Product Extraction with an Independent Biased Public Seed at One Bit of Conditional Min-Entropy Deficit",
+  "primary": "papers/extraction/main.pdf",
+  "reading_copy": "A09.pdf",
+  "pages": 6,
+  "papers": [
+    {
+      "path": "papers/extraction/main.pdf",
+      "title": "Exact Worst-Case Security of One-Bit Inner-Product Extraction with an Independent Biased Public Seed at One Bit of Conditional Min-Entropy Deficit",
+      "start": 2,
+      "end": 6,
+      "document": "extraction"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/extraction/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/abs/1002.2436",
+    "https://arxiv.org/abs/2611.03484",
+    "https://arxiv.org/abs/1002.2436v1",
+    "https://arxiv.org/abs/2611.03484v1",
+    "https://doi.org/10.1109/TIT.2016.2526018",
+    "https://doi.org/10.4230/LIPIcs.ITC.2026.1"
+  ],
+  "associated_identifiers": [
+    "A01",
+    "A02"
+  ],
+  "source_sha256": "0135cf18fa03f2948232a9d47f11b537dd6788bb732b1a700005a4dd263f2c68",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-A09",
+  "scope": "Uniform seeds give $1/(2\\sqrt{2^n-1})$. The three-bit instance is $1/(2\\sqrt7)$. The entropy assumption varies with dimension. Fixed entropy two for an unassisted source defines a different optimization. The upper bound holds in every finite dimension. Its optimum allows the dimension to vary and need not be attained in a prescribed dimension.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "Tomamichel et al. and Hayashi and Tsurumaru treat privacy amplification. Bach, Moreno Babuglia and Brask study bad-seed probabilities. Doerner and Roy consider oblivious bit fixing. Our functional averages trace distance over a prescribed independent seed law under a guessing constraint.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/A09/papers/extraction/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "A09.pdf",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/extraction/main.pdf",
+    "papers/extraction/main.tex",
+    "proofs/edge_cases.json",
+    "proofs/edge_cases.py",
+    "reader.html",
+    "record.json",
+    "repro/example/a09.py",
+    "repro/receipts/example/a09.py.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "Matrix Parseval is applied on the support with a weighted norm. The dimension may vary in the optimization even though each realization has finite dimension. A fixed entropy number does not specify the side-information model.",
+  "checks": "CHECKS.json",
+  "read_sha256": "5cfd3ac72989224c6323f5289743858e2e14e18bf5097bf521e3c9041a10c008",
+  "article_source_sha256": "4b1843d93c33b47a1392da770ebf309739d62e513a692ee2ad865f29c8bc4e9a",
+  "article_pdf_sha256": "dea08285e09dfd5e1b6797fb2862fead5aeefb13d4f13b058c830da514875f40",
+  "build_report": "BUILD-REPORT.json"
+}

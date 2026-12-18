@@ -1,0 +1,3 @@
+3000 root checks and 100 missing-letter identities verified.
+900 one-letter, 190 word inequalities and three sharp witnesses verified.
+The crossed-product overlap estimate fails on one site.

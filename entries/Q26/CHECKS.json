@@ -1,0 +1,124 @@
+{
+  "identifier": "CRY-01-Q26",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C165",
+      "argv": [
+        "verify-clifford-overlap.py"
+      ],
+      "suite": "memory-audit",
+      "extended": false,
+      "output": "repro/receipts/memory-audit/verify-clifford-overlap.py.txt",
+      "published_reports": {
+        "clifford-overlap-verification.json": "feff1a776db45c0e3d211790308a4e9268d383423eed58bc07b44bd49fef6eb7"
+      },
+      "status": "PASS",
+      "utc": "2026-12-18T20:55:40Z",
+      "end": "2026-12-18T20:55:52Z",
+      "code": 0,
+      "seconds": 12.86,
+      "program_sha256": "13ace247f5c94e00a24caf1a129f6029bcefa029ccb8e24fec8edb1d355b89f4",
+      "generated": [
+        "clifford-overlap-verification.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "f131b6cf7b9cf47ae370807674c09acb5f492a377adc54559607eb8e0ffe2ed2",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/memory-audit/verify-clifford-overlap.py.txt",
+      "replay_sha256": "abca581b979c0db0997a57bdffbd04bc2595bb495050025e5085d19537f984e0",
+      "published_log_sha256": "abca581b979c0db0997a57bdffbd04bc2595bb495050025e5085d19537f984e0"
+    },
+    {
+      "id": "C166",
+      "argv": [
+        "verify-clifford-memory.py"
+      ],
+      "suite": "memory-audit",
+      "extended": false,
+      "output": "repro/receipts/memory-audit/verify-clifford-memory.py.txt",
+      "published_reports": {
+        "clifford-memory-verification.json": "0c44b6ccc0e02d3ef75d0f85a96fe1d06de959f514ba09757dcca159ebf140b2"
+      },
+      "status": "PASS",
+      "utc": "2026-12-18T20:53:42Z",
+      "end": "2026-12-18T20:54:04Z",
+      "code": 0,
+      "seconds": 22.437,
+      "program_sha256": "2db931bf18c4d66939ee8f651dfe54aeeeb51f94c828936e010bf213ad5da373",
+      "generated": [
+        "clifford-memory-verification.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "bcbd69e0a0b30915490027e52c1c81812f18239f7eb8bf431a99f749e77dd12e",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/memory-audit/verify-clifford-memory.py.txt",
+      "replay_sha256": "85c9ed0855534352eba57f99ee08da8ba47efaeca1da3e314d0da2ba7ef5e2b0",
+      "published_log_sha256": "85c9ed0855534352eba57f99ee08da8ba47efaeca1da3e314d0da2ba7ef5e2b0"
+    },
+    {
+      "id": "C202",
+      "argv": [
+        "verify-haar.py",
+        "--write",
+        "checked.json"
+      ],
+      "suite": "haar",
+      "extended": false,
+      "output": "repro/receipts/haar/verify-haar.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:59Z",
+      "end": "2026-12-18T21:00:01Z",
+      "code": 0,
+      "seconds": 1.453,
+      "program_sha256": "050d2715bbd0d2b47ed8e806eed3e7b88dfd6cc26c7895167ed6744bf0bbad3e",
+      "generated": [
+        "checked.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "2346a9b03af90dca1becaf3d2574806949f40dac8c22073e051641ebd6ddfb4e",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/haar/verify-haar.py.txt",
+      "replay_sha256": "17251281aac98b7a1f53adc2587b1ed0a11bff2d4acc853ecd14bef65c2c25d2",
+      "published_log_sha256": "17251281aac98b7a1f53adc2587b1ed0a11bff2d4acc853ecd14bef65c2c25d2"
+    },
+    {
+      "id": "C203",
+      "argv": [
+        "verify-twirl.py",
+        "--write",
+        "actual.json"
+      ],
+      "suite": "haar",
+      "extended": false,
+      "output": "repro/receipts/haar/verify-twirl.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:58:17Z",
+      "end": "2026-12-18T20:58:23Z",
+      "code": 0,
+      "seconds": 6.547,
+      "program_sha256": "34709cd2f27a4a94cb126042644ceba912c2f6ee2a22e4af02b7668571720e96",
+      "generated": [
+        "actual.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "ca19be9890c5c810dd1eca13395e6ee293d2ffab330553f35344d31c371900d1",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/haar/verify-twirl.py.txt",
+      "replay_sha256": "1befe665bcc5b6aa48da059a36f9fc3084845efae0414642e91f42922a514c92",
+      "published_log_sha256": "1befe665bcc5b6aa48da059a36f9fc3084845efae0414642e91f42922a514c92"
+    }
+  ],
+  "supplementary": []
+}

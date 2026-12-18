@@ -1,0 +1,123 @@
+{
+  "identifier": "CRY-01-F11",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C020",
+      "argv": [
+        "check.py"
+      ],
+      "suite": "quantum",
+      "extended": false,
+      "output": "repro/receipts/quantum/check.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:55:36Z",
+      "end": "2026-12-18T20:55:51Z",
+      "code": 0,
+      "seconds": 14.765,
+      "program_sha256": "fa4770c5cbeef4d338b1f933d97848417bb6ceef9c9831c54c61088accb1f509",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "2f0c41739e637e526ecfd9efe07d402ad86ede77b40d3302bf567258432b4c8a",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/quantum/check.py.txt",
+      "replay_sha256": "40e5307da8d875e6e9759818ac354685591f458bb49ff18e6cff58fc269c9674",
+      "published_log_sha256": "40e5307da8d875e6e9759818ac354685591f458bb49ff18e6cff58fc269c9674"
+    },
+    {
+      "id": "C021",
+      "argv": [
+        "check.cjs"
+      ],
+      "suite": "layers",
+      "extended": false,
+      "output": "repro/receipts/layers/check.cjs.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:57:54Z",
+      "end": "2026-12-18T20:58:00Z",
+      "code": 0,
+      "seconds": 6.406,
+      "program_sha256": "f86d98f9beaefad8385871079dbc875746467fe49bd22ab9322b1b2223ed9da6",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "cbd1f4e7ab41f4cdbc19f7dfa15c6d40a0b330ece449894b67a636a1d50cf5fc",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/layers/check.cjs.txt",
+      "replay_sha256": "cbd1f4e7ab41f4cdbc19f7dfa15c6d40a0b330ece449894b67a636a1d50cf5fc",
+      "published_log_sha256": "cbd1f4e7ab41f4cdbc19f7dfa15c6d40a0b330ece449894b67a636a1d50cf5fc"
+    },
+    {
+      "id": "C022",
+      "argv": [
+        "check.cjs"
+      ],
+      "suite": "weights",
+      "extended": false,
+      "output": "repro/receipts/weights/check.cjs.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:46Z",
+      "end": "2026-12-18T20:59:48Z",
+      "code": 0,
+      "seconds": 1.641,
+      "program_sha256": "7ca54c2a659b43370e5ff10c7bf9f1fe9ca5228ec08a35c0b7fc094a044325fe",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "aeb622bab454c53a2e7c9d267df86e613f2a2cd4f8a98fb2a60ce60fc5d75826",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/weights/check.cjs.txt",
+      "replay_sha256": "aeb622bab454c53a2e7c9d267df86e613f2a2cd4f8a98fb2a60ce60fc5d75826",
+      "published_log_sha256": "aeb622bab454c53a2e7c9d267df86e613f2a2cd4f8a98fb2a60ce60fc5d75826"
+    },
+    {
+      "id": "C034",
+      "argv": [
+        "check.py"
+      ],
+      "suite": "operator",
+      "extended": false,
+      "output": "repro/receipts/operator/check.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:58:19Z",
+      "end": "2026-12-18T20:58:25Z",
+      "code": 0,
+      "seconds": 5.89,
+      "program_sha256": "a787feb65278033838f6f669da2cecd6bf3fa5985485aef3d8e69dbd168f6777",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "ca96a544e835a9d4465817aff668ddd3c7b74640af00d91e622e4552e11e480c",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/operator/check.py.txt",
+      "replay_sha256": "e89b214637597365593686dd779aac6c5621fb92438c52ec27b442f7e76062ab",
+      "published_log_sha256": "e89b214637597365593686dd779aac6c5621fb92438c52ec27b442f7e76062ab"
+    }
+  ],
+  "supplementary": [
+    {
+      "id": "F11",
+      "check_id": "S007",
+      "command": "proofs/examples/run.py",
+      "source": "7e0242a28713c0313304ddb8ce7d060708d18e6f5aa93aed5588ac32e4239728",
+      "passed": true,
+      "code": 0,
+      "start": "2026-12-18T20:20:57Z",
+      "end": "2026-12-18T20:21:36Z",
+      "output": "repro/receipts/F11-run.txt",
+      "log_sha256": "70e06136ceafd12ee21bb9a2f391112315f451005d346f865b7de9dac063c731",
+      "replay_output": "repro/receipts/F11-run.txt",
+      "replay_sha256": "70e06136ceafd12ee21bb9a2f391112315f451005d346f865b7de9dac063c731"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "F08",
+  "title": "Fixed verifier budgets and large-budget limits",
+  "topic": "Distribution testing, zero knowledge and communication",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "fixed-budget",
+    "simulation-exponents",
+    "feasibility",
+    "polynomial-table",
+    "variational-formula",
+    "commuting-soundness",
+    "optimum-error"
+  ],
+  "check_suites": [
+    "fixed-verifier",
+    "manuscript-tests"
+  ],
+  "commands": [
+    {
+      "suite": "fixed-verifier",
+      "argv": [
+        "fixed-verifier.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/fixed-verifier/fixed-verifier.py.txt"
+    },
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "polynomial-table.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/polynomial-table.cjs.txt"
+    },
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "simulation-exponents.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/simulation-exponents.cjs.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. Verification of Statistical Properties: Redefining the Possible. arXiv:2611.26951v1 (2026)",
+      "url": "https://arxiv.org/abs/2611.26951v1"
+    },
+    {
+      "title": "arXiv 2611.26951v1, page 22",
+      "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+    }
+  ],
+  "scope": "The two budgets belong to different parties. Joint growth can be sublinear even when a fixed verifier budget forces a linear simulator. With a forced equal split between sampling ports only the stated exponential comparison persists.",
+  "dependencies": [
+    "Node.js"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-F08",
+  "collection_id": "CRY-01",
+  "statement": "Fix $0\\le e_1<e_2<1$ and decision error $0<\\delta<1/2$. With a fixed honest-verifier sample cap, sufficiently demanding full-view simulation can require an expected $\\Omega(k)$ simulator samples. For a sufficiently large constant cap, $O(k)$ samples suffice for perfect simulation.",
+  "relation_to_prior_work": "The sampling and simulation roles are those of the farness problem of Canonne et al. We fix the honest-verifier budget before taking the indicated limits."
+}

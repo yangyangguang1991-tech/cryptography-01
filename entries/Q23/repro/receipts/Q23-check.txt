@@ -1,0 +1,11 @@
+PASS K100-independent-check
+PASS young-independent-verify nov19-largeK-K48-gram-residual-certificate.json
+Transfer 48 2258241866053326699621281221836998977/4000000000000000000000000000000000000
+PASS young-independent-verify nov19-largeK-K256-gram-residual-certificate.json
+Transfer 256 567928504064060252450477841036003065754918004115711/1020000000000000000000000000000000000000000000000000
+PASS young-independent-verify nov19-largeK-K4096-gram-residual-certificate.json
+Transfer 4096 325085633882437627983560178870106353635648222683777/585000000000000000000000000000000000000000000000000
+PASS completeness-check 4096
+PASS face-independent-verify
+PASS anticenter-independent-verify
+All additional transfer tests passed.

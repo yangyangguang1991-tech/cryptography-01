@@ -1,0 +1,43 @@
+{
+  "id": "H04",
+  "title": "Adaptive lists for one hidden anomaly position",
+  "topic": "Hidden ports and finite verification games",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "ranked-lists"
+  ],
+  "check_suites": [
+    "lists"
+  ],
+  "commands": [
+    {
+      "suite": "lists",
+      "argv": [
+        "verify-lists.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/lists/verify-lists.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. Verification of Statistical Properties: Redefining the Possible. arXiv:2611.26951v1 (2026)",
+      "url": "https://arxiv.org/abs/2611.26951v1"
+    },
+    {
+      "title": "arXiv 2611.26951v1, page 22",
+      "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+    }
+  ],
+  "scope": "For a message reporting the sole exceptional index, the optimal simulation distance is one minus the value at $d=1$. This equality concerns that first message. Additional messages can carry further distinguishing information.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-H04",
+  "collection_id": "CRY-01",
+  "statement": "For $1\\le d\\le m$ and $0<q<1$, one port among $m$ always answers one. All other ports answer independent Bernoulli $q$ bits. With at most $T$ adaptive queries and a list of size $d$, the maximum prior hit probability is $\\sum_{j=1}^m\\pi_{(j)}\\Pr(Z\\ge j-d)$, with descending prior masses and $Z$ binomial with parameters $T,1-q$.",
+  "relation_to_prior_work": "The underlying detection problem is a finite special case motivated by sample verification. The objective is to include one hidden position in a list of prescribed size."
+}

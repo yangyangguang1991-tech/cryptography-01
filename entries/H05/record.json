@@ -1,0 +1,59 @@
+{
+  "id": "H05",
+  "title": "Exact simulation of full views from finite statistical experiments",
+  "topic": "Hidden ports and finite verification games",
+  "category": "Reduction",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "sequential-experiments"
+  ],
+  "check_suites": [
+    "experiments"
+  ],
+  "commands": [
+    {
+      "suite": "experiments",
+      "argv": [
+        "verify-experiments.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/experiments/verify-experiments.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. Verification of Statistical Properties: Redefining the Possible. arXiv:2611.26951v1 (2026)",
+      "url": "https://arxiv.org/abs/2611.26951v1"
+    },
+    {
+      "title": "David Blackwell. Equivalent Comparisons of Experiments. Annals of Mathematical Statistics 24 (1953), 265–272",
+      "url": "https://doi.org/10.1214/aoms/1177729032"
+    },
+    {
+      "title": "Serban Nacu, Yuval Peres. Fast simulation of new coins from old. Annals of Applied Probability 15 (2005), 93–115",
+      "url": "https://arxiv.org/abs/math/0309222"
+    },
+    {
+      "title": "M. S. Keane, George L. O'Brien. A Bernoulli factory. ACM Transactions on Modeling and Computer Simulation 4 (1994), 213–219",
+      "url": "https://doi.org/10.1145/175007.175019"
+    },
+    {
+      "title": "arXiv 2611.26951v1, page 22",
+      "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+    }
+  ],
+  "scope": "The four resource classes are ordered. The constructive proof assumes free independent randomness and arbitrary output kernels. Identical supports alone do not guarantee a deterministic cap.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-H05",
+  "collection_id": "CRY-01",
+  "statement": "Consider exact sequential simulation of target laws $P_i$ from independent draws of one of finitely many finite-alphabet laws $Q_i$. Equal input laws must have equal targets. Merge them first. For targets on a standard Borel space, only ordered pairs with input support inclusion enter the absolute continuity, relative entropy and likelihood moment tests for almost sure, integrable and exponentially integrable stopping times. The last test asks for some positive exponential moment, with no prescribed rate. A deterministic cap also requires uniform domination and a nonzero common submeasure for each observable letter.",
+  "relation_to_prior_work": "Blackwell supplies the comparison of experiments. Keane and O'Brien and subsequently Nacu and Peres study the Bernoulli factory. We allow a finite family of finite-alphabet experiments and distinguish almost sure stopping from integrable stopping times.",
+  "additional_check": "S034",
+  "additional_checks": [
+    "S034"
+  ]
+}

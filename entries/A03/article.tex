@@ -1,0 +1,88 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Four-party thresholds under weak privacy and binary classification},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{A03-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-A03}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.055}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-1.7ex plus -1ex minus -.2ex}{0.8ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Four-party thresholds\\ under weak privacy and binary classification}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+In zero-error sharing of a bit with equality of unauthorized supports, the minimum possible largest share alphabet for threshold three out of four is four. Every threshold $3\le t<n$ requires at least one alphabet of size four or larger. Binary alphabets suffice exactly at $t=1,n$.
+\end{abstract}
+
+\section{Proof}
+For four ternary shares let $A,B$ be the nonempty supports. Opposite words must have distance at least two. Every two-coordinate view occurring on either side must also occur on the other. Relabel to put $0000$ in $A$. Keep the last two zeros, select the opposite witness and rename its two changed symbols to get $1100$ in $B$. There are 162 membership variables, 729 conflicting pairs at distance at most one, 972 implications to compatible words at distance two, and two unit clauses. The verifier constructs these 1,703 clauses from scratch. It follows both truth values at 164 branches and closes all 165 leaves by unit propagation. This exhausts the 329-node tree.
+
+To establish attainability, evaluate $a+bx+sx^2$ at all four points of the field of order four, with $a,b$ independent uniform and $s$ the secret. Two points give an invertible linear map in $a,b$. Three recover the polynomial. For general $t$, condition on a common positive view of $t-3$ parties and retain four more. This gives the instance just excluded. For binary alphabets restrict to $t+1$ players. Flipping any specified pair must exchange supports. Two flips sharing one index compose to a single pair flip, a contradiction. Replication and additive sharing attain the endpoints.
+
+\section{Scope and limitations}
+Equality of supports is weaker than equality of probabilities.
+
+\ifnum\value{page}=1\relax\newpage\fi
+\section{Computational evidence}
+The verifier exhausts the ternary case. The construction and the transfer to other thresholds are analytic. A separate search works directly with ordered supports and reads neither the proof tree nor its clauses. It also checks the four-party specialization of the construction in Theorem~1 of Bogdanov and Chen~\cite{prior1}.
+
+\section{What the earlier results establish}
+For an unauthorized view $v$ let $p_s(v)$ be its probability under secret $s$. Weak privacy means $p_0(v)>0$ if and only if $p_1(v)>0$. The ratio $|p_0(v)-p_1(v)|/(p_0(v)+p_1(v))$ is then strictly below one on possible views. Conversely, a uniform upper bound below one implies equality of the two supports. Finiteness is what turns strict pointwise inequalities into a uniform one. The argument uses no symmetry under permutations of the players.
+
+For the ordinary $(n-1)$-out-of-$n$ problem at $n\ge4$, the lower bound proved here and the earlier upper bound in Theorem~1 give equality at four. This is a consequence of the two arguments. A lower bound for three out of six does not transfer to three out of four by deleting players. Deletion maps a scheme on six players to one on four. Its contrapositive propagates impossibility from four players to six. The accompanying manuscript gives the direct exclusion and the two computational checks.
+
+\section{Relation to prior work}
+We use weak privacy in the sense of Beimel and Franklin. Beimel et al. discuss large thresholds. In the ePrint version of Bogdanov and Chen, Theorem 1 supplies the ordinary four-symbol upper bound, whereas Proposition 7 assumes anonymity and at least five parties. Section 6 reports plain six-party searches. Our ordered four-party exclusion is certified separately. The polynomial construction uses Shamir interpolation. We claim no priority for these bounds~\cite{prior1,prior2,prior3,prior4}.
+
+\paragraph{Supporting manuscript.} See~\cite{cry1} for details and the scope of the argument.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{An exhaustive support obstruction for threshold sharing}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/A03/papers/ternary-obstruction/main.pdf}{CRY-01-A03}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Andrej Bogdanov, Yanbo Chen. \emph{New Imperfect High Threshold and Slice Secret Sharing Schemes}. \href{https://doi.org/10.1007/978-3-032-43588-0_2}{TCC 2026, LNCS 17191, 38--59}. \href{https://eprint.iacr.org/2026/2008}{IACR ePrint 2026/2008}, \href{https://opencryptology.org/2026/2008.pdf\#page=2}{Theorem 1}, \href{https://opencryptology.org/2026/2008.pdf\#page=3}{Proposition 7}, \href{https://opencryptology.org/2026/2008.pdf\#page=12}{Sections 5 and 6}, \href{https://github.com/yanbo-chen/search-for-weak-threshold-secret-sharing/blob/299538d188e24478663106adfec58b2b32b23bb8/awptss.py}{Anonymous search program}.
+\bibitem{prior2} Amos Beimel, Matthew Franklin. \emph{Weakly-Private Secret Sharing Schemes}. \href{https://doi.org/10.1007/978-3-540-70936-7_14}{TCC 2007, 253--272}. \href{https://www.cs.bgu.ac.il/~beimel/Papers/BFTCC.pdf\#page=6}{Definition 3}.
+\bibitem{prior3} Amos Beimel, Yuval Ishai, Eyal Kushilevitz, Hanjun Li. \emph{Cryptography with Weak Privacy}. \href{https://eprint.iacr.org/2025/1978}{IACR ePrint 2025/1978, p. 7}.
+\bibitem{prior4} Adi Shamir. \emph{How to Share a Secret}. \href{https://doi.org/10.1145/359168.359176}{Communications of the ACM 22 (1979), 612--613}.
+\end{thebibliography}
+\end{document}

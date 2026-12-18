@@ -1,0 +1,87 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Smooth duality, required degree and support},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{K17-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-K17}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.055}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Smooth duality, required degree and support}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+For the four-letter source, let the normalized continuous positive weight be bounded uniformly away from zero and let the increasing homeomorphism and its inverse have uniformly bounded Lipschitz constants. A positive dual score requires $\log_2 n\ge(x-1)^2/2-O((\log x)^2)$ as $x$ grows.
+\end{abstract}
+
+\section{Mathematical setting}
+In the basic source each side has $q$ light and $q$ heavy letters. A light pair has weight one and a shared Eve label from a Latin square. A matched heavy pair of index $j$ has weight $q$ and the same label $j$. Other heavy pairs are absent. Each ordered light-heavy or heavy-light pair has weight $x$ and its own Eve label. Divide by $2q^2(1+x)$. For four letters the light indices are $0,1$, the heavy letters $2,3$, the Latin square is XOR and $x=8a$. Intrinsic information minimizes $I(X;Y\mid W)$ over channels from Eve's record $Z$ to $W$.
+
+\section{Argument}
+For local bit probabilities $f,g$ on the respective length-$n$ words, take a continuous $w:[0,1]\to(0,1]$ with $\max w=1$ and define the score as
+\[
+ \mathbb E_Z\min_{0\le t\le1}w(t)\mathbb E[(f-t)(g-T(t))\mid Z].
+\]
+Here $T$ is the increasing homeomorphism in the hypothesis. Compactness gives a minimum because the objective is continuous. Without continuity of $w$, take $f=0$, $g=1$, $T(t)=t$ and $w=1$ except $w(1/2)=1/2$. Then $-w(t)t(1-t)$ has infimum $-1/4$, attained nowhere. The delay of order $\log x$ in the variable-step recurrence multiplies a harmonic sum of order $\log x$. The $O(\log x)$ error applies only to an upper bound on the degree needed to pass the necessary polynomial test~\cite{cry2}.
+
+\ifnum\value{page}=1\relax\newpage\fi
+\section{Scope and limitations}
+This only constrains the specified regular dual class. Passing the necessary hidden-symbol test does not imply positive intrinsic information. Some passing examples admit exact erasure.
+
+The four-letter source has ten raw Eve labels. The abstract eight-label experiment of~\cite{cry3} is excluded by a finite-difference inequality. For $0<\rho\le1$ let $\beta=\sqrt\rho/8$ and $\eta=\rho/1024$. Substituting both variance polynomials $\eta^2u$ at $u=1$ gives the bound $\sqrt{\eta^2v\cdot\eta^2\rho^2/v}=\rho\eta^2$ for any $v>0$. The actual mean absolute residual is $\beta\eta$, larger by $128/\rho^{3/2}$. The second-moment conditions alone lose this constraint.
+
+\section{Relation to prior work}
+Renner and Wolf introduced the four-letter candidate. The question originates in the search for obstructions to the erasure problem of Khesin, Tung and Vedula. We impose explicit smoothness and support hypotheses on the witnesses~\cite{prior1,prior2}.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2,cry3,cry4}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{A uniform obstruction to smooth dual witnesses for the four-letter source at all blocklengths}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K17/papers/smooth-witnesses/main.pdf}{CRY-01-K17}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{Sharp leading exponent for a necessary polynomial test and the size of the supports it forces}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K17/papers/growth/main.pdf}{CRY-01-K17}, \emph{Cryptography, Volume I}.
+\bibitem{cry3} Yang-Guang Yang. \emph{Where must a dual witness degenerate? Threshold intervals and exponential blocklength bounds for the four-letter source}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K17/papers/degeneration/main.pdf}{CRY-01-K17}, \emph{Cryptography, Volume I}.
+\bibitem{cry4} Yang-Guang Yang. \emph{A limit of the noisy-revelation recurrence for the four-letter source}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K17/papers/recurrence/main.pdf}{CRY-01-K17}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Andrey Boris Khesin, Andrew Tung, Karthik Vedula. \emph{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. \href{https://arxiv.org/abs/2308.09031v2}{arXiv:2308.09031v2 (2023)}. \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{p. 16}.
+\bibitem{prior2} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\end{thebibliography}
+\end{document}

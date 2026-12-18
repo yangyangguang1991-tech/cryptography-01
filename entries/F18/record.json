@@ -1,0 +1,67 @@
+{
+  "id": "F18",
+  "title": "Exponential advantage of joint answers and the critical window",
+  "topic": "Distribution testing, zero knowledge and communication",
+  "category": "Construction",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "parallel-outcomes"
+  ],
+  "check_suites": [
+    "payoffs"
+  ],
+  "commands": [
+    {
+      "suite": "payoffs",
+      "argv": [
+        "verify-repetition.py",
+        "--write",
+        "replay.json"
+      ],
+      "extended": false,
+      "output": "repro/receipts/payoffs/verify-repetition.py.txt"
+    },
+    {
+      "suite": "payoffs",
+      "argv": [
+        "verify-codes.py",
+        "--write",
+        "computed.json"
+      ],
+      "extended": false,
+      "output": "repro/receipts/payoffs/verify-codes.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. Verification of Statistical Properties: Redefining the Possible. arXiv:2611.26951v1 (2026)",
+      "url": "https://arxiv.org/abs/2611.26951v1"
+    },
+    {
+      "title": "Abel Molina, John Watrous. Hedging bets with correlated quantum strategies. arXiv:1104.1140v2 (2011)",
+      "url": "https://arxiv.org/abs/1104.1140v2"
+    },
+    {
+      "title": "Zvi Artstein. Distributions of random sets and random selections. Israel Journal of Mathematics 46 (1983), 313–324",
+      "url": "https://doi.org/10.1007/BF02762891"
+    },
+    {
+      "title": "arXiv 2611.26951v1, page 22",
+      "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+    }
+  ],
+  "scope": "Failure refers to missing a joint acceptance set. It does not mean the union of single-test rejections. Coordinatewise increasing rewards have a different product law. For $m=6r$ and $\\alpha=1/3$, require equality within $r$ disjoint pairs. The correct size holds, yet the coordinated value is $(7/9)^r$ since a pair fails precisely on opposite forced signs.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-F18",
+  "collection_id": "CRY-01",
+  "statement": "For a nonmonotone acceptance set in independent classical tests, separate success and coordinated failure can both be exponentially small. With fixed free-coordinate probability $0<\\alpha<1$ and equiprobable forced signs, the transition for the maximum coordinated success over all acceptance sets of size $2^{m-r}$ occurs near $r=\\alpha m$.",
+  "relation_to_prior_work": "The comparison uses the independent-test setting of Molina and Watrous and the random-set perspective of Artstein. Canonne et al. motivate the verification question. Here one classical prover coordinates responses to a nonmonotone reward.",
+  "additional_check": "S028",
+  "additional_checks": [
+    "S028"
+  ]
+}

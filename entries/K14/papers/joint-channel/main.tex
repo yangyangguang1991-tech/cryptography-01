@@ -1,0 +1,263 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Joint Eve channels strictly outperform product channels for two stochastic bits on the four-letter source},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{joint-channel-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 082}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.052}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\title{Joint Eve channels strictly outperform product channels for two stochastic bits on the four-letter source}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We construct binary rules for which joint processing of the eavesdropper's labels achieves conditional independence while product processing fails. A two-letter construction yields a separation over the specified range of noise parameters.
+\end{abstract}
+
+\section*{Relation to prior work}
+Renner and Wolf proposed the four-letter distribution. Khesin, Tung and Vedula developed the binarization questions for this source in Section 7. The hypotheses on the local rules and on the processing of the side information are specified here for each result~\cite{prior1,prior2}.
+
+\section*{Setting and notation}
+Consider the four-letter model of \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{Khesin, Tung and Vedula, Section 7}. With $x=8a$ the unnormalised masses and Eve labels are
+\[
+ \begin{array}{c|cccc}
+ X\backslash Y&0&1&2&3\\\hline
+ 0&1(0)&1(1)&x[02]&x[03]\\
+ 1&1(1)&1(0)&x[12]&x[13]\\
+ 2&x[20]&x[21]&2(0)&0\\
+ 3&x[30]&x[31]&0&2(1)
+ \end{array}
+\]
+On $n$ independent samples Alice and Bob return bits with arbitrary probabilities $f(X^n),g(Y^n)$ of one, independently given their inputs. An Eve channel gives erasure if those bits are conditionally independent given its output. A product Eve channel sends $(W_i)_{i=1}^n$ with transition probabilities $\prod_i P_i(w_i\mid z_i)$, with possibly different finite alphabets and rules. In particular the whole tuple is the record in this restricted model.
+
+\begin{thm}\label{h74separation}
+For every $n\ge26$ there is a fixed pair of stochastic bit rules with the following properties simultaneously.
+\begin{enumerate}
+\item For every $x\ge1$ some joint Eve channel gives erasure. In fact products over disjoint two-letter blocks suffice.
+\item For every $x>1$ no product over individual positions gives erasure.
+\end{enumerate}
+The proof gives a formula with algebraic Alice probabilities and rational Bob probabilities, independent of $x$. Pairs with both lists rational also exist.
+\end{thm}
+
+The conclusion distinguishes channel classes for exactly two honest bits. It rules out a proof of Conjecture 7.1 based solely on revealing the outputs of independent one-position Eve maps. It does not rule out that conjecture, which permits joint processing. Arbitrary joint coarsening of product observations is also outside the restricted class.
+
+\section*{A two-letter ingredient}
+Write $C=(1,1,-1,-1)$, $L=(1,-1,0,0)$ and $H=(0,0,1,-1)$. For a two-letter Bob word define
+\[
+              g_0=\tfrac12+\tfrac1{12}(H_1H_2+L_1 C_2+C_1 L_2).
+\]
+Each factor acts on its indicated coordinate, and $1/4\le g_0\le3/4$.
+
+\begin{lem}\label{h74ingredient}
+A joint Eve channel makes the bit of probability $g_0$ conditionally independent of Alice's entire two-letter word at all $x\ge1$. At $x>1$ no product Eve channel does so.
+\end{lem}
+\begin{proof}
+Here are the details of the mask construction from the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K14/papers/parity-test/main.pdf}{companion parity test}. Eve marks each shared label active and each private label active independently with probability $1/x$. She sends the active set and the class orientation at each inactive position. There the two letters are independent uniform on the indicated complementary classes. At each active position the source now has parameter one. Its joint table normalised to mass one is $u u^\top+HH^\top/16$, $u=(1,1,1,1)^\top/4$. At an active position Eve can read a sign $h$, positive on shared label zero, negative on shared label one, and equal to the heavy letter's sign on a private cell. Conditional on that sign the joint table is $m_hm_h^\top+hLL^\top/16$ with $m_h=u+hH/4$. Both formulas follow by counting entries. If both positions are active reveal both signs, so on either position the conditional mean of $C(Y)$ given the corresponding Alice letter is zero and that of $H(Y)$ is $h/2$. If only one is active reveal no sign. Then the active conditional means of $C(Y)$ and $L(Y)$ vanish and the inactive means of $H(Y)$ and $L(Y)$ vanish. With neither active there is conditional independence already. In each case the conditional mean of $g_0$ given the record and Alice's word depends only on the record.
+
+For the converse let $M_i^w$ be the local unnormalised joint table at output $w$ of the proposed product map. At position $i$ the span of all rows over all outputs contains the row space $\mathcal H=\{v:v_0=v_1\}$ of the raw table, since summing over outputs recovers that table. Its first two columns coincide and the minor on indices $0,2,3$ is $4(1-x^2)\ne0$. Thus each span is $\mathcal H$ or all of $\mathbb R^4$. At positions with span $\mathcal H$, average the two light inputs in $g_0$, obtaining $g'$. Every contraction against the local rows is unchanged.
+
+Full-word erasure implies that applying any two normalised nonzero rows of the same $M_i^w$ to $g'$ gives the same function of the remaining Bob letter. Indeed the difference vanishes against all normalised nonzero rows at the other position by the product structure. It lies in their span by the averaging. If the span at $i$ is $\mathcal H$, the transition probabilities from the two shared labels must coincide at every output, and the two light supplements in each heavy row must coincide. At an output with positive shared probability the normalised heavy rows applied to $g'$ give
+\[
+                 A+\lambda(U-A),\quad A+\mu(V-A),\qquad \lambda,\mu>0,
+\]
+where $A$ is the common light slice and $U,V$ are the heavy slices of $g'$ at $i$. In $U-A$ and $V-A$ the coefficient of $H$ on the other coordinate is nonzero with opposite signs. Equality is impossible.
+
+Both spans are therefore full. The four slices of $g_0$ at either position are affinely independent, since the coefficient functions for $C,L,H$ are proportional to $L,C,H$ on the other position. Equality after contraction forces the normalised rows themselves to coincide. At an output receiving both shared labels the heavy rows have positive entries in distinct heavy columns and zeros in the opposite heavy column. At an output receiving just one shared label the light rows have positive entries in distinct light columns and zeros in the opposite light column. Both alternatives are impossible and some output must receive shared mass.
+\end{proof}
+
+\section*{From a word to one bit}
+Use $m$ two-letter blocks, with $m\ge13$, and take Bob's probability to be
+\[
+                          g=\prod_{i=1}^m g_0(Y_{2i-1},Y_{2i}).
+\]
+The product of the joint channels in Lemma~\ref{h74ingredient} erases $g$ against Alice's full input. Indeed the conditional expectation of this product factors over blocks given the records and Alice's word. This proves the positive statement for any choice of Alice's rule.
+
+For the negative statement put $b_*=\mathbf1/16$ on the 16 Alice words of a block, and $Q=H\otimes H$. Let $P$ be orthogonal projection onto $\mathbf1^\perp$ in $\mathbb R^{16}$. We take Alice's probability of the form $\tfrac12+\eta F$ for small positive $\eta$, where
+\[
+       F\in\mathcal V=(\mathbf1^\perp)^{\otimes m},\qquad
+       \langle F,Q^{\otimes m}\rangle\ne0 .
+\]
+The qualification on $F$ will be strengthened below.
+
+Fix a putative product channel. For block $i$ let $w=(u,v)$ range over its positive-probability output pairs. Define matrices $A_i,B_i$ by columns
+\[
+ a_w=\frac{\mathbb E[\mathbf e_{X_{\rm block}}g_0(Y_{\rm block})\mid w]}
+               {\mathbb E[g_0(Y_{\rm block})\mid w]},\qquad
+ b_w=\mathbb E[\mathbf e_{X_{\rm block}}\mid w].
+\]
+Here $\mathbf e$ denotes a coordinate unit vector. Positivity of $g_0$ ensures nonzero denominators. Thus $a_w$ is the Alice distribution tilted by Bob's local probability of one, and $b_w$ is her ordinary distribution. Conditional on the full output tuple, Bob's probability of one is positive. Erasure of the two bits is equivalent to equality of Alice's conditional mean with and without this tilt at every tuple. By $\mathcal V$-centring the condition becomes
+\[
+   F^\top T=0,\qquad
+   T=\bigotimes_{i=1}^m P A_i-\bigotimes_{i=1}^m P B_i . \tag{1}
+\]
+The tensor products in (1) use all column choices independently.
+
+The unconditioned Alice law is $b_*$. Averaging $a_w$ with probabilities proportional to $\Pr(w)\mathbb E[g_0\mid w]$ gives the fixed vector
+\[
+             a_*=b_*+\frac{Q}{96(1+x)^2}. \tag{2}
+\]
+Indeed $Y$ is uniform, $\mathbb E[L(Y)\mid X]=0$ and $\mathbb E[H(Y)\mid X]=H(X)/(1+x)$, with $\mathbb E g_0=1/2$. If some $B_i$ has rank one then its columns all equal $b_*$, so $P B_i=0$. Equation (1), averaged over the tilted probabilities independently in each block, contradicts the prescribed nonzero pairing with $Q^{\otimes m}$.
+
+\begin{lem}\label{h74growth}
+If all $B_i$ have rank at least two, then $\operatorname{rank} T\ge2^{m-1}$.
+\end{lem}
+\begin{proof}
+In each block $b_{u,v}$ is the product of two single-coordinate distributions. At least one of these varies. Suppose the first varies, exchanging positions if necessary. The first marginal of $a_{u,v}$ averaged over $v$ with weights proportional to $\Pr(v\mid u)\mathbb E[g_0\mid u,v]$ equals the first marginal of $b_{u,v}$, independent of $v$. This follows because averaging $g_0$ over its second uniform input gives the constant $1/2$ for every first input.
+
+The span of $P A_i$ contains $Q$ by (2). It also contains a vector with nonzero first marginal by the preceding averaging, whereas $Q$ has zero first marginal. Hence $\operatorname{rank} P A_i\ge2$. Moreover $P B_i$ cannot be a scalar multiple of $P A_i$. Comparing the same first marginals forces the scalar to equal one, which would give $A_i=B_i$ as all columns are probabilities. That equality is the impossible full-word erasure of Lemma~\ref{h74ingredient}.
+
+For maps $A,B$ with $\operatorname{rank} A\ge2$ and $B$ not proportional to $A$, some vector $v$ has $Av,Bv$ independent. Otherwise choose $v_1,v_2$ with independent $Av_1,Av_2$. Comparing $v_1,v_2,v_1+v_2$ forces a common proportionality factor. Comparing any vector outside the kernel with one of these two gives the same factor, and comparing a kernel vector added to each of the two shows that it lies in $\ker B$. This is a contradiction. Apply this fact to $P A_1,P B_1$. Fix the first tensor input of (1) to the resulting $v$ and apply to its first output factor a functional killing $P B_1v$ but not $P A_1v$. The remaining map is a nonzero multiple of $\bigotimes_{i>1}P A_i$. Its rank proves the claim.
+\end{proof}
+
+\section*{A single witness for all real noise values above one}
+Each local Eve map may be restricted to at most ten outputs without losing a successful product strategy. Its output columns are nonnegative vectors of ten transition probabilities summing to the all-ones vector. Linear dependence among more than ten columns permits nonnegative rescaling to eliminate one while preserving the sum. Such rescaling preserves the determinant conditions at every tuple by homogeneity. Repeat at each position. Thus there are at most $200m$ real transition parameters, ignoring all linear constraints. Include one additional parameter for $x$.
+
+Fix the rational basis of $\mathbf1^\perp$ consisting of $\mathbf e_j-\mathbf e_0$ for $1\le j\le15$, and use its tensor products $v_0,\ldots,v_{D-1}$ in lexicographic order, $D=15^m$. Write $F=\sum_j y_j v_j$. Set
+\[
+ K=2^{m-1},\qquad N=D-K+200m+1<D,\qquad h=8mK+1 .
+\]
+For channels covered by Lemma~\ref{h74growth}, equations (1) impose at least $K$ independent linear constraints on $y$, since the columns of $T$ belong to $\mathcal V$. On each fixed choice of nonzero output columns these equations can be cleared of denominators with coefficients of degree at most $8m$ over the rationals. Indeed a local unnormalised table is polynomial of degree at most two in $x$ and its transitions. A block table has degree at most four. Each of $a_w,b_w$ has a numerator and scalar denominator of degree at most four, so clearing both in each block costs degree at most eight. Denominators on the chosen outputs are positive.
+
+Choose an invertible $K$ by $K$ minor of this system. By Cramer's rule all $D$ coordinates of $y$ are rational functions in at most $N$ variables, the transition parameters, $x$, and the $D-K$ free coordinates. They have a common denominator and numerator and denominator degrees at most $h$, counting the free coordinates as variables. There are finitely many choices of supports and minors.
+
+For clarity an explicit, though very large, algebraic witness follows. Put
+\[
+ d=1+D!(N+h)^N,\qquad B=d+1,\qquad
+ \tau=2^{1/B^D},\qquad
+ y_j=\tau^{B^j}\quad(0\le j<D),\qquad \eta=\frac1{8D}.
+\]
+For any fixed rational map just described, the $\binom{D+d}D$ monomials of degree at most $d$ in its coordinates, cleared by the common denominator to power $d$, are polynomials in $N$ variables of degree at most $hd$. Their space has dimension at most $\binom{N+hd}N$. The first count is larger because
+\[
+ \binom{D+d}D\ge d^D/D!>(N+h)^N d^N\ge \binom{N+hd}N .
+\]
+Consequently a nonzero rational polynomial of degree at most $d$ vanishes on that map's image. The proposed $y$ avoids every such polynomial. Substitution of $y_j=t^{B^j}$ sends different monomials to different powers of $t$ by uniqueness of base-$B$ expansion, all exponents below $B^D$. But $\tau$ has degree $B^D$ by Eisenstein's criterion at two. This also avoids the nonzero linear equation $\langle F,Q^{\otimes m}\rangle=0$. Thus no product Eve channel succeeds at any $x>1$. Each $y_j$ lies between one and two, so $|\eta F|\le1/4$ pointwise. The rules are valid. Since there are finitely many excluded polynomial zero sets, a rational vector sufficiently close to $y$ has the same properties.
+
+Taking $m=13$ proves the result at length 26. Additional samples may be ignored. In a product channel their records are independent of the first 26 samples and records, so they cannot improve erasure. Joint Eve can ignore them as well.
+\paragraph{Exact small checks.}
+Extract lines beginning with \texttt{\% SP } after the end of this document, strip the five-character prefix and run with Node.js. The script constructs the raw tables independently at $x=2,3,5,9$, tests the marginal identities, and checks rank lower bounds modulo the prime $1000003$ when denominators are invertible. It tests 64 block channels, 32 two-block and 8 three-block products. These checks do not enumerate length 26, or establish the general argument by computation.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Andrey Boris Khesin, Andrew Tung, Karthik Vedula. \emph{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. \href{https://arxiv.org/abs/2308.09031v2}{arXiv:2308.09031v2 (2023)}. \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{p. 16}.
+\bibitem{prior2} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\end{thebibliography}
+\end{document}
+% SP "use strict"
+% SP const ok=(x,s)=>{if(!x)throw Error(s)}
+% SP const P=1000003
+% SP const F=x=>(x%P+P)%P
+% SP function inv(x){ok(F(x)!==0,"denominator");let r=1
+% SP  for(let n=P-2;n;n>>=1){if(n&1)r=F(r*x);x=F(x*x)}
+% SP  return r}
+% SP const div=(a,b)=>F(a*inv(F(b)))
+% SP const sum=v=>v.reduce((x,y)=>x+y,0),seq=(n,f)=>Array.from({length:n},(_,i)=>f(i))
+% SP function rank(rows){
+% SP  let piv=new Map()
+% SP  for(let r of rows){
+% SP   r=r.map(F)
+% SP   for(let i=0;i<r.length;i++)if(r[i]){
+% SP    if(!piv.has(i)){let d=inv(r[i]);piv.set(i,r.map(x=>F(x*d)));break}
+% SP    let t=r[i],u=piv.get(i)
+% SP    for(let j=i;j<r.length;j++)r[j]=F(r[j]-t*u[j])
+% SP   }
+% SP  }
+% SP  return piv.size
+% SP }
+% SP const C=[1,1,-1,-1],L=[1,-1,0,0],H=[0,0,1,-1]
+% SP const g=seq(16,j=>6+H[j>>2]*H[j&3]+C[j>>2]*L[j&3]+L[j>>2]*C[j&3])
+% SP let seed=743
+% SP const rnd=()=>((seed=(1664525*seed+1013904223)>>>0)>>>18)%8
+% SP function channel(x,typ){
+% SP  let q=seq(10,i=>typ===0?4:typ===1?7*(i%2):typ===2?7*(i===0):rnd())
+% SP  let m=[seq(4,()=>[0,0,0,0]),seq(4,()=>[0,0,0,0])],k=2
+% SP  for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+% SP   if(i>=2&&j>=2&&i!==j)continue
+% SP   let z=C[i]!==C[j]?k++:i<2?i^j:i-2,t=z>=2?x:i>=2?2:1
+% SP   m[0][i][j]=t*q[z];m[1][i][j]=t*(7-q[z])
+% SP  }
+% SP  return m
+% SP }
+% SP const center=w=>w.map(z=>F(div(z,sum(w))-inv(16)))
+% SP function reduceMarg(w,s){return seq(4,i=>sum(seq(4,j=>w[s?i+4*j:4*i+j])))}
+% SP let stats={blocks:0,constant:0,variable:0,pairs:0,triples:0}
+% SP function block(x,type1,type2){
+% SP  let U=channel(x,type1),V=channel(x,type2),A=[],B=[],aw=[],bw=[]
+% SP  for(let u of U)for(let v of V){
+% SP   let raw=seq(16,i=>seq(16,j=>u[i>>2][j>>2]*v[i&3][j&3]))
+% SP   let a=raw.map(r=>sum(r.map((v,j)=>v*g[j]))),b=raw.map(sum)
+% SP   ok(sum(a)>0&&sum(b)>0,"support")
+% SP   A.push(center(a));B.push(center(b));aw.push(a);bw.push(b)
+% SP  }
+% SP  for(let i=0;i<16;i++){
+% SP   let m=sum(aw.map(a=>a[i])),z=sum(aw.map(sum)),q=H[i>>2]*H[i&3]
+% SP   ok(F(div(m,z)-inv(16)-div(q,96*(1+x)**2))===0,"raw tilt")
+% SP  }
+% SP  for(let s=0;s<2;s++)for(let i=0;i<2;i++){
+% SP    let j=s?i:2*i,k=s?i+2:2*i+1
+% SP    let a=aw[j].map((v,r)=>v+aw[k][r]),b=bw[j]
+% SP    let h=reduceMarg(a,s),q=reduceMarg(b,s)
+% SP    for(let r=0;r<4;r++)ok(h[r]*sum(q)===q[r]*sum(h),"marginal")
+% SP  }
+% SP  stats.blocks++
+% SP  if(rank(B)===0){stats.constant++;return null}
+% SP  ok(rank(A)>=2&&rank([A.flat(),B.flat()])===2,"separation")
+% SP  stats.variable++
+% SP  return [A,B]
+% SP }
+% SP function tensor(v,w){return v.flatMap(x=>w.map(y=>F(x*y)))}
+% SP function kron(A,B){return A.flatMap(a=>B.map(b=>tensor(a,b)))}
+% SP for(let x of [2,3,5,9]){
+% SP  let ts=[]
+% SP  for(let i=0;i<4;i++)for(let j=0;j<4;j++){let b=block(x,i,j);if(b)ts.push(b)}
+% SP  for(let i=0;i<8;i++){
+% SP   let u=ts[rnd()],v=ts[rnd()],a=kron(u[0],v[0]),b=kron(u[1],v[1])
+% SP   ok(rank(a.map((r,t)=>r.map((v,k)=>F(v-b[t][k]))))>=2,"pair");stats.pairs++
+% SP   if(i<2){
+% SP    let w=ts[rnd()];a=kron(a,w[0]);b=kron(b,w[1])
+% SP    ok(rank(a.map((r,t)=>r.map((v,k)=>F(v-b[t][k]))))>=4,"triple");stats.triples++
+% SP   }
+% SP  }
+% SP }
+% SP ok(2**12>200*13+1,"dimension")
+% SP console.log(JSON.stringify(stats))

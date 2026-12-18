@@ -1,0 +1,1 @@
+{ supports: [ 10, 45, 120 ], probes: 1540, rays: 763 }

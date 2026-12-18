@@ -1,0 +1,131 @@
+{
+  "id": "K22",
+  "title": "Agreement and leakage under complex phase tests",
+  "field": "Binarization, intrinsic information and processing channels",
+  "classification": "Scoped result",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "For accepted transcripts define $d$ as the allowed mean absolute conditional bias of Alice's sign given transcript and Eve. Maximize $R=2\\Pr(\\text{agreement})-1$ over finite sources satisfying the phase test and finite protocols with positive-probability public acceptance. The source may vary in this envelope. For $0<d\\le1$ the envelope is $\\min_{0<s<1}(s^2+d(1+s^2)^2/(4s))$.",
+  "status": "The optimization permits public discussion and postselection. A particular fixed four-letter source need not attain the envelope. An extra secret fair sign shared in advance would give $R=1$ at $d=0$ even on a constant source.",
+  "focus": "Differentiating the scalar objective gives d=8s^3/((1+s^2)(1-3s^2)). The minimizing root lies below the reciprocal square root of three and leads to the coefficient 3/4 at small leakage.",
+  "start_page": 2,
+  "start_heading": "Complex phases as a test for conditional independence and a bound on classical secret-bit protocols",
+  "primary": "papers/complex-phases/main.pdf",
+  "reading_copy": "K22.pdf",
+  "pages": 25,
+  "papers": [
+    {
+      "path": "papers/complex-phases/main.pdf",
+      "title": "Complex phases as a test for conditional independence and a bound on classical secret-bit protocols",
+      "start": 2,
+      "end": 8,
+      "document": "complex-phases"
+    },
+    {
+      "path": "papers/small-leakage/main.pdf",
+      "title": "The sharp small-leakage constant for the complex phase test",
+      "start": 9,
+      "end": 14,
+      "document": "small-leakage"
+    },
+    {
+      "path": "papers/phase-frontier/main.pdf",
+      "title": "An exact agreement–leakage tradeoff under the complex phase test",
+      "start": 15,
+      "end": 20,
+      "document": "phase-frontier"
+    },
+    {
+      "path": "papers/phase-test/main.pdf",
+      "title": "The exact one-copy complex phase test for the four-letter source and extensions to nonproduct scores",
+      "start": 21,
+      "end": 25,
+      "document": "phase-test"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/complex-phases/main.tex",
+    "papers/small-leakage/main.tex",
+    "papers/phase-frontier/main.tex",
+    "papers/phase-test/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/2308.09031v2#page=16",
+    "https://arxiv.org/pdf/2607.25838v2#page=14",
+    "https://arxiv.org/abs/2308.09031v2",
+    "https://arxiv.org/abs/2607.25838v2",
+    "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+    "https://arxiv.org/abs/2612.06566v1"
+  ],
+  "associated_identifiers": [
+    "K21",
+    "K23"
+  ],
+  "source_sha256": "80fcfd79ec979a6161ec129d6e522e2be46f620ca97395310a507eed9af7d058",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-K22",
+  "scope": "The optimization permits public discussion and postselection. A particular fixed four-letter source need not attain the envelope. An extra secret fair sign shared in advance would give $R=1$ at $d=0$ even on a constant source.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "Renner and Wolf introduced the four-letter candidate. Khesin, Tung and Vedula and Pauwels, Gisin and Renner give the source and secrecy context. We optimize a phase-based agreement and leakage criterion. Mishra and Senthilkumar, Lemma 1, give a related zero-rate criterion.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K01/papers/one-letter/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K20/papers/harmonic-tail/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K21/papers/complex-phases/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K21/papers/small-leakage/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K22/papers/complex-phases/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K22/papers/phase-frontier/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K22/papers/phase-test/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K22/papers/small-leakage/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "K22.pdf",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/complex-phases/main.pdf",
+    "papers/complex-phases/main.tex",
+    "papers/phase-frontier/main.pdf",
+    "papers/phase-frontier/main.tex",
+    "papers/phase-test/main.pdf",
+    "papers/phase-test/main.tex",
+    "papers/small-leakage/main.pdf",
+    "papers/small-leakage/main.tex",
+    "reader.html",
+    "record.json",
+    "repro/frontier/check.py",
+    "repro/receipts/frontier/check.py.txt",
+    "repro/receipts/sharpness/check.py.txt",
+    "repro/sharpness/check.py",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "Acceptance is public and has positive probability. All conditional biases use the same accepted law, with independent private coins. The upper envelope optimizes over sources as well as finite protocols.",
+  "checks": "CHECKS.json",
+  "read_sha256": "e04728e7375a9df7c385d75bc994ed2076abb2565658020a6f08312fd048d6e7",
+  "article_source_sha256": "fb9a01318e083be0098746ad121839925f06b175ccd1f77f3e45bdd09b5092bc",
+  "article_pdf_sha256": "63b571ed601230e94769677403ca85157df073bdb355688cb2e20b0eb2864894",
+  "build_report": "BUILD-REPORT.json"
+}

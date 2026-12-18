@@ -1,0 +1,126 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={A coherent lift and all class-preserving line deletions},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{class-projections-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 015}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\title{A coherent lift and all class-preserving line deletions}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We analyze a coherent lift of the four-letter source by local filtering and partial transposition. We then examine all permitted three-dimensional projections, including deletions of arbitrary complex lines within a class.
+\end{abstract}
+
+\section*{Relation to prior work}
+Renner and Wolf introduced the four-letter example. We take the classical four-letter source in the bound-information literature as a starting point. The claims about partial transpose and separability concern a specified coherent realization and its projections~\cite{prior1,prior2}. The partial-transpose criterion and its low-dimensional converse are due to Peres and the Horodeckis~\cite{extlit1,extlit2}.
+
+\section{The state}
+Use light letters $0,1$, heavy letters $2,3$. Light pairs have unit mass and label given by XOR. Equal heavy pairs have mass two and label their common letter minus two. Mixed pairs have mass $x$ each and a private ordered label. Unequal heavy pairs are absent. For each label add the vector of square-root amplitudes on its cells coherently and sum the outer products over labels. Overall normalization is immaterial. Apply the invertible local filter multiplying heavy amplitudes by $2^{-1/4}$ on both sides, then the normalized Hadamard on both light spaces. The diagonal light vector is fixed and the exchanged light vector acquires a relative minus sign. The mixed part remains scalar on each mixed block. With $[w]=ww^\dagger$ and $v=x/\sqrt2$ this gives
+\[
+ \rho_v=[\ket{00}+\ket{11}+\ket{22}]+[\ket{00}-\ket{11}+\ket{33}]
+ +v(P_L\otimes P_H+P_H\otimes P_L).
+\]
+Invertible local congruence preserves separability in both directions. It also preserves positivity of partial transpose by conjugating the relevant local factor. The filter is scalar within each class, and the basis change permutes the possible lines within each class.
+
+\section{Entanglement and partial transpose}
+The four light-heavy coherences have moduli one and move under partial transpose to disjoint two-dimensional blocks with eigenvalues $v\pm1$. Remaining eigenvalues are $2,2,1,1$ and four zeros. Thus positivity holds exactly at $v\ge1$. 
+\paragraph{Earlier entanglement tests.}
+Section~5 of Renner and Wolf~\cite{prior2} already discusses the quantum translation. Before the filter and Hadamard changes, partially transpose the lift and divide by $8(1+x)$. The diagonal-class part before division is $8\rho_0$ in the notation of Badzi\k{a}g et al.~\cite{badziag}. The two light Bell terms give twice the sum of the two equal-sign Hadamard projectors, and the heavy diagonal terms each have weight two. Each mixed pair has diagonal $x$ and off-diagonal $\sqrt2$, joining $j2$ to $2j$ and $j3$ to $3(1-j)$, for $j=0,1$. Each sign contributes four eigenprojections of weight $x\pm\sqrt2$. Their sum is four times the corresponding trace-one state. Factoring out the common eight gives their Eqs.~(13)--(15) with
+\[
+ p=(x+\sqrt2)/2,\qquad q=(x-\sqrt2)/2,\qquad 1+p+q=1+x .
+\]
+These parameters are nonnegative for $v\ge1$. At $x=2$ a heavy diagonal element is $2/[8(1+x)]=1/12$. Partial transposition preserves separability in both directions on this pair of states.
+There is also a direct application of Singh~\cite{singh}, Theorem~III.4. For the displayed filtered form the off-diagonal support graph of the product-basis populations is bipartite. The comparison matrix of the entries $\langle ii|\rho_v|jj\rangle$ has diagonal $(2,2,1,1)$ and entries $-1$ across classes, with remaining off-diagonal entries zero. Its quadratic form on the all-ones vector is $6-8<0$. The range proof below is an independent verification. The subsequent projection decompositions address a separate question and carry no claim of priority.
+
+Every product vector in the range has zero amplitudes on mismatched same-class pairs. In a product $u\otimes w$ two nonzero diagonal amplitudes within a class would force a nonzero mismatch, so there is at most one per class. The diagonal projection of a range vector is $(a+b,a-b,a,b)$. The heavy condition gives $ab=0$, the light condition $a^2=b^2$. Both vanish. Thus all product vectors in the range have zero diagonal projection. They cannot span it. A separable positive operator would have a finite product decomposition whose vectors span its range, by taking the orthogonal complement of the kernel. This rules out separability for every finite $v$.
+
+\section{All permitted three-dimensional projections}
+Assume $v\ge1$. For orthonormal pairs $e,f$ and $k,m$ on the two sides and $A,B>0$ with $AB=1$,
+\[
+ [A e\otimes k+B f\otimes m]+[e\otimes m]+[f\otimes k]
+\]
+is separable. Average the projectors on $(\sqrt A e+z\sqrt B f)\otimes(\sqrt A k+\bar z\sqrt B m)$ over fourth roots of unity. Distinct powers $0,\pm1$ are orthogonal in this average.
+
+First retain only a unit light vector $s$ on Alice's light space. The two coherent vectors become $s\otimes k_b+h_b\otimes h_b$, with $h_b=\ket{2+b}$ and $k_b=\bar s_0\ket0+(-1)^b\bar s_1\ket1$. Apply the identity for each $b$ with $A=B=1$. The remaining terms are
+\[
+ [s]\otimes(v-1)P_H+\sum_b[h_b]\otimes(vP_L-[k_b]),
+\]
+products of positive operators or sums thereof. If instead only a unit heavy vector $s$ remains in the heavy space, take normalized sum and difference of the two projected coherent vectors. This preserves the sum of projectors. The vectors now read $\sqrt2\ket{ll}+s\otimes m_l/\sqrt2$, with $m_l=\bar s_2\ket2+(-1)^l\bar s_3\ket3$ for $l=0,1$. Use $A=\sqrt2$, $B=1/\sqrt2$. The unused part is
+\[
+ \sum_l[\ket l]\otimes(vP_H-[m_l])+[s]\otimes(v-1)P_L.
+\]
+It is separable for the same reason. Exchange the parties for the remaining cases. This proves the claim for all complex lines in either class, without a claim about lines mixing classes.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Jef Pauwels, Nicolas Gisin, Renato Renner. \emph{Bipartite Bound Information Exists}. \href{https://arxiv.org/abs/2607.25838v2}{arXiv:2607.25838v2 (2026)}. \href{https://arxiv.org/pdf/2607.25838v2\#page=14}{p. 14}.
+\bibitem{prior2} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\bibitem{extlit1} Asher Peres. \emph{Separability Criterion for Density Matrices}. \href{https://arxiv.org/abs/quant-ph/9604005}{Physical Review Letters 77 (1996), 1413--1415}.
+\bibitem{extlit2} Michal Horodecki, Pawel Horodecki, Ryszard Horodecki. \emph{Separability of Mixed States: Necessary and Sufficient Conditions}. \href{https://arxiv.org/abs/quant-ph/9605038}{Physics Letters A 223 (1996), 1--8}.
+\bibitem{badziag} P. Badzi\k{a}g, \v{C}. Brukner, W. Laskowski, T. Paterek and M. \.{Z}ukowski. \emph{Experimentally friendly geometrical criteria for entanglement}. \href{https://doi.org/10.1103/PhysRevLett.100.140403}{Physical Review Letters 100, 140403 (2008)}. \href{https://arxiv.org/pdf/0711.4282\#page=3}{Eqs.~(13)--(15)}.
+\bibitem{singh} Satvik Singh. \emph{Can entanglement hide behind triangle-free graphs?} \href{https://doi.org/10.1103/PhysRevA.103.032436}{Physical Review A 103, 032436 (2021)}. \href{https://arxiv.org/pdf/2010.11891\#page=4}{Theorem~III.4}.
+\end{thebibliography}
+\end{document}

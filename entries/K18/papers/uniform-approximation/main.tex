@@ -1,0 +1,222 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Uniform approximate erasure by a single channel for every binary rule on the four-letter source},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{uniform-approximation-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 170}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\diag}{\operatorname{diag}}
+\title{Uniform approximate erasure by a single channel for every binary rule on the four-letter source}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We study approximate erasure by a single stochastic map that must work for every binary rule on the four-letter source. Explicit constructions and converse estimates bound the error under this common-channel requirement.
+\end{abstract}
+
+\section*{Relation to prior work}
+Renner and Wolf proposed the four-letter distribution. Khesin, Tung and Vedula developed the binarization questions for this source in Section 7. The hypotheses on the local rules and on the processing of the side information are specified here for each result~\cite{prior1,prior2}.
+
+\section*{Setting and notation}
+\noindent
+Use the four-letter source of \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{Khesin, Tung and Vedula, Conjecture 7.1}. In units of $1/8$ the unnormalised masses and the labels observed by Eve are given by
+\[
+\begin{array}{c|cccc}
+ X\backslash Y &0&1&2&3\\\hline
+ 0&1(0)&1(1)&x[02]&x[03]\\
+ 1&1(1)&1(0)&x[12]&x[13]\\
+ 2&x[20]&x[21]&2(0)&0\\
+ 3&x[30]&x[31]&0&2(1)
+\end{array}
+\qquad x=8a .
+\]
+Write $X,Y,Z$ for words of $n$ independent copies. For any Eve channel $Z\to W$, consider functions $f(X),g(Y)$ with values in $[0,1]$. The two parties output bits $U,V$ with these probabilities of one, using independent private coins. Define
+\begin{align*}
+ C_n(x)&=\inf_{Z\to W}\sup_{f,g}
+       \frac{\E|\cov(f,g\mid W)|}{\sqrt{\var(f)\var(g)}},\\
+ D_n(x)&=\inf_{Z\to W}\sup_{f,g}
+       \E\, d_{\rm TV}\big(P_{UV\mid W},P_{U\mid W}P_{V\mid W}\big).
+\end{align*}
+In the first expression restrict the supremum to nonconstant functions. The two infima treat arbitrary joint stochastic processing of Eve's word. The denominator uses unconditional variances. Conditional covariance is formed separately at each observed output.
+
+\begin{theorem}
+For every $n\ge1$ and $x\ge1$,
+\[
+ \frac1{6(x+1)}\le C_n(x)\le\frac1{2(x+1)},\qquad
+ \frac1{16(x+1)}\le D_n(x)\le\frac1{4(x+1)}.
+\]
+One explicit product channel achieves both upper bounds simultaneously. Each upper bound is attained by a pair of deterministic rules for this particular channel.
+\end{theorem}
+The order of the infimum and supremum is important. The upper bounds also hold if the channel can be chosen after the two rules. The lower bounds require one common channel. They do not restrict exact erasure with a new channel chosen for each pair, the quantifier order of Conjecture 7.1.
+
+\section*{Upper bounds}
+Each input letter has uniform marginal. Use the orthonormal basis of functions on a letter given in order by
+\[
+ 1=(1,1,1,1),\qquad C=(1,1,-1,-1),\qquad
+ L=\sqrt2(1,-1,0,0),\qquad H=\sqrt2(0,0,1,-1).
+\]
+Write $\xi$ for the column of these four functions and $e_L,e_H$ for coordinate vectors. At each position mark the cell active if its label is in parentheses or, on a label in brackets, with probability $1/x$. Its probability of activity is $r=2/(x+1)$. At inactive positions report only the class of Alice's letter (light for $0,1$ or heavy for $2,3$). The two letters are then independent uniform letters in complementary classes. At active positions toss an independent fair coin. On heads report the sign $h$, equal to $+1$ for label zero and $-1$ for label one, and on a bracketed cell given by the heavy letter, positive for 2 and negative for 3. On tails hide this sign. Always report the activity flag and the coin when used.
+
+For any one-position record $w$, put $a_w=\E[\xi(X_i)\mid w]$, $b_w=\E[\xi(Y_i)\mid w]$ and
+\[
+ R_w=\E[\xi(X_i)\xi(Y_i)^{\mathsf T}\mid w]-a_w b_w^{\mathsf T}.
+\]
+Directly summing the cell masses gives the following three cases.
+\[
+\begin{array}{c|ccc}
+ &a_w^{\mathsf T}&b_w^{\mathsf T}&R_w\\\hline
+ \text{inactive}&(1,c,0,0)&(1,-c,0,0)&0\\
+ \text{active, hidden}&(1,0,0,0)&(1,0,0,0)&e_H e_H^{\mathsf T}/2\\
+ \text{active, revealed}&(1,0,0,h/\sqrt2)&(1,0,0,h/\sqrt2)&h e_L e_L^{\mathsf T}/2
+\end{array}
+\]
+Here $c$ denotes Alice's class sign, positive on light letters. Both $c$ in the inactive case and $h$ in the revealed case are fair. Define
+\[
+ G=\E a_w a_w^{\mathsf T}=\E b_w b_w^{\mathsf T}
+   =\diag(1,1-r,0,r/4),\qquad
+ B=\E |R_w|=\diag(0,0,r/4,r/4),
+\]
+where $|R_w|$ removes the sign of the one nonzero diagonal entry when present.
+
+Let $u,v$ be the coefficient vectors of $f,g$ in the tensor basis. Given the entire record, the conditional covariance is the bilinear form on $u,v$ of
+\[
+ \bigotimes_i(a_{w_i} b_{w_i}^{\mathsf T}+R_{w_i})
+                  -\bigotimes_i a_{w_i} b_{w_i}^{\mathsf T}.
+\]
+Expand over nonempty subsets $S$ where the residual is used. In each term Cauchy--Schwarz, absorbing any sign, bounds the absolute bilinear form by the geometric mean of the two diagonal quadratic forms obtained with $|R_{w_i}|$ on $S$ and respectively $a_{w_i}a_{w_i}^{\mathsf T}$ or $b_{w_i}b_{w_i}^{\mathsf T}$ elsewhere. Summing and averaging by Cauchy--Schwarz and independence yields
+\[
+ \E|\cov(f,g\mid W)|\le \sqrt{(u^{\mathsf T}Du)(v^{\mathsf T}Dv)},\qquad
+ D=(G+B)^{\otimes n}-G^{\otimes n}.
+\]
+The matrix $D$ is diagonal and vanishes on the constant word. An entry with any light contrast $L$ is at most $r/4$. For entries without $L$ and with $k\ge1$ heavy contrasts, it is bounded by $(r/2)^k-(r/4)^k\le r/4$. Equality holds at $k=1$ in this last scalar estimate, and $k\ge2$ follows from $r\le1$. All remaining entries vanish. Parseval gives the bound for $C_n(x)$.
+
+The four differences between a binary joint table and the product of its marginals are the conditional covariance with alternating signs. Thus the conditional total variation is $2|\cov(f,g\mid W)|$. Each variance is at most $1/4$, proving the stated upper bound for $D_n(x)$. For this channel both bounds are attained by $f(X)=\mathbf 1_{\{X_1\in\{0,2\}\}}$ and the same rule on $Y$. Indeed the centred rule is $(L+H)/(2\sqrt2)$, giving conditional absolute covariance $1/16$ on active records and zero on inactive records.
+
+\section*{Lower bounds}
+Fix any common channel $W$, even one processing the whole label word jointly. At a given output let $P$ be the conditional probability table of $(X_1,Y_1)$, and let $Q$ be the product of its two conditional marginals. Since all other positions are independent of the first before the channel, the channel averaged over those other labels is a stochastic map from the first label. Hence for some $\alpha,\beta\ge0$ depending on $W$,
+\[
+ P_{\rm light,light}=\begin{pmatrix}\alpha&\beta\\\beta&\alpha\end{pmatrix},
+ \qquad
+ P_{\rm heavy,heavy}=\begin{pmatrix}2\alpha&0\\0&2\beta\end{pmatrix}.
+\]
+Equivalently, $\alpha,\beta$ are one fourth of the conditional probabilities of the two shared labels. These statements hold almost surely, including when $W$ has a general output space.
+
+On each indicated block the rank of $Q$ is at most one. The sum of absolute entrywise errors on that block is at least the smaller singular value of the corresponding block of $P$. Indeed one can apply the error matrix to a unit vector in the kernel of the approximating block. Thus the sum of errors over the eight indicated entries is at least
+\[
+             |\alpha-\beta|+2\min(\alpha,\beta)=\alpha+\beta.
+\]
+The expectation of the right side is $1/(4(x+1))$. A fixed one of the eight entries therefore has expected absolute discrepancy at least $1/(32(x+1))$. Take both rules to be indicators of the corresponding individual letters in the first position. Their conditional covariance equals that discrepancy before taking its absolute value and both variances are $3/16$. This proves both lower bounds.
+
+\paragraph{Arithmetic checks.}
+The embedded program builds the local matrices from the mass table. It checks the tensor diagonal entries through length seven, directly computes absolute conditional covariances in 305 two-letter cases and tests the block discrepancy bound on 500 random posterior weightings. The suite made 219618 comparisons with the largest discrepancy on tested equalities below $10^{-13}$. Extract lines beginning with \texttt{\% KA }, strip those five characters, and run with Node.js. These checks test formulas at finite parameters. The proofs apply to every length.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Andrey Boris Khesin, Andrew Tung, Karthik Vedula. \emph{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. \href{https://arxiv.org/abs/2308.09031v2}{arXiv:2308.09031v2 (2023)}. \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{p. 16}.
+\bibitem{prior2} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\end{thebibliography}
+\end{document}
+% KA "use strict";
+% KA const seq=n=>Array.from({length:n},(_,i)=>i);
+% KA const sum=a=>a.reduce((x,y)=>x+y,0);
+% KA let checks=0,err=0,cases=0;
+% KA function eq(x,y){checks++;err=Math.max(err,Math.abs(x-y));if(Math.abs(x-y)>1e-10)throw Error(x+" vs "+y)}
+% KA function le(x,y){checks++;if(x>y+1e-10)throw Error(x+" > "+y)}
+% KA let seed=13591;function rand(){seed=(Math.imul(seed,1103515245)+12345)>>>0;return seed/4294967296}
+% KA const root=Math.sqrt(2),L=[root,-root,0,0],H=[0,0,root,-root],phi=[[1,1,1,1],[1,1,-1,-1],L,H];
+% KA for(let x of [1,1.5,2,10,100]){
+% KA  let bins=seq(5).map(()=>[]),raw=[];
+% KA  for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+% KA    let b=(i<2)!==(j<2);
+% KA    if(i>=2&&j>=2&&i!==j)continue;
+% KA    let h=b?Math.max(i,j)-2:i<2?i^j:i-2;
+% KA    let z=b?2+4*i+j:h,m=b?x:i<2?1:2;
+% KA    raw.push([i,j,z,m]);
+% KA    if(b&&x>1)bins[i<2?0:1].push([i,j,x-1]);
+% KA    bins[2].push([i,j,b?.5:m/2]);bins[3+h].push([i,j,b?.5:m/2]);
+% KA  }
+% KA  for(let b=0;b<5;b++){
+% KA    let cells=bins[b],total=sum(cells.map(c=>c[2]));if(!total)continue;
+% KA    function E(f){return sum(cells.map(([i,j,m])=>m*f(i,j)))/total}
+% KA    let a=[1,b===0?1:b===1?-1:0,0,b>=3?(b===3?1:-1)/root:0],d=a.slice();d[1]*=-1;
+% KA    for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+% KA      let c=i===j?(b===2&&i===3?.5:b>=3&&i===2?(b===3?.5:-.5):0):0;
+% KA      eq(E((u,v)=>phi[i][u]*phi[j][v]),a[i]*d[j]+c);
+% KA    }
+% KA  }
+% KA  const r=2/(x+1),G=[1,1-r,0,r/4],A=[1,1-r,r/4,r/2];
+% KA  for(let n=1;n<=7;n++)for(let id=0;id<4**n;id++){
+% KA    let a=1,b=1;for(let j=0;j<n;j++){let k=(id>>(2*j))&3;a*=A[k];b*=G[k]}
+% KA    le(0,a-b);le(a-b,r/4);
+% KA  }
+% KA  let table=bins.map(h=>h.map(([i,j,m])=>[i,j,m/(8+8*x)])),pairs=[];
+% KA  for(let a of table)for(let b of table){
+% KA   if(!a.length||!b.length)continue;
+% KA   let ker=a.flatMap(([i,j,p])=>b.map(([u,v,q])=>[4*i+u,4*j+v,p*q]));
+% KA   pairs.push([ker,sum(ker.map(c=>c[2]))]);
+% KA  }
+% KA  let variance=f=>sum(f.map(t=>t*t))/16-(sum(f)/16)**2;
+% KA  for(let trial=0;trial<=60;trial++){
+% KA   let bits=()=>seq(16).map(i=>trial===0?Number(i<4||i>=8&&i<12):trial%2?rand():Number(rand()<.5));
+% KA   let f=bits(),g=bits(),val=0;
+% KA   for(let [atoms,m] of pairs){
+% KA     let a=0,b=0,c=0;
+% KA     for(const [i,j,p] of atoms){a+=p*f[i];b+=p*g[j];c+=p*f[i]*g[j]}
+% KA     val+=Math.abs(c-a*b/m);
+% KA   }
+% KA   le(val,r/4*Math.sqrt(variance(f)*variance(g)));if(!trial)eq(val,r/16);cases++;
+% KA  }
+% KA  for(let trial=0;trial<100;trial++){
+% KA   let theta=seq(18).map(rand),P=seq(4).map(()=>seq(4).map(()=>0));
+% KA   for(let [i,j,z,m] of raw)P[i][j]=m*theta[z];
+% KA   let rows=P.map(sum),cols=seq(4).map(j=>sum(P.map(t=>t[j]))),mass=sum(rows);
+% KA   let dist=sum(P.map((a,i)=>sum(a.map((v,j)=>(i<2)===(j<2)?Math.abs(v-rows[i]*cols[j]/mass):0))));
+% KA   le(P[0][0]+P[0][1],dist);
+% KA  }
+% KA }
+% KA console.log(JSON.stringify({checks,cases,err}));
+% KA

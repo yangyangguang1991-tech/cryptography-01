@@ -1,0 +1,8 @@
+{
+  "verified": true,
+  "priors": 325,
+  "finite_comparisons": 14625,
+  "slow_only_equalities": 945,
+  "strict_kinks_checked": 60,
+  "worst_leading_coefficient": "3/2"
+}

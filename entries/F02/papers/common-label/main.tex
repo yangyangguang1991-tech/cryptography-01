@@ -1,0 +1,206 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Private index selection with one common label and a bound on higher Fourier degrees},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{common-label-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 020}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cH}{\mathcal H}
+\title{Private index selection with one common label and a bound on higher Fourier degrees}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+Randomly labelled lists select one pair of hidden answers in a simultaneous farness protocol. We bound the contribution of degrees at least three to a second-moment estimate for arbitrary commuting-operator strategies. A nonnegative polynomial in the intersection size has factorization norm small enough to keep the total communication logarithmic. We also prove an averaging lemma for the degree-two estimate, whose completion is treated in the companion proof.
+\end{abstract}
+
+\section{Questions, lists and privacy}
+Use the hidden origin experiment of the local paper \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F01/papers/fixed-layers/main.pdf}{\emph{Simultaneous proofs of distribution farness using fixed Hamming layers}} for the task in \cite{cpsty}. Fix $m$ sample positions and $N=2^m$ candidate origin strings $D$. Conditional on the sampled letters $X$, the verifier has hidden success predicates $(L_D)_D$ determined by the origins and the coins of the binomial test. The provers see $X$ and local arrays $R,R'$ constructed below. Here two lists of labels replace the inner-product comparison messages.
+
+At each sample position the local probability buckets are encoded by $l$ bits, $l\ge2$. For geometric rounding at fixed accuracy, $l=O(1+\log\log(4k))$. Put $J=2^{\lceil\log_2(l+1)\rceil}$. For strings $x,y$, indexed from zero, the two sides use keys
+\[
+ \begin{array}{c|cc}
+  \text{index}&\text{first side}&\text{second side}\\ \hline
+  0\le j<l &(j,x_{<j},x_j,1-x_j)&(j,y_{<j},1-y_j,y_j)\\
+  j=l &(l,x)&(l,y).
+ \end{array}
+\]
+Pad to $J$ indices by fresh side-specific keys. Each key specifies a guessed ordering of the buckets via the proposed first unequal bits or the tie rule. The two sides share exactly one key, at the actual first differing position or at equality. At that key each infers the same correct ordering. Padding keys use any ordering.
+
+Choose $0<\tau<1$. Use independent uniform labels for every possible key at every sample position in a set of size $H$, the smallest power of two at least $4mJ^2/\tau$. Separately for each side and sample position permute the $J$ indices by an independent uniform binary shift. All these variables come from the shared tape. Each party reports the labels in shifted order. The verifier rejects repeated labels on one local list and requires exactly one common label per position. It selects the resulting pair of $m$-tuples of shifted indices. The probability of a spurious collision among distinct keys used at any position is below $\tau$ by a union bound. The labels can be simulated exactly by first selecting two independent uniform shifted indices at each position and then drawing independent labels with the indicated pair sharing one label, allowing accidental coincidences. Write $\alpha,\beta$ for the two complete label strings, each of length at most
+\[
+                       A=\max(A_0,mJ\log_2 H)
+\]
+bits. Here $A_0$ is a sufficiently large integer constant.
+
+For each $1\le t\le T$ the verifier draws an independent hidden uniform sign $C_t$. For all $(D,t)$ take independent uniform $R_{D,t}$ in the even parity cube $\cH=\{x\in\{\pm1\}^n:\prod_i x_i=1\}$. Conditional on the predicates and signs, independently sample uniform $Z_{D,t}$ satisfying
+\[
+      n^{-1}\sum_i Z_{D,t,i}=C_t\rho L_D,
+      \qquad R'_{D,t}=R_{D,t}\odot Z_{D,t}.
+\]
+Here $\odot$ denotes entrywise multiplication. Section~\ref{params} gives even parity for all three layers. The verifier sends $R$ to one party and $R'$ to the other. Each local marginal is uniform, even conditional on the hidden predicates and signs.
+
+Each party reports $J^m$ strings of $T$ sign vectors, one per shifted index tuple. At each tuple the party uses the prospective $D$ for its local tuple key. For every possible tuple key and $t$ the shared tape contains an independent coordinate permutation and an independent uniform even sign mask, also independent of the labels. Apply the permutation and then the sign mask to $R_{D,t}$ or $R'_{D,t}$ as appropriate. Exactly one cross-list pair of tuples has common masks and permutations. Every other vector is independently uniform. Given the verifier's full tape, the common pair has the uniform joint law at the prescribed inner product for the true comparison, since the permutation is transitive on each layer. Thus the common pair can be simulated using the intended successful layer whenever the honest comparison passes. The errors come from a missed honest test and a spurious label collision. If the test has independent public thinning, the simulator uses layer zero when thinned out. Individual view simulation is exact by uniform marginals. Uniform permutations and layers may be approximated by finite dyadic laws with arbitrarily small total error, keeping their prescribed supports. Even after this change each $R'$ is exactly uniform marginally.
+
+Divide reported vectors by $\sqrt n$. With $f_{I,t},g_{J',t}$ the unit vectors at two particular index tuples, put
+\[
+                  S_{I,J'}=\frac1T\sum_t C_t\langle f_{I,t},g_{J',t}\rangle .
+\]
+After its checks the verifier accepts for score at least $(1-\xi)\rho$ on the unique selected pair, with $0<\xi<1$. All answers must have the prescribed binary format.
+
+\section{Nonnegative weights}
+For purposes of upper bounding acceptance we may replace any locally malformed answer, including one with repeated labels, by a fixed locally valid answer. Let $z_h$ be the intersection size at sample position $h$ for the two local lists in $\alpha,\beta$. Then $0\le z_h\le J$. Set
+\[
+ x_z=\frac{J+2-2z}{J-2},\qquad
+ r=\lceil\sqrt J\ln(4J)\rceil,\qquad
+ w(z)=\frac{T_r(x_z)^2}{T_r(x_1)^2},
+\]
+where $T_r$ is the first-kind Chebyshev polynomial. The choice of $r$ can be rounded up further by one without any effect on the estimates. For $2\le z\le J$ we have $|x_z|\le1$. Since $\cosh(1/\sqrt J)\le 1+1/J\le x_1$, the identity $T_r(\cosh u)=\cosh(ru)$ gives $T_r(x_1)\ge2J$. It follows that $w(1)=1$ and $0\le z w(z)\le1$ at every integer $0\le z\le J$.
+
+Let $E_{h,i,j}$ be the indicator that position $i$ of the first list and position $j$ of the second have equal labels at sample $h$. Put
+\[
+           W_{I,J'}(\alpha,\beta)=\prod_{h=1}^m E_{h,I_h,J'_h}\,w(z_h).
+\]
+These weights are nonnegative, their sum over index tuples is $\prod_h z_h w(z_h)\le1$, and whenever all intersections have size one, exactly the selected pair has weight one. Thus pointwise
+\begin{equation}\label{major}
+ (1-\xi)^2\rho^2\ind_{\rm accept}
+       \le \sum_{I,J'} W_{I,J'}(\alpha,\beta) S_{I,J'}^2.
+\end{equation}
+There is no need to approximate the accept indicator with additive error on the scale of $\rho^2$.
+
+For a real array $W(\alpha,\beta)$ let $\gamma_2(W)$ be the infimum of $\sup_\alpha\|x_\alpha\|\,\sup_\beta\|y_\beta\|$ over factorizations $W=\langle x_\alpha,y_\beta\rangle$ in a real Hilbert space. Direct sums after balancing the two supremum norms imply subadditivity. Tensor products imply submultiplicativity for entrywise products. Restriction to locally valid strings cannot increase the norm.
+
+\begin{lemma}\label{weight}
+With $K=J^{2m}(11J)^{2rm}$, one has $\sum_{I,J'}\gamma_2(W_{I,J'})\le K$.
+\end{lemma}
+\begin{proof}
+Equality of two labels factors through their unit basis vectors. Hence $\gamma_2(z_h)\le J^2$ by summing all pair comparisons. For $J\ge4$,
+\[
+     \gamma_2(x_{z_h})\le (J+2+2J^2)/(J-2)\le 5J .
+\]
+From $T_{j+1}(x)=2xT_j(x)-T_{j-1}(x)$ it follows inductively that $\gamma_2(T_j(x_{z_h}))\le(11J)^j$. The product bound and $T_r(x_1)\ge 1$ give $\gamma_2(w(z_h))\le(11J)^{2r}$. Multiplication by the equality tests costs at most one. There are $J^{2m}$ pairs of index tuples.
+\end{proof}
+
+\section{A bound uniform in the strategy}\label{params}
+Use
+\[
+  \rho=A^{-5}K^{-2},\qquad n=64A\rho^{-2},\qquad T=(Nn)^{12}A^6.
+\]
+All three numbers $n(1-\mu)/2$ for $\mu=0,\pm\rho$ are even integers. For fixed accuracy and $m$, $\ln K=O_m(\sqrt l\log^2(l+1))=o(l)$, and $\ln n,\ln T=O_m(\ln A+\ln K)=o(l)$ as $l\to\infty$. The overhead $2NnT+2A+2J^m n T$ beyond sending the sampled letters is consequently $(\log(4k))^{o(1)}$ when using the minimal bucket encoding. All limits in the error estimates may equivalently be taken as $A_0\to\infty$ uniformly in $k$ since $\ln K=o(A)$.
+
+\begin{proposition}
+Conditional on the observed sample letters, in the ideal uniform-layer experiment the diagonal terms of the right side of \eqref{major} cost at most $1/T$. In the off-diagonal terms Fourier degrees zero and one vanish. For any commuting-operator strategy, the absolute total contribution of degrees at least three is at most
+\[
+          K\max\big\{(2\rho)^3,(n+1)e^{-4A}\big\}=o(\rho^2).
+\]
+\end{proposition}
+\begin{proof}
+The diagonal bound follows directly from the pointwise sum of weights and the unit norm constraints. Fix $t\ne u$ and one pair of index tuples. Denote complete answers by $a,b$, carrying labels $\alpha(a),\beta(b)$, and the corresponding vectors by $v_a=f_{I,t}(a)\otimes f_{I,u}(a)$, $w_b'=g_{J',t}(b)\otimes g_{J',u}(b)$. Take any factorization of $W_{I,J'}$ as above. For a unit state $\psi$ and local commuting POVMs $M_a(R),N_b(R')$, define
+\[
+ F(R)=\sum_a x_{\alpha(a)}\otimes v_a\otimes M_a(R)\psi,\qquad
+ G(R')=\sum_b y_{\beta(b)}\otimes w_b'\otimes N_b(R')\psi .
+\]
+Their inner product is the weighted joint expectation of the two inner products of answers for fixed questions. Moreover $\|F(R)\|\le\sup_\alpha\|x_\alpha\|$ pointwise. To see this, the row map $(h_a)_a\mapsto\sum_a M_a(R)^{1/2} h_a$ is a contraction since the POVM sums to the identity. Amplify it by the identity on the first two factors and apply it to the direct sum of $x_{\alpha(a)}\otimes v_a\otimes M_a(R)^{1/2}\psi$. The analogous estimate holds for $G$.
+
+The conditional transition on each even cube is a convolution. Characters are products of signs indexed by sets up to complementation, taking the smaller size for degree. The eigenvalue at degree $j$ is $\lambda_j(\mu)=\E Z_1\cdots Z_j$. Reversing all signs multiplies this by $(-1)^j$. Thus averaging the product transition with $C_tC_u$ leaves only odd degrees in both time blocks $t,u$. For completeness, the recurrence
+\[
+ (n-j)\lambda_{j+1}=n\mu\lambda_j-j\lambda_{j-1},\qquad \lambda_0=1,\quad\lambda_1=\mu
+\]
+follows by multiplying the fixed sign sum by a product of $j$ signs. Induction gives $|\lambda_j|\le(2\rho)^j$ for $j\le16A$ since $n/(2(n-j))+j/(4(n-j)\rho^2)\le1$ in this range. For $16A\le j\le n/2$, form at least $n/4$ disjoint pairs of opposite signs. The mean product of a uniform $j$-subset receives no contribution from subsets splitting any pair, by swapping the first split pair. Independent membership at rate $j/n$ avoids all splits with probability at most $e^{-j/4}$. Conditioning on size $j$ costs at most $n+1$, since $j$ is a mode. These estimates give the stated maximum as a bound on every product eigenvalue of total degree at least three.
+
+Hilbert-valued Parseval and Cauchy--Schwarz now bound the higher-degree contribution by that maximum times $\sup_\alpha\|x_\alpha\|\sup_\beta\|y_\beta\|$. Take the infimum and use Lemma~\ref{weight}. The average over the off-diagonal times has total mass at most one. The first term divided by $\rho^2$ is $8K\rho=8A^{-5}/K$ and the other tends uniformly to zero since $\ln K=o(A)$.
+\end{proof}
+
+\section{An averaging lemma in the commutant}
+The preceding estimate deliberately leaves the terms of degree two. We give a dimension-independent fact that helps deal with their adaptive label selection. It does not use a trace on the local algebras.
+
+\begin{lemma}\label{predual}
+Let $R=(R_t)_{t=1}^T$ be independent finite random variables. Let $\omega_R$ be positive normal functionals on a von Neumann algebra, with $\omega=\E\omega_R$ a state. Suppose $\omega_R\le p^{-1}\nu$ where $0<p\le1$ and $\nu$ is a fixed positive functional of norm at most one. For $T\ge2$ and every integer $q\ge1$,
+\[
+ \frac{1}{T(T-1)}\sum_{t\ne u}
+ \E\left\|\E[\omega_R\mid R_t,R_u]-\omega\right\|
+ \le 16p^{-1/(2q)}\sqrt{q/(T-1)}.
+\]
+\end{lemma}
+\begin{proof}
+For every ordered pair and every realized pair of inputs choose a self-adjoint contraction $C_{tu}(R_t,R_u)$ witnessing the predual norm to arbitrary accuracy. Write $Z(R)$ for the average over $t\ne u$ of $C_{tu}(R_t,R_u)-\E C_{tu}$. Then the target equals $\E\omega_R(Z(R))$ up to that accuracy. Applying scalar moment comparison to the spectral distributions under the positive functionals, including the average over $R$, gives
+\[
+ |\E\omega_R(Z)|^{2q}\le\E\omega_R(Z^{2q})
+     \le p^{-1}\nu(\E Z^{2q})\le p^{-1}\|\E Z^{2q}\|.
+\]
+In the expansion of the last moment draw $2q$ independent ordered pairs of distinct endpoints. If one pair shares no endpoint with the rest, its centred factor averages to zero even with the fixed order of multiplication. Otherwise there are at most $3q$ distinct endpoints. Indeed each connected component with $b$ edges has at most $b+1$ vertices and has $b\ge2$, counting repetitions. At least $q$ endpoints must repeat in a sequential exposure of $4q$ endpoints. Any prescribed $q$ repetitions have probability at most $(4q/(T-1))^q$. Thus
+\[
+ \|\E Z^{2q}\|\le 2^{2q}\binom{4q}{q}\left(\frac{4q}{T-1}\right)^q.
+\]
+Using $\binom{4q}{q}\le 16^q$ and taking the $2q$-th root proves the stated bound.
+\end{proof}
+
+To apply the lemma, let $\mathcal A$ be the von Neumann algebra of the first prover. For fixed label strings $\alpha,\beta$, let $M_R$ be the sum of the first effects with label $\alpha$, put $M=\E M_R$ and let $N\in\mathcal A'$ be the mean second effect for $\beta$. Put $p=\langle\psi,MN\psi\rangle$. If $p>0$ then for $C\in\mathcal A'$ set
+\[
+ \omega_R(C)=p^{-1}\langle\psi,M_R N^{1/2}C N^{1/2}\psi\rangle,\qquad
+ \nu(C)=\langle\psi,N^{1/2}C N^{1/2}\psi\rangle .
+\]
+These meet all the hypotheses because $0\le M_R\le I$ and $\mathcal A$ commutes with $\mathcal A'$. Taking $q=A$ controls the cost of small $p$ after summing over labels, since there are at most $2^{2A}$ combinations and
+\[
+                 \sum_{\alpha,\beta}p^{1-1/(2A)}\le 2
+\]
+by H\"older and $\sum_{\alpha,\beta}p=1$. For each pair of times the coordinate tensor $Y=R_t\otimes R_u$ has squared norm $D_0=(N_{\rm cand} n)^2$, where $N_{\rm cand}=2^m$ and the time blocks concatenate all candidate cubes. Since $\E YY^\top=I$, the norm of
+\[
+             \E[YY^\top\otimes\omega_R]-I\otimes\omega
+\]
+in the predual of the matrix amplification is at most $D_0$ times the corresponding pair distance in Lemma~\ref{predual}. This follows by conditioning on $R_t,R_u$ and using the trace norm of $YY^\top$. Here $I$ in the displayed functional denotes the ordinary unnormalized matrix trace.
+
+\paragraph{Scope.}
+To close the soundness proof one must bound the bilinear expression in the degree-two answer coefficients. The weights above have total mass at most one for every label pair, so a bound of $\rho^2\Lambda(X)p$ for each fixed pair of positions and labels, up to summable errors uniform in the positions, suffices. Here $\Lambda(X)=\max_D\Pr[L_D=1\mid X]$. The companion commuting-operator argument performs this step. The present estimates alone do not assert it.
+
+\begin{thebibliography}{9}
+\bibitem{cpsty} C. Canonne, S. Polgar, A. V. Singh, S. A. Thyagarajan and J. Q. Yang.
+\emph{Verification of Statistical Properties: Redefining the Possible}.
+\href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1}, Definitions 1.4, 1.6, 1.7 and Open Problem 4.
+\end{thebibliography}
+\end{document}

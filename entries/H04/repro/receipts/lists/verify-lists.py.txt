@@ -1,0 +1,1 @@
+{"verified": true, "exhaustive_Bayes_comparisons": 360, "pointer_total_variations": 196, "enumerated_hypergraphs": 127, "almost_sure_attainers": 63, "hard_cap_attainers": 37}

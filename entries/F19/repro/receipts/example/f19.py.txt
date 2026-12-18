@@ -1,0 +1,1 @@
+One-site optimum 9 of 16. All one- and two-coordinate Walsh sums passed.

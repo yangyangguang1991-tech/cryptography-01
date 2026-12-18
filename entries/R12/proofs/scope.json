@@ -1,0 +1,5 @@
+{
+  "passed": 160,
+  "triangle_only_failure": 56,
+  "two_cycle_failure": 3880
+}

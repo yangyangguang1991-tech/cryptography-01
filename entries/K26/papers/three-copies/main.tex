@@ -1,0 +1,296 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={A strict three-copy improvement over the best one-copy mixture for absolute conditional products},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{three-copies-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 160}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-1.7ex plus -1ex minus -.2ex}{0.8ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Inj}{\operatorname{Inj}}
+\newcommand{\gram}{M}
+\newcommand{\E}{\mathbb E}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\R}{\mathbb R}
+\title{A strict three-copy improvement over the best one-copy mixture for absolute conditional products}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\linespread{0.954}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We consider comparisons on real product tests of the four-letter source. A fixed mixture of nonnegative rank-one matrices may correlate coordinates inside either party's word. We prove that the optimal one-copy factor need not tensorize. At every sufficiently small positive private-cell mass there is a three-copy mixture with a strictly smaller factor than the cube of the optimum. The proof identifies all active tests of a one-copy optimizer, then changes its product decomposition on complementary pairs of binary strings. A signed representation by piecewise linear functions converts an integrated inequality into a uniform gain.
+\end{abstract}
+
+Our source model is the four-letter example of \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf\#page=15}{Renner and Wolf, Section 5}, as studied in \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{Khesin, Tung and Vedula, Section 7}.
+
+\section{Statement}
+For the source of \cite[Section 7]{ktv} put $x=8a$, $\tau=x/\sqrt2$. After scaling the two heavy letters on each side by $1/\sqrt2$ use the mass table
+\[
+ P=\begin{pmatrix}
+  1(0)&1(1)&\tau[02]&\tau[03]\\
+  1(1)&1(0)&\tau[12]&\tau[13]\\
+  \tau[20]&\tau[21]&1(0)&0\\
+  \tau[30]&\tau[31]&0&1(1)
+ \end{pmatrix}.
+\]
+The parenthesized labels occur on three cells each. Every bracketed label has its own cell. Write $M_z$ for the restriction of $P$ to label $z$, and
+\[
+             D(U,V)=\sum_z|U^\top M_z V|.
+\]
+The simultaneous diagonal scaling of scores and inverse scaling of matrices preserves the comparison. For $n$ copies an admissible measure $\mu$ on nonnegative matrices of rank at most one satisfies $\int L\,d\mu=P^{\otimes n}$. We allow arbitrary finite integrable measures, including continuous ones. The rank condition separates the two words. It imposes no independence between coordinates within a word. Define $C_n$ as the infimum of constants $c$ for which some such measure satisfies
+\[
+ \int\big|(\otimes_i U_i)^\top L(\otimes_i V_i)\big|\,d\mu
+            \le c\prod_{i=1}^n D(U_i,V_i)
+\]
+for every choice of real four-vectors $U_i,V_i$. We include zero denominators. An arbitrary measure with integrable entries reduces to a measure of finite total mass, possibly continuous, by absorbing the sum of the entries into its weight and renormalizing each nonzero summand.
+
+\begin{thm}\label{main}
+Let $0<l\le147000/228391$ and set
+\[
+ R_z=\sqrt{1+z^2},\quad R=R_l,\quad
+ \tau=\frac l{1+R\arctan l},\qquad C=\frac Rl .
+\]
+Then
+\[
+                      C_3<C_1^3=C^3 .
+\]
+In particular $C_n<C_1^n$ for every $n\ge3$, and $\lim_{n\to\infty} C_n^{1/n}<C_1$.
+\end{thm}
+The final assertions follow by taking product mixtures. The logarithms are subadditive and $C_n\ge1$ by positive constant tests. The interval is nonempty and $\tau$ is increasing in $l$ \cite{continuous}. The result concerns a fixed-mixture comparison, not the existence of a processing of Eve's information for each pair of bit rules. The latter is the question in \cite[Conjecture 7.1]{ktv}.
+
+\section{The one-copy lower bound}
+We include the argument of \cite{continuous} to make the comparison self-contained. Use just the submatrix of rows and columns $0,2$. Write the entries of one summand in this order as
+$\left(\begin{smallmatrix}r&s\\ u&w\end{smallmatrix}\right)$,
+so $rw=su$ and all entries are nonnegative. For $0\le z\le l$ put $t=R_z-z$. Use
+\[
+             U=e_0+\epsilon t e_2,\qquad V=-e_0+\epsilon t^{-1}e_2
+\]
+and their transposes, averaging over the two orientations and $\epsilon=\pm1$. The raw sum is $2\tau R_z$ in each case. The light and heavy diagonal contributions cancel on their shared label. The mean absolute contribution of this summand is at least
+\[
+                 \max\{|w-r|,z(s+u)\}.
+\]
+Indeed averaging the sign gives $\max(|w-r|,|s/t-ut|)$ for the first orientation and interchange of $s,u$ for the second. Use convexity and $1/t-t=2z$.
+
+Choose $z$ with density $R_z^{-3}$ on $[0,l]$ and an atom $1-l/R$ at $l$. For $y\ge0$,
+\[
+        \E\max(y,z)\ge R_y-(R-l).
+\]
+There is equality on $[0,l]$ since both sides agree at $l$ and have derivative $y/R_y$ on the interior. Beyond $l$ the left side has derivative one. Taking $y=|w-r|/(s+u)$ and using $(s+u)^2\ge4rw$, the contribution is at least
+\[
+                        r+w-(R-l)(s+u).
+\]
+For $s+u=0$ this follows from $rw=0$. Integrate, using the four known entries of $P$. All exchanges follow from bounded scores and integrability of the finite matrix entries. Since $\E R_z=\arctan l+R-l$, the comparison factor must be at least
+\[
+   \frac{1/\tau-(R-l)}{\arctan l+R-l}= C .
+\]
+The last identity uses $(C+1)(R-l)=1/l$.
+
+\section{The one-copy support and the active tests}
+Let $b=\tau C\arctan l=1-\tau/l<1/2$. The strict inequality follows from $R\arctan l\le Rl<1$. Write $e=e_0+e_1$ for the sum of the first two coordinate vectors. Set $B=ee^\top$ and for $h=2,3$ put
+\[
+ E_h=e_he_h^\top,\quad I_h=B+E_h,\quad X_h=ee_h^\top+e_he^\top,\qquad
+ M_h(y)=\tau\big[(R_y-y)B+X_h+(R_y+y)E_h\big].
+\]
+Here $M_h(y)$ denotes a summand of the mixture, not a label matrix. These summands have rank one. Let $\mu_1$ use $B$ with weight $1-2b$, each $E_h$ with weight $1-b$, and for each $h$ the family $M_h(y)$ with density $C/(2R_y^3)$ on $[-l,l]$. Its integral is $P$. The preceding lower bound and the upper and equality analysis below show directly that its factor $C$ is optimal. Write $A$ for its mean absolute contraction.
+
+\begin{lem}\label{active}
+At a positive denominator, $A(U,V)=C D(U,V)$ holds only as follows, up to separate nonzero real scalings. The light subvectors of $U,V$ are single coordinate vectors. The light pair shares its label with one heavy letter $h$. All entries on the other heavy letter vanish. At $h$ the entries $u,v$ satisfy
+\[
+                  uv=-1,\qquad |u+v|/2\le l.
+\]
+All such tests attain equality.
+\end{lem}
+\begin{proof}
+Let $S=U_0+U_1$, $T=V_0+V_1$, $X=|U_0|+|U_1|$, $Y=|V_0|+|V_1|$, $\lambda=(U_0-U_1)(V_0-V_1)$ and $W_{2,3}=(ST\pm\lambda)/2$. At a heavy letter write $u=U_h$, $v=V_h$, $H=uv$, $W=W_h$.
+
+First let $ST=0$. With $S=0$ the heavy family and its singleton contribute at most $|H|+\tau Y|u|$. The deficit from the scaled raw budget is at least
+\[
+ C|W+H|-|H|+2\tau\sqrt{C(C-1)XY|H|}.
+\]
+The same holds by symmetry when $T=0$. Since $XY\ge2|W|$ and $2\tau\sqrt{2C(C-1)}>2\tau/l>1$, this is positive unless $H=W=0$. Indeed minimize on each interval split by $0,-W$ using concavity and growth at infinity. If $H=W=0$ the deficit is positive whenever the private cost is positive, by $C>1$. Thus equality requires $ST\ne0$.
+
+Normalize $S=T=1$, so $X,Y\ge1$, and let $M=\max(1,|\lambda|)$. For one heavy letter the deficit is
+\[
+ F=C|W+H|+C\tau(X|v|+Y|u|)-\E|r+wH+\tau(u+v)|-(1-b)|H|,
+\]
+where $r=\tau(R_y-y)$, $w=\tau(R_y+y)$, and $\E$ uses the displayed density. We need $F_2+F_3=1-2b$. Take the sign $\sigma(y)$ attaining the absolute value and let $\rho=\E\sigma$. The private cost minus $\rho\tau(u+v)$ is bounded below by
+\[
+   2\tau\sqrt{|H|}\sqrt{(C-|\rho|)(CM-\operatorname{sgn}(H)|\rho|)} .
+\]
+Use arithmetic-geometric mean, $X+Y\le XY+1$, $|X-Y|\le XY-1$, and $XY\ge M$. Add $C|W+H|-\E[\sigma(r+wH)]-(1-b)|H|$. For fixed $\sigma$ the resulting lower bound is strictly concave on intervals cut by $0,-W$ and tends to infinity at both unbounded ends. Thus equality requires an endpoint once the endpoint bounds below are verified.
+
+At $H=0$ the bound is at least $C|W|-b$. If $M=1$, the bound at $H=-W$ minus $W-b$ is strictly concave in $W\in[0,1]$. At zero it is nonnegative. At one use
+\[
+           \E[\sigma(r-w)]\le2\tau(\sqrt{C^2-\rho^2}-1/l).
+\]
+Indeed $\E|z-y|\le C R_z-1/l$ by integrating the density, with equality exactly on $[-l,l]$. The inequality follows by subtracting $\rho z$ and minimizing over $z$. Since $2\tau/l=2(1-b)$, the bound at one is also nonnegative.
+
+If $M>1$, write the two weights as $p=1+q,-q$ with $q>0$. At $W=p,H=-p$ the private lower bound exceeds that at $M=W=1,H=-1$ by at least $2\tau q/l>q$, since
+\[
+ p(C-|\rho|)(CM+|\rho|)\ge p^2(C^2-\rho^2).
+\]
+The subtracted terms increase by at most $q$. This gives strictly more than $1-b$. At $W=-q,H=q$ the private bound is at least $2\tau q\sqrt{2C(C-1)}>q$, giving strictly more than $-b$. At $H=0$ strictness is immediate.
+
+Consequently $M=1$, one $W$ is one and the other zero. The zero weight requires $H=0$ and then $u=v=0$ by the strict private cost. The weight one requires $uv=-1$, with $X=Y=1$ since any increase in either private coefficient costs strictly more. As $|\lambda|=1$, the light subvectors are pure. At the selected heavy letter the private sum is $2\tau R_z$ for $z=(u+v)/2$ and the integrated absolute term is $2\tau\E|z-y|$. The equality criterion for this last expectation proves both directions.
+\end{proof}
+
+\paragraph{No loss from limiting tests.}
+Normalize $D=1$. Every entry of
+\[
+       (ST,\ (S V_h,U_h T,U_h V_h)_{h=2,3})
+\]
+is bounded. Indeed $X|v|,Y|u|\le1/\tau$ and $|W|\le XY$. For $XY\ge1$ use $|H|\le1/(\tau^2XY)$ and $|W+H|\le1$, and for $XY\le1$ bound $W$ first. These entries determine all contractions below. When $XY\to\infty$, both $H$ vanish in the limit. The triangle inequality gives
+\[
+ A\le |ST|+\sum_h |H_h|+\tau\sum_h(X|V_h|+Y|U_h|)
+   \le 1+2\sum_h |H_h|.
+\]
+When $XY\to0$, the first inequality gives $A\le1+|ST|+\sum_h|W_h|$. Hence every sequence approaching $C>1$ has $XY$ bounded above and away from zero. Balancing $X=Y$ by reciprocal rescaling now puts the scores in a bounded set. Thus a subsequence converges to an actual active test. At $D=0$ the displayed contraction entries all vanish by the private terms and the two shared labels.
+
+\section{A change of decomposition}
+Fix a tuple $\mathbf h=(h_1,h_2,h_3)\in\{2,3\}^3$. Use the local vectors $e,e_{h_i}$ as the two columns that embed a binary alphabet at site $i$. Let $f_s$ be their tensor product with choices indexed by $s\in\{0,1\}^3$. Consider
+\[
+ T_{\mathbf h}=\bigotimes_i I_{h_i}+\bigotimes_i X_{h_i}
+       =\sum_{s:s_1=0}(f_s+f_{\bar s})(f_s+f_{\bar s})^\top ,
+\]
+where $\bar s$ flips all bits. The right side defines a positive measure $\nu_{\mathbf h}$ on four nonnegative rank-one matrices.
+
+We represent the left side by a signed measure $\xi_{\mathbf h}$ supported on the product mixture. For $I_h$ use masses one on $B$ and $E_h$. For $X_h$, choose an even probability law $\pi$ on $[-l,l]$ with bounded density and take
+\[
+       \frac1\tau\int\delta_{M_h(y)}\,d\pi(y)
+                  -a(\delta_B+\delta_{E_h}),\qquad a=\int R_y\,d\pi(y).
+\]
+Here $\delta_L$ is a unit point mass at $L$. The integral of matrices is exactly $X_h$. Take products for the three coordinates and add the two representations. This signed measure has bounded density relative to $\mu_1^{\otimes3}$, since both atoms at each site have positive weight and the continuous density is bounded below. In particular for sufficiently small $\eta>0$
+\[
+      \mu_\eta=\mu_1^{\otimes3}+\eta\sum_{\mathbf h}
+                   (\nu_{\mathbf h}-\xi_{\mathbf h})
+\]
+is a positive measure with integral $P^{\otimes3}$. Products of measures here and below are understood via the tensor product of their matrix arguments.
+
+\paragraph{Calculation at the active tests.}
+Normalize the light sums to one at every site. For a tuple $\mathbf h$ that disagrees with at least one selected heavy letter, only the light choice survives there. Each complementary pair has at most one surviving string. In the new measure each surviving string contributes one. In the signed measure the $I$ product gives this same number while the $X$ product contributes zero, since at a mismatched site its mean absolute contraction is $\E_\pi(R_y-y)-a=0$.
+
+For the fully matched tuple put $z_i=|u_i+v_i|/2\in[0,l]$ and $d_i=\operatorname{arsinh}z_i=|\log|u_i||$. Divide all costs by eight. The signed representation contributes
+\[
+         F_\pi(z)=1-\prod_{i=1}^3
+                   \big(a-\E_\pi|z_i-y|\big).
+\]
+Indeed $I$ gives two per site and the signed $X$ representation gives $2(\E_\pi|z_i-y|-a)$. For a complementary pair the two diagonal contributions cancel since $v_i=-1/u_i$ and the length is odd. The two cross terms have opposite signs, with mutually reciprocal absolute values. Averaging the four pairs gives the new cost
+\[
+                G(z)=\E_\epsilon\left|\sinh\big(\textstyle\sum_i
+                                \epsilon_i d_i\big)\right|
+\]
+for independent uniform signs. Negatives of $\log|u_i|$ do not affect this average.
+
+\section{Strict improvement}
+First allow $\pi=\delta_0$ provisionally. Then $F_0=1-\prod_i(1-z_i)$. The function $G$ is convex in each $z_i$ separately. With the other two terms summing to $v$ inside the hyperbolic sine, averaging the remaining sign gives
+\[
+               \max\{z_i\cosh v,\ R_{z_i}|\sinh v|\}.
+\]
+This is a maximum of convex functions. Therefore $F_0-G$ is bounded below by the multilinear interpolation of its vertex values. At a vertex with $j$ entries equal to $l$ the values are
+\[
+\begin{array}{c|rrrr}
+ j&0&1&2&3\\\hline
+ F_0&0&l&2l-l^2&3l-3l^2+l^3\\
+ G&0&l&lR&3l/2+l^3
+\end{array}
+\]
+where the last entry uses $\sinh(3d)=3\sinh d+4\sinh^3d$. Thus the difference is positive off the three coordinate axes for $0<l<1/2$.
+
+\paragraph{Turning an average gain into a uniform gain.}
+Use the probability law $\rho_l$ on $[0,l]$ with density $1/R_z^3$ below $l$ and mass $1-l/R$ at $l$. Write $k=R-l>0$. For $0\le u\le l$ put
+\[
+        f_u(z)=R_u-\max(z,u),\qquad
+        \int f_u\,d\rho_l=k .
+\]
+The identity follows by integrating $\max(z,u)$, whose mean has derivative $u/R_u$ and value $l$ at $u=l$. The function $f_u$ is exactly $a-\E_\pi|z-y|$ for the even two-point law on $\{\pm u\}$.
+
+Suppose
+\begin{equation}\label{average}
+             \int G\,d\rho_l^{\otimes3}<1-k^3 .
+\end{equation}
+There is a continuous piecewise trilinear function $Q$ on a product grid, strictly larger than $G$ everywhere and with mean $1-k^3$. Indeed take the multilinear interpolant on a sufficiently fine grid. It majorizes $G$ by separate convexity and approximates it uniformly by continuity. Add the positive difference of the desired and current means.
+
+The functions $f_u$ for grid knots $u$ span all continuous piecewise linear functions on the grid. Indeed $f_l=k$ is constant, $f_0=1-z$, and every interior knot supplies the hinge $(z-u)_+=R_u-u-f_u(z)$. Consequently
+\[
+ 1-Q(z_1,z_2,z_3)=\sum_{u,v,w}c_{uvw} f_u(z_1)f_v(z_2)f_w(z_3),
+ \qquad \sum c_{uvw}=1 .
+\]
+The last equality follows by integration using $k^3>0$. No positivity of the coefficients is required.
+
+For each term use the representation of $\bigotimes X_{h_i}$ with the indicated individual two-point laws at its three positions. Sum with coefficients $c_{uvw}$. This still represents the same matrix. With the $I$ product unchanged, the signed cost divided by eight at a fully matched tuple becomes $Q$. At any mismatch the $X$ product still gives zero, term by term. The two-point laws themselves may be singular. Replace each by an even bounded density in arbitrarily small one-sided or two-sided neighborhoods of its atoms within $[-l,l]$, using the new value of $a$ in each signed representation. The represented matrix is unchanged, and all cost functions converge uniformly by the Lipschitz property of $R_y$ and $|z-y|$. There are finitely many coefficients and $Q-G$ has positive minimum. The new signed representation therefore still gives a strict improvement, with bounded density relative to the original product measure.
+
+\paragraph{Uniformity.}
+For positive denominators set each $D_i=1$. The change in objective divided by $\eta$ is bounded and continuous in the displayed contraction entries, since each summand uses only the light sum and one heavy choice locally, with finite integrated coefficients. On the active triples it is strictly negative, by the unique matching tuple and the preceding calculation. If there were tests tending to the product optimum $C^3$ without a uniform strict decrease, each single-site ratio would tend to $C$. The compactness argument above gives a convergent subsequence to an active triple, a contradiction. Thus on some neighborhood in objective value below $C^3$ the decrease is uniformly strict. Choose $\eta>0$ small enough to preserve positivity of the measure and to keep every test outside that neighborhood uniformly below $C^3$. Zero denominators still give zero. This proves the theorem subject to \eqref{average}.
+
+\section{Verifying the average}
+For $l\le1/2$ the vertex bounds above prove \eqref{average}. Indeed $F_0$ has mean $1-k^3$, and even at $l=1/2$ the vertices with exactly two nonzero entries give a strictly positive contribution to the interpolated difference.
+
+We give a rational certificate for the rest. Put
+\[
+ z_j=\frac{2t_j}{1-t_j^2},\qquad t_j=j/1000,\qquad
+ R_{z_j}=\frac{1+t_j^2}{1-t_j^2},\qquad k_j=R_{z_j}-z_j .
+\]
+For each $237\le m\le294$ consider $l\in[z_{m-1},z_m]$.
+The law $\rho_l$ is obtained by capping at $l$ a nonnegative random variable with distribution function $z/R_z$. The maximum formula for $G$ shows it is nondecreasing in each variable. Thus it suffices to upper bound its mean at $z_m$ by a number strictly below $1-k_{m-1}^3$. We have $z_{236}<1/2<z_{237}$ and $z_{294}=147000/228391$.
+
+Take grid indices $0,10,20,\ldots$ strictly below $m$ and append $m$. For consecutive indices $i,j$ the mean relative position on the interval clipped to $[0,1]$ is $(k_i-k_j)/(z_j-z_i)$ by the identity for $f_u$. Prepend one and append zero to these means. Consecutive differences give the nonnegative weights for integrating the piecewise linear interpolant. Their tensor cube gives an upper bound for the desired mean by separate convexity. At sorted values $x\le y\le z$ and $a=R_x,b=R_y,c=R_z$ the needed rational expression is
+\[
+              G(x,y,z)=\max\{zab,(xbc+yac+zab-xyz)/2\}.
+\]
+This follows by summing the four absolute hyperbolic sines, splitting according to whether $\operatorname{arsinh} z$ exceeds $\operatorname{arsinh} x+\operatorname{arsinh} y$.
+
+The program \texttt{python -B check.py} rounds the nonnegative weights and the grid values upwards to multiples of $10^{-13}$, then sums using integer multiplication. All 58 comparisons hold with margin greater than $15/10000$. This proves \eqref{average} over the claimed range. The next interval fails this particular upper estimate. We draw no conclusion for it. \qed
+
+\paragraph{What is left open.}
+The comparison at small private mass is strictly improved at every length $n\ge3$. The construction gives no strict saving at $n=2$. The exact three-copy value and rate remain undetermined here. Write $\sqrt{1+4\tau_0^2}\arctan(2\tau_0)=1$ and $\tau_*=e^2/2-e^{-2}/8$. Exact multiplicativity on $[\tau_0,\sqrt{153}/8]$ follows from \cite{sharp,continuous}. The extension to $[\sqrt{153}/8,\tau_*]$ follows from \cite{slope}. All comparisons here use real product scores.
+
+\begin{thebibliography}{9}
+\bibitem{ktv} A. B. Khesin, A. Tung and K. Vedula.
+\href{https://arxiv.org/pdf/2308.09031v2\#page=16}{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}.
+\bibitem{continuous} Yang-Guang Yang. \emph{An optimal continuous mixture for one-copy absolute moments at small cross-cell mass}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K24/papers/continuous-mixtures/main.pdf}{CRY-01-K24}.
+\bibitem{sharp} Yang-Guang Yang. \emph{Sharp absolute-moment comparison for real product scores in a range containing the phase threshold}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K25/papers/sharp-comparison/main.pdf}{CRY-01-K25}. 
+\bibitem{slope} Yang-Guang Yang. \emph{A mixture of slopes extends the exact product-score interval for the four-letter source}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K25/papers/slope-mixture/main.pdf}{CRY-01-K25}.
+\end{thebibliography}
+\end{document}

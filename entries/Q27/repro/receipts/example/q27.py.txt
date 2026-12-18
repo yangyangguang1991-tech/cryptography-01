@@ -1,0 +1,6 @@
+Dimension and moment entries: 2 20
+Dimension and moment entries: 4 272
+Dimension and moment entries: 6 1332
+Dimension and moment entries: 8 4160
+Dimension and moment entries: 10 10100
+Dimension and moment entries: 12 20880

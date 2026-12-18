@@ -1,0 +1,131 @@
+{
+  "identifier": "CRY-01-F07",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C023",
+      "argv": [
+        "check.py"
+      ],
+      "suite": "budgets",
+      "extended": false,
+      "output": "repro/receipts/budgets/check.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:58:09Z",
+      "end": "2026-12-18T20:58:16Z",
+      "code": 0,
+      "seconds": 7.203,
+      "program_sha256": "bf601a8a7622b7db5e26bc217d9337834ff7594edf934e45158beeff1fa3cc82",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "357239e47b3de26657e632d05b86b1b824a4aee8f0a31dba2d71ef50febde7ba",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/budgets/check.py.txt",
+      "replay_sha256": "a1211fa78d932ff0821c0134d96c58e807fa0e58fa74a16c393d72357a86f7d6",
+      "published_log_sha256": "a1211fa78d932ff0821c0134d96c58e807fa0e58fa74a16c393d72357a86f7d6"
+    },
+    {
+      "id": "C025",
+      "argv": [
+        "polynomial-table.cjs"
+      ],
+      "suite": "manuscript-tests",
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/polynomial-table.cjs.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:52:33Z",
+      "end": "2026-12-18T20:52:53Z",
+      "code": 0,
+      "seconds": 20.25,
+      "program_sha256": "65328aa4624a6e2ca649603eb3a248eb0c765f258d98557cf2ee5e812519934e",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "586556e69af0596de448d4b3631bf19cb160ad560224bb5a5c2ece29d47b5185",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/manuscript-tests/polynomial-table.cjs.txt",
+      "replay_sha256": "586556e69af0596de448d4b3631bf19cb160ad560224bb5a5c2ece29d47b5185",
+      "published_log_sha256": "586556e69af0596de448d4b3631bf19cb160ad560224bb5a5c2ece29d47b5185"
+    },
+    {
+      "id": "C027",
+      "argv": [
+        "circuit.py"
+      ],
+      "suite": "tables",
+      "extended": false,
+      "output": "repro/receipts/tables/circuit.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:01Z",
+      "end": "2026-12-18T20:59:06Z",
+      "code": 0,
+      "seconds": 5.312,
+      "program_sha256": "399dbbf585494d7fbcaae2a31f3614ba07c3e554f6ec862685803fa039b94946",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "6363ea1506617083639cebfa43c6e9d79de4a6150e76e41bdf36db27c43b0584",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/tables/circuit.py.txt",
+      "replay_sha256": "a762786bb5fab95176151cc5af59c6aacc0a9410cba05e0d79be182b21cd933d",
+      "published_log_sha256": "a762786bb5fab95176151cc5af59c6aacc0a9410cba05e0d79be182b21cd933d"
+    },
+    {
+      "id": "C028",
+      "argv": [
+        "reference.py"
+      ],
+      "suite": "tables",
+      "extended": false,
+      "output": "repro/receipts/tables/reference.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:56:23Z",
+      "end": "2026-12-18T20:56:32Z",
+      "code": 0,
+      "seconds": 9.891,
+      "program_sha256": "b5968c573653af8aeb53f5436fd0aeef43504162298a16d6124b298c5aca6a58",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "57086f08e5c5c67fa176df3c7946d81bf78220d7423988e34acfb395ae3697a3",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/tables/reference.py.txt",
+      "replay_sha256": "320309d7b814821fa955ae27325709fd61d7ad8429826434dcca3ba2a74b7af7",
+      "published_log_sha256": "320309d7b814821fa955ae27325709fd61d7ad8429826434dcca3ba2a74b7af7"
+    },
+    {
+      "id": "C029",
+      "argv": [
+        "confidence.py"
+      ],
+      "suite": "confidence",
+      "extended": false,
+      "output": "repro/receipts/confidence/confidence.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:39Z",
+      "end": "2026-12-18T20:59:41Z",
+      "code": 0,
+      "seconds": 1.938,
+      "program_sha256": "5026596607775af30826060294464f306f4c9c4d8229ba7af13a58468eebcd56",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "b9f9aea0429fdc09547327c09150160bdb76ff7ee087cc917bc5fb69383adcb3",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/confidence/confidence.py.txt",
+      "replay_sha256": "ce06829fae900645fb3191245d5a40daf1ff41d95bcca0ac3e9fbe98b420e36c",
+      "published_log_sha256": "ce06829fae900645fb3191245d5a40daf1ff41d95bcca0ac3e9fbe98b420e36c"
+    }
+  ],
+  "supplementary": []
+}

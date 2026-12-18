@@ -1,0 +1,169 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={A transfer of verification scores with hidden sample positions and unrestricted simulator surplus},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{score-transfer-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 136}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{d_{\rm TV}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A transfer of verification scores with hidden sample positions and unrestricted simulator surplus}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+The disjoint input prior normalises matched simulation records simultaneously on the entire parameter cube. We use this to transfer bounded Euclidean features of a joint answer law without transferring the law itself. For one simultaneous exchange, the resulting nonsignalling lower bound depends on the individual answer alphabet sizes and a factorisation of the acceptance rule. It has no exponential dependence on the number of extra simulator calls. This estimate alone loses control for large answer alphabets. The sparse-support argument in \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F15/papers/hidden-surplus/main.pdf}{the analysis of hidden positions} gives a dimension-independent bound for fixed verifier budget and simulator cost $o(\sqrt N)$.
+\end{abstract}
+
+\section*{Relation to prior work}
+The verification problem of Canonne et al. motivates the statistical experiment. The conclusions depend on the access model, the sample budget and the privacy criterion specified in the statement~\cite{prior1}.
+
+\section{Model and bounds}
+Write $0\le a<e<1$, $a\ge e^2$, for the near and far total variation thresholds. The domain has size $2N$. A verifier with a finite private tape takes exactly $m$ samples total before sending one pair of questions $q=(q_1,q_2)$ to two provers. Oracle choice can depend on earlier samples. The honest answer law depends on the input distributions and $q$, with each individual marginal depending on its own question and the input. A nonsignalling strategy means any joint law meeting these marginal restrictions. Completeness is at least $c$ on every far input. One simulator approximates the full verifier view within total variation $\eta$ on every far input using at most $m_s$ draws. All alphabets are finite, with invalid outputs parsed by a fixed convention. No bound on the difference $m_s-m$ is imposed.
+
+Write $K_i$ for the largest size of the answer alphabet at a question to prover $i$. One may first merge answer classes as a function of the local question if this leaves the acceptance rule unchanged for all possible tapes, samples and other answers. A strategy on classes can be lifted by a fixed choice of local representatives. Set
+\[
+ \pi=\prod_{j=0}^{m-1}(1-j/N),\qquad
+ D=(4\eta+\tbinom{m_s}{2}/N)/\pi,\qquad
+ \omega=m(1/(2\sqrt N)+1/N)
+\]
+and suppose $m\le N$. For each verifier record $s$ of private coins and samples producing $q$, let $R_s(y)\in[0,1]$ be the acceptance rule on answer pair $y$. Suppose for some vectors in a Euclidean space, possibly depending on $q$,
+\[
+ R_s(y)=\langle u_s,v_{q,y}\rangle,\qquad
+        \|u_s\|\le1,\quad \|v_{q,y}\|\le\Gamma .
+\]
+This is a factorisation of the acceptance matrix at a fixed question pair. It is always available with $\Gamma\le\sqrt{K_1K_2}$ by using scaled coordinate vectors for the columns.
+
+\begin{theorem}
+Some near input admits a nonsignalling strategy with acceptance at least
+\[
+ c-(1-\pi)-\omega-D
+   -2\Gamma\sqrt D-\sqrt{D/2}(\sqrt{K_1}+\sqrt{K_2}).
+\]
+If a single answering party receives the entire question, the term involving $K_1,K_2$ can be omitted.
+\end{theorem}
+
+In particular a constant completeness--soundness gap against nonsignalling strategies is impossible when $m,m_s=o(\sqrt N)$ and $(\Gamma^2+K_1+K_2)(\eta+m_s^2/N)=o(1)$. With fixed answer alphabets it suffices that $\eta=o(1)$ under those sample conditions.
+
+\section{The matched law on all sign magnitudes}
+Use the paired inputs
+\[
+ p_t(j,z)=\frac{1+zt_j}{2N},\qquad
+ q_t(j,z)=\frac{1-zt_j}{2N}
+ \qquad(j\in[N],\ z=\pm1).
+\]
+Their distance is $\E_j|t_j|$ with uniform $j$. Let $T$ have independent coordinates uniform on $\{-e,e\}$, and let $\Omega$ have independent fair signs. Both are far priors. Independently define the preliminary near prior $Z$ by probabilities $e^2/2,e^2/2,1-e^2$ at $1,-1,0$, respectively, independently at each coordinate.
+
+A signed sample consists of an index $j$ and $u=z$ for a $p$ call, $u=-z$ for a $q$ call. Given $t$, each index is uniform and the conditional sign probabilities are $(1+ut_j)/2$. The tape and signed stream specify a record $S$. On the event of distinct indices, called clean, the distribution $\lambda$ of $S$ conditional on this event is common to all three priors. Its event probability is $\pi$. Write $J(s)$ for the sampled indices. Given clean $s$, each prior becomes a product posterior with multiplier $1+u_jt_j$ on coordinate $j\in J(s)$ and no change elsewhere. These statements follow by multiplying the signed likelihoods along the realised record. For each far input $t$ write $f_q(t)$ for the honest joint answer law.
+
+\begin{lemma}\label{normal}
+There exist vectors $g_s(t)$ of nonnegative multilinear functions on $[-1,1]^N$ depending only on coordinates outside $J(s)$, with total mass one at every input and
+\[
+              \E_{s\sim\lambda,T|s}\|f_{q(s)}(T)-g_s(T)\|_1
+              \le2D .
+\]
+\end{lemma}
+\begin{proof}
+Consider the simulator's actual sample record, its tape and the output view. On distinct actual calls the joint subprobability law of this record is identical under $T$ and $\Omega$, since every fresh signed sample is uniform before conditioning on the hidden input. Retain records with distinct actual indices and a clean output whose signed positions all match actual calls. Under the disjoint prior $\Omega$, a mismatched position on a clean report contradicts the hidden sign with conditional probability at least $1/2$ if the actual calls are distinct. Select the first mismatch after fixing the record. An unseen index has an independent fair sign and an opposite call forces contradiction. Any contradiction is impossible for the real verifier, so the mass of these mismatched records is at most $2\eta$. The bound applies to both far priors by the identical record law. Actual repeated calls have probability at most $\binom{m_s}{2}/N$.
+
+For each retained simulator record $w$ use its common mass $b_w$, actual index set $I(w)$ and actual signed values $u_j(w)$. On each clean record with $\lambda(s)>0$, define the unnormalised law
+\[
+ h_{s,y}(t)=\frac1{\pi\lambda(s)}
+  \sum_{w\ {\rm retained\ reporting}\ (s,y)}
+     b_w\!\!\prod_{j\in I(w)\setminus J(s)}(1+u_j(w)t_j).
+\]
+The signed likelihood factors on the matched calls give exactly the real posterior. Thus with either $X=T$ or $X=\Omega$,
+\[
+  \E_{s\sim\lambda,X|s}\|f_{q(s)}(X)-h_s(X)\|_1\le D .
+\]
+Indeed the original joint $\ell_1$ error, with the latent input included, is at most $2\eta$, and deletion on clean reports costs at most another $2\eta+\binom{m_s}{2}/N$ before division by $\pi$.
+
+At each vertex $\omega'$ of the sign cube normalise $h_s(\omega')$ to total mass one, with a fixed default probability vector at zero mass. Denote the result by $g_s(\omega')$. The normalisation has $\ell_1$ cost exactly $|\sum_y h_{s,y}(\omega')-1|$, with mean at most $D$ under the disjoint posterior. Extend $g_s$ multilinearly to the cube. Explicitly this is the expectation of the vertex vector on independent signs of means $t_j$. The vector stays nonnegative with total mass one and depends only on unobserved coordinates. The same extension reproduces $h_s$ by multilinearity. In the far $T$ posterior, independently completing each unobserved $T_j$ to a sign with that mean gives independent fair signs on the unobserved indices. Jensen's inequality therefore bounds the mean $\ell_1$ difference between $g_s(T)$ and $h_s(T)$ by $D$. Combining the two bounds proves the lemma.
+\end{proof}
+
+\section{Transfer of features}
+For a function $F$ on $\{-e,e\}^N$, denote by $UF$ its multilinear extension evaluated on $\{-1,0,1\}^N$. This operation applies to vector functions coordinatewise. For each fixed clean $s$,
+\[
+             \E_{Z|s}\|UF(Z)\|^2=\E_{T|s}\|F(T)\|^2 .
+\]
+The unconditioned moments through order three agree for each coordinate, being $1,0,e^2,0$. A squared multilinear extension has degree at most two in each variable and the posterior adds at most one degree there. Independence gives the identity. In particular $Ug_s(Z)=g_s(Z)$.
+
+Use the preliminary near experiment conditional on a clean record. Set
+\[
+   L(q,Z)=\E[g_S(Z)\mid q,Z],\qquad
+   L_i(q_i,Z)=\E[g^{(i)}_S(Z)\mid q_i,Z],
+\]
+where the superscript means an answer marginal. These are probability vectors. They need not be consistent yet.
+
+For the joint question consider $F_q(T)=\sum_y f_{q,y}(T)v_{q,y}$ and the target feature $V_s(t)=\sum_y g_{s,y}(t)v_{q(s),y}$. Since $UV_s(Z)=V_s(Z)$, the conditional mean of $V_S(Z)$ given $(q,Z)$ has expected squared error at most that of $UF_q(Z)$. This conditional mean is exactly the mean feature under $L(q,Z)$. By the isometry, Lemma~\ref{normal} and $\|f-g\|_1\le2$,
+\begin{align*}
+ \E\left\|\sum_y L_y(q,Z)v_{q,y}-V_S(Z)\right\|^2
+ &\le \E\|F_q(T)-V_S(T)\|^2\\
+ &\le\Gamma^2\E\|f_q(T)-g_S(T)\|_1^2\le 4\Gamma^2D .
+\end{align*}
+Thus $L$ changes the target's mean acceptance by at most $2\Gamma\sqrt D$, by the bound on $\|u_s\|$ and Cauchy--Schwarz. This already suffices in the single-party case.
+
+For each $i$, both the marginal $L^{(i)}(q,Z)$ and the individual predictor $L_i(q_i,Z)$ are conditional means of the same target marginal $g^{(i)}_S(Z)$, given nested information. The former has at least as much information. The squared distance between these two conditional means is bounded in expectation by the squared error of the latter, by orthogonality of conditional expectation. The predictor $U f^{(i)}_{q_i}(Z)$ is available with just the individual question and $Z$. It follows that
+\begin{align*}
+ \E\|L^{(i)}(q,Z)-L_i(q_i,Z)\|_2^2
+ &\le\E\|U f^{(i)}_{q_i}(Z)-g^{(i)}_S(Z)\|_2^2\\
+ &=\E\|f^{(i)}_{q_i}(T)-g^{(i)}_S(T)\|_2^2
+ \le 2D .
+\end{align*}
+The last step uses that each entry of a probability vector is in $[0,1]$ and taking a marginal contracts the $\ell_1$ distance. Cauchy--Schwarz bounds the mean total variation between the marginal and the individual predictor by $\sqrt{K_iD/2}$.
+
+For each fixed $q,Z$, couple each marginal of $L$ maximally to $L_i$. Draw the joint pair from $L$ and apply the two conditional coupling kernels locally to the drawn answers. The resulting joint kernel has exactly the individual marginals $L_i$ and loses at most the sum of the two total variations in acceptance. Assign defaults to unsupported individual questions and use the product of individual marginals on unsupported pairs. The resulting strategy is nonsignalling at every fixed $Z$.
+
+\section{Completing the comparison}
+On clean records the average target score $\E\sum_y R_S(y)g_{S,y}(Z)$ equals its counterpart with $T$ by the common record law and multilinearity. This counterpart differs from the honest clean acceptance by at most $D$, since $g_S$ and $f_q$ are probability vectors and their mean $\ell_1$ distance is at most $2D$. The cost of dropping unclean records is at most $1-\pi$. Finally, if the number of nonzero $Z_j$ exceeds $\lfloor aN\rfloor$, replace the excess by zero in a fixed order. The expected number of changed indices is at most $\sqrt N/2+1$ by the variance bound for a binomial variable and $e^2\le a$. At each fixed $Z$, use the strategy constructed with it also on the clipped input. Coupling the identical sample indices and coins loses at most $\omega$ in average acceptance. The average now ranges over near inputs and valid strategies, giving at least one such input and strategy that meet the theorem.
+
+\paragraph{Scope.}
+The transfer depends on the complexity of the verifier's decision through the factorisation and on the individual answer sizes through the marginal correction. None of these estimates requires the full simulated answer law to transfer in variation distance. Neither the argument nor its constants imply a bound independent of both the factorisation and answer sizes.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}.
+\end{thebibliography}
+\end{document}

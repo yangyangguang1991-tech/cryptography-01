@@ -1,0 +1,39 @@
+{
+  "identifier": "CRY-01-Q09",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C161",
+      "argv": [
+        "clifford-directions.cjs"
+      ],
+      "suite": "manuscript-tests",
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/clifford-directions.cjs.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T21:00:19Z",
+      "end": "2026-12-18T21:00:20Z",
+      "code": 0,
+      "seconds": 1.375,
+      "program_sha256": "d696cf27300f2330d8839ad6eef539a9236178981dd35577c381d4ec232b4022",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "8a3d1d181b2d641579530c541853d1bf9241495360bf7fde9b6a21c848d2d997",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/manuscript-tests/clifford-directions.cjs.txt",
+      "replay_sha256": "8a3d1d181b2d641579530c541853d1bf9241495360bf7fde9b6a21c848d2d997",
+      "published_log_sha256": "8a3d1d181b2d641579530c541853d1bf9241495360bf7fde9b6a21c848d2d997"
+    }
+  ],
+  "supplementary": []
+}

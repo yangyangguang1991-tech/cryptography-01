@@ -1,0 +1,1 @@
+36 exact spectra; 15 continuous erasure bounds; 4369 swaps

@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite CRY-01-L01 in Cryptography, Volume I. Cite the underlying papers separately."
+type: dataset
+title: "CRY-01-L01 — Binary local simultaneous state discrimination for any number of players"
+version: "1.0.0"
+authors:
+  - family-names: "Yang"
+    given-names: "Yang-Guang"
+    orcid: "https://orcid.org/0000-0001-9236-7544"
+license:
+  - CC-BY-4.0
+  - MIT
+abstract: "A common random threshold attains the optimal joint guessing value for a single binary target with classical questions and arbitrary finite player count under the stated resource assumptions."
+url: "https://github.com/yangyangguang1991-tech/cryptography-01/tree/main/entries/L01"

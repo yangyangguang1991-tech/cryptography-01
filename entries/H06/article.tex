@@ -1,0 +1,78 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Layered sets, local balance and adaptive recursion},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{H06-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-H06}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Layered sets, local balance and adaptive recursion}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+For a forced-one family ordered by inclusion, assume all minimal members are on level one and every cover joins consecutive levels. Assume that members at the same level have equal size. With a common port parameter, local balance then permits an exact scalar survival recursion. This covers a single maximal member with regular layers and extends to a prefix-dependent recursion for asymmetric families. The one-step retention probability from level $j$ to a random child is $n_{j-1}/n_j$ for an individual port, where $n_j$ is the common member size.
+\end{abstract}
+
+\section{Mathematical setting}
+A port is a binary query. A hidden member of a family of sets specifies which ports must answer one on the positive instance. Under the null law, port answers follow the specified baseline distribution. Perfect completeness accepts every positive instance. The privacy condition concerns the entire honest view, including the record of queries.
+
+\section{Argument}
+Write the layer sizes as $0=n_0<n_1<\cdots<n_h$. At level $j$, sample uniformly in the current member and take the common background probability $q$. On a zero the first omission in a fixed saturated chain has probabilities $(n_l-n_{l-1})/n_j$ for transition to level $l-1$, $1\le l\le j$. Thus $u_{j,t}=q u_{j,t-1}+(1-q)\sum_{l=1}^j(n_l-n_{l-1})u_{l-1,t-1}/n_j$, with $u_{0,t}=0$ and $u_{j,0}=1$ for positive levels. A locally balanced distribution on children realizes the same probabilities against any chosen port. Projective subspaces over the field of order $b$ have $n_j=(b^j-1)/(b-1)$ and this balance by basis symmetry.
+
+\section{Scope and limitations}
+Local balance suffices for the displayed formula. Without it, a different scalar recursion can still exist. For a five-port root with children $\{1,2\}$, $\{1,3\}$ and $\{4,5\}$ the retention probabilities at ports one and four sum to one and cannot both equal $2/5$. Uniformly choosing between these two ports nevertheless gives survival probability $1/2$ conditional on a zero at the root, as proved in the accompanying chain analysis.
+
+\section{Relation to prior work}
+The hidden-set formulation is motivated by sample verification. The stated balance condition on the conditional law suffices for our layer formula~\cite{prior1}.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2,cry3}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Sharp survival asymptotics and finite rational certificates}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/H06/papers/leading-constants/main.pdf}{CRY-01-H06}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{Exact simulation with four stopping rules}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/H06/papers/sequential-experiments/main.pdf}{CRY-01-H06}, \emph{Cryptography, Volume I}.
+\bibitem{cry3} Yang-Guang Yang. \emph{Private queries and saturated chains}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/H06/papers/hidden-chains/main.pdf}{CRY-01-H06}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}.
+\end{thebibliography}
+\end{document}

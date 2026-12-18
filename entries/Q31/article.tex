@@ -1,0 +1,75 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Sparse matrices between Boolean layers and Johnson graphs},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{Q31-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-Q31}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Sparse matrices between Boolean layers\\ and Johnson graphs}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+Consider two Boolean layers with source density tending to $\tau$ and base-two log size budgets per coordinate tending to $r,u$. Delete $a$ elements and insert $b$ elements, for fixed nonnegative integers $a,b$ with $a+b>0$. The maximum incidence norm divided by $n^{a+b}$ tends to $[x(1-x)]^{(a+b)/2}/(a!b!)$, where $0\le x\le1/2$ and $H_2(x)=\min(r,u,H_2(\tau))$.
+\end{abstract}
+
+\section{Argument}
+The proof compares layer operators with their short paths in the cube. The entropy constraint bounds the effective density on both sides. For a fixed source and target at the prescribed distance, the orders of the moves give the factorials. Additional paths can only increase the comparison operator entrywise. The matching construction realizes a common effective density while respecting both size budgets. At $a=b$ it can use the same family and gives the leading induced Johnson-graph spectral radius.
+
+\section{Scope and limitations}
+Whole-cube spectral estimates are prior inputs. The binary entropy inverse on the lower branch is convex. Concavity is used for its composite with the spectral profile. If either entropy rate is zero, only the normalized leading term vanishes. The argument does not address growing distances or lower-order terms.
+
+\section{Relation to prior work}
+We use cube estimates by Samorodnitsky and joint work by Polyanskiy and Samorodnitsky. Here the two layers are linked by $a$ deletions and $b$ insertions. Their sizes can differ by more than one, or coincide~\cite{prior1,prior2,prior3}.
+
+\paragraph{Supporting manuscript.} See~\cite{cry1} for details and the scope of the argument.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Sparse matrices between Boolean layers and the spectral profile of Johnson graphs}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q31/papers/boolean-layers/main.pdf}{CRY-01-Q31}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Alex Samorodnitsky. \emph{A modified logarithmic Sobolev inequality for the Hamming cube and some applications}. \href{https://arxiv.org/abs/0807.1679v1}{arXiv:0807.1679v1 (2008)}.
+\bibitem{prior2} Yury Polyanskiy, Alex Samorodnitsky. \emph{Improved log-Sobolev inequalities, hypercontractivity and uncertainty principle on the hypercube}. \href{https://arxiv.org/abs/1606.07491v3}{arXiv:1606.07491v3 (2019)}.
+\bibitem{prior3} Alex Samorodnitsky. \emph{On the OpenAI whole-cube bound}. \href{https://arxiv.org/abs/2609.26050v1}{arXiv:2609.26050v1 (2026)}.
+\end{thebibliography}
+\end{document}

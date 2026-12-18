@@ -1,0 +1,267 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Sequential measurements and sharp leading bounds for the Clifford monogamy game},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{sequential-entropy-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 138}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\Ent}{S}
+\newcommand{\od}{\mathcal O}\newcommand{\cc}{\mathcal C}\newcommand{\ee}{\mathbb E}
+\title{Sequential measurements and sharp leading bounds for the Clifford monogamy game}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We approximate the observables of one receiver by compatible observations obtained sequentially. An entropy estimate bounds the resulting loss and gives the sharp leading term for weighted Clifford monogamy when the dimension and the key distribution satisfy the stated growth condition.
+\end{abstract}
+
+\section*{Relation to prior work}
+We consider the joint guessing problem of Botteron et al. with an explicit restriction on one receiver's dimension. This restriction must be retained when taking limits~\cite{prior1}.
+
+Let $\Gamma_i$ be pairwise anticommuting self-adjoint unitaries on the referee,
+and let $p_i>0$ be the key probabilities, with $\sum p_i=1$.
+Write $r=(\sum_i p_i^2)^{1/2}$, $h=\max_i p_i$, and $q_i=p_i^2/r^2$.
+The two receivers have binary observables $B_i,C_i$ on separate tensor factors.
+Their simultaneous success probability is denoted by $\omega$.
+When proving an upper bound we may assume the observables are reflections.
+For a fixed state and the other receiver's measurements each binary observable
+can be extremized separately. Equivalently a self-adjoint contraction is an
+average of spectral threshold reflections, and the payoff is linear in that observable.
+Throughout, logarithms are natural. Hilbert--Schmidt norms are unnormalized.
+
+\begin{theorem}
+If Bob's dimension is $d$, then for any integer $T\ge1$,
+\[
+ 4\omega-2\le 2r+4\sqrt2\,r\sqrt{d\log(d)/T}+16dTh.
+ \tag{1}
+\]
+Consequently the optimal probability is $(1+r+o(r))/2$ whenever
+$d^2\log(d)h/r\longrightarrow0$ and $d\ge2$. The unrestricted lower bound
+$(1+r)/2$ is attained by deterministic receivers and a top eigenstate of a
+signed sum of referee observables (choose the signs, if necessary).
+For the uniform prior it suffices that $d^2\log(d)=o(\sqrt K)$.
+For $d=1$ the one-sided upper bound $(1+r)/2$ holds directly. With a free referee the preceding eigenstate attains it. For a fair ciphertext $(I+s\Gamma_i)/D$ in dimension $D$ with traceless generators, a scalar receiver cannot beat $1/2$, which common fixed answers attain. With at least two dimensions on each side, measure $\sum_i p_i\Gamma_i/r$ before disclosure and send the sign to each receiver in orthogonal states. This observable squares to identity. By trace orthogonality its mean on that ciphertext is $s p_i/r$, giving average success $(1+r)/2$. All readable output flags count toward the dimension.
+\end{theorem}
+
+\begin{theorem}
+For a pure physical strategy let $\lambda_a$ be the Schmidt probabilities for
+the cut Bob versus referee and Charlie. Put $Z=\sum_a\sqrt{\lambda_a}$,
+$\mu_a=\sqrt{\lambda_a}/Z$, and $\nu=Z^{3/2}\lambda_1^{1/4}$,
+where $\lambda_1=\max_a\lambda_a$. Whenever $Z$ and $\Ent(\mu)$ are finite,
+every integer $T\ge1$ gives
+\[
+ 4\omega-2\le 2r+4\sqrt2\,r\nu\sqrt{\Ent(\mu)/T}+16Z^2T^2h.
+ \tag{2}
+\]
+Neither receiver has a dimension or measurement-count restriction.
+For uniform keys, a uniform bound on $Z$ alone, equivalently on the
+order-$1/2$ R\'enyi entanglement entropy $2\log Z$, implies
+$\omega\le(1+r)/2+O_Z(r(r\log^2 K)^{1/5})$ as $K\to\infty$,
+also for infinite Schmidt rank.
+\end{theorem}
+
+\section{An operator bound with arbitrary coefficients}
+Write $\cc_p(U)=\sum_i p_i\Gamma_i U_i$, $X_p=\cc_p(B)$,
+$\Phi=\sum_iq_i\operatorname{Ad}_{B_i}$,
+$\Delta_i(A)=(A+B_iAB_i)/2$, $\od_i=I-\Delta_i$, and
+$\Pi=\sum_iq_i\Delta_i=(I+\Phi)/2$.
+These maps act on Bob and act trivially on the referee.
+For self-adjoint $U_i$ put $H=\cc_p(U)$ and
+\[
+ Y_i=\frac{q_i}{p_i}\od_i(H-p_i\Gamma_i U_i),\qquad J_i=\Gamma_iB_i.
+\]
+Then $Y_i$ anticommutes with $B_i$ and commutes with $J_i$. The second
+assertion follows termwise since only $j\ne i$ appear, and $\Gamma_i$
+anticommutes with $\Gamma_j$ while $B_i$ anticommutes with $\od_i(U_j)$.
+Let $f(y)=\sqrt{1+y^2}-y$. It is positive and $f(-y)f(y)=1$.
+For the referee--Bob marginal $\sigma$,
+\[
+ 4\omega-2\le
+ \big\langle 2X_p-\ee_pY_i-\ee_pJ_iY_i+\ee_pY_i^2\big\rangle_\sigma .
+ \tag{3}
+\]
+Indeed $4\omega=1+\langle X_p\rangle+
+\ee_p\langle(\Gamma_i+B_i)C_i\rangle$.
+Writing $P_i=I+J_i$ and $F_i=f(Y_i)$, that last correlation at fixed
+$i$ is bounded above by $\|\sqrt{\sigma}P_iB_i\sqrt{\sigma}\|_1$.
+Factor the argument as
+$(\sqrt{\sigma}P_i^{1/2}F_i^{1/2})(F_i^{-1/2}P_i^{1/2}B_i\sqrt{\sigma})$.
+Both factors have squared Hilbert--Schmidt norm $\Tr(\sigma P_i F_i)$
+since $B_iF_i^{-1}B_i=F_i$. Schatten H\"older and
+$F_i\preceq I-Y_i+Y_i^2/2$, $0\preceq P_i\preceq2I$ imply (3).
+The following identities are exact:
+\[
+ \ee_p Y_i=(I-\Pi)H-\sum_i q_i p_i\Gamma_i\od_i(U_i),\qquad
+ \ee_pJ_iY_i=\tfrac12\{X_q,H\}
+       -\tfrac12\sum_i q_i p_i\{U_i,B_i\}.
+ \tag{4}
+\]
+For the second, move each $\Gamma_i$ past the terms of $H$, using
+$\{\Gamma_i,\Gamma_j\}=2\delta_{ij}I$, and subtract the omitted
+diagonal. If $\sup_i\|U_i\|\le2t$ the two diagonal terms of (4)
+contribute at most $4th$ in total to (3).
+
+\section{A compatible approximation from sequential observations}
+Choose a density operator $\eta$ on Bob and purify it in its eigenbasis,
+using an auxiliary reference $R$. This $\eta$ is a test input, independent
+of the game's referee. In each of $T$ rounds, independently draw $j$ with
+law $q$ and record the result of the projective measurement of $B_j$.
+Let $Z_t$ be the complete record through round $t$, and $J,X$ the
+new setting and binary outcome in round $t+1$. The chain rule and the
+Holevo bound for the classical transcript give
+\[
+ \sum_{t=0}^{T-1}I(R:X\mid Z_t,J)
+ =I(R:Z_T)\le \Ent(\eta).
+\]
+Thus some $0\le t<T$ has conditional mutual information at most
+$\Ent(\eta)/T$. For that $t$, let $E_z$ be the POVM of the record and set
+$c_i(z)=\ee[X\mid Z_t=z,J=i]$ on the test input. For probability-zero
+records choose any $c_i(z)\in[-1,1]$. The observables
+$D_i=\sum_z c_i(z)E_z$ are jointly measurable. Moreover,
+\[
+ \|\cc_p(D)\|\le r,\qquad
+ \ee_q\|\sqrt\eta(\Pi^t B_i-D_i)\sqrt\eta\|_{\rm HS}^2
+ \le \frac{4\|\eta\|\Ent(\eta)}{T}.
+ \tag{5}
+\]
+The first inequality follows from
+$\|\sum_i p_i c_i(z)\Gamma_i\|\le r$ for every $z$.
+For the second, at a fixed $i,z$ replace the next outcome with a coin
+having its actual conditional distribution and independent of $R$.
+The relative entropy of actual versus simulated states, with $i,z$ retained
+and averaged, is exactly the conditional mutual information. Discarding $z$
+cannot increase it. At fixed $i$, the two remaining classical--quantum
+states on $X,R$ have marginal $\eta^{\mathsf T}$ on $R$,
+and each is bounded above by $\|\eta\|I$. Their difference has two
+diagonal blocks $\pm[\sqrt\eta(\Pi^t B_i-D_i)\sqrt\eta]^{\mathsf T}/2$,
+because forgetting previous results applies the Heisenberg map $\Pi^t$.
+For density matrices $P,Q\preceq aI$, one has
+$D(P\|Q)\ge\|P-Q\|_{\rm HS}^2/(2a)$. The Hessian of $\Tr P\log P$ in
+an eigenbasis has divided-difference coefficients of the logarithm,
+each at least $1/a$. Integrate along the segment, with a positive
+regularization followed by a limit on the boundary. For infinite rank
+one can compress both states to finite subspaces, put the discarded
+probability in finitely many additional classical diagonal entries each
+bounded by $a$, apply data processing and let the subspaces increase.
+This proves (5).
+Take throughout the following estimates
+\[
+ U_i=2\sum_{s=0}^{t-1}\Pi^s B_i,\qquad H=\cc_p(U),\qquad R_i=\Pi^t B_i-D_i .
+\]
+Thus $\|U_i\|\le2t$ and $2X_p-(I-\Pi)H=2\cc_p(D)+2\cc_p(R)$.
+
+\section{Dimension-dependent estimates}
+For any family of $d$-dimensional coefficients,
+\[
+ \|\cc_p(U)\|\le\sqrt2\,r(\ee_q\|U_i\|_{\rm HS}^2)^{1/2}.
+ \tag{6}
+\]
+For each matrix entry use
+$\|\sum_i z_i\Gamma_i\|\le\sqrt{2\sum_i|z_i|^2}$ by separating real and
+imaginary parts. The norm of the resulting block operator is bounded by
+the Frobenius norm of its matrix of block norms.
+Take $\eta=I/d$ in (5); this gives $\ee_q\|R_i\|_{\rm HS}^2\le4d\log d/T$.
+Also $\|X_q\|\le\sqrt{2d}\|q\|_2\le\sqrt{2d}\,h/r$ and
+$\|H\|\le2t\sqrt{2d}\,r$. For the square contribution in (3), (6) yields
+\[
+ \ee_p\|Y_i\|^2\le2r^2\max_i(q_i/p_i)
+  \ee_{j\sim q}\ee_{i\sim q}\|\od_i(U_j)\|_{\rm HS}^2
+ \le8dth.
+\]
+Indeed $\od_i$ is an orthogonal projection in Hilbert--Schmidt space.
+The inner mean is $\langle U_j,(I-\Pi)U_j\rangle_{\rm HS}$,
+at most $4td$, since $0\preceq\Pi\preceq I$ on that space and
+$(1-u)(1+u+\cdots+u^{t-1})^2\le t$ on $[0,1]$.
+Combining these bounds with (3)--(5) gives (1).
+Choose $T$ to be the larger of one and the ceiling of
+$((\log d)r^2/(dh^2))^{1/3}$; the relative error is
+$O((d^2\log(d)h/r)^{1/3}+dh/r)$.
+
+\section{A bound in terms of the physical state}
+On the cut Bob versus referee and Charlie write the normalized pure state
+as $\psi=\sum_a\sqrt{\lambda_a}\,u_a\otimes v_a$,
+where $v_a$ belongs to Bob. The family $\Gamma_i u$ is real-orthonormal
+for any unit vector $u$, with identities on Charlie implicit.
+Its complex synthesis operator has norm at most $\sqrt2$,
+by splitting complex coefficients into real and imaginary parts. In
+particular $\sum_i|\langle u_a,\Gamma_i u_b\rangle|^2\le2$.
+For $\sup_i\|A_i\|\le M$ the triangle inequality over Schmidt vectors
+and the synthesis bound tensored with the identity on Bob imply
+\[
+ \|\cc_p(A)\psi\|\le\sqrt2\,rMZ.
+ \tag{7}
+\]
+Apply (5) with the density matrix $\mu=\sum_a\mu_a|v_a\rangle\langle v_a|$.
+Termwise Cauchy--Schwarz in the key index and then Jensen with the
+probability weights $\mu_a\mu_b$ yield
+\[
+ \begin{aligned}|\langle\cc_p(R)\rangle_\psi|
+ &\le\sqrt2\,r\sum_{a,b}\sqrt{\lambda_a\lambda_b}
+   (\ee_q|\langle v_a,R_i v_b\rangle|^2)^{1/2}
+ \\ &\le\sqrt2\,rZ^2(\ee_q\|\sqrt\mu R_i\sqrt\mu\|_{\rm HS}^2)^{1/2}
+ \le 2\sqrt2\,r\nu\sqrt{\Ent(\mu)/T}.\end{aligned}
+\]
+By (7), $|\langle\{X_q,H\}/2\rangle|\le4tZ^2h$.
+For each $i$, (7) applied to the family
+$\mathbf1_{j\ne i}\od_i(U_j)$ bounds
+$\|Y_i\psi\|^2\le8t^2r^2 Z^2(q_i/p_i)^2$.
+The $p$-average of $(q_i/p_i)^2$ is $\sum_i p_i^3/r^4\le h/r^2$.
+Using $Z\ge1$ establishes (2). For fixed $Z,\Ent(\mu)$ and $h/r\to0$,
+the relative error can, for example, be taken $O((h/r)^{1/5})$.
+If a fixed order-$\alpha$ R\'enyi entropy, $\alpha<1/2$, is bounded, then
+both $Z$ and $\Ent(\mu)$ are bounded since
+$\sum\mu_a^{2\alpha}=\sum\lambda_a^\alpha/Z^{2\alpha}$.
+Finally, for uniform keys and bounded $Z$ truncate to the $D=K^2$
+largest Schmidt probabilities. Their discarded sum is at most
+$\sqrt{\lambda_{D+1}} Z\le Z^2/D$. The normalized truncated state
+changes any success probability by at most $Z/\sqrt D$,
+has bounded $Z'$ and $\Ent(\mu')\le\log D$. In (2) take a positive
+integer $T$ comparable to $(\log K/r^2)^{1/5}$.
+This proves the stated uniform-prior rate without assuming finite rank.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. \emph{Towards Unconditional Uncloneable Encryption}. \href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}. \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=12}{p. 12}.
+\end{thebibliography}
+\end{document}

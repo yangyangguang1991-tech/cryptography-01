@@ -1,0 +1,14 @@
+{
+  "status": "All exact finite sanity checks passed; the general theorem rests on the analytic proof.",
+  "coverage": {
+    "flat_tensor_identity": 196,
+    "full_transcript_TV_and_joint_cheating_optimum": 98,
+    "one_time_pad_plaintexts": 510,
+    "xor_distance_identity": 48,
+    "polarized_pointwise_likelihoods": 12210,
+    "exact_parameter_inequalities": 30
+  },
+  "arithmetic": "Python Fraction, exact integer enumeration; no floating point",
+  "script_sha256": "4ba2c475d77bee54f93c9d3e0312775c66cef72bb372461c12330664614b6b8d",
+  "seconds": 7.531
+}

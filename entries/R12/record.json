@@ -1,0 +1,71 @@
+{
+  "id": "R12",
+  "title": "A directed-cycle criterion for asymmetric flags",
+  "topic": "Secret-key rates, source models and quantum side information",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "directed-cycles"
+  ],
+  "check_suites": [
+    "cycles"
+  ],
+  "commands": [
+    {
+      "suite": "cycles",
+      "argv": [
+        "verify-cycles.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/cycles/verify-cycles.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Amin Gohari, Onur Günlü, Gerhard Kramer. Coding for Positive Rate in the Source Model Key Agreement Problem. arXiv:1709.05174v7 (2020)",
+      "url": "https://arxiv.org/abs/1709.05174v7"
+    },
+    {
+      "title": "Shin Sun, Daniel Bhatti, David Elkouss. Existence of bound secrecy in six-state quantum key distribution. arXiv:2611.37185v2 (2026)",
+      "url": "https://arxiv.org/abs/2611.37185v2"
+    },
+    {
+      "title": "Ansh Mishra, Aryan Senthilkumar. Resolution of the BB84 bound-secrecy problem and exact limits of classical key distillation. arXiv:2612.06566v1 (2026)",
+      "url": "https://arxiv.org/abs/2612.06566v1"
+    },
+    {
+      "title": "Ueli Maurer, Stefan Wolf. Unconditionally Secure Key Agreement and the Intrinsic Conditional Information. IEEE Transactions on Information Theory 45 (1999), 499–514",
+      "url": "https://crypto.ethz.ch/publications/MauWol99a.html"
+    },
+    {
+      "title": "arXiv 1709.05174, page 9",
+      "url": "https://arxiv.org/pdf/1709.05174#page=9"
+    },
+    {
+      "title": "arXiv 2612.06566",
+      "url": "https://arxiv.org/abs/2612.06566"
+    },
+    {
+      "title": "Tejasvi Singh Tomar. The PPT² conjecture through a qutrit: diagonal-unitary twirls when the coherence matrix has rank at most two. Public manuscript",
+      "url": "https://www.mefyi.com/papers/ppt2-qutrit-twirls/"
+    },
+    {
+      "title": "The PPT² conjecture through a qutrit: diagonal-unitary twirls when the coherence matrix has rank at most two, Lemma 6.3",
+      "url": "https://www.mefyi.com/papers/ppt2-qutrit-twirls/ppt2-qutrit-twirls.pdf#page=37"
+    },
+    {
+      "title": "The PPT² conjecture through a qutrit: diagonal-unitary twirls when the coherence matrix has rank at most two, Lemma 7.4",
+      "url": "https://www.mefyi.com/papers/ppt2-qutrit-twirls/ppt2-qutrit-twirls.pdf#page=40"
+    }
+  ],
+  "scope": "On at most three symbols the short cycles exhaust simple cycles. On four cyclic labels take weights $1,1/2,4,4$ by displacement. All short tests pass and the forward four-cycle has product $1/16$. The longer-cycle positive-key question is left open. The equivalence uses one common matching flag and distinct ordered error flags. Other disclosures need a separate analysis.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-R12",
+  "collection_id": "CRY-01",
+  "statement": "On matches Eve sees one common flag and on errors the ordered pair. With positive diagonal masses $d_i$, absence of a directed cycle with $\\prod P_{ij}<\\prod d_i$ characterizes zero intrinsic information and separability of the corresponding coherent state. A violating cycle of length two or three suffices for positive key.",
+  "relation_to_prior_work": "The comparison uses the classical positivity criterion of Gohari, Günlü and Kramer and the flag models in the recent QKD literature. The key-generation implication of the cycle test is restricted to the indicated short cycles. The separability equivalence follows also from Tomar, Lemmas 6.3 and 7.4, in coherence rank one. We give the specialization explicitly in the directed-cycles paper. Zero intrinsic information and positive key for short violations require the separate classical arguments."
+}

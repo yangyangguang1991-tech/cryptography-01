@@ -1,0 +1,81 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={A conditional spectral bound for affine threshold functions},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{A08-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-A08}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.01}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{A conditional spectral bound\\ for affine threshold functions}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+For independent coordinate retention with probability $p$, if every balanced sign in odd dimension obeys the revised Gaussian erasure bound for $0<p<1/2$, every affine threshold sign $f$ obeys $W_0(f)+W_1(f)\ge 2/\pi$. Here $W_j$ sums squared Walsh coefficients of degree $j$.
+\end{abstract}
+
+\section{Argument}
+Use the tie-free homogenization of Fang and Wang~\cite[Observation~1, p.~11]{prior4}. Remove threshold ties by an arbitrarily small perturbation preserving the finite classification. Homogenize with one fresh sign and add a dummy coordinate for parity as needed. The odd lift $F$ has singleton weight $w=W_0(f)+W_1(f)$. Conditional on a revealed face, pair completions by negating the hidden signs. Equal outputs of a strict homogeneous threshold all have the sign of the revealed sum. Thus $2\Phi_p(F)=1-S_F(1-2p)$ by oddness. The conjecture implies $S_F(\rho)\ge2\arcsin(\rho)/\pi$. Divide by $\rho$ and let it decrease to zero. More precisely, if $w=2/\pi-\delta$ then $S_F(\rho)\le w\rho+(1-w)\rho^3$ gives a violation for $0<\rho<\sqrt{\delta/(1-w)}$.
+
+The exact calculation in \texttt{proofs/lifts.py} checks twenty lifts, including threshold ties and parity adjustments. At three rational reveal probabilities per lift it compares the optimal signed face sums with the probability of disagreement under independent flips. The Gaussian bound remains a hypothesis.
+
+For an arbitrary sign the face pairing gives only an upper bound by the probability of equal signs. Equality requires no face with both types of same-sign pairs at positive probability. The restricted calculations here concern ordered self-dual signs through nine variables. Further comparison problems concern even majorities with an independent tie rule and a fixed large coefficient with a diffuse Gaussian remainder. The limiting benchmark is $2\arcsin\sqrt p/\pi$.
+
+\newpage \section{Scope and limitations}
+The singleton weight alone does not determine the full erasure curve. The finite spectral comparison is restricted to the specified classes and cannot be used as a nine-variable optimum over all balanced signs. The executable examples check 20 affine lifts and 60 erasure comparisons. The implication is proved analytically and assumes the revised conjecture.
+
+\section{Relation to prior work}
+Conjecture 2 of Kamath, Kumar and Manurangsi is the premise. Ivanisvili and Xie treat the original erasure problem. The target is the Benjamini--Kalai--Schramm conjecture, in the degree-zero-plus-one formulation of Fang and Wang, Conjecture 3. The homogenization is their Observation~1. O'Donnell states the same uniform constant in Conjecture~5.3~\cite{odonnell}. We make no fixed-dimensional equal-weight extremality claim. Only the conditional implication is asserted~\cite{prior1,prior2,prior3,prior4}.
+
+\paragraph{Supporting manuscript.} See~\cite{cry1} for details and the scope of the argument.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Antipodal pairing on observed faces}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/A08/papers/face-edits/main.pdf}{CRY-01-A08}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Pritish Kamath, Ravi Kumar, Pasin Manurangsi. \emph{When Majority Fails: Tight Bounds for Correlation Distillation Conjectures}. \href{https://eccc.weizmann.ac.il/report/2026/063/}{ECCC TR26-063 (2026)}.
+\bibitem{prior2} Paata Ivanisvili, Xinyuan Xie. \emph{Counterexample to majority optimality in NICD with erasures}. \href{https://arxiv.org/abs/2510.20013v1}{arXiv:2510.20013v1 (2025)}.
+\bibitem{prior3} Itai Benjamini, Gil Kalai, Oded Schramm. \emph{Noise Sensitivity of Boolean Functions and Applications to Percolation}. \href{https://arxiv.org/abs/math/9811157v2}{arXiv:math/9811157v2, Remark 3.7}.
+\bibitem{prior4} Xuan Fang, Tianyu Wang. \emph{A Two-regime Khintchine Inequality and an Improved Bound on the Degree-1 Fourier Weight for Linear Threshold Functions}. \href{https://arxiv.org/abs/2608.27908v2}{arXiv:2608.27908v2 (2026), Conjecture 3}.
+\bibitem{odonnell} Ryan O'Donnell. \emph{Analysis of Boolean Functions}. \href{https://arxiv.org/pdf/2105.10386\#page=115}{arXiv:2105.10386 (2021), Conjecture~5.3}.
+\end{thebibliography}
+\end{document}

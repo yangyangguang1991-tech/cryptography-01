@@ -1,0 +1,64 @@
+{
+  "identifier": "CRY-01-R13",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C223",
+      "argv": [
+        "flags.py"
+      ],
+      "suite": "flags",
+      "extended": false,
+      "output": "repro/receipts/flags/flags.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T21:00:13Z",
+      "end": "2026-12-18T21:00:14Z",
+      "code": 0,
+      "seconds": 1.156,
+      "program_sha256": "30bf1246841decc1939f88605f5dd58036b6b78cfccf444b282ec14e7cc92ac4",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "4b61e7c94e82e79d176e01d8d6ff4aa9b039ba843e679da858bb61ecb2c66751",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/flags/flags.py.txt",
+      "replay_sha256": "a22d8a7e9bdcb7de93f98e0f379dc9b4e05614e7e5ca9b4eb5cdd7193156eae6",
+      "published_log_sha256": "a22d8a7e9bdcb7de93f98e0f379dc9b4e05614e7e5ca9b4eb5cdd7193156eae6"
+    },
+    {
+      "id": "C225",
+      "argv": [
+        "verify-estimator.py"
+      ],
+      "suite": "critical",
+      "extended": false,
+      "output": "repro/receipts/critical/verify-estimator.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:58:32Z",
+      "end": "2026-12-18T20:58:39Z",
+      "code": 0,
+      "seconds": 7.016,
+      "program_sha256": "213d6a2d1c9464f5bbb3bea9cd7aa928559a54ed2606743ae2b4b87eb9d558f6",
+      "generated": [
+        "estimator-checks.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "9a9f74403ce362cab6c3f80f308314902d6ad2f6a804b22626ecfcb7a24778e6",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/critical/verify-estimator.py.txt",
+      "replay_sha256": "fa88e8b3cb585730388a66e4f02106e93e1aa8831bc9e70133b6f4d9678abbe4",
+      "published_log_sha256": "fa88e8b3cb585730388a66e4f02106e93e1aa8831bc9e70133b6f4d9678abbe4"
+    }
+  ],
+  "supplementary": []
+}

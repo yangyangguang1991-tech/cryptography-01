@@ -1,0 +1,15 @@
+GF(4) n,L,d,normal-form trials 3 2 3 3
+GF(4) n,L,d,normal-form trials 4 2 3 4
+GF(4) n,L,d,normal-form trials 4 3 4 15
+GF(4) n,L,d,normal-form trials 4 1 2 1
+GF(4) character identities 384
+GF(256) cube 3 minimal obstructions by size [(2, 4), (4, 8)]
+linear forms [(106, 73, 15), (255, 100, 100), (118, 163, 5)] trial 1
+dimension 7 passes and truncating to 4 fails
+GF(256) cube 4 minimal obstructions by size [(2, 40), (4, 40)]
+linear forms [(230, 67, 142), (157, 161, 38), (195, 188, 199), (157, 199, 197)] trial 1
+dimension 7 passes and truncating to 4 fails
+GF(256) cube 5 minimal obstructions by size [(2, 256), (4, 160)]
+linear forms [(60, 127, 173), (155, 41, 2), (74, 188, 207), (198, 58, 104), (4, 70, 58)] trial 1
+dimension 7 passes and truncating to 4 fails
+PASS

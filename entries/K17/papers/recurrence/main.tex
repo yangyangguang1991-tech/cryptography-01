@@ -1,0 +1,161 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={A limit of the noisy-revelation recurrence for the four-letter source},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{recurrence-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 128}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\E}{\mathbb E}
+\title{A limit of the noisy-revelation recurrence for the four-letter source}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We determine a limitation of the noisy-revelation recurrence for the four-letter source. Analysis of fixed and variable increments, together with a realization by light-letter signs, specifies the range of conclusions available from this recurrence.
+\end{abstract}
+
+\section*{Relation to prior work}
+Renner and Wolf proposed the four-letter distribution. Khesin, Tung and Vedula developed the binarization questions for this source in Section 7. The hypotheses on the local rules and on the processing of the side information are specified here for each result~\cite{prior1,prior2}.
+
+\section*{Setting and notation}
+\noindent
+For the source of \href{https://arxiv.org/pdf/2308.09031v2#page=16}{Khesin, Tung and Vedula, Conjecture 7.1}, a necessary test obtained by revealing noisy light-letter signs restricts the blocklength. We prove that the test alone permits a finite blocklength for every noise level. Our explicit polynomials are realised up to scale by valid stochastic rules. Their output bits are already independent, so this result gives no counterexample to the conjecture.
+
+\section*{All revelation parameters}
+Fix $0<\rho\le1$ and $c>0$. We seek a nonzero polynomial $P$ with nonnegative coefficients and $P(0)=0$ satisfying
+\begin{equation}\label{rec}
+ P(v)[P(u+\rho^2/v)-P(u)]\ \ge\ cP(u)^2
+ \qquad (0\le u\le1,\quad 0<v<\infty).
+\end{equation}
+The application uses $P=P_f+P_g$, a sum of generating polynomials of squared coefficients. Arguments above one are ordinary polynomial evaluations.
+\begin{theorem}
+Put
+\[
+ s=\rho^2/2,\quad m=\lceil 8/\rho^2\rceil,\quad b=2^{-m},\quad
+ N=\left\lceil4(1+c)/(b\rho^2)\right\rceil .
+\]
+The polynomial $P(t)=(1+b((1+t)^m-1))^N-1$ satisfies \eqref{rec}. It has zero constant term and positive rational coefficients in degrees $1,\ldots,mN$, where $mN=\exp(O_c(\rho^{-2}))$. The same inequalities hold under positive rescaling.
+\end{theorem}
+\begin{proof}
+Expansion, the bound $N\le1+4(1+c)2^m/\rho^2$ and homogeneity give the coefficient, degree and scaling statements. Set
+\[
+ K=Nb/2\ge2(1+c)/\rho^2,\qquad K\ge c,\qquad K\rho^2\ge c(1+s).
+\]
+For $t>0$ the ratio $P(t)/t$ is nondecreasing and at least $P'(0)=Nmb\ge1$.
+
+\paragraph{Fixed increment.}
+For $0\le u\le1$, Bernoulli's inequality gives
+\[
+ (1+u+s)^m/(1+u)^m\ge1+ms/(1+u)\ge3.
+\]
+With $z=b((1+u)^m-1)\in[0,1-b]$ we have
+\[
+ 1+b((1+u+s)^m-1)\ \ge\ 1+3z+2b\ \ge\ (1+z)^2(1+b/2),
+\]
+since $(1+z)^2\le1+3z$ and $(1+z)^2\le4$. Taking $N$th powers and using $(1+b/2)^N\ge1+K$ gives $1+P(u+s)\ge(1+K)(1+P(u))^2$. Thus
+\begin{equation}\label{gain}
+ P(u+s)-P(u)\ge K(1+P(u))^2.
+\end{equation}
+
+\paragraph{Variable increment.}
+The case $u=0$ is immediate. For $u>0$ write $y=u+\rho^2/v$.
+If $0<v\le1$, then $\lambda=y/(u+s)\ge1$ and $\lambda\ge\rho^2/[v(1+s)]$. Monotonicity of $P(t)/t$ implies $P(y)-P(u)\ge\lambda[P(u+s)-P(u)]$. Hence
+\[
+ P(v)[P(y)-P(u)]\ge v\lambda K(1+P(u))^2
+ \ge\frac{K\rho^2}{1+s}(1+P(u))^2\ge cP(u)^2 .
+\]
+For $1\le v\le2$, we have $y\ge u+s$ and $P(v)\ge1$. Equation \eqref{gain} gives the desired bound.
+
+If $v\ge2$, then $v\ge1+s$ and
+\[
+ P(y)-P(u)\ge\frac{\rho^2}{uv}P(u),\qquad
+ P(v)/v\ge P(1+s)/(1+s).
+\]
+By \eqref{gain} at $u=1$, $P(1+s)\ge K(1+P(1))^2\ge KP(u)$. Multiplication now gives $P(v)[P(y)-P(u)]\ge K\rho^2 P(u)^2/[u(1+s)]\ge cP(u)^2$.
+\end{proof}
+
+\section*{Realisation by light-letter signs}
+Use $x=8a=1+1/\rho$ and $q=(x-1)/(2(x+1))$. The joint masses are
+\[
+ \frac{1}{8(1+x)}
+ \begin{pmatrix}1&1&x&x\\1&1&x&x\\x&x&2&0\\x&x&0&2\end{pmatrix}.
+\]
+Take $n$ independent copies. The record before noisy revelation has one-site conditional marginals on either side among
+\[
+ (1,1,0,0)/2,\qquad(0,0,1,1)/2,\qquad(1,1,1+h,1-h)/4\quad(h=\pm1).
+\]
+Let $\chi=(1,-1,0,0)$ on the alphabet and $\ell=\chi/2$. For conditional marginals $\mu_j^X$ put
+\[
+ F_W=\sum_{z\in\{0,1,2,3\}^n}f(z)
+       \prod_{j\in W}\ell(z_j)\prod_{j\notin W}\mu_j^X(z_j),
+ \qquad P_f(t)=\sum_{\varnothing\ne W\subseteq[n]}(qt)^{|W|}\E F_W^2 .
+\]
+Define $G_W,P_g$ using Bob's marginals.
+
+\begin{proposition}
+For every nonzero $P(t)=\sum_{d=1}^n p_dt^d$ with $p_d\ge0$, there exist stochastic rules with $P_f=P_g=\eta^2P$ for some $\eta>0$. With independent private coins their outputs are independent fair bits under the unconditional source.
+\end{proposition}
+\begin{proof}
+Put $a_d=\sqrt{p_d/q^d}$ and take $0<\eta\le1/(2\sum_d a_d)$. The rules
+\[
+ f(z)=g(z)=\tfrac12+\eta\sum_{d=1}^n a_d\prod_{j=1}^d\chi(z_j)
+\]
+are $[0,1]$-valued. Every listed marginal annihilates $\chi$, while $\sum_i\ell(i)=0$ and $\sum_i\ell(i)\chi(i)=1$. Thus for $W\ne\varnothing$ the $d$th term contributes only when $W=\{1,\ldots,d\}$, with value $\eta a_d$. Substitution gives the two claimed polynomials.
+
+The unconditional table satisfies $\E\chi(X)=\E\chi(Y)=\E[\chi(X)\chi(Y)]=0$ by cancellation. Independence across copies yields $\E f=\E g=1/2$ and $\E[fg]=1/4$. A constant output from Eve therefore suffices to erase dependence. Taking $t=1/2$ independently of Eve's label gives $w(1/2)\E[(f-1/2)(g-T(1/2))]=0$, so the expected conditional minimum is nonpositive.
+\end{proof}
+
+\paragraph{Scope.}
+For the displayed construction $P_f+P_g=2\eta^2P$ satisfies \eqref{rec}. Even $P_g(v)[P_f(u+\rho^2/v)-P_f(u)]\ge cP_f(u)^2$ and its interchange hold. A proof excluding every blocklength must use additional information, for example about the actual covariance terms that were bounded by the squared coefficients.
+
+\paragraph{Reproduction.}
+Run \texttt{python check.py} in this directory. The script uses exact arithmetic to test the recurrence directly at a finite grid and to verify the realisation by enumeration at length three. The proof covers all parameters in the theorem.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Andrey Boris Khesin, Andrew Tung, Karthik Vedula. \emph{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. \href{https://arxiv.org/abs/2308.09031v2}{arXiv:2308.09031v2 (2023)}. \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{p. 16}.
+\bibitem{prior2} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\end{thebibliography}
+\end{document}

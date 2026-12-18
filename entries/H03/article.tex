@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Hit counts and fractional covers of hidden sets},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{H03-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-H03}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Hit counts and fractional covers of hidden sets}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+For a common background probability $0\le q<1$ and $0<s<1$, let $t(s)$ be the least null audit budget such that each fixed member is missed with probability at most $s$. With isolated holders, shared coins and exact simulation the minimum sum $N$ of the two caps for error at most $s$ satisfies $t(s)\le N\le2(t(s)+1)$ and has order $\tau_f/(1-q)$ at fixed error. Here $\tau_f$ is minimum fractional hitting weight.
+\end{abstract}
+
+\section{Mathematical setting}
+A port is a binary query. A hidden member of a family of sets specifies which ports must answer one on the positive instance. Under the null law, port answers follow the specified baseline distribution. Perfect completeness accepts every positive instance. The privacy condition concerns the entire honest view, including the record of queries.
+
+\section{Argument}
+A hit is a zero observed at a port of the member under the null. Expected numbers of zeros at the ports form a fractional cover after division by $1-s$. Conversely sample ports proportional to an optimal fractional cover. Each trial has hit probability at least $(1-q)/\tau_f$. This gives the fixed-error scale. For a single interactive prover with $0<q<1$ use instead the smallest integral hitting size $\tau$. Under perfect completeness every positive transcript prefix with simulator cap $T$ has a supporting zero set of size at most $T$. Two such sets whose union misses a member cannot force incompatible reports. A minimum-cardinality hitting set can be split into two parts of sizes at most $\lceil\tau/2\rceil$ for the converse challenge.
+
+\section{Scope and limitations}
+The cap formula concerns a different model. One prover knows the entire member and sees only ordered messages, with the calls and their timing private. For $0<q<1$ and $\tau\ge2$, the minimum simulator cap achieving some worst-case null acceptance strictly below one is $\lceil\tau/2\rceil$. At $\tau=1$ it is zero. For two singleton alternatives with $q=1/2$, simulator cap one forces worst-case null acceptance at least $1/2$. Splitting the simulator law according to its query and applying weighted Cauchy--Schwarz yields this bound in the supporting paper. Comparing the two models on three singleton alternatives at $q=1/2$, the one-prover minimum for strict soundness is two, whereas isolation permits cap one with worst null acceptance $11/12$. For two singletons both models permit cap one.
+
+\section{Relation to prior work}
+We use a hidden-set formulation of the verification question. The fractional cover is the standard relaxation of a hitting-set problem. The sampling bound depends on the assumed null law~\cite{prior1}.
+
+\paragraph{Supporting manuscript.} See~\cite{cry1} for details and the scope of the argument.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Audits with isolated holders and with one prover}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/H03/papers/private-audits/main.pdf}{CRY-01-H03}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,253 @@
+{
+  "id": "Q01",
+  "title": "A physical counterexample to the universal anticommuting encryption bound",
+  "topic": "Quantum guessing, encryption and moment bounds",
+  "category": "Candidate answer",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "rational-reflections",
+    "complementary-labels",
+    "parity-representation",
+    "direct-encoding",
+    "collective-leaves",
+    "cubic-measurement",
+    "five-excitations",
+    "shared-controls",
+    "coherent-phases",
+    "fixed-counts",
+    "boolean-layers"
+  ],
+  "check_suites": [
+    "cubic",
+    "collective",
+    "basis",
+    "incidence",
+    "benchmark",
+    "bridge",
+    "reflection",
+    "memory",
+    "floating"
+  ],
+  "commands": [
+    {
+      "suite": "cubic",
+      "argv": [
+        "algebra.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/cubic/algebra.py.txt"
+    },
+    {
+      "suite": "cubic",
+      "argv": [
+        "integer.py"
+      ],
+      "extended": true,
+      "output": "repro/cubic/integer.txt",
+      "contains": "STRICT ADVANTAGE 179"
+    },
+    {
+      "suite": "collective",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/collective/check.py.txt"
+    },
+    {
+      "suite": "collective",
+      "argv": [
+        "enhanced.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/collective/enhanced.py.txt"
+    },
+    {
+      "suite": "basis",
+      "argv": [
+        "verify.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/basis/verify.py.txt"
+    },
+    {
+      "suite": "incidence",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/incidence/check.py.txt"
+    },
+    {
+      "suite": "benchmark",
+      "argv": [
+        "benchmark.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/benchmark/benchmark.py.txt"
+    },
+    {
+      "suite": "bridge",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/bridge/check.py.txt"
+    },
+    {
+      "suite": "bridge",
+      "argv": [
+        "phase_check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/bridge/phase_check.py.txt"
+    },
+    {
+      "suite": "bridge",
+      "argv": [
+        "syndrome_check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/bridge/syndrome_check.py.txt"
+    },
+    {
+      "suite": "bridge",
+      "argv": [
+        "edge.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/bridge/edge.py.txt"
+    },
+    {
+      "suite": "bridge",
+      "argv": [
+        "cross_edge.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/bridge/cross_edge.py.txt"
+    },
+    {
+      "suite": "reflection",
+      "argv": [
+        "verify_clifford.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/reflection/verify_clifford.py.txt"
+    },
+    {
+      "suite": "reflection",
+      "argv": [
+        "verify_gain.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/reflection/verify_gain.py.txt"
+    },
+    {
+      "suite": "reflection",
+      "argv": [
+        "verify_physical.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/reflection/verify_physical.py.txt"
+    },
+    {
+      "suite": "memory",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/memory/check.py.txt"
+    },
+    {
+      "suite": "memory",
+      "argv": [
+        "physical.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/memory/physical.py.txt"
+    },
+    {
+      "suite": "floating",
+      "argv": [
+        "numeric.py"
+      ],
+      "extended": true,
+      "output": "repro/receipts/floating/numeric.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. Towards Unconditional Uncloneable Encryption. Quantum 10, 2157 (2026)",
+      "url": "https://doi.org/10.22331/q-2026-07-08-2157"
+    },
+    {
+      "title": "Archishna Bhattacharyya, Anne Broadbent, Eric Culf. The uncloneable bit exists. arXiv:2603.08916v3 (2026)",
+      "url": "https://arxiv.org/abs/2603.08916v3"
+    },
+    {
+      "title": "Archishna Bhattacharyya, Anne Broadbent, Eric Culf. Unconditional uncloneable encryption of arbitrary messages. arXiv:2607.28561v2 (2026)",
+      "url": "https://arxiv.org/abs/2607.28561v2"
+    },
+    {
+      "title": "Prabhanjan Ananth, Seyoon Ragavan, Amit Sahai. Unconditional Unclonable Encryption. arXiv:2607.21551 (2026)",
+      "url": "https://arxiv.org/abs/2607.21551"
+    },
+    {
+      "title": "Pierre Botteron, Sébastien Designolle, Omar Fawzi. Pauli Encodings & Unclonable Encryption. arXiv:2607.28602v2 (2026)",
+      "url": "https://arxiv.org/abs/2607.28602v2"
+    },
+    {
+      "title": "Seyoon Ragavan. Efficient Unclonable Encryption from Pauli Eigenstates. arXiv:2607.21811v2 (2026)",
+      "url": "https://arxiv.org/abs/2607.21811v2"
+    },
+    {
+      "title": "Botteron et al., Quantum 10, 2157, page 12",
+      "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    },
+    {
+      "title": "Pierre Botteron. The Anticommuting Candidate for Unclonable Encryption Is Insecure. arXiv:2612.27196v1 (2026)",
+      "url": "https://arxiv.org/abs/2612.27196v1"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 3.1",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=7"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 4.1",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=8"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 4.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=9"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Proposition 5.1 and Theorem 5.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=10"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Appendix A",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=16"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Appendix B.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=18"
+    }
+  ],
+  "scope": "The smallest violating key count lies between 77 and 179 inclusive. Its exact location and the exact limiting score remain open. The claim concerns one candidate for unclonable encryption.",
+  "dependencies": [
+    "NumPy",
+    "SciPy"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-Q01",
+  "collection_id": "CRY-01",
+  "statement": "For each finite anticommuting family with $K\\ge2$, a physical distribution channel followed by two separated measurements attains $17/32$ on each key and bit. The combined constructions give a candidate counterexample to the uniform bound of Botteron et al., Conjecture 1, for every $K\\ge179$.",
+  "relation_to_prior_work": "Botteron et al. formulate the joint guessing bound in Conjecture 1. The constructions studied by Bhattacharyya, Broadbent and Culf and by Ananth, Ragavan and Sahai address the wider encryption problem. The candidate violation here concerns a specific family of Clifford encodings. Botteron, Designolle and Fawzi and Ragavan also study Pauli encodings. Botteron proves the $17/32$ score and violations for $K\\ge205$ in Theorems 3.1 and 4.2. Appendix A agrees with the local data here after the transformations given in the complementary-labels paper. Relative to that version, the additional finite range covered here is $179\\le K\\le204$. Combining our witness with his Theorem 4.1 places the first violation in $[77,179]$ inclusive. Its exact location is unknown.",
+  "additional_check": "S042",
+  "additional_checks": [
+    "S042"
+  ]
+}

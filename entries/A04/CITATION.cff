@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite CRY-01-A04 in Cryptography, Volume I. Cite the underlying papers separately."
+type: dataset
+title: "CRY-01-A04 — Erasure prediction curves for fair secrets on seven and eight bits"
+version: "1.0.0"
+authors:
+  - family-names: "Yang"
+    given-names: "Yang-Guang"
+    orcid: "https://orcid.org/0000-0001-9236-7544"
+license:
+  - CC-BY-4.0
+  - MIT
+abstract: "An exact ordered-table enumeration and polynomial envelopes optimize prediction for balanced signs on seven and eight bits with independent reveals independent of the input."
+url: "https://github.com/yangyangguang1991-tech/cryptography-01/tree/main/entries/A04"

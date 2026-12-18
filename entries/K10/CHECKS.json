@@ -1,0 +1,40 @@
+{
+  "identifier": "CRY-01-K10",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C081",
+      "argv": [
+        "check.py"
+      ],
+      "suite": "paired",
+      "extended": false,
+      "output": "repro/receipts/paired/check.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T21:01:32Z",
+      "end": "2026-12-18T21:01:33Z",
+      "code": 0,
+      "seconds": 0.828,
+      "program_sha256": "5195a061d877f3da1536e623ee598247a2347227b5fa15f951d8a0bba8f1c7da",
+      "generated": [],
+      "compared": [],
+      "certificate_source_sha256": "ef2455fcdc0cc372fbd9a058322c38873443f7708c20608c5c3cb72d7e9a07c1",
+      "raw_log_sha256": "3d37360e31a4d27f9539bb2c8d12ad367be6b53ea9b7c0d45a6d0c136f29e4e6",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/paired/check.py.txt",
+      "replay_sha256": "5e4e7fb3c8ad76de792afd7326c6b45e6f65fe62cd30c6df50384511a6ad55d4",
+      "published_log_sha256": "5e4e7fb3c8ad76de792afd7326c6b45e6f65fe62cd30c6df50384511a6ad55d4"
+    }
+  ],
+  "supplementary": []
+}

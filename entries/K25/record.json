@@ -1,0 +1,76 @@
+{
+  "id": "K25",
+  "title": "Multicopy exponent and matching bounds for a fixed mixture",
+  "topic": "Binarization, intrinsic information and processing channels",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "sharp-comparison",
+    "continuous-mixtures",
+    "slope-mixture",
+    "large-mass"
+  ],
+  "check_suites": [
+    "large",
+    "continuous",
+    "sharp"
+  ],
+  "commands": [
+    {
+      "suite": "large",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/large/check.py.txt"
+    },
+    {
+      "suite": "large",
+      "argv": [
+        "exact_check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/large/exact_check.py.txt"
+    },
+    {
+      "suite": "continuous",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/continuous/check.py.txt"
+    },
+    {
+      "suite": "sharp",
+      "argv": [
+        "sharp_check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/sharp/sharp_check.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula. New Properties of Intrinsic Information and Their Relation to Bound Secrecy. arXiv:2308.09031v2 (2023)",
+      "url": "https://arxiv.org/abs/2308.09031v2"
+    },
+    {
+      "title": "Renato Renner, Stefan Wolf. New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction. EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+      "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    },
+    {
+      "title": "arXiv 2308.09031v2, page 16",
+      "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+    }
+  ],
+  "scope": "The interval claim is separate from the global lower bound. The exact-score replay covers 6,889 ordered score pairs at each of nine masses (62,001 comparisons) and boundary tests. It cannot imply multiplicativity at arbitrary mass.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-K25",
+  "collection_id": "CRY-01",
+  "statement": "For all $n\\ge1$ and $\\tau=x/\\sqrt2>0$, $C_n\\ge(1+1/(4\\tau^2))^{n/2}$. Equality is claimed from $\\tau_0$ to $\\exp(2)/2-\\exp(-2)/8$, where $\\sqrt{1+4\\tau_0^2}\\arctan(2\\tau_0)=1$. The slope mixture covers the final segment from $\\sqrt{153}/8$ to the upper endpoint.",
+  "relation_to_prior_work": "Renner and Wolf introduced the four-letter candidate. We work with the four-letter table of Khesin, Tung and Vedula. The product-score comparison is a restricted optimization over rank-one mixtures."
+}

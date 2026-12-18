@@ -1,0 +1,2 @@
+481 exact mirror channels including all positive regime boundaries
+1712 feasible output checks

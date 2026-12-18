@@ -1,0 +1,105 @@
+{
+  "identifier": "CRY-01-K20",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C101",
+      "argv": [
+        "check.py"
+      ],
+      "suite": "harmonic",
+      "extended": false,
+      "output": "repro/receipts/harmonic/check.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:55:28Z",
+      "end": "2026-12-18T20:55:41Z",
+      "code": 0,
+      "seconds": 12.672,
+      "program_sha256": "c759b511f23af0dbeef1975bceb2ff724342bdce1c0b7490fff5d51772b78a25",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "466647564ec6d5b7a3d0083a93ea765796f4371f607ceeb576513ca9c8e96248",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/harmonic/check.py.txt",
+      "replay_sha256": "d3167df06b7ef9c50645e9e57731ad35776c3325212aedb22164fe7ca0656df2",
+      "published_log_sha256": "d3167df06b7ef9c50645e9e57731ad35776c3325212aedb22164fe7ca0656df2"
+    },
+    {
+      "id": "C102",
+      "argv": [
+        "clone_check.py"
+      ],
+      "suite": "harmonic",
+      "extended": false,
+      "output": "repro/receipts/harmonic/clone_check.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:58:24Z",
+      "end": "2026-12-18T20:58:30Z",
+      "code": 0,
+      "seconds": 5.828,
+      "program_sha256": "de63134a87eb1d6d9e0f50f35d9693dd75533dcfe5a00731a141a8a11822e3ae",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "668a74348b14d786a9cb87ccd5baf976b001805c8aebd81a39e1a3a2e7a2a95f",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/harmonic/clone_check.py.txt",
+      "replay_sha256": "52122539f02623587729eac5444a2030644254bab9956c99751712d33e778bc9",
+      "published_log_sha256": "52122539f02623587729eac5444a2030644254bab9956c99751712d33e778bc9"
+    },
+    {
+      "id": "C103",
+      "argv": [
+        "check.py"
+      ],
+      "suite": "logarithm",
+      "extended": false,
+      "output": "repro/receipts/logarithm/check.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:41Z",
+      "end": "2026-12-18T20:59:44Z",
+      "code": 0,
+      "seconds": 2.438,
+      "program_sha256": "d936ff2e32bba08258de2a562f2eb74fe706e18c9982fed50b735067b1c6a0b4",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "96c7c4f3fc54dc55eb8201f9c0fa52faae940af4b203bf15b97cc9eb4a07d3ed",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/logarithm/check.py.txt",
+      "replay_sha256": "2d7ecc57e045c850946781ff3feaac17dfdafbfd19fa0991e4b03d491615b9cf",
+      "published_log_sha256": "2d7ecc57e045c850946781ff3feaac17dfdafbfd19fa0991e4b03d491615b9cf"
+    }
+  ],
+  "supplementary": [
+    {
+      "id": "K20",
+      "check_id": "S030",
+      "command": "proofs/example.py",
+      "source": "0f3bf84b87b65338200d97172711147e0b3819811e8d31d9a2630037bd05ea02",
+      "passed": true,
+      "code": 0,
+      "start": "2026-12-18T20:04:15Z",
+      "end": "2026-12-18T20:04:16Z",
+      "output": "repro/receipts/S030-recalculation.txt",
+      "log_sha256": "55693c6b33f5e1866007f99768ec8feef69441141500a8a8c31044d0711bebea",
+      "replay_output": "repro/receipts/S030-recalculation.txt",
+      "replay_sha256": "55693c6b33f5e1866007f99768ec8feef69441141500a8a8c31044d0711bebea",
+      "expected_example": {
+        "label_count": 10,
+        "mean": "39/40"
+      },
+      "checks": "Reconstruct the four-letter source at parameter one half, condition on each Eve label, and compute the one-site harmonic expectation outside the theorem's range."
+    }
+  ]
+}

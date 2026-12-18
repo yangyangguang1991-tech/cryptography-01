@@ -1,0 +1,79 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Optimal finite interaction for families of hidden anomaly sets},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{H01-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-H01}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.055}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Optimal finite interaction\\ for families of hidden anomaly sets}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+A positive instance forces all ports in one member of a finite nonempty family of nonempty sets to return one. The null ports are independent with success probabilities $0<q_i<1$. With one prover, perfect completeness and exact honest full-view simulation, the minimum worst-case null acceptance at $v$ queries is the maximum of the survival game values over the maximal members. A simulator with an exponential tail attains this value. The infimum over protocols with finite deterministic simulation caps is the same. The cap may grow as the target accuracy increases.
+\end{abstract}
+
+\section{Mathematical setting}
+A port is a binary query. A hidden member of a family of sets specifies which ports must answer one on the positive instance. Under the null law, port answers follow the specified baseline distribution. Perfect completeness accepts every positive instance. The privacy condition concerns the entire honest view, including the record of queries. Ports outside the positive member keep their independent background law. Only the ordered messages are visible to the prover. Private call times supply no signal. We require termination for every permitted interaction, including deviations.
+
+\section{Argument}
+Fix a maximal member $M$. A column is a saturated descending chain from $M$ to a minimal member. A row is an adaptive rule choosing ports for $v$ steps. Start at $M$. A zero inside the current member reveals the next chain elements through the first omitting the queried port. If none exists the play dies. Otherwise play continues, with no extra revelation on ones or outside queries. The entry of the game is survival probability, obtained by summing the products of background probabilities over surviving paths. Minimize maximum column payoff over row mixtures. Taking the largest value over $M$ removes dependence on the initial report.
+
+For a fixed prior, the revealed prefix is sufficient because likelihood factors for observed bits are identical across compatible hidden chains. Initialize a prefix by its prior mass. At each query combine its continuation after a one with the sum over live child prefixes after a zero, then minimize over ports. Maximization over priors is the finite dual program.
+
+\newpage \section{Scope and limitations}
+Timing, port identities and private queries are hidden unless explicitly communicated. The bounded case ranges over all finite caps. Prescribing a single cap can raise the infimum. Several maximal members can still permit attainment. For $\{1,2\}$ and $\{1,3\}$ at common $q$, querying port one $v$ times and accepting only all ones gives a constant honest view and null acceptance $q^v$. This is optimal by the likelihood of the all-ones path, and simulation needs no calls.
+
+\section{Relation to prior work}
+Sample-based verification in Canonne et al. motivates the privacy constraint. The forced-one set family and its null distribution specify a separate finite decision problem~\cite{prior1}.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Private queries and saturated chains}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/H01/papers/hidden-chains/main.pdf}{CRY-01-H01}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{Exact simulation with four stopping rules}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/H01/papers/sequential-experiments/main.pdf}{CRY-01-H01}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}.
+\end{thebibliography}
+\end{document}

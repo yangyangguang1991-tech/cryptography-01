@@ -1,0 +1,1 @@
+{"verified": true, "exact_comparisons": 5, "dual_words": 1048576}

@@ -1,0 +1,99 @@
+{
+  "id": "A04",
+  "title": "Erasure prediction curves for fair secrets on seven and eight bits",
+  "topic": "Boolean functions, secret sharing and prediction",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "face-envelopes"
+  ],
+  "check_suites": [
+    "seven",
+    "eight",
+    "crossings"
+  ],
+  "commands": [
+    {
+      "suite": "seven",
+      "argv": [
+        "verify-erasure.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/seven/verify-erasure.py.txt"
+    },
+    {
+      "suite": "seven",
+      "argv": [
+        "verify-envelope.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/seven/verify-envelope.py.txt"
+    },
+    {
+      "suite": "seven",
+      "argv": [
+        "verify-reflection.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/seven/verify-reflection.py.txt"
+    },
+    {
+      "suite": "eight",
+      "argv": [
+        "verify-erasure-eight.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/eight/verify-erasure-eight.py.txt"
+    },
+    {
+      "suite": "eight",
+      "argv": [
+        "verify-faces.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/eight/verify-faces.py.txt"
+    },
+    {
+      "suite": "crossings",
+      "argv": [
+        "crossings.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/crossings/crossings.py.txt"
+    },
+    {
+      "suite": "eight",
+      "argv": [
+        "verify-ties.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/eight/verify-ties.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Paata Ivanisvili, Xinyuan Xie. Counterexample to majority optimality in NICD with erasures. arXiv:2510.20013v1 (2025)",
+      "url": "https://arxiv.org/abs/2510.20013v1"
+    },
+    {
+      "title": "Pritish Kamath, Ravi Kumar, Pasin Manurangsi. When Majority Fails: Tight Bounds for Correlation Distillation Conjectures. ECCC TR26-063 (2026)",
+      "url": "https://eccc.weizmann.ac.il/report/2026/063/"
+    },
+    {
+      "title": "arXiv 2510.20013",
+      "url": "https://arxiv.org/abs/2510.20013"
+    }
+  ],
+  "scope": "The nine coefficients of B can also be obtained directly from weights $(9,8,7,6,6,5,4,4)$. That calculation only establishes attainment. The sorting reduction and the exhaustive envelope checks establish the upper bound. Ivanisvili and Xie already gave a five-bit counterexample at $p=0.40$. This result uses a different dimension and an entire interval.",
+  "dependencies": [
+    "NumPy"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-A04",
+  "collection_id": "CRY-01",
+  "statement": "Let $f$ be a balanced sign on independent fair bits. Independently of the input, reveal the bits independently with common probability $p$ and maximize $\\Phi=\\mathbb E|\\mathbb E[f\\mid\\text{view}]|$. For $0\\le p\\le1/2$ and $x=p/(1-p)$ the optimum in each of dimensions seven and eight is the maximum over the corresponding coefficient vectors in Section 1 of the entry article, evaluated as $\\sum_k a_k x^k/[2^n(1+x)^n]$. Prediction succeeds with probability $(1+\\Phi)/2$.",
+  "relation_to_prior_work": "Ivanisvili and Xie gave a five-bit counterexample at $p=0.4$. Kamath, Kumar and Manurangsi analyzed the broader majority conjectures. The question here concerns the entire finite envelope for each of two fixed dimensions."
+}

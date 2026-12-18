@@ -1,0 +1,110 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Subgame bounds, local changes and odd parity},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{local-variations-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 092}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\title{Subgame bounds, local changes and odd parity}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We derive restrictions on joint guessing strategies by examining subgames and variations of local readouts. We also analyze combinations of subgames and the reduction of a parity measurement to an anticommuting observable.
+\end{abstract}
+
+\section*{Relation to prior work}
+The reference game is due to Botteron et al. Local perturbations and transfer between key sets supply necessary conditions and bounds for specified subproblems~\cite{prior1}.
+
+\section{Restrictions from local and joint changes}
+Let $\rho$ be a finite dimensional tripartite state, $\Gamma_i$ anticommuting referee reflections, $A_{ia}=(I+a\Gamma_i)/2$ for $a=\pm1$, and $B_{ia},C_{ia}$ the two binary receiver effects on separate factors. The key distribution is $p$. Put $w_i=\sum_a\tr\rho(A_{ia}\otimes B_{ia}\otimes C_{ia})$. Fix a key and suppress its index. Write $B=B_+$, $C=C_+$ and
+\[
+ M_B=\tr_{AC}\left[(A_+\otimes I\otimes C-A_-\otimes I\otimes(I-C))\rho\right].
+\]
+Partial trace cyclicity on the traced factors gives a Hermitian operator. Bob's change $B\mapsto B+H$ changes $w$ by $\tr HM_B$. The largest value of $\tr BM_B$ over effects is the sum of the positive eigenvalues, by diagonalizing $M_B$. Equality forces identity on its positive space and zero on its negative space, since a positive operator with zero diagonal entry annihilates that basis vector. The null space is free. This is necessary at each positive-weight key for a joint maximum. The analogous statement holds for Charlie with roles exchanged.
+
+For simultaneous feasible changes $H,J$ the complete change is
+\[
+ \tr HM_B+\tr JM_C+\tr\rho(I\otimes H\otimes J).
+\]
+This follows by expansion of both sign outcomes using $A_++A_-=I$. In particular coordinate tests alone can miss a joint gain. With a product state across all three parties, a fair referee outcome and both receivers independently choosing fair signs every unilateral change is neutral, but the joint switch to constant plus increases $1/4$ to $1/2$. If $d_i$ is the probability of unequal receiver signs then $w_i\le1-d_i$ by disjointness. Thus a target score $v$ requires $\sum p_i d_i\le1-v$.
+
+\section{Combining subgames}
+For any nonnegative weights $q_{ji}$ let $U_j$ bound the supremum of $\sum_i q_{ji}w_i$ for the restricted keys in its support. A global strategy restricts without change of its local marginals. For nonnegative $t_j$ satisfying $\sum_j t_j q_{ji}\ge p_i$ one obtains
+$\sum_i p_i w_i\le\sum_j t_j U_j$ by summing the restricted inequalities and using $w_i\ge0$. For uniform keys, averaging over every size-$s$ subset with normalized restricted priors covers each key with weight $\binom{K-1}{s-1}/(s\binom Ks)=1/K$. The resulting bound uses only an upper bound valid for every restricted representation. Different subset optimizers need not fit together.
+
+\section{Parity as a single anticommuting observable}
+Assume a uniform sign encoded at key $i$ by $(I+a\Gamma_i)/d$ with traceless $\Gamma_i$ on dimension $d$. Use $m$ independently uniform signs conditioned on product $a$, with the same key. Averaging their product states gives
+\[
+ d^{-m}(I+a\Gamma_i^{\otimes m}).
+\]
+Indeed a nonempty proper subset product averages to zero by flipping one sign inside and one outside the subset. The two remaining products are $1,a$. For odd $m$, $G_i=\Gamma_i^{\otimes m}$ squares to identity and $G_iG_j=-G_jG_i$ for distinct keys. The same expansion for even $m$ gives commuting observables.
+
+For completeness, for $2h$ anticommuting signs the commuting reflections $\mathrm iG_{2j-1}G_{2j}$ split the space into equal multiplicities of their joint sign patterns. Each odd-indexed generator swaps exactly its corresponding sign. Transporting one joint-space basis by ordered products determines all their matrices up to multiplicity, and the remaining even-indexed generators follow by multiplication. With one additional generator the normalized central product of all generators, multiplied by the phase making it Hermitian and squaring to identity, splits the two sectors and determines the last generator in each. They differ up to unitary equivalence by simultaneous sign reversal. In the encoding above the multiplicity register is maximally mixed and the sector probabilities are independent of the sign for $K\ge2$, by anticommutation. A splitter can read the sector, discard multiplicity, apply a single-copy strategy and share the sector flag so both receivers reverse their answers when necessary. Conversely any strategy on the mixture has score at most the best sector value, and a strategy on one sector can add any fixed mixed multiplicity register. Both sectors have the same optimum by sign reversal. For a single key the two orthogonal supports already permit perfect readout. This proves the score identity for the stated parity encoding. The argument uses the conditional uniform law of the whole sign string.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. \emph{Towards Unconditional Uncloneable Encryption}. \href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}. \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=12}{p. 12}.
+\end{thebibliography}
+\end{document}

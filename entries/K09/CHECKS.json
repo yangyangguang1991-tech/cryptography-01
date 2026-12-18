@@ -1,0 +1,39 @@
+{
+  "identifier": "CRY-01-K09",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C080",
+      "argv": [
+        "verify.cjs"
+      ],
+      "suite": "cones",
+      "extended": false,
+      "output": "repro/receipts/cones/verify.cjs.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T21:00:28Z",
+      "end": "2026-12-18T21:00:29Z",
+      "code": 0,
+      "seconds": 1.172,
+      "program_sha256": "1208dabb729a90f45ed5bf04c117e5a22708a212e98e1b3eedee9d77f36aee50",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "a7f8d7c9d773ebd01665e5980b2fdaacee2027c9b410f2ffd0a2eac4cf1b57b4",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/cones/verify.cjs.txt",
+      "replay_sha256": "a7f8d7c9d773ebd01665e5980b2fdaacee2027c9b410f2ffd0a2eac4cf1b57b4",
+      "published_log_sha256": "a7f8d7c9d773ebd01665e5980b2fdaacee2027c9b410f2ffd0a2eac4cf1b57b4"
+    }
+  ],
+  "supplementary": []
+}

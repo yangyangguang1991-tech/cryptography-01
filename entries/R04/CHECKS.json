@@ -1,0 +1,41 @@
+{
+  "identifier": "CRY-01-R04",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C213",
+      "argv": [
+        "verify-symmetric-two.py"
+      ],
+      "suite": "two-copy",
+      "extended": false,
+      "output": "repro/receipts/two-copy/verify-symmetric-two.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:52:25Z",
+      "end": "2026-12-18T20:52:47Z",
+      "code": 0,
+      "seconds": 21.75,
+      "program_sha256": "d00457166008b95933cb2edef77013db7aa5abd5ce8eaf6fdc278d14416955a2",
+      "generated": [
+        "symmetric-two-checks.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "9cab261999a2887c5174392b09c20844d98c81dfb083672f772a74063518308f",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/two-copy/verify-symmetric-two.py.txt",
+      "replay_sha256": "8635fa8114d06f3bbcbfa2014e017164b740bca12d91986387eec50f3d6af102",
+      "published_log_sha256": "8635fa8114d06f3bbcbfa2014e017164b740bca12d91986387eec50f3d6af102"
+    }
+  ],
+  "supplementary": []
+}

@@ -1,0 +1,2 @@
+All four corner columns survive whole-word compression and vanish under factor compression.
+Checked 41 rational Cayley parameters.

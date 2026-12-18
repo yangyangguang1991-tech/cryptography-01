@@ -1,0 +1,5 @@
+masked trees 2048 rectangles 8
+exact noisy searches 75 largest failure 1.6513562568649549e-12
+uniform signed permutation orbits 64
+character comparisons with Krawtchouk sums 968
+PASS

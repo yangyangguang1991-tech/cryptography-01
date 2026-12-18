@@ -1,0 +1,142 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Word supports, exact column bounds and finite reductions},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{word-filters-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 178}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\title{Word supports, exact column bounds and finite reductions}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We study binary filters on powers of a critical four-letter source. Normalization and deletion reduce the possible word patterns. We derive exclusions under support and packing restrictions and isolate the finite cases that require enumeration.
+\end{abstract}
+
+\section*{Relation to prior work}
+Gohari, Günlü and Kramer, Theorem 4, already give a rectangular characterization of positivity. The statement here reformulates the finite-block criterion in terms of conditional covariance and compares it with a weighted test. The four-letter application concerns the Renner--Wolf example. Pauwels, Gisin and Renner give the positive-rate direction below the transition in Appendix H~\cite{prior1,prior2,prior3}.
+
+\section{Normalization and deletion}
+Use the binary test (1) and the four-letter XOR source of the accompanying proof on rectangles. Number light letters $0,1$ and heavy letters $2,3$. Write $M_v$ for its support with unit matching-class weights and mixed weights $v=x/\sqrt2$. The original unnormalized table multiplies each heavy row and each heavy column of $M_v$ by $\sqrt2$. These factors can be incorporated into arbitrary word weights. For \emph{deterministic} lists on one side the row factors on that side must be retained separately. Unless specified assume $v\ge1$.
+
+Stochastic postprocessing of Eve only increases $F$ by Cauchy--Schwarz on each output. Conversely if each branch of a postprocessed record satisfies $F_t\le\sqrt{p_{01,t}p_{10,t}}$, summing and applying Cauchy--Schwarz again gives the non-strict bound before processing. A strict witness therefore persists in at least one such branch. An independent random split of a label, proportional across its cells, leaves $F$ unchanged. A branch on a group of coordinates with matrix $\alpha_i\beta_j$ can be removed by replacing local weights with
+\[
+ a'_h(u)=\sum_i\alpha_i a_h(i,u),\qquad b'_h(y)=\sum_j\beta_j b_h(j,y).
+\]
+Expanding the product preserves every remaining record mass. This never increases the number of distinct words on either side. When $\alpha$ is an indicator, integral row weights stay integral and their total cannot increase.
+
+\paragraph{Missing symbols.}
+Restrict Alice's rows to the actual support. If a heavy letter is absent, merge both shared labels and use unit portions of the mixed cells to complete the all-ones square on the two lights and the remaining heavy. If a light is absent, let $l$ be the remaining light. For each shared $s$ complete the rectangle $\{l,2+s\}\times\{l\oplus s,2+s\}$ with unit mixed portions. These portions are disjoint. All leftover masses are private singleton cells. Further row restrictions preserve rank one. Thus such a coordinate can be deleted in a strict branch.
+
+\paragraph{Repeated partitions.}
+If across $r\ge2$ positions Alice always has a constant word, Eve can determine whether Bob is constant. A private component reveals Alice's letter and then all of Bob's word. With all components shared a heavy row forces a constant word, and for a light row constancy of Bob equals constancy of the labels. On the constant branch the table is a single copy with mixed weight $v^r$. Split off a single $M_v$ and private singleton residuals. On the nonconstant branch pool all shared records to get the all-ones rectangle of light rows against nonconstant light words. Other records are singleton cells. Each surviving branch thus shortens the block.
+
+If two surjective positions induce the same unlabeled four-part partition of Alice's words, index their four classes by $i$. Each position is a bijection on these classes. When they designate the same two classes as light, relabel to the constant case. A flip of Alice's light and heavy indices by $l,h$ is accompanied on Bob by flips $l\oplus h,h$, preserving the source up to Eve relabeling. Otherwise at most one class is light at both positions. Each entirely shared record gives a partial matching of classes to Bob words. A participating Bob word determines its class, either by a heavy coordinate or by the unique common light class. Distinct shared matchings therefore have disjoint columns. Complete each to its row-by-column rectangle. Swapping columns of same-label edges preserves support coordinatewise. Every added edge has a private component, since an entirely shared edge would reuse a column with another class. Its record determines that class and Bob word, and it has weight at least one. Use unit portions and keep private residuals singly. Both positions can now be removed. All the deletions above use row indicators.
+
+\section{Thresholds for bounded support}
+With at most $m$ distinct positive-weight words on Alice, repeat deletion while possible. Every step shortens the block. At the end all positions are surjective and have distinct partitions, so the length is at most the Stirling number $S(m,4)$. No zero-length source gives a strict inequality, since its masses factor. For the original weights absorb diagonal factors before deletion and undo them on the retained positions. The joint support bound is unchanged.
+
+For fixed $m\ge2$ the parameters admitting strict weighted witnesses form $[0,\xi_m)$. Indeed the single letter example gives all $x<\sqrt2$. A larger mixed weight is the smaller table plus private excess in each mixed cell. Split that excess independently given Eve's record. In a strict branch every excess coordinate is fixed and may be deleted. Thus existence is downward closed without increasing support. Continuity at a strict witness gives relative openness. Above the critical point enumerate lengths through $S(m,4)$ and all possible supports. Introduce nonnegative variables for each local weight and $s_z$ with
+\[
+ s_z\ge0,\qquad s_z^2=p_{00}(z)p_{11}(z),\qquad (\sum_z s_z)^2>p_{01}p_{10}.
+\]
+The unnormalized masses are polynomial in the weights and $x$. Effective real closed field elimination and univariate root isolation decide unboundedness and compute a finite endpoint as a real algebraic number. Since $S(2,4)=S(3,4)=0$, $\xi_2=\xi_3=\sqrt2$. The unrestricted endpoint is the supremum over $m$ by finite witnessing. There is no resulting decision rule at that supremum.
+
+\section{Packing and the singleton case}
+For a record $z$ let $\pi_z$ be its partial bijection from rows to columns. On unit support any two edges with the same record can exchange columns and remain supported, by inspection of each coordinate. For a fixed row $u$ and column $y$, the possible other rows $k$ for which $(k,y)$ has a label appearing in row $u$ form a product of single-coordinate lists. At a light-light cell the list consists of both lights. At light-heavy it is the given light and heavy. At $(2+b,j)$ with $j$ light it is $\{2+b,j\oplus b\}$, at an equal heavy cell just the given heavy, and at a forbidden cell it is empty. All nonempty lists contain the original row letter.
+
+Take disjoint row sets. If at every crossed cell $(u,y)$ at most one opposite-group row $k$ is possible, the crossed rectangles for different $z$ in each direction are disjoint. Indeed $k,y$ determine $z$. For each $z$ use matched rows in each group and their image columns. Expand $p_{00}(z)p_{11}(z)$ and exchange the two columns in every term. This preserves the product of the local weights and gives distinct pairs of crossed cells in these rectangles. Thus the product is at most the product of the two crossed rectangle masses. Summing square roots proves the claim by Cauchy--Schwarz. In particular it holds if every triple of distinct supported rows takes three different letters somewhere, since a product of the lists above cannot contain such a triple. A disjoint support of four words either has a position separating all four or has only deletable positions. In the latter case the coordinates have independent rank-one branch decompositions and hence give no witness, even after weights are combined.
+
+For arbitrary nonnegative weights suppose instead that Alice's zero list contains only $u$ with weight $a$. Call her other weights $b_k$ and Bob's $c_l,d_y$. At unit weights put $w_l=\sum_{k\sim l} b_k$ with $\sim$ denoting allowed edges. For records in row $u$ write $l_z=\pi_z(u)$ and $V_z=\sum_y b_{\pi_z^{-1}(y)}d_y$ over defined inverses. Then
+\[
+ F^2\le a\,p_{10}\sum_{z:V_z>0} V_z/w_{l_z},\qquad p_{10}=\sum_l c_l w_l,
+\]
+by Cauchy--Schwarz and distinctness of the $l_z$. To bound the last sum fix $y$. For records present in both row $u$ and column $y$, all the distinct $k_z=\pi_z^{-1}(y)$ connect to all the $l_{z'}$. In a light-light position all these letters are light, in a mixed position they involve only one heavy, and in an equal heavy position only that heavy. Unequal heavies have no common record. This also implies $u\sim y$ whenever there is a common record. Hence $w_{l_z}\ge\sum_{z'} b_{k_{z'}}$ for this list. Omitting zero terms gives $\sum_z b_{k_z}/w_{l_z}\le1$. Weight by $d_y$ and sum to obtain $F^2\le p_{10}p_{01}$. Symmetry treats any singleton. The argument extends to $v>1$ by the private excess split, and to the original table by absorbing its factors.
+
+\section{Finite certificates and conclusions}
+For fixed Alice weights define $U_{jz},V_{jz}$ by summing the cell masses in column $j$ with her zero and one weights respectively. Let $A_j=\sum_z U_{jz}$ and $B_j=\sum_z V_{jz}$. Only records occurring somewhere on both lists enter the following two sums. A certificate consists of positive $\theta_z$ with
+\[
+ L_j=\sum_z U_{jz}\theta_z,\quad R_k=\sum_z V_{kz}/\theta_z,\qquad
+ L_jR_k\le B_j A_k\quad\text{for every }j,k.
+\]
+For any nonnegative Bob weights $c,d$, weighted Cauchy--Schwarz gives $F^2\le(\sum c_jL_j)(\sum d_kR_k)\le p_{10}p_{01}$. Zero budgets cause no division in this test. The finite computations below use unit support for the critical table and also the original critical row factors when indicated. In $\mathbb Q(\sqrt2)$ signs with competing terms reduce to comparing squared rational magnitudes after checking signs.
+
+\paragraph{One and two positions.}
+The book verification covers all $15^2=225$ pairs of nonempty one-position sets, allowing overlap. At two positions assign each of 16 words zero, one or rejection. Removing empty groups gives $3^{16}-2\cdot2^{16}+1=42\,915\,650$ ordered disjoint pairs. The flips above, position interchange and logical interchange give a group of size $64$. Canonicality, orbit sizes and their sum certify coverage by $711\,954$ representatives. The column inequalities are checked for both weight conventions. For $v>1$ an excess branch fixing a position leaves a section of the lists at a shorter length.
+
+\paragraph{Three positions and five rows.}
+At unit weights, begin with at most five distinct rows assigned once each. After deletion the total integer row mass is at most five. If five rows remain they each have unit mass. If they have an unseparated triple then every remaining partition identifies at least one of the triple's three pairs. There are at most $3S(4,4)-2S(3,4)=3$ such partitions by inclusion-exclusion. Otherwise packing applies. If four rows remain the length is at most one. Disjoint lists use packing as above, while overlapping lists use at least two units on the shared row, forcing all entries of the two lists to be indicators. The one-position verification covers them. Fewer rows leave zero positions.
+
+For five surviving rows only the three-position split of two against three remains after the singleton proof and the shorter checks. There are $\binom{64}2\binom{62}3=76\,245\,120$ choices. The five-row verification regenerates all cells and partitions the choices into $30\,499\,200$ with a missing letter at every position, $23\,856\,000$ additional unique-candidate cases and $21\,889\,920$ remaining choices. The first class has a product of rank-one decompositions, the second uses packing. For the last class it checks the complete orbit coverage and column bounds on $67\,053$ representatives. The symmetry group has $4^3\cdot 3!=384$ elements. This proves the arbitrary-length five-row exclusion for deterministic lists on $M_1$. Splitting off excess mixed cells extends it to $M_v$ for $v\ge1$ because sections of disjoint lists with fixed letters remain disjoint. It does not convert a deterministic statement into one for arbitrary real row weights in long blocks.
+
+\paragraph{Parallel cosets.}
+For the additional three-position test identify letters with their two binary digits. Pairs of distinct cosets of a common subspace of $\mathbb F_2^6$ give $\sum_{d=0}^5 \genfrac{[}{]}{0pt}{}{6}{d}_{\!2}\binom{2^{6-d}}2=154\,413$ unordered pairs, where the Gaussian binomial counts subspaces by dividing ordered independent frames by bases in dimension $d$. Translation closure, disjoint orbit coverage and the same column tests on $1\,919$ representatives verify both critical conventions. The entry-specific proof guide identifies which of these independent computations is needed for each result.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Jef Pauwels, Nicolas Gisin, Renato Renner. \emph{Bipartite Bound Information Exists}. \href{https://arxiv.org/abs/2607.25838v2}{arXiv:2607.25838v2 (2026)}. \href{https://arxiv.org/pdf/2607.25838v2\#page=14}{p. 14}.
+\bibitem{prior2} Amin Gohari, Onur Günlü, Gerhard Kramer. \emph{Coding for Positive Rate in the Source Model Key Agreement Problem}. \href{https://arxiv.org/abs/1709.05174v7}{arXiv:1709.05174v7 (2020)}. \href{https://arxiv.org/pdf/1709.05174\#page=9}{p. 9}.
+\bibitem{prior3} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\end{thebibliography}
+\end{document}

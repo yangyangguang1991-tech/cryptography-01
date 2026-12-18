@@ -1,0 +1,99 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={A physical counterexample to the universal anticommuting encryption bound},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{Q01-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-Q01}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{A physical counterexample to\\ the universal anticommuting encryption bound}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+For each finite anticommuting family with $K\ge2$, a physical distribution channel followed by two separated measurements attains $17/32$ on each key and bit. The combined constructions give a candidate counterexample to the uniform bound of Botteron et al., Conjecture 1, for every $K\ge179$.
+\end{abstract}
+
+\section{Mathematical setting}
+For the base game let $\Gamma_1,\ldots,\Gamma_K$ be pairwise anticommuting Hermitian involutions on a $d$-dimensional space. They are traceless by conjugation when $K\ge2$. For a one-key encoding we require $\operatorname{Tr}\Gamma_1=0$. A uniform sign $b$ is encoded as $(I+b\Gamma_i)/d$. Before the key $i$ is disclosed, a channel distributes two registers. After learning it, both noncommunicating receivers must output $b$. With uniform keys the reference probability is $p_K=(1+1/\sqrt K)/2$. With prior $\pi$ it is $(1+\|\pi\|_2)/2$. A relaxation can give an upper bound without giving a realizable strategy.
+
+\section{Argument}
+Distribute the registers before the key is known. A complementary pair of helper states correlates the two local readouts. The rational construction implements the splitting isometry on the original ciphertext. If the norm formulation asks for the same reflection tuple on both receiver spaces, take the direct sum of the two tuples and embed the two parties into their respective invariant summands. No information is sent after the key.
+
+The constant alone wins strictly only for $K>256$. The refined score $17/32+4/(7K)$ first beats the benchmark on the large-key branch at 218. The collective measurements cover the intermediate counts. At 179 the new integer calculation certifies at least $537376682259633/10^{15}$. For a score $s>1/2$ the exact comparison is $K(2s-1)^2>1$. The direct construction and the score calculations are separate pieces of evidence.
+
+\section{Scope and limitations}
+The smallest violating key count lies in $[77,179]$. Its exact value and the exact limiting score remain unknown. A shorter realization of the same construction does not improve this range. These results concern one candidate and leave general existence of unclonable encryption open.
+
+\section{Computational evidence}
+Read the uniform construction, the 179-key integer score, the 180 and 181 checks, the five-excitation certificate at 182 and the shared controls for 183 and above together. A violation at one count alone does not prove an infinite interval.
+
+\section{Relation to prior work}
+Botteron et al. formulate the joint guessing bound in Conjecture 1. The constructions studied by Bhattacharyya, Broadbent and Culf and by Ananth, Ragavan and Sahai address the wider encryption problem. The candidate violation here concerns a specific family of Clifford encodings. Botteron, Designolle and Fawzi and Ragavan also study Pauli encodings~\cite{prior1,prior2,prior3,prior4,prior5,prior6}.
+
+Botteron~\cite{bot2026} proves the $17/32$ score and violations for $K\ge205$ in Theorems 3.1 and 4.2. Appendix A agrees with the local data here after the transformations given in the complementary-labels paper. Relative to that version, the additional finite range covered here is $179\le K\le204$. Combining our witness with his Theorem 4.1 places the first violation in $[77,179]$ inclusive. Its exact location is unknown.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2,cry3,cry4,cry5,cry6,cry7,cry8,cry9,cry10,cry11}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{An explicit counterexample to the anticommuting monogamy bound}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/rational-reflections/main.pdf}{CRY-01-Q01}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{Two complementary sources give a joint guessing probability of $17/32$ for Clifford encryption}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/complementary-labels/main.pdf}{CRY-01-Q01}, \emph{Cryptography, Volume I}.
+\bibitem{cry3} Yang-Guang Yang. \emph{An exact parity representation of the Pauli guessing game and a constant gap for bounded-degree Majorana products}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/parity-representation/main.pdf}{CRY-01-Q01}, \emph{Cryptography, Volume I}.
+\bibitem{cry4} Yang-Guang Yang. \emph{Direct Clifford splitting and an exact memory curve for coherent branch states}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/direct-encoding/main.pdf}{CRY-01-Q01}, \emph{Cryptography, Volume I}.
+\bibitem{cry5} Yang-Guang Yang. \emph{Coherent use of the other leaves gives physical violations at 180 and 181 keys}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/collective-leaves/main.pdf}{CRY-01-Q01}, \emph{Cryptography, Volume I}.
+\bibitem{cry6} Yang-Guang Yang. \emph{A cubic measurement and a physical violation at 179 anticommuting keys}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/cubic-measurement/main.pdf}{CRY-01-Q01}, \emph{Cryptography, Volume I}.
+\bibitem{cry7} Yang-Guang Yang. \emph{A five-excitation certificate at 182 anticommuting keys}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/five-excitations/main.pdf}{CRY-01-Q01}, \emph{Cryptography, Volume I}.
+\bibitem{cry8} Yang-Guang Yang. \emph{Shared Clifford controls in the anticommuting splitting game}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/shared-controls/main.pdf}{CRY-01-Q01}, \emph{Cryptography, Volume I}.
+\bibitem{cry9} Yang-Guang Yang. \emph{A coherent choice of two local phases and a physical violation from 214 keys}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/coherent-phases/main.pdf}{CRY-01-Q01}, \emph{Cryptography, Volume I}.
+\bibitem{cry10} Yang-Guang Yang. \emph{Fixing both branch counts in a Clifford splitting strategy}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/fixed-counts/main.pdf}{CRY-01-Q01}, \emph{Cryptography, Volume I}.
+\bibitem{cry11} Yang-Guang Yang. \emph{Sparse matrices between Boolean layers and the spectral profile of Johnson graphs}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/boolean-layers/main.pdf}{CRY-01-Q01}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. \emph{Towards Unconditional Uncloneable Encryption}. \href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}. \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=12}{p. 12}.
+\bibitem{prior2} Archishna Bhattacharyya, Anne Broadbent, Eric Culf. \emph{The uncloneable bit exists}. \href{https://arxiv.org/abs/2603.08916v3}{arXiv:2603.08916v3 (2026)}.
+\bibitem{prior3} Archishna Bhattacharyya, Anne Broadbent, Eric Culf. \emph{Unconditional uncloneable encryption of arbitrary messages}. \href{https://arxiv.org/abs/2607.28561v2}{arXiv:2607.28561v2 (2026)}.
+\bibitem{prior4} Prabhanjan Ananth, Seyoon Ragavan, Amit Sahai. \emph{Unconditional Unclonable Encryption}. \href{https://arxiv.org/abs/2607.21551}{arXiv:2607.21551 (2026)}.
+\bibitem{prior5} Pierre Botteron, Sébastien Designolle, Omar Fawzi. \emph{Pauli Encodings \& Unclonable Encryption}. \href{https://arxiv.org/abs/2607.28602v2}{arXiv:2607.28602v2 (2026)}.
+\bibitem{prior6} Seyoon Ragavan. \emph{Efficient Unclonable Encryption from Pauli Eigenstates}. \href{https://arxiv.org/abs/2607.21811v2}{arXiv:2607.21811v2 (2026)}.
+\bibitem{bot2026} Pierre Botteron. \emph{The Anticommuting Candidate for Unclonable Encryption Is Insecure}. \href{https://arxiv.org/abs/2612.27196v1}{arXiv:2612.27196v1 (2026)}.
+\end{thebibliography}
+\end{document}

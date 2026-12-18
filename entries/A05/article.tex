@@ -1,0 +1,82 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={An infinite separation from odd functions and balanced halfspaces},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{A05-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-A05}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.025}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-1.7ex plus -1ex minus -.2ex}{0.8ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{An infinite separation from\\ odd functions and balanced halfspaces}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+Retain each coordinate independently with probability $p$, independently of the input. For every sufficiently large multiple of four $n$, one balanced sign beats every odd sign in erasure prediction throughout $0<p\le1/(n^5+1)$. Odd signs include the balanced affine thresholds. Separately, eight is the least dimension admitting a strict separation for some $p\in(0,1/2]$.
+\end{abstract}
+
+\section{Argument}
+Put $x=p/(1-p)$ and let $L_k$ sum the expected absolute posterior means over revealed sets of size $k$. Maximize $\sum L_k x^k$. Orient the singleton correlations to be nonnegative. Correcting an odd sign to majority outside the middle layer $T$ gains at least $4\delta$ in $L_1$ for changed fraction $\delta$ and costs at most $2\delta\binom nk$ at degree $k$. Thus at $x\le n^{-5}$ it suffices to compare majority extensions. With singleton coefficients $a_i$ and pair coefficients $b_{ij}$ each pair contributes $(a_i+a_j+\max(|a_i-a_j|,|b_{ij}|))/2$, by monotonicity. For odd extensions the quadratic coefficients vanish. Sorting the $a_i$ shows the maximum of the variable part is $\sum_T|L|/2^{n+1}$ for $L=\sum_{i<j}(z_i-z_j)$. Orient ties antipodally.
+
+Replace the two terms on pairs $12,34$ by their products to get $H$. Assign positive signs to the upper half of $H$ on $T$. The corresponding lower bound replaces $\sum_T|L|$ by $\min_c\sum_T|H-c|$. Let $D$ count unequal selected pairs and $B$ be $L$ with their differences deleted. Then $H=B+2-2D$. Put $C_j=\#\{z\in T:D=j,B=0\}$. Symmetry puts a median in $[-2,2]$, and the values are two modulo four. Averaging the pair orientations at medians $-2,2$ gives gain $\min(2C_2,4C_0-2C_2)$. For either even $j$, four initial patterns leave a central subset size with position sum within $O(n)$ of its mean. The local limit theorem for multiset inversions gives $C_j\sim2^n\sqrt3/(\pi n^2)$. After division by $2^{n+1}$ the gain beats the entire tail $(nx)^3e^{nx}/(6x^2)$. Balanced strictly separated threshold functions are odd by antipodal symmetry.
+
+For eight bits the difference of the face profiles $A-B$ in the integer normalization is $4x^2(1-6x^2+2x^4)$. Since $B$ is odd and bounds every ordered odd function, $A$ strictly separates from that class on $0<x\le1$ exactly when $x^2<(3-\sqrt7)/2$. This includes $p=1/503$ and excludes $p=1/2$. Orienting and shifting commute with antipodal complementation. Through seven bits the envelope winners admit odd representatives, with smaller even dimensions also checked directly or by the restricted enumeration.
+
+\newpage \section{Scope and limitations}
+The small interval shrinks with dimension. The two-pair finite tests and the eight-bit exhaustive proof have different roles. Earlier majority counterexamples alone do not give separation from every odd function.
+
+\section{Relation to prior work}
+Earlier counterexamples to majority optimality are due to Ivanisvili and Xie and to Kamath, Kumar and Manurangsi. The comparison here is with all odd signs, on a dimension-dependent interval~\cite{prior1,prior2}.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2}.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Breaking antipodal symmetry by two adjacent pairs}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/A05/papers/two-pair-separation/main.pdf}{CRY-01-A05}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{Erasure envelopes by ordered Boolean tables}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/A05/papers/face-envelopes/main.pdf}{CRY-01-A05}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Paata Ivanisvili, Xinyuan Xie. \emph{Counterexample to majority optimality in NICD with erasures}. \href{https://arxiv.org/abs/2510.20013v1}{arXiv:2510.20013v1 (2025)}.
+\bibitem{prior2} Pritish Kamath, Ravi Kumar, Pasin Manurangsi. \emph{When Majority Fails: Tight Bounds for Correlation Distillation Conjectures}. \href{https://eccc.weizmann.ac.il/report/2026/063/}{ECCC TR26-063 (2026)}.
+\end{thebibliography}
+\end{document}

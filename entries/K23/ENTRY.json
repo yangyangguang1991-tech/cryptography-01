@@ -1,0 +1,130 @@
+{
+  "id": "K23",
+  "title": "Five posteriors for optimal agreement",
+  "field": "Binarization, intrinsic information and processing channels",
+  "classification": "Scoped result",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "At each interior leakage budget $0<d<1$, the minimum number of distinct posterior laws needed to attain the maximal agreement probability under the phase test is five. The lower bound holds at almost every accepted transcript. Binary observations and no discussion suffice for attainment.",
+  "status": "Count distinct conditional laws of the two outputs at a fixed accepted transcript. Five is the minimum. The result does not classify every attaining source. At zero leakage independent fair outputs give one posterior and zero correlation. At unit leakage constant equal outputs give one posterior and perfect agreement.",
+  "focus": "Count posterior laws at a fixed accepted transcript and at an interior budget. An endpoint may require just one law. The proof assumes independent private coins and no additional hidden common seed.",
+  "start_page": 3,
+  "start_heading": "An exact agreement–leakage tradeoff under the complex phase test",
+  "primary": "papers/phase-frontier/main.pdf",
+  "reading_copy": "K23.pdf",
+  "pages": 25,
+  "papers": [
+    {
+      "path": "papers/phase-frontier/main.pdf",
+      "title": "An exact agreement–leakage tradeoff under the complex phase test",
+      "start": 3,
+      "end": 8,
+      "document": "phase-frontier"
+    },
+    {
+      "path": "papers/five-posteriors/main.pdf",
+      "title": "Five distinct posteriors are necessary and sufficient for the optimal phase-test tradeoff",
+      "start": 9,
+      "end": 12,
+      "document": "five-posteriors"
+    },
+    {
+      "path": "papers/complex-phases/main.pdf",
+      "title": "Complex phases as a test for conditional independence and a bound on classical secret-bit protocols",
+      "start": 13,
+      "end": 19,
+      "document": "complex-phases"
+    },
+    {
+      "path": "papers/small-leakage/main.pdf",
+      "title": "The sharp small-leakage constant for the complex phase test",
+      "start": 20,
+      "end": 25,
+      "document": "small-leakage"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/phase-frontier/main.tex",
+    "papers/five-posteriors/main.tex",
+    "papers/complex-phases/main.tex",
+    "papers/small-leakage/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/2308.09031v2#page=16",
+    "https://arxiv.org/pdf/2607.25838v2#page=14",
+    "https://arxiv.org/abs/2308.09031v2",
+    "https://arxiv.org/abs/2607.25838v2",
+    "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+    "https://arxiv.org/abs/2612.06566v1"
+  ],
+  "associated_identifiers": [
+    "K21",
+    "K22"
+  ],
+  "source_sha256": "7457fda5e0b0887bbd22a501619da0b297d1d3d774def1df4507206490fae6b8",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-K23",
+  "scope": "Count distinct conditional laws of the two outputs at a fixed accepted transcript. Five is the minimum. The result does not classify every attaining source. At zero leakage independent fair outputs give one posterior and zero correlation. At unit leakage constant equal outputs give one posterior and perfect agreement.",
+  "article_pages": 2,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "Renner and Wolf introduced the four-letter candidate. The source and its secrecy motivation follow Khesin, Tung and Vedula and Pauwels, Gisin and Renner. We examine the support size of a posterior representation of the stated optimum. Mishra and Senthilkumar, Lemma 1, give a related zero-rate criterion.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K01/papers/one-letter/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K20/papers/harmonic-tail/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K21/papers/complex-phases/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K21/papers/small-leakage/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K22/papers/phase-frontier/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K23/papers/complex-phases/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K23/papers/five-posteriors/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K23/papers/phase-frontier/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K23/papers/small-leakage/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "K23.pdf",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/complex-phases/main.pdf",
+    "papers/complex-phases/main.tex",
+    "papers/five-posteriors/main.pdf",
+    "papers/five-posteriors/main.tex",
+    "papers/phase-frontier/main.pdf",
+    "papers/phase-frontier/main.tex",
+    "papers/small-leakage/main.pdf",
+    "papers/small-leakage/main.tex",
+    "reader.html",
+    "record.json",
+    "repro/posteriors/check.py",
+    "repro/receipts/posteriors/check.py.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "The sign of the second variation is used at interior posteriors after combining duplicates. The argument excludes simultaneous occurrence of the two indicated types only under the record hypotheses.",
+  "checks": "CHECKS.json",
+  "read_sha256": "75e06db51f762be6ad23863646b0008b6e01d04e2748bebc6059c0ef36acebe1",
+  "article_source_sha256": "aa22303407ed2642b0536ed03db42fdb7e7702df78e298344341ff0eef6dea3d",
+  "article_pdf_sha256": "56f33217fe50a00f314cfe6d6f7741914b408973aef0ef7dbf898e5d04228f7c",
+  "build_report": "BUILD-REPORT.json"
+}

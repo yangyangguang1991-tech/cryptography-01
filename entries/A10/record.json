@@ -1,0 +1,59 @@
+{
+  "id": "A10",
+  "title": "The constant-field conjecture in the secret-sharing appendix",
+  "topic": "Boolean functions, secret sharing and prediction",
+  "category": "Independent rederivation",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "constant-fields"
+  ],
+  "check_suites": [
+    "example"
+  ],
+  "commands": [
+    {
+      "suite": "example",
+      "argv": [
+        "a10.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/example/a10.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Andrej Bogdanov, Yanbo Chen. New Imperfect High Threshold and Slice Secret Sharing Schemes. TCC 2026, LNCS 17191, 38–59",
+      "url": "https://doi.org/10.1007/978-3-032-43588-0_2"
+    },
+    {
+      "title": "Ophelia Adams, Trevor Hyde. Profinite Iterated Monodromy Groups of Unicritical Polynomials. arXiv:2504.13028v1 (2025)",
+      "url": "https://arxiv.org/abs/2504.13028v1"
+    },
+    {
+      "title": "Giacomo Micheli. Constructions of Locally Recoverable Codes which are Optimal. arXiv:1806.11492v2 (2019), Propositions 3.1 and 3.3",
+      "url": "https://arxiv.org/abs/1806.11492v2"
+    },
+    {
+      "title": "Ruikai Chen, Sihem Mesnager. A Function Field Approach Toward Good Polynomials for Further Results on Optimal LRC Codes. arXiv:2103.15443v3 (2022), Lemmas 3 and 10",
+      "url": "https://arxiv.org/abs/2103.15443v3"
+    },
+    {
+      "title": "Springer chapter 978-3-032-43588-0_2",
+      "url": "https://link.springer.com/chapter/10.1007/978-3-032-43588-0_2"
+    },
+    {
+      "title": "arXiv 2504.13028v1, page 50",
+      "url": "https://arxiv.org/pdf/2504.13028v1#page=50"
+    }
+  ],
+  "scope": "This deduction uses Adams and Hyde, Proposition 6.1, and Micheli, Propositions 3.1 and 3.3. The weighted bound applies to sufficiently large primes at fixed degree. We claim no priority.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "Illustration of a proof step",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-A10",
+  "collection_id": "CRY-01",
+  "statement": "We reprove a consequence of Proposition 6.1 of Adams and Hyde. Let $q$ be prime, $d\\ge1$ divide $q-1$, and $T$ be transcendental over $\\mathbb F_q$. For every monic $f\\in\\mathbb F_q[X]$ of degree $d$, the splitting field of $f(X)-T$ over $\\mathbb F_q(T)$ has constant field $\\mathbb F_q$.",
+  "relation_to_prior_work": "The geometric assertion is Conjecture 23 of Bogdanov and Chen in IACR ePrint 2026/2008. Adams and Hyde, Proposition 6.1, imply it at the first iterate. Micheli, Propositions 3.1 and 3.3, supplies the split-fibre and genus estimates. Chen and Mesnager give a related Laurent-series argument. We spell out the conversion to the weighted probability in Conjecture 12. No priority is claimed."
+}

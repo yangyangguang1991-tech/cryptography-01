@@ -1,0 +1,51 @@
+{
+  "id": "R09",
+  "title": "Two-way simulation for partitions and finite group quotients",
+  "topic": "Secret-key rates, source models and quantum side information",
+  "category": "Construction",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "latin-sources"
+  ],
+  "check_suites": [
+    "groups"
+  ],
+  "commands": [
+    {
+      "suite": "groups",
+      "argv": [
+        "group-checks.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/groups/group-checks.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Jef Pauwels, Nicolas Gisin, Renato Renner. Bipartite Bound Information Exists. arXiv:2607.25838v2 (2026)",
+      "url": "https://arxiv.org/abs/2607.25838v2"
+    },
+    {
+      "title": "Renato Renner, Stefan Wolf. New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction. EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+      "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    },
+    {
+      "title": "Ueli Maurer, Stefan Wolf. Unconditionally Secure Key Agreement and the Intrinsic Conditional Information. IEEE Transactions on Information Theory 45 (1999), 499–514",
+      "url": "https://crypto.ethz.ch/publications/MauWol99a.html"
+    },
+    {
+      "title": "arXiv 2607.25838v2, page 14",
+      "url": "https://arxiv.org/pdf/2607.25838v2#page=14"
+    }
+  ],
+  "scope": "The convex optimization applies to arbitrary class-preserving partitions. The stronger equivalence of secret-key rates uses the group structure. It leaves the quotient's numerical two-way rate to be determined.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-R09",
+  "collection_id": "CRY-01",
+  "statement": "For class-preserving local partitions of a Latin-square source the intrinsic information is $f(t)+(1-t)C/2$, with $t=x/(1+x)$ and $f(t)=1-h_2(t)$ up to one half and zero above it. Here $C$ is the lower convex envelope at the uniform label law of the sum of the light- and heavy-block mutual informations as functions of the posterior label law.",
+  "relation_to_prior_work": "Renner and Wolf introduced the four-letter example. Pauwels, Gisin and Renner provide the four-letter context. The formula extends the partition calculation under a class-preservation assumption, with a separate simulation for the stated quotient maps."
+}

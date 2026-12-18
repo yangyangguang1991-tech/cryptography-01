@@ -1,0 +1,18 @@
+direct 71 lower gap in units of 10^(-25) 20597
+direct 72 lower gap in units of 10^(-25) 8458
+direct 73 lower gap in units of 10^(-25) 2499
+direct 74 lower gap in units of 10^(-25) 2499
+direct 75 lower gap in units of 10^(-25) 2500
+direct 76 lower gap in units of 10^(-25) 2500
+direct 77 lower gap in units of 10^(-25) 2500
+direct 78 lower gap in units of 10^(-25) 2500
+direct 79 lower gap in units of 10^(-25) 2500
+direct 80 lower gap in units of 10^(-25) 2499
+direct 81 lower gap in units of 10^(-25) 2500
+direct 82 lower gap in units of 10^(-25) 2500
+direct 83 lower gap in units of 10^(-25) 249
+direct 84 lower gap in units of 10^(-25) 250
+direct 85 lower gap in units of 10^(-25) 249
+endpoints 100 86 131 A 1369856868817419/27750507535625 d 768891877625924/27750507535625 cut 131.1121189590197
+endpoints 177 132 276 A 159423491689913181502457425029/1946929048437858400000000000 d 198665486880637153243947973887/3893858096875716800000000000 cut 276.58281800775325
+PASS

@@ -1,0 +1,85 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={One-round statistical zero knowledge for farness of arbitrary distributions},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{F01-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-F01}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{One-round statistical zero knowledge\\ for farness of arbitrary distributions}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+Two isolated provers know one distribution each on $k$ letters. For arbitrary fixed $0\le a<e\le1$ distinguish total variation at most $a$ from at least $e$. With fixed positive correctness and simulation errors, one simultaneous question and answer per prover suffice with $O(1)$ samples for each of verifier and simulator and $O(\log k)$ communication. The simulation is for the honest verifier. In the base protocol the perfect individual simulator is given the prover's role.
+\end{abstract}
+
+\section{Mathematical setting}
+In the distribution farness problem, the two sources are probability distributions $P,Q$ on a finite alphabet. Total variation is $\frac12\sum_x|P(x)-Q(x)|$. The promise separates a close case from a far case. The honest verifier accesses the distributions by sampling. A simulated full view includes the private randomness and sample record available to the verifier as well as the messages. Sample budgets and the adversary model are part of the statement.
+
+\section{Argument}
+The verifier samples from randomly chosen origins. Guessing the origin of a hidden draw gives a Bernoulli test with optimal mean $(1+d)/2$ at distance $d$. The construction uses fixed layers to hide address choices and a shared label to correlate the local encodings. The classical proof constructs the joint simulator for the sample tape, verifier coins and messages. The operator argument bounds cheating for commuting local measurements. For individual privacy the simulator generates the full local tape for the specified role. A private permutation of roles also permits one common local simulator. Local checks cover the layer identities, shared-label computation and small operator instances.
+
+\section{Scope and limitations}
+Candidate answer to Open Problem 4 on page 22 of arXiv:2611.26951v1. The ECCC numbering differs. Honest-verifier simulation includes all coins and samples. A simulator for one prover can average over its assigned role. The verifier view records the actual permutation and which physical ports were queried. Malicious deviations are a separate question, numbered 2 in that version. The constants need not be uniform as the thresholds approach each other.
+
+\section{Relation to prior work}
+Canonne et al. pose the statistical zero-knowledge question as Open Problem 4 in their arXiv version and Open Problem 3 in ECCC revision 2. Their Lemma 5.7 in the latter version covers flat inputs with honest individual-prover privacy. The full-view simulation requirement must be checked separately. Their arXiv Theorem 5.7 gives perfect honest-verifier simulation at disjointness. Private simultaneous messages originate with Feige, Kilian and Naor~\cite{prior1,prior2,prior3}.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2,cry3,cry4,cry5,cry6,cry7,cry8}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Simultaneous proofs of distribution farness using fixed Hamming layers}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F01/papers/fixed-layers/main.pdf}{CRY-01-F01}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{Private index selection with one common label and a bound on higher Fourier degrees}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F01/papers/common-label/main.pdf}{CRY-01-F01}, \emph{Cryptography, Volume I}.
+\bibitem{cry3} Yang-Guang Yang. \emph{One simultaneous round for private farness verification with commuting-operator soundness}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F01/papers/quantum-soundness/main.pdf}{CRY-01-F01}, \emph{Cryptography, Volume I}.
+\bibitem{cry4} Yang-Guang Yang. \emph{Exact optimal simulation error at finite sample budgets for positive near thresholds}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F01/papers/optimum-error/main.pdf}{CRY-01-F01}, \emph{Cryptography, Volume I}.
+\bibitem{cry5} Yang-Guang Yang. \emph{A variational formula and certified linear programs for optimal finite-sample zero-knowledge error}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F01/papers/variational-formula/main.pdf}{CRY-01-F01}, \emph{Cryptography, Volume I}.
+\bibitem{cry6} Yang-Guang Yang. \emph{Optimal simulation error for statistical zero knowledge in distribution farness verification}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F01/papers/simulation-exponents/main.pdf}{CRY-01-F01}, \emph{Cryptography, Volume I}.
+\bibitem{cry7} Yang-Guang Yang. \emph{Polynomial communication for private verification of distribution farness with entangled soundness}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F01/papers/polynomial-table/main.pdf}{CRY-01-F01}, \emph{Cryptography, Volume I}.
+\bibitem{cry8} Yang-Guang Yang. \emph{Commuting-operator soundness and a separation for two-exchange farness verification}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F01/papers/commuting-soundness/main.pdf}{CRY-01-F01}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}, \href{https://arxiv.org/pdf/2611.26951v1\#page=23}{Theorem 5.7}.
+\bibitem{prior2} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://eccc.weizmann.ac.il/report/2025/199/revision/2/download/}{ECCC TR25-199, revision 2 (2026)}.
+\bibitem{prior3} Uri Feige, Joe Kilian, Moni Naor. \emph{A minimal model for secure computation (extended abstract)}. \href{https://doi.org/10.1145/195058.195408}{STOC 1994, 554--563}.
+\end{thebibliography}
+\end{document}

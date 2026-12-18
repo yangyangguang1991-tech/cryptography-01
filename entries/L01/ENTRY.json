@@ -1,0 +1,93 @@
+{
+  "id": "L01",
+  "title": "Binary local simultaneous state discrimination for any number of players",
+  "field": "Local state discrimination and simultaneous guesses",
+  "classification": "Candidate answer",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "For any finite number of players with finite classical questions and any joint prior including a hidden bit, the maximum probability that everyone guesses that bit is the same with classical, entangled and nonsignalling resources independent of the source.",
+  "status": "Candidate answer to the arbitrary-player question in Section 1.2 of the cited work. For each fixed answer the players' threshold intervals are nested. The two unanimous outcomes are disjoint. The argument requires one common binary target and classical questions.",
+  "focus": "Couple the one-player success events by one uniform threshold. The same coupling makes both unanimous tails attain their marginal upper bounds, including ties and missing atoms.",
+  "start_page": 2,
+  "start_heading": "Binary local simultaneous state discrimination for any number of players",
+  "primary": "papers/binary-guesses/main.pdf",
+  "reading_copy": "L01.pdf",
+  "pages": 10,
+  "papers": [
+    {
+      "path": "papers/binary-guesses/main.pdf",
+      "title": "Binary local simultaneous state discrimination for any number of players",
+      "start": 2,
+      "end": 10,
+      "document": "binary-guesses"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/binary-guesses/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/2211.06456v2#page=4",
+    "https://arxiv.org/abs/2211.06456v2",
+    "https://arxiv.org/abs/2111.01209",
+    "https://arxiv.org/pdf/2211.06456v2#page=33"
+  ],
+  "associated_identifiers": [
+    "L02"
+  ],
+  "source_sha256": "f4eafdddde3f85b392ec0375a01cf06040d060c2f3e9f72137a8e625c17316f5",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-L01",
+  "scope": "Candidate answer to the arbitrary-player question in Section 1.2 of the cited work. For each fixed answer the players' threshold intervals are nested. The two unanimous outcomes are disjoint. The argument requires one common binary target and classical questions.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "Majenz et al., Proposition 3.3, prove equality for two players with binary observations and a binary target. Escolà-Farràs et al., Theorem C.6, prove the corresponding three-player theorem. Their Section 1.2 asks about more players. Here the common target remains binary and each finite observation alphabet is unrestricted.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/L01/papers/binary-guesses/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "L01.pdf",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/binary-guesses/main.pdf",
+    "papers/binary-guesses/main.tex",
+    "reader.html",
+    "record.json",
+    "repro/cuts/verify-binary.py",
+    "repro/cuts/verify-full-ns.py",
+    "repro/cuts/verify-robust.py",
+    "repro/receipts/cuts/verify-binary.py.txt",
+    "repro/receipts/cuts/verify-full-ns.py.txt",
+    "repro/receipts/cuts/verify-robust.py.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "A common threshold simultaneously attains the two feasible unanimous masses. Averaging and then fixing the threshold uses one common binary target with resources independent of the input.",
+  "checks": "CHECKS.json",
+  "read_sha256": "0bcd8b96461bcb734103597c158c18a8fc2be86d2818d779183ccb90aa20fc9e",
+  "article_source_sha256": "9df65b0e9f4e5b9ee9c797445bb6de3eeeda7a942fcce7ce4a1f6bce7e3eefec",
+  "article_pdf_sha256": "1fbd8521135db51b9d9071bc3418db3fc07943ed6dbd254b562f54a4a23f52fb",
+  "build_report": "BUILD-REPORT.json"
+}

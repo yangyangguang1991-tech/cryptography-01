@@ -1,0 +1,189 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Sharp two-link bounds with unrestricted feedback via tests of reduced polynomial degree},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{feedback-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 052}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\PP}{\mathcal P}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\title{Sharp two-link bounds with unrestricted feedback via tests of reduced polynomial degree}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+For two Bernoulli parameters, we characterize exactly when allowing a test of $m$ trials with acceptance polynomial of degree at most $d<m$ improves the upper testing boundary over observing only $d$ trials. At the minimum sample budget for farness verification, this yields a sharp communication coefficient for arbitrary fixed schedules, unbounded feedback and prior entanglement. The coefficient holds at zero near threshold and on an explicit interval of positive near thresholds, for any finite testing threshold $J$. An example explains why the argument has a parameter restriction.
+\end{abstract}
+
+\section{The testing comparison}
+For $0<p<r<1$ define
+\[
+ B_{m,b}(z)=\sum_{i=0}^m\binom mi z^i(1-z)^{m-i}b_i,\qquad
+ \PP_{m,d}=\{ B_{m,b}:0\le b_i\le1,\ \deg B_{m,b}\le d\}.
+\]
+The two numbers $P(p)$ and $P(r)$ are the false positive probability and power of the test $P$. A test of $d$ trials may ignore the remaining $m-d$ trials, so $\PP_{d,d}\subseteq\PP_{m,d}$. Put $L=m-d$, $u=p/(1-p)$, $v=r/(1-r)$ and, for positive $x,y$, let
+\[
+             T_k(x,y)=[t^k]\frac{1}{(1+t)^L(1-xt)(1-yt)}.
+\]
+For $0\le h\le d$ put $\lambda_h=r^h(1-r)^{d-h}/[p^h(1-p)^{d-h}]$.
+
+\begin{thm}\label{criterion}
+For each $h$, the maximum of $\LL_h(P)=P(r)-\lambda_hP(p)$ is the same over $\PP_{m,d}$ and $\PP_{d,d}$ if and only if
+\begin{align*}
+ T_k(u^{-1},v^{-1})&\ge0 &&(0\le k<h),\\
+ T_k(u,v)&\ge0 &&(0\le k<d-h).
+\end{align*}
+Empty lists impose no conditions. The entire upper testing boundaries coincide if and only if both lists are nonnegative through $k=d-1$.
+\end{thm}
+For tests of $d$ trials the maximum is attained by accepting counts above $h$, rejecting counts below $h$, and randomizing at $h$. Indeed $\lambda_i$ increases strictly with $i$. Varying $h$ and the probability at $h$ covers the upper boundary at every false positive level. Explicitly the maximum power at false positive probability at most $s$ is
+\[
+  \min_{0\le h\le d}\left\{\lambda_h s+\sum_{i>h}\binom di
+     \left(r^i(1-r)^{d-i}-\lambda_h p^i(1-p)^{d-i}\right)\right\}.
+\]
+Indeed $s$ belongs to the closed interval between the probabilities of counts strictly above and at least $h$ under $p$ for some $h$, and all slopes are positive. Thus the facet comparisons imply the last assertion and conversely a strict improvement of a linear functional forces a strict improvement somewhere on the boundary.
+
+\begin{proof}
+Write $P=B_{d,a}=B_{m,b}$ for an arbitrary real polynomial of degree at most $d$, with no positivity imposed on $a$. Elevating the degree gives
+\begin{equation}\label{lift}
+    \binom mi b_i=\sum_{j=0}^d\binom d j a_j\binom L{i-j},
+\end{equation}
+where out-of-range binomial coefficients vanish. Take the $d$ indices
+\[
+                 I_h=\{0,\ldots,h-1\}\ \cup\ \{h+L+1,\ldots,m\}.
+\]
+The left set of $b_i$ determines $a_j$ for $j<h$ and the right set determines $a_j$ for $j>h$, by two triangular systems with nonzero diagonals. Together with $a_h$ these are coordinates on the space of test polynomials. The functional $\LL_h$ is independent of $a_h$ in these coordinates.
+
+At the degree-$d$ threshold with $a_h=1/2$, all left coordinates $b_i$ are zero and all right coordinates are one. All $h\le i\le h+L$ have $0<b_i<1$, since their hypergeometric averages in \eqref{lift} give positive weight to $a_h$. It follows that the threshold maximizes $\LL_h$ on $\PP_{m,d}$ precisely when the coefficients on the left are nonpositive and those on the right nonnegative. A wrong sign gives a strict improvement by changing just that exterior coordinate a little toward the interior and leaving $a_h$ fixed.
+
+Set $w_j=r^j(1-r)^{d-j}-\lambda_h p^j(1-p)^{d-j}$. Then
+$\LL_h=\sum_j\binom d j a_j w_j$ and $w_h=0$. Invert the left system of \eqref{lift} by convolution with $(1+t)^{-L}$. The coefficient of $b_i$ divided by $\binom mi$ for $i<h$ is
+\[
+              \sum_{j=i}^{h-1}[t^{j-i}](1+t)^{-L}\ w_j ,
+\]
+where each coefficient extraction acts only on the power series. Since
+$w_{h-l}=r^h(1-r)^{d-h}(v^{-l}-u^{-l})$, the sum equals
+\[
+       -r^h(1-r)^{d-h}(u^{-1}-v^{-1})\, T_{h-1-i}(u^{-1},v^{-1}).
+\]
+Indeed $(x^l-y^l)/(x-y)$ is the coefficient of $t^{l-1}$ in $1/[(1-xt)(1-yt)]$. Reversing the order at the other end of \eqref{lift} gives the coefficient of $b_i$ divided by $\binom mi$ for $i>h+L$ as
+\[
+          r^h(1-r)^{d-h}(v-u)\, T_{i-h-L-1}(u,v).
+\]
+These are the claimed sign tests.
+\end{proof}
+
+\section{One extra trial}
+Assume now $1/2\le p<r<1$ and $m=d+1$. Define $D=2\lfloor d/2\rfloor$ and put
+\[
+             H_i=\frac{(1-p)u^{-i}-(1-r)v^{-i}}{r-p}
+             \qquad (i\ge0).
+\]
+\begin{cor}\label{one}
+The upper testing boundaries coincide exactly when $H_D\ge1$. For the single facet at $h$, replace $D$ by $2\lfloor h/2\rfloor$. In particular at $p=1/2$ every $d$ gives coincidence. For fixed $r>1/2$ and finite $d$, coincidence holds throughout a right neighborhood of $1/2$.
+\end{cor}
+\begin{proof}
+A degree-$m$ Bernstein vector has degree at most $m-1$ precisely when its alternating binomial sum vanishes, by comparing top coefficients. To express $\LL_h$ on the exterior indices add a multiple of that zero sum to the degree-$m$ coefficients. Before addition, the coefficients divided by $\binom mi$ are
+$w'_i=r^i(1-r)^{d+1-i}-\lambda_h p^i(1-p)^{d+1-i}$.
+Here $w'_h=-r^h(1-r)^{d-h}(r-p)$ and $w'_{h+1}=-w'_h$. After addition they are $w'_i-(-1)^{i-h}w'_h$, eliminating both interior positions. On the right, $w'_{h+1+i}/w'_{h+1}=(rv^i-pu^i)/(r-p)\ge1$. On the left $w'_{h-i}/w'_h=H_i>0$. Thus only the positive even indices $i\le h$ require $H_i\ge1$. The function $H_i$ of a real variable $i\ge0$ has no interior minimum below its two endpoint values on any compact interval. Indeed for $u>1$ its derivative has the sign of
+$(1-r)\log(v)(u/v)^i-(1-p)\log(u)$, which decreases. For $u=1$ it is increasing. Since $H_0=1$, the single last comparison suffices. At $p=1/2$ every positive index has $H_i>1$, so continuity proves the neighborhood assertion.
+\end{proof}
+For an explicit interval, take $p=(1+a)/2$, $r=(1+e)/2$. When $D>0$, $H_D\ge1$ is equivalent to $(1-p)(1-u^{-D})\le (1-r)(1-v^{-D})$. The left side is at most $Da$, so a sufficient condition is
+\[
+         0\le a\le\frac{1-e}{2D}
+                  \left[1-\left(\frac{1-e}{1+e}\right)^D\right],\qquad a<e.
+\]
+For $D=0$ no additional restriction is needed.
+
+Returning to general $L$ and retaining $p\ge1/2$, there is a sharp limitation to uniformity over all facets. If $L\ge2$ and $d\ge2$, then $T_1(u^{-1},v^{-1})=u^{-1}+v^{-1}-L<0$. A comparison at a particular facet can still be exact.
+
+\section{Application to interactive verification}
+Use the model of~\cite{interactive}. The verifier has classical sample access only, at most $m$ draws in total on $[k]$. The two honest local rules depend separately on their own distribution and have an input-independent shared state, possibly entangled. Local measurement algebras may commute on one Hilbert space. The communication has a prescribed schedule and fixed lengths, with arbitrarily many messages. Soundness permits playing the same rules at hardwired inputs. There is no feedback restriction. For total variation thresholds $0\le a<e<1$ put
+\[
+                p=(1+a)/2,\qquad r=(1+e)/2 .
+\]
+Require uniform far acceptance at least $c-o(1)$ and near acceptance at most $s+o(1)$, with $0\le s<c\le1$. Let $J$ be the smallest number of Bernoulli trials admitting false positive probability at most $s$ at $p$ and power at least $c$ at $r$. Assume $1\le J\le m<\infty$, with these parameters fixed as $k$ grows.
+
+\begin{lem}\label{transfer}
+If a single link has $o(k^J)$ transcripts along a subsequence, some $P\in\PP_{m,J-1}$ satisfies $P(p)\le s$ and $P(r)\ge c$.
+\end{lem}
+\begin{proof}
+We spell out why both the original Bernstein constraint and the lower ordinary degree apply to the \emph{same} curve. Use the independent random masses in Sections 4 and 6 of~\cite{interactive}, with slightly displaced near and far thresholds $a',e'$ to ensure the distance promises with high probability. Freeze both strategies at $e'$ and let the sampling parameter range over the entire unit interval. The unnormalized reference likelihood for a path with $m$ padded draws is a product of $m$ positive weights times factors $2z$ or $2(1-z)$. The hidden instance and path determine which factor occurs at each step. No independence among these choices is required. Grouping by decision gives nonnegative degree-$m$ Bernstein coefficients for both acceptance and rejection. Their sum tends uniformly to one for each fixed height cutoff, by the normalization estimate there. The coefficients of the sum therefore converge to one by invertibility of evaluation at $m+1$ distinct points.
+
+On this same family the ordinary degree argument in Section 6 of~\cite{interactive} approximates the averaged acceptance uniformly by degree at most $J-1$, with error $O_m(1/L_0)+o_{k\to\infty;L_0}(1)$ where $L_0$ is the height cutoff. It applies to either short link upon exchanging the parties. First choose displaced parameters tending to the original ones, keeping the near threshold zero if $a=0$. Choose increasing $L_0$ and for each such choice take $k$ sufficiently large on the given subsequence. Both approximation errors then tend to zero and both promised acceptance inequalities hold with vanishing losses at the displaced parameters. Compactness of the degree-$m$ coefficients and closedness of the subspace of degree at most $J-1$ give the required limit. The displaced parameters can be removed by continuity.
+\end{proof}
+
+\begin{thm}\label{rate}
+Put $d=J-1$. If for any $0\le h\le d$ the two lists in Theorem~\ref{criterion} pass and
+\[
+ c-\lambda_h s >
+ \sum_{i>h}\binom di\big(r^i(1-r)^{d-i}-\lambda_h p^i(1-p)^{d-i}\big),
+\]
+then each link requires at least $J\log_2 k-O(1)$ bits. In particular the total cost is at least $2J\log_2 k-O(1)$ whenever $m=J$ and $H_{2\lfloor(J-1)/2\rfloor}\ge1$. This includes $m=J$ and $a=0$ for every $J$.
+\end{thm}
+\begin{proof}
+The displayed separation and Theorem~\ref{criterion} contradict Lemma~\ref{transfer} if the deficit is unbounded on either link. When $m=J$ and the condition in Corollary~\ref{one} holds, all facets pass and at least one separates by minimality of $J$.
+\end{proof}
+In these cases the leading coefficient is sharp by the simultaneous protocol of~\cite{short,round}. The lower bound has no privacy assumption. The upper comparison has the honest-verifier and individual-prover guarantees given in those papers. Separate-input uniformity across instances and the prescribed schedule are important in the lower bound.
+
+\paragraph{A gap in the polynomial argument.}
+For $m=3$, $p=3/4$, $r=99/100$, the polynomial
+$P(z)=z^3+(1-z)^3=1-3z+3z^2$ lies in $\PP_{3,2}$ and has values $7/16$ and $9703/10000$. Throughout the near interval $[1/4,3/4]$ it is at most $7/16$. A two-trial test at this false positive level has power at most $(7/16)(r/p)^2<0.77$, by the maximum likelihood ratio. Thus one can take $s=7/16$, $c=97/100$, giving $J=3$. This is a counterexample to deducing the full testing comparison from the two polynomial constraints alone. It is not a communication protocol.
+
+\paragraph{Verification.}
+The accompanying script tests the coefficient identities and sign criterion using rational arithmetic. For small dimensions it independently enumerates every vertex of the constrained polynomial polytope by interpolation on $d+1$ grid points. The general result uses the proofs above.
+\paragraph{Related results.} The sampling model used to interpret the two Bernoulli parameters comes from Canonne et al.~\cite{cpsty}.
+
+\begin{thebibliography}{9}
+\bibitem{cpsty} C. Canonne, S. Polgar, A. V. Singh, S. A. Thyagarajan and J. Q. Yang.
+\href{https://arxiv.org/pdf/2611.26951v1\#page=8}{Verification of Statistical Properties: Redefining the Possible}, Definitions 1.4--1.7.
+\bibitem{interactive} Yang-Guang Yang. \emph{Communication and feedback in interactive farness verification with prior entanglement}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F09/papers/interaction/main.pdf}{CRY-01-F09}.
+\bibitem{short} Yang-Guang Yang. \emph{How many samples can a short transcript use? A converse for farness verification}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F11/papers/short-transcripts/main.pdf}{CRY-01-F11}.
+\bibitem{round} Yang-Guang Yang. \emph{One simultaneous round for private farness verification with commuting-operator soundness}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F01/papers/quantum-soundness/main.pdf}{CRY-01-F01}.
+\end{thebibliography}
+\end{document}

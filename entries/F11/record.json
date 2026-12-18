@@ -1,0 +1,95 @@
+{
+  "id": "F11",
+  "title": "How many samples can short communication exploit?",
+  "topic": "Distribution testing, zero knowledge and communication",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "short-transcripts",
+    "two-addresses",
+    "fixed-layers",
+    "common-label",
+    "quantum-soundness",
+    "optimum-error",
+    "variational-formula",
+    "simulation-exponents",
+    "polynomial-table",
+    "commuting-soundness"
+  ],
+  "check_suites": [
+    "operator",
+    "layers",
+    "weights",
+    "quantum"
+  ],
+  "commands": [
+    {
+      "suite": "operator",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/operator/check.py.txt"
+    },
+    {
+      "suite": "layers",
+      "argv": [
+        "check.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/layers/check.cjs.txt"
+    },
+    {
+      "suite": "weights",
+      "argv": [
+        "check.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/weights/check.cjs.txt"
+    },
+    {
+      "suite": "quantum",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/quantum/check.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. Verification of Statistical Properties: Redefining the Possible. arXiv:2611.26951v1 (2026)",
+      "url": "https://arxiv.org/abs/2611.26951v1"
+    },
+    {
+      "title": "Tal Herman. The Communication Complexity of Verifying Distribution Properties. ECCC TR26-321 (2026)",
+      "url": "https://eccc.weizmann.ac.il/report/2026/321/"
+    },
+    {
+      "title": "arXiv 2611.26951v1, page 22",
+      "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+    }
+  ],
+  "scope": "Records include routing, framing and stopping decisions. A binary tree charging all of these gives a total cost of at least $J\\log_2 k-O(1)$ bits. With unbounded free framing we assert only a record count. Directional estimates require more structure, such as uniform local honesty across inputs or the stated full-view simulation guarantees. The transcript-count lower bound includes $e=1$. The stronger two-link claim requires $e<1$.",
+  "dependencies": [
+    "NumPy",
+    "Node.js"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "supplementary_examples": [
+    "two-addresses/check.py",
+    "simulation-exponents/simulation-exponents.cjs",
+    "polynomial-table/polynomial-table.cjs"
+  ],
+  "global_id": "CRY-01-F11",
+  "collection_id": "CRY-01",
+  "statement": "For fixed sample cap, an arbitrary-round classical farness transcript needs $\\Omega(k^J)$ possible records. Here $J$ is the least number of Bernoulli trials meeting the acceptance targets at success parameters $(1+a)/2,(1+e)/2$.",
+  "relation_to_prior_work": "The verifier and provers are as in the distributional problem of Canonne et al. The converse restricts the total number of possible classical transcripts. Herman studies communication lower bounds for verifying distribution properties. The two separated provers and the specified transcript model matter here.",
+  "additional_checks": [
+    "S007"
+  ],
+  "additional_check": "S007"
+}

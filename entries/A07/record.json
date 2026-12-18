@@ -1,0 +1,63 @@
+{
+  "id": "A07",
+  "title": "Critical perturbations of Gaussian stability for majority",
+  "topic": "Boolean functions, secret sharing and prediction",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "majority-radii"
+  ],
+  "check_suites": [
+    "radii"
+  ],
+  "commands": [
+    {
+      "suite": "radii",
+      "argv": [
+        "verify-radii.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/radii/verify-radii.py.txt"
+    },
+    {
+      "suite": "radii",
+      "argv": [
+        "verify-margins.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/radii/verify-margins.py.txt"
+    },
+    {
+      "suite": "radii",
+      "argv": [
+        "verify-examples.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/radii/verify-examples.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pritish Kamath, Ravi Kumar, Pasin Manurangsi. When Majority Fails: Tight Bounds for Correlation Distillation Conjectures. ECCC TR26-063 (2026)",
+      "url": "https://eccc.weizmann.ac.il/report/2026/063/"
+    },
+    {
+      "title": "Paata Ivanisvili, Xinyuan Xie. Counterexample to majority optimality in NICD with erasures. arXiv:2510.20013v1 (2025)",
+      "url": "https://arxiv.org/abs/2510.20013v1"
+    },
+    {
+      "title": "Itai Benjamini, Gil Kalai, Oded Schramm. Noise Sensitivity of Boolean Functions and Applications to Percolation. arXiv:math/9811157v2, Remark 3.7",
+      "url": "https://arxiv.org/abs/math/9811157v2"
+    }
+  ],
+  "scope": "The limiting statements are research claims. The local calculations test the spectrum, margins and constructions at finite dimensions. They cannot establish uniformity in a moving correlation or sharpness of the separate erasure radius.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-A07",
+  "collection_id": "CRY-01",
+  "statement": "Let $m$ be majority on odd $n$ fair signs and write $S_f(\\rho)=\\mathbb E f(X)f(Y)$ for independent coordinate pairs of correlation $\\rho$. Let $R$ be the smallest Hamming fraction of edits giving $S_f(\\rho)<2\\arcsin(\\rho)/\\pi$. For fixed $0<\\rho<1$, the limits of $nR$ for unrestricted and monotone edits respectively are $\\rho/(4\\pi\\sqrt{1-\\rho^2})$ and $\\rho/(8\\sqrt{1-\\rho^2}\\arcsin\\rho)$.",
+  "relation_to_prior_work": "The weighted-majority stability question originates in Benjamini, Kalai and Schramm, Remark 3.7. Ivanisvili and Xie and Kamath, Kumar and Manurangsi study related majority comparisons. We constrain the Hamming distance from majority."
+}

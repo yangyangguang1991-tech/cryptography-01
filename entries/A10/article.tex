@@ -1,0 +1,88 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={The constant-field conjecture in the secret-sharing appendix},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{A10-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-A10}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.055}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{The constant-field conjecture\\ in the secret-sharing appendix}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+We reprove a consequence of Proposition 6.1 of Adams and Hyde. Let $q$ be prime, $d\ge1$ divide $q-1$, and $T$ be transcendental over $\mathbb F_q$. For every monic $f\in\mathbb F_q[X]$ of degree $d$, the splitting field of $f(X)-T$ over $\mathbb F_q(T)$ has constant field $\mathbb F_q$.
+\end{abstract}
+
+\section{Argument}
+At the first iterate, Proposition 6.1 of Adams and Hyde places the constant field in $K(\zeta_d)$. Take $K=\mathbb F_q$. Every required root of unity already lies in $K$ and degree one is immediate. An independent argument puts $T=u^{-d}$ and $X=Y/u$. The reduced equation at $u=0$ is $Y^d-1=0$ with $d$ distinct rational roots. Each lifts uniquely to a formal power series. The splitting field embeds into the Laurent series field, whose elements algebraic over the finite base field are constant by the Frobenius equation. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/A10/papers/constant-fields/main.pdf}{The constant-field analysis} treats the separate counting estimate.
+
+\section{The weighted splitting probability}
+Write $S$ for the number of shifts with $d$ distinct rational roots. Bogdanov and Chen count each shift with weight equal to the number of ordered root arrangements divided by $d!$~\cite{prior1}. Every shift counted by $S$ has weight one and every other weight is nonnegative. For $d\ge2$ and the primes in question, the split-fibre estimate in the accompanying proof gives
+\[
+ \operatorname{sp}(f)\ \ge\ S/q\ \ge\
+ \frac1{d!}-\frac{d-1}{\sqrt q}-\frac d q .
+\]
+Thus $1/(2d!)$ is an admissible constant once $q$ is sufficiently large in terms of $d$. The linear case has splitting probability one. This recovers the ePrint formulation of Conjecture~12 from the established field and counting results.
+
+\ifnum\value{page}=1\relax\newpage\fi
+\section{Scope and limitations}
+The estimates concern sufficiently large fields at fixed degree. They need not produce a completely split translate in a particular small field. The preceding calculation addresses the polynomial hypotheses in the cited preprint. It does not verify every subsequent step of a secret-sharing construction.
+
+\section{Attribution of the splitting-field argument}
+The argument is analytic. The splitting-field input already follows from Adams and Hyde, Proposition~6.1, p.~50. No finite-field sample is used to extrapolate to larger primes.
+
+\section{Relation to prior work}
+The geometric assertion is Conjecture 23 of Bogdanov and Chen in IACR ePrint 2026/2008. Adams and Hyde, Proposition 6.1, imply it at the first iterate. Micheli, Propositions 3.1 and 3.3, supplies the split-fibre and genus estimates. Chen and Mesnager give a related Laurent-series argument. We spell out the conversion to the weighted probability in Conjecture 12. No priority is claimed~\cite{prior1,prior2,prior3,prior4}.
+
+\paragraph{Supporting manuscript.} See~\cite{cry1} for details and the scope of the argument.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Constant fields and the weighted splitting probability in the conjectures of Bogdanov and Chen}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/A10/papers/constant-fields/main.pdf}{CRY-01-A10}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Andrej Bogdanov, Yanbo Chen. \emph{New Imperfect High Threshold and Slice Secret Sharing Schemes}. \href{https://doi.org/10.1007/978-3-032-43588-0_2}{TCC 2026, LNCS 17191, 38--59}. \href{https://eprint.iacr.org/2026/2008}{IACR ePrint 2026/2008}, \href{https://opencryptology.org/2026/2008.pdf\#page=5}{Weighted splitting probability}, \href{https://opencryptology.org/2026/2008.pdf\#page=6}{Conjecture 12}, \href{https://opencryptology.org/2026/2008.pdf\#page=16}{Conjecture 23}.
+\bibitem{prior2} Ophelia Adams, Trevor Hyde. \emph{Profinite Iterated Monodromy Groups of Unicritical Polynomials}. \href{https://arxiv.org/abs/2504.13028v1}{arXiv:2504.13028v1 (2025)}. \href{https://arxiv.org/pdf/2504.13028v1\#page=50}{p. 50}.
+\bibitem{prior3} Giacomo Micheli. \emph{Constructions of Locally Recoverable Codes which are Optimal}. \href{https://arxiv.org/abs/1806.11492v2}{arXiv:1806.11492v2 (2019), Propositions 3.1 and 3.3}.
+\bibitem{prior4} Ruikai Chen, Sihem Mesnager. \emph{A Function Field Approach Toward Good Polynomials for Further Results on Optimal LRC Codes}. \href{https://arxiv.org/abs/2103.15443v3}{arXiv:2103.15443v3 (2022), Lemmas 3 and 10}.
+\end{thebibliography}
+\end{document}

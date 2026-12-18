@@ -1,0 +1,100 @@
+{
+  "id": "K05",
+  "title": "A uniform necessary lower bound for randomized bits on both sides",
+  "field": "Binarization, intrinsic information and processing channels",
+  "classification": "Bounds",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "For the four-letter XOR source in the two-bit stochastic model the universal thresholds satisfy $x_n>1.0434299577$ for all $n\\ge1$.",
+  "status": "The decimal $1.0434299580$ is a sufficient point for the specific rule, not an upper bound on the universal threshold. The proof supplies directed comparisons and separates the earlier same-rule transport estimate.",
+  "focus": "The strict deficit must be evaluated at the lower decimal endpoint. The nearby sufficient value pertains to a single rule. A channel for a padded rule would average over unused independent symbols and contradict the one-letter certificate.",
+  "start_page": 2,
+  "start_heading": "Exact linear feasibility for equal bit rules and an unrestricted lower bound on the noise threshold",
+  "primary": "papers/unrestricted-tests/main.pdf",
+  "reading_copy": "K05.pdf",
+  "pages": 10,
+  "papers": [
+    {
+      "path": "papers/unrestricted-tests/main.pdf",
+      "title": "Exact linear feasibility for equal bit rules and an unrestricted lower bound on the noise threshold",
+      "start": 2,
+      "end": 5,
+      "document": "unrestricted-tests"
+    },
+    {
+      "path": "papers/polynomial-dual/main.pdf",
+      "title": "A monotone polynomial dual for two stochastic bits and an asymmetric obstruction for the four-letter source",
+      "start": 6,
+      "end": 10,
+      "document": "polynomial-dual"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/unrestricted-tests/main.tex",
+    "papers/polynomial-dual/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/2308.09031v2#page=16",
+    "https://arxiv.org/abs/2308.09031v2",
+    "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+  ],
+  "associated_identifiers": [],
+  "source_sha256": "f55199d588d7999fc264d6d5e5d44d215a2f4663672f5573ce4cc7c16c8e8819",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-K05",
+  "scope": "The decimal $1.0434299580$ is a sufficient point for the specific rule, not an upper bound on the universal threshold. The proof supplies directed comparisons and separates the earlier same-rule transport estimate.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "We use the four-letter source of Renner and Wolf as studied by Khesin, Tung and Vedula. A necessary lower bound for universal erasure has a different quantifier from a sufficient threshold for one specified rule.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K04/papers/uniform-threshold/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K05/papers/polynomial-dual/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K05/papers/unrestricted-tests/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "K05.pdf",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/polynomial-dual/main.pdf",
+    "papers/polynomial-dual/main.tex",
+    "papers/unrestricted-tests/main.pdf",
+    "papers/unrestricted-tests/main.tex",
+    "reader.html",
+    "record.json",
+    "repro/manuscript-tests/polynomial-dual.cjs",
+    "repro/manuscript-tests/unrestricted-tests.cjs",
+    "repro/receipts/manuscript-tests/polynomial-dual.cjs.txt",
+    "repro/receipts/manuscript-tests/unrestricted-tests.cjs.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "The certificate has 18 rays and 153 unordered pairs. Strict feasibility at the endpoint and the direction of the two rational comparisons matter for the lower bound. Padding transfers this particular witness.",
+  "checks": "CHECKS.json",
+  "read_sha256": "cfa2e7a3c076961ce4cc47d826d90ae4dac822a7a4e955882456bf5f32e599d9",
+  "article_source_sha256": "5e96a91d18a71b1b27aff5faf7fd197cf1f72cc72e688a3f1568c2103674ba4a",
+  "article_pdf_sha256": "28214cd73f0840a7959ac758a49062691ace770d74bf40f1d877bd41ee10a55b",
+  "build_report": "BUILD-REPORT.json"
+}

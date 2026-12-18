@@ -1,0 +1,81 @@
+{
+  "id": "Q13",
+  "title": "Local bipartite graphs, grouping and tree constructions",
+  "topic": "Quantum guessing, encryption and moment bounds",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "local-neighborhoods"
+  ],
+  "check_suites": [
+    "networks"
+  ],
+  "commands": [
+    {
+      "suite": "networks",
+      "argv": [
+        "verify-local-rows.py",
+        "--write",
+        "rows.json"
+      ],
+      "extended": false,
+      "output": "repro/receipts/networks/verify-local-rows.py.txt"
+    },
+    {
+      "suite": "networks",
+      "argv": [
+        "verify-moments.py",
+        "--write",
+        "moments.json"
+      ],
+      "extended": false,
+      "output": "repro/receipts/networks/verify-moments.py.txt"
+    },
+    {
+      "suite": "networks",
+      "argv": [
+        "verify-tree-parity.py",
+        "--write",
+        "tree.json"
+      ],
+      "extended": false,
+      "output": "repro/receipts/networks/verify-tree-parity.py.txt"
+    },
+    {
+      "suite": "networks",
+      "argv": [
+        "verify-parity-coupling.py",
+        "--write",
+        "coupling.json"
+      ],
+      "extended": false,
+      "output": "repro/receipts/networks/verify-parity-coupling.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. Towards Unconditional Uncloneable Encryption. Quantum 10, 2157 (2026)",
+      "url": "https://doi.org/10.22331/q-2026-07-08-2157"
+    },
+    {
+      "title": "Zhen-Peng Xu, René Schwonnek, Andreas Winter. Bounding the joint numerical range of Pauli strings by graph parameters. arXiv:2308.00753v2 (2024)",
+      "url": "https://arxiv.org/abs/2308.00753v2"
+    },
+    {
+      "title": "Botteron et al., Quantum 10, 2157, page 12",
+      "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=13"
+    }
+  ],
+  "scope": "The hypothesis concerns the open neighborhoods of the anticommutation graph of one menu. A fixed menu can have a smaller value than the optimum over the entire class.",
+  "dependencies": [
+    "NumPy"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-Q13",
+  "collection_id": "CRY-01",
+  "statement": "One sufficient uniform-key condition at one receiver is a pairwise commuting or anticommuting reflection menu whose anticommutation graph induces a bipartite graph on each open neighborhood. The class optimum is $p_K$.",
+  "relation_to_prior_work": "Botteron et al. prove the case of a common commuting family of receiver reflections in Proposition 2 on page 13. Xu, Schwonnek and Winter study graph bounds for Pauli observables. The present condition concerns bipartite neighborhoods in an anticommutation graph."
+}

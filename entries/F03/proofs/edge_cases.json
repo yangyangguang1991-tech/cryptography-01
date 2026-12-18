@@ -1,0 +1,21 @@
+{
+  "decision_error_with_rounding": "5/32",
+  "four_row_factor": "2401/256",
+  "masks_per_pair": 64,
+  "secret_and_point_pairs": 168,
+  "sharp_row_factor_at_k3_N4": "7/4",
+  "tested_caps": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ]
+}

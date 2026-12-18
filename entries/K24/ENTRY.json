@@ -1,0 +1,115 @@
+{
+  "id": "K24",
+  "title": "One-copy loss for a fixed rank-one mixture",
+  "field": "Binarization, intrinsic information and processing channels",
+  "classification": "Scoped result",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "Write $\\tau=x/\\sqrt2>0$. The one-copy optimization $C_1$ concerns the worst absolute real product-score loss of a fixed nonnegative rank-one decomposition. The three regimes use continuous cancellation tests, a slope mixture and a dual bound at large mass. In particular $C_1\\sim1/\\tau$ at zero and $C_1-1\\sim1/(4\\tau^2)$ at infinity.",
+  "status": "The large-mass all-parameter argument remains a research manuscript. A finite replay cannot establish that continuum claim. A fixed rank-one decomposition need not be realizable by processing Eve's labels.",
+  "focus": "Checked normalization of the continuous primal and the cancellation distribution, including its endpoint atom. The large-mass exact optimization requires the separate integral dual inequalities. Finite score tests by themselves do not establish the full formula.",
+  "start_page": 3,
+  "start_heading": "An optimal continuous mixture for one-copy absolute moments at small cross-cell mass",
+  "primary": "papers/continuous-mixtures/main.pdf",
+  "reading_copy": "K24.pdf",
+  "pages": 19,
+  "papers": [
+    {
+      "path": "papers/continuous-mixtures/main.pdf",
+      "title": "An optimal continuous mixture for one-copy absolute moments at small cross-cell mass",
+      "start": 3,
+      "end": 7,
+      "document": "continuous-mixtures"
+    },
+    {
+      "path": "papers/slope-mixture/main.pdf",
+      "title": "A mixture of slopes extends the exact product-score interval for the four-letter source",
+      "start": 8,
+      "end": 12,
+      "document": "slope-mixture"
+    },
+    {
+      "path": "papers/large-mass/main.pdf",
+      "title": "The exact one-copy comparison at large mass by two coupled families of slopes",
+      "start": 13,
+      "end": 19,
+      "document": "large-mass"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/continuous-mixtures/main.tex",
+    "papers/slope-mixture/main.tex",
+    "papers/large-mass/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/2308.09031v2#page=16",
+    "https://arxiv.org/abs/2308.09031v2",
+    "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+  ],
+  "associated_identifiers": [
+    "K25"
+  ],
+  "source_sha256": "7b1852241868194d3398c6d9e419104de9b94c7cc3dc212d617e6e93b7acdeca",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-K24",
+  "scope": "The large-mass all-parameter argument remains a research manuscript. A finite replay cannot establish that continuum claim. A fixed rank-one decomposition need not be realizable by processing Eve's labels.",
+  "article_pages": 2,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "The model follows the treatment of the Renner–Wolf source by Khesin, Tung and Vedula. A fixed nonnegative rank-one decomposition used to compare absolute moments need not be obtainable by processing the original labels.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K24/papers/continuous-mixtures/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K24/papers/large-mass/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K24/papers/slope-mixture/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K25/papers/sharp-comparison/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "K24.pdf",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/continuous-mixtures/main.pdf",
+    "papers/continuous-mixtures/main.tex",
+    "papers/large-mass/main.pdf",
+    "papers/large-mass/main.tex",
+    "papers/slope-mixture/main.pdf",
+    "papers/slope-mixture/main.tex",
+    "reader.html",
+    "record.json",
+    "repro/continuous/check.py",
+    "repro/large/check.py",
+    "repro/large/exact_check.py",
+    "repro/receipts/continuous/check.py.txt",
+    "repro/receipts/large/check.py.txt",
+    "repro/receipts/large/exact_check.py.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "The mass parameter after diagonal rescaling is $\\tau=x/\\sqrt2$. The end formulas agree at the common endpoint. The continuous measure and the dual bound serve opposite sides of the comparison.",
+  "checks": "CHECKS.json",
+  "read_sha256": "5fbd74fb894fe536394c4758081ec23476b15d6424e055c8cbc4ceedb42edb49",
+  "article_source_sha256": "4c1bde628bf97f39d3663b2408db980a8f9d4261505d6e209221ad5e28d83326",
+  "article_pdf_sha256": "f19902c692c45e64d427d5fd7878fb7fee26e652d1c0b78e4c0557cd4f463c63",
+  "build_report": "BUILD-REPORT.json"
+}

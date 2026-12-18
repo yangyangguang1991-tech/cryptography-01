@@ -1,0 +1,1 @@
+PASS 6889 ordered score pairs at 9 mass points, 62001 comparisons and boundary

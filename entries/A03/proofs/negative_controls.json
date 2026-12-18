@@ -1,0 +1,164 @@
+[
+  {
+    "mode": "ordinary",
+    "case": "valid",
+    "exit": 0,
+    "sha256": "7f625cebea559bb73fe3dfe908c0c4249cfe04158912ab15205ad3401bc33a83"
+  },
+  {
+    "mode": "ordinary",
+    "case": "q",
+    "exit": 1,
+    "sha256": "a9329b0f81e1ce6df5ef838adc41770a6ce6c8844680f6d91841e8e89424fba1"
+  },
+  {
+    "mode": "ordinary",
+    "case": "threshold",
+    "exit": 1,
+    "sha256": "5b369538a97e2a4a86b712a20c004ebcaf2dfe606c65977e808562dfce3c76bb"
+  },
+  {
+    "mode": "ordinary",
+    "case": "root",
+    "exit": 1,
+    "sha256": "de268d43919fca9cd3a92b156d61346a7013f7cf7a6986a16b9d5202288366b3"
+  },
+  {
+    "mode": "ordinary",
+    "case": "control",
+    "exit": 1,
+    "sha256": "5e16236cf083ab91ed41c1d0225b80b059136962e3c583ff0d3f28647ef69709"
+  },
+  {
+    "mode": "ordinary",
+    "case": "clause",
+    "exit": 1,
+    "sha256": "79ba0758e6697b9cb7d32244754c75560ce4c8e74b96cff6e0d4bf1608c09565"
+  },
+  {
+    "mode": "ordinary",
+    "case": "variable",
+    "exit": 1,
+    "sha256": "ab7f35b01011f33f2c6eef4cd4a4a8772b6f043afb245f033098996aedabe3c9"
+  },
+  {
+    "mode": "ordinary",
+    "case": "word",
+    "exit": 1,
+    "sha256": "9d253a067a03002fea702503c606f51e29c9f0fbcf25aad1092ba5c007d18954"
+  },
+  {
+    "mode": "ordinary",
+    "case": "extra",
+    "exit": 1,
+    "sha256": "d1abc71052d4425f8a371da16621743af593c0946fe09aaebe0b9994bb585312"
+  },
+  {
+    "mode": "-O",
+    "case": "valid",
+    "exit": 1,
+    "sha256": "7f625cebea559bb73fe3dfe908c0c4249cfe04158912ab15205ad3401bc33a83"
+  },
+  {
+    "mode": "-O",
+    "case": "q",
+    "exit": 1,
+    "sha256": "a9329b0f81e1ce6df5ef838adc41770a6ce6c8844680f6d91841e8e89424fba1"
+  },
+  {
+    "mode": "-O",
+    "case": "threshold",
+    "exit": 1,
+    "sha256": "5b369538a97e2a4a86b712a20c004ebcaf2dfe606c65977e808562dfce3c76bb"
+  },
+  {
+    "mode": "-O",
+    "case": "root",
+    "exit": 1,
+    "sha256": "de268d43919fca9cd3a92b156d61346a7013f7cf7a6986a16b9d5202288366b3"
+  },
+  {
+    "mode": "-O",
+    "case": "control",
+    "exit": 1,
+    "sha256": "5e16236cf083ab91ed41c1d0225b80b059136962e3c583ff0d3f28647ef69709"
+  },
+  {
+    "mode": "-O",
+    "case": "clause",
+    "exit": 1,
+    "sha256": "79ba0758e6697b9cb7d32244754c75560ce4c8e74b96cff6e0d4bf1608c09565"
+  },
+  {
+    "mode": "-O",
+    "case": "variable",
+    "exit": 1,
+    "sha256": "ab7f35b01011f33f2c6eef4cd4a4a8772b6f043afb245f033098996aedabe3c9"
+  },
+  {
+    "mode": "-O",
+    "case": "word",
+    "exit": 1,
+    "sha256": "9d253a067a03002fea702503c606f51e29c9f0fbcf25aad1092ba5c007d18954"
+  },
+  {
+    "mode": "-O",
+    "case": "extra",
+    "exit": 1,
+    "sha256": "d1abc71052d4425f8a371da16621743af593c0946fe09aaebe0b9994bb585312"
+  },
+  {
+    "mode": "-OO",
+    "case": "valid",
+    "exit": 1,
+    "sha256": "7f625cebea559bb73fe3dfe908c0c4249cfe04158912ab15205ad3401bc33a83"
+  },
+  {
+    "mode": "-OO",
+    "case": "q",
+    "exit": 1,
+    "sha256": "a9329b0f81e1ce6df5ef838adc41770a6ce6c8844680f6d91841e8e89424fba1"
+  },
+  {
+    "mode": "-OO",
+    "case": "threshold",
+    "exit": 1,
+    "sha256": "5b369538a97e2a4a86b712a20c004ebcaf2dfe606c65977e808562dfce3c76bb"
+  },
+  {
+    "mode": "-OO",
+    "case": "root",
+    "exit": 1,
+    "sha256": "de268d43919fca9cd3a92b156d61346a7013f7cf7a6986a16b9d5202288366b3"
+  },
+  {
+    "mode": "-OO",
+    "case": "control",
+    "exit": 1,
+    "sha256": "5e16236cf083ab91ed41c1d0225b80b059136962e3c583ff0d3f28647ef69709"
+  },
+  {
+    "mode": "-OO",
+    "case": "clause",
+    "exit": 1,
+    "sha256": "79ba0758e6697b9cb7d32244754c75560ce4c8e74b96cff6e0d4bf1608c09565"
+  },
+  {
+    "mode": "-OO",
+    "case": "variable",
+    "exit": 1,
+    "sha256": "ab7f35b01011f33f2c6eef4cd4a4a8772b6f043afb245f033098996aedabe3c9"
+  },
+  {
+    "mode": "-OO",
+    "case": "word",
+    "exit": 1,
+    "sha256": "9d253a067a03002fea702503c606f51e29c9f0fbcf25aad1092ba5c007d18954"
+  },
+  {
+    "mode": "-OO",
+    "case": "extra",
+    "exit": 1,
+    "sha256": "d1abc71052d4425f8a371da16621743af593c0946fe09aaebe0b9994bb585312"
+  }
+]

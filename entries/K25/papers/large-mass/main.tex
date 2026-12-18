@@ -1,0 +1,348 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={The exact one-copy comparison at large mass by two coupled families of slopes},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{large-mass-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 083}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\title{The exact one-copy comparison at large mass by two coupled families of slopes}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+For a four-letter source, we minimize the uniform loss in absolute conditional product moments when replacing the raw labels by one fixed mixture of independent pairs. For the remaining large-mass range we construct optimal continuous mixtures and matching distributions of real cancellation tests. The one-copy loss above one is asymptotic to $1/(4\tau^2)$ in the scaled private mass $\tau$. Together with earlier intervals this determines the one-copy function on the entire positive axis.
+\end{abstract}
+
+Our source model is the four-letter example of \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf\#page=15}{Renner and Wolf, Section 5}, as studied in \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{Khesin, Tung and Vedula, Section 7}.
+
+\section{Statement}
+Use the source in \cite[Section 7]{ktv} scaled as in \cite{lower,slopes}. Write $\tau=8a/\sqrt2$ and
+\[
+ P=\begin{pmatrix}
+ 1(0)&1(1)&\tau[02]&\tau[03]\\
+ 1(1)&1(0)&\tau[12]&\tau[13]\\
+ \tau[20]&\tau[21]&1(0)&0\\
+ \tau[30]&\tau[31]&0&1(1)
+ \end{pmatrix}=\sum_z M_z .
+\]
+The matrix $M_z$ retains exactly the entries of label $z$. The two parenthesized labels each occur three times and each bracketed label once. The light indices are $0,1$, the heavy indices $2,3$. Take the infimum $C_1$ of the factors $C$ in the simultaneous comparison
+\[
+       \int |U^\top L_\omega V|\,d\mu
+                     \le C\sum_z |U^\top M_z V|,\qquad U,V\in\mathbb R^4 ,
+\]
+over all entrywise nonnegative rank-at-most-one integrable mixtures $\int L_\omega\,d\mu=P$. This optimization includes no requirement that the mixture be obtainable from the labels.
+
+\begin{thm}\label{main}
+Let $d=\exp(1)$ and $\tau_*=d^2/2-1/(8d^2)$. For $\tau\ge\tau_*$ take the unique $0\le\theta<1$ satisfying
+\[
+ L=\frac{2d}{\exp(\theta-1)-\theta},\qquad
+         \tau=\frac{(1+\theta)L}{4}-\frac1{4L}.
+\]
+Then the infimum is attained and
+\[
+                  C_1=1+\frac{1}{2\tau L}.
+\]
+In particular $C_1-1\sim1/(4\tau^2)$ as $\tau\to\infty$.
+\end{thm}
+The denominator defining $L$ decreases strictly to zero, and at $\theta=0$ we have $L=2d^2$. This proves the parameter assertion, and $L\sim 2\tau$ at infinity. At the left endpoint the answer matches \cite{slopes}. The present theorem gives an upper bound $C_1^n$ at length $n$ for real product tests by taking products of the mixtures. We make no assertion here that it is sharp at larger lengths.
+
+Define parameters
+\[
+ \begin{gathered}
+ c=1/d,\qquad Q=\theta L,\qquad v=1/L,\qquad 1/A=(L-Q)/2,\\
+ B=1/A+Q,\qquad x_{*}=d+Q/2,\qquad \varepsilon=1/(2L),\qquad T=\tau+\varepsilon.
+ \end{gathered}
+\]
+Thus $0<v<A<c<1<d\le d+Q<B$, since $2d+Q=L\exp(\theta-1)<L$. We use
+\[
+       \log\frac{L}{2d+Q}=1-\theta,\qquad
+       4(T^2-\tau^2)=1+\theta .
+\]
+
+\section{Matrices and cancellation scores}
+For $t>0$, choose light indices $i,j$ independently uniformly, put $h=2+(i\oplus j)$ and use
+\[
+             U=e_i+t e_h,\qquad V=-e_j+t^{-1}e_h
+\]
+or interchange the vectors and the roles of the indices. In other words average the absolute contraction of the $2\times2$ submatrix on $(i,h)$ and $(j,h)$ with that of its transpose using the same scalar coefficients $(1,t),(-1,1/t)$. The raw denominator is $\tau(t+t^{-1})$. Write $r,s,u,w$ for the entries of this submatrix in row order. Its averaged absolute contribution times $t$, minus the private budget $(s+u)(1+t^2)/2$, is
+\[
+ \Delta_t(r,s,u,w)=
+ \tfrac12\big(|(w-r)t+s-u t^2|+|(w-r)t+u-s t^2|
+                              -(s+u)(1+t^2)\big).
+\]
+Let $F(t)$ be the integral of $\Delta_t$ averaged over $i,j$. The subtracted terms sum to $\tau(1+t^2)$. Thus necessarily
+\begin{equation}\label{budget}
+             F(t)\le (C-1)\tau(1+t^2).
+\end{equation}
+
+Here are three types of contributions. We describe their costs in units of a light cell, a heavy diagonal and the sum of the two opposite private cells averaged over $i,j$, respectively. The target totals are $(1,1,2\tau)$. Symmetry under transposition is achieved by splitting each matrix equally between the two orientations.
+\begin{enumerate}
+\item A light component has a constant light block of entry one, private entries $z$ in both heavy columns and zero heavy rows. Its cost is $(1,0,z)$ and its contribution is $(t-z)_+$.
+\item Use one heavy component for each $h$, with its only nonzero column $h$ having entries one in the light rows and $z$ on the heavy diagonal. The two components together cost $(0,z,1)$ and contribute $(zt-t^2)_+$.
+\item For each $h$ use the matrix on $0,1,h$ given by
+\[
+           \begin{pmatrix}1&1&a\\1&1&a\\b&b&ab\end{pmatrix}.
+\]
+The two matrices together cost $(2,ab,a+b)$ and contribute
+\begin{equation}\label{f}
+ f_t(a,b)=ab t-(a+b)t^2+(1+bt)(t-a)_++(1+at)(t-b)_+ .
+\end{equation}
+Indeed the inactive heavy component contributes $t$ from its light block, and the signed entries from the active one factor as $(1+bt)(a-t)$ and $(1+at)(b-t)$.
+\end{enumerate}
+Here $a,b,z$ are nonnegative slopes, independent of the original notation for the source parameter. All formulas follow by substitution in $\Delta_t$.
+
+\section{A mixture attaining the test budget}
+Write $m=d/(2d+Q)$. Use the third type with this measure $R$ on pairs $(a,b)$:
+\[
+\begin{array}{c|cc}
+ &b&dR\\\hline
+ A\le a\le c&1/a+Q&da/[a(2+Qa)^2]\\
+ c\le a\le1&1/a&m\,da/(2a).
+\end{array}
+\]
+The two endpoints at $c$ have zero mass. Put
+\[
+ m=\int dR=\frac{d}{2d+Q},\quad
+ W_*=\int ab\,dR=\frac1{2+QA}=\frac{1-\theta}{2},\quad
+ S=\int (a+b)\,dR=\varepsilon(A^{-2}-1).
+\]
+For the first integral the inner interval contributes $m/2$ and the outer one gives
+\[
+   \int_d^{1/A}\frac{y\,dy}{(2y+Q)^2}
+       =\frac14\left(\log\frac L{2d+Q}+\frac QL-\frac Q{2d+Q}\right).
+\]
+For the second use $W_*-m=\int_A^c Q\,da/(2+Qa)^2$. For the third include both orders of each slope pair, writing $r(y)\,dy$ for the measure of a switching slope $y$ and $z(y)$ for its partner. The continuous function $J(t)$ in the following table satisfies $J'(t)=-z(t)r(t)$ piecewise, as seen by differentiation.
+\[
+\begin{array}{c|c|c|c}
+t& z(t)&r(t)& J(t)\\\hline
+(A,c)&1/t+Q&1/[t(2+Qt)^2]&1/[2t(2+Qt)]\\
+(c,d)&1/t&m/(2t)&m/(2t)\\
+(d,d+Q)&-&0&m/(2d)\\
+(d+Q,B)&1/(t-Q)&(t-Q)/(2t-Q)^2&1/[2(2t-Q)] .
+\end{array}
+\]
+Use the limiting values at the endpoints. Thus $S=\int_A^B z(y)r(y)\,dy=J(A)-J(B)=\varepsilon/A^2-\varepsilon$.
+Use the first type of weight $m_0=1-2m=Q/(2d+Q)$ and slope $x_{*}$, so $m_0 x_{*}=Q/2$. Use the second type of weight $s_0=2\tau-Q/2-S$ and slope $h_0=(1-W_*)/s_0$. We have
+\[
+          s_0=\frac{L^2-A^{-2}}{2L}>0,\qquad
+                       h_0=\frac{2}{L+1/A}\ \in(v,A).
+\]
+This fills every entry of $P$ exactly. All component weights are nonnegative.
+
+\paragraph{The test profile.}
+Set $D(t)=\varepsilon(1+t^2)-F(t)$. Up to $h_0$ there are no switches and $D(t)=(t-v)^2/(4\varepsilon)$. On $[h_0,A]$ the heavy-only component has stopped contributing, giving
+\[
+       D(t)=\varepsilon-W_*t+(S+\varepsilon)t^2
+            =\varepsilon(1-t/A)^2.
+\]
+For $A<t<d$, and again for $d+Q<t<B$, we claim $D=0$. Indeed the extra terms after a switch in \eqref{f} are $(1+z(y)t)(t-y)_+$. On intervals of positive density,
+\[
+ D''(t)=2\left(\varepsilon+S-\int_{A}^t z(y)r(y)\,dy\right)
+                                  -(1+tz(t))r(t).
+\]
+The quantity in parentheses equals $J(t)$, so the table gives $D''=0$. Since both $D,D'$ start at zero at $A$ and remain continuous at $c$, this proves the first interval. Inside the gap $(d,d+Q)$, $D''=m/d$ except for a downward jump of $m_0$ in $D'$ at $x_{*}=d+Q/2$. Since $m_0=mQ/d$,
+\[
+           D(t)=\frac{m}{2d}\min\{(t-d)^2,(t-d-Q)^2\}
+                   \qquad (d\le t\le d+Q).
+\]
+This also proves $D=D'=0$ at the beginning of the last positive-density interval. For $t\ge B$, all switches have occurred, giving $D(t)=\varepsilon(t-B)^2$. This proves \eqref{budget} with the claimed factor. Equality holds at $v$ and on $[A,d]\cup[d+Q,B]$.
+
+\section{Extension to all real scores}
+Normalize $U_0+U_1=V_0+V_1=1$ as in \cite{slopes}, using continuity at zero sums. Put
+\[
+ X=|U_0|+|U_1|,\qquad Y=|V_0|+|V_1|,\qquad
+ \lambda=(U_0-U_1)(V_0-V_1),\qquad M=\max(1,|\lambda|).
+\]
+Then $X,Y\ge1$, $XY\ge M$. Write $W_2=(1+\lambda)/2$, $W_3=(1-\lambda)/2$ and abbreviate $W=W_h$, $U_h=u$, $V_h=y$, $H=uy$ on each heavy letter. For the first type of matrix use
+\[
+          |1+x_{*}(V_2+V_3)|\le\sum_{h=2,3}|W_h+x_{*} V_h|
+\]
+and its transpose. Thus each heavy letter gets two light terms of weights $m_0/2$ with arguments $W+x_{*}y$ and $W+x_{*}u$. The second and third types use just this heavy letter in their contributions to its budget. For $W=1$ and the other weight zero with the other heavy coordinates zero, this triangle inequality is an equality.
+
+For arbitrary measurable signs in $[-1,1]$, denote the resulting signed sum of mixture contributions for this letter by
+\[
+                  r'+W l'+w'H+s'y+u'u.
+\]
+Here $r'$ is the signed light mass of the third type, $l'$ that of the first. We have
+\[
+ |r'|\le m,\quad |l'|\le m_0,\quad |w'|\le1,\quad |s'|,|u'|\le\tau.
+\]
+Choose signs $\alpha,\beta$ of $u,y$ and put $a'=\beta s'$, $b'=\alpha u'$. The difference of scaled raw budget and this signed quantity is at least
+\begin{equation}\label{radical}
+ C|W+H|-r'-W l'-w'H+2\sqrt{|H|}\sqrt{(TX-a')(TY-b')},
+                  \qquad C=T/\tau.
+\end{equation}
+For the actual signs attaining the absolute values this is a lower bound on the corresponding difference. As in Lemma 1 of \cite{slopes}, for fixed signs it is enough to check $H=0,-W$ since the expression is concave between these points and on the remaining rays and tends to infinity at both ends. At zero we have the bound $(C-m_0)|W|-m$.
+
+When $M=1$, the target is $2mW-m$. At $H=-W$, decrease $X,Y$ to one. The expression minus the target is concave in $W\in[0,1]$. At $W=0$ the bound holds immediately. At $W=1$ the cancellation test already proved gives the bound $m$ since the other heavy letter contributes $m$ in absolute value from its third type of matrix. Every test in the average gives the same result by the symmetry of this particular mixture, and both signs of the private terms occur by transposition and $t\mapsto1/t$. Taking the infimum over $|u|=t$, $|y|=1/t$ for fixed signed contributions gives precisely the geometric mean in \eqref{radical}. Thus this proves the endpoint for every sign choice.
+
+For $M=1+2q>1$, write $p=1+q$. The weights are $p$ and $-q$, with respective targets $m,-m$. Both bounds hold at $H=0$. With $W=p$, $H=-p$, if $a',b'\le0$ the private term is at least $2T\sqrt{p M}\ge2p\ge 2m+p(m_0+1)$. Otherwise
+\[
+                  (TX-a')(TY-b')\ge p(T-a')(T-b').
+\]
+Indeed at $XY=M$ the minimum is at an endpoint, by concavity or monotonicity in $X$ as in \cite{slopes}. Use $TM-a'\ge p(T-a')$ and its analogue. Therefore the private term covers at least $p(m+r'+l'-w')$, which is at least $m+r'+p l'-p w'$.
+
+It remains to handle $W=-q$, $H=q$. It suffices to cover $q(w'-l')$ by the private term. This term is always at least
+\[
+ 2\sqrt{q(T-\tau)(TM-\tau)}
+     \ge q\sqrt{8T\varepsilon}\ge q\sqrt{1+\theta},
+\]
+using $X+Y\le XY+1$. The following bounds improve this estimate when needed. For this endpoint take the actual signs of the four terms from the first and second types, each term with its weight included separately. If a signed choice could violate the endpoint after the geometric mean minimization, there would be some $u,y$ with those signs of $u,y$ and product $q$ violating it before minimization. Replacing the four term signs by the maximizing ones at that point preserves the violation. We can therefore use the maximizing signs in the case analysis.
+
+If $u,y>0$, and the two first-type signs are not both negative, we can ensure $l'\ge0$ by taking a positive sign on a zero term. This gives $w'-l'\le1$. If both signs are negative then $a',b'\le\tau-Q/2$ since each first-type private coefficient is $Q/4$. The private term is at least $2q\sqrt{2T(\varepsilon+Q/2)}$, which covers $q(1+m_0)$. Indeed $(1+m_0)^2\le1+3Q/(2d)\le 8T(\varepsilon+Q/2)$.
+
+If $u,y<0$ and the two second-type signs are not both positive, their signed heavy diagonal sum is at most zero. Hence
+\[
+  w'-l'\le W_*+m_0=\frac{1-\theta}{2}+\theta e^{1-\theta}
+                \le1+\frac{2\theta}{5}\le\sqrt{1+\theta}.
+\]
+For the middle inequality use $e^{1-\theta}\le 2.72/(1+\theta)$ and
+$0.5-1.32\theta+0.9\theta^2>0$. If both signs are positive then $a',b'\le\tau-s_0$, since each second-type private coefficient is $s_0/2$ and now both private variables are negative. As $s_0\ge3L/8>1$, the private term is at least $2q\sqrt{2T(\varepsilon+s_0)}\ge2q$. This completes the upper bound for all real scores.
+
+\section{A distribution proving optimality}
+Use a finite measure $\kappa$ on test parameters $t$ having densities
+\[
+\begin{array}{c|ccc}
+t &(A,c)&(c,d)&(d+Q,B)\\\hline
+k(t)&\dfrac{1}{t^2(2+Qt)^2}&\dfrac{1}{4t^2}&\dfrac{1}{(2t-Q)^2}
+\end{array}
+\]
+and no other continuous part. Define
+\[
+ \gamma=\int_{d+Q}^B k(t)\,dt,\qquad
+ \alpha=\int_{d+Q}^B t k(t)\,dt,\qquad \beta=\gamma/v .
+\]
+Use atoms at $v,A,c$ of masses $\gamma/v^2$, $1/[A(2+QA)]$ and $Q/[2(2+Qc)]$, respectively. All are nonnegative. For first- and second-type components we have
+\begin{align}
+ \int (t-z)_+\,d\kappa&\ge \alpha-\gamma z,\label{L}\\
+ \int (zt-t^2)_+\,d\kappa&\ge \beta z-\gamma .\label{H}
+\end{align}
+Use just the rightmost interval and the first atom respectively. Equality holds at $z=x_{*}$ and $z=h_0$ respectively.
+
+\begin{lem}\label{dual}
+For all $a,b\ge0$,
+\[
+       G(a,b)=\int f_t(a,b)\,d\kappa-
+               \big(2\alpha+\beta ab-\gamma(a+b)\big)\ge0.
+\]
+Equality holds on both slope curves of the third type used above.
+\end{lem}
+\begin{proof}
+The function $G$ is symmetric and convex in each variable separately, by \eqref{f}. Let
+\[
+ P_j=\int t^j\,d\kappa,\qquad H_j(a)=\int_{t>a}t^j\,d\kappa,\qquad
+ Z=P_1-\beta-H_1(a)-H_1(b).
+\]
+At arguments avoiding atoms, or with derivatives from the right, expansion gives
+\begin{align*}
+ G_a&= bZ-(P_2-\gamma-H_2(b)+H_0(a)),\\
+ G&=aG_a+bG_b-abZ+H_1(a)+H_1(b)-2\alpha.
+\end{align*}
+In open intervals away from all density endpoints and atoms,
+\[
+       G_{aa}=(1+ab)k(a),\qquad G_{ab}=Z.
+\]
+
+At $(c,d)$ the right derivatives satisfy $G_a=G_b=0$, $Z=1/2$, $G=0$. Here are details. With $t=1/y+Q$ on the rightmost interval,
+\[
+  \gamma=\int_A^c\frac{dy}{(2+Qy)^2}
+         =\left[\frac{y}{2(2+Qy)}\right]_A^c,\qquad
+  \alpha=\int_A^c\frac{1/y+Q}{(2+Qy)^2}\,dy .
+\]
+Hence
+\[
+ Z=\frac1{2+QA}-Q\gamma+\frac{Qc}{2(2+Qc)}=\frac12,\qquad
+ P_2-\gamma-H_2(c)+H_0(d)
+ =\frac{A}{2+QA}+2\gamma+\frac{Qc^2}{2(2+Qc)}=\frac c2 .
+\]
+Interchanging $c,d$ in the last left side adds $(d-c)/2$. Also $H_1(c)+H_1(d)-2\alpha=\log(d/c)/4=1/2$, proving the assertions.
+
+On $b=1/a$ for $c<a<d$ the value of $Z$ remains $1/2$, since $a k(a)+b k(b)b'=0$. Consequently
+\[
+            (1+ab)k(a)+b' Z=0,\qquad
+            Z+b'(1+ab)k(b)=0.
+\]
+These are the derivatives of $G_a,G_b$ along the curve. Thus both derivatives and $G$ remain zero. At $a=c$, $d\le b\le d+Q$, the function $G(c,b)$ is affine with initial derivative zero. So $G=G_b=0$ along this segment. Its right partial derivative in $a$ at the upper endpoint is $Q/2$, since $Z=1/2$ throughout the segment using right derivatives. Passing to the left derivative subtracts
+\[
+          \big(1+c(d+Q)\big)\frac Q{2(2+Qc)}=\frac Q2.
+\]
+For the outer curve $A<a<c$, $b=1/a+Q$, substitution gives
+\[
+ Z=\frac1{2+QA}-Q\int_A^a\frac{dy}{(2+Qy)^2}
+   =\frac1{2+Qa}.
+\]
+The same two derivative identities hold using $k(a)$ and $k(b)$ from the outer intervals. Continuing from $(c,d+Q)$ now proves equality and stationarity on this curve, with endpoints taken by continuity.
+
+To check nonnegativity everywhere, every fixed $a$ in $[A,c]\cup[c,d]\cup[d+Q,B]$ has a stationary minimum of value zero in $b$, using limits at endpoints. For $a\in[d,d+Q]$ take $b=c$; on the segment just studied the two one-sided derivatives in the $c$ variable bracket zero. Indeed the right one increases from zero with slope $1/2$ and the left one increases to zero with slope $1/(2+Qc)$. Symmetry now covers every pair having at least one argument in $[A,B]$.
+
+For $v\le a<A$ the slope in $b$ on $b>B$ is zero, by the derivative formula, so convexity gives $G(a,b)\ge G(a,B)\ge0$ for all $b$. For $a>B$ and $b>B$ the derivative $G_b$ is constant in $b$ and nonnegative. In fact its value as a function of $a\ge B$ is increasing with slope $P_1-\beta>0$, starting at a nonnegative value since $G(B,\cdot)$ has its minimum at $A$. If $a<v$ and $b>B$, the slope in $b$ there is $\gamma-a\beta\ge0$, so again use $b=B$. Finally on $[0,v]^2$ the function is affine separately. Three corners have already been covered, and $G(0,0)=2(P_1-\alpha)>0$. This proves the lemma.
+\end{proof}
+
+\paragraph{All rank-one mixtures.}
+It remains to justify applying these three bounds to an arbitrary competitor. If the comparison is finite, the two light tests $(e_0-e_1,e_0+e_1)$ and its reverse have zero raw budget. Thus almost surely each summand has a constant light block, since a nonnegative rank-one matrix with equal light row sums and equal light column sums on that block must have all four entries equal. The heavy off-diagonal zeros likewise hold almost surely. Nonzero rows and columns meet in positive entries. Hence either exactly one heavy letter occurs on both sides and no other heavy letter occurs, or one side has no heavy letters. In the latter case for each choice $i,j$ one has $w=0$, $su=0$. When $r>0$, apply \eqref{L} multiplied by $r$ with $z=(s+u)/r$; when $r=0$ the contribution is zero and the bound is nonpositive.
+
+In the former case, if $r>0$, rank one and the constant light block imply common slopes $a=s/r,b=u/r$ on the active heavy letter. Averaging over the two equally likely heavy letters gives $r f_t(a,b)/2$. Apply Lemma~\ref{dual}. If $r=0$ use \eqref{H} for each chosen submatrix with $s+u>0$, multiplying by $s+u$ and taking $z=w/(s+u)$. When only $w$ is nonzero the same bound follows from $P_1\ge\beta$. Thus after averaging we always have the lower bound given by the average of
+\[
+                       \alpha r+\beta w-\gamma(s+u).
+\]
+The matrices are entrywise integrable, and $\kappa$ has compact support with $v>0$. These calculations therefore integrate to
+\[
+      \int F(t)\,d\kappa\ \ge\ \alpha+\beta-2\tau\gamma .
+\]
+The right side is achieved by our mixture, since its components attain all three inequalities. The test profile on the support of $\kappa$ gives
+$\alpha+\beta-2\tau\gamma=\varepsilon\int(1+t^2)\,d\kappa$.
+Hence \eqref{budget} forces $(C-1)\tau\ge\varepsilon$, as claimed.
+
+\paragraph{Scope.}
+The construction concerns an unrestricted mixture with a fixed barycenter. This differs from the pair-specific label processing required for stochastic bit rules in \cite[Conjecture 7.1]{ktv}. No conditional-independence claim for those rules follows.
+
+\begin{thebibliography}{9}
+\bibitem{ktv} A. B. Khesin, A. Tung and K. Vedula.
+\href{https://arxiv.org/pdf/2308.09031v2\#page=16}{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}, Section 7.
+\bibitem{lower} Yang-Guang Yang. \emph{An optimal continuous mixture for one-copy absolute moments at small cross-cell mass}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K24/papers/continuous-mixtures/main.pdf}{CRY-01-K24}, Section 5.
+\bibitem{slopes} Yang-Guang Yang. \emph{A mixture of slopes extends the exact product-score interval for the four-letter source}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K24/papers/slope-mixture/main.pdf}{CRY-01-K24}.
+\end{thebibliography}
+\end{document}

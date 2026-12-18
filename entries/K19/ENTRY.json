@@ -1,0 +1,143 @@
+{
+  "id": "K19",
+  "title": "Optimal constants for comparing posterior covariances",
+  "field": "Binarization, intrinsic information and processing channels",
+  "classification": "Scoped result",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "On the four-letter source with $x>1$, under the specific randomized processing described in Section 1, the covariance matrix of the two raw conditional means and the raw joint moment dominates $1+\\kappa$ times the covariance matrix of the two processed means and their product, in positive semidefinite order. The factor is sharp over all real scores and lengths. It equals $x/(x-1)$ for $x\\ge3$.",
+  "status": "The comparison has a fixed direction between the posterior statistics defined in the proof. Taking absolute values changes the functional and can incur an exponential loss.",
+  "focus": "At t=2 the second small root is 1/2, which coincides with 1/t. The sharp enlargement concerns the covariance order of the three statistics, where the raw third component is a joint conditional moment and the processed one is a product.",
+  "start_page": 3,
+  "start_heading": "An exponential obstruction to absolute covariance bounds for the four-letter source",
+  "primary": "papers/absolute-covariance/main.pdf",
+  "reading_copy": "K19.pdf",
+  "pages": 30,
+  "papers": [
+    {
+      "path": "papers/absolute-covariance/main.pdf",
+      "title": "An exponential obstruction to absolute covariance bounds for the four-letter source",
+      "start": 3,
+      "end": 8,
+      "document": "absolute-covariance"
+    },
+    {
+      "path": "papers/covariance/main.pdf",
+      "title": "A partial-transpose proof of covariance domination for all powers of a four-letter source",
+      "start": 9,
+      "end": 16,
+      "document": "covariance"
+    },
+    {
+      "path": "papers/logarithmic-test/main.pdf",
+      "title": "A logarithmic inequality at one site and its limits for the four-letter source",
+      "start": 17,
+      "end": 21,
+      "document": "logarithmic-test"
+    },
+    {
+      "path": "papers/lipschitz/main.pdf",
+      "title": "A Lipschitz bound for all tensor powers of the four-letter source",
+      "start": 22,
+      "end": 25,
+      "document": "lipschitz"
+    },
+    {
+      "path": "papers/harmonic-remainder/main.pdf",
+      "title": "A sharp tensor remainder and a harmonic test for the four-letter source",
+      "start": 26,
+      "end": 30,
+      "document": "harmonic-remainder"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/absolute-covariance/main.tex",
+    "papers/covariance/main.tex",
+    "papers/logarithmic-test/main.tex",
+    "papers/lipschitz/main.tex",
+    "papers/harmonic-remainder/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/2308.09031v2#page=16",
+    "https://arxiv.org/abs/2308.09031v2",
+    "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+  ],
+  "associated_identifiers": [
+    "K16",
+    "K20"
+  ],
+  "source_sha256": "08ec70b70b8c6c6f15357991e320da67853b82ec13ee87efe775b8a5d010a5b6",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-K19",
+  "scope": "The comparison has a fixed direction between the posterior statistics defined in the proof. Taking absolute values changes the functional and can incur an exponential loss.",
+  "article_pages": 2,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "Renner and Wolf introduced the four-letter candidate. We use the four-letter table of Khesin, Tung and Vedula. Comparisons of posterior covariance depend on which observations are retained.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K16/papers/class-parity/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K16/papers/covariance/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K16/papers/harmonic-remainder/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K17/papers/smooth-witnesses/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K19/papers/absolute-covariance/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K19/papers/covariance/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K19/papers/harmonic-remainder/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K19/papers/lipschitz/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K19/papers/logarithmic-test/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "K19.pdf",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/absolute-covariance/main.pdf",
+    "papers/absolute-covariance/main.tex",
+    "papers/covariance/main.pdf",
+    "papers/covariance/main.tex",
+    "papers/harmonic-remainder/main.pdf",
+    "papers/harmonic-remainder/main.tex",
+    "papers/lipschitz/main.pdf",
+    "papers/lipschitz/main.tex",
+    "papers/logarithmic-test/main.pdf",
+    "papers/logarithmic-test/main.tex",
+    "reader.html",
+    "record.json",
+    "repro/global/check.py",
+    "repro/manuscript-tests/absolute-covariance.cjs",
+    "repro/manuscript-tests/lipschitz.cjs",
+    "repro/receipts/global/check.py.txt",
+    "repro/receipts/manuscript-tests/absolute-covariance.cjs.txt",
+    "repro/receipts/manuscript-tests/lipschitz.cjs.txt",
+    "repro/receipts/surrogate/surrogate_check.py.txt",
+    "repro/surrogate/surrogate_check.py",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "The third statistic changes from a conditional joint moment to a product of conditional means. The positive semidefinite comparison is for the specified processing. At $x=3$ the two regimes have common factor $3/2$.",
+  "checks": "CHECKS.json",
+  "read_sha256": "88f7ece583d260b14dbe5fca668042587eabc2e5b82942b434e44b7912bd705f",
+  "article_source_sha256": "653aba7528377cba4f1023fdda3f7df705f4362090b9d5cb8c071e1d53f1c118",
+  "article_pdf_sha256": "e7ec66befbb1fa4fde1b1daa53595ddd36b26d40063b1063e68e063bb32b3c21",
+  "build_report": "BUILD-REPORT.json"
+}

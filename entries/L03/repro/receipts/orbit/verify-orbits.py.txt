@@ -1,0 +1,1 @@
+{"verified": true, "raw_correlated_orbit_games": 78, "independent_two_player_exhaustions": 26, "bsc_full_input_values": ["81/100", "1681/2500", "35721/62500", "1/2", "1/2", "1/2"], "common_flag_biases": ["56/75", "3037/5625", "156284/421875", "97987/421875"], "supports_by_affine_dimension": [8, 28, 70, 149], "convolution_fourier_equalities": 3060}

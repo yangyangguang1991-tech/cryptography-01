@@ -1,0 +1,82 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Direct Clifford encoding and storage for coherent branches},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{Q32-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-Q32}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Direct Clifford encoding\\ and storage for coherent branches}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+In the designated coherent-branch encoding a separate shift register is unnecessary. Write $b\ge1,c\ge1/2$ for base-two log support-dimension budgets per key. Take the largest $x\in[0,1/2]$ satisfying $1+H_2(x)\le b$ and $1/2+x+H_2(x)\le c$. For these budgets the optimal limiting score in this encoding is $1/2+(\sqrt{1+32x(1-x)}-1)/64$.
+\end{abstract}
+
+\section{Mathematical setting}
+For the base game let $\Gamma_1,\ldots,\Gamma_K$ be pairwise anticommuting Hermitian involutions on a $d$-dimensional space. They are traceless by conjugation when $K\ge2$. For a one-key encoding we require $\operatorname{Tr}\Gamma_1=0$. A uniform sign $s$ is encoded as $(I+s\Gamma_i)/d$. Before the key $i$ is disclosed, a channel distributes two registers. After learning it, both noncommunicating receivers must output $s$. With uniform keys the reference probability is $p_K=(1+1/\sqrt K)/2$. With prior $\pi$ it is $(1+\|\pi\|_2)/2$. A relaxation can give an upper bound without giving a realizable strategy.
+
+\section{Argument}
+For the specified branches and decoder, encode the shift directly on the spin representation and count the allowed occupation layers. Their exponential sizes give the two entropy constraints. The balanced case permits a finite-key improvement with dimension $O(4^K/\sqrt K)$ per side. The accompanying physical tests use both rotation inputs locally. The 900-row and 1,212-row tables belong to Q01 and Q07, respectively.
+
+\section{Scope and limitations}
+At $x=1/2$ the limiting expression is exactly $17/32$. The finite-key strict gain may tend to zero. This is a storage curve for the fixed representation and decoder, counted on full-rank spin input.
+
+\newpage \section{Relation to prior work}
+The encoding and moment framework follows Botteron and coauthors. The storage analysis restricts the admissible branch states and counts the specified local registers~\cite{prior1,prior2}.
+
+The local data agree with Botteron~\cite{bot2026}, Appendix A as detailed in the complementary-labels paper. The memory statement here measures the actual supports in the specified encoding. Equivalence of the tables alone supplies no dimension converse.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2,cry3}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Direct Clifford splitting and an exact memory curve for coherent branch states}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q32/papers/direct-encoding/main.pdf}{CRY-01-Q32}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{Two complementary sources give a joint guessing probability of $17/32$ for Clifford encryption}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q32/papers/complementary-labels/main.pdf}{CRY-01-Q32}, \emph{Cryptography, Volume I}.
+\bibitem{cry3} Yang-Guang Yang. \emph{Sparse matrices between Boolean layers and the spectral profile of Johnson graphs}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q32/papers/boolean-layers/main.pdf}{CRY-01-Q32}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. \emph{Towards Unconditional Uncloneable Encryption}. \href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}. \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=12}{p. 12}.
+\bibitem{prior2} Pierre Botteron, Sébastien Designolle, Omar Fawzi. \emph{Pauli Encodings \& Unclonable Encryption}. \href{https://arxiv.org/abs/2607.28602v2}{arXiv:2607.28602v2 (2026)}. \href{https://arxiv.org/pdf/2607.28602v2\#page=24}{p. 24}.
+\bibitem{bot2026} Pierre Botteron. \emph{The Anticommuting Candidate for Unclonable Encryption Is Insecure}. \href{https://arxiv.org/abs/2612.27196v1}{arXiv:2612.27196v1 (2026)}.
+\end{thebibliography}
+\end{document}

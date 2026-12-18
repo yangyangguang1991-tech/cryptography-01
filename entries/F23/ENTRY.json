@@ -1,0 +1,93 @@
+{
+  "id": "F23",
+  "title": "Private simultaneous comparison with perfect transcript privacy",
+  "field": "Distribution testing, zero knowledge and communication",
+  "classification": "Bounds",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "Two senders each hold an $n$-bit integer. With a shared random tape hidden from the referee, one simultaneous message each gives comparison error below $1/8$ and exact transcript simulation from the true comparison bit. Each link and total encoding randomness have order $n$.",
+  "status": "Perfect transcript privacy coexists with nonzero decoding error. Ball, Podolskii and Prior, arXiv:2612.15483v1, consider a different multiparty one-bit-input setting. No zero-error optimum is asserted.",
+  "focus": "At a given height any fixed pair of unequal left halves collides with probability 1/D. Same-height collisions may be perfectly correlated. The two exact directions have equal flip probabilities. Gate masks and the triangular leaf transformation establish transcript privacy.",
+  "start_page": 2,
+  "start_heading": "Linear private simultaneous comparison with perfect transcript privacy",
+  "primary": "papers/comparison/main.pdf",
+  "reading_copy": "F23.pdf",
+  "pages": 4,
+  "papers": [
+    {
+      "path": "papers/comparison/main.pdf",
+      "title": "Linear private simultaneous comparison with perfect transcript privacy",
+      "start": 2,
+      "end": 4,
+      "document": "comparison"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/comparison/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/abs/2209.01859v2",
+    "https://arxiv.org/abs/2612.15483v1",
+    "https://doi.org/10.1145/195058.195408",
+    "https://eccc.weizmann.ac.il/report/2018/033/"
+  ],
+  "associated_identifiers": [
+    "F22"
+  ],
+  "source_sha256": "fc12ad18fe5e4d07050d50eeb51ab41f612a50416119639d23fab7d600711109",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-F23",
+  "scope": "Perfect transcript privacy coexists with nonzero decoding error. Ball, Podolskii and Prior, arXiv:2612.15483v1, consider a different multiparty one-bit-input setting. No zero-error optimum is asserted.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "Feige, Kilian and Naor introduced private simultaneous messages. Shinagawa et al. give a ternary comparison example. Ball et al. study general constructions. Our integer comparison allows decoding error while requiring exact transcript simulation. Applebaum et al. study communication in the private simultaneous message model.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F23/papers/comparison/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "F23.pdf",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/comparison/main.pdf",
+    "papers/comparison/main.tex",
+    "proofs/scope.json",
+    "proofs/scope.py",
+    "reader.html",
+    "record.json",
+    "repro/comparison/compare.py",
+    "repro/comparison/verify_comparison.py",
+    "repro/receipts/comparison/compare.py.txt",
+    "repro/receipts/comparison/verify_comparison.py.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "The first unequal bit supplies a pivot. The equality case is separate. Conditioning on the height data leaves the required masking bits independent under the shared secret tape convention.",
+  "checks": "CHECKS.json",
+  "read_sha256": "0484c898fc4bb87a456c73328d5e955dea7aeb4c3f81206febad0aa3a0d7f3be",
+  "article_source_sha256": "eb361634a9665e7769956c92f71cedc1c2e009b9e9fd8f1b282bcd024da7a23b",
+  "article_pdf_sha256": "9c6795220c6b2a6840469a416db2e96bc35548e141e6eda3069d1ba5a5c25c21",
+  "build_report": "BUILD-REPORT.json"
+}

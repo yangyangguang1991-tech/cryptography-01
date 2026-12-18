@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Private simultaneous comparison with perfect transcript privacy},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{F23-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-F23}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Private simultaneous comparison\\ with perfect transcript privacy}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+Two senders each hold an $n$-bit integer. With a shared random tape hidden from the referee, one simultaneous message each gives comparison error below $1/8$ and exact transcript simulation from the true comparison bit. Each link and total encoding randomness have order $n$.
+\end{abstract}
+
+\section{Argument}
+The comparison tree uses collision probability $1/D$ on each level. Matching the two directional error laws for unequal labels requires $\delta=(2D-1)/(2D^2)$. Independence along the true path is across levels. Within a level the tables may be correlated. The proof constructs the conditional simulator. Augmented indexing recovers each requested input bit given a prefix, and the entropy chain rule with Fano's inequality gives the separate linear link bounds. Count private encoding coins as well as shared coins in the randomness lower bound.
+
+\section{Scope and limitations}
+Perfect transcript privacy coexists with nonzero decoding error. Ball, Podolskii and Prior, arXiv:2612.15483v1, consider a different multiparty one-bit-input setting. No zero-error optimum is asserted.
+
+\section{Relation to prior work}
+Feige, Kilian and Naor introduced private simultaneous messages. Shinagawa et al. give a ternary comparison example. Ball et al. study general constructions. Our integer comparison allows decoding error while requiring exact transcript simulation. Applebaum et al. study communication in the private simultaneous message model~\cite{prior1,prior2,prior3,prior4}.
+
+\paragraph{Supporting manuscript.} See~\cite{cry1} for details and the scope of the argument.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Linear private simultaneous comparison with perfect transcript privacy}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F23/papers/comparison/main.pdf}{CRY-01-F23}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Kazumasa Shinagawa, Reo Eriguchi, Shohei Satake, Koji Nuida. \emph{Private Simultaneous Messages Based on Quadratic Residues}. \href{https://arxiv.org/abs/2209.01859v2}{arXiv:2209.01859v2 (2022)}.
+\bibitem{prior2} Marshall Ball, Vladimir Podolskii, Morgan Prior. \emph{Quasipolynomial-size Private Simultaneous Messages, Improved PIR and LDC}. \href{https://arxiv.org/abs/2612.15483v1}{arXiv:2612.15483v1 (2026)}.
+\bibitem{prior3} Uri Feige, Joe Kilian, Moni Naor. \emph{A minimal model for secure computation (extended abstract)}. \href{https://doi.org/10.1145/195058.195408}{STOC 1994, 554--563}.
+\bibitem{prior4} Benny Applebaum, Thomas Holenstein, Manoj Mishra, Ofer Shayevitz. \emph{The Communication Complexity of Private Simultaneous Messages, Revisited}. \href{https://eccc.weizmann.ac.il/report/2018/033/}{ECCC TR18-033, revision 2}.
+\end{thebibliography}
+\end{document}

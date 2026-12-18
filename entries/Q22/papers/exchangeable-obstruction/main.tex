@@ -1,0 +1,261 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={An exchangeable moment certificate for the anticommuting guessing game},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{exchangeable-obstruction-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 047}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.027}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathfrak F}
+\title{An exchangeable moment certificate for the anticommuting guessing game}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+Alternating sums over marked labels give dimension-independent positive semidefinite constraints in the limit of many challenges. A finite sampling argument controls the error with explicit constants. We derive a rational upper bound for the anticommuting monogamy game using words through degree four. The certificate is a list of integer matrices. Checking it requires neither a semidefinite solver nor any floating-point arithmetic.
+\end{abstract}
+
+\section{Game and statement}
+Let $\Gamma_1,\ldots,\Gamma_K$ be pairwise anticommuting Hermitian unitaries on $\mathbb C^N$. A referee measures one uniformly chosen $\Gamma_i$ on a state shared with two separated players. Both must guess the outcome, given $i$. Write $\omega_K$ for the supremum of their average success over arbitrary finite-dimensional states and local binary measurements. The bound below is uniform in the representation and in both receiver dimensions.
+
+This upper bound applies also to the encryption game of \cite[Definitions~3--5]{bb}. For $K\ge2$ the $\Gamma_i$ are traceless. Applying the splitting channel to one half of a maximally entangled state and measuring $\Gamma_i^{\mathsf T}$ on the other prepares the normalized ciphertext $(I\pm\Gamma_i)/N$ with uniform sign. The transposed family still anticommutes.
+
+\begin{thm}
+For $K\ge10$,
+\[
+ \omega_K \le 0.543858479 + \frac{46.082}{K-6}.
+\]
+For $K\ge64$ one also has
+\[
+ \omega_K \le 0.543858479 + \frac{40.696}{K-6}+\frac{52.431}{(K-6)^2}.
+\]
+In particular $\limsup_{K\to\infty}\omega_K\le0.543858479$.
+\end{thm}
+The level-three limiting relaxation in \cite[Secs.~5.4.3--5.4.4]{bdf} has reported numerical optimum $0.555608131$. The authors describe the cost of constructing the level-four limit by finite-$K$ interpolation. Here the limit matrices are written directly using label intersections. We use only their positivity, so a proof that we have imposed every constraint of a particular hierarchy is unnecessary. We make no claim that the bound is attained.
+
+\paragraph{Signed words.}
+Binary observables can be taken to be reflections, by dilating each Hermitian contraction $T$ to a reflection with diagonal blocks $T,-T$ and off-diagonal blocks $(I-T^2)^{1/2}$ on a common enlarged space. For the two players' reflections $M_i,N_i$, put $b_i=\Gamma_i M_i$, $c_i=\Gamma_i N_i$, with identity factors implicit. Then
+\[
+ b_i^2=c_i^2=I,\qquad b_i c_j=(-1)^{[i\ne j]}c_j b_i .
+\]
+These are the signed relations of \cite[Def.~5.11]{bdf}. Equally, one can take $b_i=Z_0 Z_i P_i$, $c_i=X_0 X_i Q_i$ for the star parity game, with $P_i,Q_j$ acting on separate memories. No relation between two distinct $b$'s or between two distinct $c$'s is used. The success event is $(I+b_i)(I+c_i)/4$.
+
+For any word $w$ let $\phi(w)$ denote its real expected value, averaged over label permutations and the exchange of the two families. This preserves the objective, fixes the empty moment at one and gives $|\phi(w)|\le1$. In particular
+\[
+                       4p=\phi(1+b_1+c_1+b_1c_1).
+\]
+For any real linear combination $U$ of words, $\phi(U^*U)\ge0$. We reduce words by moving all $b$'s to the left, recording each crossing sign, then cancelling adjacent equal letters in each family. The adjoint reverses the word and preserves its real moment.
+
+\section{Shared labels and differences}
+Fix word length at most $t$ and $0\le d\le t$. A row pattern $w$ is a word in which the labels $1,\ldots,d$ all occur. These are marked. All other labels are private and are numbered in order of first occurrence, starting with $d+1$. For a pair $w,v$ and $E\subseteq[d]$ let $M_E(w,v)$ be $\phi(w^*v)$ with the two label sets made disjoint except for the marked labels in $E$. Within each word all equality patterns are preserved. Define $M_E^{\rm eq}$ in the same way except that equally numbered private labels are identified between the words. These prescriptions need at most $2t$ different labels. Set
+\[
+ H_d=\sum_{E\subseteq[d]}(-1)^{d-|E|}M_E,\qquad
+ R_d=\sum_{E\subseteq[d]}(-1)^{d-|E|}M_E^{\rm eq}.
+\]
+Matrices on real linear combinations of rows are defined by bilinear extension.
+
+\begin{lemma}
+If $K\ge3t-2$ and $K\ge2t$, then
+\[
+         H_d+\frac{t-d}{K-2t+2}(R_d-H_d)\succeq0.
+\]
+Consequently for each subsequential limit of the moments at fixed $t$, all $H_d$ are positive semidefinite.
+\end{lemma}
+\begin{proof}
+Give each marked label two possible names, using $2d$ distinct labels. For each injection $a$ of the $t-d$ private slots into the unused labels, form
+\[
+    U_{w,a}=2^{-d/2}\sum_{\xi\in\{0,1\}^d}(-1)^{|\xi|} w(\xi,a),
+\]
+where the bits choose the names. The matrix $\phi(U_{w,a}^* U_{v,a})$ is $R_d$, since each agreement set $E$ has exactly $2^d$ pairs of choices and sign $(-1)^{d-|E|}$. Using disjoint injections $a,a'$ gives $H_d$ instead.
+
+If $d=t$ there are no private slots and $R_d=H_d$. Otherwise choose $m=\lfloor(K-2d)/(t-d)\rfloor$ pairwise disjoint injections. The real Gram matrix of the averages of $U_{w,a}$ over these injections is $(1-1/m)H_d+R_d/m$. Since $m(t-d)\ge K-t-d+1\ge K-2t+2$, the displayed matrix in the lemma is a convex combination of this Gram matrix and $R_d$. The limit follows by entrywise boundedness.
+\end{proof}
+
+A useful variant replaces $R_d$ by $\overline R_d$, in which the equally numbered matching is replaced by a uniformly random permutation of the $t-d$ private slots. For each injection $a$, first average $U_{w,a}$ over permutations of its private slots, including the slots unused by the word. For different injections the Gram term remains $H_d$. For the same injection the two independent permutations have a uniform relative permutation, giving exactly $\overline R_d$. The identical convex-combination argument proves the lemma for this variant as well.
+
+This argument does not require that the memories decompose into independent leaf systems. The exchangeability used is only invariance of scalar moments under permutations of labels. In fact the difference test is exact for positivity of an infinite exchangeable kernel of this type. Given any concrete pair of rows, apply subset inversion to its partial matching of labels. Its kernel entry is the sum over all subsets of matched labels of the corresponding $H_d$ entries, with that subset marked in a common order. For a finite list of concrete rows, sum instead over subsets of all labels in the list, using zero rows for words omitting any marked label. This writes the whole kernel as a sum of positive matrices whenever the $H_d$ are positive. This observation concerns kernel positivity only.
+
+\section{The finite certificate}
+We spell out the arithmetic argument and the indexing conventions of the accompanying verifier. A label $i$ in the $b$ family is entered as $i$ and in the $c$ family as $-i$. A moment is stored up to relabelling, family exchange, and adjoint with the reduction signs above. Specifically, try the four combinations of exchange and reversal, reduce, then number the absolute labels by first occurrence. Keep the lexicographically least resulting word. If both signs occur at this least word the moment vanishes. The remaining variables are denoted by $m_w$, including $m_\emptyset=1$.
+
+\paragraph{Row selection.}
+For the degree-four certificate take all reduced words of length at most four up to relabelling. There are 48 patterns including the empty word. For each $d$ mark every ordered list of $d$ distinct labels occurring in the pattern. The resulting numbers of rows for $d=0,\dots,4$ are $48,123,226,252,120$. For smaller search blocks use the involutions given by family exchange and disjoint marked transpositions $(1\,2),(3\,4),\ldots$. On applying an involution, reduce and reassign only the private labels by first occurrence. For each orbit take its first row and project onto every real character of this elementary abelian group by summing the signed translates. Omit zero vectors and divide each remaining vector by its common absolute nonzero coefficient. Within each $d$, collect the resulting rows in blocks indexed by character. The degree-four block sizes are
+\[
+\begin{array}{c|l}
+ d&\text{sizes}\\\hline
+ 0&25,23\\
+ 1&62,61\\
+ 2&57,56,57,56\\
+ 3&62,64,64,62\\
+ 4&16,14,14,16,14,16,16,14
+\end{array}
+\]
+The code \texttt{mobius.py} fixes the order of rows. Each block uses only real linear combinations of admissible rows. This suffices for soundness even for $R_d$, where renumbering private labels separately need not respect the auxiliary matching.
+
+\paragraph{Rational upper bound.}
+Let $j$ enumerate the selected blocks, $d_j$ be their numbers of marks and $H_j,R_j$ the two matrices on their rows. The certificate gives an integer matrix $X_j$ for each block and a positive integer denominator $D$. Put $Y_j=X_j X_j^{\mathsf T}/D^2$ and form the linear functionals
+\[
+ \begin{aligned}
+ L(m)&=\tfrac14\left(\phi(1+b_1+c_1+b_1c_1)+
+                       \sum_j\langle Y_j,H_j\rangle\right),\\
+ J(m)&=\tfrac14\sum_j(t-d_j)\langle Y_j,R_j-H_j\rangle.
+ \end{aligned}
+\]
+Here $\langle U,V\rangle=\sum_{a,b}U_{ab}V_{ab}$. The lemma implies $p\le L(m)+J(m)/(K-2t+2)$. For any such functional $V(m)=\sum_w v_w m_w$, let
+\[
+                U(V)=v_{\emptyset}+\sum_{w\ne\emptyset}|v_w|.
+\]
+Thus an upper bound is $U(L)+U(J)/(K-2t+2)$. Rounding the factors before verification preserves positive semidefiniteness exactly. No constraints on the unknown moments other than their symmetries and the bound by one are needed to estimate these two residual functionals.
+
+\begin{proof}[Proof of the theorem]
+With $t=4$ and $D=10^{11}$, integer evaluation using \texttt{fine4.json} gives
+\[
+ U(L)=\frac{10877169575227983043199}{2\cdot10^{22}},
+ \qquad
+ U(J)=\frac{1377675194876360269583731}{2\cdot10^{22}}.
+\]
+The two bounds round upward to $0.543858479$ and $69$. The conditions in the lemma hold for $K\ge10$, and $K-2t+2=K-6$. For the improved finite term replace $R_j$ throughout by $\overline R_j$. With the resulting functional $\overline J$, the same integer evaluation, multiplying through by $4!$ before removing the permutation denominators, gives
+\[
+       U(\overline J)=\frac{921633699036682462144671}{2\cdot10^{22}}<46.082.
+\]
+For the second bound put $z=K-6$ and multiply each positive Gram multiplier $Y_j$ by $1+h_j/z$, in the order returned by \texttt{setup}. Use
+\[
+ h=(2,2,1,1,0,0,0,0,-1,-1,-2,-1,-58,-15,-4,-20,-3,0,-8,2).
+\]
+All factors are nonnegative for $z\ge58$. Write $P_j=\langle Y_j,H_j\rangle/4$ and $Q_j=(t-d_j)\langle Y_j,\overline R_j-H_j\rangle/4$. The majorant becomes
+\[
+     L+z^{-1}\left(\overline J+\sum_j h_j P_j\right)+z^{-2}\sum_j h_j Q_j.
+\]
+Applying $U$ to the two new coefficients gives respectively
+\[
+ \frac{1220853838866356047977383}{3\cdot10^{22}}<40.696,\qquad
+ \frac{1572922928134188611990731}{3\cdot10^{22}}<52.431.
+\]
+These are the last two outputs of both \texttt{permuted.py} and \texttt{second.py}. All displayed roundings are outwards.
+\end{proof}
+
+\section{The physical game and nonuniform keys}
+Use any prior $\pi$ on the $K\ge2$ challenges, independent of the state. The bit stays fair and the channel has no key input. Denote the optimal MoE score by $\omega(\pi)$ and set $\omega_1=1$ for the trivial one-question guessing game.
+\begin{thm}
+The physical game with ciphertexts $(I\pm\Gamma_i)/N$ and unrestricted finite output dimensions has the same supremum $\omega(\pi)$, independently of the representation. The uniform values decrease weakly to a limit $\ell$. For every $\pi$,
+\[
+   \ell\le\omega_K\le\omega(\pi)\le
+   \omega_{\lfloor 1/\|\pi\|_\infty\rfloor},\qquad
+   \omega(\pi)\le0.543858479+41.291\|\pi\|_\infty.
+\]
+Consequently all sequences of key priors with largest atom tending to zero have the same limiting score $\ell$.
+\end{thm}
+\begin{proof}
+First reduce MoE to a standard family on $D_0=2^{\lfloor K/2\rfloor}$ dimensions. The first $2\lfloor K/2\rfloor$ generators in the standard Clifford representation have $D_0^2$ ordered square-free products. Every nonempty product anticommutes with some generator, so is traceless. The products are orthogonal for the trace inner product. As the abstract relations span at most this many dimensions by reordering, these generators present the full matrix algebra. Every finite-dimensional representation is thus the standard one tensored with an identity, as is also seen by decomposing with the diagonal matrix units and identifying their ranges with the other matrix units. For odd $K$, the last generator multiplied by the standard last generator commutes with this algebra, so the last generator is the standard one tensored with a reflection. Here one may take the standard last generator to be the phase-adjusted product of all preceding ones.
+
+Off-diagonal terms between the two reflection sectors do not affect any score. Conditioning on a sector and discarding the unused multiplicity gives an ordinary strategy, possibly with the last pair of answers flipped. A convex combination cannot beat the supremum in the standard representation. Conversely a chosen sector can be used for MoE with the appropriate flip. This also treats any permutation of the generators.
+
+To produce a physical strategy in the standard representation, first complex conjugate the whole MoE strategy so that the referee measures $\Gamma_i^{\mathsf T}$. Conjugate its referee register by a uniformly random ordered product of the first even number $2\lfloor K/2\rfloor$ of these transposed generators. Give each receiver a copy of the product index. Each measurement has changed at most by a known sign, corrected by flipping both guesses. Thus every per-question score is preserved. The average referee marginal is $I/D_0$ since it commutes with all these generators by invariance of the products modulo phases. The resulting state $\sigma$ including flags is the normalized Choi state of the channel
+\[
+       T(A)=D_0\operatorname{Tr}_{R}[(A^{\mathsf T}\otimes I)\sigma].
+\]
+Indeed this map has positive Choi matrix and preserves trace by the marginal identity. Conditioning on the referee's outcome gives the channel applied to the corresponding ciphertext. The sign flip is balanced for each question, since some generator in the averaging set anticommutes with it. Hence even the success conditional on each plaintext equals the original per-question average. For a general representation the ciphertext is a mixture over sectors with weights given by relative multiplicities, independent of the key and bit. Read that sector, discard the multiplicity, use the standard channel and send both receivers the sector flag so that they correct the last answer if necessary. The other inequality follows from the maximally entangled preparation above. This use of flags requires no fixed dimension cap on the receivers.
+
+The score is a symmetric convex function of the prior as a supremum of linear scores, hence minimized at the uniform prior. For $k\le K$ a uniform prior on any $k$ indices gives $\omega_k$ by restriction and the representation argument. The largest value on the simplex cut out by $\pi_i\le1/k$ is at most $\omega_k$, because the vertices are uniform on $k$ indices. Indeed, two strictly interior entries can be oppositely perturbed, and one alone is impossible by summation. This gives the first chain, monotonicity and convergence.
+
+Put $u=0.543858479$. For all $k\ge1$, $k(\omega_k-u)\le41.291$. Up to seven use the trivial bound. For $8\le k\le505$, Proposition 5.14 in~\cite{bdf} gives
+\[
+       k(\omega_k-u)\le k(5/8-u)+1/4+1/(k-2)<41.291,
+\]
+as follows by convexity and checking both endpoints. This level-one upper bound applies to the same signed relations after permutation averaging. For $k\ge506$ use the second finite bound above, since both $k/(k-6)$ and $k/(k-6)^2$ decrease, and $506(40.696/500+52.431/500^2)<41.291$. Sort the probabilities in decreasing order and append $\pi_{K+1}=0$. The prior is a mixture of uniform prefixes with weights $k(\pi_k-\pi_{k+1})$. Convexity gives the second bound.
+\end{proof}
+Suppose the splitter receives a finite classical flag $F$ before splitting. The plaintext sign $s$ is fair at every supported key and flag. Conditional on $(i,s,F)$ the splitter receives precisely $(I+s\Gamma_i)/N$ and no other correlated system. Applying the last bound to each posterior and averaging replaces the largest prior atom by the mean largest posterior atom. 
+
+Conditional fairness alone is insufficient. Split 200 uniform keys into two equal halves. Reveal the half and an independent fair sign $Z$. Append to the usual ciphertext a readable register in the state $\lvert sZ\rangle$. Averaging over $Z$ gives precisely the ciphertext for the enlarged generators $\Gamma_i\otimes I_2$. Each posterior has largest atom $1/100$. Yet the register and $Z$ recover the sign perfectly, whereas the inapplicable bound would be $0.543858479+41.291/100=0.956768479$. This argument makes no assertion for arbitrary quantum side information correlated with the key. For the key counts specified by \cite{bb}, monotonicity permits passage to the same limit along that increasing subsequence.
+
+\section{A restriction on the two limiting averages}
+Here is another consequence of exchangeability, independent of the certificate. It gives an operator inequality that can be tested with arbitrary words in a limiting relaxation.
+
+Pass to a diagonal subsequence along which all finite word moments converge. This can be done also for the complex moments before taking real parts. The limit is a permutation-invariant state on signed words: all finite positive squares retain nonnegative expectation, and the relations are preserved. Form its cyclic representation by completing words modulo zero-norm vectors, with inner product given by the expectation of $u^*v$. Left multiplication by each generator preserves norms and gives a reflection. Denote these operators by $b_i,c_i$ again.
+\begin{lemma}
+The averages $a_n=n^{-1}\sum_{i=1}^n b_i$ and $e_n=n^{-1}\sum_{i=1}^n c_i$ converge strongly to operators $a,e$, respectively, and
+\[
+                           a^2+e^2\preceq I .
+\]
+\end{lemma}
+\begin{proof}
+For a fixed word vector $v$, outside its finite set of labels all inner products $\langle b_i v,b_jv\rangle$ with $i\ne j$ are equal by exchangeability. The diagonal values are $\|v\|^2$. Thus averages of these vectors are Cauchy by expanding their squared difference. The omitted finite set has vanishing weight. The same holds for $c_i$ and strong convergence follows on the whole space by linearity, density, and uniform norm bounds.
+
+All $b_i$ anticommute with $e$ and all $c_i$ with $a$, by averaging the signed relations. Hence $a,e$ anticommute. Write $Z=\operatorname{sgn}(a)$ and $X=\operatorname{sgn}(e)$ with value zero at zero. Odd functional calculus preserves the three anticommutations just listed, so $\{b_i,X\}=\{Z,c_i\}=\{Z,X\}=0$. This follows, for instance, by first using odd polynomials, then approximating the sign strongly by bounded continuous odd functions. Since $[b_i,c_i]=0$, moving either $b_iZ$ or $Z b_i$ past either $c_i X$ or $X c_i$ incurs three minus signs. The Hermitian contractions
+\[
+ D_i=(b_i Z+Z b_i)/2,\qquad E_i=(c_i X+X c_i)/2
+\]
+therefore anticommute. Squaring gives $\|\alpha D_i+\beta E_i\|\le\sqrt{\alpha^2+\beta^2}$ for all real $\alpha,\beta$. Average and pass to the strong limit. This gives the same inequality for $|a|,|e|$. Their squares commute by anticommutation, so their joint spectrum is in the unit disk by the scalar dual norm formula.
+\end{proof}
+For example, for any finite list of words $w_j$, the matrix of moments of $w_j^*(I-a^2-e^2)w_k$ is positive semidefinite. In this matrix $a^2$ can be evaluated by inserting two distinct fresh $b$ labels, since coincidences have vanishing density. The same applies to $e^2$. We have not used this extra constraint for the finite bounds above.
+
+\section{Reproducibility and scope}
+The complete arithmetic proof includes \texttt{mobius.py}, \texttt{verify.py} and \texttt{fine4.json}. The second checker \texttt{independent.py} shares only the choice of row vectors. It counts all crossings before cancellation, numbers labels by last occurrence and selects the largest orbit word. In particular its calculation of the equally numbered private-label terms is separate. In \path{repro/orbit-upper}, run
+\begin{verbatim}
+python -B verify.py fine4.json
+python -B independent.py fine4.json
+python -B permuted.py fine4.json
+python -B second.py fine4.json
+\end{verbatim}
+The last pair independently implements the permutation and block corrections using the same supplied row list. All four need only Python 3.10 or later. Files contain a configuration list (maximum degree, maximum distinct labels for the top degree, allowed family splits, maximum number of marks), the common denominator, then the integer factor matrices. The optional search generates \path{trial.json} as a new output. It uses NumPy and SciPy with
+\begin{verbatim}
+python -B refine.py 4 4 all 4 trial.json
+python -B verify.py trial.json
+\end{verbatim}
+The search alternates an affine least-squares solve with projection onto the positive semidefinite cones, then rounds factors of the dual matrices. Search iterates may depend on hardware. The stored certificate alone determines the asserted upper bound.
+
+The earlier product strategy with joint success $17/32$ still leaves a gap. In particular the common limiting value satisfies $17/32\le\ell\le0.543858479$. A de Finetti representation of the players' memories is not assumed.
+
+\begin{thebibliography}{9}
+\bibitem{bb} P. Botteron, A. Broadbent, E. Culf, I. Nechita, C. Pellegrini and D. Rochette.
+\emph{Towards Unconditional Uncloneable Encryption}.
+\href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}.
+\bibitem{bdf} P. Botteron, S. Designolle and O. Fawzi.
+\emph{Pauli Encodings \& Unclonable Encryption}.
+\href{https://arxiv.org/abs/2607.28602v2}{arXiv:2607.28602v2}, revised 31 July 2026.
+\end{thebibliography}
+\end{document}

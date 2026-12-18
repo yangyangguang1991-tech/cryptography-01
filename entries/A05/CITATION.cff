@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite CRY-01-A05 in Cryptography, Volume I. Cite the underlying papers separately."
+type: dataset
+title: "CRY-01-A05 — An infinite separation from odd functions and balanced halfspaces"
+version: "1.0.0"
+authors:
+  - family-names: "Yang"
+    given-names: "Yang-Guang"
+    orcid: "https://orcid.org/0000-0001-9236-7544"
+license:
+  - CC-BY-4.0
+  - MIT
+abstract: "Paired edits to a central layer give an asymptotic separation under independent erasures. The lattice estimate controls the leading term. The first finite separation uses a different envelope argument."
+url: "https://github.com/yangyangguang1991-tech/cryptography-01/tree/main/entries/A05"

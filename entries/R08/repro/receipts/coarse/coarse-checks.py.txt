@@ -1,0 +1,1 @@
+{"partition_parameter_cases": 1256, "zero_cases": 96, "adaptive_protocols": 120, "general_feature_protocols": 48, "positive_residual_protocols": 24, "round_information_inequalities": 480, "nonzero_light_information_protocols": 77, "exact_method": "rational coefficients of logs of primes; inequalities by integer powers"}

@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Eliminating private randomness across all blocklengths},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{K08-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-K08}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Eliminating private randomness across all blocklengths}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+For any finite independent-copy source, vanishing intrinsic information after every deterministic bit pair at every blocklength is equivalent to the same property allowing independent local coins. The pair is fixed before the channel is chosen. A deterministic realization may increase the blocklength.
+\end{abstract}
+
+\section{Argument}
+If a side is known to Eve, the assertion follows directly. Otherwise define $\rho_X=\sum_zP(z)\sum_u P(u\mid z)^2<1$ and similarly $\rho_Y$. Suppose a stochastic witness of length $n$ has a positive gap. Append disjoint auxiliary blocks of length $m$ on the two sides. For each core word and auxiliary word independently choose a table entry using the desired output probability. Conditional on the auxiliary Eve word the variance is at most one quarter of its posterior collision probability. Average by Cauchy-Schwarz. There are fixed tables whose joint law including Eve is within $(\rho_X^{m/2}+\rho_Y^{m/2})/2$ of the ideal simulation. Eve's marginal is unchanged.
+
+For any degradation, variation contracts. Continuity of conditional entropy for a binary output has a modulus independent of the conditioning alphabet. Hence the positive conditional information gap persists uniformly over all degradations for large $m$. Extra independent labels can be simulated privately in the ideal experiment. This produces deterministic witnesses. The converse is inclusion.
+
+\section{Scope and limitations}
+The blocklength changes. The equivalence is consistent with strict separation at a given length.
+
+\section{Relation to prior work}
+Renner and Wolf introduced the four-letter candidate. We use the all-length formulation motivated by Khesin, Tung and Vedula. The conversion between private randomization and deterministic outputs uses additional independent copies~\cite{prior1,prior2}.
+
+\paragraph{Supporting manuscript.} See~\cite{cry1} for details and the scope of the argument.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Separating one copy and eliminating local coins on blocks}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K08/papers/private-coins/main.pdf}{CRY-01-K08}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Andrey Boris Khesin, Andrew Tung, Karthik Vedula. \emph{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. \href{https://arxiv.org/abs/2308.09031v2}{arXiv:2308.09031v2 (2023)}. \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{p. 16}.
+\bibitem{prior2} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\end{thebibliography}
+\end{document}

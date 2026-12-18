@@ -1,0 +1,2 @@
+Exact checks passed: 21 site laws, binary experiments through 6 trials,
+two-draw change of measure, error thresholds, and 441 ordered pairs for both view examples.

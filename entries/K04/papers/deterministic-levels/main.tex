@@ -1,0 +1,168 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={High noise for all deterministic bits at fixed blocklength},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{deterministic-levels-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 036}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\title{High noise for all deterministic bits at fixed blocklength}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+For each fixed blocklength we establish a sufficient noise level for erasing every pair of deterministic binary rules on the four-letter source. We give the construction by levels and identify the dependence of the conclusion on the order of the quantifiers.
+\end{abstract}
+
+\section*{Relation to prior work}
+Renner and Wolf proposed the four-letter distribution. Khesin, Tung and Vedula developed the binarization questions for this source in Section 7. The hypotheses on the local rules and on the processing of the side information are specified here for each result~\cite{prior1,prior2}.
+
+\section*{Formulation and proof}
+Consider the source of \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{Khesin, Tung and Vedula, Conjecture 7.1}. With $x=8a$ its unnormalised masses and Eve's labels are
+\[
+ \begin{array}{c|cccc}
+ X\backslash Y&0&1&2&3\\\hline
+ 0&1(0)&1(1)&x[02]&x[03]\\
+ 1&1(1)&1(0)&x[12]&x[13]\\
+ 2&x[20]&x[21]&2(0)&0\\
+ 3&x[30]&x[31]&0&2(1)
+ \end{array}
+\]
+Parenthesised labels are shared. Bracketed labels reveal the two letters and will be called private cells. Hence the level of a label word is its number of shared coordinates. We allow unrestricted joint stochastic processing by Eve.
+
+\begin{thm}\label{rw73det}
+For every $n\ge1$, $x\ge256^n$ and all deterministic bits $f(X^n)$ and $g(Y^n)$, some channel $Z^n\to W$ makes the bits conditionally independent given $W$. The conclusion also holds for independent stochastic postprocessing of the two bits.
+\end{thm}
+
+\begin{proof}
+For a group of label words take the unnormalised two-bit table $M=\left(\begin{smallmatrix}A&B\\ C&D\end{smallmatrix}\right)$ with entries ordered $00,01,10,11$. Zero determinant is the independence condition for a positive-mass group. Let $M_{\rm tot}$ be the full table. If its determinant vanishes Eve can forget her observation. Otherwise complement Bob's bit if necessary so the full determinant is positive.
+
+It suffices to partition the labels into groups with nonpositive determinant. Indeed for each group $i$ with table $M_i$, continuity gives a finite $\lambda_i\ge0$ such that $\det(M_i+\lambda_i M_{\rm tot})=0$, since the leading quadratic coefficient is positive. From a label in group $j$, send output $i$ with probability
+\[
+     \frac{\mathbf 1_{i=j}+\lambda_i}{1+\sum_h\lambda_h}.
+\]
+These are stochastic transitions, and output $i$ has a table proportional to the indicated singular matrix.
+
+A crossing observation is useful. Suppose two pairs $(u,v),(u',v')$ produce the same label word at level $k$. Both $(u',v)$ and $(u,v')$ are supported and have level at most $k$. In a private position nothing changes. In a shared position the possible original pairs are two light pairs and one fixed heavy diagonal pair. Interchanging right endpoints therefore gives light pairs, the original heavy pair, or private cells. In particular a single label containing both $00$ and $11$ implies a supported $10$ at its level or lower.
+
+If no private-only word gives $01$ or $10$, then $f$ and $g$ agree on all private-only words. Each choice of the light/heavy pattern on Alice's side and the complementary pattern on Bob's side gives a complete bipartite set of private-only pairs. Thus both functions factor through their respective patterns. A direct erasure suffices here. At one position keep the shared labels separate. At shared label zero add one mass unit from each of $[02],[12]$ and two from $[20]$. At shared label one add one unit from each of $[03],[13]$ and two from $[30]$. At either output, for each possible Alice letter the two Bob classes now have equal conditional probabilities. Each unspent private mass goes to its own output. Tensor these channels. This works for $x\ge2$.
+
+In all other cases interchange the two parties if necessary to obtain a private-only $01$ label. If no supported $10$ exists, the crossing observation implies that every individual label has determinant zero, as required. Otherwise let $r$ be the first level supporting $10$.
+\begin{itemize}
+\item For $r\ge1$, group every label of level at least $r$ with one private-only $01$ label. Every remaining label has level below $r$, so it has no $10$ and cannot contain both $00$ and $11$. Keep it separate.
+\item For $r=0$, group all positive levels with one private-only label of each type $01$ and $10$. All remaining labels are private-only and can be kept separate.
+\end{itemize}
+Put $s=\max(1,r)$. In the pooled group $B\ge x^n$ and $C\ge x^{n-r}$. Its diagonal mass $A+D$ comes only from levels $\ge s$. The sum of all mass coefficients at $x=1$ is $16^n$, so $A+D\le16^n x^{n-s}$. Consequently
+\[
+ AD\le \tfrac14\,256^n x^{2n-2s}<x^{2n-r}\le BC
+\]
+because $2s-r\ge1$ and $x\ge256^n$. This proves the required partition. Conditional independence persists under independent stochastic postprocessing, which includes channels with at most two distinct output probabilities on each side.
+\end{proof}
+
+\paragraph{What the quantifiers leave open.}
+Here the noise can depend on the blocklength. The conjecture asks for one noise level working for arbitrary lengths and arbitrary stochastic bit channels. Decomposing a stochastic rule as a convex combination of deterministic ones would expose the honest parties' private random tapes to Eve if her channel depended on that decomposition's realised branches. The proof does not allow this. It also does not show a zero key rate for arbitrary protocols. The explicit bound is only a sufficient estimate.
+\paragraph{Exact finite checks.}
+The script embedded after this document uses integers with arbitrary precision. Remove the five-character prefix from all lines starting with \texttt{\% DT } and run under Node.js. It checks the crossing observation on every raw label at lengths one through three and verifies the pooled and singleton determinant inequalities on all one-letter deterministic pairs and selected pairs at lengths two and three. It records separately the full zero-determinant and pattern branches. This does not test the uniform-noise conjecture.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Andrey Boris Khesin, Andrew Tung, Karthik Vedula. \emph{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. \href{https://arxiv.org/abs/2308.09031v2}{arXiv:2308.09031v2 (2023)}. \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{p. 16}.
+\bibitem{prior2} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\end{thebibliography}
+\end{document}
+% DT "use strict"
+% DT const ok=(p,s)=>{if(!p)throw new Error(s)}
+% DT const det=m=>m[0]*m[3]-m[1]*m[2]
+% DT const blank=()=>[0n,0n,0n,0n]
+% DT const plus=(v,w)=>v.map((s,i)=>s+w[i])
+% DT const stats={}
+% DT let seed=751
+% DT function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed>>>31}
+% DT function base(n){
+% DT  const x=256n**BigInt(n)
+% DT  let cells=[{i:0,j:0,m:1n,k:0,z:""}]
+% DT  for(let l=0;l<n;l++){
+% DT   let next=[]
+% DT   for(let a of cells)for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+% DT    let pr=(i<2)!=(j<2)
+% DT    if(!pr&&i>=2&&i!==j)continue
+% DT    let z=pr?String.fromCharCode(65+4*i+j):String(i>=2?i-2:i^j)
+% DT    next.push({i:4*a.i+i,j:4*a.j+j,m:a.m*(pr?x:i>=2?2n:1n),k:a.k+(pr?0:1),z:a.z+z})
+% DT   }
+% DT   cells=next
+% DT  }
+% DT  let groups=new Map()
+% DT  for(let a of cells){if(!groups.has(a.z))groups.set(a.z,[]);groups.get(a.z).push(a)}
+% DT  let level=new Map(cells.map(a=>[a.i*4**n+a.j,a.k]))
+% DT  for(let g of groups.values())for(let a of g)for(let b of g)ok(level.get(a.i*4**n+b.j)<=a.k,"cross")
+% DT  return function test(f,g){
+% DT   let list=Array.from(groups.values(),group=>{
+% DT    let m=blank()
+% DT    for(let a of group)m[2*f[a.i]+g[a.j]]+=a.m
+% DT    return {m,k:group[0].k}
+% DT   })
+% DT   let d=det(list.reduce((v,a)=>plus(v,a.m),blank()))
+% DT   if(d===0n)return "zero"
+% DT   if(d<0n)for(let a of list){let [u,v,w,z]=a.m;a.m=[v,u,z,w]}
+% DT   let priv=list.filter(a=>!a.k)
+% DT   if(!priv.some(a=>a.m[1]||a.m[2]))return "pattern"
+% DT   if(!priv.some(a=>a.m[1]))for(let a of list)[a.m[1],a.m[2]]=[a.m[2],a.m[1]]
+% DT   let r=list.reduce((r,a)=>a.m[2]?Math.min(r,a.k):r,Infinity)
+% DT   let q=priv.find(a=>a.m[1]),w=r===0?priv.find(a=>a.m[2]):null
+% DT   let M=blank()
+% DT   for(let a of list){
+% DT    if(a===q||a===w||a.k>=Math.max(1,r))M=plus(M,a.m)
+% DT    else ok(!det(a.m),"singleton")
+% DT   }
+% DT   ok(det(M)<=0n,"pool")
+% DT   return "r"+r
+% DT  }
+% DT }
+% DT for(let n=1;n<=3;n++){
+% DT  const test=base(n),N=4**n,vec=f=>Array.from({length:N},(_,i)=>f(i))
+% DT  const check=(f,g)=>{let key=n+":"+test(f,g);stats[key]=(stats[key]||0)+1}
+% DT  if(n===1)for(let i=0;i<16;i++)for(let j=0;j<16;j++)check(vec(a=>i>>a&1),vec(a=>j>>a&1))
+% DT  for(let h=0;h<100;h++)check(vec(rnd),vec(rnd))
+% DT  for(let i=0;i<(n===3?8:N);i++)for(let j=0;j<(n===3?8:N);j++)check(vec(a=>+(a===i)),vec(a=>+(a!==j)))
+% DT }
+% DT console.log(JSON.stringify(stats))

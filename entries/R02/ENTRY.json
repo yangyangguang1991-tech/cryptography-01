@@ -1,0 +1,93 @@
+{
+  "id": "R02",
+  "title": "Closed form for intrinsic information of Latin-square sources",
+  "field": "Secret-key rates, source models and quantum side information",
+  "classification": "Scoped result",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "For order $q$ put $t=x/(1+x)$. Intrinsic information in bits equals $(1-t)\\log_2(q)/2+f(t)$, where $f(t)=1-h_2(t)$ for $t\\le1/2$ and zero thereafter.",
+  "status": "For four letters at $x\\ge1$ the answer is $1/[2(1+x)]$. This is a key-rate upper bound. Its strict positivity cannot decide distillability.",
+  "focus": "The two diagonal classes have identical mass. Their label entropies cancel, and the positive even-power series bounds the class term on the lower interval. At the join the two erasure prescriptions coincide.",
+  "start_page": 3,
+  "start_heading": "Latin-square sources, information and communication",
+  "primary": "papers/latin-sources/main.pdf",
+  "reading_copy": "R02.pdf",
+  "pages": 6,
+  "papers": [
+    {
+      "path": "papers/latin-sources/main.pdf",
+      "title": "Latin-square sources, information and communication",
+      "start": 3,
+      "end": 6,
+      "document": "latin-sources"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/latin-sources/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/2607.25838v2#page=14",
+    "https://arxiv.org/abs/2607.25838v2",
+    "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+    "https://crypto.ethz.ch/publications/MauWol99a.html"
+  ],
+  "associated_identifiers": [
+    "R01",
+    "R08",
+    "R09"
+  ],
+  "source_sha256": "2da201ddb5aad2c79540b9b37a0ecdb4e45b068cbd66e80b2cfc0a63691515b6",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-R02",
+  "scope": "For four letters at $x\\ge1$ the answer is $1/[2(1+x)]$. This is a key-rate upper bound. Its strict positivity cannot decide distillability.",
+  "article_pages": 2,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "Renner and Wolf introduced the four-letter example. We use the bound-information setting studied by Pauwels, Gisin and Renner. The quantity evaluated for the Latin-square family is intrinsic information, an upper bound on distillable key. Intrinsic information is due to Maurer and Wolf.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/R02/papers/latin-sources/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "R02.pdf",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/latin-sources/main.pdf",
+    "papers/latin-sources/main.tex",
+    "reader.html",
+    "record.json",
+    "repro/latin/verify-entropy.py",
+    "repro/latin/verify-latin.py",
+    "repro/receipts/latin/verify-entropy.py.txt",
+    "repro/receipts/latin/verify-latin.py.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "Below unit cross weight the optimal construction can erase the flags without making the classes independent. Pooling a fraction $1/x$ of each cross label yields independent classes in the pooled slice for $x\\ge1$.",
+  "checks": "CHECKS.json",
+  "read_sha256": "2754f5bd75e1d33b1136015ff0977cc50fa12d8563164292eab05dd512b1a934",
+  "article_source_sha256": "a66cc48cdb9879781a4a7a5f172a1b7f3a5f5f4a6afed9196d40b1c0ff6dd031",
+  "article_pdf_sha256": "201be09c199190a4bfc051100b9e6053d8cfa4d75d4d610437f57a0709759232",
+  "build_report": "BUILD-REPORT.json"
+}

@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite CRY-01-R12 in Cryptography, Volume I. Cite the underlying papers separately."
+type: dataset
+title: "CRY-01-R12 — A directed-cycle criterion for asymmetric flags"
+version: "1.0.0"
+authors:
+  - family-names: "Yang"
+    given-names: "Yang-Guang"
+    orcid: "https://orcid.org/0000-0001-9236-7544"
+license:
+  - CC-BY-4.0
+  - MIT
+abstract: "Tomar’s rank-one lemmas imply the separability test. The classical equivalence concerns zero intrinsic information. Violations on short cycles imply positive key."
+url: "https://github.com/yangyangguang1991-tech/cryptography-01/tree/main/entries/R12"

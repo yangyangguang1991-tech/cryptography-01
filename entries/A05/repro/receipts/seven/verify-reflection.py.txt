@@ -1,0 +1,1 @@
+{"verified": true, "reflection_tests": 768, "equality_cases": 116, "continuous": {"independent_quadratures": 20, "tolerance": "1e-10"}}

@@ -1,0 +1,1 @@
+{"exact_auxiliary_readout_cases": 16, "flattened_correlation_tests": 12, "small_resource_expansion_checks": 3, "verified": true, "full_mixed_bell_density_matrices": 84, "partial_transpose_eigenvector_checks": 45, "fixed_variance_asymptotic_checks": 6, "rate": "J(b)/2 natural-log units per key", "fixed_norm_envelope": "sqrt(2)*exp(s^2) for s>0, 1 at s=0"}

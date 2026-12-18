@@ -1,0 +1,131 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Simultaneous parity guesses with classical and quantum signals},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{parity-cutoffs-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 107}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.075}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\title{Simultaneous parity guesses with classical and quantum signals}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We analyze simultaneous parity prediction under additive noise, finite classical observations and full-rank quantum observations. We use different coupling and support arguments for the three models and state the hypotheses for each conclusion separately.
+\end{abstract}
+
+\section*{Relation to prior work}
+Majenz et al. formulate local simultaneous state discrimination. Escolà-Farràs et al. study parallel repetition. Here the common target is a single parity. The distinction between classical observations and quantum inputs is material to the cutoff argument~\cite{prior1,prior2}. For the classical common-component and dependence framework see Witsenhausen~\cite{extlit1}.
+
+\section{Binary coupling}
+Players receive private questions correlated with a hidden binary target. They may share resources independent of this source and may not communicate. For classical questions let $p_j$ be player $j$'s marginal probability of output one as a function of the local question. Nonsignalling makes this well defined. Conditional on any full question tuple, the probabilities of all ones and of all zeros are at most $\min p_j$ and $1-\max p_j$. Both are attained by comparing every $p_j$ to one common uniform variable. The resulting score is the average of deterministic scores, so some deterministic strategy does at least as well. This covers strategies using shared entanglement.
+
+\section{Additive noise}
+For $n$ independent fair bits $S_i$, player $j$ receives $S_i+N_{ji}$ modulo two. The entire noise array is independent of the secrets. Let $Z=\sum_i N_{\cdot i}$ with componentwise addition modulo two. To guess $\sum S_i$ simultaneously the exact optimum is
+\[
+ \max(1/2,\max_z\Pr(Z=z)).
+\]
+Indeed, average a strategy over a common uniform even-weight translation of all observed strings. Its score is unchanged since translating the secrets preserves both their law and their parity. Its one-player marginals now depend only on local parity, as the subgroup acts transitively on each parity class. Apply the binary coupling to these marginals. A constant answer on any side caps the score at one half. Otherwise each answer adds a fixed bit to local parity. The winning event is exactly that the vector of those bits equals $Z$. Constant and maximum-atom strategies attain the alternatives.
+
+For independent identically distributed noise columns translate by a support point and let $H$ be the linear span of the translated support. The translation affects only the location of the mode. Dimension zero gives certainty. In dimension one the nonconstant character has mean $1-2q$, giving largest mass $(1+|1-2q|^n)/2$. Otherwise every nonconstant character takes both signs on the support since it contains zero and spans $H$. If $\lambda$ is the largest absolute nonconstant mean, Fourier inversion bounds every mass by $(1+(|H|-1)\lambda^n)/|H|$, eventually at most $1/2$ because $|H|\ge4$ and $\lambda<1$.
+
+\section{Arbitrary finite classical observations}
+Use a hidden sign $S$ and $m\ge2$ finite observations. Connect their player-tagged symbols whenever they coexist in a positive-mass tuple. All players know the component $C$. Suppose each positive local symbol in every component allows both signs. Write $\mu_c=\E(S\mid C=c)$. For $n$ independent copies the exact eventual optimum for $T=\prod_i S_i$ is
+\[
+ (1+(\E|\mu_C|)^n)/2.
+\]
+Here are computable sufficient copy counts. In $L^2$ of the full observation tuple conditional on $c$, let $P_{j,c}$ be conditional expectation onto the local observation. Common fixed functions are constant, by propagating equality along edges. Hence the average of the orthogonal projections has norm $1-\gamma_c<1$ on centered functions. Equality of its quadratic form with one on a unit vector would force every projection to fix that vector. Use $\gamma_c=1$ on a zero-dimensional centered space. Put $\gamma=\min\gamma_c$ and $r=\max|\E(S\mid A_j,C)|<1$ over supported inputs. In the preceding formula, eventual success is $1/2$ exactly when $\mu_C=0$ almost surely, independently of the number of components.
+
+Condition on a component string. Local projections now tensorize. Decompose the space by using constants or the centered space on each factor. On any block other than constants, choose a centered factor $i$. Each tensor projection is dominated by $P_{j,c_i}$ on that factor tensored with identities elsewhere. Therefore the same gap $\gamma$ holds on the centered product space. By the coupling take deterministic local signs $f_j$. Put $h=\sum f_j/m$, $b=\sgn\E h$ with arbitrary tie, $q=(1-|\E h|)/2$, and let $D$ denote disagreement. For $g=h-\E h$,
+\[
+ \Var h=m^{-1}\sum_j\langle P_jg,f_j-\E h\rangle
+ \le\sqrt{(1-\gamma)\Var h\, (1-(\E h)^2)} .
+\]
+Consequently $\Pr(D)\ge1-\E h^2\ge\gamma(1-(\E h)^2)\ge2\gamma q$. Local target expectations have modulus at most $r^n$ by conditional independence across copies. Subtracting $b$ from each sign gives $\E Th\le b\E T+2r^n q$ since $q$ is the average probability of differing from $b$. On agreement $Th$ is the signed win indicator $2\ind_{\rm win}-1$. On disagreement it is at least $-1+2/m$. Hence
+\[
+ 2\Pr({\rm win})-1\le\E Th-2\Pr(D)/m
+ \le |\E T|+2(r^n-2\gamma/m)q .
+\]
+For $r^n\le2\gamma/m$ the constant conditional mode attains the bound. Finally average $|\E T|=\prod_i|\mu_{c_i}|$.
+
+\section{Full-rank joint quantum states}
+For two players let $\rho_0,\rho_1$ be positive definite on the whole finite product space, with fair bit prior. Let $\lambda$ be the smaller minimum eigenvalue, $b=\lambda/8$, $a=1-b$. We give a local simulation using two independent binary symmetric channels of flip probability $b$ and a state independent of the secret. This also upper bounds collective local measurements across copies with arbitrary independent entanglement.
+
+Write $u_s^J=(a\rho_s^J-b\rho_{1-s}^J)/(a-b)$ for the reduced states on $J=B,C$. Their traces are one and they are positive because each marginal is at least $\lambda I$, at most $I$, and $a\lambda>b$. Set
+\[
+ R=u_0^B\otimes u_1^C+u_1^B\otimes u_0^C,\qquad
+ \tau_s=\frac{a^2\rho_s-b^2\rho_{1-s}-ab(a^2-b^2)R}{a^4-b^4}.
+\]
+The numerator dominates $(a^2\lambda-b^2-2ab(a^2-b^2))I$, strictly positive since $a\ge7/8$, $b^2\le\lambda/64$, $2ab(a^2-b^2)\le\lambda/4$. Its trace is $a^4-b^4$. Taking marginals and substituting $\rho_s^J=au_s^J+bu_{1-s}^J$ gives $\tau_s^J=u_s^J$. Pre-share $\tau_0\otimes\tau_1$ and let each player keep the subsystem indexed by their noisy classical bit. The state conditioned on $s$ is $a^2\tau_s+b^2\tau_{1-s}+abR=\rho_s$ by substitution. The simulation is independent across copies. The additive-noise calculation in Section~2 therefore bounds success by
+$\max\{1/2,(1+(1-2b)^n)^2/4\}$.
+For $(1-\lambda/4)^n\le\sqrt2-1$ a shared constant attains one half.
+
+For a sharp example let $U,V$ project onto $(1,0)$ and $(7,24)/25$. Each receiver obtains $(9U+V)/10$ or $(U+9V)/10$ independently given the sign. Preparation from independent flips of probability $1/10$ gives the preceding bound with $1-2b=4/5$. As $(4/5)^4<\sqrt2-1$, the value is half thereafter. Direct multiplication shows $(U-V)/(24/25)$ squares to identity and has conditional means $\pm96/125$. Measuring independently and taking parity succeeds jointly with $(1+(96/125)^n)^2/4>1/2$ for $n\le3$. Thus the first half-value occurs at four.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Llorenç Escolà-Farràs, Jaròn Has, Maris Ozols, Christian Schaffner, Mehrdad Tahmasbi. \emph{Parallel repetition of local simultaneous state discrimination}. \href{https://arxiv.org/abs/2211.06456v2}{arXiv:2211.06456v2 (2025)}. \href{https://arxiv.org/pdf/2211.06456v2\#page=4}{p. 4}.
+\bibitem{prior2} Christian Majenz, Maris Ozols, Christian Schaffner, Mehrdad Tahmasbi. \emph{Local simultaneous state discrimination}. \href{https://arxiv.org/abs/2111.01209}{arXiv:2111.01209 (2021), Proposition 3.3}.
+\bibitem{extlit1} Hans S. Witsenhausen. \emph{On Sequences of Pairs of Dependent Random Variables}. \href{https://doi.org/10.1137/0128010}{SIAM Journal on Applied Mathematics 28 (1975), 100--113}.
+\end{thebibliography}
+\end{document}

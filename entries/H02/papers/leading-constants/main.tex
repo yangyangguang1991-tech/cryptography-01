@@ -1,0 +1,198 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Sharp survival asymptotics and finite rational certificates},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{leading-constants-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 085}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\title{Sharp survival asymptotics and finite rational certificates}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We analyze the asymptotic error of adaptive tests for finite families of forced-one sets. Uniform bounds determine the exponential rate and polynomial degree. A finite policy analysis describes the leading constants and their behavior near boundary priors.
+\end{abstract}
+
+\section*{Relation to prior work}
+The verification setting motivates the model. We study the asymptotic constants for a fixed family and specify when rationality of the input data is required~\cite{prior1}.
+
+Use the game, cylinder masses $z_\pi$, sets $E(\pi,i)$ and unnormalized recursion of the accompanying proof on saturated chains. Rows here use internal ports only, which suffices by that recursion. A column under a prefix is a saturated continuation. Mass vectors need not be normalized. Each successor vector is extended by zeros on other columns.
+
+\section{The rate and degree}
+For the ideal of members below the last set of a prefix, compute
+\[
+ r=\max_S\min_{i\in S} q_i.
+\]
+Call a maximizing member critical. Every member below a critical one is critical. In order of increasing size assign to critical $R$
+\[
+ d(R)=1+\min_{i\in R:q_i=r}
+ \max\big(\{-1\}\cup\{d(U):U\subsetneq R,\ i\notin U,\ U\in\mathcal F\}\big).
+\]
+Write $d$ for the largest such degree, and $(r_\pi,d_\pi)$ for the local pair. Pairs cannot increase on descent in lexicographic order, since for equal rates the descendant critical sets retain their degrees. The global pair $(\rho,D)$ uses the entire family.
+\begin{thm}
+The minimax survival probability is asymptotic to $C\rho^v v^D$, with $0<C<\infty$. For rational background probabilities, $C$ is rational and can be found by a terminating search with finite upper and lower certificates.
+\end{thm}
+\paragraph{Uniform bounds.}
+Degrees are monotone among critical members. For a candidate $i$ at $R$, any critical $U\subsetneq R$ either omits $i$, contributing $d(U)$ to its maximum, or contains it, so the maximum is at least $d(U)-1$ by the definition at $U$. At a minimizing query every surviving zero strictly decreases degree. Thus survival under this rule requires at most $d(R)$ zeros in $v$ independent trials with one probability $r$, giving an upper bound $\sum_{j\le d(R)}\binom vj r^{v-j}(1-r)^j$. At a noncritical member repeat a port with $q_i<r$ until zero. By induction on height, a bound $K r^t(1+t)^d$ for every proper continuation gives the bound
+\[
+ q_i^v+K(1-q_i)\sum_{a=0}^{v-1}q_i^a r^{v-1-a}(v-a)^d=O(r^v(1+v)^d).
+\]
+This holds uniformly over columns. Consequently $u_{\pi,t}\le K_\pi z_\pi r^t(1+t)^d$.
+
+For a matching lower bound start at a critical member of degree $d$ and draw a chain by assigning positive probabilities to all covers independently conditional on the current member. At any degree at least $j>0$, each internal query with $q_i=r$ can on zero descend to degree at least $j-1$ with conditional probability at least a common $\gamma>0$. Indeed there is an omitting submember of this degree, a chain through it, and first omission on that chain has at least this degree. There are finitely many states and choices. Inductively bound survival from below by $L_j(t)=a_j r^t(t+1)^j$. For $j=0$ the all-ones event suffices. When $q_i>r$, $q_i L_j(t-1)\ge L_j(t)$ eventually. For equality of rates use
+$r L_j(t-1)+(1-r)\gamma L_{j-1}(t-1)$ and choose $a_j r j2^{j-1}\le(1-r)\gamma a_{j-1}$, since $(t+1)^j-t^j\le j2^{j-1}t^{j-1}$ for $t\ge1$. Shrink all constants together for the finitely many initial times. This proves the bound.
+
+At any ancestor fix the initial chain path to the selected critical member. Starting directly at the critical member with this path known can only help the row. It can simulate queries outside that member privately and locate their first omissions on the known path. For queries inside the member actual feedback gives the required continuation. Unused calls can be spent at the end. Any full-support prior dominates a positive multiple of this particular column distribution, proving the lower bound there.
+
+\section{Eventual policies}
+For a fixed prior at each prefix there is an eventually constant optimal action as a function of remaining budget. In particular the value is eventually a sum $\sum_\lambda\lambda^t P_\lambda(t)$, with positive roots from the backgrounds and polynomial coefficients. We prove this also for vector column weights with lexicographic comparison, allowing signed coordinates in this auxiliary finite game.
+
+Proceed from leaves upward. The recursion is $f(t+1)=\min_i\{q_i f(t)+h_i(t)\}$ with $h_i(t)=(1-q_i)\sum_{\tau\in E(\pi,i)}u_{\tau,t}$ already of the stated form on a common tail. Its validity for the auxiliary game follows by independent optimization on every distinguishable continuation and preservation of the order under addition and positive scaling. Equal slopes are ordered eventually by the first nonzero component, largest root and highest nonzero degree. For unequal slopes use the intersection $B(t)=(h_j(t)-h_i(t))/(q_i-q_j)$. Then $D_t=f(t)-B(t)$ satisfies
+\[
+ D_{t+1}=\min_k\{q_k D_t+e_k(t)\},\qquad
+ e_k(t)=q_k B(t)+h_k(t)-B(t+1).
+\]
+All signs of $e_k$ stabilize. If one is negative, once $D_t\le0$ the difference stays strictly negative from the next step. Otherwise strict positivity persists, and a zero either persists or becomes strictly positive according as some $e_k$ vanishes or all are positive. These alternatives include a difference staying on one strict side forever. All action comparisons therefore stabilize. Resolve ties by index. For the resulting fixed action the polynomial equation $\lambda P(t+1)-q_iP(t)=Q(t)$ is triangular with nonzero diagonal for $\lambda\ne q_i$ and is discrete integration otherwise. Add a homogeneous term to fit the starting value. This proves the induction.
+
+For rational scalar data, test successive proposed starts beyond the children's tails and each fixed action. Solve from the actual starting value and check $q_j f(t)+h_j(t)-f(t+1)\ge0$ for all competitors. For a nonzero difference a negative leading coefficient fails. For a positive one, divide by its largest root to the power $t$, and expand polynomial factors in $\binom tj$. Find $L$ where the leading polynomial has all positive-order forward differences nonnegative and exceeds the sum of absolute monomial contributions from smaller roots. Require also $L\ge j$ and $\lambda(L+1)\le r'(L+1-j)$ for each smaller root $\lambda$ and largest root $r'$. Such $L$ exists by exponential decay. The leading polynomial then never decreases by the forward difference formula and the other absolute terms never increase by their consecutive ratios. Check the remaining finite range directly. Identically zero differences pass. This is an exact finite test, and eventual stability proves termination of the search.
+
+\section{Extension to boundary priors}
+Write $c_\pi(\mu)=\lim_t u_{\pi,t}(\mu)/(r^t t^d)$ for the local pair. The preceding bounds and expansion give existence and positivity on full support. Call a prefix a base case if $d=0$ and some action has $q_i=r$ with every zero successor of smaller rate. Call such actions safe. For base cases set $\phi_\pi=c_\pi$. Otherwise define $\phi_\pi$ as the minimum of the following eligible expressions, summing only over $E(\pi,i)$:
+\begin{align*}
+ &\frac{1-q_i}{r-q_i}\sum_{(r_\tau,d_\tau)=(r,d)}\phi_\tau
+ &&(q_i<r),\\
+ &\frac{1-r}{rd}\sum_{(r_\tau,d_\tau)=(r,d-1)}\phi_\tau
+ &&(q_i=r,\ d\ge1,\ \text{all successor pairs strictly smaller}).
+\end{align*}
+On full support these are upper bounds for $c_\pi$ by repeating the chosen action to the first zero and then optimizing. Indeed the recurrence is a geometric convolution for $q_i<r$, with limit factor $(1-q_i)/(r-q_i)$. For $q_i=r$ divide by $r^{t+1}$ and sum terms of order $t^{d-1}$ to obtain the factor $(1-r)/(rd)$. The homogeneous initial term disappears in both cases. Conversely the eventual optimum cannot have $q_i>r$ since its positive initial tail value would grow too fast after normalization. Equality with a same-pair successor would raise the degree by one by positivity. Therefore an eligible action attains equality in every nonbase case.
+
+For a safe action put $X_t=u_{\pi,t}/r^t$ and $h_t=(1-r)r^{-t-1}\sum_\tau u_{\tau,t}$. Then $X_{t+1}\le X_t+h_t$ and $\sum h_t$ converges uniformly on the simplex by the smaller rates. The continuous functions $X_T+\sum_{t\ge T}h_t$ decrease to $c_\pi$, proving upper semicontinuity. For every prefix, $\mu_n\to\mu$ implies $\mu_n\ge(1-\epsilon)\mu$ eventually for every $\epsilon>0$. Nonnegative payoffs and homogeneity give lower semicontinuity of $c_\pi$. Hence $\phi$ is continuous in base cases and then everywhere by recursion. It equals $c$ on full support and dominates it at the boundary. It is nonnegative, monotone, homogeneous and concave, by finite-time lower envelopes on positive priors and continuity.
+
+For $m$ columns and any probability vector $\mu$, round each $N\mu_j$ up to the next integer and distribute any remaining units to make sum $N+m$. Dividing by $N+m$ gives a finite grid of $\nu$ with $\nu\ge N\mu/(N+m)$ and distance at most $2m/(N+m)$ in $\ell^1$. The normalized finite-time value $f_t$ satisfies $f_t(\mu)\le(1+m/N) f_t(\nu)$. Taking the limit on the finite grid, then using uniform continuity and letting $N$ grow, proves
+\[
+ \limsup_t\sup_\mu(f_t(\mu)-\phi_\pi(\mu))\le0.
+\]
+Conversely fixed positive priors are dense and give equality in the pointwise limit. Thus the maximized value converges after normalization to $\max_\mu\phi_\pi(\mu)$. Take the largest such value over maximal roots with global pair $(\rho,D)$. Smaller pairs vanish. This proves the asserted asymptotic.
+
+\section{A rational maximizing point}
+Assume rational backgrounds. At a maximizing prior $\mu_*$ take the smallest rational affine space $L$ containing it, given by all rational affine equations true there. Only finitely many independent equations are needed. The mass and zero-coordinate equations hold, so a relative neighborhood lies in the simplex. Fix an optimal policy at every prefix and budget at $\mu_*$, constant at each prefix beyond a common time. Keeping it fixed, finite payoffs are rational linear forms of the prior. Tail payoffs have polynomial factors with rational linear coefficients by the same triangular recurrence. Every one-step deviation followed by this policy has the same property.
+
+For each tail deviation difference, ordered by decreasing root and degree, coefficients zero at $\mu_*$ vanish identically on $L$. Otherwise the first nonzero coefficient is positive, uniformly bounded away from zero on a small bounded relative neighborhood, with all remaining coefficients bounded. Thus all tail inequalities hold uniformly beyond some common time. The finitely many earlier rational inequalities persist on a smaller neighborhood by the same zero-equation property. Finite induction makes the fixed policy optimal throughout. Its limiting coefficient is rational linear there. Base cases therefore have this property, and so do the other extensions by the minimum formulas, since ties on $L$ persist and strict comparisons persist locally. A linear form maximized at a relative interior point is constant nearby in $L$. Rational points are dense there by rational elimination. This proves existence of a rational maximizing prior and a rational value. At any specified rational point the sign test and recursion compute $\phi$ exactly.
+
+\section{Why an exact upper certificate is enumerable}
+For a prefix with $m$ columns let $U=\{z\ge0:z\cdot\mu\ge\phi(\mu)\ \text{for all }\mu\ge0\}$. We prove recursively that
+\[
+ U=\operatorname{conv} A+\R_+^m
+\]
+for an enumerable set of rational upper rows $A$, where the convex hull uses finite mixtures. This last qualification is essential for termination.
+
+Two facts will be used. Let $B_t$ be the finite set of deterministic rows divided by $r^t t^d$ at budget $t>0$. For $z\in U$ there are mixtures $b_t$ of these rows with $b_t\le z+o(1)\mathbf1$. Otherwise separating from $\operatorname{conv}B_t+\R_+^m$ gives a nonnegative normal of sum one contradicting the uniform upper estimate. Conversely bounded limits of mixtures using budgets whose minimum goes to infinity lie in $U$, by testing each fixed positive prior then using continuity. Also, in any nonempty closed convex subset of the positive orthant each point dominates a finite mixture of extreme points. Induct on affine dimension. A relative boundary point lies in a proper supporting face. Through an interior point extend a line within the affine hull. At least one end is finite. Interpolate between two finite ends, or use the finite end alone if the other direction is unbounded and hence nonnegative. Faces preserve extremality. Successive proper supporting faces at an extreme point isolate it in at most $m$ steps. Extending their minimizing functionals to a dual basis thus makes it the unique lexicographic minimum.
+
+\paragraph{Safe tails at a base case.}
+Fix a deterministic response for the final $T$ calls along the uninterrupted one branch, with normalized row $v_T$ (use $\mathbf1$ at zero). For larger remaining budgets use only safe root actions up to the first zero. Each additional step at remaining time $t+1$ adds one of the finitely many increments
+\[
+ e_t=(1-r)r^{-t-1}\sum_{\tau\in E(\pi,i)} b^{\rm raw}_{\tau,t}
+ \quad\text{in a set }E_t,
+\]
+where child rows are unnormalized and responses after different first zeros can be chosen independently. Summable choices exist by using a fixed safe action and optimal uniform-prior child rows, whose individual coordinates are bounded by the column count times their mean. The smaller rates ensure convergence. Consider the set of $v_T+\sum_{t\ge T}e_t+y$ for $e_t\in\operatorname{conv}E_t$, summable in norm, and $y\ge0$. It is convex and closed. Indeed take a diagonal subsequence of the increments for any converging sequence of totals. Nonnegativity bounds every partial sum by the limit after subtracting $v_T$, and slack goes into $y$.
+
+An extreme point has $y=0$, since otherwise it is a midpoint with distinct slack values. Replacing any one increment preserves feasibility. For the isolating lexicographic functionals each increment must therefore be the unique lexicographically least vector in its finite hull, attained by a pure choice. Apply the vector eventual-policy proof with these functionals as column weights in each child game. The sums for safe actions then have eventually stable order as well. Thus an extreme point has a finite exceptional table followed by fixed actions at each prefix. Enumerate such tables, starts and finite responses. For each pure column the tail is an exponential polynomial with rational data. Test summability after merging equal roots by requiring cancellation of all normalized roots at least one. Sum the rest exactly by differentiating the geometric series finitely many times. Every resulting row bounds $\phi$ above, since finite truncations are strategies and the inequality extends from positive priors. Include these rows in $A$. Every point of the closed set above dominates a finite mixture of them.
+
+\paragraph{Fast actions and exhaustion of the base case.}
+Also include for each $q_i<r$ the rows
+\[
+ \kappa_i\sum_{\tau\in E(\pi,i):r_\tau=r}z_\tau,\qquad
+ \kappa_i=(1-q_i)/(r-q_i),\quad z_\tau\in A_\tau.
+\]
+They are valid by geometric convolution and continuity. For $z\in U$, approximate it from below up to vanishing error by budget mixtures as above. By Carath\'eodory use at most $m+1$ rows each. Pass to convergent weights. Rows with positive limiting weight are bounded by nonnegativity and can be taken convergent. Discard vanishing weights only in the lower bound. It suffices to represent a lower bound for each such deterministic limit.
+
+For a strategy of length $n$ let $v_{n,t}$ denote its normalized last $t$ steps on the all-ones path, starting with $v_{n,0}=\mathbf1$. Adding an action with $q_i\ge r$ gives at least the preceding vector. For $q_i<r$ the update is at least
+\[
+ \beta_i v_{n,t}+(1-\beta_i)\kappa_i
+ \sum_{\tau\in E(\pi,i):r_\tau=r}r^{-t} b^{\rm raw}_{n,\tau,t},
+ \qquad \beta_i=q_i/r<1.
+\]
+Only nonnegative smaller-rate terms were dropped. Expand from a cutoff $T_n\to\infty$. This gives a convex lower bound with weight $\alpha_n$ on $v_{n,T_n}$ equal to the product of the fast $\beta_i$ after the cutoff. Each fast contribution has weight $1-\beta_i$ times all later fast factors. Group by action and pass to limiting total weights. For each group of positive limiting weight every same-rate child average is bounded, hence along a subsequence has a limit in $U_\tau$ by the minimum-budget fact. By induction each limit dominates a finite mixture of child rows. Product mixtures give the required fast rows. Zero limiting weights can be dropped by nonnegativity.
+
+If the total number $M_n$ of fast actions diverges along a subsequence, take $T_n=\lfloor\sqrt{M_n}\rfloor$. Then $\alpha_n\to0$ and these groups suffice. Otherwise take a subsequence with bounded counts. By finiteness at each fixed time a diagonal subsequence agrees on increasingly long initial tables in increasing remaining-time order. Choose $T_n$ within this agreement length tending to infinity. The weights $\alpha_n$ are bounded away from zero, so these common truncations are bounded. The limiting table has only finitely many fast actions. Thereafter its vectors are nondecreasing and strictly positive because of the all-ones path. Infinitely many actions with $q_i>r$ would force unbounded multiplicative growth. Infinitely many actions with $q_i=r$ and a same-rate successor would repeat one such pair infinitely often. Its uniform-prior normalized child minimum has positive limit by the full-support lower bound, so the coordinate sum would increase by a fixed positive amount each time eventually. This too is impossible. The table thus ends in safe actions with summable increments. Its limit belongs to the preceding closed set and dominates a finite mixture. Combining all limiting weights proves the asserted equality at base cases.
+
+\paragraph{Other prefixes and stopping.}
+For every eligible expression use its positive coefficients on the corresponding child rows and enumerate all choices. For each action the sum of the scaled closed child sets plus the orthant is closed, because in a bounded sum each nonnegative summand is bounded. The finite convex hull of these sets plus the orthant stays closed by passing to limiting weights as above and absorbing slack. Independent child mixtures can be combined by products. The lower envelope of this closed set on nonnegative priors is $\phi$ by the recursion. Indeed $\inf_{z\in U_\tau}z\cdot\mu=\phi_\tau(\mu)$ since at positive priors a supporting plane of a concave homogeneous monotone function is linear and nonnegative, and at the boundary one can approach from $\mu+\epsilon\mathbf1$. Nonnegative separation now proves the same equality of sets at every prefix.
+
+At a maximizing root let $C_M=\max_\mu\phi(\mu)$ on its simplex. Then $C_M\mathbf1\in U$, so at most $m+1$ enumerable rows have a mixture bounded by that vector. The weight constraints are rational, hence have a rational solution. Dovetail rational priors with finite rational mixtures of enumerated rows. Compute the former's extension by the tail tests and compare with the largest coordinate of the latter. Equality certifies the answer and the existence proofs guarantee termination. Take the maximum across roots of global pair. No polynomial running time is claimed. \hfill$\square$
+
+\section{Why one finite matrix cannot represent all leading values}
+Use a greatest member $[4]$ and only three children $\{1,2\},\{2,3\},\{1,4\}$ with respective masses $h,x,y$ summing to one. Take backgrounds $(1/2,1/2,1/4,1/3)$. Substituting the singleton-chain continuation rates gives $X_0=1$ and, for $X_t=2^t u_t$,
+\begin{align*}
+ X_{t+1}=\min\big\{&X_t+\min(x2^{-t},y(2/3)^t),\\
+ &X_t/2+3(h+y(2/3)^t)/2,\quad
+ 2X_t/3+4(h+x2^{-t})/3\big\}.
+\end{align*}
+On the column of mass $h$, every policy survives $t$ calls with probability at least $2^{-t}$. Indeed ports 1 and 2 give ones at rate $1/2$, and a zero at port 3 or 4 exposes the live child $\{1,2\}$. Thus $X_t\ge h$ for the minimum over all policies. For $h>3/4$ the last two choices cost at least $2h$ whereas repeated use of the first expression costs at most $1+2x<2h$. Thus the limit is $1+\sum_{t\ge0}\min(x2^{-t},y(2/3)^t)$. On $h=7/8$ every ratio $x/y=(4/3)^t$ is an isolated strict slope drop. The other terms are locally affine there with summable slopes. A finite lower envelope of linear rows has only finitely many such drops. This proves the obstruction without affecting the finite-budget games.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}.
+\end{thebibliography}
+\end{document}

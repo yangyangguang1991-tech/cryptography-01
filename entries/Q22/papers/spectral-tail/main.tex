@@ -1,0 +1,298 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Central spectral bounds and a one-sided tail factor in the anticommuting guessing game},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{spectral-tail-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 154}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newtheorem{cor}{Corollary}
+\newcommand{\av}{\mathop{\mathrm{s\!-\!lim}}\limits_{n\to\infty}\frac1n\sum_{i=1}^n}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\Alg}{\mathcal A}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\ran}{\operatorname{ran}}
+\title{Central spectral bounds and a one-sided tail factor in the anticommuting guessing game}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+For exchangeable star representations we lift a variance bound to the central spectral envelope of the opposite side. This gives a sharper transition bound and a weighted commutator inequality. A two-qubit example disproves an operator optimisation that would wrongly imply complete positive domination. We also reduce the three scoring moments to a game with two independent sources when one tail acts as a type I factor on the invariant space. The peripheral measurements commute. A finite-dimensional single-label space suffices for a tensor product realisation. These results leave the unrestricted limiting value open.
+\end{abstract}
+
+\section{Exchangeable star representations}
+We use the star convention for the anticommuting guessing game of \cite{bb,bdf}. Let $B_i,C_i$ be reflections on a separable Hilbert space $\HH$, indexed by the positive integers, with
+\[
+       B_i C_i=-C_i B_i,\qquad [B_i,C_j]=0\quad(i\ne j).
+\]
+Finite permutations act unitarily and permute these labels. Write $P_T$ for the projection onto vectors fixed by every permutation fixing the finite set $T$ pointwise, and $\HH_0=\ran P_\varnothing$, $P_0=P_\varnothing$. Assume that finite words on invariant vectors span a dense subspace. This includes cyclic representations from exchangeable word states.
+
+For a bounded covariant family $L_i$ let $\bar L=\av L_i$. We recall briefly why the limit exists. The projections satisfy $P_TP_U=P_{T\cap U}$. For $v\in\ran P_U$, move $U\setminus T$ to fresh labels tending to infinity by permutations fixing $T$. Each weak cluster point of these translates is fixed by permutations fixing $T\cap U$, and has the same inner products as $v$ with every vector fixed by the stabiliser of $T$. This proves the projection identity. For $v\in\ran P_T$ and $i\notin T$, the projection of $L_i v$ onto $\ran P_T$ is independent of $i$, and the remaining components, in $\ran(P_{T\cup\{i\}}-P_T)$, are pairwise orthogonal. Thus the averages converge on a dense span and hence strongly. The average commutes with permutations, and $P_0 L_1 P_0=\bar L P_0$.
+
+Write
+\[
+ A=\av B_i,\qquad E=\av C_i,\qquad G=\av \ii B_i C_i .
+\]
+For a central qubit $R$ and an invariant unit vector $\Psi\in R\otimes\HH_0$, the simultaneous positive outcomes of $Z_R B_i$ and $X_R C_i$ have probability
+\[
+      \frac14\langle\Psi,(I+Z_R A+X_R E+Y_R G)\Psi\rangle .
+\]
+Here $ZX=\ii Y$. The sign convention $[b_i,c_i]=0$, $\{b_i,c_j\}=0$ for $i\ne j$ is recovered by $b_i=Z_R B_i$, $c_i=X_R C_i$. Conversely one may put $B_i=Z_D b_i$, $C_i=X_D c_i$ with a new qubit $D$ and prepare $R,D$ in a Bell pair. Then both $Z_R Z_D$ and $X_R X_D$ act as the identity on that pair.
+
+\section{Lifting a scalar variance bound}
+Let $\CC=W^*(C_i:i\ge1)$ and $\mathcal M=W^*(B_i,C_i:i\ge1)$. We have $[A,C_i]=[B_i,E]=[A,E]=0$. Squaring $\alpha B_i+\beta C_i$ for real $\alpha,\beta$ gives $\|\alpha A+\beta E\|\le\sqrt{\alpha^2+\beta^2}$. Hence $A^2+E^2\preceq I$.
+
+For $0\le u\le1$ let $z_u$ be the central support in $\CC$ of $p_u=\one_{\{|E|>u\}}$. It is the supremum of $U p_u U^*$ over unitaries $U\in\CC$. Conjugation by $B_i$ normalises $\CC$ and fixes $E$, so it fixes $z_u$. The latter is central in $\mathcal M$ and permutation invariant. The $z_u$ decrease with $u$, satisfy $z_u=\bigvee_{v>u}z_v$ for $u<1$, and $z_1=0$. Thus they are the upper spectral projections of a central positive contraction $S\in\CC$. In particular $|E|\preceq S$. The projection $\one_{\{A^2>1-u^2\}}$ commutes with $\CC$ and annihilates $p_u$, hence annihilates $z_u$. This proves
+\begin{equation}\label{disk}
+              A^2\preceq h^2:=I-S^2 .
+\end{equation}
+
+\begin{lem}\label{near}
+For every $\delta>0$, the projection $q_\delta=\one_{\{S-|E|\le\delta\}}$ has central support $I$ in $\CC$.
+\end{lem}
+\begin{proof}
+The part where $S\le\delta$ is contained in $q_\delta$. On a central spectral band $e=\one_{\{u<S\le u+\delta\}}$ we have $e p_u\preceq q_\delta$, and its central support is $e z_u=e$. Finitely many such bands suffice.
+\end{proof}
+
+\begin{thm}\label{lift}
+Let $D_i$ be bounded covariant selfadjoint operators anticommuting with $C_i$ and commuting with all $C_j$ for $j\ne i$. Put $D=\av D_i$ and $M=\av D_i^2$. Then, for every real $t$,
+\begin{equation}\label{lifted}
+             M\succeq D^2+2t S D-t^2 h^2 .
+\end{equation}
+The parameter $t$ may also be any bounded real Borel function of $S$. For $p=\one_{\{D=r\}}$ with real $r$,
+\begin{equation}\label{eigen}
+                    h^2 p M p\succeq r^2 p .
+\end{equation}
+\end{thm}
+\begin{proof}
+Both $D$ and $M$ commute with $\CC$ by the assumed relations and averaging. Positivity of the average of $(D_i+t C_i-D-t E)^2$ yields
+\[
+               M\succeq D^2+2t D E-t^2(I-E^2).
+\]
+The spectral projections of $E$ commute with all terms. Using $t$ and $-t$ on the two sign subspaces replaces $E$ in the linear term by $|E|$. On $q_\delta$ the right hand side changes in norm by at most $(2|t|\|D\|+2t^2)\delta$ when $|E|$ is replaced by $S$. The resulting comparison, including this scalar error, involves only operators commuting with $\CC$. It therefore holds on each $Uq_\delta U^*$ for $U$ unitary in $\CC$, hence on their closed span, which is the whole space by Lemma~\ref{near}. Let $\delta$ decrease to zero. Spectral approximation gives the assertion for bounded functions of $S$.
+
+Compress \eqref{lifted} to $p$. The operators $pMp$ and $S|_{p\HH}$ commute, so in their joint spectrum we may optimise over rational $t$ and then take the supremum over real $t$. At $S=1$ a nonzero $r$ is impossible by the linear term. Elsewhere the supremum equals $r^2/(1-S^2)$, proving \eqref{eigen}.
+\end{proof}
+
+For example, if $A\psi=r\psi$ for an invariant unit vector and $f$ is a real polynomial with $f(r)=1$, apply the theorem to $D_i=f(A) B_i f(A)$. Then $D=f(A)^2 A$ and $D\psi=r\psi$. On a sector $S=sI$ with $s<1$, the conclusion is
+\[
+                 \|f(A)B_1\psi\|^2\ge \frac{r^2}{1-s^2}.
+\]
+In the general representation the lower bound for $r\ne0$ is $\langle\psi,r^2(I-S^2)^{-1}\psi\rangle$, interpreted by spectral integration.
+
+\begin{cor}\label{comm}
+Write $W=h^2-A^2$. The following block matrix is positive:
+\begin{equation}\label{commutator}
+ \begin{pmatrix}
+ W(2A^2+2I+4S^2)&\ii[A,G]\\
+ \ii[A,G]&I-E^2
+ \end{pmatrix}\succeq0 .
+\end{equation}
+Thus for $\epsilon>0$,
+\[
+ [A,G]^*(I-E^2+\epsilon I)^{-1}[A,G]
+ \preceq W(2A^2+2I+4S^2)\preceq (4I+2S^2)W .
+\]
+The spectral subspace $\ker W$ reduces $G$, and $A$ commutes with $G$ on it. For every invariant $\psi\in\ker W$, $[A,B_i]\psi=0$ for every $i$.
+\end{cor}
+\begin{proof}
+Take $D_i=A B_i+B_i A$, $D=2A^2$, and $t=2S$ in \eqref{lifted}. We find
+\[
+ M\succeq 4A^4+8S^2 A^2-4S^2 h^2 .
+\]
+With $K_i=[A,B_i]$, write $N=\av K_i^*K_i$. Expanding both squares gives
+\[
+ N+M=2A^2+2\left(\av B_i A^2 B_i\right).
+\]
+Since $S$ commutes with $B_i$, the last average is $h^2-\av B_i W B_i\preceq h^2-A W A$. Here we used the positive average of $(B_i-A)W(B_i-A)$. Substitution and factorisation give $N\preceq W(2A^2+2I+4S^2)$. Moreover the average of $K_i$ vanishes and the average of $K_i^* C_i$ is $\ii[A,G]$. The Gram matrix of $K_i,C_i-E$, averaged over $i$, proves \eqref{commutator}. The inverse bound follows by a Schur complement.
+
+It follows that $[A,G]$ vanishes on $\ker W$. Since $S$ commutes with $G$ and $A$ preserves $\ker W$, $[W,G]$ vanishes there as well. Selfadjointness gives the reducing property. Finally, for invariant $\psi$, each $\|K_i\psi\|^2$ equals $\langle\psi,N\psi\rangle$, which is zero on $\ker W$.
+\end{proof}
+The same conclusions hold with the two families interchanged, using the central envelope of $|A|$ in $W^*(B_i:i\ge1)$ and replacing $G$ by $-G$.
+
+\section{The scope of the optimisation}
+Define the one-sided tail
+\[
+       \LL=\bigcap_{n\ge1} W^*(B_j:j\ge n).
+\]
+Its elements commute with every $C_i$ and are fixed by all finite permutations. In particular $A\in\LL$. For $X\in W^*(\LL,B_1)$, define $X_i$ by relabelling $1$ as $i$. Permutations fixing $1$ fix $X$, so the definition is independent of the chosen permutation. Since $X_i\in W^*(\LL,B_i)$, we have
+\begin{equation}\label{tail}
+   \bar X\in\LL,\qquad P_0XP_0=\bar X P_0 .
+\end{equation}
+Indeed the first finitely many summands can be dropped for each tail algebra separately. In particular $\Phi(X)=\av B_i X B_i$ defines a unital completely positive map on $\LL$.
+
+The tail need not equal the entire fixed-point algebra of $W^*(B_j:j\ge1)$. On the incomplete infinite tensor product of qubits with reference vector $\ket0$ per site, take $B_i=Z_i$, $C_i=X_i$. The strong limit of $\prod_{i=1}^n Z_i$ is the parity of the finite excitation set on basis vectors. This invariant element of $W^*(B_j:j\ge1)$ anticommutes with each $C_i$, so cannot lie in $\LL$.
+
+\paragraph{Two false extensions.}
+Even for $S=sI$, $0<s<1$, it can be false that
+\[
+       (1-s^2)\left(\av D_i^*D_i\right)\succeq D^*D
+       \quad\text{for }D_i=\sum_j X_j B_i Y_j,\qquad X_j,Y_j\in\LL .
+\]
+For arbitrary $D_i$ this would follow from complete positivity of $X\mapsto (1-s^2)\Phi(X)-A X A$, by applying it entrywise to $[X_j^*X_k]$ and testing against the column $(Y_j)_j$. It also fails as an operator inequality for selfadjoint $D_i$. The compression in \eqref{eigen} is essential. The obstruction is that $D$ and $M$ need not commute, so the scalar optimiser in \eqref{lifted} cannot freely depend on $D$.
+
+\paragraph{A rational example.}
+Take a memory qubit $K$ and the incomplete infinite tensor product of pairs of qubits $F_i,J_i$ with reference vector
+\[
+       \omega=a\ket{00}+b\ket{11},\qquad a=4/5,\quad b=3/5.
+\]
+Let $v=(\ket{00}+\ket{01}+\ket{11})/\sqrt3$ on $K,J$, $P=I-2vv^*$, and
+\[
+          B_i=X_{F_i}P_{KJ_i},\qquad C_i= Z_{F_i}.
+\]
+These are star reflections. On memory operators tensored with a single leaf, averaging over leaves gives the partial expectation in $\omega$ tensored with the identity on all leaves. This follows directly on tensors equal to the reference vector outside a finite set, since the centred outputs on fresh leaves are pairwise orthogonal. Thus $E=S=sI$ with $s=a^2-b^2=7/25$, and
+\[
+ A=k\begin{pmatrix}2&1\\1&0\end{pmatrix},
+ \quad k=-2ab/3,\qquad
+ H=\tfrac13\begin{pmatrix}1&b^2\\b^2&b^2\end{pmatrix}.
+\]
+Expanding the two reflections in $\Phi(A)$ gives
+\[
+ \Phi(A)=A-2(HA+AH)+4\langle v,(A\otimes I)v\rangle H.
+\]
+The inner product is $2k$, so $[A,\Phi(A)]=4k[A,H]\ne0$ since $3b^2\ne1$. These two Hermitian matrices in $\LL$ generate every matrix on $K$. Also the four blocks of $P$ in the $K$ indices span all matrices on $J$. In order $00,01,10,11$ they are $1/3$ times
+\[
+ \begin{pmatrix}1&-2\\-2&1\end{pmatrix},
+ \quad\begin{pmatrix}0&-2\\0&-2\end{pmatrix},
+ \quad\begin{pmatrix}0&0\\-2&-2\end{pmatrix},
+ \quad\begin{pmatrix}3&0\\0&1\end{pmatrix}.
+\]
+Consequently the linear span of $\LL B_i\LL$ includes $X_{F_i}$ times any joint matrix on $K,J_i$, by multiplication with memory matrix units. Products of these operators and $C_i$ give the full algebra on each leaf. In particular finite words on invariant vectors have dense span, using strong approximation of the memory matrix units by the generated algebra.
+
+Put
+\[
+ T=\begin{pmatrix}0&a/b\\ b/a&0\end{pmatrix},\qquad L_i=X_{F_i}T_{J_i}.
+\]
+Then $L_i\omega=\omega$ on the corresponding leaf, whence $\bar L=I$ and $\av L_i^*L_i=I$. Taking $D_i=L_i$ violates the proposed bound and disproves complete positive domination. For the selfadjoint version take
+\[
+        D_i=\ket0\bra1_K L_i+\ket1\bra0_K L_i^* ,
+\]
+where both matrix units act on $K$. Here $D=X_K$, while the $11$ entry of $M$ on $K$ equals one. Thus $(1-s^2)M\succeq D^2$ fails even though \eqref{eigen} holds. The accompanying \texttt{check.py} computes these matrices and the compressed inequalities over the rationals.
+
+\section{Reduction with a type I tail factor}
+
+\begin{thm}\label{factor}
+Assume the restriction $\LL|_{\HH_0}$ is a type I factor, meaning that in a decomposition $\HH_0=K\otimes M_0$ it is $\BB(K)\otimes I_{M_0}$. For any unit $\Psi\in R\otimes\HH_0$ the three scoring moments
+\[
+        \langle Z_R B_1\rangle,\quad \langle X_R C_1\rangle,\quad
+        \langle Z_R X_R B_1 C_1\rangle
+\]
+admit a representation with independent source vectors
+\[
+          \Psi\in R\otimes K\otimes M_0,\qquad
+          \Omega\in F\otimes N
+\]
+for a qubit $F$ and a Hilbert space $N$. Specifically, replace $B_1,C_1$ by $Z_F P,X_F Q$, with Hermitian contractions
+\[
+ P\in\BB(K)\,\bar\otimes\,\mathcal D,\qquad
+ Q\in\mathcal D'\,\bar\otimes\,\BB(M_0)
+\]
+for a von Neumann algebra $\mathcal D\subseteq\BB(N)$. The prime denotes its commutant on $N$.
+
+If $\ran P_{\{1\}}$ is finite dimensional, all the new spaces may be taken finite dimensional and the two measurements may be realised on separate tensor factors. Without this extra assumption the conclusion here is a commuting representation of the three moments.
+\end{thm}
+
+\begin{proof}
+The restriction of $\LL$ to $\HH_0$ is a normal representation, since elements of $\LL$ commute with permutations and hence with $P_0$. Let $z\in Z(\LL)$ be its support, so that $z$ acts identically on $\HH_0$ and the restriction is faithful on $z\LL$. Work on $z\HH$. The algebra $z\LL$ is a type I factor, and $C_1$ commutes with $z$. Replace $B_1$ by the Hermitian contraction $B=z B_1 z$ on this space. This preserves the three moments and the anticommutation with $C_1$. No commutation of $z$ with $B_1$ is assumed.
+
+The matrix unit decomposition of the factor gives $z\HH=K\otimes M$ with $z\LL=\BB(K)\otimes I_M$, $\HH_0=K\otimes M_0$, and $C_1|_{z\HH}=I_K\otimes c$. Write $B=[b_{uv}]$ in a basis of $K$ and put $\mathcal B_1=W^*(b_{uv})$ on $M$. The entries satisfy $c b_{uv}=-b_{uv}c$. Moreover $I_K\otimes\mathcal B_1\subset W^*(z\LL,B)$, since for matrix units $e_{uv}$ on $K$,
+\[
+ I_K\otimes b_{uv}=\sum_k(e_{ku}\otimes I) B (e_{vk}\otimes I)
+\]
+with strong convergence. For $x\in\mathcal B_1$, extend $I_K\otimes x$ by zero on $(I-z)\HH$. This belongs to $W^*(\LL,B_1)$ and commutes with $\LL$. Its relabelled average belongs to $z\LL$ by \eqref{tail} and commutes with $\LL$, since permutations fix $\LL$ pointwise. It is therefore a scalar multiple of $z$. By \eqref{tail},
+\begin{equation}\label{scalar}
+        P_{M_0}x|_{M_0}=\varphi(x)I_{M_0}
+        \qquad(x\in\mathcal B_1)
+\end{equation}
+for a normal state $\varphi$. Here $P_{M_0}$ projects $M$ onto $M_0$.
+
+Add two qubits $F,D$ and write $\beta=(\ket{00}+\ket{11})/\sqrt2$. On $F\otimes D\otimes M$ define
+\[
+ \Alg=\BB(F)\,\bar\otimes\, W^*(Z_D\otimes b_{uv}:u,v),
+ \quad \widehat C=I_F\otimes X_D\otimes c,\qquad
+ V\eta=\beta\otimes\eta\quad(\eta\in M_0).
+\]
+The two sign changes show that $\widehat C$ commutes with $\Alg$. By \eqref{scalar} and $\Alg\subseteq\BB(F\otimes D)\bar\otimes\mathcal B_1$, we have
+\[
+                   V^* X V=\chi(X)I_{M_0}\quad (X\in\Alg)
+\]
+for a normal state $\chi$. Let $(H_\chi,\pi,\Omega)$ be its cyclic Gelfand--Naimark--Segal representation. The closed span $\mathcal T=[\Alg V M_0]$ of these vectors is carried unitarily to $H_\chi\otimes M_0$ by
+\[
+               X V\eta\longmapsto \pi(X)\Omega\otimes\eta .
+\]
+Indeed the inner products on both sides equal $\chi(X^*Y)\langle\eta,\xi\rangle$ for two such vectors. The subspace $\mathcal T$ reduces $\Alg$, and its representation there is $\pi\otimes I_{M_0}$. The compression of $\widehat C$ to $\mathcal T$ commutes with that representation. Invariance of $\mathcal T$ under $\widehat C$ is unnecessary.
+
+Decompose $H_\chi=F\otimes N$ using the matrix units of $\BB(F)$. Then $\pi(\Alg)=\BB(F)\bar\otimes\mathcal D$ for a von Neumann algebra $\mathcal D$ on $N$, because $\pi$ is normal, as also follows from the spatial description on $\mathcal T$. The compressed $\widehat C$ becomes $I_F\otimes Q$ with $Q$ as in the theorem. The matrix with entries $Z_D\otimes b_{uv}$, tensored with the identity on $F$, becomes a Hermitian contraction $P$ on $K\otimes N$ with coefficients in $\mathcal D$. This follows by restricting the matrix to $K\otimes\mathcal T$ and using the preceding unitary.
+
+On adjoining the pair $\beta$ the replacements
+\[
+              B\longmapsto Z_F Z_D B,\qquad
+              I_K\otimes c\longmapsto X_F X_D c
+\]
+preserve both expectations and their ordered product since $\beta$ is fixed by both Pauli pairs. The first replaced operator reduces $K\otimes\mathcal T$, so compressing the product agrees with multiplying the two compressions. Under the unitary above these compressions are $Z_F P$ and $X_F Q$, and the state becomes $\Psi\otimes\Omega$ after reordering tensor factors.
+
+Finally, if $\ran P_{\{1\}}$ is finite dimensional, it reduces $B_1,C_1$ and $\LL$. After taking the support $z$ we can carry out the matrix unit argument on $z\ran P_{\{1\}}$ alone. The restriction of $z\LL$ there remains faithful since the space contains $\HH_0$. Identity \eqref{scalar} holds by restriction, or by restricting each entry of the full representation. All spaces constructed this way are finite dimensional. Decompose the finite-dimensional algebra on $N$ and its commutant into blocks $\BB(N_j^B)\otimes I$ and $I\otimes\BB(N_j^C)$. Embed $N=\bigoplus_j N_j^B\otimes N_j^C$ isometrically in $(\bigoplus_j N_j^B)\otimes(\bigoplus_j N_j^C)$ with matching block labels. This gives two separate peripheral factors and preserves the three moments. Each contraction $T$ can be dilated locally to a reflection with diagonal blocks $T,-T$ and both off-diagonal blocks $\sqrt{I-T^2}$, using separate fresh qubits.
+\end{proof}
+
+The factor hypothesis is used at \eqref{scalar}. A nontrivial centre can give central operators in place of scalars, and the cyclic construction then need not produce a common peripheral vector independent of the first source. No factor hypothesis on the full game algebra was used to obtain this reduction. Neither factoriality of the one-sided tail nor a general finite-dimensional approximation theorem is asserted.
+
+\paragraph{Verification.}
+The script \texttt{check.py} checks the rational example, including the tail generation witnesses and both failed inequalities. It also checks the block inequality of Corollary~\ref{comm} on that memory, and the Bell-pair identities used in Theorem~\ref{factor}. The infinite-dimensional statements rely on the proofs above.
+
+\begin{thebibliography}{9}
+\bibitem{bb} P.~Botteron, A.~Broadbent, E.~Culf, I.~Nechita, C.~Pellegrini and D.~Rochette.
+\emph{Towards Unconditional Uncloneable Encryption}.
+\href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}.
+\bibitem{bdf} P.~Botteron, S.~Designolle and O.~Fawzi.
+\emph{Pauli Encodings \& Unclonable Encryption}.
+\href{https://arxiv.org/abs/2607.28602v2}{arXiv:2607.28602v2}, Section~5.4.
+\end{thebibliography}
+\end{document}

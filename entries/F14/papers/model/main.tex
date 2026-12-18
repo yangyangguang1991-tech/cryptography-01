@@ -1,0 +1,117 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Model checks for distribution farness and extensions of the sparse-support converse},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{model-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 097}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{d_{\rm TV}}
+\newtheorem{proposition}{Proposition}
+\title{Model checks for distribution farness and extensions of the sparse-support converse}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We specify the verifier's access to samples, the simulation requirements and the accounting of resources in distribution farness verification. We analyze masked comparison protocols in this model and extend a sparse-support converse to variants that allow additional samples after the replies.
+\end{abstract}
+
+\section{Privacy definitions and quantifiers}
+The arXiv version history of Canonne et al.~\cite{cpsty} listed only v1 when checked on 13 December 2026. The ECCC listing~\cite{eccc} separately identifies revision 2 of TR25-199 dated 15 February 2026. We use the numbering and quantifiers in arXiv v1. Open Problem 4 there corresponds to Open Problem 3 in ECCC revision 2. Lemma 5.7 of the latter concerns honest individual-prover privacy for flat inputs.
+
+\paragraph{Parties and access.}
+Definition 1.4, Remark 1.5 and Figure 1 describe a verifier with independent sample access to the distributions. Each honest prover sees its own distribution. The provers have a common uniformly random read-only tape independent of the inputs and no direct communication. The two-prover farness instance in Theorem 5.2 concerns the two laws themselves. The product-alphabet notation at the start of Definition 1.4 does not supply a sampler for any unknown coupling of them.
+
+The displayed completeness condition of Definition 1.4 places the existence of a strategy after the universal input quantifier. Its surrounding explanation emphasises local knowledge. A construction giving one pair of fixed local algorithms on all inputs, such as the masked comparison in the staged test, meets both readings. Lower bounds that compare the first party on a fixed input against many different second-party inputs need the uniform local-algorithm reading. A bound obtained by holding an entire local response function fixed across inputs must state this hypothesis explicitly. The sparse-support converse does not need it. For that converse, at each far input there need only be an honest nonsignalling answer kernel, with one common sampling simulator on all far inputs.
+
+\paragraph{Privacy.}
+In Definition 1.6 the simulator sees only the sampling oracles and the security parameter. It must generate the verifier's view, including the tape and the samples, on each completeness input. The sample budget may differ by a constant factor. Computational efficiency of the simulator is not part of this definition. The prescribed error function is non-increasing. For a meaningful arbitrarily accurate construction one may, for example, request error $2^{-t}$ at parameter $t$. Definition 1.7 additionally simulates one honest prover at a time, with that party's distribution and the same sampling oracles. Exact individual simulation is the zero-error case. Neither definition requires security against a malicious verifier. The paper asks about that separately in Open Problem 2.
+
+\paragraph{Resources.}
+Theorem 5.2 takes the two thresholds $a<e$ and desired error as constants. It asks for a constant number of exchanges, a constant total sample budget, $O(\log k)$ total communication and perfect individual honest-prover simulation. Open Problem 4 asks for corresponding guarantees with statistical zero knowledge of the verifier view. A fixed number of additional exchanges is admissible. The theorem is not restricted to a single simultaneous question and answer. The worst-case total number of bits across the parties is what counts. We use $\log(2k)$ when covering the trivial singleton alphabet. Definition 1.4 separately calls a protocol efficient if the verifier runs in time polynomial in the domain sizes and the sample complexity.
+
+\paragraph{Application to masked comparison protocols.}
+At fixed accuracy and positive threshold gap, a constant number of sample symbols communicated to both parties costs $O(\log(2k))$ bits. A local geometric probability grid starting at $\epsilon/k$ with successive ratio $1+\epsilon$ has $O_\epsilon(\log(2k))$ bins, hence an index costs $O_\epsilon(1+\log\log(2k))$ bits. The first short decision protocol can therefore afford a polynomial in the \emph{bit length} of these indices. A general polynomial in the \emph{number} of bins would not by itself justify the claimed communication. For a masked table one must count both the private-comparison messages and all the raw key, hash, masked table, pad and answer traffic. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F14/papers/allocation-tables/main.pdf}{The paper on contextual allocations} supplies a direct short comparison implementation and separates the parameter-dependent constants from $k$.
+
+The masked protocol uses shared randomness independent of the distributions, and the parties' comparison inputs can be computed from their respective probabilities at the transmitted symbols. The statistical simulator generates the coins, draws and masked first messages and supplies the target token in the final answer. Its error is controlled by the probability that the actual honest execution misses that token together with any separately charged comparison errors. The argument must use the full simulated transcript, since closeness of the acceptance bit alone would be insufficient. The individual simulations use the chosen path's marginal and the independent masking of the other entries. Soundness against commuting-operator strategies implies the classical soundness asked for in the paper. The one-round obstruction in~\cite{sparse} uses the larger class of nonsignalling strategies and does not contradict the multiexchange construction.
+
+\section{Samples after the answers}
+\begin{proposition}
+The sparse-support converse holds when the verifier makes further adaptive sample calls after the simultaneous answers, as long as the total budget stays bounded by $m$ at each fixed security parameter.
+\end{proposition}
+\begin{proof}
+For each oracle independently draw a list of $m$ samples before sending the questions. Run the original verifier, reading the next unused entry of the appropriate list at every call. It sees exactly the original oracle law and has $2m$ pre-drawn samples. The questions do not depend on any unused list entries. The acceptance probability is unchanged against every fixed answering kernel, since all unused suffixes are ignored.
+
+To simulate this enlarged view, first run the original simulator. From its reported oracle choices and observations form the two used prefixes. Append fresh independent draws of the corresponding oracles to length $m$ and present the enlarged view in the prescribed order. On malformed reports use a fixed default rule. For each fixed input this same kernel applied to the original true view yields precisely the enlarged true view. Indeed a path consuming prefixes of lengths $i,j$ is determined by those prefixes, the tape and the answer randomness, and is independent of all unused suffixes. This also follows by generating each entry lazily. Thus total variation does not increase. The simulator needs at most $2m$ additional draws, preserving either a constant-factor or a sub-birthday budget. Apply the converse with budget $2m$.
+\end{proof}
+
+For finite communication and finite sample alphabets, arbitrary verifier randomness can also be reduced to finitely many deterministic decision trees. Fixing the tape determines an action on each possible finite history, including the final decision. There are finitely many such action profiles for a fixed protocol. For the lower bound it suffices to project the tape to its profile, both in the actual and simulated distributions. This projection requires no oracle calls. If a simulated output is malformed it can be sent to a separate failure symbol. The argument is distributional and requires no efficient evaluation of the projection.
+
+\section{Two refinements of the quantitative conclusion}
+\paragraph{Normalisation.}
+The final square-root normalisation in~\cite{sparse} uses the following estimate. For a nonzero vector $v$, let $u=|v|/\|v\|_2$, let $b$ be a nonnegative unit vector and put $z=\langle u,b\rangle$. Write $u^2,b^2$ for componentwise squares. By Cauchy--Schwarz,
+\[
+        \TV(u^2,b^2)\le \tfrac12\|u-b\|_2\|u+b\|_2=\sqrt{1-z^2}.
+\]
+But $\|v-b\|_2^2\ge\||v|-b\|_2^2
+=1-z^2+(\|v\|_2-z)^2$. At $v=0$ the same inequality with any chosen output holds since total variation is at most one. Consequently the two-prover gap bound improves to $c-s\le5\sqrt{13\eta}+o(1)$ under the full sub-birthday simulator assumption. For bounded simulation budgets the independent short proof gives $5\sqrt{12\eta}+o(1)$.
+
+\paragraph{Slowly growing sample budgets.}
+Let $b_N$ include any padding and pre-drawing cost. We may assume $m\ge1$ for the estimates below. An empty stream can be padded with one ignored draw, appended independently with the same law in simulation. Increasing both budgets by one changes $R_N$ by at most $\log 3$ and leaves the asymptotic hypotheses unchanged. Put
+\[
+         R_N=\log\frac{\sqrt N}{1+m+b_N}.
+\]
+For fixed $e\in(0,1)$, assume $R_N\to\infty$ and $m=o(\log R_N)$. The same conclusion with $o(1)$ still holds. In the scale argument there are $\Theta(R_N)$ adjacent dyadic scales, so the combined posterior dispersion and exposure failure are $O(m/R_N)$. Take $\tau=(m/R_N)^{1/4}$ in the second restriction. Then $\E\sigma^2=o(\tau^3)$ and $mb_N/(n-b_N)=O(m/\sqrt N)=o(\tau)$. The overlap error is $O((4/(1-e))^m\tau)=o(1)$. In the bound for the average difference of the two likelihoods, the square root of the second moment contributes at most $2^{2m+1}\sqrt{\E\sigma^2}=o(1)$, by bounding both likelihood factors by $2^m$. The conditioning collision costs are $O((m+b_N)^2/n)=o(1)$ and the clipping cost is $O(m/\sqrt n)=o(1)$. No other step multiplies the simulation error by a growing factor. This proves the claimed extension. It does not cover unrestricted growth of the verifier's sample budget.
+
+\begin{thebibliography}{9}
+\bibitem{cpsty}
+C. Canonne, S. Polgar, A. V. Singh, S. A. Thyagarajan and J. Q. Yang.
+\href{https://arxiv.org/pdf/2611.26951v1}{Verification of Statistical Properties: Redefining the Possible}.
+arXiv:2611.26951v1, 2026.
+\bibitem{eccc}
+\href{https://eccc.weizmann.ac.il/report/2025/199/}{ECCC report TR25-199, revision history}.
+\bibitem{sparse} Yang-Guang Yang. \emph{Hidden sample positions in one-round zero-knowledge verification of distribution farness}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F15/papers/hidden-surplus/main.pdf}{CRY-01-F15}.
+
+\end{thebibliography}
+\end{document}

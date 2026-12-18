@@ -1,0 +1,79 @@
+{
+  "id": "K19",
+  "title": "Optimal constants for comparing posterior covariances",
+  "topic": "Binarization, intrinsic information and processing channels",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "absolute-covariance",
+    "covariance",
+    "logarithmic-test",
+    "lipschitz",
+    "harmonic-remainder"
+  ],
+  "check_suites": [
+    "surrogate",
+    "global",
+    "manuscript-tests"
+  ],
+  "commands": [
+    {
+      "suite": "surrogate",
+      "argv": [
+        "surrogate_check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/surrogate/surrogate_check.py.txt"
+    },
+    {
+      "suite": "global",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/global/check.py.txt"
+    },
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "absolute-covariance.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/absolute-covariance.cjs.txt"
+    },
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "lipschitz.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/lipschitz.cjs.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula. New Properties of Intrinsic Information and Their Relation to Bound Secrecy. arXiv:2308.09031v2 (2023)",
+      "url": "https://arxiv.org/abs/2308.09031v2"
+    },
+    {
+      "title": "Renato Renner, Stefan Wolf. New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction. EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+      "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    },
+    {
+      "title": "arXiv 2308.09031v2, page 16",
+      "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+    }
+  ],
+  "scope": "The comparison has a fixed direction between the posterior statistics defined in the proof. Taking absolute values changes the functional and can incur an exponential loss.",
+  "dependencies": [
+    "Node.js"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-K19",
+  "collection_id": "CRY-01",
+  "statement": "On the four-letter source with $x>1$, under the specific randomized processing described in Section 1, the covariance matrix of the two raw conditional means and the raw joint moment dominates $1+\\kappa$ times the covariance matrix of the two processed means and their product, in positive semidefinite order. The factor is sharp over all real scores and lengths. It equals $x/(x-1)$ for $x\\ge3$.",
+  "relation_to_prior_work": "Renner and Wolf introduced the four-letter candidate. We use the four-letter table of Khesin, Tung and Vedula. Comparisons of posterior covariance depend on which observations are retained."
+}

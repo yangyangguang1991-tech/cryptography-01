@@ -1,0 +1,4 @@
+Ternary supports excluded. Calls, closed branches, maximum depth: 6455 680 23
+construction support sizes 16 16 all pairs and triples verified
+bc4 support sizes 36 28 all pairs and triples verified
+PASS

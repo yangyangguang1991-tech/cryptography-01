@@ -1,0 +1,401 @@
+{
+  "verified": true,
+  "K": 100,
+  "all_word_distance_tests": 8,
+  "inequivalent_blocks": 52,
+  "moment_coordinates": 3099,
+  "ordinary_gram_order": 492060001,
+  "each_midpoint_gram_order": 15643192,
+  "H": "30414587/250000",
+  "formal_probability": "55414587/100000000",
+  "gap_above_conjecture": "414587/100000000",
+  "blocks": [
+    {
+      "vertex": 0,
+      "rank": 25,
+      "precision": 96
+    },
+    {
+      "vertex": 1,
+      "rank": 23,
+      "precision": 96
+    },
+    {
+      "vertex": 2,
+      "rank": 62,
+      "precision": 96
+    },
+    {
+      "vertex": 3,
+      "rank": 61,
+      "precision": 96
+    },
+    {
+      "vertex": 4,
+      "rank": 57,
+      "precision": 96
+    },
+    {
+      "vertex": 5,
+      "rank": 56,
+      "precision": 96
+    },
+    {
+      "vertex": 6,
+      "rank": 57,
+      "precision": 96
+    },
+    {
+      "vertex": 7,
+      "rank": 56,
+      "precision": 96
+    },
+    {
+      "vertex": 8,
+      "rank": 20,
+      "precision": 96
+    },
+    {
+      "vertex": 9,
+      "rank": 22,
+      "precision": 96
+    },
+    {
+      "vertex": 10,
+      "rank": 42,
+      "precision": 96
+    },
+    {
+      "vertex": 11,
+      "rank": 42,
+      "precision": 96
+    },
+    {
+      "vertex": 12,
+      "rank": 22,
+      "precision": 96
+    },
+    {
+      "vertex": 13,
+      "rank": 20,
+      "precision": 96
+    },
+    {
+      "vertex": 14,
+      "rank": 3,
+      "precision": 96
+    },
+    {
+      "vertex": 15,
+      "rank": 2,
+      "precision": 96
+    },
+    {
+      "vertex": 16,
+      "rank": 7,
+      "precision": 96
+    },
+    {
+      "vertex": 17,
+      "rank": 8,
+      "precision": 96
+    },
+    {
+      "vertex": 18,
+      "rank": 6,
+      "precision": 96
+    },
+    {
+      "vertex": 19,
+      "rank": 4,
+      "precision": 96
+    },
+    {
+      "vertex": 20,
+      "rank": 7,
+      "precision": 96
+    },
+    {
+      "vertex": 21,
+      "rank": 8,
+      "precision": 96
+    },
+    {
+      "vertex": 22,
+      "rank": 3,
+      "precision": 96
+    },
+    {
+      "vertex": 23,
+      "rank": 2,
+      "precision": 96
+    },
+    {
+      "anchors": 1,
+      "outcome": 0,
+      "tail": [],
+      "rank": 29,
+      "precision": 96
+    },
+    {
+      "anchors": 1,
+      "outcome": 0,
+      "tail": [
+        1
+      ],
+      "rank": 51,
+      "precision": 96
+    },
+    {
+      "anchors": 1,
+      "outcome": 0,
+      "tail": [
+        2
+      ],
+      "rank": 27,
+      "precision": 96
+    },
+    {
+      "anchors": 1,
+      "outcome": 0,
+      "tail": [
+        1,
+        1
+      ],
+      "rank": 27,
+      "precision": 96
+    },
+    {
+      "anchors": 1,
+      "outcome": 0,
+      "tail": [
+        3
+      ],
+      "rank": 4,
+      "precision": 96
+    },
+    {
+      "anchors": 1,
+      "outcome": 0,
+      "tail": [
+        2,
+        1
+      ],
+      "rank": 8,
+      "precision": 96
+    },
+    {
+      "anchors": 1,
+      "outcome": 0,
+      "tail": [
+        1,
+        1,
+        1
+      ],
+      "rank": 4,
+      "precision": 96
+    },
+    {
+      "anchors": 1,
+      "outcome": 1,
+      "tail": [],
+      "rank": 29,
+      "precision": 96
+    },
+    {
+      "anchors": 1,
+      "outcome": 1,
+      "tail": [
+        1
+      ],
+      "rank": 51,
+      "precision": 96
+    },
+    {
+      "anchors": 1,
+      "outcome": 1,
+      "tail": [
+        2
+      ],
+      "rank": 27,
+      "precision": 96
+    },
+    {
+      "anchors": 1,
+      "outcome": 1,
+      "tail": [
+        1,
+        1
+      ],
+      "rank": 27,
+      "precision": 96
+    },
+    {
+      "anchors": 1,
+      "outcome": 1,
+      "tail": [
+        3
+      ],
+      "rank": 4,
+      "precision": 96
+    },
+    {
+      "anchors": 1,
+      "outcome": 1,
+      "tail": [
+        2,
+        1
+      ],
+      "rank": 8,
+      "precision": 96
+    },
+    {
+      "anchors": 1,
+      "outcome": 1,
+      "tail": [
+        1,
+        1,
+        1
+      ],
+      "rank": 4,
+      "precision": 96
+    },
+    {
+      "anchors": 1,
+      "outcome": 3,
+      "tail": [],
+      "rank": 29,
+      "precision": 96
+    },
+    {
+      "anchors": 1,
+      "outcome": 3,
+      "tail": [
+        1
+      ],
+      "rank": 51,
+      "precision": 96
+    },
+    {
+      "anchors": 1,
+      "outcome": 3,
+      "tail": [
+        2
+      ],
+      "rank": 27,
+      "precision": 96
+    },
+    {
+      "anchors": 1,
+      "outcome": 3,
+      "tail": [
+        1,
+        1
+      ],
+      "rank": 27,
+      "precision": 96
+    },
+    {
+      "anchors": 1,
+      "outcome": 3,
+      "tail": [
+        3
+      ],
+      "rank": 4,
+      "precision": 96
+    },
+    {
+      "anchors": 1,
+      "outcome": 3,
+      "tail": [
+        2,
+        1
+      ],
+      "rank": 8,
+      "precision": 96
+    },
+    {
+      "anchors": 1,
+      "outcome": 3,
+      "tail": [
+        1,
+        1,
+        1
+      ],
+      "rank": 4,
+      "precision": 96
+    },
+    {
+      "anchors": 2,
+      "outcome": 0,
+      "tail": [],
+      "rank": 160,
+      "precision": 96
+    },
+    {
+      "anchors": 2,
+      "outcome": 0,
+      "tail": [
+        1
+      ],
+      "rank": 210,
+      "precision": 96
+    },
+    {
+      "anchors": 2,
+      "outcome": 0,
+      "tail": [
+        2
+      ],
+      "rank": 78,
+      "precision": 96
+    },
+    {
+      "anchors": 2,
+      "outcome": 0,
+      "tail": [
+        1,
+        1
+      ],
+      "rank": 78,
+      "precision": 96
+    },
+    {
+      "anchors": 2,
+      "outcome": 0,
+      "tail": [
+        3
+      ],
+      "rank": 8,
+      "precision": 96
+    },
+    {
+      "anchors": 2,
+      "outcome": 0,
+      "tail": [
+        2,
+        1
+      ],
+      "rank": 16,
+      "precision": 96
+    },
+    {
+      "anchors": 2,
+      "outcome": 0,
+      "tail": [
+        1,
+        1,
+        1
+      ],
+      "rank": 8,
+      "precision": 96
+    }
+  ],
+  "input_sha256": {
+    "dec01b-strong-point.json": "9100b0cb2a4f3dd55fe5007019dafb5a2c60a0da597166cfbba8de8cb715c015",
+    "seeds.json": "95d2459182cf98fb30c58472714a2c98f4a61c9b8a7fb6d0bbcc347d3708aa66",
+    "nov19-d8-centers.py": "8487e5cd4dda378c701a5d46e4e90d0bff348d6a8d41f0172f2a7e8460ce2b37",
+    "verify-moe-degree4-sos.py": "d55b7b4900c73dc2589f9e6e3bb8bc68c7f3fba17cbbb1e64ac6e75f032496e8",
+    "verify-moe-level4-reduction.py": "28768b5e8203eabe1a333436d51395344865e05427d351cfd368a67d2f3e91a7"
+  }
+}

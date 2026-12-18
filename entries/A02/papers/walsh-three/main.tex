@@ -1,0 +1,98 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={The two classical optima in dimension three},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{walsh-three-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 175}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\title{The two classical optima in dimension three}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We analyze one-bit extraction from a three-bit source with a uniform nonzero seed and side information. A posterior bias calculation reduces the optimization to a finite vertex problem, and explicit constructions establish attainability in the specified models.
+\end{abstract}
+
+\section*{Relation to prior work}
+The privacy amplification setting follows Tomamichel et al. The finite optimization compares two classes of side information for a specified three-bit seed ensemble~\cite{prior1}.
+
+\section{Random seed and posterior bias}
+Let $X\in\F_2^3$ and let a seed $S$ independent of the joint pair $(X,E)$, where $E$ is a classical view, be uniform over the seven nonzero vectors. The distance of the joint law of $(S,E,S\cdot X)$ from a fresh fair bit appended to $(S,E)$ is
+\[
+ \frac1{14}\E_E L(p_E),\qquad
+ L(p)=\sum_{s\ne0}\left|\sum_xp(x)(-1)^{s\cdot x}\right|,
+\]
+where $p_E$ is the posterior. This follows by conditioning on the seed and view and taking half the absolute binary bias. The guessing budget is $\E_E\|p_E\|_\infty\le1/4$.
+\section{Exact vertex calculation}
+For an indicator of a subset $A$ the nonconstant character sums change sign on complementation. Up to translation and invertible linear maps any set with one, two or three points is, respectively, $\{0\}$, $\{0,e_1\}$ or $\{0,e_1,e_2\}$ because two distinct nonzero binary vectors are independent. Their absolute sums are $7$, $3\cdot2=6$ and $3+6\cdot1=9$. The last follows since the only nonzero character annihilating both directions gives three. A four-point set through zero is a plane or the origin with a basis. The plane gives one nonzero coefficient of magnitude four. In the basis case character weights one, two and three give magnitudes two, zero and two with multiplicities three, three and one. Thus the maxima by cardinality are $0,7,6,9,8,9,6,7,0$. Affine changes preserve these sums by permuting characters and changing signs.
+\section{Attainment in each model}
+Without a view the posterior satisfies $p_x\le1/4$. At every vertex of this capped simplex at most one entry can be strictly between zero and the cap, since otherwise opposite perturbations are feasible. The mass constraint then forces every entry to be a multiple of $1/4$. Convexity of $L$ therefore gives maximum $8/4=2$, attained by the uniform law on the origin and a basis. This yields distance $1/7$.
+
+With a view write $b=\|p_E\|_\infty$. The vector $p_E/b$ lies in the unit cube and is a convex combination of indicator vectors, for instance by independent rounding of its coordinates. Hence $L(p_E)\le9b$ and the distance is at most $9/56$. Take $X$ uniform and reveal membership in any three-element set. The two posterior maxima average to $(3/8)/3+(5/8)/5=1/4$ and each indicator has absolute sum nine. Thus equality holds. The local trace-norm and qubit papers address the quantum case separately.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Marco Tomamichel, Christian Schaffner, Adam Smith, Renato Renner. \emph{Leftover Hashing Against Quantum Side Information}. \href{https://arxiv.org/abs/1002.2436v1}{arXiv:1002.2436v1 (2010)}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,95 @@
+{
+  "id": "Q15",
+  "title": "Signed prediction regions for a single receiver",
+  "field": "Quantum guessing, encryption and moment bounds",
+  "classification": "Scoped result",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "For one receiver and referee-receiver Schmidt number at most two, the attainable signed biases are exactly $\\{c\\in[-1,1]^K:\\sum_i c_i^2\\le3\\}$. Measurements may be Hermitian contractions. One qubit suffices with a free referee. With a maximally mixed referee we allow a classical record in addition to the qubit.",
+  "status": "The dimension of the full output and the Schmidt number impose different constraints. To preserve the maximally mixed marginal, mix the orthogonal Pauli planes with their dimension weights and send the plane index. The bias region is marginal and gives no product formula for joint success.",
+  "focus": "For rank two the squared-bias budget is three. A projection diagonal with that sum gives the rotated Pauli plane. The local contraction has norm |c_i|/sqrt(h_i) at positive h_i and zero is valid at h_i=0.",
+  "start_page": 2,
+  "start_heading": "Two sharp bias regions for anticommuting measurements",
+  "primary": "papers/prediction-balls/main.pdf",
+  "reading_copy": "Q15.pdf",
+  "pages": 4,
+  "papers": [
+    {
+      "path": "papers/prediction-balls/main.pdf",
+      "title": "Two sharp bias regions for anticommuting measurements",
+      "start": 2,
+      "end": 4,
+      "document": "prediction-balls"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/prediction-balls/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12",
+    "https://doi.org/10.22331/q-2026-07-08-2157",
+    "https://arxiv.org/abs/0710.1185v2"
+  ],
+  "associated_identifiers": [
+    "Q19"
+  ],
+  "source_sha256": "2df5a7dd6ea43fc85a8e64536ef61e8568cd718c360adfd96e9c04cc89b103db",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-Q15",
+  "scope": "The dimension of the full output and the Schmidt number impose different constraints. To preserve the maximally mixed marginal, mix the orthogonal Pauli planes with their dimension weights and send the plane index. The bias region is marginal and gives no product formula for joint success.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "The anticommuting referee measurements are those of Botteron et al. We study a single receiver's prediction region with a bound on the Schmidt number. Wehner and Winter give the uncertainty bound for anticommuting observables.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q15/papers/prediction-balls/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q16/papers/spectral-stability/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "Q15.pdf",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/prediction-balls/main.pdf",
+    "papers/prediction-balls/main.tex",
+    "reader.html",
+    "record.json",
+    "repro/graphs/verify-graph.py",
+    "repro/receipts/graphs/verify-graph.py.txt",
+    "repro/receipts/weighted/verify-local-graph.py.txt",
+    "repro/receipts/weighted/verify-weighted-axes.py.txt",
+    "repro/receipts/weighted/verify-weighted-graph.py.txt",
+    "repro/weighted/verify-local-graph.py",
+    "repro/weighted/verify-weighted-axes.py",
+    "repro/weighted/verify-weighted-graph.py",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "At Schmidt-number budget two a free marginal permits a single qubit. Fixing the marginal can require a flag. The four-generator obstruction does not apply to three Pauli tests. The phase average gives the further necessary bound $3r/2$.",
+  "checks": "CHECKS.json",
+  "read_sha256": "24d6d65aef061d97ca9768b2e62ba1f5990c93deab3c81aafc80c7d0237e46c7",
+  "article_source_sha256": "8c5b749e5bb64a6c87201c9dbadec382a6b9019b26cd5dafb920368400b65fa5",
+  "article_pdf_sha256": "36779533d404def64a35b2d19b6d396acc33f56dcfee889383e826489b1e079b",
+  "build_report": "BUILD-REPORT.json"
+}

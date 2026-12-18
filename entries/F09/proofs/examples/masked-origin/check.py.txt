@@ -1,0 +1,4 @@
+facet tests 880 strict dyadic witnesses 355
+mask input-output pairs 21844
+key pairs 1360 centered-input checks passed
+exterior slope pairs 2460

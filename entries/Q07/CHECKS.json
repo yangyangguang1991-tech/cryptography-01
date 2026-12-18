@@ -1,0 +1,162 @@
+{
+  "identifier": "CRY-01-Q07",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C120",
+      "argv": [
+        "algebra.py"
+      ],
+      "suite": "cubic",
+      "extended": false,
+      "output": "repro/receipts/cubic/algebra.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:10Z",
+      "end": "2026-12-18T20:59:13Z",
+      "code": 0,
+      "seconds": 2.234,
+      "program_sha256": "a0f91557572eae3ddfdb881bd0d5e0db542427709190dcf5f2c726455c905c3a",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "12b802d48c6de3fab15d08c5d1c3c1da9095202f42ee52e5f9a926f437cd3a98",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/cubic/algebra.py.txt",
+      "replay_sha256": "0603c20852d5bff23f3bb50fc14abef53d1ccd3c5384a04116aa376edbf2429d",
+      "published_log_sha256": "0603c20852d5bff23f3bb50fc14abef53d1ccd3c5384a04116aa376edbf2429d"
+    },
+    {
+      "id": "C158",
+      "argv": [
+        "domain.py",
+        "--compare"
+      ],
+      "suite": "spectator",
+      "extended": false,
+      "output": "repro/receipts/spectator/domain.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T21:01:04Z",
+      "end": "2026-12-18T21:01:06Z",
+      "code": 0,
+      "seconds": 1.953,
+      "program_sha256": "cadc8ac20a0f43417e7e0831246f3386da2b0c5c3ed8ddc3c7f50db9dc9ec4c0",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "b9b6233cb8b639e4815a0eb242a90fe5e4fe105e27b88cbe70dc6db89b06cc52",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/spectator/domain.py.txt",
+      "replay_sha256": "0d685b03dd4470b4ac062b34c1e178edc0b950b36e76c63aa36e57d8a0373443",
+      "published_log_sha256": "0d685b03dd4470b4ac062b34c1e178edc0b950b36e76c63aa36e57d8a0373443"
+    },
+    {
+      "id": "D001",
+      "argv": [
+        "integer.py"
+      ],
+      "suite": "cubic",
+      "extended": true,
+      "output": "repro/cubic/integer.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T19:59:52Z",
+      "end": "2026-12-18T20:14:28Z",
+      "code": 0,
+      "seconds": 876.547,
+      "program_sha256": "8544de6b38078d5233926d5c21794b0ce9dcaee0178164965c811b6ae3d40426",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "705439e9b8b0bf6ea143468d74f9b825c6c19d8cefd79216e777cdd5601a1453",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/D001-recalculation.txt",
+      "replay_sha256": "9e97fc145ee0703c19048ffd5b42be9b621ea09b813678fc8aa24962da254806",
+      "published_log_sha256": "cbdec57712b9c5cf2db4ddea87cbdd47b33b04b1828cf63d4d581d0b05179561"
+    },
+    {
+      "id": "D002",
+      "argv": [
+        "numeric.py"
+      ],
+      "suite": "floating",
+      "extended": true,
+      "output": "repro/receipts/floating/numeric.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:05:01Z",
+      "end": "2026-12-18T20:11:30Z",
+      "code": 0,
+      "seconds": 389.265,
+      "program_sha256": "2fc822c85448d3afc8623306938efd908ed3192d01a77879365042a7219c3c44",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "d1388f5fc343773cf2c692006292c49c7156dfe17179a68fe98fbbbef846ce61",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/floating/numeric.py.txt",
+      "replay_sha256": "f05d95505ba4d245cf964ff17598d5f9f3cb25735de1e19de5142d7b72459784",
+      "published_log_sha256": "f05d95505ba4d245cf964ff17598d5f9f3cb25735de1e19de5142d7b72459784"
+    },
+    {
+      "id": "D028",
+      "argv": [
+        "box.py"
+      ],
+      "suite": "spectator",
+      "extended": true,
+      "output": "repro/spectator/box.log",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:21:46Z",
+      "end": "2026-12-18T20:26:49Z",
+      "code": 0,
+      "seconds": 303.25,
+      "program_sha256": "7e50ac8efca4365ae80db900d791ab7e6d82821f9b9016854f53ba5a17f1f798",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "77ab44c082d00e28390addda16431b974052d4675d12e94093a4b672a539533a",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/D028-recalculation.txt",
+      "replay_sha256": "a9079f9985834580f69e9352e7abd8619bf2784ea241de1c3c946ca30571d384",
+      "published_log_sha256": "c5f56301ae037a6dab85ee3bef063704a4a9974d03549fc393506836eabf3bde"
+    }
+  ],
+  "supplementary": [
+    {
+      "id": "Q07",
+      "check_id": "S015",
+      "command": "repro/spectator/orthobox.py",
+      "source": "49846942edd5de6af0473090c0ee33f46bed99717a3beb60ce21639f4216b153",
+      "passed": true,
+      "code": 0,
+      "start": "2026-12-18T20:14:29Z",
+      "end": "2026-12-18T20:18:43Z",
+      "output": "repro/spectator/orthobox.log",
+      "log_sha256": "f5e50b8d565e772bd77720b0f391f5079899422a28ece96b761b8bc69138a787",
+      "replay_output": "repro/receipts/S015-recalculation.txt",
+      "replay_sha256": "32386a753b969e4b6f4f233487b8e288ec3e41a1b810b2bc59642b86268c98c9"
+    },
+    {
+      "id": "Q07",
+      "check_id": "S016",
+      "command": "proofs/grid.py",
+      "source": "45ce16e9601fbdd482688c47dee64f312584cd2aa3e11fa383012fac05f222b9",
+      "passed": true,
+      "code": 0,
+      "start": "2026-12-18T20:33:03Z",
+      "end": "2026-12-18T20:33:05Z",
+      "output": "repro/receipts/grid.txt",
+      "log_sha256": "f2c29883db0df914506307b14fa27d4f1526c97ffa98c906d58e147e787519e7",
+      "replay_output": "repro/receipts/grid.txt",
+      "replay_sha256": "f2c29883db0df914506307b14fa27d4f1526c97ffa98c906d58e147e787519e7",
+      "input_sha256": "77ab44c082d00e28390addda16431b974052d4675d12e94093a4b672a539533a"
+    }
+  ]
+}

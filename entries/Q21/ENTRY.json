@@ -1,0 +1,90 @@
+{
+  "id": "Q21",
+  "title": "Odd-polynomial duality with one receiver fixed",
+  "field": "Quantum guessing, encryption and moment bounds",
+  "classification": "Limitation",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "Fix the referee observables and Bob's reflections in a monogamy-of-entanglement game. With no prescribed referee marginal, the odd-polynomial dual equals twice the optimal joint success probability over shared states and Charlie's finite-dimensional binary measurements. Compressing each generator before forming products can change the optimum.",
+  "status": "The order of fixing, optimizing and compressing is part of the statement. The recovery on a nondegenerate locus does not imply continuity at every degenerate representation.",
+  "focus": "One purification realizes each optimized opposite response on the given marginal. The trace projection preserves the block inequality, and geometric averaging produces reciprocal corner variables. Generic recovery requires a balanced enlargement before passage to the supremum.",
+  "start_page": 2,
+  "start_heading": "An exact odd-polynomial dual for anticommuting monogamy-of-entanglement games",
+  "primary": "papers/odd-dual/main.pdf",
+  "reading_copy": "Q21.pdf",
+  "pages": 8,
+  "papers": [
+    {
+      "path": "papers/odd-dual/main.pdf",
+      "title": "An exact odd-polynomial dual for anticommuting monogamy-of-entanglement games",
+      "start": 2,
+      "end": 8,
+      "document": "odd-dual"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/odd-dual/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay",
+    "python -B verify.py --supplementary"
+  ],
+  "references": [
+    "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12",
+    "https://doi.org/10.22331/q-2026-07-08-2157"
+  ],
+  "associated_identifiers": [],
+  "source_sha256": "fa9af107bf2a6f76abfac54b2672afe3071d5e771a900d918b587d439eedc8f6",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-Q21",
+  "scope": "The order of fixing, optimizing and compressing is part of the statement. The recovery on a nondegenerate locus does not imply continuity at every degenerate representation.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "We use the operator problem of Botteron et al. We optimize the shared state and Charlie's measurements for fixed referee and Bob observables. The referee marginal is free.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q21/papers/odd-dual/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "Q21.pdf",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/odd-dual/main.pdf",
+    "papers/odd-dual/main.tex",
+    "proofs/quadratic.py",
+    "proofs/scope.json",
+    "proofs/scope.py",
+    "reader.html",
+    "record.json",
+    "repro/example/q21.py",
+    "repro/receipts/Q21-quadratic.txt",
+    "repro/receipts/example/q21.py.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "Bob's fixed constant positive answers for the two Pauli tests give joint value $1/2$ for a maximally mixed referee, versus $(1+1/\\sqrt2)/2$ for a free referee. The odd-polynomial dual gives twice the free-marginal optimum.",
+  "checks": "CHECKS.json",
+  "read_sha256": "d4a0f3ece041bf0de8f3f26a3a74c73a45d89134c9a165a483b289fabf3e0067",
+  "article_source_sha256": "5d5f2438c35208b3bfdc80584896a2729f24f2261cbdedf3908368f7f01bd79f",
+  "article_pdf_sha256": "ee3b65dbd1bb11fff74a230f6d5fe368678d49e4d792e02a1b1f3b7d02b9ea26",
+  "build_report": "BUILD-REPORT.json"
+}

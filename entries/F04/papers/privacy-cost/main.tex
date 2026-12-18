@@ -1,0 +1,361 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={The communication cost of optimal verifier privacy in verification of statistical distance},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{privacy-cost-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 120}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\I}{\mathbf 1}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\Ber}{\operatorname{Bern}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\title{The communication cost of optimal verifier privacy in verification of statistical distance}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We show that approaching the best verifier simulation error can require communicating essentially every sample name to both provers, even when the acceptance guarantees alone require very few samples. The converse allows an arbitrary number of rounds and an input-independent entangled state. It also covers separately selected classical honest strategies when both full prover views have vanishing simulation error. For all sufficiently large fixed sample budgets at any fixed positive near threshold, we obtain the sharp leading communication coefficient. We also give a necessary condition at arbitrary budgets by bounding the interaction order of the acceptance table in the simulation game. The proof uses a product distribution with hidden weights and a second-moment calculation for two independent verifier tapes.
+\end{abstract}
+
+\section{Model and scope}
+Take arbitrary distributions $P_0,P_1$ on $[k]$, fixed parameters
+$0\le a<e<1$, $0<s<c<1$, and a fixed integer $m\ge1$. The verifier has independent sampling access only and makes at most $m$ draws in total, possibly adaptive. For $\TV(P_0,P_1)\ge e$ the honest acceptance probability must be at least $c-o(1)$. For $\TV(P_0,P_1)\le a$ it must be at most $s+o(1)$ against all allowed strategies, including the honest strategies with any fixed inputs hardwired. One common sampling simulator must produce the entire honest verifier view on every far input, including its coins, oracle choices, samples, all messages and the decision, with total variation error at most $\eta+o(1)$. We allow its worst-case sample bound to be $o(\sqrt{k})$. Errors are uniform as $k\to\infty$.
+
+This uses the access model and full verifier view in \cite[Definitions 1.4 and 1.6]{cpsty}, checked against the v1 submission. The larger simulation budget is allowed in the converse only. The upper bounds use no more simulator samples than verifier samples. The challenge of \cite[Open Problem 4]{cpsty} asks for statistical verifier privacy with the guarantees of Theorem 5.2 there. Simultaneous statistical verifier privacy and perfect individual prover privacy were obtained in \cite{round}. We ask what communication is forced by optimizing the verifier error. Statements apply at any fixed simulation parameter, or along choices of parameters satisfying the stated uniform bounds. A nonincreasing error function alone need not tend to zero.
+
+Messages are classical. We allow fixed schedules with arbitrary feedback, and more generally local binary protocol trees as in \cite{feedback}. Each link's bit history determines its next sender and message boundaries. The verifier may schedule the links adaptively. The provers receive no extra timing information. Cost $C$ is worst-case total bits. Public randomness, if present, is counted in the views and may be conditioned on. There are two alternatives for the converse.
+\begin{enumerate}
+\item The local algorithms are fixed at each $k$ across all inputs. Each receives its own law only. A fixed input-independent state and arbitrary commuting local strategies are allowed. The verifier is initially independent of that state. As usual, local reply paths have positive effects in the respective commuting algebras, with the sum over a reply equal to its prefix effect for every next question.
+\item Classical strategy tables may be selected separately for each far pair before drawing the input-independent random tapes. This addresses the order of quantifiers in Definition 1.4. On each side a single simulator given the local law and at most a fixed number of opposite samples must simulate the local view within $o(1)$ on the same selected strategies. Here the view includes the full shared tape, all private randomness used to replay that side, and the complete local questions and replies. We call this the full-tape convention for Definition 1.7. No joint simulation is required.
+\end{enumerate}
+In the first alternative no prover privacy is required for the converse. The constructions use fixed classical local algorithms, perfectly simulable individual full-tape views, and soundness against commuting strategies.
+
+\section{A communication constraint on the simulation game}
+Let $\mathcal B=\{-1,1\}^m$. For a finite set $D\subset[0,1]$, a law $\nu$ on it and a function $v:D\to[-1,1]$, write
+\[
+ L_{\nu,v}(t,b)=\prod_{i=1}^m \frac{\nu(t_i)(1+b_i v(t_i))}{2},
+ \qquad t\in D^m,\ b\in\mathcal B.
+\]
+For a reliability law $\mu$ with support $D$ and mean at least $e$, abbreviate $L=L_{\mu,\mathrm{id}}$. A table $\theta:D^m\times\mathcal B\to[0,1]$ gives a real record law
+\[
+ R_\theta(t,b,A)=L(t,b)\Ber_{\theta(t,b)}(A),\qquad A\in\{0,1\}.
+\]
+For a probability vector $z$ on $\mathcal B\times\{0,1\}$ let
+\[
+ S_z(t,b,A)=\sum_{\epsilon\in\mathcal B}z_{\epsilon,A}L(t,\epsilon b).
+\]
+Sign products are coordinatewise. A function of $m$ coordinates $(t_i,b_i)$ has order at most $h$ if it is a sum of functions depending on at most $h$ coordinates each. The summands may be signed. This property is a linear condition on the entire table.
+
+\begin{thm}\label{constraint}
+There exists a single $z$ such that for every finite reliability law $\mu$ of mean at least $e$ there is a table $\theta$ satisfying
+\begin{equation}\label{game}
+ \E_L\theta\ge c,\qquad
+ \E_{L_{\nu,v}}\theta\le s\quad\text{whenever }\E_\nu|v|\le a,
+ \qquad \TV(R_\theta,S_z)\le\eta .
+\end{equation}
+If $2^C=o(k^{2h})$ along a subsequence for an integer $1\le h\le m$, the tables can moreover be required to have order at most $h-1$. The same follows if either single link has worst-case length $H$ with $2^H=o(k^h)$. The tables may be symmetrized under permutation of positions, together with $z$.
+\end{thm}
+
+The unconstrained game comes from \cite{game}. The additional linear condition supplies a converse at every sample budget. In particular, infeasibility with this condition implies $C\ge 2h\log_2 k-O(1)$, by taking a subsequence of unbounded deficit. The condition applies to joint coordinates, including the reliability types.
+
+\subsection{Hidden inputs with several reliabilities}
+Fix $\mu$. Initially replace the reliability at type $t$ by
+$T(t)=(1-\epsilon)t+\epsilon(1+e)/2$, where $0<\epsilon<1$. These reliabilities lie in $(0,1)$ and have mean strictly above $e$. Independently at each site choose an activity bit of probability $\rho\in(0,1)$, a type $t\sim\mu$ and an independent fair sign $\sigma$. Index a list of positive multipliers by the pairs $(t,\sigma)$, with values $g_{t,\sigma}=1+\sigma T(t)$. For each list index $j$ independently choose a height $n_j\in\{0,\ldots,L_0-1\}$ proportional in probability to $g_j^{-n_j}$. Set
+\[
+ W=\prod_j g_j^{n_j},\qquad
+ w=\frac{\I_{\rm active} W}{\rho\E W},\qquad
+ U=w(1+\sigma T(t)),\quad V=w(1-\sigma T(t)).
+\]
+The letters of the two far distributions have these masses divided by their respective sums. If a sum vanishes use a fixed fallback law. For fixed auxiliary parameters the variables are bounded, with $\E U=\E V=\E w=1$. By concentration of the empirical means, the normalized distance tends in probability to $\E_\mu T>e$.
+
+For the analysis of the Bob link reveal all activity bits and, at active sites, the vectors
+\[
+                      n+\mathbf e_{(t,\sigma)} .
+\]
+Denote this information by $\mathcal U$. It determines the raw $U$ and leaves independent hidden variables at different sites. This additional information avoids any requirement of multiplicative independence of the $g_j$. Call a site interior if active and all entries of the revealed vector are between $1$ and $L_0-1$. At an interior site weighting the conditional law by $w$ gives exactly the original independent type and fair sign after normalization. Indeed weighting by $w$ makes all heights uniform, and every type and sign can then lead to the revealed vector in exactly one way. The weighted probability of a noninterior site is at most $2|D|/L_0$ by a union bound. For the other link reveal $\mathcal V$ using the shift $(t,-\sigma)$ instead. All properties hold with the roles exchanged.
+
+\subsection{Replacing separately selected strategies}
+For the second alternative only, redraw the hidden instance conditional on $\mathcal U$, and replace Alice's response table by the table chosen for that redraw. Independently redraw conditional on $\mathcal V$ to replace Bob's table. Use fresh independent seeds, so once seeds and the original prover tapes are fixed, the new Alice table depends only on $\mathcal U$ and Bob's only on $\mathcal V$. Arbitrary default tables are used outside the far promise. These tables are for analysis, and need not be computable from the normalized laws.
+
+This change has average total variation cost $o(1)$ on the far experiment, even jointly with its hidden instance. Here are details for Alice. With high probability both her redraw and the original pair are far. The original local view is within $o(1)$ of the simulated view. At the redrawn pair the simulation agrees, except with probability $o(1)$, with the graph of the redrawn table, meaning all answers replay correctly on the recorded local tape and questions. The original and redrawn local laws at Alice are identical. The two opposite laws have the same active support and their ratios are bounded by a constant in both directions, since the raw positive masses range over a fixed finite subset of $(0,\infty)$. Hence the original simulation fails that same graph test with probability $o(1)$ by the bounded likelihood ratio of a fixed number of adaptive samples. The same holds for the actual original view by simulation accuracy. Couple the two protocols on the same tapes. A first different answer entails failure of at least one graph test on the original path. The claim follows by a union bound. The event of no active site is negligible. This is the replay argument of \cite{feedback} with a finite positive mass grid.
+
+\subsection{The real experiment}
+Pad the verifier to $m$ samples without changing its answer. The simulator may append fresh padding using the same rule. At draw $i$ let $I_i$ be the name and $\delta_i=1$ for the first oracle and $-1$ for the second. The marked coordinate is $(t_{I_i},b_i)$ where $b_i=\delta_i\sigma_{I_i}$. These marks may be used in comparing laws since we average the simulator guarantee jointly with the hidden instance. Set $L^\epsilon=L_{\mu,T}$. Freeze the strategies at the far inputs, including the replacements if necessary.
+
+The marked coordinates in the far experiment have law $L^\epsilon+o(1)$ in total variation. Indeed for either source the empirical masses of each marked cell, divided by $k$, converge in probability to the corresponding one-site probabilities. The choice of source precedes each new draw, so sequential coupling costs at most $m$ times the maximum one-step discrepancy. This argument conditions on the entire hidden instance. Write $\theta_k$ for conditional acceptance given the marks, assigning arbitrary values on cells of zero probability.
+
+Take any law $\nu$ on $D$ and function $v$ with $\E_\nu|v|<a$, or $\E_\nu|v|=0$ when $a=0$. For the near experiment change the two raw sampling masses to
+\[
+              w\,\frac{\nu(t)}{\mu(t)}(1\pm\sigma v(t)).
+\]
+The distance after normalization tends to $\E_\nu |v|$ and is exactly zero for the zero case. Using frozen strategies is legitimate by soundness. The likelihood ratio of this experiment to the far one is $L_{\nu,v}/L^\epsilon$ on the marks up to $o(1)$ integrated error. Indeed each factor has just this one-position ratio times the corresponding ratio of empirical normalizers. These normalizers converge to one, and the product of unnormalized likelihood ratios is bounded for fixed parameters. On the exceptional event where a normalizer is too small bound both integrated contributions by a constant times its probability. Consequently
+\[
+       \E_{L^\epsilon}\theta_k\ge c-o(1),\qquad
+       \E_{L_{\nu,v}}\theta_k\le s+o(1).
+\]
+Limits allow equality at $a>0$ by scaling $v$ inward and taking continuity.
+
+\subsection{A common simulator law}
+The padded simulator makes at most $M=o(\sqrt{k})$ calls. Pad its internal list to exactly $M$ independent oracle calls chosen adaptively, without changing the reported view. Consider a reference run with the same coins but independent uniform names for these calls. Define a reversal vector whenever all reported names are distinct and taken from distinct calls on a collision-free list. At each reported position take $+1$ if its claimed source agrees with the actual call yielding that name and $-1$ otherwise. Record also the reported decision. Use a fixed default pair on all other reports, including malformed ones. The law $z_k$ of this pair in the reference run is independent of all parameters of the hidden instance.
+
+For clarity, the joint law of the actual calls and hidden variables is within $o(1)$ in total variation of the following weighted reference experiment. Retain only distinct lists, weight by
+$\prod_i w_{I_i}(1+\delta_i\sigma_{I_i}T(t_{I_i}))$
+using the simulator's actual choices, and normalize. This measure before normalization has mass $1-O(M^2/k)$, since on distinct lists each hidden factor has mean one, even for adaptive choices fixed by the list and coins. For the true law the additional factors are inverse empirical normalizers. With probability tending to one both empirical means differ from one by $o(1/M)$ by bounded variance. On this event all products of normalizer ratios are $1+o(1)$ uniformly. The true probability of a collision is $O(M^2/k)+o(1)$ since the largest mass is $O(1/k)$ on this event. Thus on the good distinct lists the two measures agree to $o(1)$ and both have remaining mass $o(1)$.
+
+Conditional on a distinct list and coins in the weighted experiment, its sites have independent size-biased hidden variables. Their types and source-adjusted signs have exactly the one-site law in $L^\epsilon$. Unseen sites still have the original prior. For valid reports using sampled names the reported marks therefore have law $L^\epsilon(t,\epsilon' b)$ for the selected reversal $\epsilon'$. For any other report, replace its marks and decision in the comparison by a fresh draw for the fixed default pair. Use the same replacement on the real verifier record when malformed, repeated, or containing an inactive site. More precisely, the common kernel is allowed to inspect only these three conditions using the hidden instance and reported view. First replacing all invalid selections in the simulator argument is an auxiliary comparison. An unobserved name falsely reported by the simulator passes this test with probability at most $\rho$ since its activity is independent of the call list. Consequently this kernel changes the real mark law by $o(1)$ and gives the simulator mark law within $\rho+o(1)$ of the reversal mixture using $z_k,L^\epsilon$. In particular
+\begin{equation}\label{sim}
+ \TV\big(L^\epsilon\Ber_{\theta_k}, S_{z_k}^{\epsilon}\big)
+                      \le\eta+\rho+o(1),
+\end{equation}
+where the superscript means use of $L^\epsilon$ in place of $L$.
+
+\subsection{Two independent verifier tapes}
+The remaining claim concerns the order of $\theta_k$ in the limit. Suppose first that Bob has a length bound $H$ with $2^H=o(k^h)$. For a total budget with $2^C=o(k^{2h})$, partition into paths where Bob communicates at most $\lfloor C/2\rfloor$ bits and the complementary paths where Alice has that bound. In the first part use Bob as the short link and in the second interchange the parties. A terminal transcript on a local binary tree is determined by its string of transmitted bits, so each part has at most $2^{H+1}$ candidate short transcripts for $H=\lfloor C/2\rfloor$.
+
+In either part use a reference verifier tape $X$ of all coins and $m$ independent uniform names. The far likelihood after dropping empirical normalizers is
+\[
+          \prod_i w_{I_i}(1+\delta_i\sigma_{I_i}T(t_{I_i})).
+\]
+This costs $o(1)$ in integrated error by the preceding argument at fixed $m$. Discard repeats and noninterior sampled sites. The first costs $o(1)$ and the second costs at most $2^m m\,2|D|/L_0$ by dropping the branch restriction, bounding each factor by $2w_{I_i}$, and using independence at distinct sites. No renormalization is made.
+
+Test the expectation of acceptance times $\prod_i g_i(t_{I_i},b_i)$, where each $|g_i|\le1$ is real and at least $h$ of the functions have mean zero in the corresponding one-site law of $L^\epsilon$. Condition on $\mathcal U$ and any public randomness, including the auxiliary seeds and prover tapes for classical replacements. Split by the $2^m$ possible source sequences $\boldsymbol\delta$. For each candidate Bob transcript $\tau$, let $B_\tau$ be Bob's effect. On the verifier side replay the protocol with Bob's prescribed replies, checking its questions. Let $A_\tau(X)$ be the sum of Alice's effects of compatible internal paths. Call $F_\tau(X)$ the part also imposing the branch, source sequence, retention events and acceptance. Then $0\preceq F_\tau(X)\preceq A_\tau(X)\preceq I$. This uses causality for any fixed external reply path. All these verifier-side operators are fixed by $X$ after the conditioning. The conditional hidden sites are independent.
+
+Let $D_\tau$ be the expectation over $X$ of $F_\tau(X)$ times the product of the likelihood factors and the $g_i$, with this fixed source sequence. In a vector representation $\psi$ of the initial state $\omega$, set
+\[
+ a_\tau=\E_X\omega(A_\tau(X)),\qquad b_\tau=\E_{\rm hidden}\omega(B_\tau).
+\]
+As in \cite[Section 6]{interactive}, expand $\E_{\rm hidden}\|D_\tau\psi\|^2$ using two independent verifier tapes. A centered position of either tape must occur somewhere on the other tape, or the term vanishes by the conditional weighted law at an interior site. For a fixed first tape the chance the second contains all $h$ specified distinct names is at most $(m/k)^h$. Interchange the tapes for the reverse estimate. Bound the inner product of the two vectors by half the sum of their squared norms and use $F_\tau^2\preceq A_\tau$. If $W_0$ bounds $w$ this yields
+\[
+ \E_{\rm hidden}\|D_\tau\psi\|^2
+             \le (2W_0)^{2m}(m/k)^h a_\tau.
+\]
+By Cauchy--Schwarz the absolute sum of the resulting expectations of $\omega(D_\tau B_\tau)$ is bounded by
+\[
+ (2W_0)^m(m/k)^{h/2}\sum_\tau\sqrt{a_\tau b_\tau}
+ \le (2W_0)^m(m/k)^{h/2}\sqrt{2^{H+1}}=o(1)
+\]
+for fixed hidden parameters. Indeed $\sum_\tau a_\tau b_\tau\le1$ on any subset of candidate transcripts, by running the verifier side and Bob on independent copies of their marginal states. Their causal trees are unchanged. No tensor decomposition of the original commuting strategy is required.
+
+First take a subsequence with $z_k\to z$ in the fixed finite simplex. For each $\mu$ separately, take limits of the finite tables, first as $k\to\infty$ with fixed $\rho,L_0,\epsilon$, then with $L_0\to\infty$, $\rho\downarrow0$ and finally $\epsilon\downarrow0$. At fixed $\epsilon$ the law $L^\epsilon$ has full support. Products of single-site constants and centered basis functions span all tables, and the vanishing just proved removes all terms with at least $h$ centered coordinates. The surviving subspace is precisely the space of tables of order at most $h-1$. This space is independent of the positive one-site law and is closed, so passing to endpoint reliabilities causes no problem. Taking limits in \eqref{sim} and the testing constraints yields \eqref{game}. The same proof without the two-tape step gives the unconstrained assertion. Simultaneous permutation averaging preserves all inequalities by convexity and exchangeability. This proves Theorem~\ref{constraint}.
+
+
+\section{Rigidity at optimal verifier privacy}
+For this section take $0<a<e<1$. Put $p=(1+a)/2$, $q=(1+e)/2$ and let $P,Q$ be the count laws $\Bin(m,p),\Bin(m,q)$. Let
+\[
+ B_m(u)=\max\{\E_Q b:\ 0\le b_i\le1,\ \E_P b\le u\}.
+\]
+By exchanging mass the optimal test is an upper tail randomized on at most one count. Suppose $B_m(s)>c$. Define
+\[
+ D_*=\inf\{D\in[c,1]:D B_m(s/D)>c\},\qquad
+ \eta_*=D_*-c.
+\]
+We have $c<D_*<1$ and $D_*B_m(s/D_*)=c$ by continuity and full support. Write the optimal test at size $s/D_*$ as $b_i=0$ for $i<j$, $b_j=\gamma$ and $b_i=1$ for $i>j$. Use the quantities
+\[
+ \lambda=Q_j/P_j,\qquad f(i)=\min(1,\lambda P_i/Q_i),
+ \qquad r=\E_Q f,\qquad
+ \alpha=\frac{a(1+e)}{1+a},\qquad t_0=\frac{e-a}{1-ae}.
+\]
+We use the following explicit condition, sufficient as in \cite{exact}:
+\begin{equation}\label{easy}
+                     r\le \min(1/2,\alpha).
+\end{equation}
+We also prove the result under a potentially weaker finite check. Require $r<1$,
+\begin{equation}\label{weak}
+ \frac{r(1-f(m))}{1-r}\le1,\qquad
+ 1-(1-\alpha)^l+(1-\alpha)^l\frac{r}{1-r}\E[1-f(K_l)]\ge r
+                        \quad (1\le l\le m),
+\end{equation}
+where $K_l$ is the sum of independent $\Bin(l,(1-t_0)/2)$ and $\Bin(m-l,q)$. Clearly \eqref{easy} implies \eqref{weak}.
+
+\begin{thm}\label{opt}
+Under $B_m(s)>c$ and \eqref{weak}, the optimal limiting verifier simulation error at budget $m$ is $\eta_*$. Put
+\[
+ n=\begin{cases}
+ m-1,&\gamma=(m-j)/m,\\
+ m,&\text{otherwise}.
+ \end{cases}
+\]
+At error at most $\eta_*+o(1)$, at least $n$ samples are necessary. Communication satisfies
+\[
+        C\ge 2n\log_2 k-O(1),\qquad H_i\ge n\log_2 k-O(1)
+\]
+for either single-link worst-case length $H_i$. These lower bounds hold also throughout some interval of fixed errors $\eta\in[\eta_*,\eta_*+\xi]$ with $\xi>0$ depending on the parameters.
+
+Conversely $n$ samples, one simultaneous round and
+$2n\lceil\log_2 k\rceil+o(\log k)$ bits suffice for verifier error $\eta_*+o(1)$, with perfect full-tape individual privacy. The acceptance promises can be imposed without $o(1)$ losses except possibly when $n=m-1$ and $j=m-1$. In this last case we assert the matching construction for asymptotic acceptance promises only.
+\end{thm}
+
+\begin{proof}
+Take in Theorem~\ref{constraint} the law $\mu$ having mass $\alpha$ at $1$ and remaining mass at $t_0$. Its mean is $e$. Let $K$ be the number of positive signs in $b$, so $K\sim Q$ under $L$. There is a legal near law with likelihood ratio $P_K/Q_K$ relative to $L$ on every record of positive probability. Indeed multiply the one-site masses for positive and negative signs respectively by
+\[
+               u_+=\frac{1+a}{1+e},\qquad u_-=\frac{1-a}{1-e}.
+\]
+They still sum to one after averaging over type and sign, and the conditional biases are nonnegative since $u_+(1+t)\ge u_-(1-t)$ on both types. The new mean bias is $a$. This proves the assertion using the near constraints. Thus for any feasible $\theta$,
+\[
+ \E_L\theta\ge c,\qquad \E_L[\theta f(K)]\le\lambda s .
+\]
+Directly summing below and above the split gives
+\begin{equation}\label{bind}
+ D_*(1-r)=c-\lambda s,\qquad D_*r-\lambda s=\eta_*.
+\end{equation}
+
+Use a statistic $\Psi(t,b,A)$ equal to one if some coordinate has type $1$ and negative sign. Otherwise take
+\[
+ \Psi(t,b,1)=f(K),\qquad
+ \Psi(t,b,0)=\frac{r}{1-r}(1-f(K)).
+\]
+It takes values in $[0,1]$ by \eqref{weak}. The overriding event is impossible in the real law. Hence
+\begin{align*}
+ \E_{R_\theta}\Psi
+ &=\frac{\E_L[\theta f(K)]-r\E_L\theta}{1-r}+r\\
+ &\le \frac{\lambda s-r c}{1-r}+r=r-\eta_*.
+\end{align*}
+On a simulator component with no reversals either decision gives expectation $r$. When $A=1$ and some sign is reversed, expectation is strictly greater than $r$. Before the override each reversed sign has success probability $1-q<q$, independently across coordinates. The strictly positive probability of crossing a drop of the nonconstant decreasing function $f$ gives strictness. The override only increases the statistic. For $A=0$ and $l$ reversals, the chance of no override is $(1-\alpha)^l$, and conditional on that event $K$ has the law of $K_l$. Thus \eqref{weak} gives expectation at least $r$ also for these components. This proves the lower bound $\TV(R_\theta,S_z)\ge\eta_*$.
+
+\paragraph{Equality.}
+If the variation bound is attained, both real testing inequalities above are equalities. Also the simulator cannot reverse any signs on an accepting component. Denote its total accepting mass by $D'$. Since $f(i)<\lambda P_i/Q_i$ for $i<j$, equality in the near estimate implies $\theta=0$ almost surely on $K<j$. On every accepting atom with $K>j$ and positive $L$, the statistic is strictly between zero and one. On such atoms equality in the variation bound forces exact equality of the two masses, since a $[0,1]$ statistic attaining a variation difference must be one on positive differences and zero on negative differences. Consequently $\theta=D'$ there. As
+\[
+ D'(1-r)=\E_L[\theta(1-f(K))]=c-\lambda s,
+\]
+we have $D'=D_*$. The remaining conditional acceptance at count $j$ is fixed by completeness. In particular
+\begin{equation}\label{rigid}
+                    \E_L[\theta\mid K=i]=D_* b_i
+                         \quad (0\le i\le m).
+\end{equation}
+This is a necessary condition on the limiting output law. No uniqueness of the original strategies or of the rejecting simulator components is claimed.
+
+\paragraph{Order and sample count.}
+Suppose a table has order at most $h-1$. Keep the real conditional distribution of the type given each sign, but choose independent signs of common success probability $x$. The expectation of the table under this product law is a polynomial of degree at most $h-1$, by its decomposition. By \eqref{rigid} this polynomial must be
+\[
+       D_*\sum_{i=0}^m b_i\binom mi x^i(1-x)^{m-i}.
+\]
+Its degree is exactly $n$. Indeed the coefficient of $x^m$ divided by $D_*$ is
+$(-1)^{m-j}\binom mj(\gamma-(m-j)/m)$.
+In the cancellation case $1\le j\le m-1$ since $s/D_*<1$ and $r<1$. Deleting a uniformly random trial and accepting at least $j$ successes among the remaining $m-1$ trials gives precisely the vector $b$. That threshold polynomial has nonzero top coefficient
+$(-1)^{m-1-j}\binom{m-2}{j-1}$.
+Taking $h=n$ in Theorem~\ref{constraint} proves the two communication bounds.
+
+A protocol using fewer than $n$ calls can also be padded by unused calls. Its limiting table in Theorem~\ref{constraint} is independent of the dummy suffix, because at fixed hidden parameters the fresh dummy marks have law approaching their product prior in total variation, even jointly with all previous marks and the decision. This follows from the same uniform one-step estimate used for the real experiment. Pad first to $n-1$ and then to $m$ if needed. Such a table cannot have the required degree. Finally, on this fixed two-type alphabet the feasible pairs of tables of order at most $n-1$ and simulator vectors satisfying the testing constraints form a compact set. The continuous distance on this set has minimum strictly greater than $\eta_*$, or the set is empty. Choosing a smaller positive margin proves the asserted interval of lower bounds.
+
+\paragraph{Simultaneous upper bound.}
+For $n=m$ the public entry probability $D_*$ and the count test $b$ give the limiting testing rates. In the cancellation case use the threshold at $j$ on $n=m-1$ trials. It has the same two rates by the random-deletion identity.
+
+Whenever $B_n(s)>c$, one can choose entry probabilities $D\to D_*$ and nondecreasing $n$-trial tests such that their publicly thinned size and power satisfy the exact requirements with strict slack. For $n=m$ this follows from the definition of $D_*$ and a small decrease in test size. In the deletion case $s/D_*$ is the size of the threshold at $j$ on $n$ trials. For $j<n$, increasing $D$ slightly puts the new test size $s/D$ on the piece that randomizes at $j$. The derivative of $D B_n(s/D)$ on this piece is
+$\sum_{i>j}(Q_i^{(n)}-\lambda_j^{(n)}P_i^{(n)})>0$, using the $n$-trial laws and likelihood ratio at $j$. This supplies the same strict slack. If $j=n$ we simply approximate the limiting rates.
+
+For clarity, we specify the implementation and privacy conventions. Invoke \cite[Theorem 1 and Section 4]{round} on the chosen $n$-trial test with arbitrary internal error $\zeta>0$. That construction uses private independent fair origins, one draw from each selected source and both copies of the resulting name list. It privately compares the two masses at the sampled names using shared random labels and masks, and tests signed strings in one simultaneous exchange. Its conclusions for a nondecreasing test $b'$ are
+\begin{itemize}
+\item honest power at least $\E_{Q^{(n)}}b'-\zeta$ and commuting-strategy acceptance at most $\E_{P^{(n)}}b'+\zeta$ on near inputs,
+\item honest verifier simulation with $n$ draws and full-view error at most $1-\E_{Q^{(n)}}b'+\zeta$,
+\item total cost $2n\lceil\log_2 k\rceil+(\log(2k))^{o(1)}$ for fixed parameters.
+\end{itemize}
+The full-tape individual simulation uses the actual local algorithm, an independent copy of the shared tape, $n$ mixture samples from independent fair choices, and a uniform local question array. The array is marginally uniform even conditional on the origins and names since the difference strings are independent of uniform first strings. Thus recording the shared tape presents no additional error. For one simulator without a physical role parameter, the verifier may privately swap the two virtual roles by a fair coin and route each oracle call by the corresponding permutation, sending each prover its own virtual role bit. This costs two bits. The local simulator draws a fair role, and the verifier simulator includes the swap bit and the actual physical source choices in its view.
+
+Enter this protocol with independent probability $D$ and otherwise reject. The branch flag is included in each view. For fixed lengths pad the branch with unused draws and fixed messages as needed. The verifier simulator draws the same flag, using the exact rejecting-branch law or the active-branch simulator, hence its error is at most
+$D(1-\E_{Q^{(n)}}b'+\zeta)=D_*-c+o(1)$.
+The verifier's private coins, draws, all messages and decision are included. Use finite dyadic approximations inside the strict margins. Finally take approximation errors to zero sufficiently slowly as $k$ grows, using successively larger cutoffs for each fixed parameter choice, to keep all additional communication $o(\log k)$. This proves Theorem~\ref{opt}.
+\end{proof}
+
+\begin{cor}\label{large}
+Fix $0<a<e<1$ and $0<s<c<1$. For every sufficiently large fixed $m$, the optimum simulation error at $m$ calls is $\eta_*$, and the minimal sample budget and sharp leading communication at that accuracy are respectively $n$ and $2n\log_2 k$ as in Theorem~\ref{opt}. The upper bounds meet $c,s$ without asymptotic losses.
+\end{cor}
+\begin{proof}
+Testing at a cutoff fraction strictly between $p$ and $q$ makes both errors exponentially small, so strict feasibility holds eventually. Since $s/D_*\in[s,s/c]$ stays in a compact subinterval of $(0,1)$, concentration forces $j/m\to p$, in particular $j<m-1$ eventually. Also
+\[
+ \frac{\log\lambda}{m}\longrightarrow
+          p\log(q/p)+(1-p)\log((1-q)/(1-p))<0.
+\]
+The sum $r=\sum_i\min(Q_i,\lambda P_i)$ tends to zero since it is at most $\lambda$. Thus \eqref{easy} eventually holds. Apply the theorem.
+\end{proof}
+
+\section{Zero near distance above the half-size ratio}
+For $a=0$ one can retain the same rigidity when the statistic distinguishes source reversals without a marker. We give the conditions explicitly. Continue to require $B_m(s)>c$. Set $p=1/2$ and define $D_*,j,\gamma,\lambda,f,r,n$ as in Theorem~\ref{opt}, assuming $r<1$. Let
+\[
+ g_i=\frac{r(1-f(i))}{1-r},\qquad
+ Q^{(l)}=\Bin(m-l,q)*\Bin(l,1-q)
+\]
+where the convolution gives the sum of two independent counts.
+Suppose there are numbers $\tau_i$ with $\tau_i=0$ for $i\le j$ and
+\[
+ 0<f(i)+\tau_i<1,\quad 0\le g_i+\tau_i\le1 \quad (i>j),
+\]
+\[
+ \E_{Q^{(l)}}[f+\tau]>r+\E_Q\tau,\qquad
+ \E_{Q^{(l)}}[g+\tau]\ge r+\E_Q\tau
+                       \qquad(1\le l\le m).
+\]
+Then all conclusions of Theorem~\ref{opt} hold. Indeed use the single type $e$, with near bias zero. There is no override. Add $\tau_K$ to the statistic on both decisions, as in \cite[Section 2]{zero}. Its real expectation increases by $\E_Q\tau$ independently of the table. Each reversal component with $l$ flips has the stated count law. The assumed inequalities give the same variation lower bound and exclude all accepting reversals at equality. The strict interior values on $i>j$ give \eqref{rigid} again. All order, compactness and implementation arguments are unchanged.
+
+In particular Corollary~\ref{large} extends to $a=0$ with $s/c>1/2$. To verify the conditions, $D_*\to c$ since the binomial test at fixed size $s$ has vanishing miss probability and $B_m(s/D_*)\ge B_m(s)$. Thus $j+1=:j_0=m/2-\Theta(\sqrt m)$ by the central limit theorem. Put $L=q/(1-q)>1$ and choose a fixed $0<\tau< (1-1/L)/2$ on $j_0$ only. The range conditions hold eventually since $f(j_0)=1/L$ and $r\le\lambda\le\exp(-\kappa m)$ for some $\kappa>0$. Stirling's formula gives $P_j=\Theta(m^{-1/2})$, so $r=O(\sqrt m\,Q_{j_0})$. Conditioning on the $j_0$ success positions under the original count law gives
+\[
+  Q^{(l)}_{j_0}/Q_{j_0}\ge L^{l(m-2j_0)/m}
+                         \ge\exp(\kappa' l/\sqrt m)
+\]
+for some $\kappa'>0$. Indeed the ratio is the average product of a uniform $l$-subset of $j_0$ copies of $1/L$ and $m-j_0$ copies of $L$. Use the arithmetic--geometric mean inequality. This gives strict improvement on the accepting branch since $f$ is nonincreasing. For rejection the deficit before adding the extra term is at most $r\E_{Q^{(l)}} f/(1-r)$. For $l\le\varepsilon m$ use $\E_{Q^{(l)}} f\le L^l r$ and choose $\varepsilon\log L<\kappa/2$. The deficit is $o(Q_{j_0}/\sqrt m)$ uniformly and is covered by the gain at $j_0$. For larger $l$ this gain exceeds $2r$ eventually, which also suffices. No claim of this kind is made at $a=0$ with $s/c\le1/2$, where \cite{zero} gives a strict improvement over public thinning for large budgets.
+
+\section{Examples and remaining scope}
+Take $a=1/2$, $e=9/10$, $s=1/3$ and $c=2/3$. Two trials cannot suffice even for testing, since $(q/p)^2=(19/15)^2<2$. Three suffice with strict slack using the all-correct test with suitable thinning. At $m=8$, however, the split is $j=6$, $\gamma\approx0.365014$, and $r\approx0.117890<1/2<\alpha$. The optimal verifier simulation error is about $0.02666724$. Approaching it requires all eight trials and a communication coefficient of sixteen.
+
+The finite check \eqref{weak} can enlarge the range of the optimum formula. With $a=1/10$, $e=1/2$, $m=2$, $D_*=4/5$, $j=0$ and $\gamma=1/2$, the resulting $s=719/1000$ and $c=31/40$ give $\eta_*=1/40$. Here $r=25/81>3/22=\alpha$, but both reversal inequalities in \eqref{weak} are strict. The script \texttt{check.py} verifies these statements, an exact deletion example, and the finite weighted conditional identities using rational arithmetic.
+
+Our lower bounds concern the best verifier error at a specified sample budget and some neighborhood of that error. An unrestricted matching theorem for every intermediate error, or for all parameters outside \eqref{weak}, does not follow. The general constraint of Theorem~\ref{constraint} continues to apply, including at zero near threshold. The argument does not establish exact finite attainment of the simulation infimum. The asymptotic acceptance convention in the exceptional last-segment case matters in view of the exact finite-transcript obstruction of \cite{strict}. No general communication lower bound for entangled protocols without the verifier privacy constraint is claimed here.
+
+\begin{thebibliography}{9}
+\bibitem{cpsty} C. Canonne, S. Polgar, A. V. Singh, S. A. Thyagarajan and J. Q. Yang.
+\emph{Verification of Statistical Properties: Redefining the Possible}.
+\href{https://arxiv.org/pdf/2611.26951v1\#page=7}{arXiv:2611.26951v1, Definitions 1.4--1.7},
+\href{https://arxiv.org/pdf/2611.26951v1\#page=22}{Open Problem 4}.
+\bibitem{zero} Yang-Guang Yang. \emph{A finite-sample distinction at zero near distance in statistical zero-knowledge farness verification}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F05/papers/zero-distance/main.pdf}{CRY-01-F05}.
+\bibitem{game} Yang-Guang Yang. \emph{A variational formula and certified linear programs for optimal finite-sample zero-knowledge error}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F06/papers/variational-formula/main.pdf}{CRY-01-F06}.
+\bibitem{exact} Yang-Guang Yang. \emph{Exact optimal simulation error at finite sample budgets for positive near thresholds}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F06/papers/optimum-error/main.pdf}{CRY-01-F06}.
+\bibitem{strict} Yang-Guang Yang. \emph{A finite-transcript obstruction to exact binomial testing with classical or entangled honest provers}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F05/papers/finite-transcripts/main.pdf}{CRY-01-F05}.
+\bibitem{round} Yang-Guang Yang. \emph{One simultaneous round for private farness verification with commuting-operator soundness}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F01/papers/quantum-soundness/main.pdf}{CRY-01-F01}.
+\bibitem{interactive} Yang-Guang Yang. \emph{Communication and feedback in interactive farness verification with prior entanglement}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F09/papers/interaction/main.pdf}{CRY-01-F09}.
+\bibitem{feedback} Yang-Guang Yang. \emph{The cost of simulating a prover's random tape in interactive verification of statistical distance}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F09/papers/random-tapes/main.pdf}{CRY-01-F09}.
+\end{thebibliography}
+\end{document}

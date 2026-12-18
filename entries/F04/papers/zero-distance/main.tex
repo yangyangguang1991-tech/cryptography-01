@@ -1,0 +1,264 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={A finite-sample distinction at zero near distance in statistical zero-knowledge farness verification},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{zero-distance-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 179}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\F}{\mathbb F}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A finite-sample distinction at zero near distance in statistical zero-knowledge farness verification}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+At zero near threshold the public thinning bound can be strictly improved, even though it gives the right leading asymptotics. For fixed soundness divided by completeness at most one half, we obtain a strict improvement for all sufficiently large finite budgets. The protocol privately selects a posterior-ranked allocation over origin strings. Its simulator sometimes samples from the opposite oracle. In the other direction, when the ratio exceeds one half a two-branch statistic with a common extra term proves exact optimality of the public thinning bound. The companion \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F06/papers/variational-formula/main.pdf}{CRY-01-F06} variational formula gives certified numerical approximations in the first regime.
+\end{abstract}
+
+\section{Model and statement}
+Use the model of the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F06/papers/simulation-exponents/main.pdf}{CRY-01-F06} optimal-error note and the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F06/papers/optimum-error/main.pdf}{CRY-01-F06} positive-threshold note. For each integer $m$ the protocol works uniformly over all domain sizes $k$ and uses at most $m$ independent oracle calls in total. The verifier has only sample access. The separated honest provers know their respective distributions and share randomness. On every pair at total variation distance at least $e$ the honest verifier accepts with probability at least $c$ and a single simulator with sample access approximates his full view, including private coins, samples and all messages, to within total variation $\eta$. Its sample budget is $o(\sqrt k)$ for each fixed $m$. On every identical pair the verifier must accept with probability at most $s$ against separated cheaters. Write $\eta_m^*(c,s)$ for the infimum over protocols. The constructions use finite messages, with no uniform communication constraint as $m$ grows. They have perfect individual honest-prover simulation and allow commuting-operator soundness, using the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/commuting-soundness/main.pdf}{CRY-01-F04} extension.
+
+Fix $0<e<1$ and $0<s<c<1$. Put
+\[
+ p=1/2,\quad q=(1+e)/2,\quad
+ P=\operatorname{Bin}(m,p),\quad Q=\operatorname{Bin}(m,q),\quad
+ R(u)=\min_{0\le b\le1,\ \E_P b\le u}\E_Q(1-b).
+\]
+The minimum is attained by an upper-tail test with at most one split atom, since $Q_i/P_i$ increases strictly in $i$. For all sufficiently large $m$, $R(s)<1-c$, by using a cutoff fraction strictly between $p$ and $q$. Set
+\[
+ G(d)=d[1-R(s/d)],\qquad
+ d_*=\inf\{d\in[c,1]:G(d)>c\}.
+\]
+Continuity and $G(c)<c<G(1)$ imply $c<d_*<1$ and $G(d_*)=c$. The public thinning construction of \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F06/papers/simulation-exponents/main.pdf}{CRY-01-F06} approaches simulation error $d_*-c$ by running a test of size just below $s/d$ with probability $d$, for $d\to d_*$ with $G(d)>c$, and rejecting otherwise. Its active branch uses the masked threshold construction of \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04}.
+
+\begin{theorem}\label{main}
+For all sufficiently large finite $m$ at the fixed parameters above,
+\[
+ \begin{cases}
+    \eta_m^*(c,s)=d_*-c,& s/c>1/2,\\
+    \eta_m^*(c,s)<d_*-c,& s/c\le1/2 .
+ \end{cases}
+\]
+\end{theorem}
+The converse has no round bound. The strict improvement uses two exchanges. It does not assert a uniform quantitative saving as $m$ tends to infinity.
+
+\section{\texorpdfstring{The lower bound when $s/c>1/2$}{The lower bound when s/c>1/2}}
+Put $u=s/d_*$. We have $0<d_*-c=d_*R(s/d_*)\le R(s)\to0$, so $u\to s/c$. Let $j$ be a split point of the optimal upper-tail test at size $u$, meaning $P(K>j)\le u\le P(K\ge j)$. Set
+\[
+ L=\frac{q}{1-q}>1,\quad \lambda=Q_j/P_j,\quad
+ f(i)=\min(1,\lambda P_i/Q_i),\quad r=\E_Q f .
+\]
+Summing across the split gives
+\begin{equation}\label{dual}
+   R(u)=r-\lambda u,\qquad
+   d_*(1-r)=c-\lambda s,\qquad d_*r-\lambda s=d_*-c .
+\end{equation}
+By the central limit theorem and $s/c>1/2$, $k_0=j+1=m/2-\Theta(\sqrt m)$. The following estimates will be used:
+\[
+    r\le \exp(-\gamma m),\qquad
+    r=O(\sqrt m\, Q_{k_0})
+\]
+for some $\gamma>0$. Indeed $Q_j$ decays exponentially, $P_j=\Theta(m^{-1/2})$ by Stirling's formula and the geometric ratio bound gives $\sum_{i\le j}Q_i=O(Q_j)$. The ratios $Q_{k_0}/Q_j$ stay bounded above and away from zero.
+
+\paragraph{The experiment.}
+Take alphabet $[2N]\times\{-1,1\}$ and a uniform hidden support of $N$ indices. On the support let $T_i$ be independent fair signs. Use the far distributions $(1\pm zeT_i)/(2N)$ at $(i,z)$ and the near distributions $1/(2N)$, with all probabilities zero off the support. In both real experiments run the honest strategy for the far input. Pad any stopping rule to $m$ draws and pad the simulated view using fresh calls, adding at most $m$ to its budget. Adjust a sample sign by negating it for a second-oracle draw. Write $K$ for the number of matches of the adjusted signs with their latent signs, and $A$ for acceptance. The likelihood ratio of far to near for the entire execution is $Q_K/P_K$ since the strategies agree and each new success has probability $q$ or $p$, even under adaptive sampling. In particular
+\[
+       \E_{\rm far} A\ge c,\qquad
+       \E_{\rm far} A f(K)\le\lambda\E_{\rm near}A\le\lambda s .
+\]
+
+\paragraph{The statistic.}
+On well-formed supported lists of distinct indices use
+\[
+ \Psi=A f(K)+(1-A)\frac{r}{1-r}(1-f(K))
+                           +\tau{\bf1}_{K=k_0},
+\]
+where $0<\tau<(1-1/L)/2$ is fixed. Give the statistic value one on all other lists. For all large $m$ this takes values in $[0,1]$, since $f(k_0)=1/L$ and $r\to0$. Its real far expectation is at most
+\[
+          \lambda s+r(1-d_*)+\tau Q_{k_0}+\binom m2/N
+\]
+by~\eqref{dual} and the preceding moment inequalities.
+
+Condition on the simulator tape and its actual sample record. Actual collisions have vanishing probability as $N\to\infty$ for each fixed $m$. On a distinct record the posterior support is uniform among supports containing the actual indices. If any reported index is absent from the actual sample record, it is unsupported with probability at least $1/2$, enough to give conditional expectation at least $r+\tau Q_{k_0}$ for large $m$. Otherwise, on a well-formed distinct list with $l$ reversed adjusted labels, the posterior score has law
+\[
+      Q^{(l)}=\operatorname{Bin}(m-l,q)*\operatorname{Bin}(l,1-q).
+\]
+The orientation posterior factors because the call indices are distinct.
+
+We claim both branches have expectation at least $r+\tau Q_{k_0}$ under every $Q^{(l)}$. For $l=0$ there is equality. For $l\ge1$ the ratio $Q^{(l)}_{k_0}/Q_{k_0}$ equals the average product of $l$ numbers drawn without replacement from $k_0$ copies of $1/L$ and $m-k_0$ copies of $L$. This follows by conditioning on the successful positions under the unflipped experiment. Arithmetic mean dominates geometric mean, so
+\[
+      \frac{Q^{(l)}_{k_0}}{Q_{k_0}}
+        \ge L^{l(m-2k_0)/m}\ge\exp(\gamma' l/\sqrt m)
+\]
+for some $\gamma'>0$. The acceptance branch now follows by monotonicity of $f$. In the rejection branch the deficit before adding the extra term is
+\[
+       \frac{r}{1-r}\left(\E_{Q^{(l)}} f-r\right).
+\]
+For $l\le\epsilon m$, use $\E_{Q^{(l)}} f\le L^l r$ from the pointwise likelihood ratio. Choose $\epsilon>0$ with $\epsilon\log L<\gamma/2$. The deficit is then $o(Q_{k_0}/\sqrt m)$ uniformly, which is smaller than the gain $\tau(Q^{(l)}_{k_0}-Q_{k_0})$. For $l>\epsilon m$ that gain exceeds $2r$ for all sufficiently large $m$, again enough. This proves the claim.
+
+Averaging the simulation guarantee jointly with the hidden input and taking $N\to\infty$ now gives $\eta\ge d_*r-\lambda s=d_*-c$. Public thinning gives the matching upper bound.
+
+\section{\texorpdfstring{A private allocation when $s/c\le1/2$}{A private allocation when s/c <= 1/2}}
+Fix a sufficiently large $m$, and write $d=d_*$. In this section an origin string is the list of the verifier's fair bits specifying the sampling oracle at each position. For arbitrary input distributions $p_0,p_1$, the samples $x_i$ have common law $(p_0+p_1)/2$. Given the samples the origins are independent. Write
+\[
+ t_i=\frac{|p_0(x_i)-p_1(x_i)|}{p_0(x_i)+p_1(x_i)}
+\]
+and use a fixed convention for a more likely origin in a tie. The $t_i$ are independent with common law $\mu$ on $[0,1]$ of mean $\TV(p_0,p_1)$. Label each possible origin string by its correctness pattern $b\in\{-1,1\}^m$ relative to these modes. A plus sign denotes a correct mode guess. Put
+\[
+      P_b(t)=2^{-m}\prod_{i=1}^m(1+b_i t_i)
+\]
+so that $P_b(t)$ is the conditional probability of the origin string. Its bitwise complement has probability $P_{-b}(t)$.
+
+At each tuple $t$ allow an allocation vector $(\theta_b)$ subject to
+\begin{equation}\label{alloc}
+          0\le\theta_b\le d,\qquad \sum_b\theta_b\le2^m s .
+\end{equation}
+In the protocol an allocation specifies the conditional probability of selecting the winning token for each origin string. On identical inputs the origins are uniform even given the samples, so the second constraint limits all candidate allocations.
+
+Define $C_b$ by giving mass $d$ to the largest counts of plus signs first, splitting one count level evenly if necessary, and using total mass $2^m s$. The expected score of this allocation under $\mu^m$ is at least $c$ for $\E_\mu t_i\ge e$. Indeed the unconditional mode score is binomial with success probability $(1+\E_\mu t_i)/2$. At mean $e$ the expectation is $G(d)=c$. It is strictly larger at every greater mean, since the split rule is nonconstant. Put
+\[
+  V(t)=\max_{\theta\ {\rm satisfying}\ \eqref{alloc}}\sum_b\theta_bP_b(t),
+       \qquad C(t)=\sum_b C_bP_b(t).
+\]
+The first function is continuous as a maximum over a compact set and is attained by filling the largest probabilities first. Our ideal allocation is the average of $C_b$ and any such maximiser. Its expected honest success is at least $c$.
+
+Write $h$ for the smallest count receiving full mass $d$. For all sufficiently large $m$,
+\begin{equation}\label{counts}
+                 m-h+1<h,\qquad h\le m-1,\qquad C_b=0
+                    \ \text{at count one}.
+\end{equation}
+In fact $s/d<1/2$ since $d>c$, and the binomial law at parameter $1/2$ is symmetric. Thus full mass cannot start at or below $(m+1)/2$ for odd $m$ or at or below $m/2$ for even $m$. The remaining assertions follow from $s/d\in[s,s/c]$ and the exponentially small end tails.
+
+\begin{lemma}\label{equality}
+Suppose $\mu$ has mean at least $e$ and
+$\E_{\mu^m}[(V+C)/2]=c$. On the support of $\mu^m$ every $P_b(t)$ is strictly positive. There is a number $\rho>1$ depending only on $e,m$ such that
+\[
+                    P_b(t)\ge\rho P_{-b}(t)
+                     \qquad\text{whenever } C_b=d .
+\]
+\end{lemma}
+\begin{proof}
+Necessarily the mean is $e$ and $V=C$ everywhere on the product support by continuity. For any $u,v$ in the support of $\mu$, take the tuple $(u,v,\ldots,v)$. The pattern wrong only at the first coordinate is fully allocated, and its opposite receives zero. Optimality of $C$ implies
+\[
+               (1-u)(1+v)^{m-1}\ge(1+u)(1-v)^{m-1}.
+\]
+Since the support has points at or below $e$ and at or above $e$, it excludes both one and zero. With $\ell(x)=\log((1+x)/(1-x))$ the inequality gives
+\[
+          \frac{\ell(e)}{m-1}\le\ell(t_i)\le(m-1)\ell(e).
+\]
+For any fully allocated $b$, improve its complement by changing one minus to a plus. By~\eqref{counts} the improved word is still not fully allocated. Its probability is at least $\rho P_{-b}(t)$ for $\rho=\exp(\ell(e)/(m-1))$. Optimality of $C$ prevents it from having greater probability than $b$.
+\end{proof}
+
+\section{The simulation gain}
+Choose $0<\kappa<1-1/\rho$. Take a small number $\xi>0$. The simulator uses the following three possibilities, with the same uniform choice of origin string in each one.
+\begin{itemize}
+\item With probability $d-\kappa\xi$, it draws samples from the reported oracles and simulates the winning token.
+\item With probability $1-d+\kappa\xi-\xi$, it draws samples from the reported oracles and simulates the losing token.
+\item With probability $\xi$, it draws every sample from the opposite oracle, still reporting the original origin string, and simulates the losing token.
+\end{itemize}
+These are nonnegative probabilities for sufficiently small $\xi$ since $d<1$. The procedure uses only sampling access and no knowledge of the modes. All three branches have the same marginal sample law. Conditional on the samples, in the third branch the probability of a reported string $b$ is $P_{-b}(t)$.
+
+Consider first the ideal law in which the answer token is selected with the conditional probabilities $\theta_b$ and the simulated token choice is as above. The total variation of the conditional laws of reported origin string and token choice is the sum of the positive excesses of the simulated masses:
+\begin{align}
+ F_\xi(t,\theta)=\sum_b &\big[(d-\kappa\xi-\theta_b)P_b(t)\big]_+
+ \notag\\
+ &+\sum_b\big[(\theta_b-d-(1-\kappa)\xi)P_b(t)
+                        +\xi P_{-b}(t)\big]_+ . \label{excess}
+\end{align}
+Here $[x]_+=\max(x,0)$. The first sum is at most
+\[
+                  d-\sum_b\theta_bP_b(t)
+                         -\kappa\xi\sum_{b:C_b=0}P_b(t)
+\]
+when $\kappa\xi<d/2$, because $\theta_b\le d/2$ wherever $C_b=0$. The second sum is at most $\xi$. On the support of every equality law in Lemma~\ref{equality} it vanishes for small $\xi$. For a fully allocated word the inequality $P_{-b}<(1-\kappa)P_b$ is strict. For any other word $\theta_b\le(d+C_b)/2<d$, with $P_b>0$. These same arguments apply in an open neighbourhood of that compact product support.
+
+We give the limiting argument with implementation slack included. Let $\xi_n\downarrow0$. For each $n$ choose $d_n$ with $G(d_n)>c$ and $d_n-d=o(\xi_n)$. Reduce the size parameter to $s_n<s$ with $s-s_n=o(\xi_n)$ so that $d_n[1-R(s_n/d_n)]>c$. All these choices can be dyadic, as can the simulator probabilities up to $o(\xi_n)$ total variation. Put $C^{(n)},V^{(n)}$ for the count allocation and optimal value at $d_n,s_n$. These converge uniformly to $C,V$ within $o(\xi_n)$, by filling $2^m$ entries in order at cap $d_n$ and using fixed $m$. The count allocation at the split level is the average over tie orders. For the implemented allocation use half $C^{(n)}$ and half an approximate optimum, up to rounding errors of $o(\xi_n)$ per entry. Require that the mean shortfall from the expected ideal score is $o(\xi_n)$ uniformly in the input and smaller than half the available completeness slack. The next section gives this implementation.
+
+If the mean simulation error upper bound from~\eqref{excess}, including $o(\xi_n)$ implementation errors, failed to be strictly below $d-c$ uniformly for all large $n$, take a subsequence of offending input pairs with error bound at least $d-c-o(\xi_n)$. Their reliability laws have a weakly convergent subsequence on the compact interval $[0,1]$, say $\mu_n\to\mu$. The initial bounds on~\eqref{excess} and continuity force
+\[
+                  \E_{\mu^m}[(V+C)/2]=c .
+\]
+In particular $\mu$ has mean $e$. For a fully allocated word of the limiting count rule, the second sum in~\eqref{excess} still vanishes near this product support with $d_n$ in the simulator probabilities and the implemented cap at most $d_n$. For every other word there is a fixed positive cap slack there, since $C^{(n)}\to C$. The mass outside the open neighbourhood tends to zero by weak convergence. Thus the mean second sum is $o(\xi_n)$. On words with $C_b=0$, the first sum still saves $\kappa\xi_n P_b$ for all large $n$. The mean probability of these words tends to the strictly positive binomial mass of the omitted count levels at parameter $q$. Consequently the total error bound is at most
+\[
+       d-c-\kappa\xi_n\Pr_{K\sim Q}(C\text{ gives count }K
+                       \text{ zero mass})+o(\xi_n),
+\]
+a contradiction. This proves a uniform strict gain for some fixed finite choice of precision.
+
+\section{Finite implementation of the private allocation}
+We detail why the conditional law used above is achievable to the required precision. Only the masked path primitive and its soundness estimate are imported from \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04} and its commuting-operator companion.
+
+\paragraph{Approximate probabilities.}
+For any precision $\epsilon>0$ each prover quantises its probability $p_i(x)$ to zero below $\epsilon/k$ and otherwise rounds down to the preceding point of a geometric grid of ratio $1+\epsilon$ starting at $\epsilon/k$. The total rounding loss for either input law is at most $2\epsilon$. Form the approximate probability of origin zero as the ratio of the rounded first probability to the sum of both rounded probabilities, with an arbitrary default at zero denominator. The expectation of its absolute difference from the true posterior probability under the sample mixture is at most $2\epsilon$. Indeed, multiplying the difference by $p_0(x)+p_1(x)$ bounds it by the sum of the two rounding losses at $x$. Telescoping over positions bounds the mean conditional variation difference of the origin laws by $2m\epsilon$. Complementing all origin bits preserves this estimate.
+
+Compute the count and posterior-optimal allocations using the rounded probabilities, resolving ties deterministically and using the rounded modes. In the comparison of~\eqref{excess} one may replace both the real posterior and the complemented posterior by these rounded laws at mean cost $O(m\epsilon)$. The reliability vectors of the rounded laws differ in expected $\ell_1$ distance from the true ones by at most $4m\epsilon$. Hence all the preceding weak limits and expected score estimates are unchanged at error $O_m(\epsilon)$. In particular the cap statements used there are with respect to the corresponding rounded modes. The count score and the optimal score each change by at most the posterior variation distance, since they are maxima over a fixed class of bounded tests. For the count score this class consists of the same split test centred at any possible mode vector. Choose the grid sufficiently fine compared with both $\xi_n$ and the strict completeness slack. Round the mixed allocation entries down to dyadic numbers of a common denominator $2^b$ with arbitrarily small further error. The cap and size bounds are then preserved.
+
+\paragraph{A privately masked allocation string.}
+Encode the allocation indexed by the actual origin strings, in a fixed order, as a bit string $a$ of length $l$. On decoding an invalid allocation, including any violation of the size or cap bounds, use the zero allocation. The provers know their respective tuples of probability bins and share a fresh uniform string $w$ of length $l$. They send a private simultaneous computation of $j=a+w$ over $\F_2$, as follows. Make one slot for each pair of possible input tuples, with dummy padding to a power of two. The first prover uses key zero in a slot if the first tuple matches its input and key one otherwise. The second uses key zero if the second tuple matches and key two otherwise. In dummy slots use unequal keys. Use independent shared random tags and $l$-bit pads per slot and key. Each prover sends its tag and pad, with the first prover adding to its pad the allocation string for that candidate slot plus $w$. Both apply the same fresh uniform XOR shift to the slot addresses.
+
+Exactly one slot uses equal keys. Absent an accidental tag collision there is a unique matching tag and adding the two corresponding pads reveals $j$. With a sufficiently long tag the collision probability is arbitrarily small. Flag ambiguous matches, finish the interaction on a fixed default, and reject in the presence of a flag. Up to the final response the comparison is exactly simulable: put a common random tag at one uniform slot, all other tags independent, and all pad messages independent uniform. This includes accidental collisions. At the matched slot the sum is uniform through $w$, and in all other slots the pads are fresh and independent.
+
+\paragraph{Secret selection of the answer token.}
+Use $l+b$ positions in the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04} masked path primitive. The honest path consists of the first $l$ bits $w$ and $b$ additional independent shared fair bits $w'$. The verifier draws $b$ fresh uniform bits $\lambda$ after the first replies. For a candidate path $(v,v')$ decode the allocation from $j+v$. The winning predicate is that the integer represented by $v'+\lambda$ is below $2^b$ times the entry at the verifier's actual origin string. The extra string sum is bitwise XOR. For the honest path $w'+\lambda$ remains uniform even conditional on the verifier's coins, reported samples and first replies. Indeed the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04} key blocks in the first reply are masked by fresh independent prover pads, and the comparison is independent of $w'$.
+
+The \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04} group word can read any such predicate at finite cost. Replace the score shifts by shifts of size $2^i$ times the selected bit, with positions $i$ starting at zero. Take the cyclic register length to be $2^{l+b}$, and put in its table the winning or losing token at each path index. The masked product and terminal pads now return $W_1$ on a winning path and $W_0$ on a losing path. Recompute all entry lengths and key lengths for this register size. The path lemmas are unchanged: a missing position hides the target, a failing path is independent of the target, and a winning path has the universal joint law. The marginal of any single path is independent of the predicate.
+
+The \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04} Fourier bound applies with the new number of positions and the full length of the comparison charged in the key budget. The universal full-path coefficients are independent of both the hidden origins and $\lambda$. For identical inputs, conditional on the transmitted samples the origin string is uniform. For every fixed first reply and candidate path, averaging over the origin string and $\lambda$ gives winning probability at most $s_n$ by the size constraint, including on invalid decodings. Consequently the soundness error is at most $s_n$ plus an arbitrarily small hash error. This reasoning does not assume that cheating provers honestly compute an allocation. The same path proof applies to commuting-operator provers by the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04} extension.
+
+For the honest simulation, the verifier's coins and comparison strings, the uniformly masked first key replies and the resulting questions can be generated exactly as in \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04}. Generate the full record using the three simulator branches already specified, sending the selected $W_1$ or $W_0$ in the simulated last response. Except on an accidental comparison failure, all remaining data conditional on the samples, origin string and token choice use the same generation kernel in the real and simulated experiments. More explicitly, one may first ignore flags and use the true matched slot even on tag collisions, changing the law by at most the collision probability. The independent auxiliary path bits make the real token-choice probability exactly the prescribed allocation entry given the visible data. Returning to the actual flag rule costs a further arbitrarily small error. Coincidence of the two tokens cannot enlarge the total variation upper bound by data processing. Each individual honest prover's view still has the exact \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04} simulation, since an unchosen entry is masked and the chosen path's marginal is independent of the predicate. All implementations are finite at the fixed budget and fixed positive precision. This proves Theorem~\ref{main}.
+
+\paragraph{Scope.}
+The use of the opposite oracle in the last simulator branch changes the conditional law of the reported samples given the origin string. The total variation calculation explicitly charges this change. The construction uses equality of the near distributions and need not satisfy the same soundness bound at any positive near threshold. Its strict improvement can be much smaller than the leading simulation error. For $s/c\le1/2$ the companion \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F06/papers/variational-formula/main.pdf}{CRY-01-F06} note on a variational formula and certified linear programs characterizes the infimum without a closed elementary evaluation.
+
+\paragraph{Related results.} The communication construction and the general simulation analysis are given in~\cite{h70,h73}. The positive near-threshold calculation appears in~\cite{h74}.
+
+\begin{thebibliography}{9}
+\bibitem{h70} Yang-Guang Yang. \emph{Polynomial communication for private verification of distribution farness with entangled soundness}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04}.
+\bibitem{h73} Yang-Guang Yang. \emph{Optimal simulation error for statistical zero knowledge in distribution farness verification}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F06/papers/simulation-exponents/main.pdf}{CRY-01-F06}.
+\bibitem{h74} Yang-Guang Yang. \emph{Exact optimal simulation error at finite sample budgets for positive near thresholds}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F06/papers/optimum-error/main.pdf}{CRY-01-F06}.
+\end{thebibliography}
+\end{document}

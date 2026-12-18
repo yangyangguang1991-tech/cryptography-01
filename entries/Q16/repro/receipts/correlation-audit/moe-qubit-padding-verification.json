@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "scope": "Exact algebraic diagnostics; all-K theorem is the accompanying analytic proof. Receiver dimension remains <=2.",
+  "polynomial_identities": 76,
+  "weighted_identities": 16,
+  "nonzero_intermediate_coefficients_examined": 2173,
+  "rational_congruence_example": {
+    "n": 64,
+    "m": 225,
+    "K": 289
+  },
+  "deterministic_sign_cases": 2,
+  "integer_parameter_pairs": 1000000,
+  "region_counts": [
+    957328,
+    42672
+  ],
+  "checker_sha256": "4af8878ddd088fdd512e57f4385c656c7fe3ca3aeeb211200b652cf9f3fdab44",
+  "not_claimed": [
+    "Unrestricted receiver dimensions",
+    "External peer review",
+    "Originality"
+  ]
+}

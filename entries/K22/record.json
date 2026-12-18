@@ -1,0 +1,71 @@
+{
+  "id": "K22",
+  "title": "Agreement and leakage under complex phase tests",
+  "topic": "Binarization, intrinsic information and processing channels",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "complex-phases",
+    "small-leakage",
+    "phase-frontier",
+    "phase-test"
+  ],
+  "check_suites": [
+    "frontier",
+    "sharpness"
+  ],
+  "commands": [
+    {
+      "suite": "frontier",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/frontier/check.py.txt"
+    },
+    {
+      "suite": "sharpness",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/sharpness/check.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula. New Properties of Intrinsic Information and Their Relation to Bound Secrecy. arXiv:2308.09031v2 (2023)",
+      "url": "https://arxiv.org/abs/2308.09031v2"
+    },
+    {
+      "title": "Jef Pauwels, Nicolas Gisin, Renato Renner. Bipartite Bound Information Exists. arXiv:2607.25838v2 (2026)",
+      "url": "https://arxiv.org/abs/2607.25838v2"
+    },
+    {
+      "title": "Renato Renner, Stefan Wolf. New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction. EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+      "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    },
+    {
+      "title": "Ansh Mishra, Aryan Senthilkumar. Resolution of the BB84 bound-secrecy problem and exact limits of classical key distillation. arXiv:2612.06566v1 (2026)",
+      "url": "https://arxiv.org/abs/2612.06566v1"
+    },
+    {
+      "title": "arXiv 2308.09031v2, page 16",
+      "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+    },
+    {
+      "title": "arXiv 2607.25838v2, page 14",
+      "url": "https://arxiv.org/pdf/2607.25838v2#page=14"
+    }
+  ],
+  "scope": "The optimization permits public discussion and postselection. A particular fixed four-letter source need not attain the envelope. An extra secret fair sign shared in advance would give $R=1$ at $d=0$ even on a constant source.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-K22",
+  "collection_id": "CRY-01",
+  "statement": "For accepted transcripts define $d$ as the allowed mean absolute conditional bias of Alice's sign given transcript and Eve. Maximize $R=2\\Pr(\\text{agreement})-1$ over finite sources satisfying the phase test and finite protocols with positive-probability public acceptance. The source may vary in this envelope. For $0<d\\le1$ the envelope is $\\min_{0<s<1}(s^2+d(1+s^2)^2/(4s))$.",
+  "relation_to_prior_work": "Renner and Wolf introduced the four-letter candidate. Khesin, Tung and Vedula and Pauwels, Gisin and Renner give the source and secrecy context. We optimize a phase-based agreement and leakage criterion. Mishra and Senthilkumar, Lemma 1, give a related zero-rate criterion."
+}

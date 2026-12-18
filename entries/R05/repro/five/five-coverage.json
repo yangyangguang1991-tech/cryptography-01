@@ -1,0 +1,20 @@
+{
+  "support_orbits": [
+    4,
+    36,
+    288,
+    2852,
+    26132
+  ],
+  "orbit_counts": {
+    "dual": 67053,
+    "missing": 99738,
+    "packing": 76159
+  },
+  "filter_counts": {
+    "dual": 21889920,
+    "missing": 30499200,
+    "packing": 23856000
+  },
+  "total": 76245120
+}

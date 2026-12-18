@@ -1,0 +1,302 @@
+{
+  "identifier": "CRY-01-R06",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C212",
+      "argv": [
+        "tangent-checks.py"
+      ],
+      "suite": "tangent",
+      "extended": false,
+      "output": "repro/receipts/tangent/tangent-checks.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:54:13Z",
+      "end": "2026-12-18T20:54:36Z",
+      "code": 0,
+      "seconds": 23.421,
+      "program_sha256": "474459e8817b77461b754efe559cf2771c677d7c1562f0555b4c19c8da68ecfb",
+      "generated": [
+        "tangent-checks.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "ffb4ba2ad29abcb2d734b6d5d3a905bff38bbcc296fe9c584aee9aecbcf09462",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/tangent/tangent-checks.py.txt",
+      "replay_sha256": "8712839c87afc370f3a6545bc25bda3dbe68d7a4b18d288c607c136f7a4cab4b",
+      "published_log_sha256": "8712839c87afc370f3a6545bc25bda3dbe68d7a4b18d288c607c136f7a4cab4b"
+    },
+    {
+      "id": "C216",
+      "argv": [
+        "verify-affine.py"
+      ],
+      "suite": "affine",
+      "extended": false,
+      "output": "repro/receipts/affine/verify-affine.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:52:55Z",
+      "end": "2026-12-18T20:53:16Z",
+      "code": 0,
+      "seconds": 21.328,
+      "program_sha256": "1d3f55123ead2ac5062c18c16bb0dfccc896f4958beec70c5741fd0b29636884",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "029a6994823bf293bf224aa1f7df06f043ed76d2b9a892f8138c619f7803340b",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/affine/verify-affine.py.txt",
+      "replay_sha256": "5ab058246123b0718c52688b364d91af3101f0d7fa298b97f45e84408de5eea0",
+      "published_log_sha256": "5ab058246123b0718c52688b364d91af3101f0d7fa298b97f45e84408de5eea0"
+    },
+    {
+      "id": "C217",
+      "argv": [
+        "verify-word-packing.py"
+      ],
+      "suite": "packing",
+      "extended": false,
+      "output": "repro/receipts/packing/verify-word-packing.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:03Z",
+      "end": "2026-12-18T20:59:06Z",
+      "code": 0,
+      "seconds": 2.61,
+      "program_sha256": "f33c9bb834a2e2ff2df73f9caf818c624777d11e67504818d11ec7504ea37298",
+      "generated": [
+        "word-packing-checks.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "a44f97faf820528d5f84ab2627f332966c86f680b9eb38ffb4e0c24d42388852",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/packing/verify-word-packing.py.txt",
+      "replay_sha256": "9483a55bcbe8261ab7231aeba9fd8274bad3e56edcffdecd91259bc79a917002",
+      "published_log_sha256": "9483a55bcbe8261ab7231aeba9fd8274bad3e56edcffdecd91259bc79a917002"
+    },
+    {
+      "id": "C218",
+      "argv": [
+        "verify-single-filter.py"
+      ],
+      "suite": "packing",
+      "extended": false,
+      "output": "repro/receipts/packing/verify-single-filter.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:17Z",
+      "end": "2026-12-18T20:59:20Z",
+      "code": 0,
+      "seconds": 3.094,
+      "program_sha256": "6aba63ba823de17f4a580ecaf011e4732e67aa8137af2db15badbf16f8273746",
+      "generated": [
+        "single-filter-checks.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "0e97c4c4872dc41eb062d9284de37738a740013e3c842c886dd72dbdff32f63c",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/packing/verify-single-filter.py.txt",
+      "replay_sha256": "30477d103b9132c05b31472fa9c479aecb8745b99c3381ef209232e23a4d32ce",
+      "published_log_sha256": "30477d103b9132c05b31472fa9c479aecb8745b99c3381ef209232e23a4d32ce"
+    },
+    {
+      "id": "D034",
+      "argv": [
+        "verify-books.py"
+      ],
+      "suite": "books",
+      "extended": true,
+      "output": "repro/receipts/books/verify-books.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:47:17Z",
+      "end": "2026-12-18T20:49:28Z",
+      "code": 0,
+      "seconds": 131.687,
+      "program_sha256": "1ed69445f76c7e667948ef6df42ef58a558b6c084f8bbb710b4306457d2433fa",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "40edbad010858e5ec0155476b08f1037145f5dc51e67d28a3e835f48d68ff9e7",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/books/verify-books.py.txt",
+      "replay_sha256": "86240ed8b29a9a3011775e42a53cadb423b0f04c4c78fd4ac2bcd9485077ab75",
+      "published_log_sha256": "86240ed8b29a9a3011775e42a53cadb423b0f04c4c78fd4ac2bcd9485077ab75"
+    },
+    {
+      "id": "D035",
+      "argv": [
+        "verify-five.py"
+      ],
+      "suite": "five",
+      "extended": true,
+      "output": "repro/receipts/five/verify-five.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:47:35Z",
+      "end": "2026-12-18T20:49:31Z",
+      "code": 0,
+      "seconds": 116.547,
+      "program_sha256": "48d1b7a24689665d199d2a3a309cef0057dda9cd9e256fcf082c4c6def70879f",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "a6c65768907443ebf597028b02760c68871bcb464ce5b022e55f6cfdbb64274d",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/five/verify-five.py.txt",
+      "replay_sha256": "315789a616887a4d59cc34bf616e573c6bb89b79252362ab71b4b30d7a1805eb",
+      "published_log_sha256": "315789a616887a4d59cc34bf616e573c6bb89b79252362ab71b4b30d7a1805eb"
+    }
+  ],
+  "supplementary": [
+    {
+      "id": "R06",
+      "check_id": "S014",
+      "command": "repro/six/six-rectangles.cpp",
+      "source": "8b505f05533d1f96fdc9f05cd64d544abdd4079b5835354811b5935a13956c32",
+      "passed": true,
+      "code": 0,
+      "start": "2026-12-18T20:23:11Z",
+      "end": "2026-12-18T20:33:03Z",
+      "output": "repro/six/execution.txt",
+      "log_sha256": "9817bc0267c11cff1b5f6e3a0a9ea52e518d57809a6ed88b98d312c467cace48",
+      "replay_output": "repro/receipts/S014-recalculation.txt",
+      "replay_sha256": "9817bc0267c11cff1b5f6e3a0a9ea52e518d57809a6ed88b98d312c467cace48",
+      "compiler": "Zig 0.13.0 / C++17 -O3",
+      "counts": [
+        8008,
+        74974368
+      ],
+      "result": {
+        "results": [
+          {
+            "samples": 2,
+            "supports": 8008,
+            "orbits": 1166,
+            "group_order": 8,
+            "strict_curvature_supports": 0,
+            "first_strict": [],
+            "additional_nullity_plus_minus": [
+              [
+                7360,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                484,
+                20,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                100,
+                24,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                12,
+                0,
+                0,
+                4,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                4,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "samples": 3,
+            "supports": 74974368,
+            "orbits": 1677098,
+            "group_order": 48,
+            "strict_curvature_supports": 0,
+            "first_strict": [],
+            "additional_nullity_plus_minus": [
+              [
+                61171096,
+                9216,
+                96,
+                0,
+                0,
+                0
+              ],
+              [
+                10024144,
+                32460,
+                7392,
+                0,
+                48,
+                0
+              ],
+              [
+                2631668,
+                187992,
+                4416,
+                0,
+                0,
+                0
+              ],
+              [
+                622648,
+                98760,
+                2600,
+                1404,
+                0,
+                28
+              ],
+              [
+                112368,
+                37464,
+                4212,
+                1032,
+                0,
+                0
+              ],
+              [
+                11852,
+                9120,
+                3552,
+                740,
+                60,
+                0
+              ]
+            ]
+          }
+        ],
+        "integer_arithmetic": true
+      },
+      "compiler_note": "The freshly built executable reproduced both support counts and the complete comparison table."
+    }
+  ]
+}

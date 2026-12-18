@@ -1,0 +1,66 @@
+{
+  "id": "K24",
+  "title": "One-copy loss for a fixed rank-one mixture",
+  "topic": "Binarization, intrinsic information and processing channels",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "continuous-mixtures",
+    "slope-mixture",
+    "large-mass"
+  ],
+  "check_suites": [
+    "large",
+    "continuous"
+  ],
+  "commands": [
+    {
+      "suite": "large",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/large/check.py.txt"
+    },
+    {
+      "suite": "large",
+      "argv": [
+        "exact_check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/large/exact_check.py.txt"
+    },
+    {
+      "suite": "continuous",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/continuous/check.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula. New Properties of Intrinsic Information and Their Relation to Bound Secrecy. arXiv:2308.09031v2 (2023)",
+      "url": "https://arxiv.org/abs/2308.09031v2"
+    },
+    {
+      "title": "Renato Renner, Stefan Wolf. New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction. EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+      "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    },
+    {
+      "title": "arXiv 2308.09031v2, page 16",
+      "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+    }
+  ],
+  "scope": "The large-mass all-parameter argument remains a research manuscript. A finite replay cannot establish that continuum claim. A fixed rank-one decomposition need not be realizable by processing Eve's labels.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-K24",
+  "collection_id": "CRY-01",
+  "statement": "Write $\\tau=x/\\sqrt2>0$. The one-copy optimization $C_1$ concerns the worst absolute real product-score loss of a fixed nonnegative rank-one decomposition. The three regimes use continuous cancellation tests, a slope mixture and a dual bound at large mass. In particular $C_1\\sim1/\\tau$ at zero and $C_1-1\\sim1/(4\\tau^2)$ at infinity.",
+  "relation_to_prior_work": "The model follows the treatment of the Renner–Wolf source by Khesin, Tung and Vedula. A fixed nonnegative rank-one decomposition used to compare absolute moments need not be obtainable by processing the original labels."
+}

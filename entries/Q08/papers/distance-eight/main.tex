@@ -1,0 +1,154 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={A strict separation at one hundred keys},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{distance-eight-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 041}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\title{A strict separation at one hundred keys}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+At one hundred keys we construct a distance-eight moment functional with score $55414587/10^8$. We certify its positive blocks and derive a separate operator bound for physical strategies. Together these calculations establish a strict separation in the stated model.
+\end{abstract}
+
+\section*{Relation to prior work}
+The physical problem follows Botteron et al. The symmetry-reduced moment hierarchy is studied by Botteron, Designolle and Fawzi. A separation at a fixed truncation has a different meaning from a physical violation~\cite{prior1,prior2,prior3}.
+
+\section{Operator and formal problems}
+Work with $K=100$. The referee's signs $\Gamma_i$ are pairwise anticommuting Hermitian involutions. The two receivers use Hermitian involutions $B_i,C_i$ on separate systems. Binary effects may be dilated simultaneously on a common enlarged space by replacing a contraction $B$ with the block involution with diagonal $B,-B$ and off-diagonal $\sqrt{I-B^2}$, with a separate auxiliary space for each receiver. Put $b_i=\Gamma_i\otimes B_i$, $c_i=\Gamma_i\otimes C_i$, suppressing identities. Then $b_i c_j=(-1)^{[i\ne j]}c_j b_i$, and all generators square to one. The win operator is
+\[
+ T=\frac{I+H/K}{4},\qquad H=\sum_i(b_i+c_i+b_i c_i).
+\]
+Indeed the win projector for each key is $(I+b_i)(I+c_i)/4$. The prepare-and-split version is included by measuring a purification with transposed referee observables to prepare the two conditional ciphertexts, then applying the splitting channel on the other half. All operator bounds below allow arbitrary states.
+
+Use only the indicated word relations. Move all $b$ letters left with their signs and cancel adjacent identical letters in each family. This reduction is consistent because moving a cancelled pair contributes sign one. Ignoring an overall sign, distance is the length of the reduced $u^*v$. A distance-eight functional is normalized, respects the relations and adjoints on reduced length at most eight, and makes $[L(u^*v)]$ positive semidefinite for every family of pairwise distances at most eight. We construct such a functional and prove
+\[
+ L(T)=\frac{55414587}{10^8},\qquad
+ \|T\|<\frac{55414177593}{10^{11}}.
+\]
+The second assertion is for physical operators. The gap is strictly greater than $409407/10^{11}$.
+
+\section{All the required balls}
+Unsigned words form the Cartesian product of two free-product trees with sum distance. For a finite set $(x_i,y_i)$ of diameter at most $2t$, a candidate first center coordinate $x$ allows a second one precisely if the balls at $y_i$ of radii $t-d_X(x,x_i)$ intersect. Include equal indices to require nonnegative radii. In a tree a finite family of pairwise intersecting closed subtrees has common intersection. Root the tree and choose the most distant of their nearest points to the root. For each other subtree a point common with the selected subtree lies beyond both nearest points, so the selected nearest point belongs to both. Thus the necessary and sufficient restrictions on $x$ are
+\[
+ d_X(x,[x_i,x_j])\le R_{ij}=t-\tfrac12(d_X(x_i,x_j)+d_Y(y_i,y_j)).
+\]
+This uses the tree identity expressing the sum of distances to two endpoints as their mutual distance plus twice the distance to the segment.
+
+These enlarged segments intersect in pairs. For disjoint base segments at distance $e$, both cross pairings in $X$ have distance sum equal to the two segment lengths plus $2e$ by traversing the bridge twice. In $Y$ at least one cross pairing has sum at least the corresponding within-pair sum. This follows from the four-point property of a tree, since pendant edges contribute equally and any central bridge contributes to two pairings equally. Apply the diameter bound to the two cross pairs to get $e\le R_{ij}+R_{kl}$. Intersecting base segments need no estimate. Helly now gives $x$ and then $y$. The radii $R_{ij}$ are half-integral. Subdivide edges into halves. Each enlarged segment is a subtree with endpoints at subdivision vertices in the finite spanning tree. The nearest-point argument gives $x$ at such a vertex, and the same holds for $y$ since the remaining radii are half-integral. A single midpoint can be rounded to either endpoint because all old distances were half-integral and at most $t-1/2$. With two midpoints each vertex has distance one more than its distance to the nearest of four corners.
+
+Set $t=4$. Common left translation, with signs absorbed into rows, preserves the Gram test. We therefore need only the ordinary words $W_4$ of length at most four and
+\[
+ E_{ab}=\{1,b_a,c_b,b_a c_b\} W_3
+\]
+for coincident or distinct anchors. Every corner orbit has a unique shortest representative, with no initial $b_a$ in its first chain or $c_b$ in its second. There are $N=\sum_{j=0}^3(j+1)(K-1)^j$ such representatives and $4N=15\,643\,192$ rows. The ordinary count is obtained by summing $u_i u_j$ for $i+j\le4$, where $u_0=1$, $u_i=K(K-1)^{i-1}$ for $i>0$. It is $492\,060\,001$.
+
+\section{Sufficiency of the block inequalities}
+The supplied functional uses real moments invariant under label permutations and interchange of the two families. On each reduced product consider the word, its adjoint and their interchanges. Rename labels in order of first occurrence and use the lexicographically least form with the sign acquired by reduction. Opposite signs at the same representative force zero. Enumerating all equality patterns and all family split points through length eight gives exactly $3099$ remaining coordinates. The input supplies a numerator for each and a common positive denominator, the empty numerator equaling the denominator. This defines the entire functional.
+
+The Gram matrices commute with simultaneous label permutations preserving their anchors. The ordinary matrix also commutes with signed family interchange. At a midpoint, left translations by the two anchors commute with the matrix, by cancellation in $u^*v$. For equal anchors they are commuting involutions on the row space. Use the four sign projections proportional to $(1+s b_a)(1+t c_a)$. The two mixed sectors are equivalent by family exchange. In the archive both are stored only for the empty tail. For distinct anchors the translations anticommute. The second interchanges the eigenspaces of the first, so test just its positive sector with representatives $(1+b_a)w$ and $(1+b_a)c_bw$. These sectors have orders $N$ and $2N$ respectively.
+
+We spell out the representation-theoretic completeness test. For the symmetric group on the free labels, the real Specht modules $S^\lambda$ are absolutely irreducible and exhaust its irreducibles. By Young's symmetrizer theorem, column antisymmetrization followed by row symmetrization for one tableau of shape $\lambda$ has rank one on $S^\lambda$ and vanishes on every other type. By Schur's lemma an invariant real symmetric form is the identity on each irreducible factor tensored with a form on its multiplicity space in an orthogonal decomposition. Testing the image of that symmetrizer therefore tests this latter form. Project further to a specified interchange parity when applicable. If the resulting $m_\lambda$ columns have strictly positive Gram matrix, they are independent in that image. If $\sum_\lambda m_\lambda\dim S^\lambda$ equals the order of the sector, counting parities separately, no multiplicity can be missing. Dimensions use the hook-length formula $n!/\prod_{\Box\in\lambda}h(\Box)$. These standard representation results are used only for this reduction.
+
+The independent sector check constructs these columns directly. At a vertex the shape is $(100-|\mu|,\mu)$ for each partition $\mu$ of size at most four and each parity. The first four entries of the first row are numbered $0,1,2,3$ and lower boxes consecutively from $4$. The remaining first-row entries are unused seed labels. The listed column permutations are exactly the nonsingleton columns of this tableau. Antisymmetrize each listed seed, average over row permutations and add its signed family exchange. Clear a common denominator and divide out the gcd in each column. These nonzero rescalings preserve definiteness.
+
+At a midpoint with $d$ distinct anchors keep them fixed. Use shapes $(100-d-|\mu|,\mu)$ with tails $\varnothing,(1),(2),(1,1),(3),(2,1),(1,1,1)$. A shortest-representative pattern with $h\le3$ distinct free labels is an orbit of ordered injections. To generate columns one may choose seeds on just six letters. The lower boxes contain at most three letters. In the top row the nontrivial columns and up to three seed positions can be indexed using a sample tableau and interpreted by the row-orbit patterns after antisymmetrization. More precisely, any selected seed on the six-letter tableau embeds into the large tableau with the same lower boxes and first three top positions. Every column permutation has the same sign and the same row pattern after embedding. Full row averaging then gives the pattern divided by the product of falling factorials of the row sizes for its distinct labels. The code multiplies by a common falling factorial of length three in the top row and the lower row factorials. It only needs to produce enough columns, as proved by the dimension test. The branching rule gives the seed selection target $\binom h{|\mu|}\dim S^\mu$, since the skew diagram above the trivial row of length $100-d-h$ has its new top boxes disjoint in column from the lower boxes.
+
+For a given pair of row-orbit sums, in each row of size $n$ assign the distinct labels on the right either injectively to previously used labels on the left or to fresh labels in first-use order. With $a$ labels on the left and $b$ fresh ones the count is $(n)_{a+b}$, a falling factorial. Multiply across rows, form the signed product and look up its numerator. Thus the matrices are built without expanding the ambient spaces. The verified multiplicities by parity at the vertex are
+\[
+ (25,23),(62,61),(57,56),(57,56),(20,22),(42,42),
+ (22,20),(3,2),(7,8),(6,4),(7,8),(3,2).
+\]
+The equal-anchor ranks per sign choice are $(29,51,27,27,4,8,4)$ and the distinct-anchor ranks are $(160,210,78,78,8,16,8)$. The dimension sums equal the orders given above, with both mixed signs counted for the full dimension even when one representative is stored and the distinct-anchor sector doubled. For the vertex calculation the metadata list is checked against every partition of each integer from zero to four, each with both parities. The stored shape uses a 41-box template. Its first row becomes $100-|\lambda|$ for tail $\lambda$. Only four labels of that row occur in the seed alphabet. The remaining active labels fill the tail rows consecutively. A rank sum alone would miss an exchange of two equal-rank sectors with the same tail.
+
+Two positivity checks are supplied. In the sector reconstruction use diagonal scaling by positive powers of two, round the symmetric matrix downward entrywise and subtract its order times the identity. The entry errors have operator norm at most the order by the row-sum bound, so this is a lower bound in quadratic-form order. At each positive pivot round the exact Schur update downward again and subtract the remaining order on the diagonal. If all pivots are positive, reverse Schur complementation proves strict positivity of each preceding matrix. Only integer floor operations are needed. The other check evaluates the stored word columns by the same functional and verifies positive diagonal and strict row diagonal dominance after integer congruences. A square congruence with a positive definite result must be nonsingular. There are $24+7+3\cdot7=52$ inequivalent tests. The 479 equal-anchor columns in the archive include both mixed signs for the empty tail alone. Block 26 duplicates block 25 up to equivalence (zero-based indexing). Thus there are 53 stored blocks. Keeping both signs for each of the seven shapes would give 59. Substituting the first moments yields the stated formal score.
+
+\section{The physical bound}
+For any physical realization and unit vector, average the real expectation over simultaneous permutations and family interchange. This leaves the expectation of every real polynomial of $T$ unchanged. Each reduced signed word has expectation of absolute value at most one. In each archived block let $p_i$ be the stated row-orbit word polynomials and $A/D$ its integer factor matrix divided by its positive denominator. The added operator
+\[
+ \sum_l\left(\sum_i A_{il}p_i/D\right)^*
+          \left(\sum_i A_{il}p_i/D\right)
+\]
+is positive. Thus if the averaged target plus these squares has coefficient list $a_w/D^2$ in the canonical real word coordinates, the original target expectation is at most $(a_\emptyset+\sum_{w\ne\emptyset}|a_w|)/D^2$. Off-diagonal products receive the factor two. The word reconstruction checks all $63\,411$ upper-triangle cells including their signs and multiplicities. Positivity here uses only the explicit squares, with no need for a completeness assertion about those columns.
+
+First use target $H$ with the linear factors. The resulting cap on $\|T\|$ is less than $u=138537/250000$. Put $g=11/20$ and $f(x)=x+32(x-g)(u-x)$. For the second list of factors use the target
+\[
+ 4 f(T)-I=4(1+32(g+u))T-128 T^2-(1+128gu)I .
+\]
+The same integer coefficient accumulation, including the absolute residual, gives an upper bound $t$ on $\langle f(T)\rangle$ equal to
+\[
+ \frac{173169562765088964378157729373629034777238944454380745477203277124684160729782411}
+ {312500000000000000000000000000000000000000000000000000000000000000000000000000000}.
+\]
+The fraction is the field \texttt{f\_lambda\_upper} in the audit result. With $h=55414177593/10^{11}$ direct cross multiplication gives $f(h-10^{-12})\le t<f(h)$. Since $T$ is positive and $f'(x)\ge1-32(u-g)>0$ on $[0,u]$, the spectral theorem gives $\|T\|\le f^{-1}(t)<h$. This argument applies also when the spectral supremum is not an eigenvalue. Subtracting the exact fractions proves the strict separation. No physical state is inferred from the formal functional.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. \emph{Towards Unconditional Uncloneable Encryption}. \href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}. \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=12}{p. 12}.
+\bibitem{prior2} Pierre Botteron, Sébastien Designolle, Omar Fawzi. \emph{Pauli Encodings \& Unclonable Encryption}. \href{https://arxiv.org/abs/2607.28602v2}{arXiv:2607.28602v2 (2026)}. \href{https://arxiv.org/pdf/2607.28602v2\#page=24}{p. 24}.
+\bibitem{prior3} Miguel Navascués, Stefano Pironio, Antonio Acín. \emph{A convergent hierarchy of semidefinite programs characterizing the set of quantum correlations}. \href{https://arxiv.org/abs/0803.4290}{arXiv:0803.4290 (2008)}.
+\end{thebibliography}
+\end{document}

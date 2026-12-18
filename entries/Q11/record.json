@@ -1,0 +1,206 @@
+{
+  "id": "Q11",
+  "title": "Schmidt number, fixed local dimensions and a three-dimensional receiver",
+  "topic": "Quantum guessing, encryption and moment bounds",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "correlation-tests",
+    "overlap",
+    "spectral-stability",
+    "seventy-tests",
+    "forty-tests",
+    "level-two"
+  ],
+  "check_suites": [
+    "rank",
+    "memory-tests",
+    "forty",
+    "level-two",
+    "seventy",
+    "levels-audit",
+    "stability",
+    "memory-audit",
+    "face-audit"
+  ],
+  "commands": [
+    {
+      "suite": "rank",
+      "argv": [
+        "schmidt-checks.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/rank/schmidt-checks.py.txt"
+    },
+    {
+      "suite": "memory-tests",
+      "argv": [
+        "verify-memory.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/memory-tests/verify-memory.py.txt"
+    },
+    {
+      "suite": "forty",
+      "argv": [
+        "exact.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/forty/exact.py.txt"
+    },
+    {
+      "suite": "level-two",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/level-two/check.py.txt"
+    },
+    {
+      "suite": "level-two",
+      "argv": [
+        "fixed.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/level-two/fixed.py.txt"
+    },
+    {
+      "suite": "seventy",
+      "argv": [
+        "check.py"
+      ],
+      "extended": true,
+      "output": "repro/seventy/range.txt",
+      "contains": "PASS 29"
+    },
+    {
+      "suite": "seventy",
+      "argv": [
+        "check.py",
+        "70"
+      ],
+      "extended": true,
+      "output": "repro/seventy/endpoint.txt",
+      "contains": "PASS 1"
+    },
+    {
+      "suite": "seventy",
+      "argv": [
+        "agreement.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/seventy/agreement.py.txt"
+    },
+    {
+      "suite": "levels-audit",
+      "argv": [
+        "npa17_author_model_audit.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/levels-audit/npa17_author_model_audit.py.txt"
+    },
+    {
+      "suite": "levels-audit",
+      "argv": [
+        "npa17_full_reynolds.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/levels-audit/npa17_full_reynolds.py.txt"
+    },
+    {
+      "suite": "levels-audit",
+      "argv": [
+        "verify-moe8-16-duals-independent.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/levels-audit/verify-moe8-16-duals-independent.py.txt"
+    },
+    {
+      "suite": "stability",
+      "argv": [
+        "verify-clifford-stability.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/stability/verify-clifford-stability.py.txt"
+    },
+    {
+      "suite": "memory-audit",
+      "argv": [
+        "verify-clifford-overlap.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/memory-audit/verify-clifford-overlap.py.txt"
+    },
+    {
+      "suite": "memory-audit",
+      "argv": [
+        "verify-clifford-memory.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/memory-audit/verify-clifford-memory.py.txt"
+    },
+    {
+      "suite": "face-audit",
+      "argv": [
+        "face_alt.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/face-audit/face_alt.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. Towards Unconditional Uncloneable Encryption. Quantum 10, 2157 (2026)",
+      "url": "https://doi.org/10.22331/q-2026-07-08-2157"
+    },
+    {
+      "title": "Botteron et al., Quantum 10, 2157, page 12",
+      "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    },
+    {
+      "title": "Pierre Botteron. The Anticommuting Candidate for Unclonable Encryption Is Insecure (arXiv:2612.27196v1 (2026))",
+      "url": "https://arxiv.org/abs/2612.27196v1"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 3.1",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=7"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 4.1",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=8"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 4.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=9"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Proposition 5.1 and Theorem 5.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=10"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Appendix A",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=16"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Appendix B.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=18"
+    }
+  ],
+  "scope": "Mixed-state Schmidt number is a minimax over decompositions. It is neither the rank of a mixed marginal nor the pure-state rank between the two receivers. The program checks finite instances.",
+  "dependencies": [
+    "NumPy",
+    "Node.js"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-Q11",
+  "collection_id": "CRY-01",
+  "statement": "For uniform keys, joint success cannot exceed $p_K$ if the Schmidt number $s$ across the referee versus both receivers is at most $1+\\sqrt K$. For arbitrary priors $s\\le3$ suffices for the corresponding prior-dependent bound. When both local dimensions are at most three, the uniform optimum is $p_K$.",
+  "relation_to_prior_work": "The benchmark is from Botteron et al. The hypotheses below distinguish a Schmidt-number condition across a specified cut from a local dimension bound.",
+  "additional_check": "S024",
+  "additional_checks": [
+    "S024"
+  ]
+}

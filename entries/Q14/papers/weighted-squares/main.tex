@@ -1,0 +1,151 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Weighted moment optima and the exact scope of a square comparison},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{weighted-squares-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 177}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\title{Weighted moment optima and the exact scope of a square comparison}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We analyze a first-level moment relaxation of weighted joint guessing and identify conditions for physical equality. We examine extremization at fixed collision probability and construct physical obstructions to a stronger quadratic comparison.
+\end{abstract}
+
+\section*{Relation to prior work}
+Botteron et al. analyze the uniform level-one problem. We consider a known prior and distinguish optimization of a moment relaxation from attainability by measurements~\cite{prior1}.
+
+\section{The first moment matrix}
+Let $p_i>0$ sum to one after deleting zero weights, $r=\|p\|_2$. The referee uses anticommuting Hermitian involutions $\Gamma_i$. Two separate receivers use Hermitian involutions $B_i,C_i$, allowing the common local dilation of a binary contraction $B$ with diagonal $B,-B$ and off-diagonal $\sqrt{I-B^2}$. Put
+\[
+ X_i=\Gamma_i(B_i+C_i)/2,\quad Y_i=\Gamma_i(B_i-C_i)/2,\quad
+ Q_i=Y_i^2=(I-B_iC_i)/2,\quad P_i=I-Q_i=X_i^2.
+\]
+A weight vector subscript denotes summation, e.g. $X_p=\sum p_iX_i$. The average win operator is $2W=I+X_p-Q_p$ by expanding agreement projectors. Cross-receiver terms cancel at unequal keys, whence
+\[
+ X_p^2-Y_p^2=r^2 I-2\sum p_i^2 Q_i.
+\]
+Let $\lambda$ be the top eigenvalue of $\sqrt p\sqrt p^T-2\diag(p)$ and $\tau=\max(r,\lambda/2)$. The unique root $\lambda>-2\min p_i$ of $\sum p_i/(\lambda+2p_i)=1$ gives the top eigenvalue by the eigenvector with entries $\sqrt{p_i}/(\lambda+2p_i)$ and weighted Cauchy--Schwarz. Put $h_i=p_i/(\lambda+2p_i)$ and $A_i=(\lambda+2p_i)Y_i$. Expanding a weighted variance yields
+\[\begin{gathered}
+ V=\sum_{i<j}h_i h_j(A_i-A_j)^2=r^2I+\lambda Q_p-X_p^2,\\
+ \frac{\tau+r^2/\tau}{2}I-X_p+Q_p
+ =\frac{V+(X_p-\tau I)^2}{2\tau}+
+ (1-\lambda/(2\tau))Q_p.
+\end{gathered}\]
+Thus the first real Gram relaxation on $1,\Gamma_i B_i,\Gamma_i C_i$ is bounded by $1/2+(\tau+r^2/\tau)/4$.
+
+For equality average under receiver exchange. Put the half-sum and half-difference vectors of the two families in orthogonal spaces with Gram matrices $F,G$. Unit diagonal of the original vectors and zero unequal-key cross inner products require exactly $F=G+\diag(1-2d_i)$, $d_i=G_{ii}$. Conversely these conditions and positive semidefiniteness realize every required real product by taking sums and differences. Align the unit empty vector with the weighted sum of the half-sums. The value becomes $(1+\sqrt{p^TFp}-\sum p_i d_i)/2$. For $\lambda\le2r$ use $G=0$. With a free referee one uses common constant signs and a top eigenstate of the signed Clifford sum, whose square is $r^2I$ (choose the sign attaining the positive root). In fair encryption, measure $\sum_i p_i\Gamma_i/r$ on the ciphertext before learning the key. Its mean conditional on sign $s$ at $i$ is $sp_i/r$ by trace orthogonality. Copying the outcome gives joint success $(1+r)/2$.
+For $\lambda>2r$ take
+\[
+ D=\lambda/4-r^2/\lambda,\quad N=\sum_i p_i/(\lambda+2p_i)^2,\quad
+ d_i=D/[N(\lambda+2p_i)^2],\quad G_{ij}=\sqrt{d_id_j}.
+\]
+Since $p_i\le r$, the $h$-weighted mean $\lambda N$ exceeds $1/2$. Hence $d_i<1/2$, so $G$ is positive semidefinite and $F$ is positive definite. Substitution gives $\sum p_i d_i=D$, $p^TFp=r^2+\lambda D=\lambda^2/4$, attaining the bound. The root test at $2r$ says the first-level optimum equals $(1+r)/2$ exactly when $\sum p_i/(r+p_i)\le2$.
+
+\section{Sharp operator criterion}
+For arbitrary $d_i>0$ put $a_i=p_i^2/d_i$, $s=\sum a_i$, $l=\sqrt{s^2-\sum a_i^2}$. We prove that
+\[
+ Y_p^2-Q_p^2\preceq\sum_i d_iQ_i
+ \quad\text{for every reflection menu if and only if}\quad l\le1.
+\]
+Take rows $A=[\sqrt{a_i}Y_i]$, $D=[\sqrt{a_i}Q_i]$. Then $AA^*=DD^*=Q_a$ and $AD^*=DA^*=Y_a$. By the square identity above,
+\[
+ Y_a^2-(l+s)(Q_a-lI)
+ =l\sum_i a_iP_i+\sum_{i<j}a_i a_j(X_i+X_j)^2\succeq0.
+\]
+For $l>0$, $Q_a\preceq sI$ gives $Q_a-Y_a(lI+Q_a)^{-1}Y_a\preceq lI$. Multiply out
+$(lI+D^*D)^{-1}=l^{-1}[I-D^*(lI+DD^*)^{-1}D]$ to obtain $A(lI+D^*D)^{-1}A^*\preceq I$. Taking norms gives $A^*A-D^*D\preceq lI$. At a single key the difference vanishes. Apply the bound to the column $(\sqrt{d_i}Q_i\psi)_i$, using $Y_iQ_i=Y_i$, to get sufficiency.
+
+For necessity set $C_i=I$. On the referee direct sum take rows $A_0=[\sqrt{a_i}\Gamma_i]$, $D_0=[\sqrt{a_i}I]$. Then $E=A_0^*A_0/s$ and $L=D_0^*D_0/s$ are equal-rank projections with $ELE=(1-l^2/s^2)E$ and the analogous identity for $LEL$, since $(\sum a_i\Gamma_i)^2=\sum a_i^2 I$. Thus $(E-L)^3=(l/s)^2(E-L)$. For $l>1$ their difference has zero trace and is nonzero. Choose a unit eigenvector $z=(z_i)$ of $s(E-L)$ for eigenvalue $l$. Choose $1/l<t<1$ and an orthonormal family $e_0,\ldots,e_K$ on Bob's side. Use
+\[
+ v_i=\sqrt t\,e_0+\sqrt{1-t}\,e_i,\quad
+ B_i=I-2\ket{v_i}\bra{v_i},\quad
+ \psi=\sum_i z_i\otimes e_i/\sqrt{(1-t)d_i}.
+\]
+Here $\sqrt{d_i}Q_i\psi=z_i\otimes v_i$. The right side has expectation one before normalization. The left side gives $tl$ since the diagonal blocks of $s(E-L)$ vanish and the distinct $v_i$ have inner product $t$. Normalization preserves the violation.
+
+With $d_i=2p_i(r+p_i)$ the comparison is precisely $X_p^2\preceq(rI+Q_p)^2$. Monotonicity of the positive square root and $X_p\preceq|X_p|$ give the physical value $(1+r)/2$ whenever
+\[
+ D(p)=\left(\sum f(p_i/r)\right)^2-\sum f(p_i/r)^2\le4,\qquad f(x)=x/(1+x).
+\]
+Necessity refers to the square step alone.
+
+\section{The adverse prior at fixed collision probability}
+Allow zeros in $M\ge2$ slots. Put $x_i=p_i/r$, $L=1/r$. Then $\sum x_i=L$, $\sum x_i^2=1$. Applying Cauchy--Schwarz to all other slots bounds each $x_i$ by
+\[
+ u=(L+\sqrt{(M-1)(M-L^2)})/M,\qquad q=(L-u)/(M-1).
+\]
+The vector $(u,q,\ldots,q)$ meets both constraints. If $u=q$ it is forced. Otherwise interpolate $f$ and $f^2$ separately by quadratics matching the value and derivative at $q$ and value at $u$. The remainder is a third derivative times $(x-q)^2(x-u)/6$. Since $f'''=6/(1+x)^4$ and $(f^2)'''=12(x-1)/(1+x)^5$ on $[0,u]\subseteq[0,1]$, these quadratics respectively majorize and minorize. Their sums are fixed by the constraints. The displayed vector attains both bounds and maximizes $D$. Also $\sum f\le L-1/2$ and $\sum f^2\ge1/4$ since $x_i\le1$. As $M$ grows with fixed $L$, $u\to1$, $q\to0$ and $(M-1)q\to L-1$, so the supremum is $L(L-1)$. The sharp collision-only threshold for this test is therefore $r\ge2/(1+\sqrt{17})$.
+
+\section{A conjugate pair giving a physical obstruction}
+For even $K$, take $B_i$ irreducible Clifford generators in dimension $2^{K/2}$, $C_i=\overline B_i$. In this paragraph $X,Y,Q$ denote unweighted sums. Write $B_S,\Gamma_S$ for ordered monomials. Normalized matrix vectorizations of $B_S$ form an orthonormal basis because any nonidentity monomial anticommutes with some generator and has zero trace. In the unitary coordinates $v\otimes\ket S\mapsto\Gamma_S v\otimes\ket{B_S}$, $\Gamma_i B_i$ toggles membership of $i$ with two cancelling ordering signs. The sign of $B_iC_i$ is $(-1)^{|S|-[i\in S]}$ by conjugation. Thus $X$ joins even layers $s$ to $s+1$ and $Y$ joins them to $s-1$, while $Q$ is $s$ on even layers and $K-s$ on odd layers.
+
+On the uniform even layer vector $Y^2$ acts by $s(K-s+1)$ by counting neighbors in both directions. Hence $Y^2-Q^2-2(\sqrt K+1)Q$ has expectation $s(K-2s-1-2\sqrt K)$, strictly positive at $s=2$ for even $K\ge12$. Meanwhile on each $X$ layer pair the incidence norm is $\sqrt{(K-s)(s+1)}$ by the constant row and column sums and Cauchy--Schwarz. The top of $X-Q$ is at most one there, since the diagonal entries of $I+Q$ are $1+s,K-s$ with product equal to the squared norm. Equality holds on the two constant vectors. The unpaired top layer has $X=0$. Thus the square comparison can fail even with win value only $(1+1/K)/2$.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. \emph{Towards Unconditional Uncloneable Encryption}. \href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}. \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=12}{p. 12}.
+\end{thebibliography}
+\end{document}

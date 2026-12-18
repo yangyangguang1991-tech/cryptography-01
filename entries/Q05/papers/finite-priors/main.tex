@@ -1,0 +1,189 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Finite-key and nonuniform bounds for anticommuting encodings by interpolation of moment certificates},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{finite-priors-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 056}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{0.951}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathfrak F}
+\title{Finite-key and nonuniform bounds for anticommuting encodings by interpolation of moment certificates}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We prove a bound $0.543858479+1.96\max_i\pi_i$ on simultaneous success for an arbitrary prior on anticommuting tests. For 218 uniform keys our upper bound is $0.551136244$. We use integer Gram factors at ten finite key counts and one limit point, and bound the cost of interpolation before taking absolute values. The first integer factor gives the limiting upper estimate. These estimates apply to all finite-dimensional strategies.
+\end{abstract}
+
+\section{Statement}
+In the following monogamy game, let a prior $\pi$ on $K$ keys be fixed and known, independent of the prepared state. Write $w(\pi)$ for the optimal score and $w_K$ for the uniform case. We allow arbitrary finite dimensions and arbitrary representations of the anticommuting family. The upper bounds also apply to the physical encryption game of \cite[Defs.~3--5]{bb} with a fair independent bit and no key input to the splitting channel, as follows. Use a maximally entangled state of dimension $d$, feed one half to the splitting channel and measure the transpose of the chosen traceless Clifford generator on the other half. The two outcomes have equal probability and the conditional channel inputs are $(I\pm\Gamma_i)/d$. The measurement commutes with the channel. For two or more generators tracelessness follows by conjugating by a different one. A single key needs only the trivial bound.
+\begin{thm}
+Write $u=0.543858479$. Then
+\[
+    w(\pi)\le u+1.96\|\pi\|_\infty,\qquad
+    w_K\le u+\frac{1.888}{K-6}\quad(K\ge1024).
+\]
+The bounds in the middle column below also hold, with the first row referring to the limiting uniform value.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$K$ & upper bound & interpolation coefficient bound\\\midrule
+$\infty$&0.543858479&\multicolumn{1}{c}{---}\\
+1024&0.545246806&0.475\\
+512&0.546829218&0.492\\
+320&0.548990945&0.606\\
+218&0.551136244&0.879\\
+160&0.554391400&0.844\\
+128&0.558014780&0.815\\
+96&0.563398537&1.413\\
+64&0.576330073&2.974\\
+48&0.591191096&3.238\\
+32&0.626367093&7.673\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{thm}
+Small-key entries in this table are only interpolation inputs. No optimality of these coefficients is asserted.
+
+\section{An affine family of Gram matrices}
+Consider the real normalized moments of the signed algebra of \cite[Defs.~5.11--5.12]{bdf}, symmetrized by label permutation, adjoint and family exchange. Write $b_i=\Gamma_i B_i$, $c_i=\Gamma_i C_i$ for the referee and two local reflections. A binary contraction $T$ may be replaced by the reflection with diagonal blocks $T,-T$ and both off-diagonal blocks $\sqrt{I-T^2}$, using the first summand for the state. The success operator is the average of $(I+b_i+c_i+b_ic_i)/4$. These letters square to one and moving $c_i$ past $b_j$ costs the sign $(-1)^{[i\ne j]}$. Take real expectations. Use reduced words of length at most $t=4$ with all $b$ letters first and no adjacent repetitions, renaming by first occurrence. Allow every ordered choice of $d$ distinct labels in a word as marks. The remaining distinct labels are private, padded to $t-d$ slots. For each mark use the difference of its two substitutions divided by $\sqrt2$. Thus the inner product of two rows expands over which marks agree, with a minus sign for each disagreement and unit multiplicity after averaging by symmetry. Receiver exchange and disjoint mark transpositions give commuting involutions on these templates. Sum each orbit with each character, retaining the reordering signs and dividing a nonzero sum by its common multiplicity. These are simply real linear combinations of Gram vectors. No completeness of this list is needed. Each underlying moment is bounded in absolute value by one. At $d$ marks, give each mark two possible names and use the normalized alternating difference. For $r=4-d$ private slots define $H_d$ using completely disjoint injections of the two lists of private names, disjoint also from both members of every marked pair. Define $R_d$ using one common set of private names with independent uniform permutations on each side. Include unused slots.
+\begin{lemma}
+For $K\ge10$ and $s=1/(K-6)$,
+\[
+                        H_d+s r(R_d-H_d)\succeq0 .
+\]
+\end{lemma}
+\begin{proof}
+If $r=0$ the two matrices coincide and are Gram matrices. Otherwise choose $m=\lfloor(K-2d)/r\rfloor$ disjoint sets of $r$ names. On each set average the alternating row over permutations of its private slots. The Gram matrix obtained by then averaging rows over these sets is $(1-1/m)H_d+R_d/m$. Also $R_d$ alone is a Gram matrix. We have $mr\ge K-2d-r+1=K-d-3\ge K-6$ and $r\le K-6$. Interpolate between these two matrices.
+\end{proof}
+
+Use separate blocks on character sums of rows for family exchange and the marked swaps $(1\,2),(3\,4)$ whenever available. The twenty block sizes are
+\[
+\begin{array}{c|l}
+d&\text{sizes}\\\hline
+0&25,23\\1&62,61\\2&57,56,57,56\\3&62,64,64,62\\
+4&16,14,14,16,14,16,16,14 .
+\end{array}
+\]
+Let $j$ index the blocks and $i$ the rows of the displayed table, starting at $i=0$. For each $i$ take the supplied integer matrices $X_{ij}$, $D=10^{11}$ and $Y_{ij}=X_{ij}X_{ij}^{\mathsf T}/D^2$. For the actual score $p$ define the moment functionals
+\[
+ L_i=p+\tfrac14\sum_j\langle Y_{ij},H_j\rangle,\qquad
+ J_i=\tfrac14\sum_j r_j\langle Y_{ij},R_j-H_j\rangle .
+\]
+The pairing is entrywise summation. Thus $L_i+sJ_i$ majorizes $p$ for every allowed $s$. For a functional $V$ write $U(V)$ for its constant coefficient plus the sum of absolute values of all other coefficients. Put $s_0=0$, $s_i=1/(K_i-6)$ at finite keys,
+\[
+       B_i=U(L_i+s_iJ_i),\qquad C_i=U(J_{i-1}-J_i)\quad(i>0)
+\]
+with $B_0=U(L_0)$. The middle and right columns are upward bounds on $B_i,C_i$.
+
+\paragraph{Interpolation.}
+For $s=(1-z)s_{i-1}+zs_i$ with $0\le z\le1$ use the convex combination of the two lists of positive multipliers with weights $1-z,z$. Expanding around their two endpoints gives
+\[
+             p\le (1-z)B_{i-1}+z B_i+z(1-z)(s_i-s_{i-1})C_i .
+\]
+In particular the coefficient of the last term is obtained by subtracting the two functionals before applying $U$. This preserves cancellation. On the first interval $C_1>0$, so
+\[
+   p\le B_0+s\big(1018(B_1-B_0)+C_1\big),\qquad
+   1018(B_1-B_0)+C_1=
+       \frac{226480610781570592180337}{120000000000000000000000}<1.888 .
+\]
+This proves the tail estimate and gives $K(w_K-u)<1.9$ for $K\ge1024$.
+
+\section{Finite verification and mixtures}
+Here are details of the rational calculation. The files are \texttt{fine4.json} for $i=0$, \texttt{K} followed by the key count and \texttt{.json} for $1024,512,320$, and \texttt{F} followed by the count and \texttt{.json} for the rest. Each contains the configuration, $D$ and the ordered list of factors. The common denominator $96D^2$ absorbs both the objective factor and all private permutation denominators. The file \texttt{joint.json} records triples consisting of the key count (zero for infinity), $96D^2 B_i$ multiplied by $K_i-6$ at finite keys, and $96D^2 C_i$ with initial entry zero. The first program computes the permutations on a column in advance. The second expands the two words and reorders by last occurrence, with crossings counted before cancellation. Both check these integers independently using the same row list.
+
+At the additional counts
+\[
+ \begin{gathered}
+  6,7,8,9,10,11,12,14,16,18,20,24,28,32,36,40,\\
+                  48,52,56,64,72,80,84,88,90,96,112,128
+ \end{gathered}
+\]
+use the degree-three Gram matrices with both names of each mark reserved, using the same alternating rows with private slots sampled independently on both sides from all remaining names. Their expectations form an ordinary Gram matrix. The integer factors are in the files with prefix \texttt{L}. Add the corresponding positive pairings divided by four to $p$ and apply $U$. The denominator $4D^2(K)_5$ suffices. In fact for $r=3-d$ the relative matching with $g$ common private slots has weight $(K-2d-r)_{r-g}/(K-2d)_r$ per partial bijection, by fixing the left injection. This denominator divides $(K)_5$.
+
+For clarity, the finite check loops through $k=1,\ldots,1024$ in order. Start at one, use one up to $k=3$ and $3/4$ for $4\le k\le7$ by the following direct estimate. Put $X=\sum_i(b_i+c_i)/2$, $Y=\sum_i(b_i-c_i)/2$, $D=\sum_i(I-b_ic_i)/2$ on $k$ labels. Cross-family anticommutation gives $X^2-Y^2=kI-2D$, and vector Cauchy gives $Y^2\preceq kD$. Expanding $(X-\sqrt k I)^2\succeq0$ gives $X-D\preceq\sqrt k I$ for $k-2\le2\sqrt k$. Thus the score is at most $(1+1/\sqrt k)/2\le3/4$ in the indicated range. At each available count take the minimum with the degree-three bound, and from 32 onwards also with the interpolation bound at $s=1/(k-6)$. Carry previous improvements forward since restriction to a uniformly random smaller key set preserves mean success. Calling the resulting entry $T_k$, integer arithmetic gives
+\[
+ \max_{1\le k\le1024} k(T_k-u)
+   =\frac{79826187042072121012697212271}{40738560000000000000000000000}
+   < 1.96,
+\]
+attained in this calculation at $109$. The tail estimate completes the bound at all counts.
+
+Sort $\pi$ in decreasing order and append zero. It is a mixture of uniform prefixes of lengths $k$ with weights $k(\pi_k-\pi_{k+1})$. For any one strategy, each such prefix scores at most $u+1.96/k$, including the trivial prefix of length one. Averaging gives $u+1.96\pi_1$ as claimed.
+
+\paragraph{Prior information and preparation.}
+Suppose a finite classical flag $F$ is known to the splitter. At each supported $(i,f)$ require a fair plaintext sign $s$ and, conditional on $(i,s,f)$, precisely the state $(I+s\Gamma_i)/d$. The splitter receives no further correlated system. Fixing $f$ leaves the same game with prior $\pi_i(f)=\Pr(i\mid F=f)$. The strategy may depend on $f$. Conditioning and averaging bound the physical success by
+\[
+ u+1.96\,\mathbb E_F\big[\max_i\pi_i(F)\big].
+\]
+Fairness alone is insufficient. Let $i,s,f$ be independent and uniform on five keys and two pairs of signs. With the Pauli matrices set
+\[
+ (A_i)=(X\otimes I,Y\otimes I,Z\otimes X,Z\otimes Y,Z\otimes Z),
+ \qquad \Gamma_i=A_i\otimes I_2 .
+\]
+These are anticommuting reflections. The states
+\[
+ \rho_{isf}=\frac{I_4+s A_i}{4}\otimes\frac{I_2+sf Z}{2}
+\]
+are normalized products of positive operators. Averaging over $f$ gives exactly $(I_8+s\Gamma_i)/8$. With the flag, measuring the last factor in the $Z$ basis returns $sf$ with certainty. Multiplication by $f$ recovers the sign, which the splitter sends to both parties. Success is one, whereas $u+1.96/5=0.935858479$. This example violates the conditional state requirement. The unflagged inequality is unaffected.
+
+\paragraph{A common limit for diffuse priors.}
+For clarity we prove that the physical and free-state suprema agree when output dimensions are unrestricted. From any finite strategy form the signed letters $b_i,c_i$ above and keep its state as an ancillary register. For any prescribed family $\Gamma'_i$ of ciphertext reflections, the operators $\Gamma'_i\otimes b_i$ commute with every $\Gamma'_j\otimes c_j$, since the two crossing signs cancel. Decompose the finite matrix algebra of the first family and its commutant into matching blocks of the form $M_a\otimes I_b$ and $I_a\otimes M_b$. Before the key is disclosed, measure the block index and give each receiver that index and its own tensor factor. This preserves every joint expectation because all the joint projectors are block diagonal. On a ciphertext supported in the sign-$s$ subspace of $\Gamma'_i$ the event of two correct answers is exactly $(I+b_i)(I+c_i)/4$ on the ancilla, independently of $s$. Together with maximally entangled preparation this proves equality for every representation with traceless generators.
+
+Restriction to a uniformly random smaller subset shows $w_K$ decreases weakly, so it has a limit. Permuting a tuple and using the preceding construction shows that the optimal value is symmetric in the prior and agrees with $w_k$ on any $k$-element uniform subprior. For the latter statement one can fill unused signed labels by instead using the channel just constructed for the chosen $k$ generators and arbitrary answers on the other labels. A singleton permits perfect guessing. The supremum of linear scores is convex, hence minimized at the uniform distribution. With $k=\lfloor1/\|\pi\|_\infty\rfloor$, every vertex of the probability simplex clipped by $\pi_i\le1/k$ is uniform on $k$ labels. Indeed two fractional coordinates can be varied oppositely and a single fractional coordinate cannot give total mass one. Consequently $w_K\le w(\pi)\le w_k$, proving the common limit by squeezing. Neither numerical upper estimate is asserted to be exact.
+
+\paragraph{Reproduction and limits.}
+From the \texttt{priors} calculation directory run \texttt{python -B check.py} and \texttt{python -B second.py}. Both use only the standard library, with the first also calling the degree-three computation in \texttt{small.py}. All absolute residuals are included after rounding. The numerical searches used damped steps with the objective held fixed on some iterations and released on others. The uniform limiting upper estimate obtained here is $0.543858479$.
+\begin{thebibliography}{9}
+\bibitem{bb} P. Botteron, A. Broadbent, E. Culf, I. Nechita, C. Pellegrini and D. Rochette.
+\emph{Towards Unconditional Uncloneable Encryption}.
+\href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}.
+\bibitem{bdf} P. Botteron, S. Designolle and O. Fawzi.
+\emph{Pauli Encodings \& Unclonable Encryption}.
+\href{https://arxiv.org/abs/2607.28602v2}{arXiv:2607.28602v2}, revised 31 July 2026.
+\end{thebibliography}
+\end{document}

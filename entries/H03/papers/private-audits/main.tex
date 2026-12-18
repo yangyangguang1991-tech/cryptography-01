@@ -1,0 +1,135 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Audits with isolated holders and with one prover},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{private-audits-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 121}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.035}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-1.7ex plus -1ex minus -.2ex}{0.8ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\title{Audits with isolated holders and with one prover}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We study the sample cost of private verification for a family of audit experiments with a common background parameter. The analysis compares the null audit budget with the requirements of a single-prover protocol under strict soundness.
+\end{abstract}
+
+\section*{Relation to prior work}
+We use a hidden-set formulation of the verification question. The fractional cover is the standard relaxation of a hitting-set problem. The sampling bound depends on the assumed null law~\cite{prior1}.
+
+\section{Experiments}
+Let $\mathcal F$ be a nonempty family of nonempty subsets of $[m]$. Independent private calls give Bernoulli $q$ bits on the null, $0\le q<1$. A positive $S$ forces every port in $S$ to one. A holder knows its membership bit. Holders have shared randomness independent of the input and cannot communicate during the protocol. The verifier must accept honest positives surely. The entire honest verifier view, including coins, must be simulable exactly with sample access alone. Write $v,T$ for the hard verifier and simulator budgets and $N(s)$ for the smallest sum achieving worst null acceptance at most $0<s<1$. In a sample-only audit let $J$ be the set of ports returning a zero. Define $t(s)$ to be the smallest budget for which $\max_{S\in\mathcal F}\Pr_0(J\cap S=\varnothing)\le s$. At fixed budget a minimizing randomized audit exists by compactness of the mixture simplex on finite trees.
+
+\begin{thm}
+We have $t(s)\le N(s)\le 2(t(s)+1)$. For fixed $s$ this is of order $\tau_f/(1-q)$, where $\tau_f$ is minimum total nonnegative weight giving each member weight at least one.
+\end{thm}
+\begin{proof}
+On the null run the simulator and then make fresh calls following the query list of its simulated view, stopping at the budget on invalid outputs. Fix $S$. Couple null and positive samples by marking each call independently with probability $1-q$, forcing one on $S$ only in the positive run. Until the first mark in $S$, simulator paths agree. Thus the probability of missing $S$ throughout both phases is at most $\E_S q^{N_S}$, where $N_S$ counts calls in $S$ in the honest verifier list and $0^0=1$. On the null the holders may follow the strategies for this fixed $S$. On every path giving all ones inside $S$ the likelihood relative to the positive path is $q^{N_S}$. Perfect completeness therefore bounds the expectation by $s$. This proves the lower bound.
+
+For the upper bound choose an audit with worst miss $\rho<s$ using at most $t(s)+1$ calls. An extra uniform call multiplies each miss by at most $1-(1-q)/m$. Over a finite field of size $Q$ take a target basis vector $u$. For each minimal member build a path from $0$ to $u$ using distinct new internal basis vectors and one edge per element. The edge differences are columns of $H$, labeled by those elements. The columns labeled in $S$ span $u$ if $S$ contains a member, by telescoping. Conversely in any combination giving $u$ the coefficients on each path must be constant by cancellation at internal vertices. A nonzero path coefficient requires all labels of that member. This proves the span test even for singleton paths.
+
+First use two isolated roles, with a shared uniform vector $r\in\ker H$. The first receives uniform $\alpha$ and responds $y=r+\alpha w_S$ where $Hw_S=u$ and $w_S$ uses only labels in $S$. Check $Hy=\alpha u$. Run the audit independently and send only $J$ to the other role. Compare its reply $r|_J$ with $y|_J$, restricting to all columns with those labels. On positives $J$ misses $S$, so the check always passes. Simulate the actual audit and coins, choose $y$ uniformly on the checked affine space and return $y|_J$ as second reply. This has exactly the honest conditional law.
+
+Fix cheating randomness. Responses are $y_\alpha$ and $z(J)$. Let $U_\alpha$ be the union of sets $J$ passing both checks. If the complement contains a member, conditional acceptance is at most $\rho$. Otherwise for each $i\in U_\alpha$ choose one passing set containing $i$ and mark unused ports separately. This pattern determines $y_\alpha$ on $U_\alpha$. Two distinct valid challenges with the same pattern would give a difference mapping to a nonzero multiple of $u$ supported on an unauthorized complement. This contradicts the span test. Hence there are at most $(1+2^m)^m$ exceptional valid challenges. Invalid first replies never pass. Taking $Q$ sufficiently large bounds acceptance by $\rho+(1-\rho)(1+2^m)^m/Q\le s$.
+
+For $m\ge2$ implement the first role with simultaneous messages from the local holders. Extend its output $f_\alpha(b;r)$ arbitrarily to invalid bit strings. Share independent uniform bit flips $\sigma_i$ and independent uniform vector pads $k_{i,z}$ for every holder and row $z\in\{0,1\}^m$. Only holder one receives $\alpha$ and sends the table
+\[
+ C_z=f_\alpha(\sigma^{-1}z;r)+\sum_i k_{i,z}.
+\]
+Each holder sends $d_i=\sigma_i(b_i)$ and the pads for rows with $z_i=d_i$. Decode row $d$. Every other row has its own independent unexposed pad. Thus given $y$ one can simulate uniform $d$, all sent pads, the uniquely fixed selected entry and independent uniform other entries. Only after these replies, holder $m$ receives $J$ and plays the second role. It sees neither $\alpha$ nor anyone else's messages. For fixed cheating coins the decoded reply depends only on $\alpha$ and the final reply only on $J$. Reject malformed messages. The same soundness proof applies. The simulator needs only the audit budget. For $m=1$ simply reject at the first zero and simulate by the same calls.
+
+Finally $x_i=\Pr_0(i\in J)/(1-s)$ is a fractional cover by the union bound. Its sum is at most $t(s)(1-q)/(1-s)$. Conversely sampling proportional to an optimal cover gives miss at most $(1-(1-q)/\tau_f)^t$ in $t$ calls. This proves the fixed-error order.
+\end{proof}
+\paragraph{A separation by parity.}
+Take all singletons on $m\ge2$ ports. With shared uniform even-parity mask $r$, the first $m-1$ holders receive a common fair challenge $a$ and send $y_i=r_i\oplus a b_i$, where $b_i$ is membership. The verifier completes $y$ to parity $a$. Since exactly one membership bit is set, $y_m=r_m\oplus a b_m$. Sample one uniform port $j$. Only on a zero send $j$ to the last holder and test that its reply equals $y_j$. It returns $r_j$ and never sees $a$. On positives a zero implies $b_j=0$. To simulate, sample $y$ uniformly at the specified parity and make one call. When a reply is needed it is determined by $y_j$. This gives the full view since translation by $a b$ is a bijection of parity classes independent of the sampled port.
+Fix a deterministic cheating table. Its completed words $y^0,y^1$ have opposite parity and the last holder has one reply word $z$ independent of $a$. The two Hamming distances to $z$ sum to at least one. Null rejection is at least $(1-q)/(2m)$, with equality for zero initial replies and $z=0$. Mixtures cannot improve this. For $m=3$ and $q=1/2$ the worst acceptance is $11/12$, although the single-prover theorem below requires simulator cap two. The finite example is also checked by \path{proofs/masked.py}.
+
+\section{Single prover and strict soundness}
+Now one prover knows the entire set. Assume $0<q<1$, private verifier calls with hidden timing, only ordered messages visible and almost sure termination. Let $\tau$ be the minimum size of a hitting set. With unrestricted finite verifier budget, the smallest simulator cap giving some worst null error strictly below one is zero for $\tau=1$ and $\lceil\tau/2\rceil$ otherwise.
+
+\paragraph{The size of the improvement.}
+The error cannot in general be prescribed. Take two singleton alternatives, $q=1/2$, and at most one simulator call. Let $P_i$ be the full honest verifier view under alternative $i$. Run the common exact simulator with an answer of one whenever it queries a port. Split the resulting law into subprobability measures $D_0,D_1,D_2$ according as there is no call, a call to port one or a call to port two. Their masses sum to one. Exactness and the real reply probabilities give
+\[
+ P_1\ge D_0+D_1+qD_2,\qquad
+ P_2\ge D_0+qD_1+D_2.
+\]
+Consequently all three components are supported on accepting views with only ones observed. Indeed, perfect completeness holds under both alternatives, and each port is forced under one of them.
+
+Let $N$ count actual verifier calls to port one. On those all-one views, changing port one under alternative two to return only ones multiplies path probabilities by $q^{-N}$ with the prover unchanged. Hence $\int_{\rm all\ ones}q^{-N}\,dP_2\le1$. This follows first for finite terminating paths, then by monotone convergence. On the null, using the honest prover for alternative one gives likelihood $q^N$ relative to $P_1$ on the same views. Set $u=(1,1,q)$ and $v=(1,q,1)$. Applying Cauchy--Schwarz on the disjoint union of the three components gives
+\[
+ \left(\sum_{j=0}^2\sqrt{u_jv_j}\,D_j(\Omega)\right)^2
+ \le\left(\sum_j u_j\int q^N\,dD_j\right)
+     \left(\sum_j v_j\int q^{-N}\,dD_j\right).
+\]
+The left side is at least $q$, and the last factor is at most one. The first factor is bounded above by null acceptance for this cheating strategy. Thus worst-case null acceptance is at least $1/2$ regardless of the verifier budget.
+
+\newpage For necessity when $\tau\ge2$, suppose $2T<\tau$. Every finite prefix of positive honest probability, private or public, has a witness set $D$ of at most $T$ zero ports. Indeed some fixed simulator observation path has positive probability of producing the prefix. That path still has positive probability on every member avoiding $D$, as every one is possible. The prefix is therefore possible honestly on all those members. On the null let the prover always choose any reply extending the public history with positive probability on some positive input. Inductively every positive-probability finite private history is honestly possible. To extend by a private observation choose a member avoiding the witness and the queried port, possible since $T+1<\tau$ (also for $T=0$). Both bits are then possible. To extend by a prover message choose a member avoiding the union of the witnesses for the private history and the extended public history. This is possible since $2T<\tau$. For a fixed public history the constraints on the two private tapes factor, and the verifier's fixed observations supply a separate positive likelihood. Thus the private history and the compatible public reply can be combined. Verifier decisions and public messages follow from the same tape argument. Finite strings and finite histories are countable, so perfect completeness excludes every positive-probability rejecting termination. This contradicts strict soundness.
+
+For sufficiency split a minimum hitting set into two nonempty parts of size at most $\lceil\tau/2\rceil$. Choose one secretly by a fair coin, call all its ports, and only if all return zero ask the prover to name the chosen side. Accept by default when there is no request, and otherwise exactly for a correct answer. A positive member hits at least one side, so on a request the honest prover uniquely identifies the missed side. The simulator runs the verifier and supplies its own side when needed. A cheating prover sees identical requests and must incur rejection probability at least half the smaller of the two all-zero probabilities. For $\tau=1$ query a common port once and accept only a one. The honest view is deterministic.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}.
+\end{thebibliography}
+\end{document}

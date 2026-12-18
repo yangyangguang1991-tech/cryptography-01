@@ -1,0 +1,1 @@
+{"1:zero":390,"1:P0Q1tie":84,"1:P0Q0gap":524,"1:P0Q1gap":83,"1:pattern":143,"1:P0Q0tie":29,"1:P1Q0tie":78,"1:P1Q0gap":81,"2:P1Q1gap":19,"2:pattern":3,"2:P1Q1tie":2,"2:P0Q0gap":159,"2:P1Q0gap":3,"2:P0Q1gap":2,"2:P0Q1tie":132,"2:P0Q0tie":60,"3:P0Q0gap":100,"3:P0Q1tie":56,"3:P0Q0tie":8}

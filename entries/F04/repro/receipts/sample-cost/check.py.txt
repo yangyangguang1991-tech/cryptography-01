@@ -1,0 +1,6 @@
+Zero-threshold offset passed, r = 383/32768
+m = 8 j = 6 split = 5340005703/14629590332 D = 1070050035712/1543340126205 s = 1/3 c = 2/3 r = 18862357/160000000 alpha = 19/30 eta = 41156618242/1543340126205 degree = 8
+m = 2 j = 0 split = 1/2 D = 4/5 s = 719/1000 c = 31/40 r = 25/81 alpha = 3/22 eta = 1/40 degree = 2
+m = 8 j = 6 split = 1/4 D = 3/4 s = 10935/32768 c = 1834789359/2560000000 r = 18862357/160000000 alpha = 19/30 eta = 85210641/2560000000 degree = 7
+Interior posterior checks: 256
+All exact checks passed.

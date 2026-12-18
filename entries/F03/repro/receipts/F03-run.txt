@@ -1,0 +1,30 @@
+Running five-rounds/verify-farness-bgw.py
+{
+  "all_passed": true,
+  "counts": {
+    "field_triples": 512,
+    "exact_two_point_coin_bijections": 40960,
+    "exhaustive_small_threshold_circuits": 17184,
+    "full_circuit_privacy_couplings_and_inverses": 210,
+    "single_cell_mutations_detected": 525,
+    "full_transcript_commitment_cell_couplings": 230040,
+    "distinct_opening_equations": 3584,
+    "exhaustive_finite_context_binding_strategies": 1024,
+    "optimal_joint_decoder_binomial_identities": 225,
+    "exact_parameter_inequalities": 9,
+    "post_binding_scope_counterexample": "Different B values can open differently with probability one; only same-B comparisons are used."
+  },
+  "seconds": 55.544,
+  "arithmetic": "GF(8), integers and fractions only",
+  "limitation": "Finite diagnostics and executable bijections; not a proof assistant or exhaustive proof for arbitrary T.",
+  "script_sha256": "6ab86076b67a2e5fde8a83c90b5dff52b286f63696e4563d1d0cc22c2cb80327"
+}
+Running polynomial-table/polynomial-table.cjs
+{"cases":9100,"chains":208736,"hashes":4650,"tests":[{"value":[0.515625,0.5,0.5,0.5],"tail":[0.015625,0,0,0],"negative":0},{"value":[0.5,0.625,0.5,0.625],"tail":[0,0,0,0],"negative":0},{"value":[0.5,0.5,0.4375,0.4375],"tail":[0,0,0,0],"negative":16},{"value":[0.49609375,0.5,0.5,0.5],"tail":[-0.00390625,0,0,0],"negative":0}]}
+Running reference-tables/circuit.py
+PASS {'verified': True, 'binary_table_cases': 9910, 'real_predicate_wires': 1287, 'sharing_or_multiplication_rounds': 653, 'tampered_view_detected_by_pairs': 4, 'finite_compiler_lipschitz_pairs': 10000, 'public_rounded_accepted_types': 8775}
+Running reference-tables/reference.py
+PASS {'verified': True, 'systematic_laws': 2233, 'systematic_histograms': 4300, 'pointwise_row_products': 5729, 'adaptive_transcript_support': 8192, 'delayed_opening_executions': 32768, 'distinct_opening_cases': 64, 'pair_sharing_fibres': 5120, 'degree_four_polynomials': 32768, 'detected_transcript_corruptions': 40, 'private_group_transcripts': 1024}
+Running simulation-exponents/simulation-exponents.cjs
+{"cuts":900,"records":1816,"events":184320}
+Passed 5 supplementary checks.

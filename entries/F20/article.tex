@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Optimal risk for a fixed comparison prior},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{F20-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-F20}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Optimal risk for a fixed comparison prior}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+For two explicitly specified coordinate priors, the optimal Bayes error with a hard budget of $S$ adaptive queries equals one half of the expected minimum of two likelihoods under the fair reference law. The hypotheses have equal prior, and each hidden sign is drawn once and retained. At $a=1$ the two ports have disjoint supports conditional on the signs, yet the hypotheses can have overlapping observation laws. At this endpoint the error is $\frac12\mathbb E[2^{J-T}]$, where $T$ counts core records and $J$ counts occupied boxes.
+\end{abstract}
+
+\section{Argument}
+A port-dependent sign change makes every query a draw from a single conditional law. Pre-generating draws simulates every adaptive rule, including early stopping. Averaging each fixed hidden sign gives the two column likelihoods. Their pointwise minimum gives the optimal risk. The attached proof derives the endpoint, weak-signal and dense regimes from that experiment.
+
+\section{Scope and limitations}
+The proof specifies a fixed equal-prior experiment with retained independent signs. The risk is for this experiment only. The finite calculations test its formulas. No unrestricted minimax or priority claim is made.
+
+\section{Computational evidence}
+The risk suite checks the endpoint and fixed-budget calculations. The limiting arguments are in \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F20/papers/comparison-risk/main.pdf}{the comparison of Bayes risks}.
+
+\section{Relation to prior work}
+The sampling problem of Canonne et al. motivates the experiment. We compute Bayes risk for a particular pair of priors and do not identify it with unrestricted minimax risk~\cite{prior1}.
+
+\paragraph{Supporting manuscript.} See~\cite{cry1} for details and the scope of the argument.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Optimal testing risk for two coordinate priors}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F20/papers/comparison-risk/main.pdf}{CRY-01-F20}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}.
+\end{thebibliography}
+\end{document}

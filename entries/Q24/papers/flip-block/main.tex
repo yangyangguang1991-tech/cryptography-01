@@ -1,0 +1,298 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={A selfadjoint flip block loses value in a two-source Bell guessing problem},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{flip-block-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 068}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\vect}{\operatorname{vec}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\ii}{\mathrm i}
+\title{A selfadjoint flip block loses value in a two-source Bell guessing problem}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We fix the peripheral source from the $17/32$ strategy for the anticommuting guessing game and allow an arbitrary independent central source. If the block of Bob's observable between the two peripheral bit labels is selfadjoint, the success probability is at most $531/1000$. We give a short integer certificate for the scalar inequality in the proof and exhibit the unrestricted value $17/32$ as a lower bound. The resulting gap rules out imposing selfadjointness of this block by a flag construction that keeps the peripheral source fixed.
+\end{abstract}
+
+\section{Sources and quantifiers}
+The following two-source problem occurs in constructions for the anticommuting guessing game of \cite{bb,bdf}. Let $R,F$ be qubits, $B,C$ arbitrary finite-dimensional spaces, and $B',C'$ spaces of dimensions $4,3$. All computational bases are numbered from zero. We use the convention $\vect(U)=\sum_{b,c} U_{bc}\ket{b,c}$ and write $\langle U,V\rangle=\Tr(U^*V)$, with $\|\cdot\|_{\HS}$ the associated norm. The independent source vectors are
+\[
+ \Psi=\frac1{\sqrt2}\sum_{j=0}^1\ket j_R\vect(U_j)_{BC},\quad
+ V=\frac12\sum_{k=0}^1\ket{x_k}_F
+       (\ket{k,0}+\ket{2+k,1+k})_{B'C'},
+ \quad \ket{x_k}=\frac{\ket0+(-1)^k\ket1}{\sqrt2}.
+\]
+Here $U_j:C\to B$ satisfy $\|U_0\|_{\HS}^2+\|U_1\|_{\HS}^2=2$. There is no constraint on either norm separately or on their inner product.
+
+Bob and Charlie guess the outcomes of $Z_R Z_F$ and $X_R X_F$, respectively, using Hermitian contractions $P$ on $BB'$ and $Q$ on $CC'$. Write
+\[
+ J=Z_R Z_F P,\qquad L=X_R X_F Q,\qquad
+ p=\tfrac14\langle I+J+L+JL\rangle_{\Psi\otimes V}.
+\]
+This is the joint success probability since the two target observables commute. Group the $B'$ basis $\ket{2t+k}$ by $k\in\{0,1\}$, identifying the two resulting spaces with the same space $B\otimes\mathbb C^2$ by $b,t$. Our flip block is
+\begin{equation}\label{flip}
+     M_{(b,t),(b',t')}=P_{4b+2t,\,4b'+2t'+1}.
+\end{equation}
+It maps the $k=1$ space into the $k=0$ space using these fixed identifications. The opposite block is $M^*$.
+
+\begin{thm}\label{gap}
+For all choices of $\Psi,P,Q$ as above with $M=M^*$, one has
+\[
+                 p\le \frac{531}{1000}.
+\]
+For the same $V$, there are choices with $M$ unitary and $p=17/32$. The gap is at least $1/4000$. The upper bound allows arbitrary additional finite-dimensional shared auxiliary states independent of $V$, absorbed into the central source. It also allows mixed central states by purification with a local auxiliary register.
+\end{thm}
+
+The restriction concerns the block in \eqref{flip}. Bob's full observable can be a Hermitian unitary even when $M$ is a nonselfadjoint unitary. A change that allows the embeddings of the two $k$ spaces to depend on additional parameters can change the meaning of the restriction. The theorem concerns the displayed source and identification, with all auxiliary registers outside $V$.
+
+\section{Projection onto the first correct guess}
+Only the two off-diagonal blocks of $P$ in $k$ occur in $p$. Indeed the terms containing $P$ also contain $Z_F$, which flips $k$, with $X_F$ at most contributing a sign. We can therefore set the diagonal blocks to zero. If $M=M^*$ is a contraction, replace it by
+\[
+      \begin{pmatrix}M&\sqrt{I-M^2}\\\sqrt{I-M^2}&-M\end{pmatrix}
+\]
+on adjoining a qubit in $\ket0$ to $B$. This yields a selfadjoint unitary flip block without changing the score. In the rest of this section it suffices that $M$ is unitary. Then $P=\left(\begin{smallmatrix}0&M\\M^*&0\end{smallmatrix}\right)$ is a reflection.
+
+Let $A_t:B\to B\otimes\mathbb C^2$ be $A_t u=u\otimes\ket t$. Order Charlie's columns by $C'$ first and $C$ second. Define the horizontal concatenation
+\[
+ Y_j=\frac1{\sqrt2}\left[
+  (A_0+(-1)^j M A_0)U_j\ ,\quad
+  A_1 U_j\ ,\quad (-1)^j M A_1 U_j\right].
+\]
+The transpose below is in this order of Charlie's basis. We claim that
+\begin{equation}\label{proj}
+     16p=\|Y_0\|_{\HS}^2+\|Y_1\|_{\HS}^2+
+                 2\Re\Tr(Y_0^*Y_1 Q^{\mathsf T}).
+\end{equation}
+For a reflection $Q$ this equals $\|Y_0+Y_1 Q^{\mathsf T}\|_{\HS}^2$. In optimising $Q$ at fixed other variables it suffices to use reflections, since the objective is affine and a Hermitian linear functional is maximised on the Hermitian unit ball by a sign matrix.
+
+To prove \eqref{proj}, the two $k$ coordinates before the $J=1$ projection, at fixed $j$, are
+\[
+     \frac{[A_0 U_j,A_1 U_j,0]}{2\sqrt2},
+       \qquad \frac{[A_0 U_j,0,A_1 U_j]}{2\sqrt2}.
+\]
+The positive eigenspace of $J$ there is parametrised isometrically by $\xi\mapsto(\xi,(-1)^j M^*\xi)/\sqrt2$. Applying the adjoint of this isometry to the two coordinates gives $Y_j/(2\sqrt2)$. The action of $L$ in the new coordinates is to flip $j$ and multiply on the right by $Q^{\mathsf T}$, since $X_F$ contributes $(-1)^k$. Evaluating $(I+L)/2$ proves the claim.
+
+Write $\rho_j=U_jU_j^*$ and $H=(A_0^* M A_0+A_0^* M^* A_0)/2$. Expanding the norms in \eqref{proj} gives
+\begin{equation}\label{objective}
+   8p-2=\tfrac12\Tr H(\rho_0-\rho_1)+\Re\Tr(Y_0^*Y_1 Q^{\mathsf T}).
+\end{equation}
+Only an upper bound is needed, so the last factor $Q^{\mathsf T}$ may be relaxed to any contraction in the trace pairing.
+
+\section{Two coupled rows}
+Assume $M$ is a selfadjoint unitary. Adding unused dimensions to $B$ lets us arrange equal multiplicities of its two signs. In fact, if $M$ on $2n$ dimensions has positive multiplicity $r$, add $|r-n|$ dimensions to $B$, using both new $t$ slots for the less frequent sign. Extend $U_j$ by zero rows. With $t$ as block index we can then write
+\begin{equation}\label{cs}
+   M=\begin{pmatrix}
+       2D-I&2ST\\
+       2T^*S&T^*(I-2D)T
+   \end{pmatrix},\qquad S=\sqrt{D(I-D)}
+\end{equation}
+with $0\preceq D\preceq I$ diagonal and $T$ unitary. Indeed, a column isometry onto the range of $(I+M)/2$ consists of two square blocks. By a singular value decomposition of its top block and a common change of basis on $B$, we can take the top block to be $\sqrt D$. The bottom block then has the form $T^*\sqrt{I-D}$ by polar decomposition, extending the partial isometry to a unitary.
+
+Set $Y=T U_0$ and $Z=T U_1$. On the last two block columns of each $Y_j$ perform the same Hadamard change of basis, leaving the first block unchanged. In these coordinates $Y_0^*Y_1$ becomes
+\begin{equation}\label{matrix}
+ \mathcal K=
+ \begin{pmatrix}
+ 0&0&\sqrt2\, U_0^*S Z\\
+ 0&0&Y^*(I-D) Z\\
+ -\sqrt2\,Y^* S U_1&Y^*D Z&0
+ \end{pmatrix}.
+\end{equation}
+In fact the last two new blocks of $Y_0$ have left factors $(I+M)A_1/2,(I-M)A_1/2$, and those of $Y_1$ have them in reverse order. Orthogonality of the two projections and \eqref{cs} give \eqref{matrix}.
+
+For a contraction $N$ in the same coordinates with block indices $1,2,3$, let
+\[
+       C_1=N_{31},\quad B_1=N_{32},\qquad
+       C_2=-N_{13}^*,\quad B_2=N_{23}^* .
+\]
+Each pair obeys $C_a C_a^*+B_a B_a^*\preceq I$, using one block row and one block column of $N$. Consequently
+\begin{align}
+ \Re\Tr(\mathcal K N)
+   ={}&\sqrt2\Re\langle U_0,S Z C_1\rangle+
+       \sqrt2\Re\langle U_1,S Y C_2\rangle \notag\\
+      &+\Re\langle Y,(I-D) Z B_1\rangle+
+        \Re\langle Z,D Y B_2\rangle .\label{pair}
+\end{align}
+
+Put $k_0=196/1000$. Subtract $k_0 I$ from both $I-D$ and $D$ on the second line of \eqref{pair}. Restore the subtracted quantity as
+\[
+         k_0\Re\bigl(\langle U_0,U_1 B_1\rangle+
+                         \langle U_1,U_0 B_2\rangle\bigr)
+\]
+by unitarity of $T$. This identity holds after summing over rows. We can now bound the rewritten expression row by row.
+
+For a row with diagonal entry $d$ of $D$, put $x=1-d$, $m=xd$, and let $u,v,y,z$ denote the Euclidean norms of the corresponding rows of $U_0,U_1,Y,Z$. The restored term costs at most $2k_0uv$ on that row. The two entries involving right multiplication by $C_1,B_1$ contribute at most $z\sqrt{2mu^2+(x-k_0)^2 y^2}$ by Cauchy--Schwarz, since the squared norms of the row of $Z$ multiplied by $C_1$ and $B_1$ sum to at most $z^2$. Applying the other row inequality gives the remaining square root in the next lemma.
+
+\begin{lem}\label{scalar}
+For $0\le x\le1$, $d=1-x$, $m=xd$, and nonnegative $u,v,y,z$, we have, with $\lambda=117/1000$ and $g=1014/1000$,
+\begin{align*}
+ &2k_0uv+z\sqrt{2mu^2+(x-k_0)^2y^2}
+              +y\sqrt{2mv^2+(d-k_0)^2z^2}\\
+ &\hspace{23mm}\le (x+\lambda)u^2+(d+\lambda)v^2+
+                      \tfrac g2(y^2+z^2).
+\end{align*}
+\end{lem}
+\begin{proof}
+By swapping $x,d$ and $(u,y),(v,z)$ we may assume $0\le x\le1/2$. Let $e\ge|x-k_0|$ and $f\ge|d-k_0|$. We use positive $t,s$ satisfying
+\begin{equation}\label{weights}
+      e^2t+1/s=g,\qquad f^2s+1/t=g .
+\end{equation}
+Apply $ab\le (t a^2+b^2/t)/2$ to the first square root times $z$, with $a$ the square root, and use $s$ for the second one. Equations \eqref{weights} control the $y,z$ coefficients. For the remaining quadratic form it suffices that
+\begin{equation}\label{det}
+    a_0=x+\lambda-tm>0,\qquad
+    b_0=d+\lambda-sm>0,\qquad a_0b_0\ge k_0^2 .
+\end{equation}
+
+Here is a finite integer certificate covering the full interval. Set
+\[
+       L=2000,\qquad K=L k_0=392,\qquad R=L\lambda=234,\qquad G=Lg=2028.
+\]
+For $j=0,\ldots,999$ and $j/L\le x\le(j+1)/L$, use the following integers:
+\begin{align*}
+ E &= \max\{|j-K|,|j+1-K|\}, & F &= L-j-K,\\
+ D_0 &= G^2-E^2-F^2,& \Delta &=D_0^2-4E^2F^2,\\
+ H_0 &=D_0+\lfloor\sqrt\Delta\rfloor,&
+ m_0 &=(j+1)(L-j-1),\\
+ T_0 &=2E^2+H_0,& S_0&=2F^2+H_0,\\
+ A_0' &=(j+R)T_0-2Gm_0,& B_0'&=(L-j-1+R)S_0-2Gm_0 .
+\end{align*}
+The integer checks are
+\[
+ D_0>0,\quad \Delta\ge0,\quad A_0'>0,\quad B_0'>0,\quad
+       A_0'B_0'-K^2 T_0 S_0\ge0 .
+\]
+They can be reproduced using the loop below. All products use unbounded integers and \texttt{isqrt} is the floor of the nonnegative square root.
+\begin{verbatim}
+from math import isqrt
+L, K, R, G = 2000, 392, 234, 2028
+for j in range(1000):
+    E, F = max(abs(j-K), abs(j+1-K)), L-j-K
+    D = G*G-E*E-F*F
+    delta = D*D-4*E*E*F*F
+    assert D > 0 and delta >= 0
+    H = D + isqrt(delta)
+    T, S = 2*E*E+H, 2*F*F+H
+    m = (j+1)*(L-j-1)
+    A, B = (j+R)*T-2*G*m, (L-j-1+R)*S-2*G*m
+    assert A > 0 and B > 0 and A*B >= K*K*T*S
+\end{verbatim}
+
+To see sufficiency, take $e=E/L$, $f=F/L$. They bound the indicated absolute values throughout the interval. Put
+\[
+ h=\frac{D_0+\sqrt{\Delta}}{2L^2},\qquad
+       t=\frac{g}{e^2+h},\quad s=\frac{g}{f^2+h}.
+\]
+Then $h>0$ and $(e^2+h)(f^2+h)=g^2h$, proving \eqref{weights}. The floor in $H_0$ gives upper bounds $t\le 2GL/T_0$, $s\le 2GL/S_0$. Also $m\le m_0/L^2$ by monotonicity up to $1/2$. Hence $a_0\ge A_0'/(LT_0)$ and $b_0\ge B_0'/(LS_0)$. The integer checks prove \eqref{det} on the closed interval, completing the proof.
+\end{proof}
+
+Summing Lemma~\ref{scalar} over the rows and using $\|Y\|_{\HS}=\|U_0\|_{\HS}$ and $\|Z\|_{\HS}=\|U_1\|_{\HS}$ gives
+\[
+ \Re\Tr(\mathcal K N)
+ \le \Tr\big((I-D)\rho_0+D\rho_1\big)
+       +(\lambda+g/2)\Tr(\rho_0+\rho_1).
+\]
+In \eqref{objective}, $H=2D-I$. The terms containing $D$ cancel to give
+\[
+ 8p-2\le (\tfrac12+\lambda+g/2)\Tr(\rho_0+\rho_1)
+        =2\cdot\frac{1124}{1000}.
+\]
+This proves $p\le531/1000$ for all dimensions in Theorem~\ref{gap}.
+
+\section{An unrestricted witness}
+For completeness we give the two-source strategy achieving the other side of the separation. Take $\dim B=3$, $\dim C=4$, and use
+\[
+     \Psi=\frac12\sum_{j=0}^1 \ket j_R
+                (\ket{0,j}+\ket{1+j,2+j})_{BC}.
+\]
+For the table only, order $BB'$ by $4b+b'$ and $CC'$ by $3c+c'$, starting at zero. The nonzero upper triangular entries below and their Hermitian conjugates specify $P,Q$. Set $a=\sqrt6/4$.
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Entry & Positions in $P$ & Positions in $Q$\\
+\midrule
+$-\ii$ & $(0,1)$ & $(0,3)$\\
+$1$ & $(6,11),(7,10)$ & $(8,10)$\\
+$-1$ & & $(7,11)$\\
+$1/2$ & $(2,3)$ & $(6,9)$\\
+$a$ & $(2,5),(2,9),(3,8)$ & $(2,9),(4,6),(5,6)$\\
+$-a$ & $(3,4)$ & $(1,9)$\\
+$3/4$ & $(4,5)$ & $(1,4)$\\
+$-3/4$ & $(8,9)$ & $(2,5)$\\
+$1/4$ & $(5,8)$ & $(2,4)$\\
+$-1/4$ & $(4,9)$ & $(1,5)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Multiplication gives $P^2=Q^2=I$ using $a^2=3/8$. Since every entry of $P$ connects opposite $k$ labels, $M$ is unitary. Its first diagonal entry $-\ii$ precludes selfadjointness.
+
+For branch indices $s,t\in\{0,1\}$ of $\Psi,V$, the local basis indices are
+\[
+       b(j,k,s,t)=4s(1+j)+2t+k,\qquad
+       c(j,k,s,t)=3(j+2s)+t(1+k).
+\]
+The sixteen terms have amplitude $1/4$. For $J$ the flip of $k$ has sign $(-1)^j$ and the unchanged Charlie index requires $t=t'=0$ and $s=s'$. The $s=0$ part cancels over $j$ and the other four terms each give $3/4$ before the amplitude weight. Similarly $L$ flips $j$ with sign $(-1)^k$, requiring $s=s'=0$ and $t=t'$. Only $t=1$ contributes after summing over $k$. Thus $\langle J\rangle=\langle L\rangle=3/16$. In $JL$ both labels flip, with sign $-(-1)^{j+k}$. For each fixed $j,k$ the signed products of the corresponding $P,Q$ entries, with row $s't'$ and column $st$ in order $00,01,10,11$, are
+\[
+       \begin{pmatrix}
+          1&0&0&0\\
+          0&1/8&3/8&0\\
+          0&3/8&1/8&0\\
+          0&0&0&1
+       \end{pmatrix}.
+\]
+This gives $\langle JL\rangle=3/4$ and $p=17/32$, completing Theorem~\ref{gap}. The accompanying \texttt{check.py} checks the entire scalar certificate and this witness with integer arithmetic. No assertion of unrestricted optimality is needed for the separation.
+
+\begin{thebibliography}{9}
+\bibitem{bb} P.~Botteron, A.~Broadbent, E.~Culf, I.~Nechita, C.~Pellegrini and D.~Rochette.
+\emph{Towards Unconditional Uncloneable Encryption}.
+\href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}.
+\bibitem{bdf} P.~Botteron, S.~Designolle and O.~Fawzi.
+\emph{Pauli Encodings \& Unclonable Encryption}.
+\href{https://arxiv.org/abs/2607.28602v2}{arXiv:2607.28602v2}, Section~5.4.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,227 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Integer certificates for a strict level-three gap in anticommuting encodings from 41 labels onward},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{level-three-gap-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 088}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Inj}{\operatorname{Inj}}
+\newcommand{\gram}{\mathcal M}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\title{Integer certificates for a strict level-three gap in anticommuting encodings from 41 labels onward}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+For the anticommuting scenario algebra, we exhibit feasible level-three moment functionals strictly above the conjectured game value for every $K\ge41$. A weaker test that excludes both members of each marked pair from the remaining labels already admits a strict gap for every $K\ge38$. We give a direct proof of completeness for a different choice of the private labels, valid at any word level. The proof uses zero-marginal arrays on ordered injections. Additional primal and dual certificates show that the limiting level-three value rounds to $0.555608130894$ at twelve decimal places. The witnesses concern the relaxation. They do not determine the physical game values.
+\end{abstract}
+
+\section*{Relation to prior work}
+Botteron et al. prove the noiseless bound for $2\le K\le7$ in \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=17}{Section 4.2} and give the first-level value in \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=21}{Theorem 9}. Botteron, Designolle and Fawzi report numerical comparisons through $K=17$ at level two and $K=40$ at level three in \href{https://arxiv.org/pdf/2607.28602v2\#page=24}{their analysis of Pauli encodings}. The moment method builds on the hierarchy of Navascués, Pironio and Acín~\cite{prior1}. The zero-noise specialization of \href{https://doi.org/10.5281/zenodo.25157931}{Conway's Theorem 1(1)} also covers $2\le K\le7$.
+
+\section{The precise level}
+Use the algebra and moment relaxation in Definitions 5.11 and 5.12 of \cite{bdf}. The generators $b_i,c_i$ for $1\le i\le K$ are Hermitian involutions, and
+\[
+            b_i c_j=(-1)^{\ind_{\{i\ne j\}}}c_j b_i .
+\]
+Write a word as signed integers, positive for $b$ and negative for $c$. Move the $b$ letters to the left, keeping order within each family, and cancel adjacent equal letters within each family. The sign is the parity sign of the number of crossings with unequal labels before cancellation. This reduction is consistent because an adjacent cancellation changes the crossing count by an even number, and each permitted interchange changes it by the prescribed parity. Within each family reduction by adjacent cancellations has unique output, for example by the stack algorithm.
+
+At word level $t$, take a normalized moment functional $L$ on reduced words through length $2t$, respecting signs and the adjoint, with positive semidefinite matrix
+\[
+        \gram_{u,v}=L(u^*v),\qquad |u|,|v|\le t .
+\]
+The maximum of
+\[
+          \frac14+\frac{1}{4K}\sum_{i=1}^K L(b_i+c_i+b_ic_i)
+\]
+is denoted by $\omega_t(K)$. We may average over key permutations, family exchange and complex conjugation. Thus it suffices to consider real invariant moments. At the optimum their objective is $(1+2L(b_1)+L(b_1c_1))/4$. Every moment has absolute value at most one since it is, up to sign, an entry of a positive matrix with unit diagonal. This also gives compactness.
+
+The comparison value is $p_K=(1+1/\sqrt K)/2$, conjectured for the physical game in \cite[Eq.~(16)]{bdf}. The numerical study in \cite[PDF p.~24]{bdf} reports agreement through $K=40$ and gives a level-three limiting value of approximately $0.555608131$. We address strict separation by a direct primal construction.
+\begin{thm}\label{gap}
+One has $\omega_3(K)>p_K$ for all integers $K\ge41$. The relaxation with the reserved pairs defined below has value strictly above $p_K$ for all $K\ge38$, even with the individual moment bounds $|L(w)|\le1$. Moreover
+\[
+         \lim_{K\to\infty}\omega_3(K)\ \ge\
+              \frac{2222432523146414}{4\cdot 10^{15}}.
+\]
+\end{thm}
+The finite certificates furnish feasible truncated moments. They do not furnish physical strategies or establish equality for smaller $K$. Section~\ref{infty} sharpens the limit bound on both sides.
+
+\section{A complete block test without irreducible representations}
+For $K\ge2t$, a word pattern records a reduced word using slots $1,\ldots,r$ in order of first appearance of their absolute values. Its actual labels are an ordered injection of $r$ elements into $[K]$. For $0\le d\le t$ choose any ordered list of $d$ distinct occupied slots of a pattern. Call these marks $1,\ldots,d$ in the chosen order, and number its remaining slots $d+1,d+2,\ldots$ in order of first appearance. The resulting word is a seed. We retain every ordering of the marks. Unused private slots can be added up to a total of $t$ slots.
+
+Let $e_w$ be the formal coordinate vector of word $w$. For a seed $u$ and an ordered tuple $a\in\Inj(d,K)$ of distinct labels define
+\[
+  V_u(a)=\frac1{(K-d)_{t-d}}
+             \sum_{x} e_{u[a,x]},\qquad
+  (n)_l=n(n-1)\cdots(n-l+1).
+\]
+Here $x$ is an ordered injection for all $t-d$ private slots from the labels outside $a$, and $u[a,x]$ substitutes the indicated names while retaining the signs. Padding unused slots does not affect the average. For a real array $f$ on these marked tuples, put $V_u(f)=\sum_a f(a)V_u(a)$. Define
+\[
+    \Delta_d(a)=2^{-d/2}\prod_{i=1}^d
+                     (\ind_{\{a_i=i\}}-\ind_{\{a_i=d+i\}}).
+\]
+For $d=0$ the empty array is the scalar one. The complete block $B_d(K)$ has entries
+\[
+    B_d(K)_{u,v}=V_u(\Delta_d)^{\mathsf T}\gram V_v(\Delta_d).
+\]
+The \emph{reserved-pair} block uses instead the average over labels outside \emph{all} of $1,\ldots,2d$ whenever $\Delta_d(a)\ne0$. The reserved-pair relaxation tests only these latter blocks for positivity, retaining the same normalization, symmetry and moment identities. Every invariant positive moment matrix passes both tests.
+
+\begin{lem}\label{complete}
+For any real invariant symmetric word matrix, positivity of all the complete blocks is equivalent to positivity of the full matrix.
+\end{lem}
+\begin{proof}
+Let $\mathcal H_d$ consist of the arrays on $\Inj(d,K)$ with zero sum in each coordinate when all other coordinates are fixed. For $d=0$ take all scalars. The vectors $V_u(f)$ with $f\in\mathcal H_d$, over all $d,u$, span the full word space. Indeed the orthogonal complement of $\mathcal H_r$ is the span of arrays pulled back by forgetting a coordinate, by taking adjoints of the marginal sums. Induction therefore writes an arbitrary array on $r$ occupied slots as a sum of zero-marginal arrays on subsets of the slots, pulled back to all $r$ slots. The corresponding formal linear combinations of words are the displayed vectors up to positive factors counting completions.
+
+Consider the entries $V_u(a)^{\mathsf T}\gram V_v(b)$ for orders $d,e$. They depend only on the partial matching of the two marked tuples given by equal labels. Indeed the private averages use the full complements of the chosen marks, so they are equivariant under all label permutations. Any function of the matching is a linear combination of indicators that it contains a specified partial matching. This follows by inclusion-exclusion, and the condition $K\ge2t$ permits every matching.
+
+On contracting with arrays $f\in\mathcal H_d$ and $g\in\mathcal H_e$, a containment indicator vanishes if it omits any marked coordinate on either side. The sum over the omitted coordinate is free apart from distinctness on its own side. Thus different orders are orthogonal. For equal orders the surviving bilinear form between two seeds is
+\[
+              \sum_{\pi\in S_d} C_{u,v,\pi}\langle f,P_\pi g\rangle,
+\]
+where $P_\pi$ permutes tuple coordinates, using the same action for all seeds.
+
+The $d!$ coordinate permutations of $\Delta_d$ are orthonormal by disjointness of their supports and lie in $\mathcal H_d$. On their span the coordinate permutations act by the regular representation. Testing the last display on this span for every seed simultaneously gives a positive form. Indeed $V_u(P_\pi\Delta_d)$ is $V_{u'}(\Delta_d)$ for a reordering $u'$ of the marks, already among the tested seeds. The larger list of vectors allowing all these permutations only repeats rows and columns. Finally the full array space on $\Inj(d,K)$ is the orthogonal sum of copies of the regular representation, one for each unordered label set. On each copy the same displayed expression is positive with the same coefficients $C_{u,v,\pi}$. Its restriction to zero-marginal arrays is thus positive. By the spanning statement this proves the lemma.
+\end{proof}
+
+\paragraph{Computing both tests.}
+Use a partial matching $\pi$ of the left and right sets of $t$ slots. A mark can match another mark only at the same position. Let $s$ count matched mark pairs and set
+$u_\pi=2t-|\pi|-2d+s$.
+For the reserved-pair test also forbid all matches between a private slot and a mark. Form the signed moment of the reversed left word followed by the right word, identifying exactly the matched slots. Sum this entry over all allowed matchings with weights
+\[
+   (-1)^{d-s}
+   \begin{cases}
+     (K-2d+s)_{u_\pi}/(K-d)_{t-d}^{\,2},&\text{complete},\\[2pt]
+     (K-2d)_{u_\pi}/(K-2d)_{t-d}^{\,2},&\text{reserved pairs}.
+   \end{cases}
+\]
+For each fixed pattern of equal marks there are $2^d$ choices of their orientations with common sign $(-1)^{d-s}$, cancelling the normalization $2^{-d}$ from the two arrays. The number of different labels used is $2t-|\pi|$, of which $2d-s$ are already prescribed. The remaining distinct labels can be assigned injectively from $K-2d+s$ labels for the complete test and $K-2d$ for the reserved-pair test. This proves the formula including padded slots.
+
+\section{Restriction and the infinite blocks}
+Restricting a symmetric level-$t$ feasible functional to fewer labels preserves the objective and positivity by principal submatrices. Symmetrization can always precede restriction, so $\omega_t(K)$ is nonincreasing in $K$. We do not need any such monotonicity for the reserved-pair test.
+
+As $K\to\infty$ both weight formulas keep precisely the matchings with $u_\pi=2(t-d)$, that is, no matches involving a private slot. Each retained weight tends to $(-1)^{d-s}$. Write $B_d(\infty)$ for the resulting matrix. A common symmetric assignment on all word patterns through length $2t$ satisfying the moment identities and positivity of every $B_d(\infty)$ gives a feasible full moment functional at every finite $K$.
+
+To see this directly, for each subset $T\subseteq[K]$ of size $d\le t$ take the linear map $R_T$ sending a word basis vector to zero if the word is missing any label of $T$. Otherwise send it to its seed coordinate with the labels of $T$ marked in increasing order and the other labels made private. Then the full matrix for the assignment is
+\[
+                  \gram=\sum_{T\subseteq[K],\,|T|\le t}
+                    R_T^{\mathsf T} B_{|T|}(\infty) R_T.
+\]
+Indeed for an entry with common label set $S$, write $m(A)$ for the signed entry when only $A\subseteq S$ remains shared, using fresh abstract private names otherwise. A set $T\subseteq S$ contributes
+$\sum_{A\subseteq T}(-1)^{|T|-|A|}m(A)$, so summing yields $m(S)$ by inclusion-exclusion. This proves the assertion. Conversely a subsequence of symmetric optimizers as $K\to\infty$ has convergent moments by the unit bounds and the fixed finite list of patterns. Its limit passes each limiting block by the weight formula. Hence the infinite block optimization gives exactly the fixed-level limit.
+
+\section{Exact primal witnesses}
+The data file \texttt{points.json} contains thirteen pairs of an anchor and a list of $175$ signed integers. For ordinary positive anchors the denominator is $10^{12}$, and the anchor zero denotes infinity with denominator $10^{15}$. To specify the list, for a word take its reversal or itself and apply either family exchange or the identity. For each resulting word reduce as above and rename labels by order of first appearance of their absolute values. Take the lexicographically least signed integer tuple, ignoring its crossing sign for the comparison. If both signs occur at this tuple the moment must vanish. Otherwise use the common sign times the entry indexed by that tuple. This rule respects adjoints, exchange, relabelling and signed word reduction. In particular changing an adjacent mixed pair changes each transformed normal form by precisely the required sign. Enumerating all reduced patterns through degree six gives $176$ retained tuples. The empty word has moment one, and the others are stored in increasing lexicographic order.
+
+The following table gives the numerator $N$ of the objective with common denominator $4\cdot10^{15}$. Every finite complete anchor gives the stated interval by restriction. The last three rows concern only the reserved-pair test.
+\[
+ \begin{array}{c|c|r}
+  \text{anchor}&K&N\\\hline
+  \infty&81,\ldots&2222432523146414\\
+  80&59,\ldots,80&2262205090251000\\
+  58&52,\ldots,58&2279679126123000\\
+  51&48,\ldots,51&2289069309690000\\
+  47&46,47&2296221285061000\\
+  45&45&2300575402051000\\
+  44&44&2303045421874000\\
+  43&43&2305776531869000\\
+  42&42&2308846656985000\\
+  41&41&2312349547920000\\\hline
+  40&40&2316745240361000\\
+  39&39&2320425062344000\\
+  38&38&2324451429041000
+ \end{array}
+\]
+\begin{proof}[Proof of Theorem~\ref{gap}]
+Run \texttt{python -B check.py} in this directory. The verifier uses only the Python standard library, recomputes the word and seed lists, and constructs the four matrices of orders $17,33,42,24$ directly from the matching formula. It uses all ordered markings and performs no further symmetry compression. For a finite anchor, multiply by $10^{15}$ and by the square of the relevant private injection count to clear denominators. For the infinite anchor only the factor $10^{15}$ is needed.
+
+Each resulting integer matrix passes the following exact test. Start with previous pivot $h=1$. At each step check that the top left entry $p$ is positive, write the remaining column as $v$ and the trailing square as $A$, and replace the matrix by $(pA-vv^{\mathsf T})/h$. Check all divisions for exactness and set $h=p$. Since each step takes a positive multiple of a Schur complement, success implies strict positive definiteness. All $52$ matrices pass, and all moments have modulus at most one.
+
+For each table row, put $D=10^{15}$ and let $l$ be the first integer in its interval. The computed numerator satisfies
+\[
+                 N>2D,\qquad l(N-2D)^2>4D^2 .
+\]
+These integer checks give $N/(4D)>p_l\ge p_K$ throughout the interval. Lemma~\ref{complete}, restriction, and the infinite construction give the complete level-three assertion. Every complete feasible point passes the reserved-pair conditions as well, and the last three rows finish that test. The infinite anchor also gives the claimed lower bound on the limit.
+\end{proof}
+
+
+\section{A certified twelve-place value at infinity}\label{infty}
+We sharpen the infinite witness and pair it with a dual bound. Set $D=10^{15}$. The file \texttt{dual.json} consists of a list of $175$ primal integers in the same order and scale as the infinite anchor in \texttt{points.json}, followed by twelve packed triangular arrays. The command \texttt{python -B upper.py} checks both sides of the following interval, using \texttt{check.py} for the common word conventions and the primal matrix test.
+\begin{equation}\label{bracket}
+  \frac{2222432523575984}{4D}
+  \ \le\ \lim_{K\to\infty}\omega_3(K)\
+  \le\ \frac{2222432523577299275113031307609}{4D^2}.
+\end{equation}
+For the first inequality the same four integer positive definiteness checks apply. We detail the second.
+
+At each $d$, use linear combinations of the seeds in $B_d(\infty)$. For each row use the signed family exchange and, when $d\ge2$, also exchange the names of marks 1 and 2. In each case reorder the word, retaining the crossing sign and renumbering private slots by first appearance. On an orbit representative take all signed sums of images with the characters of this group of order two or four. Combine repeats, omit zero rows and divide each remaining row by the common absolute value of its nonzero coefficients. Call the resulting real coefficient matrices $C_j$, one for each order and each character. The twelve matrices
+$A_j=C_jB_d(\infty)C_j^{\mathsf T}$ are positive for every feasible assignment, regardless of whether these combinations span. Their row counts in file order are
+\[
+                   9,8,\quad 17,16,\quad 10,11,11,10,\quad 6,6,6,6.
+\]
+For unambiguous ordering, the verifier traverses patterns in depth-first order starting with the empty word. It tries absolute values in increasing order, positive sign first, and retains only reduced extensions in first-appearance order. For each pattern it takes ordered markings in lexicographic order and keeps the first representative of each orbit. Characters are in binary order with family exchange the low bit. Each array records a lower triangular matrix $R_j$ row by row including the diagonal.
+
+Write $y_w$ for the real canonical moments, including $y_\varnothing=1$, and let $P(y)=1+2L(b_1)+L(b_1c_1)$. Expand the linear form
+\[
+ D^2 P(y)+\sum_j\operatorname{Tr}(R_j R_j^{\mathsf T} A_j(y))
+       =\sum_w a_w y_w ,
+\]
+using $y_\varnothing$ for the constant. All coefficients $a_w$ are integers. Each trace is nonnegative, and every feasible moment has modulus at most one by the finite restriction proved above. Thus
+\[
+    D^2 P(y)\le a_\varnothing+\sum_{w\ne\varnothing}|a_w|
+              =2222432523577299275113031307609 .
+\]
+The last equality is checked by direct integer summation in \texttt{upper.py}. Dividing by $4D^2$ proves \eqref{bracket}. In particular the limit rounds to $0.555608130894$ at twelve decimal places, in agreement with the numerical result in \cite{bdf} at the reported precision.
+
+\paragraph{Discovery.}
+The rational data were obtained by a floating-point search maximizing the linear objective plus a decreasing positive multiple of the sum of block log determinants. For the extra dual certificate we started with scaled inverse blocks, reduced the stationarity residual by least squares in coordinates conjugated by their Cholesky factors, and rounded the resulting triangular factors. Only the stored integers and the exact verification are used in the proof. No claim of optimality of these feasible points is made.
+
+\begin{thebibliography}{9}
+\bibitem{bdf} P. Botteron, S. Designolle and O. Fawzi.
+\href{https://arxiv.org/pdf/2607.28602v2\#page=21}{Pauli Encodings \& Unclonable Encryption}, Definitions 5.11--5.12 and
+\href{https://arxiv.org/pdf/2607.28602v2\#page=24}{Section 5.4.3}.
+\bibitem{prior1} Miguel Navascués, Stefano Pironio, Antonio Acín. \emph{A convergent hierarchy of semidefinite programs characterizing the set of quantum correlations}. \href{https://arxiv.org/abs/0803.4290}{arXiv:0803.4290 (2008)}.
+\end{thebibliography}
+\end{document}

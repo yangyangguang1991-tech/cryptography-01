@@ -1,0 +1,81 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={KTV Conjecture 7.5 for the four-letter source},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{K01-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-K01}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-1.7ex plus -1ex minus -.2ex}{0.8ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{KTV Conjecture 7.5 for the four-letter source}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+For the four-letter XOR source ($q=2$), for every $x=8a\ge\sqrt2$ and every one-letter binary rule $b_j=\Pr(B=0\mid Y=j)$, a stochastic channel chosen by Eve can make $X$ and $B$ conditionally independent. Her action on shared labels is either identity or constant, so at least one of the four shared transitions is zero.
+\end{abstract}
+
+\section{Mathematical setting}
+In the basic source each side has $q$ light and $q$ heavy letters. A light pair has weight one and a shared Eve label from a Latin square. A matched heavy pair of index $j$ has weight $q$ and the same label $j$. Other heavy pairs are absent. Each ordered light-heavy or heavy-light pair has weight $x$ and its own Eve label. Divide by $2q^2(1+x)$. For four letters the light indices are $0,1$, the heavy letters $2,3$, the Latin square is XOR and $x=8a$. Intrinsic information minimizes $I(X;Y\mid W)$ over channels from Eve's record $Z$ to $W$.
+
+\section{Argument}
+Choose $2/x\le t\le x$. Order the two light columns as $l,h$ and the two heavy columns as $u,v$ by their $b$ values. Put $L=b_h-b_l$, $H=b_v-b_u$, $T_{ij}=(b_i+tb_j)/(1+t)$. If $L\le tH$, keep the labels in the order $u-2,v-2$, breaking ties arbitrarily. Supply the heavy rows from cells $[uh],[vl]$ with mass $2/t$ each. The targets are $T_{hu},T_{lv}$. In a light row with original light column $j$ at the first output, assign masses $t(1-\theta),t\theta$ from heavy columns $u,v$, reversing them for the second output. Here $\theta=(b_h-b_j)/(tH)$, or zero if $H=0$. When $H=0$ in this branch, $L=0$ too. Any fraction, including the midpoint in the finite check, gives the same targets.
+
+If $L>tH$, merge the two labels. Use both heavy columns with mass $t$ each in every light row. For heavy row $j$ distribute $2/t$ between the light columns with high fraction $(L+t(b_u+b_v-2b_j))/(2L)$. All rows attain the average of the two targets. Every cross cell uses at most $\max(t,2/t)\le x$. Send the remainder back to its private label. Zero rows satisfy all unnormalized minors. Postprocessing $X$ preserves the independence.
+
+\section{Scope and limitations}
+We address the one-letter interpretation of Khesin, Tung and Vedula, Conjecture 7.5, page 19. At $x=\sqrt2$ the parameter $t$ is forced, although individual cells may retain capacity. This also covers one copy of Conjecture 7.1. The implementation is tested on a grid of 625 rules at each of four rational parameter pairs. The real-parameter argument is separate. No uniform blocklength threshold follows.
+
+\newpage \section{Relation to prior work}
+Renner and Wolf introduced the four-letter candidate. Khesin, Tung and Vedula formulate Conjecture 7.5. This proposed resolution addresses the one-letter question. Uniformity over all blocklengths in their Conjecture 7.1 requires a further argument~\cite{prior1,prior2}.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{The sharp universal one-letter threshold against the full opposite letter}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K01/papers/one-letter/main.pdf}{CRY-01-K01}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{Binary filtering of the Renner--Wolf source and conditional independence}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K01/papers/filtering/main.pdf}{CRY-01-K01}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Andrey Boris Khesin, Andrew Tung, Karthik Vedula. \emph{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. \href{https://arxiv.org/abs/2308.09031v2}{arXiv:2308.09031v2 (2023)}. \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{p. 16}, \href{https://arxiv.org/pdf/2308.09031v2\#page=19}{p. 19}.
+\bibitem{prior2} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\end{thebibliography}
+\end{document}

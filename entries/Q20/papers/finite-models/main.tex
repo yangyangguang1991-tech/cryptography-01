@@ -1,0 +1,126 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Transport of a guessing game to finite groups and matrix cubes},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{finite-models-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 055}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.05}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\title{Transport of a guessing game to finite groups and matrix cubes}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We compare operator formulations of the anticommuting monogamy problem. The reductions use finite permutation models, an exterior-square representation and positive matrix weights on a discrete cube. The equivalences concern suprema over the stated classes.
+\end{abstract}
+
+\section*{Relation to prior work}
+We use the operator formulation of Botteron et al. The equivalences concern suprema over the indicated representations and do not assume a fixed dimension at which the supremum is attained~\cite{prior1}.
+
+\section{Three equivalent suprema}
+Fix $K\ge2$ labels with prior $p$. For pairwise anticommuting Hermitian involutions $\Gamma_i$ and two local menus of Hermitian involutions $B_i,C_i$, optimize over all finite dimensional states the expectation of
+\[
+ W=\tfrac14\left(I+\sum_i p_i(\Gamma_i B_i+\Gamma_i C_i+B_iC_i)\right).
+\]
+Tensor identities are implicit. Each summand with the corresponding identity is four times the projection onto agreement. Binary contractions admit a simultaneous local dilation by placing $B,-B$ on the diagonal and $\sqrt{I-B^2}$ off the diagonal. We give three equivalent optimizations for the supremum. Dimensions may grow throughout.
+
+\section{From arbitrary menus to a common permutation menu}
+On the direct sum of the two receiver spaces take $U_i=B_i\oplus C_i$ of dimension $d$. Approximate uniform measure on its unit sphere by equal-weight point lists $x_1,\ldots,x_N$ in quadratic transport distance. Such lists follow by a finite partition of small diameter and rounding the cell masses to multiples of $1/N$, moving leftover mass by at most the diameter of the sphere. Each $U_i$ preserves uniform measure. The triangle inequality and the decomposition of a doubly stochastic matrix into permutations give permutations $\pi_i$ with
+$N^{-1}\sum_a\|U_ix_a-x_{\pi_i(a)}\|^2=o(1)$. The inverse pairing has identical cost by involutivity.
+
+Swap the two copies of the list by $\pi_i$ in one direction and $\pi_i^{-1}$ in the other, giving permutation involutions $T_i$. Set $(Jv)_{a,\pm}=\sqrt{d/(2N)}\langle x_a,v\rangle$. Spherical symmetry gives $J^*J\to I$. The squared norm of $(T_iJ-JU_i)v$ is at most $d$ times the matching cost for any unit $v$. Thus $V=J(J^*J)^{-1/2}$ is an isometry for large $N$ with $\|T_iV-VU_i\|\to0$. Use its restrictions on the original two spaces to transport the state. The error for a product of two involutions is bounded by the sum of the individual errors by inserting the intermediate product. Therefore the score converges.
+
+Let $G$ be the group generated by the permutations. Its permutation representation $\rho$ embeds in copies of the left regular representation by
+$v\mapsto |G|^{-1/2}\sum_{g\in G}\ket g\otimes\rho(g^{-1})v$.
+The unused factor is discarded by partial trace. For any prescribed length $M$ take the ball of reduced words of length at most $M$ on $K$ involutions. Each left generator swaps those pairs connected inside the ball and fixes unmatched vertices. No nonempty reduced word of length at most $M$ fixes the empty word, by following its suffixes. Take the subgroup generated by the simultaneous images in $G$, this finite permutation group, and a two-element parity group in which every generator is odd. It projects onto $G$, has no short relation, and is bipartite by parity. Pullback with normalization by the square root of the fiber size embeds the old regular representation isometrically. The generated Cayley graph is connected. Conversely every such common regular menu is allowed, proving equality for arbitrary prescribed girth.
+
+\section{Exterior square}
+Let $T_i$ now be the common regular permutations and use four disjoint copies of their common set. Their simultaneous permutations are even and act on the zero-sum standard space $S$ of the alternating group on these $4|G|$ points. The normalized differences of corresponding basis vectors in copies one and two, and separately three and four, give orthogonal invariant spaces $U,V$ equivalent to the regular representation. Identify $U\otimes V$ isometrically with the subspace of $\bigwedge^2 S$ spanned by $(u\otimes v-v\otimes u)/\sqrt2$ for the respective basis vectors. For a common menu $T_i$ the two operators
+$T_i\otimes I+I\otimes T_i$ and $T_i\otimes T_i$ commute with the swap and intertwine under this identification. These are exactly the two receiver terms in $W$. Thus restriction to the exterior square retains the regular score, and any state in that square is itself a two-receiver state. This proves equality of suprema with restriction of the \emph{combined win operator} to the exterior square. No generation claim about the alternating group is needed.
+
+\section{A cube with positive matrix weights}
+For $x\in\{0,1\}^K$ write $x^i=x\oplus e_i$, $s_i(x)=(-1)^{\sum_{j\ne i}x_j}$, and $P_i(x)=(I+s_i(x)D_i)/2$ for arbitrary finite dimensional Hermitian involutions $D_i$ on a common space. Put $F(A,B)=\|\sqrt A\sqrt B\|_1$. The equivalent objective over $\sigma_x\succeq0$, $\sum_x\tr\sigma_x=1$, and these menus is
+\[
+ \tfrac12\sum_i p_i\sum_x
+ \left[\tr(P_i(x)\sigma_x)+
+ F(P_i(x)\sigma_x P_i(x),P_i(x)\sigma_{x^i}P_i(x))\right].
+\]
+
+First take even $K$ on the irreducible spinor space of dimension $d=2^{K/2}$. To see the representation reduction, the commuting signs $\mathrm i\Gamma_{2j-1}\Gamma_{2j}$ have equally sized joint eigenspaces, interchanged one sign at a time by the odd generators. Transport a basis of one eigenspace by ordered products of those generators. The ordering signs determine every odd action, and the even actions follow from the commuting signs. Hence there is only a multiplicity factor, removable by partial trace.
+
+Give Bob a local maximally entangled pair, replacing his measurement by $\overline{\Gamma_i}\otimes D_i$ with $D_i=\Gamma_i\otimes B_i$. The extra pair is fixed by the product of the first two factors. Arbitrary choices of $D_i$ are conversely legal measurements. Put $J_i=\Gamma_i\otimes\overline{\Gamma_i}$ on the referee and Bob's first register. For their joint marginal with Bob's remaining space, denoted $\sigma$, the optimized score multiplied by four is
+\[
+ 1+\sum_i p_i\left[\tr(\sigma J_iD_i)+
+ \|\sqrt{\sigma}(\Gamma_i+\overline{\Gamma_i}D_i)\sqrt{\sigma}\|_1\right].
+\]
+Indeed on a purification, Charlie can select transposed sign operators in the Schmidt basis independently for each key, attaining trace norm duality. Each norm term with middle operator $H$ is $\max_{-\sigma\preceq Z\preceq\sigma}\tr HZ$, by factoring $Z=\sqrt\sigma C\sqrt\sigma$ with a Hermitian contraction on its support. This gives concavity by mixing feasible solutions. Conjugation by each $J_j$ preserves the objective, as both terms of $H$ acquire the same sign. Averaging over these commuting involutions can only increase the value.
+
+The vectorizations of ordered Clifford monomials divided by $\sqrt d$ form a basis, since each nonidentity monomial anticommutes with some generator and has trace zero. Here $J_i$ has sign $s_i(x)$ and left multiplication by $\Gamma_i$ toggles $x_i$ up to a sign. The sign tuple separates vertices for even $K$, since the kernel of $x\mapsto x+(\sum x_j)\mathbf 1$ over $\F_2$ is zero. Hence the averaged marginal is $\bigoplus_x\sigma_x$. Write $H=\Gamma_i(I+J_i D_i)$. Its sandwiched trace norm is the sum over directed edges of $2\|\sqrt{\sigma_{x^i}}P_i(x)\sqrt{\sigma_x}\|_1$, since both the domain and range blocks are disjoint. Polar decomposition of $P_i(x)\sqrt{\sigma_x}$ and the corresponding opposite block gives the displayed fidelity, including at zero eigenvalues. The constant and linear terms give twice the sum of the projected traces. Every block choice is attained using the indicated purification.
+
+For odd $K$ add a zero-weight generator. On restriction to $K$ keys the two possible irreducible sectors differ by simultaneous sign reversal. Indeed the normalized product of all odd-many generators is central with square one, determines the last generator from the even prefix, and changes sign under reversal. Both sectors occur since the additional generator interchanges them. A block mixture has a score that is a convex combination because the referee operators are block diagonal. A sign reversal is absorbed by reversing both receiver menus, and the sector flag can be shared locally. Thus the enlarged value agrees with either fixed sector. The cube splits into two slices with opposite signs $s_i$, absorbed by replacing $D_i$ with $-D_i$ on the second slice. A mixture is realized by a direct sum. This removes the dummy key and proves the formula.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. \emph{Towards Unconditional Uncloneable Encryption}. \href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}. \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=12}{p. 12}.
+\end{thebibliography}
+\end{document}

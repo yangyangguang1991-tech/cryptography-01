@@ -1,0 +1,85 @@
+{
+  "id": "Q24",
+  "title": "Minimum operator Schmidt rank for Bell-sign guessing with independent sources",
+  "topic": "Quantum guessing, encryption and moment bounds",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "matrix-control",
+    "flip-block",
+    "schmidt-rank"
+  ],
+  "check_suites": [
+    "control",
+    "bell"
+  ],
+  "commands": [
+    {
+      "suite": "control",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/control/check.py.txt"
+    },
+    {
+      "suite": "control",
+      "argv": [
+        "fixed.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/control/fixed.py.txt"
+    },
+    {
+      "suite": "control",
+      "argv": [
+        "independent.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/control/independent.cjs.txt"
+    },
+    {
+      "suite": "bell",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/bell/check.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. Towards Unconditional Uncloneable Encryption. Quantum 10, 2157 (2026)",
+      "url": "https://doi.org/10.22331/q-2026-07-08-2157"
+    },
+    {
+      "title": "Scott M. Cohen, Li Yu. All unitaries having operator Schmidt rank 2 are controlled unitaries. arXiv:1211.5201",
+      "url": "https://arxiv.org/abs/1211.5201"
+    },
+    {
+      "title": "Lin Chen, Li Yu. On the Schmidt-rank-three bipartite and multipartite unitary operator. arXiv:1407.5464v2",
+      "url": "https://arxiv.org/abs/1407.5464v2"
+    },
+    {
+      "title": "Botteron et al., Quantum 10, 2157, page 12",
+      "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    }
+  ],
+  "scope": "The result determines the onset of strict advantage in the two specified models. It leaves the unrestricted optimum above those thresholds open.",
+  "dependencies": [
+    "NumPy",
+    "Node.js"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-Q24",
+  "collection_id": "CRY-01",
+  "statement": "In independent-source Bell-sign guessing a strict advantage over one half requires operator Schmidt rank at least four for each full reflection, allowing complex entries. Rank four on both sides is attainable with real entries. For coherent unitary flip blocks, exact ranks $(r,s)$ admit a strict advantage precisely when $\\min(r,s)\\ge3$ and $\\max(r,s)\\ge4$. Thus the two minimal ordered pairs are $(3,4)$ and $(4,3)$.",
+  "relation_to_prior_work": "Cohen and Yu and Chen and Yu give structure theorems for low operator Schmidt rank. We use them for a Bell-sign task motivated by Botteron et al. The rank obstruction depends on the specified cut and independence of the sources.",
+  "additional_checks": [
+    "S017"
+  ],
+  "additional_check": "S017"
+}

@@ -1,0 +1,1 @@
+{"channels":10000,"line":1252,"crossing":4032,"mixed":3126,"pure":1590,"thresholds":2700,"composite":36}

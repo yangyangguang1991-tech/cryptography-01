@@ -1,0 +1,9 @@
+vertex blocks 6
+vertex blocks 12
+vertex blocks 18
+vertex blocks 24
+center verified 1 0
+center verified 1 1
+center verified 1 3
+center verified 2 0
+PASS all 52 blocks; exact formal probability 55414587/100000000

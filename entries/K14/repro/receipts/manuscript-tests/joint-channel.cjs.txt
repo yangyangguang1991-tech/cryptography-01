@@ -1,0 +1,1 @@
+{"blocks":64,"constant":4,"variable":60,"pairs":32,"triples":8}

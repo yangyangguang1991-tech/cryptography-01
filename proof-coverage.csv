@@ -1,0 +1,119 @@
+id,statement,guide,proof_count,papers,suites,routine,extended,procedure
+Q01,entries/Q01/Q01.pdf,entries/Q01/EVIDENCE.md,11,rational-reflections complementary-labels parity-representation direct-encoding collective-leaves cubic-measurement five-excitations shared-controls coherent-phases fixed-counts boolean-layers,cubic collective basis incidence benchmark bridge reflection memory floating,16,2,entries/Q01/REPRODUCE.md
+Q02,entries/Q02/Q02.pdf,entries/Q02/EVIDENCE.md,6,eight-observables nine-observables sixteen-observables forty-tests seventy-tests level-two,seventy forty four-gap nine level-two nine-audit levels-audit face-audit,14,2,entries/Q02/REPRODUCE.md
+Q03,entries/Q03/Q03.pdf,entries/Q03/EVIDENCE.md,7,level-two forty-tests level-three-gap seventy-tests first-gap level-four sixteen-observables,seventy forty level-two three-gap four-gap tail benchmark levels-audit extra-gap face-audit,14,21,entries/Q03/REPRODUCE.md
+Q04,entries/Q04/Q04.pdf,entries/Q04/EVIDENCE.md,5,reference-marginal seventy-tests spectral-stability forty-tests level-two,seventy forty level-two levels-audit stability face-audit,9,2,entries/Q04/REPRODUCE.md
+Q05,entries/Q05/Q05.pdf,entries/Q05/EVIDENCE.md,4,uniform-transfer finite-priors complementary-labels rational-reflections,analytic-limit uniform priors reflection basis orbit-upper,8,4,entries/Q05/REPRODUCE.md
+Q06,entries/Q06/Q06.pdf,entries/Q06/EVIDENCE.md,4,level-two level-three-gap level-four sixteen-observables,level-two three-gap tail levels-audit,8,18,entries/Q06/REPRODUCE.md
+Q07,entries/Q07/Q07.pdf,entries/Q07/EVIDENCE.md,2,fixed-resource cubic-measurement,cubic physical spectator floating,2,3,entries/Q07/REPRODUCE.md
+Q08,entries/Q08/Q08.pdf,entries/Q08/EVIDENCE.md,3,distance-eight first-gap level-four,four-gap tail spectral extra-gap,5,21,entries/Q08/REPRODUCE.md
+Q09,entries/Q09/Q09.pdf,entries/Q09/EVIDENCE.md,2,clifford-directions arbitrary-rank,manuscript-tests,1,0,entries/Q09/REPRODUCE.md
+Q10,entries/Q10/Q10.pdf,entries/Q10/EVIDENCE.md,4,trace-control dimension-bound entropy-bound sequential-entropy,example,1,0,entries/Q10/REPRODUCE.md
+Q11,entries/Q11/Q11.pdf,entries/Q11/EVIDENCE.md,6,correlation-tests overlap spectral-stability seventy-tests forty-tests level-two,rank memory-tests forty level-two seventy levels-audit stability memory-audit face-audit,13,2,entries/Q11/REPRODUCE.md
+Q12,entries/Q12/Q12.pdf,entries/Q12/EVIDENCE.md,2,signed-menus qubit-receiver,weighted cones manuscript-tests,5,0,entries/Q12/REPRODUCE.md
+Q13,entries/Q13/Q13.pdf,entries/Q13/EVIDENCE.md,1,local-neighborhoods,networks,4,0,entries/Q13/REPRODUCE.md
+Q14,entries/Q14/Q14.pdf,entries/Q14/EVIDENCE.md,3,weighted-squares finite-priors weighted-pair,priors orbit-upper,1,4,entries/Q14/REPRODUCE.md
+Q15,entries/Q15/Q15.pdf,entries/Q15/EVIDENCE.md,1,prediction-balls,graphs weighted,4,0,entries/Q15/REPRODUCE.md
+Q16,entries/Q16/Q16.pdf,entries/Q16/EVIDENCE.md,2,two-qubits spectral-stability,matrix stability correlation-audit,4,0,entries/Q16/REPRODUCE.md
+Q17,entries/Q17/Q17.pdf,entries/Q17/EVIDENCE.md,3,correlation-tests entanglement spectral-stability,rains partial stability,4,0,entries/Q17/REPRODUCE.md
+Q18,entries/Q18/Q18.pdf,entries/Q18/EVIDENCE.md,2,weighted-squares penalty,square penalty,2,0,entries/Q18/REPRODUCE.md
+Q19,entries/Q19/Q19.pdf,entries/Q19/EVIDENCE.md,1,prediction-balls,example,1,0,entries/Q19/REPRODUCE.md
+Q20,entries/Q20/Q20.pdf,entries/Q20/EVIDENCE.md,2,finite-models spinor,matrix-cube pauli exterior,6,0,entries/Q20/REPRODUCE.md
+Q21,entries/Q21/Q21.pdf,entries/Q21/EVIDENCE.md,1,odd-dual,example,1,0,entries/Q21/REPRODUCE.md
+Q22,entries/Q22/Q22.pdf,entries/Q22/EVIDENCE.md,6,exchangeable-obstruction exchangeable-limits degree-six spectral-tail coherence complementary-labels,central finite basis orbit-upper,3,4,entries/Q22/REPRODUCE.md
+Q23,entries/Q23/Q23.pdf,entries/Q23/EVIDENCE.md,4,local-variations transfer-moments overlap parity-representation,networks rewire incidence memory-audit sector-transfer single-sos,9,3,entries/Q23/REPRODUCE.md
+Q24,entries/Q24/Q24.pdf,entries/Q24/EVIDENCE.md,3,matrix-control flip-block schmidt-rank,control bell,4,0,entries/Q24/REPRODUCE.md
+Q25,entries/Q25/Q25.pdf,entries/Q25/EVIDENCE.md,1,partial-transpose,ppt,1,0,entries/Q25/REPRODUCE.md
+Q26,entries/Q26/Q26.pdf,entries/Q26/EVIDENCE.md,2,haar-memory overlap,haar memory-audit,4,0,entries/Q26/REPRODUCE.md
+Q27,entries/Q27/Q27.pdf,entries/Q27/EVIDENCE.md,1,finite-design,example,1,0,entries/Q27/REPRODUCE.md
+Q28,entries/Q28/Q28.pdf,entries/Q28/EVIDENCE.md,3,complementary-labels exact-optimum rigidity,basis optimality,3,0,entries/Q28/REPRODUCE.md
+Q29,entries/Q29/Q29.pdf,entries/Q29/EVIDENCE.md,2,parity-representation complementary-labels,incidence basis,2,0,entries/Q29/REPRODUCE.md
+Q30,entries/Q30/Q30.pdf,entries/Q30/EVIDENCE.md,1,subset-tails,example,1,0,entries/Q30/REPRODUCE.md
+Q31,entries/Q31/Q31.pdf,entries/Q31/EVIDENCE.md,1,boolean-layers,boolean,1,0,entries/Q31/REPRODUCE.md
+Q32,entries/Q32/Q32.pdf,entries/Q32/EVIDENCE.md,3,direct-encoding complementary-labels boolean-layers,collective basis memory,5,0,entries/Q32/REPRODUCE.md
+Q33,entries/Q33/Q33.pdf,entries/Q33/EVIDENCE.md,4,rational-reflections complementary-labels direct-encoding boolean-layers,benchmark reflection memory basis,7,0,entries/Q33/REPRODUCE.md
+F01,entries/F01/F01.pdf,entries/F01/EVIDENCE.md,8,fixed-layers common-label quantum-soundness optimum-error variational-formula simulation-exponents polynomial-table commuting-soundness,quantum layers weights,3,0,entries/F01/REPRODUCE.md
+F02,entries/F02/F02.pdf,entries/F02/EVIDENCE.md,10,sample-budgets fixed-layers common-label quantum-soundness optimum-error variational-formula reference-tables simulation-exponents polynomial-table commuting-soundness,budgets layers weights quantum,4,0,entries/F02/REPRODUCE.md
+F03,entries/F03/F03.pdf,entries/F03/EVIDENCE.md,12,sample-budgets both-privacy fixed-layers common-label quantum-soundness five-rounds optimum-error variational-formula reference-tables simulation-exponents polynomial-table commuting-soundness,budgets layers weights quantum,4,0,entries/F03/REPRODUCE.md
+F04,entries/F04/F04.pdf,entries/F04/EVIDENCE.md,14,privacy-cost feasibility polynomial-table variational-formula simulation-exponents commuting-soundness optimum-error quantum-soundness interaction zero-distance finite-transcripts random-tapes short-transcripts two-addresses,sample-cost manuscript-tests,3,0,entries/F04/REPRODUCE.md
+F05,entries/F05/F05.pdf,entries/F05/EVIDENCE.md,14,feasibility optimum-error separated-inputs finite-transcripts transfer single-sample zero-distance positive-frontier boundary-rays leaf-weights variational-formula simulation-exponents polynomial-table commuting-soundness,manuscript-tests,2,0,entries/F05/REPRODUCE.md
+F06,entries/F06/F06.pdf,entries/F06/EVIDENCE.md,6,simulation-exponents feasibility optimum-error variational-formula polynomial-table commuting-soundness,manuscript-tests,2,0,entries/F06/REPRODUCE.md
+F07,entries/F07/F07.pdf,entries/F07/EVIDENCE.md,4,confidence-costs reference-tables sample-budgets polynomial-table,tables confidence budgets manuscript-tests,5,0,entries/F07/REPRODUCE.md
+F08,entries/F08/F08.pdf,entries/F08/EVIDENCE.md,7,fixed-budget simulation-exponents feasibility polynomial-table variational-formula commuting-soundness optimum-error,fixed-verifier manuscript-tests,3,0,entries/F08/REPRODUCE.md
+F09,entries/F09/F09.pdf,entries/F09/EVIDENCE.md,15,random-tapes two-addresses interaction feedback grouped-samples fixed-layers common-label quantum-soundness short-transcripts optimum-error masked-origin variational-formula simulation-exponents polynomial-table commuting-soundness,feedback interactive roc layers weights quantum,6,0,entries/F09/REPRODUCE.md
+F10,entries/F10/F10.pdf,entries/F10/EVIDENCE.md,15,two-links grouped-samples interaction feedback two-addresses fixed-layers common-label quantum-soundness short-transcripts optimum-error masked-origin variational-formula simulation-exponents polynomial-table commuting-soundness,interactive roc layers weights quantum,5,0,entries/F10/REPRODUCE.md
+F11,entries/F11/F11.pdf,entries/F11/EVIDENCE.md,10,short-transcripts two-addresses fixed-layers common-label quantum-soundness optimum-error variational-formula simulation-exponents polynomial-table commuting-soundness,operator layers weights quantum,4,0,entries/F11/REPRODUCE.md
+F12,entries/F12/F12.pdf,entries/F12/EVIDENCE.md,3,five-rounds both-privacy flat-inputs,origin-proof,3,0,entries/F12/REPRODUCE.md
+F13,entries/F13/F13.pdf,entries/F13/EVIDENCE.md,4,reference-tables both-privacy five-rounds flat-inputs,tables origin-proof,5,0,entries/F13/REPRODUCE.md
+F14,entries/F14/F14.pdf,entries/F14/EVIDENCE.md,12,communication model commuting-soundness polynomial-table staged-test allocation-tables variational-formula simulation-exponents feasibility zero-distance optimum-error hidden-surplus,manuscript-tests,5,0,entries/F14/REPRODUCE.md
+F15,entries/F15/F15.pdf,entries/F15/EVIDENCE.md,9,pooled-questions hidden-positions commuting-soundness testing-boundary finite-transcripts resampling score-transfer hidden-surplus polynomial-table,manuscript-tests,2,0,entries/F15/REPRODUCE.md
+F16,entries/F16/F16.pdf,entries/F16/EVIDENCE.md,11,trial-degree masked-origin short-transcripts feedback quantum-soundness interaction variational-formula two-addresses polynomial-table commuting-soundness simulation-exponents,masked,1,0,entries/F16/REPRODUCE.md
+F17,entries/F17/F17.pdf,entries/F17/EVIDENCE.md,1,parallel-outcomes,payoffs,2,0,entries/F17/REPRODUCE.md
+F18,entries/F18/F18.pdf,entries/F18/EVIDENCE.md,1,parallel-outcomes,payoffs,2,0,entries/F18/REPRODUCE.md
+F19,entries/F19/F19.pdf,entries/F19/EVIDENCE.md,1,subset-tails,example,1,0,entries/F19/REPRODUCE.md
+F20,entries/F20/F20.pdf,entries/F20/EVIDENCE.md,1,comparison-risk,risk,2,0,entries/F20/REPRODUCE.md
+F21,entries/F21/F21.pdf,entries/F21/EVIDENCE.md,1,hidden-tree,tree,1,0,entries/F21/REPRODUCE.md
+F22,entries/F22/F22.pdf,entries/F22/EVIDENCE.md,4,two-stage comparison staged-test polynomial-table,protocol comparison manuscript-tests,6,0,entries/F22/REPRODUCE.md
+F23,entries/F23/F23.pdf,entries/F23/EVIDENCE.md,1,comparison,comparison,2,0,entries/F23/REPRODUCE.md
+F24,entries/F24/F24.pdf,entries/F24/EVIDENCE.md,2,affine-games staged-test,affine manuscript-tests,2,0,entries/F24/REPRODUCE.md
+F25,entries/F25/F25.pdf,entries/F25/EVIDENCE.md,2,affine-games staged-test,affine manuscript-tests,2,0,entries/F25/REPRODUCE.md
+K01,entries/K01/K01.pdf,entries/K01/EVIDENCE.md,2,one-letter filtering,transfer manuscript-tests,3,0,entries/K01/REPRODUCE.md
+K02,entries/K02/K02.pdf,entries/K02/EVIDENCE.md,1,filtering,transfer,2,0,entries/K02/REPRODUCE.md
+K03,entries/K03/K03.pdf,entries/K03/EVIDENCE.md,1,filtering,lines,2,0,entries/K03/REPRODUCE.md
+K04,entries/K04/K04.pdf,entries/K04/EVIDENCE.md,7,uniform-threshold channel-geometry deterministic-levels one-stochastic-bit arbitrary-bits geometry-asymptotics filtering,manuscript-tests,6,0,entries/K04/REPRODUCE.md
+K05,entries/K05/K05.pdf,entries/K05/EVIDENCE.md,2,unrestricted-tests polynomial-dual,manuscript-tests,2,0,entries/K05/REPRODUCE.md
+K06,entries/K06/K06.pdf,entries/K06/EVIDENCE.md,3,one-letter channel-geometry filtering,transfer manuscript-tests,5,0,entries/K06/REPRODUCE.md
+K07,entries/K07/K07.pdf,entries/K07/EVIDENCE.md,1,private-coins,separation,1,0,entries/K07/REPRODUCE.md
+K08,entries/K08/K08.pdf,entries/K08/EVIDENCE.md,1,private-coins,example,1,0,entries/K08/REPRODUCE.md
+K09,entries/K09/K09.pdf,entries/K09/EVIDENCE.md,1,binary-cones,cones,1,0,entries/K09/REPRODUCE.md
+K10,entries/K10/K10.pdf,entries/K10/EVIDENCE.md,1,paired-channels,paired,1,0,entries/K10/REPRODUCE.md
+K11,entries/K11/K11.pdf,entries/K11/EVIDENCE.md,1,filtering,transfer trees,3,0,entries/K11/REPRODUCE.md
+K12,entries/K12/K12.pdf,entries/K12/EVIDENCE.md,2,common-subspaces uniform-approximation,manuscript-tests,2,0,entries/K12/REPRODUCE.md
+K13,entries/K13/K13.pdf,entries/K13/EVIDENCE.md,1,parallel-pairs,parallel,1,0,entries/K13/REPRODUCE.md
+K14,entries/K14/K14.pdf,entries/K14/EVIDENCE.md,4,joint-channel growing-blocks adaptive-class parity-test,manuscript-tests,4,0,entries/K14/REPRODUCE.md
+K15,entries/K15/K15.pdf,entries/K15/EVIDENCE.md,2,attainable-posteriors disclosure,manuscript-tests,2,0,entries/K15/REPRODUCE.md
+K16,entries/K16/K16.pdf,entries/K16/EVIDENCE.md,3,class-parity covariance harmonic-remainder,raw global,2,0,entries/K16/REPRODUCE.md
+K17,entries/K17/K17.pdf,entries/K17/EVIDENCE.md,4,smooth-witnesses growth degeneration recurrence,growth barrier manuscript-tests,4,0,entries/K17/REPRODUCE.md
+K18,entries/K18/K18.pdf,entries/K18/EVIDENCE.md,1,uniform-approximation,manuscript-tests,1,0,entries/K18/REPRODUCE.md
+K19,entries/K19/K19.pdf,entries/K19/EVIDENCE.md,5,absolute-covariance covariance logarithmic-test lipschitz harmonic-remainder,surrogate global manuscript-tests,4,0,entries/K19/REPRODUCE.md
+K20,entries/K20/K20.pdf,entries/K20/EVIDENCE.md,5,logarithmic-test harmonic-remainder harmonic-tail replica covariance,harmonic logarithm,3,0,entries/K20/REPRODUCE.md
+K21,entries/K21/K21.pdf,entries/K21/EVIDENCE.md,3,phase-test complex-phases small-leakage,phase sharpness,2,0,entries/K21/REPRODUCE.md
+K22,entries/K22/K22.pdf,entries/K22/EVIDENCE.md,4,complex-phases small-leakage phase-frontier phase-test,frontier sharpness,2,0,entries/K22/REPRODUCE.md
+K23,entries/K23/K23.pdf,entries/K23/EVIDENCE.md,4,phase-frontier five-posteriors complex-phases small-leakage,posteriors,1,0,entries/K23/REPRODUCE.md
+K24,entries/K24/K24.pdf,entries/K24/EVIDENCE.md,3,continuous-mixtures slope-mixture large-mass,large continuous,3,0,entries/K24/REPRODUCE.md
+K25,entries/K25/K25.pdf,entries/K25/EVIDENCE.md,4,sharp-comparison continuous-mixtures slope-mixture large-mass,large continuous sharp,4,0,entries/K25/REPRODUCE.md
+K26,entries/K26/K26.pdf,entries/K26/EVIDENCE.md,1,three-copies,triple,2,0,entries/K26/REPRODUCE.md
+A01,entries/A01/A01.pdf,entries/A01/EVIDENCE.md,1,extraction,walsh,1,0,entries/A01/REPRODUCE.md
+A02,entries/A02/A02.pdf,entries/A02/EVIDENCE.md,3,walsh-three extraction single-qubit,walsh qubit,2,0,entries/A02/REPRODUCE.md
+A03,entries/A03/A03.pdf,entries/A03/EVIDENCE.md,1,ternary-obstruction,sharing,1,0,entries/A03/REPRODUCE.md
+A04,entries/A04/A04.pdf,entries/A04/EVIDENCE.md,1,face-envelopes,seven eight crossings,7,0,entries/A04/REPRODUCE.md
+A05,entries/A05/A05.pdf,entries/A05/EVIDENCE.md,2,two-pair-separation face-envelopes,seven eight crossings pairs,8,0,entries/A05/REPRODUCE.md
+A06,entries/A06/A06.pdf,entries/A06/EVIDENCE.md,1,face-edits,edits,1,0,entries/A06/REPRODUCE.md
+A07,entries/A07/A07.pdf,entries/A07/EVIDENCE.md,1,majority-radii,radii,3,0,entries/A07/REPRODUCE.md
+A08,entries/A08/A08.pdf,entries/A08/EVIDENCE.md,1,face-edits,chow,2,0,entries/A08/REPRODUCE.md
+A09,entries/A09/A09.pdf,entries/A09/EVIDENCE.md,1,extraction,example,1,0,entries/A09/REPRODUCE.md
+A10,entries/A10/A10.pdf,entries/A10/EVIDENCE.md,1,constant-fields,example,1,0,entries/A10/REPRODUCE.md
+R01,entries/R01/R01.pdf,entries/R01/EVIDENCE.md,1,latin-sources,latin oneway,3,0,entries/R01/REPRODUCE.md
+R02,entries/R02/R02.pdf,entries/R02/EVIDENCE.md,1,latin-sources,latin,2,0,entries/R02/REPRODUCE.md
+R03,entries/R03/R03.pdf,entries/R03/EVIDENCE.md,1,positive-rectangles,tangent,1,0,entries/R03/REPRODUCE.md
+R04,entries/R04/R04.pdf,entries/R04/EVIDENCE.md,1,positive-rectangles,two-copy,1,0,entries/R04/REPRODUCE.md
+R05,entries/R05/R05.pdf,entries/R05/EVIDENCE.md,2,word-filters positive-rectangles,two-copy compress books five affine,4,2,entries/R05/REPRODUCE.md
+R06,entries/R06/R06.pdf,entries/R06/EVIDENCE.md,3,six-word-forms word-filters positive-rectangles,packing six tangent books five affine,4,2,entries/R06/REPRODUCE.md
+R07,entries/R07/R07.pdf,entries/R07/EVIDENCE.md,2,word-filters positive-rectangles,compress books five affine,3,2,entries/R07/REPRODUCE.md
+R08,entries/R08/R08.pdf,entries/R08/EVIDENCE.md,1,latin-sources,discussion coarse,2,0,entries/R08/REPRODUCE.md
+R09,entries/R09/R09.pdf,entries/R09/EVIDENCE.md,1,latin-sources,groups,1,0,entries/R09/REPRODUCE.md
+R10,entries/R10/R10.pdf,entries/R10/EVIDENCE.md,1,class-projections,project,1,0,entries/R10/REPRODUCE.md
+R11,entries/R11/R11.pdf,entries/R11/EVIDENCE.md,1,flagged-states,flags,1,0,entries/R11/REPRODUCE.md
+R12,entries/R12/R12.pdf,entries/R12/EVIDENCE.md,1,directed-cycles,cycles,1,0,entries/R12/REPRODUCE.md
+R13,entries/R13/R13.pdf,entries/R13/EVIDENCE.md,1,flagged-states,flags critical,2,0,entries/R13/REPRODUCE.md
+L01,entries/L01/L01.pdf,entries/L01/EVIDENCE.md,1,binary-guesses,cuts,3,0,entries/L01/REPRODUCE.md
+L02,entries/L02/L02.pdf,entries/L02/EVIDENCE.md,1,binary-guesses,cuts,3,0,entries/L02/REPRODUCE.md
+L03,entries/L03/L03.pdf,entries/L03/EVIDENCE.md,1,parity-cutoffs,orbit,1,0,entries/L03/REPRODUCE.md
+L04,entries/L04/L04.pdf,entries/L04/EVIDENCE.md,1,parity-cutoffs,signals,2,0,entries/L04/REPRODUCE.md
+L05,entries/L05/L05.pdf,entries/L05/EVIDENCE.md,1,parity-cutoffs,signals,2,0,entries/L05/REPRODUCE.md
+H01,entries/H01/H01.pdf,entries/H01/EVIDENCE.md,2,hidden-chains sequential-experiments,chains asymptotic,8,0,entries/H01/REPRODUCE.md
+H02,entries/H02/H02.pdf,entries/H02/EVIDENCE.md,3,leading-constants sequential-experiments hidden-chains,asymptotic,5,0,entries/H02/REPRODUCE.md
+H03,entries/H03/H03.pdf,entries/H03/EVIDENCE.md,1,private-audits,example,1,0,entries/H03/REPRODUCE.md
+H04,entries/H04/H04.pdf,entries/H04/EVIDENCE.md,1,ranked-lists,lists,1,0,entries/H04/REPRODUCE.md
+H05,entries/H05/H05.pdf,entries/H05/EVIDENCE.md,1,sequential-experiments,experiments,1,0,entries/H05/REPRODUCE.md
+H06,entries/H06/H06.pdf,entries/H06/EVIDENCE.md,3,leading-constants sequential-experiments hidden-chains,chains asymptotic,8,0,entries/H06/REPRODUCE.md

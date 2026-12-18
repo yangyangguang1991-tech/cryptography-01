@@ -1,0 +1,170 @@
+{
+  "identifier": "CRY-01-Q14",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C157",
+      "argv": [
+        "check.py"
+      ],
+      "suite": "priors",
+      "extended": false,
+      "output": "repro/receipts/priors/check.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:44:46Z",
+      "end": "2026-12-18T20:47:27Z",
+      "code": 0,
+      "seconds": 160.922,
+      "program_sha256": "1b6d99d3ca5be696b1b70683df7d561c8f843f2bdc37b9f82d4e3fcedd5057ff",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "0a786398960f5863ed44a229526731c63ad314bc7c1e3cf93b0d43a7d67a7b4d",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/priors/check.py.txt",
+      "replay_sha256": "e9ccbdd2184cb45298e038f8000f1e33e9112420138174693202d51e7c7af8ce",
+      "published_log_sha256": "e9ccbdd2184cb45298e038f8000f1e33e9112420138174693202d51e7c7af8ce"
+    },
+    {
+      "id": "D024",
+      "argv": [
+        "verify.py",
+        "fine4.json"
+      ],
+      "suite": "orbit-upper",
+      "extended": true,
+      "output": "repro/receipts/orbit-upper/verify.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:49:32Z",
+      "end": "2026-12-18T20:50:47Z",
+      "code": 0,
+      "seconds": 75.156,
+      "program_sha256": "9d7ec1e9d1c9ad33db5ad80b2f3abe38d0fdaf0e01e5e132449de060143aa3c9",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "8ab9dcce2e7d38ac6dd393f4a94a04b51a38fc762bc835e114468026570c8ae5",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/orbit-upper/verify.py.txt",
+      "replay_sha256": "a34032f8cc5199f09295d476b85e33911e68b8975dfab1b9b9f3ad5b1d6e95fb",
+      "published_log_sha256": "a34032f8cc5199f09295d476b85e33911e68b8975dfab1b9b9f3ad5b1d6e95fb"
+    },
+    {
+      "id": "D025",
+      "argv": [
+        "independent.py",
+        "fine4.json"
+      ],
+      "suite": "orbit-upper",
+      "extended": true,
+      "output": "repro/receipts/orbit-upper/independent.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:49:52Z",
+      "end": "2026-12-18T20:51:22Z",
+      "code": 0,
+      "seconds": 89.422,
+      "program_sha256": "f13210f10f09b48889a8703daad5f634fd96bceaf7424a42cb14504bbcd29af5",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "c7a5eb13f6d4140e66e8ade1e622b314ee45fc1cb2510585771e51ecff3b49ac",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/orbit-upper/independent.py.txt",
+      "replay_sha256": "40a3a29afbbec19842870325bbf13ae27b28f638761ee86b59510f12e1b9b0be",
+      "published_log_sha256": "40a3a29afbbec19842870325bbf13ae27b28f638761ee86b59510f12e1b9b0be"
+    },
+    {
+      "id": "D026",
+      "argv": [
+        "permuted.py",
+        "fine4.json"
+      ],
+      "suite": "orbit-upper",
+      "extended": true,
+      "output": "repro/receipts/orbit-upper/permuted.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:49:29Z",
+      "end": "2026-12-18T20:50:58Z",
+      "code": 0,
+      "seconds": 88.891,
+      "program_sha256": "9c7fdd6034a42262713a4900cd68078dee3e3eedb27f5992671fc92a83d431d5",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "e9b756c5b3013caee61356531170562d24332cd74d98540a94de30aecdac3fa4",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/orbit-upper/permuted.py.txt",
+      "replay_sha256": "9e733f9c02552e125c7b87228127425a79c33d5a2736fb8b9c5a27211dacafa7",
+      "published_log_sha256": "9e733f9c02552e125c7b87228127425a79c33d5a2736fb8b9c5a27211dacafa7"
+    },
+    {
+      "id": "D027",
+      "argv": [
+        "second.py",
+        "fine4.json"
+      ],
+      "suite": "orbit-upper",
+      "extended": true,
+      "output": "repro/receipts/orbit-upper/second.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:48:10Z",
+      "end": "2026-12-18T20:49:51Z",
+      "code": 0,
+      "seconds": 101.438,
+      "program_sha256": "66dcf9079182ded67193c5d9fb5fd416fc51c3804a3f0d3c5499ecb768d38179",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "eedfd28554c018307f36f7fcf1546c2c29547c41e420925d8b34c449544685a9",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/orbit-upper/second.py.txt",
+      "replay_sha256": "0f7080ce18db6cffd1b04d6306bd7124428a31a47ae1ae65d4297f871f2f7b4b",
+      "published_log_sha256": "0f7080ce18db6cffd1b04d6306bd7124428a31a47ae1ae65d4297f871f2f7b4b"
+    }
+  ],
+  "supplementary": [
+    {
+      "id": "Q14",
+      "check_id": "S027",
+      "command": "proofs/example.py",
+      "source": "dce330a533fee2f063002bacbf84e2985c3aeb2fccdb312847bb6e4dd678bb71",
+      "passed": true,
+      "code": 0,
+      "start": "2026-12-18T20:04:09Z",
+      "end": "2026-12-18T20:04:11Z",
+      "output": "repro/receipts/S027-recalculation.txt",
+      "log_sha256": "9f1a1d0e15e9128f5abb2fbde97a320a481a6d85a489f0f004396ebc1003fc9d",
+      "replay_output": "repro/receipts/S027-recalculation.txt",
+      "replay_sha256": "9f1a1d0e15e9128f5abb2fbde97a320a481a6d85a489f0f004396ebc1003fc9d",
+      "expected_example": {
+        "constant": "1/2",
+        "copied_sign": "6/7"
+      },
+      "checks": "A two-key example uses real Pauli matrices and prior weights three and four. The calculation evaluates the Born probabilities of both signs and compares the copied measurement output with constant guesses."
+    },
+    {
+      "id": "Q14",
+      "check_id": "S039",
+      "command": "proofs/flag.py",
+      "source": "0567467efe2a49f418476980e74a77436c2d745c7cfc5d36039101f57917b149",
+      "passed": true,
+      "code": 0,
+      "start": "2026-12-18T20:04:41Z",
+      "end": "2026-12-18T20:04:44Z",
+      "output": "repro/receipts/S039-recalculation.txt",
+      "log_sha256": "088dde9cfcc052f86ba5167e40538ddb8e93076637e7feee95ba5dada1c0e75c",
+      "replay_output": "repro/receipts/S039-recalculation.txt",
+      "replay_sha256": "088dde9cfcc052f86ba5167e40538ddb8e93076637e7feee95ba5dada1c0e75c",
+      "checks": "Verify the conditional-state restriction in the classical flag example."
+    }
+  ]
+}

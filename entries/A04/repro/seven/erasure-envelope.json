@@ -1,0 +1,185 @@
+[
+  {
+    "n": 1,
+    "shifted_balanced": 1,
+    "profiles": 1,
+    "envelope_certificate_depth": 0,
+    "winning_tables": [
+      "2"
+    ],
+    "coefficients": [
+      [
+        0,
+        2
+      ]
+    ],
+    "interior_witnesses": {
+      "0": "1/202"
+    },
+    "majority_comparisons": [
+      {
+        "m": 1,
+        "verified": true,
+        "max_depth": 0
+      }
+    ]
+  },
+  {
+    "n": 3,
+    "shifted_balanced": 2,
+    "profiles": 2,
+    "envelope_certificate_depth": 0,
+    "winning_tables": [
+      "e8"
+    ],
+    "coefficients": [
+      [
+        0,
+        12,
+        12,
+        8
+      ]
+    ],
+    "interior_witnesses": {
+      "0": "1/202"
+    },
+    "majority_comparisons": [
+      {
+        "m": 3,
+        "verified": true,
+        "max_depth": 0
+      }
+    ]
+  },
+  {
+    "n": 5,
+    "shifted_balanced": 7,
+    "profiles": 6,
+    "envelope_certificate_depth": 0,
+    "winning_tables": [
+      "fee8e880",
+      "eee8e888"
+    ],
+    "coefficients": [
+      [
+        0,
+        60,
+        120,
+        200,
+        100,
+        32
+      ],
+      [
+        0,
+        56,
+        136,
+        184,
+        104,
+        32
+      ]
+    ],
+    "interior_witnesses": {
+      "0": "1/202",
+      "1": "77/278"
+    },
+    "majority_comparisons": [
+      {
+        "m": 5,
+        "winner": 1,
+        "strict_failure_at_p": "2/7"
+      },
+      {
+        "m": 7,
+        "verified": true,
+        "max_depth": 0
+      }
+    ]
+  },
+  {
+    "n": 7,
+    "shifted_balanced": 1007,
+    "profiles": 293,
+    "envelope_certificate_depth": 3,
+    "winning_tables": [
+      "fffefee8fee8e880fee8e880e8808000",
+      "fefefee8fee8e880fee8e880e8808080",
+      "feeefee8fee8e880fee8e880e8808880",
+      "feeaeee8fee8e880fee8e880e888a880"
+    ],
+    "coefficients": [
+      [
+        0,
+        280,
+        840,
+        2240,
+        2240,
+        1848,
+        616,
+        128
+      ],
+      [
+        0,
+        276,
+        876,
+        2204,
+        2276,
+        1812,
+        620,
+        128
+      ],
+      [
+        0,
+        272,
+        904,
+        2168,
+        2312,
+        1784,
+        624,
+        128
+      ],
+      [
+        0,
+        264,
+        944,
+        2104,
+        2376,
+        1744,
+        632,
+        128
+      ]
+    ],
+    "interior_witnesses": {
+      "0": "1/202",
+      "1": "26/227",
+      "2": "12/79",
+      "3": "22/89"
+    },
+    "majority_comparisons": [
+      {
+        "m": 7,
+        "winner": 1,
+        "strict_failure_at_p": "3/23"
+      },
+      {
+        "m": 9,
+        "winner": 1,
+        "strict_failure_at_p": "5/13"
+      },
+      {
+        "m": 11,
+        "winner": 2,
+        "strict_failure_at_p": "27/67"
+      },
+      {
+        "m": 13,
+        "winner": 3,
+        "strict_failure_at_p": "3/7"
+      },
+      {
+        "m": 15,
+        "verified": true,
+        "max_depth": 0
+      }
+    ]
+  }
+]

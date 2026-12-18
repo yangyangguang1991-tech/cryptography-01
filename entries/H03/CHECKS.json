@@ -1,0 +1,55 @@
+{
+  "identifier": "CRY-01-H03",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C062",
+      "argv": [
+        "h03.py"
+      ],
+      "suite": "example",
+      "extended": false,
+      "output": "repro/receipts/example/h03.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T21:00:16Z",
+      "end": "2026-12-18T21:00:17Z",
+      "code": 0,
+      "seconds": 1.344,
+      "program_sha256": "ea0ddfa43ef6526fd5fe60351c2b204ecdd69fa9aa3fe513baf96186929d6e49",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "ba06a0067fb7d9d794f2a1c3b0d4a193c55783e58a28f5187efe44e3d3540632",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/example/h03.py.txt",
+      "replay_sha256": "19968295145f75b9771da340dbedb2325d3593951587d590d6c62eac4e88c177",
+      "published_log_sha256": "19968295145f75b9771da340dbedb2325d3593951587d590d6c62eac4e88c177"
+    }
+  ],
+  "supplementary": [
+    {
+      "id": "H03",
+      "check_id": "S021",
+      "command": "proofs/masked.py",
+      "source": "a19eecd44d961f08a06c0860e6210c6a54a5280dc7aad7994db6d7e3507affab",
+      "passed": true,
+      "code": 0,
+      "start": "2026-12-18T19:58:19Z",
+      "end": "2026-12-18T19:58:22Z",
+      "output": "repro/receipts/S021-recalculation.txt",
+      "log_sha256": "2bf8386ae46f2884cbbe33488ffd955e6007dbffc714bf6eeda0d1affb97214a",
+      "replay_output": "repro/receipts/S021-recalculation.txt",
+      "replay_sha256": "2bf8386ae46f2884cbbe33488ffd955e6007dbffc714bf6eeda0d1affb97214a",
+      "checks": "All three singleton views and 128 deterministic tables"
+    }
+  ]
+}

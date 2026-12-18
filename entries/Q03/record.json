@@ -1,0 +1,423 @@
+{
+  "id": "Q03",
+  "title": "Exact thresholds for moment relaxations at levels two through four",
+  "topic": "Quantum guessing, encryption and moment bounds",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "level-two",
+    "forty-tests",
+    "level-three-gap",
+    "seventy-tests",
+    "first-gap",
+    "level-four",
+    "sixteen-observables"
+  ],
+  "check_suites": [
+    "seventy",
+    "forty",
+    "level-two",
+    "three-gap",
+    "four-gap",
+    "tail",
+    "benchmark",
+    "levels-audit",
+    "extra-gap",
+    "face-audit"
+  ],
+  "commands": [
+    {
+      "suite": "seventy",
+      "argv": [
+        "check.py"
+      ],
+      "extended": true,
+      "output": "repro/seventy/range.txt",
+      "contains": "PASS 29"
+    },
+    {
+      "suite": "seventy",
+      "argv": [
+        "check.py",
+        "70"
+      ],
+      "extended": true,
+      "output": "repro/seventy/endpoint.txt",
+      "contains": "PASS 1"
+    },
+    {
+      "suite": "seventy",
+      "argv": [
+        "agreement.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/seventy/agreement.py.txt"
+    },
+    {
+      "suite": "forty",
+      "argv": [
+        "exact.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/forty/exact.py.txt"
+    },
+    {
+      "suite": "level-two",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/level-two/check.py.txt"
+    },
+    {
+      "suite": "level-two",
+      "argv": [
+        "fixed.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/level-two/fixed.py.txt"
+    },
+    {
+      "suite": "three-gap",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/three-gap/check.py.txt"
+    },
+    {
+      "suite": "three-gap",
+      "argv": [
+        "upper.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/three-gap/upper.py.txt"
+    },
+    {
+      "suite": "four-gap",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/four-gap/check.py.txt"
+    },
+    {
+      "suite": "four-gap",
+      "argv": [
+        "young.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/four-gap/young.py.txt"
+    },
+    {
+      "suite": "tail",
+      "argv": [
+        "tail.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/tail/tail.py.txt"
+    },
+    {
+      "suite": "tail",
+      "argv": [
+        "marked.py"
+      ],
+      "extended": true,
+      "output": "repro/receipts/tail/marked.txt",
+      "contains": "PASS 17"
+    },
+    {
+      "suite": "tail",
+      "argv": [
+        "young.py",
+        "71"
+      ],
+      "extended": true,
+      "output": "repro/receipts/tail/young-71.txt",
+      "contains": "Strict level-four gap."
+    },
+    {
+      "suite": "tail",
+      "argv": [
+        "young.py",
+        "72"
+      ],
+      "extended": true,
+      "output": "repro/receipts/tail/young-72.txt",
+      "contains": "Strict level-four gap."
+    },
+    {
+      "suite": "tail",
+      "argv": [
+        "young.py",
+        "73"
+      ],
+      "extended": true,
+      "output": "repro/receipts/tail/young-73.txt",
+      "contains": "Strict level-four gap."
+    },
+    {
+      "suite": "tail",
+      "argv": [
+        "young.py",
+        "74"
+      ],
+      "extended": true,
+      "output": "repro/receipts/tail/young-74.txt",
+      "contains": "Strict level-four gap."
+    },
+    {
+      "suite": "tail",
+      "argv": [
+        "young.py",
+        "75"
+      ],
+      "extended": true,
+      "output": "repro/receipts/tail/young-75.txt",
+      "contains": "Strict level-four gap."
+    },
+    {
+      "suite": "tail",
+      "argv": [
+        "young.py",
+        "76"
+      ],
+      "extended": true,
+      "output": "repro/receipts/tail/young-76.txt",
+      "contains": "Strict level-four gap."
+    },
+    {
+      "suite": "tail",
+      "argv": [
+        "young.py",
+        "77"
+      ],
+      "extended": true,
+      "output": "repro/receipts/tail/young-77.txt",
+      "contains": "Strict level-four gap."
+    },
+    {
+      "suite": "tail",
+      "argv": [
+        "young.py",
+        "78"
+      ],
+      "extended": true,
+      "output": "repro/receipts/tail/young-78.txt",
+      "contains": "Strict level-four gap."
+    },
+    {
+      "suite": "tail",
+      "argv": [
+        "young.py",
+        "79"
+      ],
+      "extended": true,
+      "output": "repro/receipts/tail/young-79.txt",
+      "contains": "Strict level-four gap."
+    },
+    {
+      "suite": "tail",
+      "argv": [
+        "young.py",
+        "80"
+      ],
+      "extended": true,
+      "output": "repro/receipts/tail/young-80.txt",
+      "contains": "Strict level-four gap."
+    },
+    {
+      "suite": "tail",
+      "argv": [
+        "young.py",
+        "81"
+      ],
+      "extended": true,
+      "output": "repro/receipts/tail/young-81.txt",
+      "contains": "Strict level-four gap."
+    },
+    {
+      "suite": "tail",
+      "argv": [
+        "young.py",
+        "82"
+      ],
+      "extended": true,
+      "output": "repro/receipts/tail/young-82.txt",
+      "contains": "Strict level-four gap."
+    },
+    {
+      "suite": "tail",
+      "argv": [
+        "young.py",
+        "83"
+      ],
+      "extended": true,
+      "output": "repro/receipts/tail/young-83.txt",
+      "contains": "Strict level-four gap."
+    },
+    {
+      "suite": "tail",
+      "argv": [
+        "young.py",
+        "84"
+      ],
+      "extended": true,
+      "output": "repro/receipts/tail/young-84.txt",
+      "contains": "Strict level-four gap."
+    },
+    {
+      "suite": "tail",
+      "argv": [
+        "young.py",
+        "85"
+      ],
+      "extended": true,
+      "output": "repro/receipts/tail/young-85.txt",
+      "contains": "Strict level-four gap."
+    },
+    {
+      "suite": "tail",
+      "argv": [
+        "young.py",
+        "100"
+      ],
+      "extended": true,
+      "output": "repro/receipts/tail/young-100.txt",
+      "contains": "Strict level-four gap."
+    },
+    {
+      "suite": "tail",
+      "argv": [
+        "young.py",
+        "177"
+      ],
+      "extended": true,
+      "output": "repro/receipts/tail/young-177.txt",
+      "contains": "Strict level-four gap."
+    },
+    {
+      "suite": "benchmark",
+      "argv": [
+        "benchmark.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/benchmark/benchmark.py.txt"
+    },
+    {
+      "suite": "levels-audit",
+      "argv": [
+        "npa17_author_model_audit.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/levels-audit/npa17_author_model_audit.py.txt"
+    },
+    {
+      "suite": "levels-audit",
+      "argv": [
+        "npa17_full_reynolds.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/levels-audit/npa17_full_reynolds.py.txt"
+    },
+    {
+      "suite": "levels-audit",
+      "argv": [
+        "verify-moe8-16-duals-independent.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/levels-audit/verify-moe8-16-duals-independent.py.txt"
+    },
+    {
+      "suite": "extra-gap",
+      "argv": [
+        "extend.py"
+      ],
+      "extended": true,
+      "output": "repro/receipts/extra-gap/extend.py.txt"
+    },
+    {
+      "suite": "face-audit",
+      "argv": [
+        "face_alt.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/face-audit/face_alt.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. Towards Unconditional Uncloneable Encryption. Quantum 10, 2157 (2026)",
+      "url": "https://doi.org/10.22331/q-2026-07-08-2157"
+    },
+    {
+      "title": "Pierre Botteron, Sébastien Designolle, Omar Fawzi. Pauli Encodings & Unclonable Encryption. arXiv:2607.28602v2 (2026)",
+      "url": "https://arxiv.org/abs/2607.28602v2"
+    },
+    {
+      "title": "Clayton Conway. Exact Operator-Valued NPA Bounds and the 3-dB Unheralded Loss Cliff for Pauli Unclonable Encryption, with Typicality-Sliced Shortened-Hamming Thresholds for Noisy Certified Deletion. Zenodo, version 1.0.0 (2026), Theorem 1(1)",
+      "url": "https://doi.org/10.5281/zenodo.25157931"
+    },
+    {
+      "title": "Miguel Navascués, Stefano Pironio, Antonio Acín. A convergent hierarchy of semidefinite programs characterizing the set of quantum correlations. arXiv:0803.4290 (2008)",
+      "url": "https://arxiv.org/abs/0803.4290"
+    },
+    {
+      "title": "Botteron et al., Quantum 10, 2157, page 12",
+      "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    },
+    {
+      "title": "arXiv 2607.28602v2, page 24",
+      "url": "https://arxiv.org/pdf/2607.28602v2#page=24"
+    },
+    {
+      "title": "Conway, Zenodo concept record",
+      "url": "https://doi.org/10.5281/zenodo.25157930"
+    },
+    {
+      "title": "Pierre Botteron. The Anticommuting Candidate for Unclonable Encryption Is Insecure. arXiv:2612.27196v1 (2026)",
+      "url": "https://arxiv.org/abs/2612.27196v1"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 3.1",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=7"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 4.1",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=8"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 4.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=9"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Proposition 5.1 and Theorem 5.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=10"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Appendix A",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=16"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Appendix B.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=18"
+    }
+  ],
+  "scope": "Feasible truncated moments need not have a quantum realization. The first relaxation gap cannot identify the first physical counterexample. The bounds quoted here refer to the particular normalization in the papers.",
+  "dependencies": [
+    "NumPy",
+    "Node.js"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-Q03",
+  "collection_id": "CRY-01",
+  "statement": "In the signed moment hierarchy the second, third and fourth relaxations coincide with $p_K$ precisely through $K=16,40,70$ respectively. The least successful levels on 2 through 7, 8 through 16, 17 through 40 and 41 through 70 are respectively 1, 2, 3 and 4.",
+  "relation_to_prior_work": "The first-level value is due to Botteron et al., Theorem 9, restated by Botteron, Designolle and Fawzi in Proposition 5.14. Earlier numerical comparisons reached seventeen keys at level two and forty at level three. The rational witness at seventeen distinguishes numerical agreement from equality at level two. Conway's Theorem 1(1) reproduces the noiseless range through seven. Botteron, Section 4 and Appendix B.2, also identifies the cutoffs $7,16,40,70$ and treats 71 through 76 at degree five. We give explicit rational witnesses and propagation of strict gaps beyond the cutoffs at the stated levels. A gap at level four is compatible with physical equality at degree five.",
+  "additional_check": "S023",
+  "additional_checks": [
+    "S023"
+  ]
+}

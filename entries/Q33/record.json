@@ -1,0 +1,135 @@
+{
+  "id": "Q33",
+  "title": "Rational reflections on the original ciphertext",
+  "topic": "Quantum guessing, encryption and moment bounds",
+  "category": "Construction",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "rational-reflections",
+    "complementary-labels",
+    "direct-encoding",
+    "boolean-layers"
+  ],
+  "check_suites": [
+    "benchmark",
+    "reflection",
+    "memory",
+    "basis"
+  ],
+  "commands": [
+    {
+      "suite": "benchmark",
+      "argv": [
+        "benchmark.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/benchmark/benchmark.py.txt"
+    },
+    {
+      "suite": "reflection",
+      "argv": [
+        "verify_clifford.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/reflection/verify_clifford.py.txt"
+    },
+    {
+      "suite": "reflection",
+      "argv": [
+        "verify_gain.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/reflection/verify_gain.py.txt"
+    },
+    {
+      "suite": "reflection",
+      "argv": [
+        "verify_physical.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/reflection/verify_physical.py.txt"
+    },
+    {
+      "suite": "memory",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/memory/check.py.txt"
+    },
+    {
+      "suite": "memory",
+      "argv": [
+        "physical.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/memory/physical.py.txt"
+    },
+    {
+      "suite": "basis",
+      "argv": [
+        "verify.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/basis/verify.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. Towards Unconditional Uncloneable Encryption. Quantum 10, 2157 (2026)",
+      "url": "https://doi.org/10.22331/q-2026-07-08-2157"
+    },
+    {
+      "title": "Pierre Botteron, Sébastien Designolle, Omar Fawzi. Pauli Encodings & Unclonable Encryption. arXiv:2607.28602v2 (2026)",
+      "url": "https://arxiv.org/abs/2607.28602v2"
+    },
+    {
+      "title": "Botteron et al., Quantum 10, 2157, page 12",
+      "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    },
+    {
+      "title": "Pierre Botteron. The Anticommuting Candidate for Unclonable Encryption Is Insecure. arXiv:2612.27196v1 (2026)",
+      "url": "https://arxiv.org/abs/2612.27196v1"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 3.1",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=7"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 4.1",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=8"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 4.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=9"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Proposition 5.1 and Theorem 5.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=10"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Appendix A",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=16"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Appendix B.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=18"
+    }
+  ],
+  "scope": "This is a shorter realization of the same candidate counterexample family. The block order 48 excludes the ciphertext and other registers. The refined inequality here does not account for the distinct 179-key witness.",
+  "dependencies": [
+    "NumPy"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-Q33",
+  "collection_id": "CRY-01",
+  "statement": "An isometric distribution channel uses the original ciphertext and one parity phase. Two rational reflection blocks of order 48 attain $17/32$ for every key and bit. For $K\\ge218$ a four-moment refinement gives at least $17/32+4/(7K)$.",
+  "relation_to_prior_work": "The target is the inequality in Botteron et al., Conjecture 1. The rational construction is evaluated in the original ciphertext model. Other encryption protocols obey their own security definitions. Botteron gives the same pointwise $17/32$ score in Theorem 3.1 and violations from 205 keys in Theorem 4.2. Our focus is the real rational implementation and its four-moment correction. We claim no priority for a counterexample.",
+  "additional_check": "S044",
+  "additional_checks": [
+    "S044"
+  ]
+}

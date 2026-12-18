@@ -1,0 +1,1 @@
+PASS {'equality': 9, 'nonpositive Q': 493, 'large w': 1384, 'first square': 32, 'interior': 69, 'second square': 58}

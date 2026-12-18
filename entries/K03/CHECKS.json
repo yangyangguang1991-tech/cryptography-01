@@ -1,0 +1,62 @@
+{
+  "identifier": "CRY-01-K03",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C068",
+      "argv": [
+        "check-lines.py"
+      ],
+      "suite": "lines",
+      "extended": false,
+      "output": "repro/receipts/lines/check-lines.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:54:53Z",
+      "end": "2026-12-18T20:55:06Z",
+      "code": 0,
+      "seconds": 12.5,
+      "program_sha256": "e3177bd38abc4ff306fbdc8c7cf253a54179d2b3601a1e151624c40b77e364f9",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "57210773b39d998733c92f29e6c9cd46888bec5e3852e0272ec99759eed02a23",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/lines/check-lines.py.txt",
+      "replay_sha256": "f38d2120576100a8b628604b89a956f5ff6ee02257f91d046d8c370993c73cca",
+      "published_log_sha256": "f38d2120576100a8b628604b89a956f5ff6ee02257f91d046d8c370993c73cca"
+    },
+    {
+      "id": "C069",
+      "argv": [
+        "trace-check.cjs"
+      ],
+      "suite": "lines",
+      "extended": false,
+      "output": "repro/receipts/lines/trace-check.cjs.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:54:07Z",
+      "end": "2026-12-18T20:54:21Z",
+      "code": 0,
+      "seconds": 14.016,
+      "program_sha256": "7a177255c81a526076aa55b288c4cd7163746e03d2cca9a29138e5deee841103",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "e06f76113680b89621fbfc1f15c4ca36e83888b567a331f70ad2376b09006a04",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/lines/trace-check.cjs.txt",
+      "replay_sha256": "e06f76113680b89621fbfc1f15c4ca36e83888b567a331f70ad2376b09006a04",
+      "published_log_sha256": "e06f76113680b89621fbfc1f15c4ca36e83888b567a331f70ad2376b09006a04"
+    }
+  ],
+  "supplementary": []
+}

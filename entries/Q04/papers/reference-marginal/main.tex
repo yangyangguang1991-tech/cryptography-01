@@ -1,0 +1,164 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Sharp stability exponents for reference marginal correction in Clifford splitting},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{reference-marginal-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 129}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-1.7ex plus -1ex minus -.2ex}{0.8ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\proj}[1]{\lvert #1\rangle\langle #1\rvert}
+\newcommand{\dist}{\mathsf D}
+\title{Sharp stability exponents for reference marginal correction in Clifford splitting}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\linespread{0.954}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+Projection onto the optimal sign subspace can change the reference marginal of a normalized Choi state. We repair the marginal exactly by a positive completion and a filter in the Clifford commutant. For leakage $\lambda$ from this subspace the optimal worst-case orders in trace distance are $\sqrt\lambda$ for channel targets and $\lambda^{1/4}$ for isometric targets with an isometric input strategy. The constants are independent of the representation dimension for fixed key count. The examples remain sharp after arbitrary separate changes of output coordinates.
+\end{abstract}
+
+\section{The constraint and the metric}
+Fix $K\ge2$. Let $\Gamma_1,\ldots,\Gamma_K$ be pairwise anticommuting Hermitian involutions on the reference $A$ of dimension $d$. Write $\Gamma(u)=\sum u_i\Gamma_i$. With $\tau=\tr/d$ one has $\tau\Gamma_i=0$, $\tau(\Gamma_i\Gamma_j)=\delta_{ij}$, and $\Gamma(u)^2=\|u\|^2I$ for real $u$. For a sign string $s$ and two local sign registers put
+\[
+  P_s=\tfrac12(I+\Gamma(s/\sqrt K)),\qquad
+  P=\sum_s P_s\otimes\proj{s}_B\otimes\proj{s}_C\otimes I_{\rm aux}.
+\]
+Unused output registers may have any finite dimensions. A normalized Choi state $\rho$ has $\tr_{BC}\rho=I/d$, with the output trace including all auxiliary output registers. It is the state from applying a channel to half of a maximally entangled pair, with inverse formula $\mathcal E(X)=d\,\tr_A((X^{\mathsf T}\otimes I)\rho)$. Positivity and this marginal are precisely complete positivity and trace preservation, as seen by decomposing $\rho$ into vectors and reshaping them into Kraus matrices. A pure such state corresponds to an isometry.
+
+An ideal target is a normalized Choi state supported on $P$. Labels give the prescribed answers and coherence between matching sign sectors is allowed. For the splitting scheme of \cite{bot} use transposed reference generators relative to the ciphertext. The score with label measurements, when the two labels always match, is $p_K-r\lambda$ with
+\[
+       r=1/\sqrt K,\quad p_K=(1+r)/2,\quad
+       \lambda=1-\tr(P\rho).
+\]
+Indeed the conditional score operator on sector $s$ is $(I+r\Gamma(s/\sqrt K))/2$. Our distance is $\dist(\rho,\sigma)=\|\rho-\sigma\|_1/2$ on normalized Choi states. It tests a maximally entangled input. We do not assert dimension-independent diamond norm control.
+
+\begin{thm}\label{main}
+For any normalized Choi state the distance to an ideal target is at most $C_K\sqrt\lambda$. For a pure normalized Choi state the distance to a pure ideal target is at most $C'_K\lambda^{1/4}$ after appending a fixed local auxiliary state. Both exponents are sharp at every fixed $K\ge2$, even allowing arbitrary local output isometries before comparison. The examples have perfectly matching answers.
+\end{thm}
+
+\section{Positive completion on the reference}
+Put $R=P\rho P$, $A_0=d\,\tr_{BC}R$, $\Delta=I-A_0$, and write $\|X\|_{2,\tau}^2=\tau(X^*X)$. We first show
+\begin{equation}\label{bound}
+ \|A_0\|_\infty^{1/2}\le(1+\sqrt K)/2,\qquad
+ \|\Delta\|_{2,\tau}\le(3+\sqrt K)\sqrt\lambda/2.
+\end{equation}
+Let $M_s$ be $d$ times the marginal of the diagonal output block $(s,s)$ before projection. Then $\sum M_s\preceq I$ and $A_0=\sum P_s M_s P_s$. For a unit vector $u$, the direct sum of $M_s^{1/2}u$ has norm at most one. The sum of squared norms of $M_s^{1/2}\Gamma(s/\sqrt K)u$ is at most $\sum_{s,i}\|M_s^{1/2}\Gamma_i u\|^2\le K$, by Cauchy--Schwarz. This proves the first bound. Reshape a purification and its projected vector as matrices $X,Y$ across the reference cut, multiplying both by $\sqrt d$. Then $XX^*=I$, $YY^*=A_0$ and $\|X-Y\|_{2,\tau}^2=\lambda$ with the rectangular norm divided by $d$. Expand $XX^*-YY^*$ using $X-Y$ to get the second bound.
+
+The commuting involutions $T_i(Z)=\Gamma_i Z\Gamma_i$ have simultaneous spectral projections $Q_\nu$ for $\nu\in\{\pm1\}^K$. Write $E=Q_{(+,\ldots,+)}$ for the average over products of the $T_i$. The map
+\[
+       \Phi(Z)=2^{-K}\sum_s P_s ZP_s=\tfrac14(I_{\rm map}+K^{-1}\sum_i T_i)(Z)
+\]
+acts by $m/(2K)$ if $\nu$ has $m$ plus signs. A matrix in the all-minus component anticommutes with every $\Gamma_i$, so its compression by every $P_s$ vanishes. Thus $Q_{(-,\ldots,-)}\Delta=0$ by trace duality. Write $\Phi^+$ for the reciprocal multiplier on $m>0$ and zero on $m=0$.
+
+Define
+\[
+ c_K=K\left(\sum_{m=1}^K\binom Km m^{-2}\right)^{1/2},
+ \quad \Lambda=c_K\sqrt{E(\Delta^2)},\qquad
+ Z=\Phi^+(\Delta)+2\Lambda .
+\]
+Here $\Lambda$ commutes with every generator. Since $T_i$ are automorphisms, $E(\Delta^2)=\sum_\nu (Q_\nu\Delta)^2$. Cauchy--Schwarz applied to each vector gives $(\Phi^+\Delta)^2\preceq4\Lambda^2$, and operator monotonicity of square root gives $|\Phi^+\Delta|\preceq2\Lambda$. Consequently
+\[
+     Z\succeq0,\qquad \Phi(Z)=\Delta+\Lambda,\qquad
+     \|\Lambda\|_{2,\tau}=c_K\|\Delta\|_{2,\tau}.
+\]
+This argument includes representations in which some character spaces vanish.
+
+Take any fixed unit output auxiliary vector $e$ and form
+\[
+ U=\frac{1}{d\,2^K}\sum_s P_s Z P_s\otimes\proj{s,s,e},
+ \quad F=(I+\Lambda)^{-1/2},\quad
+ \sigma=F(R+U)F .
+\]
+Here and below a reference operator acts trivially on the outputs. The sum before filtering has reference marginal $(I+\Lambda)/d$. The filter restores $I/d$ and commutes with $P$. Thus $\sigma$ is ideal. This is a construction of another channel for comparison. It requires no physical operation on the reference of the given channel.
+
+\section{Distances}
+Projection changes $\rho$ by at most $2\sqrt\lambda$ in trace norm, by purifying and using the triangle inequality for rank-one operators. The positive addition has trace $\lambda+\tau\Lambda$. For a purification $v$ of $R+U$ of squared norm $1+\tau\Lambda$, the vector $Fv$ is unit and
+\[
+      \|v-Fv\|^2=\tau\big((\sqrt{I+\Lambda}-I)^2\big)
+                    \le \|\Lambda\|_{2,\tau}^2/4.
+\]
+The trace norm change at this step is at most $(\|v\|+1)\|v-Fv\|$. With \eqref{bound}, all terms are $O_K(\sqrt\lambda)$. For pure $\rho=\proj{\psi}$ take the purification of $R+U$ consisting of $P\psi$ with a new Bob flag zero and a purification of $U$ in orthogonal flags. The distance before filtering from $\psi$ with flag zero is at most $\sqrt\lambda+\sqrt{\lambda+\tau\Lambda}$ in vector norm. The same bound on filtering applies. The resulting vector is a pure ideal Choi state on the enlarged outputs. This proves both upper estimates.
+
+\section{A sharp three-branch example}\label{example}
+Take sign strings $s,t$ differing in exactly one position, $x=s/\sqrt K$, $y=t/\sqrt K$, $c=x\cdot y=1-2/K$. For $0<h<1/4$ put
+\[
+ b=\frac{1-2h}{2(1-h-hc)},\quad a=1-h-b,\qquad u=(b x-hy)/a .
+\]
+The weights are positive and $a^2=b^2-2bhc+h^2$, hence $u$ is unit. Use three branches of probabilities $a,b,h$, directions $u,-x,y$, and respective labels $s,-s,t$. In a branch of direction $z$ use reference state $(I+\Gamma(z))/d$, purified into a private Bob register. Form their coherent superposition with square roots of the probabilities and orthogonal matching labels. It is a pure Choi state since $au-bx+hy=0$. Its leakage is
+\[
+        \lambda=\tfrac a2(1-x\cdot u)
+        =\frac{h^2(1-c^2)}{2a(1+x\cdot u)}
+        =\Theta_K(h^2).
+\]
+
+Apply arbitrary separate output isometries, appending any local fixed pure ancillas. Measure just Charlie's new sign register. For each old branch $l$ let $p(r\mid l)$ be its new label distribution and let $L$ be the old-weighted chance of a change. Bob's original orthogonal labels kill every cross term after tracing Bob, even after his isometry. Within each branch Charlie is a product with the reference. Thus the leakage from Charlie's condition $P_r$ alone is a sum of the conditional losses $(1-z\cdot(r/\sqrt K))/2$. Every changed label costs at least $1/(2K)$ for small enough $h$, by continuity at $h=0$ and the minimum Hamming distance. If $D$ is the distance to any ideal target, then
+\[
+             L\le 2KD,\qquad L\le2KD^2 \quad\text{for a pure target}.
+\]
+For the second inequality use that the squared overlap with a pure vector in a subspace cannot exceed the projected mass.
+
+In an ideal state the label law $q$ satisfies $\sum_r q_r r=0$. Indeed $P_r\Gamma_i P_r=(r_i/\sqrt K)P_r$, and the reference is maximally mixed. Choose a coordinate $i$ where $s_i=t_i$ and $j$ where $s_j=-t_j$. The function $f(r)=(t_i r_i+t_j r_j)/2$ vanishes at $\pm s$, equals one at $t$ and has modulus at most one. With $p$ Charlie's new label law,
+\[
+          h-2L\le \E_p f,\qquad \E_p f^2\le h+L,\qquad \E_q f=0.
+\]
+Hence $h\le2L+2D$ and $D=\Omega_K(h)$ for arbitrary targets. For pure targets choose phases so the two unit vectors differ in norm by at most $\sqrt2D$. Applying the diagonal observable $f$ to the two vectors and subtracting its expectations gives
+\[
+ h\le 2L+\sqrt2D\big(2\sqrt{h+L}+\sqrt2D\big).
+\]
+Using $L\le2KD^2$ now gives $D=\Omega_K(\sqrt h)$. This proves sharpness with the full freedom of separate output isometries.
+
+\section{From score to exact channels}
+For every fixed $2\le K\le 70$ the accompanying certificate paper bounds disagreement by $O_K(p_K-w)$ and gives local isometries with $\lambda=O_K(p_K-w)$ for the transposed reference. Local isometries preserve its marginal. Theorem~\ref{main} therefore gives the respective sharp exponents $1/2$ and $1/4$ in the score deficit, to channels and to isometries attaining $p_K$. The comparison class uses sign registers and arbitrary unused spaces. Every optimal strategy in this range has such a realization by the zero-leakage case, after dilation of binary measurements. Composing local isometries in the lower bound permits comparison with those realizations as well. For larger $K$ the marginal correction and both sharp leakage bounds continue to hold. The label score $p_K$ need not be optimal.
+
+For context, Broadbent and Culf~\cite{bc} prove rigidity for the BB84 monogamy game. The \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q02/papers/seventy-tests/main.pdf}{earlier coherent recovery argument} in this series controls a game state after projection. The extra step here is imposing the exact channel marginal, which changes the sharp exponent for pure targets. The accompanying \texttt{check.py} tests the finite character decomposition, positive correction and three-branch identities. The proof above treats arbitrary $K$ and dimensions.
+
+\begin{thebibliography}{9}
+\bibitem{bot} P. Botteron et al. \href{https://quantum-journal.org/papers/q-2026-07-08-2157/}{Towards Unconditional Uncloneable Encryption}. Quantum 10, 2157 (2026).
+\bibitem{bc} A. Broadbent and E. Culf. \href{https://arxiv.org/abs/2111.08081v2}{Rigidity for Monogamy-of-Entanglement Games}. ITCS 2023.
+\end{thebibliography}
+\end{document}

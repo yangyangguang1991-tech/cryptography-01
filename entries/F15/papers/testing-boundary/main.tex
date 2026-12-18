@@ -1,0 +1,194 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Nonattainment of the binomial testing boundary at positive near distance and unsplit cutoffs},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{testing-boundary-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 159}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{d_{\rm TV}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Nonattainment of the binomial testing boundary at positive near distance and unsplit cutoffs}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+The ordinary binomial bound for distribution farness can be approached with finite communication. At its unsplit upper-tail points and any strictly positive near distance, exact attainment is impossible when two classical honest provers have separate distribution descriptions and a finite communication tree. The impossibility already holds on four symbols, with adaptive sampling and no privacy requirement. The proof cancels the linear effect of choosing one oracle over the other. It then forces a decision on a rare sample history whose probability has first order in the perturbation.
+\end{abstract}
+
+\section*{Relation to prior work}
+The verification problem of Canonne et al. motivates the statistical experiment. The conclusions depend on the access model, the sample budget and the privacy criterion specified in the statement~\cite{prior1}.
+
+\section{Statement}
+Fix $0<a<e<1$, an integer $m\ge1$, and $1\le h\le m$. Write
+\[
+       p=(1+a)/2,\quad q=(1+e)/2,\qquad
+       P_i=\Pr[\operatorname{Bin}(m,p)=i],\quad
+       Q_i=\Pr[\operatorname{Bin}(m,q)=i].
+\]
+Consider
+\[
+             s=\sum_{i\ge h}P_i,\qquad c=\sum_{i\ge h}Q_i .
+\]
+These are the points where the optimal test at size $s$ accepts all scores at least $h$ with no split of a boundary atom. In the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F06/papers/simulation-exponents/main.pdf}{CRY-01-F06} notation, $1-c=R_m(s)$.
+
+\begin{theorem}\label{boundary}
+There is no protocol on a four-symbol domain with the following properties.
+\begin{enumerate}
+\item The verifier sees only independent samples from the two input distributions and uses at most $m$ calls in total. The choice of oracle may depend on the full previous history.
+\item The honest classical provers know only their respective distributions, with arbitrary common randomness independent of the inputs and arbitrary private randomness. At this fixed domain and budget the protocol has a finite communication tree, including its message and termination conventions.
+\item On every pair of distributions at distance at least $e$, honest acceptance is at least $c$. On every pair at distance at most $a$, acceptance is at most $s$ for all cheating strategies, including the strategy of following the honest provers for a fixed different pair.
+\end{enumerate}
+\end{theorem}
+No statistical simulation assumption is used. In particular the conclusion applies to stronger soundness requirements when the honest strategies are classical. The theorem concerns exact attainment; it does not give a positive gap uniform over the sizes of finite communication trees.
+
+\section{The effect of an adaptive choice of source}
+Let $\lambda$ lie strictly between $Q_{h-1}/P_{h-1}$ and $Q_h/P_h$. For $0<u<1$, set
+\[
+ b_u=\Pr[\operatorname{Bin}(m-1,u)=h-1],\qquad
+                 \kappa=\frac{b_q}{\lambda b_p}.
+\]
+These quantities are positive, including $m=1$ with the degenerate binomial law at zero.
+
+Consider any fixed interactive strategy using exactly $m$ binary observations. Before observation $i$ a source sign $D_i\in\{-1,1\}$ is chosen based on all prior information. Given this history, the next success bit $X_i$ has probability $u+D_i z$. Other randomness and all conditional processing of the bits are common to the experiments. Write $K=\sum_i X_i$. Denote by $F(u,z)$ the probability of $K\ge h$ for this process.
+
+\begin{lemma}\label{linear}
+Uniformly over all the interactive strategies and all sufficiently small $|\delta|$,
+\[
+               F(q,\delta)-\lambda F(p,\kappa\delta)
+                                = c-\lambda s+O(\delta^2).
+\]
+\end{lemma}
+\begin{proof}
+Supply an external string $x\in\{0,1\}^m$ and fix all remaining randomness $R$ of the process. For that string the source choices are deterministic functions of the prefixes and $R$. Its probability, conditional on $R$, is
+\[
+           \prod_{i=1}^m
+          (u+D_i z)^{x_i}(1-u-D_i z)^{1-x_i}.
+\]
+This is a polynomial of bounded degree with coefficients bounded in terms of $m$ alone. Hence the second-order remainder can be bounded uniformly for fixed $m,u,\kappa$. Differentiating at $z=0$ one factor at a time, the difference between imposing a success and imposing a failure in position $i$ matters only when the other $m-1$ bits sum to $h-1$. At $z=0$ the remaining bits have their usual independent probabilities regardless of future choices of source. Therefore
+\[
+          \partial_z F(u,0)= b_u\sum_{i=1}^m
+             \E[D_i\mid \text{the other }m-1\text{ bits sum to }h-1] .
+\]
+In each summand $D_i$ is computed from its prefix and the external randomness. Conditional on the indicated count the other bits are uniform over the strings of that count, independently of $u$. The sum is consequently common to both baseline parameters. The coefficients of $\delta$ cancel by the choice of $\kappa$. At zero perturbation the values are $c,s$, respectively.
+\end{proof}
+
+\paragraph{A consequence for physical inputs.}
+Let $P^0,P^1$ denote two fully supported distributions at distance exactly $e$ on a finite alphabet, with no equal coordinates. For a sample, a success means that the sampling source assigns the larger probability to the observed symbol. Put $D_i=1$ for the first source and $D_i=-1$ for the second. The two success probabilities have sum $1+e$, so write them as $q+\delta,q-\delta$. Suppose their per-symbol reliabilities satisfy the uniform margin
+\begin{equation}\label{margin}
+   \frac{|P^0(x)-P^1(x)|}{P^0(x)+P^1(x)}
+                      \ \ge\ t_0+\epsilon_0,\qquad
+            t_0=\frac{e-a}{1-ae},
+\end{equation}
+with some $\epsilon_0>0$.
+
+Construct near distributions $\widetilde P^0,\widetilde P^1$ by replacing the two success probabilities by $p+\kappa\delta,p-\kappa\delta$ and keeping each source's conditional symbol laws within the success and failure classes unchanged. Equivalently multiply the success probabilities symbol by symbol for source $D$ by
+\[
+     \frac{p+D\kappa\delta}{q+D\delta}
+\quad\text{and the failure probabilities by}\quad
+     \frac{1-p-D\kappa\delta}{1-q-D\delta}.
+\]
+Each distribution is separately normalised. For all sufficiently small $|\delta|$ the original orientation of every symbol is preserved. Indeed at zero perturbation the ratio of the larger to the smaller probability must exceed $q(1-p)/(p(1-q))=(1+t_0)/(1-t_0)$ for orientation preservation. Condition~\eqref{margin} gives a strict margin over this number, and both possible ratios of scaling factors are continuous at zero. Thus the near distance is $(p+\kappa\delta)+(p-\kappa\delta)-1=a$ exactly.
+
+Use the honest strategy of the far pair on both experiments. A verifier that stops early can be padded to $m$ calls without changing the decision. Since the conditional symbol laws are identical at a given success bit and source, all interaction can be represented by a common strategy of the kind in Lemma~\ref{linear}. The strategy may depend on the far pair; the lemma is uniform over such choices. Let $A$ be the verifier's decision, and $A_*={\bf1}_{K\ge h}$. The likelihood ratio of far to near for any complete execution equals the product of the success and failure probability ratios. At $\delta=0$ this product is $Q_K/P_K$. For small $|\delta|$ the gap from $\lambda$ remains uniformly strict, positive when $K\ge h$ and negative otherwise, because the set of bit and source strings is finite.
+
+Consequently for a constant $b>0$ independent of the pair and strategy,
+\[
+ \begin{split}
+ b\,\Pr_{\rm far}(A\ne A_*)
+ &\le \E_{\rm far}(A_*-A)
+               -\lambda\E_{\rm near}(A_*-A)\\
+ &\le F(q,\delta)-\lambda F(p,\kappa\delta)-(c-\lambda s)
+      =O(\delta^2).
+ \end{split}
+\]
+For the first inequality, if the likelihood ratio is $L$, integrate $(A_*-A)(1-\lambda/L)$ under the far law and use the uniform gap. The second uses completeness on the far input and soundness for the same strategy on the near input. We have obtained a uniform $O(\delta^2)$ bound on disagreement with the exact score cutoff.
+
+\section{The four-symbol family}
+Choose a small $\epsilon\in(0,1/2)$ and a large number $R>1$ such that
+\[
+          1-\epsilon+\epsilon R>\frac{1+t_0}{1-t_0},
+       \qquad
+          \frac1{\epsilon+(1-\epsilon)/R}>\frac{1+t_0}{1-t_0}.
+\]
+Such choices exist by first choosing $\epsilon$ small. Fix any integer $n\ge2$. With scale $\tau>0$ let
+\[
+        x_i=\tau R^{i-n},\qquad y_i=\tau R^{1-i},
+                           \qquad 1\le i\le n .
+\]
+Define first-prover inputs
+\[
+  U_i=\big(x_i,y_i,\ q-(1-\epsilon)(x_i+y_i),\
+                              1-q-\epsilon(x_i+y_i)\big).
+\]
+For each pair $i<j$ define one common second-prover input
+\[
+ \begin{split}
+ V_{ij}=\big(& (1-\epsilon)x_i+\epsilon x_j,\
+              (1-\epsilon)y_j+\epsilon y_i,\\
+             & q-e-(1-\epsilon)(x_i+y_j),\
+               1-q+e-\epsilon(x_j+y_i)\big).
+ \end{split}
+\]
+For small $\tau$ all entries are positive and both kinds of vectors sum to one. For $(U_i,V_{ij})$ the first source is larger on symbols two and three. For $(U_j,V_{ij})$ it is larger on symbols one and three. The third coordinate has a positive gap tending to $e$ and the fourth a negative gap tending to $-e$. On the first pair the positive differences sum to
+\[
+          (1-\epsilon)(y_i-y_j)+e-(1-\epsilon)(y_i-y_j)=e.
+\]
+On the second pair they sum to $(1-\epsilon)(x_j-x_i)+e-(1-\epsilon)(x_j-x_i)=e$ as well. On the first two symbols the two ratio conditions in the choice of $\epsilon,R$ guarantee~\eqref{margin} with a fixed positive margin. On the last two symbols reliability tends to $e>t_0$, using $a>0$. In both pairs the source skew $\delta$ is $O(\tau)$, since the successful mass of the first source is $q+O(\tau)$. The preceding section proves a disagreement probability $O(\tau^2)$ for each actual far experiment.
+
+\section{A forced decision and finite communication}
+For a given $i<j$ run the verifier and provers with the following external sample rule in place of their oracles. At the first call supply symbol one for the first source and symbol two for the second. In the remaining calls prescribe $h-1$ successes and $m-h$ failures in a fixed order, using only symbols three and four. Supply three for a first-source success or second-source failure, and four for the two other cases. This rule is common to the two pairs. Its first call is a failure on $(U_i,V_{ij})$ and a success on $(U_j,V_{ij})$ regardless of which source was chosen. Every remaining success bit is as prescribed. Thus the threshold decision must be zero on the first pair and one on the second.
+
+Conditional on any fixed verifier and prover tapes, the probability under true sampling of following this forced path is at least $C_n\tau$ for some $C_n>0$ independent of small $\tau$ and of those tapes. Every possible first probability is at least $\tau R^{1-n}$ and all required bulk probabilities are bounded away from zero. This claim remains true with adaptive source choices and padding. The actual $O(\tau^2)$ disagreement bound therefore gives probability $O_n(\tau)$ over the tapes that the forced execution has the wrong decision.
+
+At this fixed domain and sample budget the number of possible deterministic response maps of the first prover on its local message histories is finite. Call that number $M$. This counts maps, without requiring that different input distributions usually induce the same map. Choose $n>M$ first. Couple all experiments by the same verifier tape, shared tape and individual private tapes. A union bound over the two forced executions for every pair $i<j$ shows that, for sufficiently small $\tau$, there is a fixed choice of all tapes for which every required decision holds. At these tapes some $i<j$ induce the same first-prover map. The second-prover input is $V_{ij}$ in both executions. The fixed verifier, identical response maps and common external sample rule make the two transcripts identical, contrary to the opposite required decisions. This proves Theorem~\ref{boundary}.
+
+\paragraph{Limitations.}
+The strict likelihood gap used above is absent when the optimal binomial test genuinely splits an atom. For $a=0$ the bulk limit $e$ equals $t_0$ and the four-symbol construction no longer guarantees the margin in~\eqref{margin}. The argument also uses a finite tree of possible classical messages, so it makes no claim for protocols with unbounded message lengths or honest quantum strategies.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}.
+\end{thebibliography}
+\end{document}

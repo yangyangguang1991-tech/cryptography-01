@@ -1,0 +1,129 @@
+{
+  "id": "K25",
+  "title": "Multicopy exponent and matching bounds for a fixed mixture",
+  "field": "Binarization, intrinsic information and processing channels",
+  "classification": "Scoped result",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "For all $n\\ge1$ and $\\tau=x/\\sqrt2>0$, $C_n\\ge(1+1/(4\\tau^2))^{n/2}$. Equality is claimed from $\\tau_0$ to $\\exp(2)/2-\\exp(-2)/8$, where $\\sqrt{1+4\\tau_0^2}\\arctan(2\\tau_0)=1$. The slope mixture covers the final segment from $\\sqrt{153}/8$ to the upper endpoint.",
+  "status": "The interval claim is separate from the global lower bound. The exact-score replay covers 6,889 ordered score pairs at each of nine masses (62,001 comparisons) and boundary tests. It cannot imply multiplicativity at arbitrary mass.",
+  "focus": "The zero-budget test gives constancy on designated slices before the product comparison. The replay covers 6,889 ordered score pairs at nine masses, giving 62,001 comparisons. The interval endpoints also require analytic bounds.",
+  "start_page": 3,
+  "start_heading": "Sharp absolute-moment comparison for real product scores in a range containing the phase threshold",
+  "primary": "papers/sharp-comparison/main.pdf",
+  "reading_copy": "K25.pdf",
+  "pages": 22,
+  "papers": [
+    {
+      "path": "papers/sharp-comparison/main.pdf",
+      "title": "Sharp absolute-moment comparison for real product scores in a range containing the phase threshold",
+      "start": 3,
+      "end": 5,
+      "document": "sharp-comparison"
+    },
+    {
+      "path": "papers/continuous-mixtures/main.pdf",
+      "title": "An optimal continuous mixture for one-copy absolute moments at small cross-cell mass",
+      "start": 6,
+      "end": 10,
+      "document": "continuous-mixtures"
+    },
+    {
+      "path": "papers/slope-mixture/main.pdf",
+      "title": "A mixture of slopes extends the exact product-score interval for the four-letter source",
+      "start": 11,
+      "end": 15,
+      "document": "slope-mixture"
+    },
+    {
+      "path": "papers/large-mass/main.pdf",
+      "title": "The exact one-copy comparison at large mass by two coupled families of slopes",
+      "start": 16,
+      "end": 22,
+      "document": "large-mass"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/sharp-comparison/main.tex",
+    "papers/continuous-mixtures/main.tex",
+    "papers/slope-mixture/main.tex",
+    "papers/large-mass/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/2308.09031v2#page=16",
+    "https://arxiv.org/abs/2308.09031v2",
+    "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+  ],
+  "associated_identifiers": [
+    "K24"
+  ],
+  "source_sha256": "fe58d0e1082f32eb5050b389ac95535c0c6d8ee2f82b61051b2a0a1aca323fdd",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-K25",
+  "scope": "The interval claim is separate from the global lower bound. The exact-score replay covers 6,889 ordered score pairs at each of nine masses (62,001 comparisons) and boundary tests. It cannot imply multiplicativity at arbitrary mass.",
+  "article_pages": 2,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "Renner and Wolf introduced the four-letter candidate. We work with the four-letter table of Khesin, Tung and Vedula. The product-score comparison is a restricted optimization over rank-one mixtures.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K24/papers/continuous-mixtures/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K24/papers/slope-mixture/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K25/papers/continuous-mixtures/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K25/papers/large-mass/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K25/papers/sharp-comparison/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K25/papers/slope-mixture/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "K25.pdf",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/continuous-mixtures/main.pdf",
+    "papers/continuous-mixtures/main.tex",
+    "papers/large-mass/main.pdf",
+    "papers/large-mass/main.tex",
+    "papers/sharp-comparison/main.pdf",
+    "papers/sharp-comparison/main.tex",
+    "papers/slope-mixture/main.pdf",
+    "papers/slope-mixture/main.tex",
+    "reader.html",
+    "record.json",
+    "repro/continuous/check.py",
+    "repro/large/check.py",
+    "repro/large/exact_check.py",
+    "repro/receipts/continuous/check.py.txt",
+    "repro/receipts/large/check.py.txt",
+    "repro/receipts/large/exact_check.py.txt",
+    "repro/receipts/sharp/sharp_check.py.txt",
+    "repro/sharp/sharp_check.py",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "The slope-mixture proof supplies the part of the equality interval above $\\sqrt{153}/8$. The zero-denominator constraints must hold before averaging the slices and tensorizing the bound.",
+  "checks": "CHECKS.json",
+  "read_sha256": "6be22f193431ff9750176bfeafba7c49337632d3f7c5abc0be15715420fa5c36",
+  "article_source_sha256": "8a4c8338631df87ff147ef5d596814f717199fa0d1f45a15f2251b9fef1922a8",
+  "article_pdf_sha256": "6926b6e203106689ef40de79b4e15ea97e7d8fac77db24ca0825a9f37743feea",
+  "build_report": "BUILD-REPORT.json"
+}

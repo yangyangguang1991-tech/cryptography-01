@@ -1,0 +1,62 @@
+{
+  "id": "K23",
+  "title": "Five posteriors for optimal agreement",
+  "topic": "Binarization, intrinsic information and processing channels",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "phase-frontier",
+    "five-posteriors",
+    "complex-phases",
+    "small-leakage"
+  ],
+  "check_suites": [
+    "posteriors"
+  ],
+  "commands": [
+    {
+      "suite": "posteriors",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/posteriors/check.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula. New Properties of Intrinsic Information and Their Relation to Bound Secrecy. arXiv:2308.09031v2 (2023)",
+      "url": "https://arxiv.org/abs/2308.09031v2"
+    },
+    {
+      "title": "Jef Pauwels, Nicolas Gisin, Renato Renner. Bipartite Bound Information Exists. arXiv:2607.25838v2 (2026)",
+      "url": "https://arxiv.org/abs/2607.25838v2"
+    },
+    {
+      "title": "Renato Renner, Stefan Wolf. New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction. EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+      "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    },
+    {
+      "title": "Ansh Mishra, Aryan Senthilkumar. Resolution of the BB84 bound-secrecy problem and exact limits of classical key distillation. arXiv:2612.06566v1 (2026)",
+      "url": "https://arxiv.org/abs/2612.06566v1"
+    },
+    {
+      "title": "arXiv 2308.09031v2, page 16",
+      "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+    },
+    {
+      "title": "arXiv 2607.25838v2, page 14",
+      "url": "https://arxiv.org/pdf/2607.25838v2#page=14"
+    }
+  ],
+  "scope": "Count distinct conditional laws of the two outputs at a fixed accepted transcript. Five is the minimum. The result does not classify every attaining source. At zero leakage independent fair outputs give one posterior and zero correlation. At unit leakage constant equal outputs give one posterior and perfect agreement.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-K23",
+  "collection_id": "CRY-01",
+  "statement": "At each interior leakage budget $0<d<1$, the minimum number of distinct posterior laws needed to attain the maximal agreement probability under the phase test is five. The lower bound holds at almost every accepted transcript. Binary observations and no discussion suffice for attainment.",
+  "relation_to_prior_work": "Renner and Wolf introduced the four-letter candidate. The source and its secrecy motivation follow Khesin, Tung and Vedula and Pauwels, Gisin and Renner. We examine the support size of a posterior representation of the stated optimum. Mishra and Senthilkumar, Lemma 1, give a related zero-rate criterion."
+}

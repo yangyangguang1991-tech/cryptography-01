@@ -1,0 +1,79 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Bessel inequalities and graph relaxations for two qubits},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{Q16-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-Q16}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Bessel inequalities and graph\\ relaxations for two qubits}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+For two qubit receivers the maximum physical Bessel sum is three. The graph optimum $18/5$ and the reduced graph upper certificate $81/25$ both exceed this physical value. The uniform game in the two-qubit class attains $p_K$.
+\end{abstract}
+
+\section{Mathematical setting}
+For the base game let $\Gamma_1,\ldots,\Gamma_K$ be pairwise anticommuting Hermitian involutions on a $d$-dimensional space. They are traceless by conjugation when $K\ge2$. For a one-key encoding we require $\operatorname{Tr}\Gamma_1=0$. A uniform sign $b$ is encoded as $(I+b\Gamma_i)/d$. Before the key $i$ is disclosed, a channel distributes two registers. After learning it, both noncommunicating receivers must output $b$. With uniform keys the reference probability is $p_K=(1+1/\sqrt K)/2$. With prior $\pi$ it is $(1+\|\pi\|_2)/2$. A relaxation can give an upper bound without giving a realizable strategy.
+
+\section{Argument}
+Represent the local observables by Bloch directions and retain the remainder in the anticommuting correlation inequality. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q16/papers/two-qubits/main.pdf}{The two-qubit analysis} gives the sharp three-direction argument. For a referee density matrix the related overlap $S=\sum_i\operatorname{Tr}(\rho\Gamma_i\rho\Gamma_i)$ obeys $2S+\sum_i(\operatorname{Tr}\rho\Gamma_i)^2\le3$. In particular $S\le3/2$. The graph calculations use explicit rational matrices. The separate finite examples test stronger dimensional extrapolations. To attain the uniform game value on the prescribed ciphertext, first measure $K^{-1/2}\sum_i\Gamma_i$, a reflection. Encode the resulting sign in the $Z$ basis of each of two output qubits. Both receivers measure $Z$. Orthogonality in normalized trace gives conditional mean $b/\sqrt K$ on input $(i,b)$, hence success $p_K$ on each key and sign.
+
+\section{Scope and limitations}
+A counterexample using dimension three on one side cannot contradict a two-qubit result. Bounds for the graph relaxation, physical Bessel sum and density overlap concern three different optimizations.
+
+\newpage \section{Relation to prior work}
+The comparison is with the Clifford monogamy inequality proposed by Botteron et al. We specify the measurement dimensions and use a separate real representation for the two-qubit estimates. Wehner and Winter give the uncertainty bound for anticommuting observables. Xu, Schwonnek and Winter study Pauli numerical ranges via graph parameters~\cite{prior1,prior2,prior3}.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{A Clifford--Two-Qubit Correlation Inequality and Sharp Anticommuting MoE Bounds for All Binary Qubit Measurements}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q16/papers/two-qubits/main.pdf}{CRY-01-Q16}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{Spectral Stability of Sharp Clifford Overlap and a Three-Dimensional Memory Obstruction}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q16/papers/spectral-stability/main.pdf}{CRY-01-Q16}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. \emph{Towards Unconditional Uncloneable Encryption}. \href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}. \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=12}{p. 12}.
+\bibitem{prior2} Zhen-Peng Xu, René Schwonnek, Andreas Winter. \emph{Bounding the joint numerical range of Pauli strings by graph parameters}. \href{https://arxiv.org/abs/2308.00753v2}{arXiv:2308.00753v2 (2024)}.
+\bibitem{prior3} Stephanie Wehner, Andreas Winter. \emph{Higher entropic uncertainty relations for anti-commuting observables}. \href{https://arxiv.org/abs/0710.1185v2}{arXiv:0710.1185v2}.
+\end{thebibliography}
+\end{document}

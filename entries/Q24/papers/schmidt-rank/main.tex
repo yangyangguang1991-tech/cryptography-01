@@ -1,0 +1,142 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Exact Schmidt ranks for a Bell guessing advantage with coherent source labels},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{schmidt-rank-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 135}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\vect}{\operatorname{vec}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\title{Exact Schmidt ranks for a Bell guessing advantage with coherent source labels}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+For independent sources with coherent labels, we characterize all pairs of operator Schmidt ranks of the two unitary off-diagonal blocks that allow simultaneous guessing of two Bell signs with probability above one half. A partial transpose excludes the pair $(3,3)$. Real matrices of sizes six realize $(4,3)$ and its mirror. The ranks of the complete physical reflections are a different resource.
+\end{abstract}
+
+\section{The optimization}
+Measure $Z_RZ_F$ and $X_RX_F$ on two qubits. Bob on $HBB'$ guesses the former sign and Charlie on $LCC'$ guesses the latter. With coherent labels $L$ for Charlie and $H$ for Bob, prepare the product of
+\[
+ \frac{1}{\sqrt{2}}\sum_{j=0}^1\ket j_R\ket j_L\vect(U_j)_{BC},
+ \quad
+ \frac{1}{\sqrt{2}}\sum_{k=0}^1\ket{x_k}_F\ket k_H\vect(V_k)_{B'C'},
+ \qquad \ket{x_k}=\frac{\ket0+(-1)^k\ket1}{\sqrt{2}}.
+\]
+Here $\vect(W)=\sum_{i,l} W_{il}\ket{i,l}$, $U_j\in\mathbb C^{b\times h}$, $V_k\in\mathbb C^{e\times f}$, and the two sums of squared Frobenius norms each equal two. For unitaries $M$ on $BB'$ and $N$ on $CC'$ take physical reflections, in the label bases,
+\[
+ P=\begin{pmatrix}0&M\\ M^*&0\end{pmatrix}_H,\qquad
+ Q=\begin{pmatrix}0&N^{\mathsf T}\\ \overline N&0\end{pmatrix}_L.
+\]
+Define $J=Z_R Z_F P$, $T=X_R X_F Q$. The success probability $p$ is the expectation of $(I+J)(I+T)/4$. On the invariant subspace where both labels agree with the respective qubit indices in the displayed bases, the joint $+1$ eigenspace is the isometric image
+\[
+ D\mapsto (D,M^*D,DN^*,-M^*DN^*)/2
+\]
+in the order $00,01,10,11$. Indeed $J$ flips $k$ with sign $(-1)^j$ and $T$ flips $j$ with sign $(-1)^k$, with the indicated blocks acting on the matrices. Applying the adjoint isometry gives
+\begin{equation}\label{eq}
+ 16p=\|U_0\otimes V_0+M(U_0\otimes V_1)
+       +(U_1\otimes V_0)N-M(U_1\otimes V_1)N\|_F^2 .
+\end{equation}
+The displayed isometry establishes the objective directly. Here ranks count product operators in a shortest expansion across the two factors of $M$ or $N$.
+\begin{thm}
+For each pair of positive integers $r,s$, there exist finite dimensions $b,h,e,f$ and a strategy in the displayed source model giving $p>1/2$ at exact operator Schmidt ranks $(r,s)$ of $(M,N)$ if and only if
+\[
+                     \min(r,s)\ge3,\qquad \max(r,s)\ge4.
+\]
+The same criterion holds for upper budgets $(r,s)$. In the complementary cases the supremum over all such finite dimensions is $1/2$ and is attained.
+\end{thm}
+\section{Two obstructions}
+Suppose first that $N=\sum_i|a_i\rangle\langle b_i|\otimes D_i$ for orthonormal bases $(a_i),(b_i)$ and unitaries $D_i$. In the columns indexed by $b_i$, put $u_1=U_1 a_i,u_0=U_0 b_i$. Diagonalize $D_i$ within these columns. For an eigenvector $v$ of eigenvalue $\zeta$, the norm of the resulting column in \eqref{eq} is at most
+\[
+ \|u_0+\zeta u_1\|\|V_0v\|+\|u_0-\zeta u_1\|\|V_1v\|.
+\]
+Squaring gives at most $2(\|u_0\|^2+\|u_1\|^2)(\|V_0v\|^2+\|V_1v\|^2)$. Summing in the basis specific to $i$ and then in $i$ gives eight. Transpose \eqref{eq}, swap tensor factors and exchange the labels to obtain the same obstruction if $M$ is controlled from its second factor. Rank two allows either control by \cite[Thm.~6]{cy}, which includes arbitrary local bases. Rank one is immediate.
+
+For ranks at most three on both sides we need a second argument. Every such unitary is controlled up to local unitaries from at least one factor \cite[Thm.~11]{chy}. Partial transposition in either factor preserves unitarity for these matrices. In the displayed controlled form it either swaps and conjugates the two bases, or transposes all the conditional unitaries. The same statement holds for transposed or adjointed matrices.
+
+Write $\Gamma$ for partial transpose on the whole first source $RLBC$. Both $P^\Gamma,Q^\Gamma$ remain reflections by the preceding property, since a transposed label only interchanges the two off-diagonal blocks. Then $J^\Gamma,T^\Gamma$ are commuting reflections. Transposition reverses the order of the two Pauli factors on $R$ alone, and all other transposed factors of $J,T$ have disjoint support. Thus $(JT)^\Gamma=-J^\Gamma T^\Gamma$. For the product input $\rho$, $\rho^\Gamma$ is positive with unit trace, and
+\[
+ 4p=2-\Tr\!\left[\rho^\Gamma(I-J^\Gamma)(I-T^\Gamma)\right]\le 2.
+\]
+This obstruction also holds for any input positive under this partial transpose. A \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q25/papers/partial-transpose/main.pdf}{companion paper} treats more general effects. Both arguments are independent of dimension.
+\section{A rational witness and exact padding}
+Use dimensions $(b,h,e,f)=(3,2,2,3)$ and set $U_j=\sqrt{2/194}\,A_j$, $V_k=\sqrt{2/125}\,B_k$, with
+\[
+ A_0=\begin{pmatrix}0&5\\0&6\\-6&0\end{pmatrix},\quad
+ A_1=\begin{pmatrix}0&5\\0&-6\\-6&0\end{pmatrix},\quad
+ B_0=\begin{pmatrix}1&5&-1\\4&-1&4\end{pmatrix},\quad
+ B_1=\begin{pmatrix}4&3&-2\\2&-4&-4\end{pmatrix}.
+\]
+Define
+\[
+ S=\begin{pmatrix}
+ 0&0&6&3&3&-5\\0&0&3&1&-1&-3\\-6&-3&0&2&5&1\\
+ -3&-1&-2&0&1&2\\-3&1&-5&-1&0&-5\\5&3&-1&-2&5&0
+ \end{pmatrix},
+ \qquad O=\begin{pmatrix}0&4&3\\0&3&-4\\5&0&0\end{pmatrix}.
+\]
+With $E_0=I_2,E_1=X,E_2=Z$ let
+\[
+ M=(9I+S)(9I-S)^{-1}\operatorname{diag}(-1,1,1,-1,1,-1),
+ \qquad
+ N=\sum_{i=0}^2 E_i\otimes (O/5)\ket i\langle i|.
+\]
+The first matrix is orthogonal since $S^{\mathsf T}=-S$, and the second is orthogonal since $O^{\mathsf T}O=25I$ and the three controls are orthogonal. The three terms of $N$ are linearly independent on each side, giving rank three. For $d=\det(9I-S)=2044900$, rearrange $(dM)_{ij,kl}$ into rows $(i,k)$ and columns $(j,l)$ in lexicographic order. The minor with the first four rows and all four columns equals $2048848846466760234468000$, giving rank four. Substitution in \eqref{eq} gives
+\[
+ p=\frac{5791377767}{11270187500}=0.513867029\ldots .
+\]
+For instance, replace $U,V,M,N$ by $A,B,dM,5N$ in the numerator, multiplying the four terms by $5d,5,d,1$ respectively before squaring. Divide the squared norm by $4\cdot194\cdot125\cdot(5d)^2$. The files \texttt{check.py} and \texttt{independent.cjs} perform the integer computation in two languages. The former additionally evaluates all sixteen joint events from Bell projections and the two physical measurements, and checks their masses sum to one. Transposition and exchange as above realize the mirror pair.
+
+Finally, a scalar example $U_0=\sqrt{2}, U_1=0,V_0=V_1=M=N=1$ realizes equality at $(1,1)$. Starting with any example, each rank can be increased independently by any prescribed finite integer. For $M$ first tensor its second factor with an idle register in a fixed pure state and tensor the operator with its identity. This preserves the dimension of the span of the second-factor blocks. Make the enlarged matrix space large enough to extend this span by the desired number of independent unitaries modulo it. Such a choice exists since unitaries span the matrix space, for instance by the Weyl basis. Add one unused basis vector to the first factor per new unitary and put that unitary on the corresponding diagonal block, all cross blocks zero. The block span gives exactly the new rank. The sources are padded by zeros and all expectations are unchanged. Do this separately for $N$ on Charlie's registers. This proves the theorem.
+
+The same padding with reflections works for complete physical reflections, since rank-one projections are half the difference between identity and a reflection and span the complex matrix space. Their exact threshold in the unrestricted independent-source model is $(4,4)$ by the physical reflection theorem in \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q24/papers/matrix-control/main.pdf}{the study of controlled operations}. The theorem above does not give the maximal success beyond either threshold, nor a converse reduction for all strategies of anticommuting monogamy games.
+\begin{thebibliography}{9}
+\bibitem{cy} S. M. Cohen and L. Yu. \emph{All unitaries having operator Schmidt rank 2 are controlled unitaries}. \href{https://arxiv.org/pdf/1211.5201\#page=5}{arXiv:1211.5201}.
+\bibitem{chy} L. Chen and L. Yu. \emph{On the Schmidt-rank-three bipartite and multipartite unitary operator}. \href{https://arxiv.org/pdf/1407.5464v2\#page=11}{arXiv:1407.5464v2}.
+\end{thebibliography}
+\end{document}

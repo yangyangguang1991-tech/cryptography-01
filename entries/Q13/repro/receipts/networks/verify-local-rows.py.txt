@@ -1,0 +1,1 @@
+{"verified": true, "exhaustive_packed_additions": 10920, "widths_with_size_and_depth_checked": 512, "largest_tested_gate_count": 4605, "largest_tested_gate_depth": 35, "exhaustive_rotation_and_threshold_rows": 14664, "joint_public_pair_reconstructions": 700, "single_link_or_flag_corruptions": 75}

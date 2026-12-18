@@ -1,0 +1,124 @@
+{
+  "identifier": "CRY-01-Q13",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C172",
+      "argv": [
+        "verify-local-rows.py",
+        "--write",
+        "rows.json"
+      ],
+      "suite": "networks",
+      "extended": false,
+      "output": "repro/receipts/networks/verify-local-rows.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:55:25Z",
+      "end": "2026-12-18T20:55:35Z",
+      "code": 0,
+      "seconds": 10.672,
+      "program_sha256": "c10445b78b541b77e72cc33d303ac10496941fc9adb38915bd2971299152d358",
+      "generated": [
+        "rows.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "d51c898c2d48ce5e86a1f19127978a437dca540606a5e122a4b1e39d65263fe7",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/networks/verify-local-rows.py.txt",
+      "replay_sha256": "161d45e8860ca8212f7985c82f72ff71fb343c072c0a0924bdaa6d8b25b6f641",
+      "published_log_sha256": "161d45e8860ca8212f7985c82f72ff71fb343c072c0a0924bdaa6d8b25b6f641"
+    },
+    {
+      "id": "C173",
+      "argv": [
+        "verify-moments.py",
+        "--write",
+        "moments.json"
+      ],
+      "suite": "networks",
+      "extended": false,
+      "output": "repro/receipts/networks/verify-moments.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:55:52Z",
+      "end": "2026-12-18T20:56:03Z",
+      "code": 0,
+      "seconds": 10.532,
+      "program_sha256": "23cddc8a41fdfe3895f28ba812ccb97f7289adfaf91e0239735b7268f24ecaf1",
+      "generated": [
+        "moments.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "d6ced81e7a87d1976f863372b8640ce57931790906563815541089be6c608693",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/networks/verify-moments.py.txt",
+      "replay_sha256": "c4a319f4185d6dc01e2e5a0536e7f40d8a2be9776edc7f66d15f78a000eae74c",
+      "published_log_sha256": "c4a319f4185d6dc01e2e5a0536e7f40d8a2be9776edc7f66d15f78a000eae74c"
+    },
+    {
+      "id": "C174",
+      "argv": [
+        "verify-tree-parity.py",
+        "--write",
+        "tree.json"
+      ],
+      "suite": "networks",
+      "extended": false,
+      "output": "repro/receipts/networks/verify-tree-parity.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:57:40Z",
+      "end": "2026-12-18T20:57:50Z",
+      "code": 0,
+      "seconds": 10.515,
+      "program_sha256": "21a71dccbc5473b172bbad52f873ef672665f3ef551870c09c3e8258e311f97d",
+      "generated": [
+        "tree.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "1f4214522399317c4b91b0436ff2959ebd0a97287cc462e9e3d09eb8b5306566",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/networks/verify-tree-parity.py.txt",
+      "replay_sha256": "490de65328e85a8d81c2f7dbdaf10df777d69fa6183481cc90fb95d4ecbdf11a",
+      "published_log_sha256": "490de65328e85a8d81c2f7dbdaf10df777d69fa6183481cc90fb95d4ecbdf11a"
+    },
+    {
+      "id": "C175",
+      "argv": [
+        "verify-parity-coupling.py",
+        "--write",
+        "coupling.json"
+      ],
+      "suite": "networks",
+      "extended": false,
+      "output": "repro/receipts/networks/verify-parity-coupling.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:58:58Z",
+      "end": "2026-12-18T20:59:02Z",
+      "code": 0,
+      "seconds": 3.781,
+      "program_sha256": "08f83d8e3f22731c87cfb7d26784d6026245e5c33c03e27e8734e043aecccdff",
+      "generated": [
+        "coupling.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "0302dc67fa9d8b0cfd495ffda711ac353b8c720dcfcea7beb05abbadcf5cd638",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/networks/verify-parity-coupling.py.txt",
+      "replay_sha256": "09691232b7b1326a18d3e5c0f2584f42fb0c14a6089f15f2e63bc2fef0b3ca07",
+      "published_log_sha256": "09691232b7b1326a18d3e5c0f2584f42fb0c14a6089f15f2e63bc2fef0b3ca07"
+    }
+  ],
+  "supplementary": []
+}

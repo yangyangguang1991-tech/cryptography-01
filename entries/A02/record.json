@@ -1,0 +1,60 @@
+{
+  "id": "A02",
+  "title": "Classical and quantum gaps in three-bit privacy amplification",
+  "topic": "Boolean functions, secret sharing and prediction",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "walsh-three",
+    "extraction",
+    "single-qubit"
+  ],
+  "check_suites": [
+    "walsh",
+    "qubit"
+  ],
+  "commands": [
+    {
+      "suite": "walsh",
+      "argv": [
+        "walsh.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/walsh/walsh.py.txt"
+    },
+    {
+      "suite": "qubit",
+      "argv": [
+        "verify-qubit-refinement.mjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/qubit/verify-qubit-refinement.mjs.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Marco Tomamichel, Christian Schaffner, Adam Smith, Renato Renner. Leftover Hashing Against Quantum Side Information. arXiv:1002.2436v1 (2010)",
+      "url": "https://arxiv.org/abs/1002.2436v1"
+    },
+    {
+      "title": "Masahito Hayashi, Toyohiro Tsurumaru. More Efficient Privacy Amplification With Less Random Seeds via Dual Universal Hash Function. IEEE Transactions on Information Theory 62 (2016), 2213–2232",
+      "url": "https://doi.org/10.1109/TIT.2016.2526018"
+    },
+    {
+      "title": "arXiv 1002.2436",
+      "url": "https://arxiv.org/abs/1002.2436"
+    }
+  ],
+  "scope": "The Walsh program checks the two classical statements. The independent quantum argument has separate hypotheses. The three numerical optima refer to this dimension and this entropy budget.",
+  "dependencies": [
+    "Node.js"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-A02",
+  "collection_id": "CRY-01",
+  "statement": "For a uniform nonzero three-bit seed independent of the joint system of the source and its side information, set the guessing-probability budget to $1/4$. The largest distances from a fair inner-product bit with no, classical and quantum information are $1/7$, $9/56$ and $1/(2\\sqrt7)$ respectively. A qubit suffices for the last value.",
+  "relation_to_prior_work": "Tomamichel et al. and Hayashi and Tsurumaru supply the privacy-amplification context. We compare three side-information models for one fixed seven-seed ensemble and guessing budget."
+}

@@ -1,0 +1,123 @@
+{
+  "id": "Q17",
+  "title": "Partial transpose and entanglement needed for violations",
+  "field": "Quantum guessing, encryption and moment bounds",
+  "classification": "Bounds",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "If either specified referee-receiver marginal has positive partial transpose, the weighted joint score cannot exceed $(1+\\|\\pi\\|_2)/2$. A violation therefore needs negative partial transpose across both such cuts.",
+  "status": "The converse implication from two negative partial transposes to a winning strategy is unavailable. Entanglement of formation, relative entropy and regularized Rains quantities are separate measures with separate hypotheses. The fourth-power inequality holds without a prior. Uniformity enters when deducing a bound in terms of the uniform joint score. No corresponding fourth-power bound for the regularized Rains quantity is asserted.",
+  "focus": "The winning event projects into either one-player success event. The PPT bound on that marginal then suffices. Negativity on both cuts is necessary for excess success, with no converse obtained from the same argument.",
+  "start_page": 3,
+  "start_heading": "Two disagreement bounds and a partial-transpose test",
+  "primary": "papers/correlation-tests/main.pdf",
+  "reading_copy": "Q17.pdf",
+  "pages": 11,
+  "papers": [
+    {
+      "path": "papers/correlation-tests/main.pdf",
+      "title": "Two disagreement bounds and a partial-transpose test",
+      "start": 3,
+      "end": 4,
+      "document": "correlation-tests"
+    },
+    {
+      "path": "papers/entanglement/main.pdf",
+      "title": "An entanglement lower bound from correlations with anticommuting measurements",
+      "start": 5,
+      "end": 7,
+      "document": "entanglement"
+    },
+    {
+      "path": "papers/spectral-stability/main.pdf",
+      "title": "Spectral Stability of Sharp Clifford Overlap and a Three-Dimensional Memory Obstruction",
+      "start": 8,
+      "end": 11,
+      "document": "spectral-stability"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/correlation-tests/main.tex",
+    "papers/entanglement/main.tex",
+    "papers/spectral-stability/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12",
+    "https://doi.org/10.22331/q-2026-07-08-2157",
+    "https://arxiv.org/abs/quant-ph/9604005"
+  ],
+  "associated_identifiers": [
+    "Q04",
+    "Q11",
+    "Q16"
+  ],
+  "source_sha256": "f64cae691473836c2ef0a67893bd9a0c350fd584d55ca58f89c73a6bf335bd62",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-Q17",
+  "scope": "The converse implication from two negative partial transposes to a winning strategy is unavailable. Entanglement of formation, relative entropy and regularized Rains quantities are separate measures with separate hypotheses. The fourth-power inequality holds without a prior. Uniformity enters when deducing a bound in terms of the uniform joint score. No corresponding fourth-power bound for the regularized Rains quantity is asserted.",
+  "article_pages": 2,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "The joint guessing problem follows Botteron et al. The partial transpose is taken on a specified marginal. Conclusions about entanglement depend on this choice of cut. The partial-transpose criterion is due to Peres.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q11/article.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q11/papers/overlap/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q17/papers/correlation-tests/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q17/papers/entanglement/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q17/papers/spectral-stability/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "Q17.pdf",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/correlation-tests/main.pdf",
+    "papers/correlation-tests/main.tex",
+    "papers/entanglement/main.pdf",
+    "papers/entanglement/main.tex",
+    "papers/spectral-stability/main.pdf",
+    "papers/spectral-stability/main.tex",
+    "reader.html",
+    "record.json",
+    "repro/partial/partial.json",
+    "repro/partial/partial.py",
+    "repro/rains/verify-frontier.py",
+    "repro/rains/verify-moments.py",
+    "repro/rains/verify-resource-rates.py",
+    "repro/receipts/partial/partial.py.txt",
+    "repro/receipts/rains/verify-frontier.py.txt",
+    "repro/receipts/rains/verify-resource-rates.py.txt",
+    "repro/receipts/stability/clifford-stability-verification.json",
+    "repro/receipts/stability/verify-clifford-stability.py.txt",
+    "repro/stability/verify-clifford-stability.py",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "The fourth-power vector inequality is independent of the prior. Uniformity enters in passing to the joint-score expression. The three-qubit example has negative partial transposes on both marginal cuts at a key count where no advantage is possible.",
+  "checks": "CHECKS.json",
+  "read_sha256": "80168107c9669087cd52879180a00a8a6ca816a858ec820d9726caf77c0dec43",
+  "article_source_sha256": "5acae035543f98463b0a07cf1475781ee02c73cb3270e87e33c728fbf839a98a",
+  "article_pdf_sha256": "f51d0d735c769cbcfa95bcd175f38e5970a7c3098372a8f93e7c53e11c665ba7",
+  "build_report": "BUILD-REPORT.json"
+}

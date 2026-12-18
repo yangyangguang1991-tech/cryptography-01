@@ -1,0 +1,94 @@
+{
+  "id": "R03",
+  "title": "A covariance criterion for positive two-way key rates",
+  "field": "Secret-key rates, source models and quantum side information",
+  "classification": "Reduction",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "A finite memoryless classical source has positive two-way rate exactly when some finite power has a positive-mass rectangle and local signs $h,k$ with $4\\operatorname{Cov}(h,k)>\\operatorname{Var}(\\mathbb E[h+k\\mid Z])$ after conditioning. Allowing nonnegative acceptance weights and real scores gives the same existence test.",
+  "status": "The blocklength is existential. A finite negative search cannot decide zero rate in general. For a fixed rational rectangle the real-score test is a rational symmetric-matrix sign test.",
+  "focus": "For exponential filters the coefficient of order two is half the covariance gap. Pairing blocks produces a symmetric tilted law with zero mean log ratio. The resulting subexponential loss still beats every strictly smaller crossed ratio, including zero.",
+  "start_page": 3,
+  "start_heading": "From positive rate to finite rectangles",
+  "primary": "papers/positive-rectangles/main.pdf",
+  "reading_copy": "R03.pdf",
+  "pages": 4,
+  "papers": [
+    {
+      "path": "papers/positive-rectangles/main.pdf",
+      "title": "From positive rate to finite rectangles",
+      "start": 3,
+      "end": 4,
+      "document": "positive-rectangles"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/positive-rectangles/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/1709.05174#page=9",
+    "https://arxiv.org/pdf/2607.25838v2#page=14",
+    "https://arxiv.org/abs/1709.05174v7",
+    "https://arxiv.org/abs/2607.25838v2",
+    "https://crypto.ethz.ch/publications/MauWol99a.html",
+    "https://arxiv.org/pdf/1709.05174v7#page=9"
+  ],
+  "associated_identifiers": [
+    "R04",
+    "R05",
+    "R06",
+    "R07"
+  ],
+  "source_sha256": "68e3a60f62ca7253fef09b16a306fb08a65fbde14926a24427c5200135fa1a4b",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-R03",
+  "scope": "The blocklength is existential. A finite negative search cannot decide zero rate in general. For a fixed rational rectangle the real-score test is a rational symmetric-matrix sign test.",
+  "article_pages": 2,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "Gohari, Günlü and Kramer, Theorem 4, already give a rectangular characterization of positivity. The statement here reformulates the finite-block criterion in terms of conditional covariance and compares it with a weighted test.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/R03/papers/positive-rectangles/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "R03.pdf",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/positive-rectangles/main.pdf",
+    "papers/positive-rectangles/main.tex",
+    "reader.html",
+    "record.json",
+    "repro/receipts/tangent/tangent-checks.py.txt",
+    "repro/tangent/tangent-checks.py",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "If the crossed ratio vanishes, strict overlap gives a nonempty common support. Already one paired block has a positive sum of pointwise minima. The general tilted-law estimate also permits zero variance.",
+  "checks": "CHECKS.json",
+  "read_sha256": "9116a67cc0ce9432482084bafc5b4ca52ed7f0d3f2d7feddb46cc830de95807a",
+  "article_source_sha256": "fc740d42e0e80393d4bfeb52de955eddaa0b084ffc6e6281c4b0bbe08909eb08",
+  "article_pdf_sha256": "bbf522b77346a9da85001fae2780b1470762c3c6fb3eaa42462422ca58b648da",
+  "build_report": "BUILD-REPORT.json"
+}

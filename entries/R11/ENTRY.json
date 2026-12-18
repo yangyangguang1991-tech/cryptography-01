@@ -1,0 +1,89 @@
+{
+  "id": "R11",
+  "title": "A pairwise criterion for multiletter sources with quantum side information",
+  "field": "Secret-key rates, source models and quantum side information",
+  "classification": "Scoped result",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "Let $P$ be a finite joint law with $P_{ii}>0$ for every $i$. Suppose Eve receives pure correct states with Gram matrix $G$ and distinct orthogonal error flags also orthogonal to the correct states. Assume the probability matrix can be symmetrized by positive diagonal scaling and phases of the correct vectors can be chosen so that $G_{ij}=\\prod_{S:\\,|S\\cap\\{i,j\\}|=1}c_S$ for distinct $i,j$, with one factor $c_S\\in(0,1]$ per cut. An empty product is one. Positive rate is equivalent to a pair with $|G_{ij}|^2>\\sqrt{P_{ij}P_{ji}/(P_{ii}P_{jj})}$.",
+  "status": "The stated structural hypotheses suffice for the converse. We assume positive diagonal masses for the tested letters and do not claim necessity of each condition. The external zero-rate criterion and its application here have distinct scopes. An arbitrary Gram matrix need not have a cut representation.",
+  "focus": "After scaling the overlap term is $g^{2m}$, constant when $g=1$. For $r<g^2$ it dominates the crossed entropy term. In the converse each separating binary cut enters the triple product twice.",
+  "start_page": 2,
+  "start_heading": "Pair thresholds and critical moment certificates",
+  "primary": "papers/flagged-states/main.pdf",
+  "reading_copy": "R11.pdf",
+  "pages": 5,
+  "papers": [
+    {
+      "path": "papers/flagged-states/main.pdf",
+      "title": "Pair thresholds and critical moment certificates",
+      "start": 2,
+      "end": 5,
+      "document": "flagged-states"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/flagged-states/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/abs/2611.37185v2",
+    "https://arxiv.org/abs/2612.06566",
+    "https://arxiv.org/abs/2612.06566v1",
+    "https://arxiv.org/abs/quant-ph/0306078"
+  ],
+  "associated_identifiers": [
+    "R13"
+  ],
+  "source_sha256": "741e6147e37093189620f7f957a8c039dacd37ca6b61821b8d451f2e7d1aec5b",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-R11",
+  "scope": "The stated structural hypotheses suffice for the converse. We assume positive diagonal masses for the tested letters and do not claim necessity of each condition. The external zero-rate criterion and its application here have distinct scopes. An arbitrary Gram matrix need not have a cut representation.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "Sun, Bhatti and Elkouss analyze six-state bound secrecy. Mishra and Senthilkumar analyze the BB84 problem. The criterion stated here imposes diagonal symmetrizability and a product representation of the Gram overlaps.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/R11/papers/flagged-states/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "R11.pdf",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/flagged-states/main.pdf",
+    "papers/flagged-states/main.tex",
+    "reader.html",
+    "record.json",
+    "repro/flags/flags.py",
+    "repro/receipts/flags/flags.py.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "All cut factors are strictly positive and at most one. A cut separates either zero or two pairs in a triple. Conditional on acceptance, $r^m$ is the error odds and $r^m/(1+r^m)$ is the probability.",
+  "checks": "CHECKS.json",
+  "read_sha256": "ed9a8f1668def4406bbefa591b6592c8304b8b23785954395e07346e8b79c65a",
+  "article_source_sha256": "33b4aa0d35a96b2af62b669adc5cd8686cbe1d844ec88cebed0ccb26b58445a9",
+  "article_pdf_sha256": "08c65d65479237a8faf4f0cc2c89e7481080ad6b0a4db616bb27c4909ce05120",
+  "build_report": "BUILD-REPORT.json"
+}

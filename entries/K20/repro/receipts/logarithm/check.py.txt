@@ -1,0 +1,1 @@
+{'leaves': [10, 37, 16], 'coefficients': 1890, 'diagonal_grid': 90, 'two_site_products': 30, 'parity_cases': 6}

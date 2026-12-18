@@ -1,0 +1,58 @@
+{
+  "id": "F06",
+  "title": "Best simulation error at a finite sample budget",
+  "topic": "Distribution testing, zero knowledge and communication",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "simulation-exponents",
+    "feasibility",
+    "optimum-error",
+    "variational-formula",
+    "polynomial-table",
+    "commuting-soundness"
+  ],
+  "check_suites": [
+    "manuscript-tests"
+  ],
+  "commands": [
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "polynomial-table.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/polynomial-table.cjs.txt"
+    },
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "simulation-exponents.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/simulation-exponents.cjs.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. Verification of Statistical Properties: Redefining the Possible. arXiv:2611.26951v1 (2026)",
+      "url": "https://arxiv.org/abs/2611.26951v1"
+    },
+    {
+      "title": "arXiv 2611.26951v1, page 22",
+      "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+    }
+  ],
+  "scope": "The simulator distribution precedes the choice of reliability law. The table may depend on that law. Exact rational programs require rational input parameters. A finite protocol need not attain the infimum. For context, at $a=0$, $0<e<1$ and sufficiently large fixed $m$, the separate CRY-01-F05 theorem gives equality to its thinning benchmark for $s/c>1/2$ and a strict improvement for $s/c\\le1/2$. Strict improvement at zero near distance requires a far threshold below one. The disjoint endpoint permits exact simulation in the stated example.",
+  "dependencies": [
+    "Node.js"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-F06",
+  "collection_id": "CRY-01",
+  "statement": "Fix $0\\le a<e<1$, $0<s<c<1$ and total sample cap $m\\ge1$ with strict binomial feasibility. One simulator per alphabet size must approximate the full view uniformly over far pairs with $o(\\sqrt k)$ draws. The error infimum is $\\min_z\\sup_\\mu\\min_{\\theta\\in\\mathcal A_\\mu}\\mathcal L_\\mu(\\theta,z)$. For rational parameters finite linear programs approximate it from both sides.",
+  "relation_to_prior_work": "The distributional task follows Canonne et al. The optimization concerns the simulation error at a prescribed finite sample budget."
+}

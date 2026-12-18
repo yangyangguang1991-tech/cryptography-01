@@ -1,0 +1,151 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Posterior resampling for one-round verification with hidden positions},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{resampling-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 132}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.054}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{d_{\rm TV}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Posterior resampling for one-round verification with hidden positions}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We show that the response of a sampling-based statistical zero-knowledge protocol on a far paired input is close to a posterior average of its response on disjoint inputs. If the completed signs given the question are independent with biases specified by either individual question, an erasure observation can generate exactly the resampled signs. This gives a nonsignalling converse with no bound on answer sizes or on the surplus of simulator calls, apart from a birthday collision error. The condition permits hidden sample locations. A three-sign counterexample rules out the same exact resampling method for arbitrary priors.
+\end{abstract}
+
+\section*{Relation to prior work}
+The verification problem of Canonne et al. motivates the statistical experiment. The conclusions depend on the access model, the sample budget and the privacy criterion specified in the statement~\cite{prior1}.
+
+\section{Setup}
+Assume $0\le a<e<1$ and $a\ge e^2$. Consider a verifier with a finite private tape who takes exactly $m$ sample calls in total before sending a pair of questions $Q=(Q_1,Q_2)$. The two answers, in finite alphabets, are simultaneous. A nonsignalling strategy is a joint probability kernel such that for each fixed input, the marginal of answer $i$ depends only on question $i$. The honest strategy has this property. It achieves acceptance at least $c$ on every input pair at total variation distance at least $e$. One simulator approximates the full verifier view within total variation $\eta$ on all such inputs with at most $m_s$ sample calls. We allow adaptive oracle choice based on previous samples. The argument uses no individual prover privacy assumption.
+
+On $[N]\times\{-1,1\}$ take
+\[
+ p_t(j,z)=(1+zt_j)/(2N),\qquad q_t(j,z)=(1-zt_j)/(2N)
+\]
+for $t\in[-1,1]^N$. These distributions have distance $\E_j|t_j|$ for uniform $j$. A sample is recorded as its index $j$ and adjusted sign $u=z$ for $p_t$, $u=-z$ for $q_t$. Thus $j$ is uniform and the conditional probabilities of the signed values are $(1+ut_j)/2$. Let $S$ be Arthur's private tape and signed stream. Call $S$ clean if its index list consists of distinct entries, and write $J(S)$ for this set. We assume $m\le N$. Put
+\[
+ \pi=\prod_{i=0}^{m-1}(1-i/N),\qquad
+ D=\frac{4\eta+\binom{m_s}{2}/N}{\pi},\qquad
+ \omega=m\left(\frac1{2\sqrt N}+\frac1N\right),\qquad d=e^2 .
+\]
+Draw a clean record $S$ using the ordinary tape, uniform distinct indices and independent fair adjusted signs, and form its questions $Q$. Complete its signs to $V\in\{-1,1\}^N$ by using $V_j=u_j$ on $J(S)$ and fresh independent fair signs elsewhere. Write $\nu_q$ for the conditional law of $V$ given $Q=q$. This law is defined by the verifier, without any choice of prover strategy.
+
+\begin{theorem}\label{thm}
+Suppose there is a vector $\mu(q)\in[-1,1]^N$ determined by either individual question, so each party can compute the same vector using only its own question. Let $\widetilde\nu_q$ be the product of independent signs of means $\mu_j(q)$, and put $\Delta=\E_Q\TV(\nu_Q,\widetilde\nu_Q)$. Some input pair at distance at most $a$ admits a nonsignalling strategy with acceptance at least
+\[
+                       c-(1-\pi)-\omega-D-2\Delta .
+\]
+For one central answering party the vector need only be determined by the joint question.
+\end{theorem}
+The condition includes $\nu_q$ uniform, for instance if the questions reveal an arbitrary function of the indices and independent coins but no information on the adjusted signs. It also allows specified independent biases. It places no restriction on the cardinality of the set of positions compatible with the questions. For $\Delta=o(1)$, $m,m_s=o(\sqrt N)$ and $\eta=o(1)$ the predicted loss tends to zero.
+
+\section{Two far priors and posterior averaging}
+Given $S,V$, form $T$ by drawing independent signs $T_j/e$ of conditional means $e V_j$, and form $Z$ by keeping each $V_j$ with probability $d$ and replacing it by zero otherwise. The joint laws $(S,V)$, $(S,T)$ and $(S,Z)$ are exactly the clean verifier experiments under the corresponding input priors of independent fair signs, independent fair signs times $e$, and independent erasures of fair signs retaining probability $d$. Indeed each sampled index has the one-coordinate posterior multiplier $1+u_jt_j$ under each prior, and indices outside $J(S)$ keep their independent prior. This follows by the signed likelihood factorisation, including adaptive oracle choices. Both $V$ and $T$ represent far inputs.
+
+For $t=V$ or $T$, denote the honest joint answer kernel by $f_q(t)$. Define
+\[
+        L_q(x)=\E[f_q(V)\mid Q=q,T=x].
+\]
+The key identity to approximate is an average of the actual disjoint-input response. Nothing is asserted about pointwise recovery of the simulator's response on erasure inputs.
+
+\begin{lemma}\label{posterior}
+On the clean experiment, $\E_{Q,T}\TV(f_Q(T),L_Q(T))\le D$.
+\end{lemma}
+\begin{proof}
+Consider a simulator record consisting of its tape, actual calls and output. Restrict attention to distinct actual pair indices. The subprobability law of this record is identical for both far priors, because on fresh indices the observed signed values are independent and fair. A clean reported list is matched if all its adjusted values were obtained at the same indices by actual calls. If a distinct-call record has a clean mismatched list, then on the disjoint prior its first mismatch contradicts the hidden sign with conditional probability at least $1/2$. The mismatch either concerns an absent index or reverses an observed signed value. A contradiction is impossible on real disjoint inputs. After averaging the simulation error together with the latent input, the mass of these mismatches is therefore at most $2\eta$ under either prior.
+
+Retain distinct-call simulator records reporting a matched clean $s$. Write $\lambda(s)$ for its real probability conditional on being clean. For $\lambda(s)>0$ define
+\[
+ h_{s,y}(t)=\frac1{\pi\lambda(s)}
+   \sum_{w\ {\rm retained\ reporting}\ (s,y)}
+               b_w\prod_{j\in I(w)\setminus J(s)}(1+u_j(w)t_j),
+\]
+where $b_w$ is the common record mass, $I(w)$ the actual call index set and $u_j(w)$ the adjusted value. Invalid reported views can be parsed to a fixed default. The likelihood factors of the matched positions are exactly those in the posterior of the real clean record. Consequently
+\[
+    \E_{S,X}\|f_Q(X)-h_S(X)\|_1\le D
+                       \qquad(X=T,V).
+\]
+Indeed the original joint $\ell_1$ error for each far prior is at most $2\eta$, the clean mismatches cost at most another $2\eta$, and collisions of actual calls cost at most $\binom{m_s}{2}/N$. Division by the real clean probability gives the display.
+
+Given $S,T$, the signs $V_j$ outside $J(S)$ are independent of conditional means $T_j$. Hence
+\[
+       \E[h_S(V)\mid S,T]=h_S(T)
+\]
+by multilinearity and independence of this polynomial from the sampled coordinates. Conditional expectation given $Q,T$ and the two $\ell_1$ estimates imply $\E\|L_Q(T)-f_Q(T)\|_1\le2D$. This proves the lemma.
+\end{proof}
+
+\section{An explicit resampling channel}
+Condition on $Q=q$. In the experiment $V\to T$ let a new vector $V'$ be drawn from the posterior given $q,T$, using first the auxiliary product prior $\widetilde\nu_q$. For one coordinate with prior mean $\mu$ the posterior mean at $T_j=x\in\{-e,e\}$ is
+\[
+           \frac{\mu+x}{1+\mu x}=b+kx,\qquad
+        b=\frac{\mu(1-d)}{1-d\mu^2},\quad k=\frac{1-\mu^2}{1-d\mu^2}.
+\]
+The two-point interpolation here holds at $x=\pm e$. Since $\E[T_j\mid V_j=v]=dv$, the resampled sign has conditional mean
+\[
+                  b+dkv=(1-dk)\mu+dkv .
+\]
+A sign is determined in law by its mean. The identical conditional law can be generated from $Z_j$: if it is nonzero, keep its sign with probability $k$; in all remaining cases draw a fresh sign of mean $\mu$. The probability $k$ lies in $[0,1]$. The rule holds at degenerate priors as well. Applying it independently gives the same channel from every fixed $V$ to $V'$ as drawing $T$ and resampling from the auxiliary posterior. Only the resampling step uses the auxiliary prior.
+
+On the preliminary near input $Z$, use this rule followed by the honest disjoint kernel $f_q(V')$. At each supported question pair, either question determines the biases, so the marginal of the resulting answering kernel depends only on its own question. For unsupported question pairs define a product of the prescribed marginals, with arbitrary defaults for unsupported individual questions. This gives a nonsignalling strategy.
+
+For any fixed $q$ the mean total variation between the true and auxiliary posteriors of $V$ given $T$, averaged under the true $T$-law, is at most $2\TV(\nu_q,\widetilde\nu_q)$. Indeed the joint laws of $(V,T)$ differ in total variation by $\TV(\nu_q,\widetilde\nu_q)$, and replacing the auxiliary marginal of $T$ by the true marginal costs at most as much again. Thus the expected acceptance cost of using the auxiliary posterior is at most $2\Delta$, by contraction under the answer rule. By Lemma~\ref{posterior} the cost of using the true posterior average in place of the honest far response is at most $D$. These statements concern expectations of the verifier's acceptance rule, which is a bounded function of $S$ and the answers. The new sign vector has the required resampling law conditional on $S,V$, since the $T$ and $Z$ channels act only on $V$.
+
+Dropping the unclean contribution costs at most $1-\pi$. Clip the number of nonzero coordinates of $Z$ to $\lfloor aN\rfloor$ by zeroing any excess in a fixed order. At most $\sqrt N/2+1$ indices are changed in expectation by the variance bound and $d\le a$. At each fixed $Z$ use the same strategy on its clipped input. Coupling the verifier streams until they sample a changed index costs at most $\omega$ on average. Some supported near input and strategy have at least the resulting mean acceptance, proving Theorem~\ref{thm}.
+
+\section{Why an arbitrary correlated prior is different}
+For $e=1/2$ on three coordinates, first put half the prior on each constant sign word. Write $x=T/e\in\{-1,1\}^3$. The posterior mean of the first coordinate is
+\[
+                 g(x)=\tanh\bigl((x_1+x_2+x_3)\operatorname{arctanh}(1/2)\bigr).
+\]
+Its full Walsh coefficient is $(13/14-3/2)/4=-1/7$. In the channel taking $V$ to $T$ and then resampling from this posterior, the first output sign's mean as a function of the input $v$ consequently has full coefficient $-e^3/7=-1/56$. This follows by averaging each sign monomial under the independent symmetric channel. Any channel acting only on the erasures $Z$ has absolute full coefficient at most $d^3=1/64$, since a mask missing any coordinate contributes zero and the response mean is bounded by one. By continuity the strict gap persists after mixing the first prior with a sufficiently small positive fraction of the uniform law. All words now have positive probability, so exact simulation on the support requires the equality on the entire cube. This contradicts the coefficient bound. The example obstructs exact posterior resampling. It does not exclude other forms of utility transfer.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}.
+\end{thebibliography}
+\end{document}

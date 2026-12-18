@@ -1,0 +1,96 @@
+{
+  "id": "K11",
+  "title": "Rejection sampling and tree elimination",
+  "field": "Binarization, intrinsic information and processing channels",
+  "classification": "Scoped result",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "In the filtered four-letter XOR table give heavy matches mass $c>0$ and the two cross directions masses $h,\\ell$. For one copy, every pair of filters with input-dependent rejection admits an erasing channel, chosen separately for that pair, exactly when $h\\ell\\ge c$. Under $h\\ell\\ge c$, at any length it suffices that one party's retained bit tensor admit a rooted tree of input positions for which every subtree unfolding has rank at most two. For the public discussion application we condition on the public transcript and use independent private random tapes. The separate entropy bound assumes the original symmetric source with $x\\ge\\sqrt2$.",
+  "status": "The complete local filtering manuscript covers rejection, both capacity constraints, tree elimination, transcript leakage and perturbations. Separate erasing channels for individual slices need not work jointly. The unrestricted high-noise two-way rate remains open. The equivalence concerns a single copy. Zero cross mass is ruled out before division. The tree condition at greater lengths is sufficient.",
+  "focus": "Taking square roots in the retained determinant and summing costs gives the product constraint. Leaf contraction acts on one side of every remaining unfolding. The entropy estimate conditions on a complete public transcript before bounding its exceptional probability.",
+  "start_page": 3,
+  "start_heading": "Binary filtering of the Renner–Wolf source and conditional independence",
+  "primary": "papers/filtering/main.pdf",
+  "reading_copy": "K11.pdf",
+  "pages": 11,
+  "papers": [
+    {
+      "path": "papers/filtering/main.pdf",
+      "title": "Binary filtering of the Renner–Wolf source and conditional independence",
+      "start": 3,
+      "end": 11,
+      "document": "filtering"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/filtering/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/2308.09031v2#page=16",
+    "https://arxiv.org/abs/2308.09031v2",
+    "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+  ],
+  "associated_identifiers": [
+    "K01",
+    "K02",
+    "K03",
+    "K04",
+    "K06"
+  ],
+  "source_sha256": "a21fa6358e61b9771b9c75c3f5e5932b5ffb1602c05f5dae056de01132d27ea1",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-K11",
+  "scope": "The complete local filtering manuscript covers rejection, both capacity constraints, tree elimination, transcript leakage and perturbations. Separate erasing channels for individual slices need not work jointly. The unrestricted high-noise two-way rate remains open. The equivalence concerns a single copy. Zero cross mass is ruled out before division. The tree condition at greater lengths is sufficient.",
+  "article_pages": 2,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "Renner and Wolf introduced the four-letter candidate. We specialize the processing question of Khesin, Tung and Vedula to a filtered table. The rejection step and the elimination argument use the stated support constraints.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K11/papers/filtering/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "K11.pdf",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/filtering/main.pdf",
+    "papers/filtering/main.tex",
+    "reader.html",
+    "record.json",
+    "repro/receipts/transfer/check-full.cjs.txt",
+    "repro/receipts/transfer/check-ktv.py.txt",
+    "repro/receipts/trees/check-tree.py.txt",
+    "repro/transfer/check-full.cjs",
+    "repro/transfer/check-ktv.py",
+    "repro/trees/check-tree.py",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "The channel is chosen after the filters. Public transcripts couple the discussion but the independent private tapes still yield local factors at a fixed transcript. The tree rank hypothesis is sufficient at greater lengths.",
+  "checks": "CHECKS.json",
+  "read_sha256": "06731d902585544941f4dd46fc5bc5f8139c6b764c4b40784c5ff629bebdfdd3",
+  "article_source_sha256": "7bd872cba4385dd24cd4cb7f9ab400ddc74c6daa9bd8ef522b48c61246459f3a",
+  "article_pdf_sha256": "bd23b8bf9eeb6eb1792ba14558ce2b2ff645df68f1698f1f0cef557d27286b58",
+  "build_report": "BUILD-REPORT.json"
+}

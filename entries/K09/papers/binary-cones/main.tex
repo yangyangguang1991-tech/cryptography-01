@@ -1,0 +1,309 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={An exact conic test for vanishing intrinsic information with a binary terminal},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{binary-cones-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 008}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf1}
+\newcommand{\cone}{\operatorname{cone}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rk}{\operatorname{rank}}
+\title{An exact conic test for vanishing intrinsic information with a binary terminal}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+Given finite random variables $X,B,Z$ with $|X|=m$, $|B|=2$ and $|Z|=k$, we characterise vanishing intrinsic information by a finite semidefinite feasibility problem. Its positive semidefinite blocks have order at most $\lfloor m/2\rfloor+1$. For two binary variables the test uses $O(k^3)$ second-order cones and linear constraints. Output probabilities are free and no target grid is required. Each nonempty output needs at most $m+1$ input symbols, and this local support bound is sharp. We give a strict separator for a four-letter source, with a standalone integer verifier covering all possible output targets. We make no claim of an exact polynomial-time algorithm in the bit model.
+\end{abstract}
+
+\section{Setting}
+A stochastic degradation $Z\to W$ can reveal just enough information to make two terminals independent. The quantity
+\[
+     I(X;B\downarrow Z)=\inf_{Z\to W} I(X;B\mid W)
+\]
+is the intrinsic information of Maurer and Wolf \cite{MW}. Christandl, Renner and Wolf \cite{CRW} proved attainment with at most $k$ outputs. We study the zero test and the possible supports at each output. In particular a binary terminal may be the result of a fixed randomised map on a long word, as in \cite{KTV}. The other terminal retains an arbitrary finite alphabet.
+
+Remove zero-probability symbols of $Z$. Write $p_{ibz}=\Pr(X=i,B=b,Z=z)$. Any common positive scaling is harmless. Define the real $m\times k$ matrix pencil
+\[
+        M(t)_{iz}=p_{i1z}-t(p_{i0z}+p_{i1z}),\qquad 0\le t\le1.
+\]
+The column of channel fractions $q_z=\Pr(W=w\mid Z=z)$ is valid for target probability $t$ at output $w$ exactly when $q\ge0$ and $M(t)q=0$. This handles empty rows automatically.
+\newpage
+\section{A closed cone and sparse generators}
+Define the cone
+\[
+ \mathcal C=\cone\bigcup_{0\le t\le1}
+                \{q\in\R^k:q\ge0,\ M(t)q=0\},
+\]
+where the conic hull consists of finite sums. The condition $I(X;B\downarrow Z)=0$ is equivalent to $\one\in\mathcal C$. Indeed, an erasing channel sums to $\one$ over its outputs, and a conic decomposition of $\one$ gives a channel, absorbing the coefficients into the respective vectors.
+
+For completeness, the set of pairs $(t,q)$ with $q$ normalised by $\one^{\mathsf T}q=1$ and satisfying these constraints is compact. The convex hull of its projection is compact, and all projected vectors have the same positive coordinate sum. Coning it therefore gives a closed cone, with the empty case interpreted as $\{0\}$. Attainment at zero also follows by taking the compact convex hull of the graph of mutual information as a function of the posterior on $Z$, and fixing the mean posterior to be the prior. Each posterior mixture with this mean is realised by Bayes' rule.
+
+\begin{theorem}\label{main}
+The cone $\mathcal C$ is a linear image of a finite product of truncated interval moment cones of degrees at most $m$ and nonnegative rays. Each resulting generator is supported on at most $m+1$ coordinates. When $\one\in\mathcal C$, at most $k$ such generators suffice simultaneously. For fixed $m$, the number of interval and point pieces is $O_m(k^{m+1})$.
+\end{theorem}
+\begin{proof}
+At fixed $t$, a nonzero $q$ of support $S$ spans an extreme ray of its nonnegative kernel exactly when
+\[
+              \rk M(t)_{:,S}=|S|-1 .
+\]
+A second independent kernel vector supported on $S$ gives a two-sided perturbation of $q$. Conversely, if the kernel there is one-dimensional, nonnegative summands must lie in it. All vectors at this $t$ are sums of extreme rays, for example by taking vertices in the bounded slice of coordinate sum one. In particular $s=|S|\le m+1$.
+
+For each $S=\{z_1,\ldots,z_s\}$ of that size or smaller and each set $J$ of $s-1$ rows form the cofactor vector supported on $S$,
+\[
+             v_{z_i}(t)=(-1)^{i-1}
+                 \det M(t)_{J,S\setminus\{z_i\}} .
+\]
+Here an empty determinant is one. Use both signs of $v$. Its degree is at most $s-1$. At every extreme ray a selection of independent rows gives a nonzero cofactor vector spanning it. Conversely retain a vector only at parameters satisfying
+\[
+                     v(t)\ge0,\qquad M(t)v(t)=0 .
+\]
+These closed conditions allow extra zero vectors, which contribute nothing. All rank drops are covered by the enumeration of smaller supports and the singleton case.
+\newpage
+For each selection the parameter set is a finite union of closed intervals and isolated points. To construct it, take the roots in $[0,1]$ of all nonzero polynomial entries of $v$ and $M v$, together with both endpoints. Test the open cells and the individual roots. Identically zero polynomials impose no restriction. For fixed $m$ these univariate lists have bounded size. There are at most
+\[
+           2\sum_{s=1}^{\min(k,m+1)}
+                    \binom{k}{s}\binom{m}{s-1}
+\]
+selections before splitting.
+
+A point contributes a nonnegative ray. For an interval $[l,r]$ and a vector polynomial $v(t)=\sum_{j=0}^d v_jt^j$, use the linear image $y\mapsto\sum_{j=0}^d v_j y_j$ of
+\[
+ \mathcal H_d[l,r]=\cone\{(1,t,\ldots,t^d): l\le t\le r\}.
+\]
+This gives exactly the conic combinations of the retained vectors on the interval. Adding these images proves the representation. Finally, eliminate linear dependencies in any finite conic representation of $\one$ by adjusting coefficients up to a first zero. At most $k$ generators remain and their individual supports are unchanged.
+\end{proof}
+
+\section{Explicit semidefinite blocks}
+For a polynomial $f$ of degree at most $d$, put $L_y(t^i)=y_i$ and extend linearly. Write
+\[
+                 H_s(f;y)=\big(L_y(f(t)t^{i+j})\big)_{i,j=0}^s.
+\]
+Omit negative-order blocks. On a nondegenerate interval, $\mathcal H_d[l,r]$ is given by the following positive semidefinite constraints.
+\[
+\begin{array}{ll}
+d=2s: & H_s(1;y)\succeq0,\qquad H_{s-1}((t-l)(r-t);y)\succeq0,\\[3pt]
+d=2s+1: & H_s(t-l;y)\succeq0,\qquad H_s(r-t;y)\succeq0.
+\end{array}
+\]
+Necessity follows by testing positive point masses. For sufficiency, the moment cone is closed by compactness of its slice $y_0=1$. Its dual consists of the degree-at-most-$d$ polynomials $p$ nonnegative on the interval. It is enough to check that the displayed constraints give $L_y(p)\ge0$ for each such polynomial.
+
+Here is a proof of the classical interval sum-of-squares formula \cite{BPT}. The polynomial
+\[
+               (1+x^2)^d p\left(\frac{l+r x^2}{1+x^2}\right)
+\]
+is even and nonnegative on the real line. Factoring over the complex numbers and pairing conjugate roots writes it as a sum of two real squares of degrees at most $d$ before squaring. Real roots have even multiplicity, and the zero polynomial is immediate.
+\newpage
+Averaging this expression at $x$ and $-x$ separates the squares of even and odd parts. Each becomes a square in $x^2$ or $x^2$ times such a square. Substitute $x^2=(t-l)/(r-t)$ and divide by $(1+x^2)^d$. For $d=2s$ the result is a sum of squares of polynomials of degree at most $s$ plus $(t-l)(r-t)$ times a sum of squares of degree at most $s-1$ before squaring. For $d=2s+1$ it is a sum of the two endpoint factors $t-l$ and $r-t$ times sums of squares of degree at most $s$ before squaring. Constants absorb positive powers of $r-l$. The identities extend to endpoints by continuity. Each summand has nonnegative $L_y$ by the indicated matrix constraint, proving sufficiency by separation.
+
+\begin{corollary}
+For binary $X,B$ there is an exact lift using $O(k^3)$ scalar linear constraints and second-order cones, apart from the $k$ summation equalities. For rational input every interval endpoint is rational or quadratic algebraic.
+\end{corollary}
+\begin{proof}
+A three-column cofactor automatically satisfies both equations of $M v=0$ by expansion with repeated rows. Its entries have degree at most two. With one or two columns the entries and remaining tests have degree at most two as well. An order-two moment sequence satisfies
+\[
+ \begin{pmatrix}y_0&y_1\\y_1&y_2\end{pmatrix}\succeq0,\qquad
+      (l+r)y_1-lr y_0-y_2\ge0 .
+\]
+The matrix condition is $\|(2y_1,y_0-y_2)\|_2\le y_0+y_2$. Lower orders use only scalar inequalities.
+\end{proof}
+
+A conic solution can be converted back to channel fractions. For instance when $y_0>0$ put $\mu=y_1/y_0$. The variance $y_2/y_0-\mu^2$ lies between zero and $(r-\mu)(\mu-l)$. Interpolate between the point mass at $\mu$ and the unique mixture of $l,r$ of mean $\mu$, multiplying the resulting measure by $y_0$. If the upper bound is zero use just the point mass. For $y_0=0$ the constraints force $y_1=y_2=0$.
+
+The lift gives an exact equivalence of real feasibility problems. It does not assume that a numerical conic solver decides equality at a singular boundary. For rational data the finite sign tests and the real algebraic feasibility problem are decidable by real quantifier elimination. The size estimate for fixed $m$ counts cone pieces and does not bound exact bit complexity or give a polynomial-in-blocklength algorithm when the raw alphabet grows.
+
+\newpage
+\section{Sharpness and irrational outputs}
+\begin{theorem}
+For every $m\ge2$ there is a strictly positive rational $m\times2$ source with $k=m+1$ labels and vanishing intrinsic information in which every positive-probability output of every erasing channel must use all $m+1$ labels. For $m=2$ the corresponding cone $\mathcal C$ need not be polyhedral.
+\end{theorem}
+\begin{proof}
+Use real parameters $(u,c_1,\ldots,c_{m-1})$. In a conditional table impose $\Pr(B=1)=\Pr(X=1)=u$. Set the other $m-1$ row marginals equal to $(1-u)/(m-1)$, put $\Pr(X=i,B=1)=c_i$ for $i<m$, and use $u-\sum_{i<m}c_i$ in the last row of column one. Subtract from the row marginals for column zero. The centre
+\[
+              u=1/m,\qquad c_i=1/m^2
+\]
+is a strictly positive product distribution. Take a sufficiently small rational simplex about this point in $\R^m$, with the point as barycentre. For example add a small rational multiple of each coordinate vector and of the negative sum of these vectors to the centre. Use its $m+1$ vertices as conditional tables and a uniform label prior. The unconditional table is the centre, so a constant channel works.
+
+At any erasing output the first joint entry in column one is $c_1=u^2$ in posterior coordinates. Averaging gives $\mathbb E[u^2]=1/m^2=(\mathbb E u)^2$. Hence $u=1/m$ at every nonempty output. Independence now fixes every $c_i=1/m^2$. Uniqueness of barycentric coordinates forces the posterior to be uniform, establishing sharpness.
+
+For $m=2$, the simplex contains an open arc of the parabola $c_1=u^2$ about its centre. Each point on that arc is extreme in the convex hull of the intersection of the simplex with the parabola, by strict convexity. This hull is affinely equivalent to the normalised section of $\mathcal C$ because the prior is uniform. Infinitely many extreme points preclude a polyhedral cone and hence any exact finite linear lift of this entire cone.
+\end{proof}
+
+\paragraph{A rational example with no rational erasing channel.}
+Use two equiprobable labels with conditional binary tables
+\[
+      \frac1{32}\begin{pmatrix}17&7\\7&1\end{pmatrix},
+      \qquad
+      \frac1{32}\begin{pmatrix}1&7\\7&17\end{pmatrix}.
+\]
+If $\theta$ is the posterior probability of the second label, both one-marginals are $u=1/4+\theta/2$. The off-diagonal probability remains $7/32$. Independence holds exactly when $u(1-u)=7/32$, so $u=1/2\pm\sqrt2/8$ and $\theta=1/2\pm\sqrt2/4$. Mixing these two posteriors equally gives the prior. Every nonempty output requires an irrational posterior and an irrational target. Rational transition probabilities cannot achieve zero, and a search limited to any rational target grid will fail.
+
+\newpage
+\section{A checkable certificate of strict positivity}
+If $\one\notin\mathcal C$, separation of the closed cone gives a vector $h$ with $h^{\mathsf T}\one>0$ and $h^{\mathsf T}q\le0$ on $\mathcal C$. Subtracting a sufficiently small positive multiple of $\one$ and using the compact normalised section allows one to choose a strict rational separator, which may be scaled to integers.
+
+For binary terminals one can verify a proposed separator without solving any cone program. For each support of size one, two or three, form each cofactor vector $v$. On both sign choices it suffices to check the endpoints $0,1$, the real roots in the interval of nonzero entries of $v$ and $M v$, and the stationary points of $h^{\mathsf T}v$ if its derivative is nonconstant. All required polynomials are at most quadratic. Retain only points satisfying the sign and kernel tests. A positive maximum on a closed feasible interval is at an endpoint or a stationary point. A constant objective is covered by the endpoints, and isolated points occur at roots or at interval endpoints. This proves nonpositivity everywhere. A vanishing candidate vector contributes zero.
+
+\paragraph{Example from the Renner--Wolf source.}
+Use $a=13/100$ in Section 7 of \cite{KTV}. In the following display, rows are Alice's letters and columns Bob's. The entries give masses and Eve's labels. Apply independent binary channels with one-probabilities $(5,13,0,32)/32$ on both sides. Label the private cells in row-major order starting at 2.
+\[
+ \begin{array}{c|rrrr}
+  &0&1&2&3\\\hline
+ 0&25(0)&25(1)&26(2)&26(3)\\
+ 1&25(1)&25(0)&26(4)&26(5)\\
+ 2&26(6)&26(7)&50(0)&0\\
+ 3&26(8)&26(9)&0&50(1)
+ \end{array}
+\]
+A separating vector in the channel-fraction coordinates is
+\[
+ \begin{split}
+ h=( &10801324,\ 14198674,\ -555647,\ -5344665,\ -3967289,\\
+     &-2632007,\ -555647,\ -3967289,\ -5344665,\ -2632007).
+ \end{split}
+\]
+Its coordinate sum is $782$. The exact verification described below uses all ten singleton supports, 45 pairs and 120 triples. Thus no stochastic degradation makes the two bits independent. This certificate uses only the support tests above and requires no covariance bound.
+
+\newpage
+\section{Reproducible verification}
+The full standalone JavaScript verifier follows the end of this document as comments in the source file. Extract lines starting with the five characters \texttt{\% JS } by removing that prefix, saving the rest as \texttt{verify.cjs}. Run \texttt{node verify.cjs}. No external packages are required. Each entry of the joint tables is generated by summing local bit probabilities at the original cells and multiplying out all denominators.
+
+The verifier stores a polynomial as its constant, linear and quadratic coefficients. For a root $t=(u+v\sqrt D)/w$ with $D\ge0$ and $w\ne0$, the sign test for $a t^2+b t+c$ uses
+\[
+ w^2(a t^2+b t+c)=
+ \underbrace{c w^2+b u w+a(u^2+v^2D)}_{E}
+ +\underbrace{(b v w+2a u v)}_{F}\sqrt D .
+\]
+When the two terms are nonzero with opposite signs, compare $E^2$ with $D F^2$. The sign at a repeated root and equality of two algebraic values require no rounding. For pairs both choices of a single row are included. For triples the kernel identities are automatic. The same list of candidates covers both orientations of the cofactor vector.
+
+For the displayed instance the verifier checks 1540 candidate entries counting repetitions. There are 763 nonzero, consistently signed kernel vectors at those entries, again with repetitions. These counts describe the verification and do not count distinct channels. The univariate maximum argument supplies the passage from those checks to all real targets.
+
+\paragraph{Limits of the algorithm.}
+The input distribution and terminal channels are fixed. The result removes the choice of Eve's output alphabet and target grid from a single zero test. A quantifier over all terminal channels remains a separate problem. Nor does vanishing or positivity at one block length by itself decide the unrestricted key rate. The support bound refers to input labels per output, distinct from the classical bound on the number of outputs.
+
+\begin{thebibliography}{9}
+\bibitem{MW} U. Maurer and S. Wolf. \href{https://crypto.ethz.ch/publications/MauWol99a.html}{Unconditionally Secure Key Agreement and the Intrinsic Conditional Information}. IEEE Transactions on Information Theory, 1999.
+\bibitem{CRW} M. Christandl, R. Renner and S. Wolf. \href{https://crypto.ethz.ch/publications/files/ChReWo03b.pdf}{A Property of the Intrinsic Mutual Information}. ISIT, 2003.
+\bibitem{KTV} A. B. Khesin, A. Tung and K. Vedula. \href{https://arxiv.org/pdf/2308.09031v2}{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. arXiv:2308.09031v2, 2023.
+\bibitem{BPT} G. Blekherman, P. A. Parrilo and R. R. Thomas, editors. \href{https://www.mit.edu/~parrilo/sdocag/SIAMBookFinalvNov12-2012.pdf#page=102}{Semidefinite Optimization and Convex Algebraic Geometry}. Chapter 3, section on univariate polynomials on intervals.
+\end{thebibliography}
+\end{document}
+% JS 
+% JS function verify(data,h) {
+% JS     // data[z] = [p00,p01,p10,p11], nonnegative common scaling.
+% JS     // h is an integer linear functional on channel fractions.
+% JS     const add=(p,q)=>p.map((a,k)=>a+q[k])
+% JS     const mul=(p,c)=>p.map(a=>a*c)
+% JS     const sub=(p,q)=>add(p,mul(q,-1n))
+% JS     const product=(p,q)=>{
+% JS         if(p[2]*q[1]+p[1]*q[2]!==0n||p[2]*q[2]!==0n)throw Error("degree")
+% JS         return [p[0]*q[0],p[0]*q[1]+p[1]*q[0],p[1]*q[1]+p[2]*q[0]+p[0]*q[2]]
+% JS     }
+% JS     const zero=[0n,0n,0n],one=[1n,0n,0n]
+% JS     function roots([c,b,a]){
+% JS         if(a===0n)return b===0n?[]:[[-c,0n,0n,b]]
+% JS         const D=b*b-4n*a*c
+% JS         return D<0n?[]:[[-b,1n,D,2n*a],[-b,-1n,D,2n*a]]
+% JS     }
+% JS     const sign=x=>x===0n?0:(x>0n?1:-1)
+% JS     function at([c,b,a],[u,v,D,w]){
+% JS         // sign of the polynomial at (u+v*sqrt(D))/w.
+% JS         const E=c*w*w+b*u*w+a*(u*u+v*v*D),F=b*v*w+2n*a*u*v
+% JS         if(F===0n||D===0n)return sign(E)
+% JS         if(E===0n||sign(E)===sign(F))return sign(F)
+% JS         return sign(E)*sign(E*E-D*F*F)
+% JS     }
+% JS     const M=[0,1].map(i=>data.map(row=>{
+% JS          const x=row[2*i],y=row[2*i+1]
+% JS          return [y,-(x+y),0n]
+% JS     }))
+% JS     const stats={supports:[0,0,0],probes:0,rays:0}
+% JS     function minor(r,s){return sub(product(M[0][r],M[1][s]),product(M[1][r],M[0][s]))}
+% JS     function test(S,V){
+% JS         const H=V.reduce((p,v,k)=>add(p,mul(v,h[S[k]])),zero)
+% JS         const eq=S.length===3?[]:M.map(row=>V.reduce((p,v,k)=>add(p,product(v,row[S[k]])),zero))
+% JS         const candidates=[[0n,0n,0n,1n],[1n,0n,0n,1n],...[...V,...eq,[H[1],2n*H[2],0n]].flatMap(roots)]
+% JS         for(let s of candidates){
+% JS             stats.probes++
+% JS             if(at([0n,1n,0n],s)<0||at([1n,-1n,0n],s)<0||eq.some(p=>at(p,s)!==0))continue
+% JS             const vals=V.map(v=>at(v,s)),pos=vals.some(x=>x>0),neg=vals.some(x=>x<0)
+% JS             if(pos===neg)continue
+% JS             stats.rays++
+% JS             if((pos?1:-1)*at(H,s)>=0)throw Error("not strict on support "+S)
+% JS         }
+% JS     }
+% JS     for(let i=0;i<data.length;i++){
+% JS         stats.supports[0]++;test([i],[one])
+% JS         for(let j=i+1;j<data.length;j++){
+% JS             stats.supports[1]++
+% JS             for(let row of M)test([i,j],[row[j],mul(row[i],-1n)])
+% JS             for(let k=j+1;k<data.length;k++){
+% JS                stats.supports[2]++
+% JS                test([i,j,k],[minor(j,k),minor(k,i),minor(i,j)])
+% JS             }
+% JS         }
+% JS     }
+% JS     if(h.reduce((a,b)=>a+b,0n)<=0n)throw Error("wrong global sign")
+% JS     return stats
+% JS }
+% JS const tag=[[0,1,2,3],[1,0,4,5],[6,7,0,-1],[8,9,-1,1]]
+% JS const data=Array.from({length:10},()=>[0n,0n,0n,0n])
+% JS const k=[5n,13n,0n,32n]
+% JS for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+% JS    let z=tag[i][j];if(z<0)continue
+% JS    let mass=z>=2?26n:(i<2?25n:50n)
+% JS    for(let a=0;a<2;a++)for(let b=0;b<2;b++){
+% JS        data[z][2*a+b]+=mass*(a?k[i]:32n-k[i])*(b?k[j]:32n-k[j])
+% JS    }
+% JS }
+% JS const C=[21371n,152588n,205564n,101231n]
+% JS const h=[25n*432053n,25n*567947n,...[0,2,1,3,0,1,2,3].map(j=>-26n*C[j])].map(v=>v-1n)
+% JS 
+% JS console.log(verify(data,h))
+% JS

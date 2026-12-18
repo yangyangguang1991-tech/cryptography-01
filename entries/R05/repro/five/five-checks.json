@@ -1,0 +1,24 @@
+{
+  "raw_source_cells": 2744,
+  "total_filters": 76245120,
+  "direct_classification": {
+    "missing": 30499200,
+    "packing": 23856000,
+    "dual": 21889920
+  },
+  "hard_orbits": 67053,
+  "group_order": 384,
+  "certificates": {
+    "uniform": {
+      "grid_certificates": 67053,
+      "exceptional_certificates": 0,
+      "total": 67053
+    },
+    "weighted": {
+      "grid_certificates": 66942,
+      "exceptional_certificates": 111,
+      "total": 67053
+    }
+  },
+  "exact": true
+}

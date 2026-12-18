@@ -1,0 +1,84 @@
+{
+  "id": "K06",
+  "title": "The one-copy threshold when one side keeps its entire letter",
+  "topic": "Binarization, intrinsic information and processing channels",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "one-letter",
+    "channel-geometry",
+    "filtering"
+  ],
+  "check_suites": [
+    "transfer",
+    "manuscript-tests"
+  ],
+  "commands": [
+    {
+      "suite": "transfer",
+      "argv": [
+        "check-ktv.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/transfer/check-ktv.py.txt"
+    },
+    {
+      "suite": "transfer",
+      "argv": [
+        "check-full.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/transfer/check-full.cjs.txt"
+    },
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "one-letter.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/one-letter.cjs.txt"
+    },
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "channel-geometry-1.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/channel-geometry-1.cjs.txt"
+    },
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "channel-geometry-2.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/channel-geometry-2.cjs.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula. New Properties of Intrinsic Information and Their Relation to Bound Secrecy. arXiv:2308.09031v2 (2023)",
+      "url": "https://arxiv.org/abs/2308.09031v2"
+    },
+    {
+      "title": "Renato Renner, Stefan Wolf. New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction. EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+      "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    },
+    {
+      "title": "arXiv 2308.09031v2, page 16",
+      "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+    }
+  ],
+  "scope": "Both thresholds retain the entire opposite letter. They need not equal the threshold when both parties output bits. Positive intrinsic information alone is insufficient for a positive secret-key rate.",
+  "dependencies": [
+    "Node.js"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-K06",
+  "collection_id": "CRY-01",
+  "statement": "For the four-letter XOR source with unrestricted stochastic processing by Eve, when one party retains its full letter, the exact universal threshold for a stochastic bit on the other side is $x=\\sqrt2$. For a deterministic bit it is $a=1/6$. A deterministic three-output rule can keep intrinsic information positive at every finite noise level.",
+  "relation_to_prior_work": "Renner and Wolf introduced the four-letter candidate. The one-letter problem is extracted from the binarization questions of Khesin, Tung and Vedula. One party retains the entire opposite letter in the comparison."
+}

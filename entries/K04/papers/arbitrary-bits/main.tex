@@ -1,0 +1,243 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Arbitrary stochastic bits at fixed precision and blocklength},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{arbitrary-bits-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 005}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\title{Arbitrary stochastic bits at fixed precision and blocklength}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We construct a stochastic map of the eavesdropper's observations that renders two binary outputs conditionally independent. The sufficient noise level is explicit in the blocklength and the minimum positive spacings of the two probability functions.
+\end{abstract}
+
+\section*{Relation to prior work}
+Renner and Wolf proposed the four-letter distribution. Khesin, Tung and Vedula developed the binarization questions for this source in Section 7. The hypotheses on the local rules and on the processing of the side information are specified here for each result~\cite{prior1,prior2}.
+
+\section*{Formulation and proof}
+Consider the source of \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{Khesin, Tung and Vedula, Conjecture 7.1}. With $x=8a$ its unnormalised masses and Eve's labels are
+\[
+ \begin{array}{c|cccc}
+ X\backslash Y&0&1&2&3\\\hline
+ 0&1(0)&1(1)&x[02]&x[03]\\
+ 1&1(1)&1(0)&x[12]&x[13]\\
+ 2&x[20]&x[21]&2(0)&0\\
+ 3&x[30]&x[31]&0&2(1)
+ \end{array}
+\]
+Parenthesised labels are shared. Bracketed labels reveal the two letters and will be called private cells. Hence the level of a label word is its number of shared coordinates. We allow unrestricted joint stochastic processing by Eve.
+
+\begin{thm}\label{rw73stochastic}
+Fix $n\ge1$. Let either party return a bit, independently given their inputs, with arbitrary probabilities $f(X^n)$ and $g(Y^n)$ of one. Let $\delta_f,\delta_g$ be the least positive differences between distinct values of the respective functions, with value one by convention for a constant function. If
+\[
+                x\ \ge\ \frac{8\cdot4096^n}{\delta_f\delta_g},
+\]
+there is a stochastic channel $Z^n\to W$ making the returned bits conditionally independent given $W$. Thus for each fixed pair of arbitrary real-valued bit rules, all sufficiently large noise levels work. For a common probability grid of denominator $d$, $x\ge8\cdot4096^n d^2$ works uniformly over the two rules.
+\end{thm}
+
+\begin{proof}
+Write $R=16^n,\ \delta=\delta_f\delta_g$. A cell is a supported pair of words. Its mass at level $k$ is $a x^{n-k}$ with coefficient $a\ge1$. The sum of all coefficients is $R$. The point of a cell $(u,v)$ is $(f(u),g(v))$. A group of cells with weights $m_i$ and points $(f_i,g_i)$ gives the unnormalised two-bit table obtained by summing the corresponding independent Bernoulli tables with these weights. Its determinant is
+\[
+ \Delta=\sum_{i<j} m_i m_j (f_i-f_j)(g_i-g_j). \tag{1}
+\]
+This is the total mass times the weighted sum of $f_i g_i$ minus the product of the two first moments. In particular a strictly negative summand at coefficient weights is at most $-\delta$.
+
+Let $M$ be the full table. If $\det M=0$ Eve can forget everything. Complement Bob's rule if necessary to have $\det M>0$, without changing the gap parameters. It suffices to split labels among groups with nonpositive determinant. Fractions of a label must be the same for all of its cells. Indeed for each group with table $M_i$, continuity gives a finite $\lambda_i\ge0$ with $\det(M_i+\lambda_i M)=0$ since the leading quadratic coefficient is positive. If $t_i(z)$ is the fraction of label $z$ sent to group $i$, use output probabilities $(t_i(z)+\lambda_i)/(1+\sum_j\lambda_j)$. This produces singular tables at all outputs.
+
+Call a point set ordered if every pair has nonnegative product of coordinate differences. Let $\mathcal P$ be the points at level zero, where every label specifies one cell. If $\mathcal P$ is not ordered, two private-only cells give determinant at most $-\delta$ in units of mass $x^n$. Add all positive-level labels to this group. In these units their mass is at most $R/x$, so (1) changes by at most $2R/x+R^2/x^2<\delta$. Leave all other cells separate. We may henceforth assume $\mathcal P$ ordered.
+
+Call a label simple when at least one of $f,g$ is constant on its cells. A simple label gives determinant zero. Two cells $(u,v),(u',v')$ of a common label can be crossed to $(u,v')$ and $(u',v)$ in the support. At a shared coordinate the original pairs are light pairs or the one heavy diagonal pair. Crossing either preserves the shared class or produces private cells. Hence the new level is strictly lower if the cells differ in light/heavy pattern, and otherwise stays the same. For each cell of a positive-level label one can choose a partner differing in pattern, by changing one shared coordinate between the light and heavy options. If the label is simple, one of the crossed cells then has the original point. Consequently, if all labels of levels below $k$ are simple, all raw points at those levels belong to $\mathcal P$, by induction. This statement concerns individual cells, including ones whose exact coordinates Eve does not observe.
+
+If all labels are simple we are done. Otherwise take $k\ge1$ least with a nonsimple label. Group the level-$k$ labels by fixing the $k$ shared positions and all private cells outside them. Call each such group a face. For now measure masses in units of $x^{n-k}$, so the cells of each face have coefficient weights. We will split each face into groups of nonpositive determinant, using some private-only mass if needed. A face containing a nonsimple label will give at least one strictly negative group.
+
+Within a fixed face regard $f,g$ as functions of the $k$ remaining letters on their respective sides. Call a word light if all $k$ letters are light, and call it nonlight otherwise. Any light word on one side combines with any nonlight word on the other in a supported cell of level below $k$. Thus every such point belongs to $\mathcal P$. Cells of the face itself have the same light/heavy pattern on the two sides. All light-light pairs occur with the same coefficient one.
+
+\paragraph{Both functions vary on light words.}
+As $\mathcal P$ is ordered, all nonlight Bob words have one common $g$ value $b$. Indeed any such value pairs in $\mathcal P$ with every light $f$ value. Likewise all nonlight Alice words have one common $f$ value $a$. For any light $u,v$ the lower points $(f(u),b),(a,g(v))$ give
+\[
+                  (f(u)-a)(g(v)-b)\le0 .
+\]
+At least one such product is strictly negative since each light function varies. Pool the entire face. Its light-light part is a product measure and has determinant zero. Its remaining points all equal $(a,b)$. The cross terms are nonpositive with at least one strict term, so the determinant is at most $-\delta$.
+
+\paragraph{Exactly one function varies on light words.}
+Assume this is $f$. Again $g$ is constant on nonlight words, and now it is constant on light words too, possibly at a different value. Within any single label the only nonzero terms in (1) could join a light-light cell to a nonlight pair. Crossing sends both to lower levels, so every such product is nonpositive by ordering, since crossing reverses the sign. If $g$ takes two distinct values and all these products vanish, all $f$ values on the label coincide by comparison across the two nonempty parts. Hence each label alone has nonpositive determinant and any nonsimple one has determinant at most $-\delta$.
+
+\paragraph{Both functions are constant on light words.}
+Let the constants be $a,b$ respectively. For every pair of nonlight words $u,v$, whether compatible or not, the lower points $(f(u),b),(a,g(v))$ imply
+\[
+                     (f(u)-a)(g(v)-b)\le0 . \tag{2}
+\]
+First suppose $(a,b)\notin\mathcal P$. Then every nonlight word on either side differs from its respective constant. By (2) the deviations have one strict sign on each side, with opposite signs. If $k=1$, each label has only one nonlight cell. Comparison with its light cells gives determinant at most $-\delta$. If $k\ge2$, fix any nonlight $u$. Choose a nonlight $v$ with a different pattern and compatible heavy letters, so $(u,v)$ is a lower-level cell. Such a pattern exists since there are $2^k-1>1$ nonlight patterns, and at positions heavy on both sides choose equal letters. For every nonlight $u'$ compare the lower points $(f(u),g(v))$ and $(f(u'),b)$. If $g(v)<b$ we obtain $f(u)\le f(u')$ for every $u'$, and if $g(v)>b$ the inequality is reversed. The direction is independent of $u$. Thus $f$ is constant on nonlight words. The same holds for $g$. Each label again has strictly negative determinant by (2) and the presence of both light and nonlight cells.
+
+Now suppose $(a,b)\in\mathcal P$. If any cell in the face has a strictly negative product in (2), pool the face with $B=2R^2/\delta$ units of a private-only witness of $(a,b)$. Its initial determinant is at most $R^2$ by (1), and the cross terms contribute at most $-B\delta$. Thus the resulting determinant is at most $-R^2$. Otherwise every label in the face is simple. To see this, a nonsimple label would have a cell with $f\ne a$ and a cell with $g\ne b$, since each label contains a light-light cell. Crossing produces a supported pair with strictly negative product in (2). If its level is $k$ it is in this same face, a contradiction. If lower, its point is in $\mathcal P$ and contradicts ordering against $(a,b)$.
+
+\paragraph{Simultaneous allocation and higher levels.}
+There are at most $R$ faces. Even if one private-only witness is used for all of them, the required $RB=2R^3/\delta$ units fit within its available mass $x^k$. Keep all remaining fractions of lower labels separate. These labels are simple. Choose one strictly negative group from a face containing a nonsimple label and add all levels above $k$ to this group. The added mass is at most $R/x$ in the current units. Without an extra private witness the strict group has mass at most $R$ and determinant at most $-\delta$. With such a witness it has mass at most $R+B$ and determinant at most $-R^2$. The change in determinant in (1) is bounded by the old mass times $R/x$, plus $R^2/x^2$. In the first case this is less than $\delta$ and in the second it is less than $R^2$ under $x\ge8R^3/\delta$. This finishes the required splitting.
+\end{proof}
+
+\paragraph{Open quantifiers.}
+Arbitrarily fine real-valued rules can have arbitrarily small positive gaps. The threshold above depends on the gaps and on blocklength. Conjecture 7.1 asks for one fixed source parameter valid for all blocklengths and both stochastic rules. This theorem proves no such uniform assertion and does not determine the key rate.
+\paragraph{Checks.}
+The embedded script, extracted by removing the five-character prefix from lines starting with \texttt{\% AS }, uses exact integer arithmetic at common denominator 1000. It checks all $81^2$ one-letter pairs of bit rules taking values in $\{0,1/1000,1\}$, plus selected length-two and length-three examples. It verifies the raw crossing property, the induction for lower points when the private points are ordered, and the signs of the constructed groups after allocation. Every case of the face analysis appears. These tests supplement the argument.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Andrey Boris Khesin, Andrew Tung, Karthik Vedula. \emph{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. \href{https://arxiv.org/abs/2308.09031v2}{arXiv:2308.09031v2 (2023)}. \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{p. 16}.
+\bibitem{prior2} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\end{thebibliography}
+\end{document}
+% AS "use strict"
+% AS const ok=(p,s)=>{if(!p)throw new Error(s)}
+% AS const det=m=>m[0]*m[3]-m[1]*m[2]
+% AS const blank=()=>[0n,0n,0n,0n]
+% AS const plus=(v,w)=>v.map((s,i)=>s+w[i])
+% AS const stats={}
+% AS let seed=751
+% AS function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed>>>31}
+% AS function base(n){
+% AS  const R=16n**BigInt(n),x=8n*R**3n*1000n**2n,B=2n*R**2n*1000n**2n
+% AS  let cells=[{i:0,j:0,m:1n,k:0,z:""}]
+% AS  for(let l=0;l<n;l++){
+% AS   let next=[]
+% AS   for(let a of cells)for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+% AS    let pr=(i<2)!=(j<2)
+% AS    if(!pr&&i>=2&&i!==j)continue
+% AS    let z=pr?String.fromCharCode(65+4*i+j):String(i>=2?i-2:i^j)
+% AS    next.push({i:4*a.i+i,j:4*a.j+j,m:a.m*(pr?x:i>=2?2n:1n),k:a.k+(pr?0:1),z:a.z+z})
+% AS   }
+% AS   cells=next
+% AS  }
+% AS  let groups=new Map()
+% AS  for(let a of cells){if(!groups.has(a.z))groups.set(a.z,[]);groups.get(a.z).push(a)}
+% AS  let level=new Map(cells.map(a=>[a.i*4**n+a.j,a.k]))
+% AS  for(let g of groups.values())for(let a of g)for(let b of g)ok(level.get(a.i*4**n+b.j)<=a.k,"cross")
+% AS  let ls=Array.from(groups.values())
+% AS  const count=k=>stats[n+":"+k]=(stats[n+":"+k]||0)+1
+% AS  const code=(f,g)=>Number(f*1001n+g)
+% AS  return function test(f,g){
+% AS   const table=(a,b)=>[(1000n-a)*(1000n-b),(1000n-a)*b,a*(1000n-b),a*b]
+% AS   const entries=(u,v,m=1n)=>table(u,v).map(z=>z*m)
+% AS   const E=(a,w=a.m)=>entries(f[a.i],g[a.j],w)
+% AS   const full=cells.reduce((v,a)=>plus(v,E(a)),blank())
+% AS   if(!det(full))return count("zero")
+% AS   if(det(full)<0n)g=g.map(z=>1000n-z)
+% AS   let P=new Set(),A=new Map(),D=new Map(),mino=1001n,maxo=-1n
+% AS   for(let a of cells)if(!a.k){
+% AS    let u=f[a.i],v=g[a.j]
+% AS    P.add(code(u,v))
+% AS    if(!A.has(u)||v<A.get(u))A.set(u,v)
+% AS    if(!D.has(u)||v>D.get(u))D.set(u,v)
+% AS   }
+% AS   let u0=null
+% AS   for(let u of [...A.keys()].sort((a,b)=>Number(a-b))){
+% AS    if(maxo>A.get(u)){
+% AS     let m=plus(entries(u0,maxo,x**BigInt(n)),entries(u,A.get(u),x**BigInt(n)))
+% AS     for(let a of cells)if(a.k)m=plus(m,E(a))
+% AS     ok(det(m)<0n,"private");return count("private")
+% AS    }
+% AS    if(D.get(u)>maxo){maxo=D.get(u);u0=u}
+% AS   }
+% AS   let simple=v=>v.every(a=>f[a.i]===f[v[0].i])||v.every(a=>g[a.j]===g[v[0].j])
+% AS   let k=n+1
+% AS   for(let v of ls)if(!simple(v))k=Math.min(k,v[0].k)
+% AS   for(let a of cells)if(a.k<k)ok(P.has(code(f[a.i],g[a.j])),"point induction")
+% AS   if(k>n)return count("simple")
+% AS   count("level"+k)
+% AS   let faces=new Map(),strict=null,used=0n
+% AS   for(let v of ls)if(v[0].k===k){
+% AS    let key=v[0].z.replace(/[01]/g,"*")
+% AS    if(!faces.has(key))faces.set(key,[])
+% AS    faces.get(key).push(v)
+% AS   }
+% AS   let unit=x**BigInt(n-k)
+% AS   for(let face of faces.values()){
+% AS    if(face.every(simple))continue
+% AS    let all=face.flat(),light=all.filter(a=>{
+% AS     let j=a.i
+% AS     for(let r=n-1;r>=0;r--,j>>=2)if(a.z[r]<"A"&&j%4>=2)return false
+% AS     return true
+% AS    })
+% AS    let F=new Set(light.map(a=>f[a.i])),G=new Set(light.map(a=>g[a.j]))
+% AS    let u=f[light[0].i],v=g[light[0].j]
+% AS    let agg=vs=>vs.reduce((m,a)=>plus(m,E(a)),blank())
+% AS    if(F.size>1&&G.size>1){
+% AS     strict=agg(all);ok(det(strict)<0n,"two");count("two")
+% AS    }else if(F.size===1&&G.size===1&&P.has(code(u,v))){
+% AS     used+=B
+% AS     strict=plus(agg(all),entries(u,v,B*unit));ok(det(strict)<0n,"anchor");count("anchor")
+% AS    }else{
+% AS     for(let one of face){
+% AS      let m=agg(one)
+% AS      ok(det(m)<=0n,"face")
+% AS      if(!simple(one)){ok(det(m)<0n,"strict");strict=m}
+% AS     }
+% AS     count(F.size===1&&G.size===1?"constant":"one")
+% AS    }
+% AS   }
+% AS   ok(used<=x**BigInt(k),"supply")
+% AS   for(let a of cells)if(a.k>k)strict=plus(strict,E(a))
+% AS   ok(det(strict)<0n,"absorption")
+% AS  }
+% AS }
+% AS for(let n=1;n<=3;n++){
+% AS  const test=base(n),N=4**n,vec=f=>Array.from({length:N},(_,i)=>f(i))
+% AS  const bits=a=>Array.from({length:n},(_,i)=>a>>(i*2)&3)
+% AS  if(n===1)for(let i=0;i<81;i++)for(let j=0;j<81;j++){
+% AS    let vals=k=>vec(a=>[0n,1n,1000n][Math.floor(k/(3**a))%3]);test(vals(i),vals(j))
+% AS  }
+% AS  for(let h=0;h<25;h++)test(vec(()=>BigInt(998*rnd()+rnd()+rnd())),vec(()=>BigInt(998*rnd()+rnd()+rnd())))
+% AS  for(let p=0;p<Math.min(2**n,5);p++){
+% AS   const marks=i=>bits(i).every((x,j)=>x>>1===(p>>j&1))
+% AS   const unmarked=i=>bits(i).every((x,j)=>x>>1!==(p>>j&1))
+% AS   for(let h=0;h<7;h++){
+% AS     let f=vec(i=>marks(i)?BigInt(600+200*rnd()+rnd()):100n)
+% AS     let g=vec(i=>marks(i)?BigInt(300-200*rnd()-rnd()):800n)
+% AS     test(f,g)
+% AS     test(f,vec(i=>unmarked(i)?800n:100n))
+% AS   }
+% AS  }
+% AS }
+% AS console.log(JSON.stringify(stats))

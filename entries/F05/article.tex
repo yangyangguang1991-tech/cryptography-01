@@ -1,0 +1,89 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Finite-communication feasibility and obstructions to equality},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{F05-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-F05}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Finite-communication feasibility\\ and obstructions to equality}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+For $0\le a<e<1$ and $0<s<c<1$, there exist finite classical communication trees at sample budget $m$, one for each alphabet size $k$, that meet near acceptance at most $s$ and far acceptance at least $c$ on general alphabets exactly when $c<B_m(s)$. For each $k$ the same local honest rules apply to every input pair, each rule using only its own distribution and allowed randomness.
+\end{abstract}
+
+\section{Mathematical setting}
+In the distribution farness problem, the two sources are probability distributions $P,Q$ on a finite alphabet. Total variation is $\frac12\sum_x|P(x)-Q(x)|$. The promise separates a close case from a far case. The honest verifier accesses the distributions by sampling. A simulated full view includes the private randomness and sample record available to the verifier as well as the messages. Sample budgets and the adversary model are part of the statement.
+
+\section{Argument}
+Under near and far hypotheses use count laws $P,Q$ of $m$ Bernoulli trials of parameters $(1+a)/2,(1+e)/2$. Maximize $\mathbb E_Q b$ over $b\in[0,1]^{m+1}$ subject to $\mathbb E_P b\le s$ to obtain $B_m(s)$. Sorting likelihood ratios gives an upper-tail test with one possible fractional count. Strict slack absorbs finite discretization and communication losses. At equality the optimal tests on binary subexperiments force incompatible choices on a three-letter family. The supporting arguments separate the zero-near and positive-near cases.
+
+\section{Scope and limitations}
+The attainable binary testing curve alone cannot settle equality on general alphabets. The entangled extension requires input-independent initial resources and the stated soundness model. If strategies can depend on the pair, take $a=0$, $e=s=1/2$, $m=1$. A prover can hardwire a maximum-posterior source table and guess the origin of a fair mixture draw. Near identical laws give success $1/2$ against any table, and far success is at least $3/4=B_1(s)$. This removes the strict boundary in that example.
+
+\section{Relation to prior work}
+We use the sampling model of Canonne et al. Finite transcript counts enter through additional constraints on the possible simulations~\cite{prior1}.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2,cry3,cry4,cry5,cry6,cry7,cry8,cry9,cry10,cry11,cry12,cry13,cry14}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Feasibility, simulation and a dyadic converse for private farness verification}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F05/papers/feasibility/main.pdf}{CRY-01-F05}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{Exact optimal simulation error at finite sample budgets for positive near thresholds}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F05/papers/optimum-error/main.pdf}{CRY-01-F05}, \emph{Cryptography, Volume I}.
+\bibitem{cry3} Yang-Guang Yang. \emph{Nonattainment of the entire binomial testing frontier for separated classical honest provers}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F05/papers/separated-inputs/main.pdf}{CRY-01-F05}, \emph{Cryptography, Volume I}.
+\bibitem{cry4} Yang-Guang Yang. \emph{A finite-transcript obstruction to exact binomial testing with classical or entangled honest provers}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F05/papers/finite-transcripts/main.pdf}{CRY-01-F05}, \emph{Cryptography, Volume I}.
+\bibitem{cry5} Yang-Guang Yang. \emph{A limit of transferring the full simulator law in one-round verification}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F05/papers/transfer/main.pdf}{CRY-01-F05}, \emph{Cryptography, Volume I}.
+\bibitem{cry6} Yang-Guang Yang. \emph{The complete one-sample testing boundary with separate classical input descriptions}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F05/papers/single-sample/main.pdf}{CRY-01-F05}, \emph{Cryptography, Volume I}.
+\bibitem{cry7} Yang-Guang Yang. \emph{A finite-sample distinction at zero near distance in statistical zero-knowledge farness verification}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F05/papers/zero-distance/main.pdf}{CRY-01-F05}, \emph{Cryptography, Volume I}.
+\bibitem{cry8} Yang-Guang Yang. \emph{Nonattainment of the entire binomial testing frontier at positive near distance with separate honest inputs}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F05/papers/positive-frontier/main.pdf}{CRY-01-F05}, \emph{Cryptography, Volume I}.
+\bibitem{cry9} Yang-Guang Yang. \emph{Nonattainment on the two extreme segments of the binomial testing frontier}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F05/papers/boundary-rays/main.pdf}{CRY-01-F05}, \emph{Cryptography, Volume I}.
+\bibitem{cry10} Yang-Guang Yang. \emph{A squared lower bound on the transcript count near the binomial testing frontier}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F05/papers/leaf-weights/main.pdf}{CRY-01-F05}, \emph{Cryptography, Volume I}.
+\bibitem{cry11} Yang-Guang Yang. \emph{A variational formula and certified linear programs for optimal finite-sample zero-knowledge error}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F05/papers/variational-formula/main.pdf}{CRY-01-F05}, \emph{Cryptography, Volume I}.
+\bibitem{cry12} Yang-Guang Yang. \emph{Optimal simulation error for statistical zero knowledge in distribution farness verification}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F05/papers/simulation-exponents/main.pdf}{CRY-01-F05}, \emph{Cryptography, Volume I}.
+\bibitem{cry13} Yang-Guang Yang. \emph{Polynomial communication for private verification of distribution farness with entangled soundness}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F05/papers/polynomial-table/main.pdf}{CRY-01-F05}, \emph{Cryptography, Volume I}.
+\bibitem{cry14} Yang-Guang Yang. \emph{Commuting-operator soundness and a separation for two-exchange farness verification}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F05/papers/commuting-soundness/main.pdf}{CRY-01-F05}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}.
+\end{thebibliography}
+\end{document}

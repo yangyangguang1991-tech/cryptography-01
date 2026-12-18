@@ -1,0 +1,1 @@
+{'uniform_blocks': 2730, 'rejected_initial_phase': 1365, 'word_paths': 67140, 'irregular_graph': 'direct isometry passed'}

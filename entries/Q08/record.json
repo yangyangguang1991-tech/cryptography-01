@@ -1,0 +1,328 @@
+{
+  "id": "Q08",
+  "title": "Separating formal moments from physical values at 100 keys",
+  "topic": "Quantum guessing, encryption and moment bounds",
+  "category": "Limitation",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "distance-eight",
+    "first-gap",
+    "level-four"
+  ],
+  "check_suites": [
+    "four-gap",
+    "tail",
+    "spectral",
+    "extra-gap"
+  ],
+  "commands": [
+    {
+      "suite": "four-gap",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/four-gap/check.py.txt"
+    },
+    {
+      "suite": "four-gap",
+      "argv": [
+        "young.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/four-gap/young.py.txt"
+    },
+    {
+      "suite": "tail",
+      "argv": [
+        "tail.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/tail/tail.py.txt"
+    },
+    {
+      "suite": "tail",
+      "argv": [
+        "marked.py"
+      ],
+      "extended": true,
+      "output": "repro/receipts/tail/marked.txt",
+      "contains": "PASS 17"
+    },
+    {
+      "suite": "tail",
+      "argv": [
+        "young.py",
+        "71"
+      ],
+      "extended": true,
+      "output": "repro/receipts/tail/young-71.txt",
+      "contains": "Strict level-four gap."
+    },
+    {
+      "suite": "tail",
+      "argv": [
+        "young.py",
+        "72"
+      ],
+      "extended": true,
+      "output": "repro/receipts/tail/young-72.txt",
+      "contains": "Strict level-four gap."
+    },
+    {
+      "suite": "tail",
+      "argv": [
+        "young.py",
+        "73"
+      ],
+      "extended": true,
+      "output": "repro/receipts/tail/young-73.txt",
+      "contains": "Strict level-four gap."
+    },
+    {
+      "suite": "tail",
+      "argv": [
+        "young.py",
+        "74"
+      ],
+      "extended": true,
+      "output": "repro/receipts/tail/young-74.txt",
+      "contains": "Strict level-four gap."
+    },
+    {
+      "suite": "tail",
+      "argv": [
+        "young.py",
+        "75"
+      ],
+      "extended": true,
+      "output": "repro/receipts/tail/young-75.txt",
+      "contains": "Strict level-four gap."
+    },
+    {
+      "suite": "tail",
+      "argv": [
+        "young.py",
+        "76"
+      ],
+      "extended": true,
+      "output": "repro/receipts/tail/young-76.txt",
+      "contains": "Strict level-four gap."
+    },
+    {
+      "suite": "tail",
+      "argv": [
+        "young.py",
+        "77"
+      ],
+      "extended": true,
+      "output": "repro/receipts/tail/young-77.txt",
+      "contains": "Strict level-four gap."
+    },
+    {
+      "suite": "tail",
+      "argv": [
+        "young.py",
+        "78"
+      ],
+      "extended": true,
+      "output": "repro/receipts/tail/young-78.txt",
+      "contains": "Strict level-four gap."
+    },
+    {
+      "suite": "tail",
+      "argv": [
+        "young.py",
+        "79"
+      ],
+      "extended": true,
+      "output": "repro/receipts/tail/young-79.txt",
+      "contains": "Strict level-four gap."
+    },
+    {
+      "suite": "tail",
+      "argv": [
+        "young.py",
+        "80"
+      ],
+      "extended": true,
+      "output": "repro/receipts/tail/young-80.txt",
+      "contains": "Strict level-four gap."
+    },
+    {
+      "suite": "tail",
+      "argv": [
+        "young.py",
+        "81"
+      ],
+      "extended": true,
+      "output": "repro/receipts/tail/young-81.txt",
+      "contains": "Strict level-four gap."
+    },
+    {
+      "suite": "tail",
+      "argv": [
+        "young.py",
+        "82"
+      ],
+      "extended": true,
+      "output": "repro/receipts/tail/young-82.txt",
+      "contains": "Strict level-four gap."
+    },
+    {
+      "suite": "tail",
+      "argv": [
+        "young.py",
+        "83"
+      ],
+      "extended": true,
+      "output": "repro/receipts/tail/young-83.txt",
+      "contains": "Strict level-four gap."
+    },
+    {
+      "suite": "tail",
+      "argv": [
+        "young.py",
+        "84"
+      ],
+      "extended": true,
+      "output": "repro/receipts/tail/young-84.txt",
+      "contains": "Strict level-four gap."
+    },
+    {
+      "suite": "tail",
+      "argv": [
+        "young.py",
+        "85"
+      ],
+      "extended": true,
+      "output": "repro/receipts/tail/young-85.txt",
+      "contains": "Strict level-four gap."
+    },
+    {
+      "suite": "tail",
+      "argv": [
+        "young.py",
+        "100"
+      ],
+      "extended": true,
+      "output": "repro/receipts/tail/young-100.txt",
+      "contains": "Strict level-four gap."
+    },
+    {
+      "suite": "tail",
+      "argv": [
+        "young.py",
+        "177"
+      ],
+      "extended": true,
+      "output": "repro/receipts/tail/young-177.txt",
+      "contains": "Strict level-four gap."
+    },
+    {
+      "suite": "spectral",
+      "argv": [
+        "dec01b-strong-gram.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/spectral/dec01b-strong-gram.py.txt"
+    },
+    {
+      "suite": "spectral",
+      "argv": [
+        "dec01b-cut-audit.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/spectral/dec01b-cut-audit.py.txt"
+    },
+    {
+      "suite": "spectral",
+      "argv": [
+        "dec01b-rebuild-word-tables.py",
+        ".",
+        "rebuilt.json",
+        "4"
+      ],
+      "extended": true,
+      "output": "repro/receipts/spectral/dec01b-rebuild-word-tables.py.txt"
+    },
+    {
+      "suite": "spectral",
+      "argv": [
+        "sectors.py"
+      ],
+      "extended": true,
+      "output": "repro/receipts/spectral/sectors.py.txt"
+    },
+    {
+      "suite": "extra-gap",
+      "argv": [
+        "extend.py"
+      ],
+      "extended": true,
+      "output": "repro/receipts/extra-gap/extend.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. Towards Unconditional Uncloneable Encryption. Quantum 10, 2157 (2026)",
+      "url": "https://doi.org/10.22331/q-2026-07-08-2157"
+    },
+    {
+      "title": "Pierre Botteron, Sébastien Designolle, Omar Fawzi. Pauli Encodings & Unclonable Encryption. arXiv:2607.28602v2 (2026)",
+      "url": "https://arxiv.org/abs/2607.28602v2"
+    },
+    {
+      "title": "Miguel Navascués, Stefano Pironio, Antonio Acín. A convergent hierarchy of semidefinite programs characterizing the set of quantum correlations. arXiv:0803.4290 (2008)",
+      "url": "https://arxiv.org/abs/0803.4290"
+    },
+    {
+      "title": "Botteron et al., Quantum 10, 2157, page 12",
+      "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    },
+    {
+      "title": "arXiv 2607.28602v2, page 24",
+      "url": "https://arxiv.org/pdf/2607.28602v2#page=24"
+    },
+    {
+      "title": "Pierre Botteron. The Anticommuting Candidate for Unclonable Encryption Is Insecure. arXiv:2612.27196v1 (2026)",
+      "url": "https://arxiv.org/abs/2612.27196v1"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 3.1",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=7"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 4.1",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=8"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 4.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=9"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Proposition 5.1 and Theorem 5.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=10"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Appendix A",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=16"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Appendix B.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=18"
+    }
+  ],
+  "scope": "This separates a formal feasible point from the physical supremum at the same key count. No physical strategy is obtained from that point. The independent fourth-level examples in the tail suite serve a different comparison. Only the empty tail stores both mixed signs. The extra block is equivalent to its neighbor. A formal positive point need not have a physical realization.",
+  "dependencies": [
+    "NumPy"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-Q08",
+  "collection_id": "CRY-01",
+  "statement": "At $K=100$ a distance-eight formal moment functional has score $55414587/10^8$. Every physical strategy has score below $55414177593/10^{11}$. The separation is strictly greater than $409407/10^{11}$.",
+  "relation_to_prior_work": "The physical problem follows Botteron et al. The symmetry-reduced moment hierarchy is studied by Botteron, Designolle and Fawzi. A separation at a fixed truncation has a different meaning from a physical violation. Botteron's Theorem 4.1 resolves physical equality through 76 keys. The lower witness in this entry concerns a formal functional at 100 keys. It has no implication of physical attainability."
+}

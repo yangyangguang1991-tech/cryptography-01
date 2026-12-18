@@ -1,0 +1,17 @@
+{
+  "centers": 7,
+  "original": "accepted",
+  "rejected": [
+    "equal-rank duplicate",
+    "missing shape",
+    "incorrect column",
+    "invalid letter",
+    "label outside template",
+    "long word",
+    "boolean parity",
+    "incorrect template",
+    "wrong dimension",
+    "missing center"
+  ],
+  "sectors": 24
+}

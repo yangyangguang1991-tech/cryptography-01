@@ -1,0 +1,81 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Partial transpose and entanglement needed for violations},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{Q17-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-Q17}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.05}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Partial transpose and entanglement\\ needed for violations}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+If either specified referee-receiver marginal has positive partial transpose, the weighted joint score cannot exceed $(1+\|\pi\|_2)/2$. A violation therefore needs negative partial transpose across both such cuts.
+\end{abstract}
+
+\section{Mathematical setting}
+For the base game let $\Gamma_1,\ldots,\Gamma_K$ be pairwise anticommuting Hermitian involutions on a $d$-dimensional space. They are traceless by conjugation when $K\ge2$. For a one-key encoding we require $\operatorname{Tr}\Gamma_1=0$. A uniform sign $b$ is encoded as $(I+b\Gamma_i)/d$. Before the key $i$ is disclosed, a channel distributes two registers. After learning it, both noncommunicating receivers must output $b$. With uniform keys the reference probability is $p_K=(1+1/\sqrt K)/2$. With prior $\pi$ it is $(1+\|\pi\|_2)/2$. A relaxation can give an upper bound without giving a realizable strategy.
+
+\section{Argument}
+Each joint success event is contained in either single-receiver success event. Apply the partial-transpose correlation constraint to the affected marginal and use Cauchy-Schwarz with the prior. In the reverse direction a strict violation yields negative test vectors on finite compressions. The attached resource bounds depend on the amount of correlation retained and the stated prior. The rate estimates for persistent bias concern sequences of games.
+
+\newpage \section{Scope and limitations}
+The converse implication from two negative partial transposes to a winning strategy is unavailable. Entanglement of formation, relative entropy and regularized Rains quantities are separate measures with separate hypotheses.
+
+For uniform keys, with joint success $\omega$ and $\delta=\max(0,2\omega-1)$, the regularized relative entropy of entanglement of each referee--receiver marginal is at least $(K\delta^4-2\log 2)/8$ in nats. This quartic estimate is distinct from the weighted partial-transpose criterion. The fourth-power bound on the correlation vector itself uses no prior. Uniformity converts the mean bias into the term $K\delta^4$. For a converse test, take the three-qubit state $|100\rangle/\sqrt2+(|010\rangle+|001\rangle)/2$ with referee first. The referee marginal is $I/2$. Each reduced pair after partial transpose has a principal block on $00,11$ with determinant $-1/8$. Nevertheless for two keys the two-key bound of Botteron et al.~\cite{prior1} rules out any advantage.
+
+\section{Relation to prior work}
+The joint guessing problem follows Botteron et al. The partial transpose is taken on a specified marginal. Conclusions about entanglement depend on this choice of cut. The partial-transpose criterion is due to Peres~\cite{prior1,prior2}.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2,cry3}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Two disagreement bounds and a partial-transpose test}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q17/papers/correlation-tests/main.pdf}{CRY-01-Q17}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{An entanglement lower bound from correlations with anticommuting measurements}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q17/papers/entanglement/main.pdf}{CRY-01-Q17}, \emph{Cryptography, Volume I}.
+\bibitem{cry3} Yang-Guang Yang. \emph{Spectral Stability of Sharp Clifford Overlap and a Three-Dimensional Memory Obstruction}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q17/papers/spectral-stability/main.pdf}{CRY-01-Q17}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. \emph{Towards Unconditional Uncloneable Encryption}. \href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}. \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=12}{p. 12}.
+\bibitem{prior2} Asher Peres. \emph{Separability Criterion for Density Matrices}. \href{https://arxiv.org/abs/quant-ph/9604005}{Physical Review Letters 77 (1996), 1413--1415}.
+\end{thebibliography}
+\end{document}

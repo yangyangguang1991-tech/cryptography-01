@@ -1,0 +1,183 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={A length-four certificate and recovery of both sign registers for seventy anticommuting tests},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{seventy-tests-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 140}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\title{A length-four certificate and recovery of both sign registers for seventy anticommuting tests}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We extend the verified physical equality range by one key. Thirty exact length-four certificates are checked under one convention, including the historical certificates for forty-one through sixty-nine keys. Their positive margin controls disagreement. We also detail the dimension-independent reduction from the score deficit to leakage from the ideal sign sectors used in the channel theorem.
+\end{abstract}
+
+\section*{Relation to prior work}
+Botteron et al. prove the noiseless bound for $2\le K\le7$ in \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=17}{Section 4.2} and give the first-level value in \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=21}{Theorem 9}. Botteron, Designolle and Fawzi report numerical comparisons through $K=17$ at level two and $K=40$ at level three in \href{https://arxiv.org/pdf/2607.28602v2\#page=24}{their analysis of Pauli encodings}. The moment method builds on the hierarchy of Navascués, Pironio and Acín~\cite{prior1}.
+
+\section{Physical score and moment levels}
+In the uniform game of \cite{bb}, denote by $\Gamma_i$ the referee's anticommuting reflections and by $B_i,C_i$ the two local reflections. We allow arbitrary finite dimensions. Set $b_i=\Gamma_iB_i$, $c_i=\Gamma_iC_i$ and
+\[
+ H=\sum_i (b_i+c_i+b_ic_i),\qquad
+ w=(1+\langle H\rangle/K)/4,\qquad p_K=(1+1/\sqrt K)/2 .
+\]
+The generators are Hermitian involutions with $b_i c_j=(-1)^{[i\ne j]}c_j b_i$. For binary observables that are contractions, use a common local qubit extension on each side and reflection blocks $B_i,-B_i$ on the diagonal and $\sqrt{I-B_i^2}$ off diagonal, and likewise for Charlie. Compression to the initial ancilla gives the original correlations including the joint score.
+
+\begin{thm}\label{physical}
+For every $41\le K\le70$ the formal operator inequality
+\[
+   (K+2\sqrt K)I-H \succeq
+       2K\,10^{-16}\sum_i(I-b_ic_i)
+\]
+has a certificate by sums of Hermitian squares with factors of length at most four. At $K=70$ the same conclusion holds with $10^{-10}$ in place of $10^{-16}$. For $2\le K\le70$ the maximum score in both physical games is $p_K$. For every such fixed $K$ the disagreement probability $d_{\ne}$ is $O_K(p_K-w)$.
+\end{thm}
+Here the second physical game uses a fair encrypted bit with ciphertext $(I\pm\Gamma_i)/d$ in dimension $d$. Its score is a monogamy score on a channel's normalized Choi state with transposed referee observables, since each generator is traceless. Measuring $\sum_i\Gamma_i/\sqrt K$ before the key and copying the outcome gives $p_K$ at every sign and key by trace orthogonality. For monogamy take a top eigenvector of this sum and let both parties always guess plus.
+
+In the signed moment hierarchy of \cite[Definitions 5.11--5.12]{bdf} the minimum positive level attaining $p_K$, equivalently the minimum positive factor length in a certificate of the score bound for these $K$, is
+\[
+\begin{array}{c|cccc}
+K &2\text{--}7&8\text{--}16&17\text{--}40&41\text{--}70\\\hline
+\text{minimum}&1&2&3&4.
+\end{array}
+\]
+Indeed the first three level boundaries are given by \cite{bdf} and the exact upper and strict lower witnesses for the lower levels. Any shorter square representation would contradict a feasible truncated moment functional at that length. The upper certificates use linear combinations of words and the defining identities. We make no assertion here that level four ceases to be tight at the next integer. For comparison, Botteron~\cite{bot2026}, Theorem~4.1 and Appendix~B.2, reports the same degree cutoffs and proves physical equality up to $76$ keys using degree five for $71$ through $76$. The present argument provides independent exact certificates through $70$.
+
+\section{An exact calculation in the universal algebra}
+We describe the finite certificate in detail so the discovery algorithm need not be trusted. Average a Hermitian polynomial over all label permutations and exchange of the two families. For a single word include averaging with its adjoint, and extend this rule real-linearly. Denote this operation by $\mathcal A$. On real Hermitian sums it preserves positivity and the factor length bound. Each input sector uses a partition of the $K$ names into groups of sizes $n_g$. A triple $(b,g,j)$ means the $j$th local variable of group $g$ in family $b$, starting at zero. Within one word substitute distinct names for the variables of each group in every possible way. Sum the resulting words, without division. A column $W_i$ is the signed integer linear combination of such orbit sums in the file \texttt{moe}$K$\texttt{-level4-reduction.json}. All its words have length at most four.
+
+For each of the 24 sectors take the rows $N_{hi}$ of the sparse array \texttt{N} and form $V_h=\sum_i N_{hi} W_i$. An entry $[a,b]$ means $a+b\sqrt K$. The accompanying \texttt{npa}$K$\texttt{-degree4-exact-dual.json} supplies a symmetric matrix $Z$ of these pairs of rationals and an integer matrix $R$. For each sector we check
+\[
+ (RZR^{\mathsf T})_{jj}>\sum_{k\ne j}|(RZR^{\mathsf T})_{jk}|
+ \quad\text{in every row}.
+\]
+This implies positive definiteness and invertibility of the square $R$, hence $Z\succ0$. To compare opposite signs in $a+b\sqrt K$, compare $a^2$ with $K b^2$, keeping the possibility of equality. This also works at $K=49,64$.
+
+We verify the identity
+\begin{equation}\label{identity}
+ \sum_{\rm sectors}\mathcal A\left(\sum_{h,k} Z_{hk} V_h^* V_k\right)
+          =(K+2\sqrt K)I-H .
+\end{equation}
+For each pair of word patterns in $W_i^* W_j$, classify all joint assignments in each group by a partial matching of the right variables to left variables. If the group then has $l$ distinct variables, its weight is $(n_g)_l=n_g!/(n_g-l)!$, or zero if $l>n_g$. The weight of the joint matching is the product of these numbers. This counts every assignment once. Multiply the reversed left word by the right word. Move $b$ letters left, changing sign at each crossing of different names, and cancel adjacent identical letters in each family. Canonicalize by naming labels in order of appearance, considering reversal and exchange before reduction. A name reached with both signs contributes zero under $\mathcal A$. These rules are valid regardless of any further identities a particular representation may satisfy.
+
+Contract the resulting tables against $N^{\mathsf T}ZN$, doubling off-diagonal entries since $\mathcal A$ includes the adjoint. Each key count gives 715,082 nonzero word coefficients in the upper triangular tables, 3,099 distinct moment names and 610 strict diagonal inequalities. After summation the only nonzero coefficients, in the respective names $1,b_1,b_1c_1$, are
+\[
+                K+2\sqrt K,\qquad -2K,\qquad -K .
+\]
+These names denote their averages, so this is exactly \eqref{identity}. The two rational coordinates are checked individually even at a square $K$.
+
+\paragraph{Retaining a penalty.}
+In zero-based sectors 1 and 3 subtract $\gamma$ from $Z_{00}$. The two modified matrices still pass the strict tests for $\gamma=10^{-16}$ throughout the range. For $K=70$ the independent calculation also checks $\gamma=10^{-10}$. Direct inspection of row zero of $N$ and column zero gives the two factors
+\[
+       S=\sum_i D_i,\qquad S-KD_j,\qquad D_i=b_i-c_i ,
+\]
+where the second partition has a distinguished singleton $j$. Thus the squares removed are
+\[
+ \gamma\left(S^2+K^{-1}\sum_j(S-KD_j)^2\right)
+     =K\gamma\sum_iD_i^2=2K\gamma\sum_i(I-b_ic_i).
+\]
+No commutation within a receiver was used. Since $d_{\ne}=\sum_i\langle I-b_i c_i\rangle/(2K)$, the result implies $p_K-w\ge K\gamma d_{\ne}$.
+
+\paragraph{Smaller key counts.}
+For $8\le K\le40$ use the notation of the level-three certificate through forty. After exact correction each multiplier $X_j$ on the restricted Gram matrix $G_j(m)$ is positive definite. Hence every entry of every positive semidefinite $G_j(m)$ is $O_K(p_K-w)$, since the sum of the nonnegative traces $\sum_j\operatorname{Tr}(X_jG_j(m))$ is $4(p_K-w)$. The vector of these entries, with the given off-diagonal factors, is $Fm$. The level-three right inverse for the transpose of the nonconstant columns of $F$ shows that $Fm=F(m-m^*)$ controls every nonconstant coordinate of $m-m^*$, as the constant difference is zero. In particular $1-m_{b_1c_1}=2d_{\ne}$ is so controlled. Symmetrization preserves the two probabilities used here.
+
+For $2\le K\le7$ put $U_i=(b_i+c_i)/2$, $V_i=(b_i-c_i)/2$. The different-index anticommutators of the $U$ and $V$ families coincide, and $U_i^2=I-V_i^2$. Thus
+\[
+ 2w-1\le\sqrt{K^{-1}+(1-2/K)d_{\ne}}-d_{\ne}
+ \le K^{-1/2}-\left(1-\frac{K-2}{2\sqrt K}\right)d_{\ne}.
+\]
+Indeed $2w-1=\langle\sum_i U_i/K\rangle-d_{\ne}$ and $\langle(\sum V_i)^2\rangle\le K^2 d_{\ne}$. The last coefficient is positive in the stated range. This completes Theorem~\ref{physical}.
+
+\section{From disagreement to a coherent local record}
+Here is the argument for the recovery step, included to make the dependency of the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q04/papers/reference-marginal/main.pdf}{companion marginal theorem} explicit. Purify the state to $\psi$, write $r=1/\sqrt K$ and set $a_i=\|(B_i-C_i)\psi\|$. Then $\E_i a_i^2=4d_{\ne}$. With $X=\E_i\Gamma_i B_i,\ Y=\E_i\Gamma_i C_i$, expanding the squares and using $\{X,Y\}=2K^{-2}\sum_i B_i C_i$ gives
+\[
+ \|(X-r)\psi\|^2+\|(Y-r)\psi\|^2
+ \le \|(X-Y)\psi\|^2+8r(p_K-w).
+\]
+Thus these two residuals and each $a_i$ are $O_K(\sqrt{p_K-w})$, denoted below by $O_K(\eta)$.
+
+For a fixed $k$ put $D_i=B_i-B_kB_iB_k$ and use tildes for the analogous Charlie operators. Any Bob word on $\psi$ can be moved to Charlie in reverse order with error at most the sum of the corresponding $a_i$, by replacing letters from the right. Consequently $\|(D_i-\widetilde D_i)\psi\|=O_K(\eta)$. For $S=X-B_k X B_k$ one has $\|S\psi\|=O_K(\eta)$ by replacing the rightmost $B_k$ by $C_k$, which commutes with $X$. The same holds for $\widetilde S=Y-C_kYC_k$. Since $\{S,\widetilde S\}=2K^{-2}\sum_iD_i\widetilde D_i$, taking expectations yields
+\[
+   L^2\le O_K(\eta^2)+O_K(\eta)L,\qquad
+   L^2=\sum_i\|D_i\psi\|^2 .
+\]
+Hence $\|[B_i,B_k]\psi\|=\|D_i\psi\|=O_K(\eta)$, and similarly at Charlie.
+
+Each receiver now coherently records all signs. Bob applies the isometry
+\[
+   2^{-K/2}\sum_{x\in\{0,1\}^K}
+      \ket{x}\otimes B_K^{x_K}\cdots B_1^{x_1}
+\]
+followed by Hadamards on the first register. Reading sign $i$ acts before the Hadamards as toggling $x_i$, and differs from acting by $B_i$ before the isometry by $O_K(\eta)$ in vector norm. Indeed move the extra rightmost $B_i$ to its ordered position. Each interchange costs the norm of a commutator applied after a suffix of bounded length. Replace the suffix on $\psi$ by its reversed Charlie word, which commutes with that commutator. The replacement costs $O_K(\eta)$ and the commutator on $\psi$ costs $O_K(\eta)$. These bounds hold on every Fourier branch, so also on their normalized sum.
+
+Apply the two isometries locally. For each bit the probability of a mismatch is a quarter of the squared norm of the sign difference, hence $O_K(\eta^2)$. The observable $\E_i\Gamma_i Z_i^B$ on the new labels has eigenvalues $\pm r$ and its residual at $r$ on the new vector is $O_K(\eta)$. The negative eigenspace therefore has probability $O_K(\eta^2)$. It commutes with the label matching projection. Taking their union bounds the leakage used in the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q04/papers/reference-marginal/main.pdf}{companion paper} by $O_K(p_K-w)$. The maps leave the reference marginal unchanged. This argument extends the previous recovery result by using the larger range of disagreement certificates.
+
+\section{Reproducing the calculation}
+Three archives in \path{repro/seventy} contain the sixty mathematical inputs, two for each integer from 41 through 70. The archives are \path{proofs-41-50.zip}, \path{proofs-51-60.zip} and \path{proofs-61-70.zip}. With Python 3.11 or later, Node.js and assertions enabled, run the following commands in that directory.
+\begin{verbatim}
+python -B check.py
+python -B check.py 70
+python -B agreement.py
+\end{verbatim}
+The first two commands regenerate the signed word products from the columns, checking the matching sums, all orbit identities and the unmodified positive matrices. The third checks both columns with the uniform subtraction $10^{-16}$. From the entry root also run \path{python -B proofs/reserve.py}. This repeats the two block tests and uses the strengthened subtraction $10^{-10}$ at 70 with exact comparisons in the quadratic field. The stored hashes identify the data but never replace the coefficient comparison. The second command isolates the endpoint at 70 and performs the same exact expansion and positivity checks on that pair.
+
+The first attempt at $K=70$ used an aggressive barrier schedule and lost positive definiteness. Starting at a larger barrier parameter and using the dual estimate from the linearized inverse gave a candidate with a numerical smallest eigenvalue around $3.95\cdot10^{-10}$. The exact calculation above is the test of that candidate. None of the timing logs or approximate eigenvalues is an assumption in the theorem.
+
+
+\section*{Comparison for the noiseless game}
+C. Conway, \emph{Exact Operator-Valued NPA Bounds and the 3-dB Unheralded Loss Cliff for Pauli Unclonable Encryption, with Typicality-Sliced Shortened-Hamming Thresholds for Noisy Certified Deletion}, 13 December 2026, Theorem 1(1), p.~8, DOI 10.5281/zenodo.25157931 (record 10.5281/zenodo.25157930).
+At zero noise the sign condition on the second square is $K-2\le 2\sqrt K$.
+For integer $K\ge2$ this is $2\le K\le7$. The author credits an earlier noiseless identity.
+This argument does not supply the interval from eight to seventy or the three level thresholds. The cutoff of a relaxation is distinct from a cutoff for physical strategies.
+\begin{thebibliography}{9}
+\bibitem{bb} P. Botteron et al. \href{https://quantum-journal.org/papers/q-2026-07-08-2157/}{Towards Unconditional Uncloneable Encryption}. Quantum 10, 2157 (2026).
+\bibitem{bdf} P. Botteron, S. Designolle and O. Fawzi.
+\href{https://arxiv.org/abs/2607.28602v2}{Pauli Encodings \& Unclonable Encryption}.
+\bibitem{prior1} Miguel Navascués, Stefano Pironio, Antonio Acín. \emph{A convergent hierarchy of semidefinite programs characterizing the set of quantum correlations}. \href{https://arxiv.org/abs/0803.4290}{arXiv:0803.4290 (2008)}.
+\bibitem{bot2026} Pierre Botteron. \emph{The Anticommuting Candidate for Unclonable Encryption Is Insecure}. \href{https://arxiv.org/abs/2612.27196v1}{arXiv:2612.27196v1 (2026)}.
+\end{thebibliography}
+\end{document}

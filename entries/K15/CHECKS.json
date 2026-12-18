@@ -1,0 +1,62 @@
+{
+  "identifier": "CRY-01-K15",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C090",
+      "argv": [
+        "attainable-posteriors.cjs"
+      ],
+      "suite": "manuscript-tests",
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/attainable-posteriors.cjs.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T21:00:12Z",
+      "end": "2026-12-18T21:00:13Z",
+      "code": 0,
+      "seconds": 1.281,
+      "program_sha256": "a6a8bd51d0e9e5aab5c6e8b12f7bef34bfec55c3597c67f37a13ac528a4648bf",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "384a4b3a83c346cd2ca8d2a12db32bef6186e2bac1b03b20f12b8188e54bbd8f",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/manuscript-tests/attainable-posteriors.cjs.txt",
+      "replay_sha256": "384a4b3a83c346cd2ca8d2a12db32bef6186e2bac1b03b20f12b8188e54bbd8f",
+      "published_log_sha256": "384a4b3a83c346cd2ca8d2a12db32bef6186e2bac1b03b20f12b8188e54bbd8f"
+    },
+    {
+      "id": "C091",
+      "argv": [
+        "disclosure.cjs"
+      ],
+      "suite": "manuscript-tests",
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/disclosure.cjs.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T21:00:05Z",
+      "end": "2026-12-18T21:00:06Z",
+      "code": 0,
+      "seconds": 1.297,
+      "program_sha256": "2e95c15f6183e7f0feac9a945c9d4248e7a6d5056c9420185213a4310dcb5a34",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "5fc18781d5f6102a23ffc2eef6991b99be98fe54c01d380c3b13495031a3e298",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/manuscript-tests/disclosure.cjs.txt",
+      "replay_sha256": "5fc18781d5f6102a23ffc2eef6991b99be98fe54c01d380c3b13495031a3e298",
+      "published_log_sha256": "5fc18781d5f6102a23ffc2eef6991b99be98fe54c01d380c3b13495031a3e298"
+    }
+  ],
+  "supplementary": []
+}

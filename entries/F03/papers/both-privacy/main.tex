@@ -1,0 +1,543 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={General Tolerant Farness Verification with Both Verifier and Prover Privacy},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{both-privacy-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 011}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathbb F_8}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\title{General Tolerant Farness Verification with Both Verifier and Prover Privacy}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We extend the accompanying general-farness construction to preserve
+perfect honest interactive prover-only privacy (HIPO), in addition to
+honest-verifier statistical zero knowledge. For fixed positive tolerance
+gap and error, the protocol has a constant number of rounds,
+$O(\log(k+1))$ communication, and a sample bound independent of $k$.
+For $k\ge2$ the optimal verifier sample complexity, up to universal
+factors, is $(1-\varepsilon_1)(\varepsilon_2-\varepsilon_1)^{-2}\log(1/\delta)$.
+The extension uses a masked-output variant of private simultaneous
+messages, followed by a three-party private preprocessing computation
+before any binding challenge. This preprocessing prepares independently
+encrypted virtual views for every possible source-label string.
+No additional trusted party or computational assumption is introduced.
+The original five virtual parties are still only an offline proof device.
+\end{abstract}
+
+\section{Statement and dependence on the base proof}
+We use Definitions 1.4 and 1.6 and the individual-prover interpretation of Definition 1.7 in
+Canonne et al.~\cite{CPS}: Arthur has sample access, Merlin initially
+knows only $P$, Nimue initially knows only $Q$, and the two provers
+share a uniform input-independent secret random tape. Messages between
+the provers are mediated by Arthur, as permitted by the message pattern
+of that paper's Algorithm 3. There is no direct channel. For perfect individual simulation the observed role is fixed before choosing the simulator. Equivalently, a common simulator receives the role as an input in addition to the local law and access to the two ordered sampling ports.
+
+The role matters. Choose distinct full-support laws $P,Q$ on a nontrivial alphabet. Compare observing Merlin at $(P,Q)$ with observing Nimue at $(Q,P)$. Both local inputs equal $P$. Without a role input, the distributions of finite sampling histories under the two pairs are mutually absolutely continuous, even adaptively. Indeed, conditional on the coins, every finite answer string has positive probability under both pairs. Taking a union over the possible stopping times preserves the null events. A binding challenge appears only in Merlin's view. A single role-blind simulator could not give that event positive probability in one experiment and zero in the other. This comparison concerns the interface for individual privacy and uses no distance promise.
+
+The attached note \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F12/papers/five-rounds/main.pdf}{\emph{Five-Round Honest-Verifier Statistical Zero
+Knowledge for General Tolerant Farness Verification}}, available as
+\href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F12/papers/five-rounds/main.pdf}{\texttt{the accompanying PDF}}, is called the base proof below.
+We use its proved source-guessing lemma, finite-context two-prover
+commitment lemma, five-party two-view private computation, and local
+pair-consistency lemma. This extension and the base proof together
+specify the protocol and all its security arguments. We replace only
+the privacy-leaking preparation of the witness and its virtual views.
+
+\begin{theorem}\label{main}
+For every $k\geq1$, $0\leq\varepsilon_1<\varepsilon_2\leq1$ and
+$0<\delta<1/3$, there is an information-theoretic two-prover protocol
+distinguishing $\TV(P,Q)\geq\varepsilon_2$ from
+$\TV(P,Q)\leq\varepsilon_1$, for arbitrary distributions on $[k]$,
+with completeness at least $1-\delta$, soundness at most $\delta$,
+honest-verifier statistical zero-knowledge error at most $\delta$,
+and perfect HIPO zero knowledge for each prover with its role specified.
+Let $\Delta=\varepsilon_2-\varepsilon_1$. The verifier and each
+simulator use $2T$ samples, where
+\[
+ T=O\left(\Delta^{-2}\log\frac{\log(1/\delta)+1}{\delta}\right).
+\]
+For fixed thresholds and error, the round count is constant,
+communication is $O(\log(k+1))$, and verifier computation is
+$O(\log(k+1))$ field/bit operations up to parameter-dependent constants.
+The constants are large: the preprocessing explicitly includes $2^T$
+label contexts. No uniform polynomial dependence on $1/\Delta$ or
+$\log(1/\delta)$ is claimed for communication or running time.
+\end{theorem}
+Soundness concerns arbitrary classical prover strategies. The result
+does not assert malicious-verifier privacy, privacy against a verifier
+colluding with a prover, or soundness against entangled provers.
+These are different notions from the two honest-party privacy notions
+in the statement. For real thresholds, hardcode rational intermediates
+with positive slack, exactly as in the base proof.
+
+\section{Small-alphabet quantization and masked comparison}
+Set $\tau=\Delta/16$ and $\eta=\Delta/(16k)$. Map a probability
+$p<\eta$ to rank zero and rounded value zero. Otherwise choose the
+largest integer $j\geq0$ with $\eta(1+\tau)^j\leq p$ and assign
+rank $j+1$ and rounded value $\eta(1+\tau)^j$. There are
+\[
+ D=O\bigl(\Delta^{-1}\log(k/\Delta+1)\bigr)
+\]
+possible ranks. Pad their domain to $L=2^s\geq D$ with $L<2D$.
+Ranks preserve the order of rounded values. Let $g(x)=1$ if the
+rank of $P(x)$ is less than the rank of $Q(x)$, and zero otherwise.
+The total rounding error of either distribution is at most
+$\tau+k\eta$. The loss of guessing success is at most half the
+sum of both distributions' rounding errors, hence at most
+$\Delta/8$. All source-guessing bounds in the base proof apply
+unchanged. Padding ranks are never honest inputs; define the
+comparison arbitrarily there to obtain a total Boolean function.
+
+\begin{lemma}[Shared masked output]\label{masked}
+Let $f:[L]^2\to\{0,1\}$. With shared prover randomness, constant
+rounds and $O(L)$ communication, the parties can arrange that Arthur
+holds a fresh uniform bit $a$, both provers hold
+$e=f(i,j)\mathbin\oplus a$, and no single party learns more than its
+own input and its own prescribed output. Arthur's complete view,
+conditional on $a$, is independent of $(i,j)$; a prover's complete
+view, including the shared random tape, is simulatable from its
+own input and $e$. The same assertions hold jointly for independent
+parallel copies.
+\end{lemma}
+\begin{proof}
+For the first orientation choose shared independent
+$r\in\{0,1\}^s$ and $w\in\{0,1\}^L$.
+Merlin sends $I=i\oplus r$ to Arthur; Nimue sends the table
+$D_t=f(t\oplus r,j)\oplus w_{t\oplus r}$, $t\in[L]$.
+Arthur returns $D_I\oplus a$ only to Merlin, who xors $w_i$
+to obtain $e$. Run a second, independent orientation with Nimue as
+row holder and Merlin as table holder, using $f'(j,i)=f(i,j)$.
+Arthur uses the same $a$ and returns that lookup only to Nimue.
+Neither selected pad $w_i$ is sent to Arthur.
+
+For fixed inputs, $(I,D)$ is a uniform index and an independent
+uniform table: conditional on $r$, the table is a bijective transform
+of $w$. Both orientations use independent coins. Arthur's replies
+are deterministic functions of these uniform messages and $a$.
+For a prover, all its sent messages are determined by its own input
+and the shared tape. Its only new received bit equals $e$ xor its
+selected pad. Given the tape and its own input, $e$ is uniform
+because $a$ is fresh and independent. These observations give the
+claimed full-view simulators, not just output privacy.
+\end{proof}
+This is a modification of the masked-table method of
+Feige--Kilian--Naor~\cite{FKN}; no novelty of that underlying method
+is asserted.
+
+\section{Private preprocessing using the existing three parties}
+We need an elementary three-party computation private against each
+one honest-but-curious participant. It is used only for privacy in
+honest executions, never as a malicious-security premise.
+
+Work over $\F=\mathbb F_2[z]/(z^3+z+1)$ with evaluation points
+$1,2,3$. An input $v$ is shared as $v+at$ for uniform $a\in\F$.
+Add shares locally. For multiplication, each party multiplies its
+two local shares, multiplies by its Lagrange coefficient for
+reconstructing a degree-two polynomial at zero, reshares that value
+with a fresh degree-one polynomial, and all recipients sum their
+received shares. This restores a degree-one sharing of the product.
+Reconstruct each output only to its designated recipients. Arithmetic
+circuits of fixed size therefore require a fixed number of messages.
+
+Messages on $M$--$N$ edges are relayed by Arthur under independent
+one-time pads from the shared prover tape. Messages on the other two
+edges are direct verifier--prover messages. Every edge, length and
+round is prescribed; malformed messages set a private rejection flag
+and are replaced with fixed defaults without changing the schedule.
+
+\paragraph{Private coins without adding a model assumption.}
+The provers must not use mutually known shared coins as their raw
+private sharing slopes. Reserve two independent fresh tape masks
+$r_M,r_N$ of sufficient fixed length. Arthur sends an independent
+uniform $u_M$ privately to $M$ and $u_N$ privately to $N$.
+Their private computation coins are $u_M\oplus r_M$ and
+$u_N\oplus r_N$, respectively. Arthur uses separate fresh coins
+for his own computation. The masks and messages are used nowhere
+else. Conditional on Arthur's whole coin-generation view, both
+prover coin strings are independent uniform strings. Conditional
+on either prover's shared tape and own received string, the other
+prover's coins are uniform and independent of Arthur's computation
+coins and inputs. Thus every single-party privacy analysis sees
+exactly the independent coins needed below, even if the original
+model supplies only shared prover randomness.
+
+\begin{lemma}[One-view privacy]\label{three}
+This computation perfectly hides the other inputs from any one
+participant given its own input and the outputs it is entitled to
+receive. Its view includes its coins, messages, and all relayed
+ciphertexts it observes. The statement holds for arbitrary finite
+arithmetic circuits, auxiliary information fixed as part of inputs,
+and the private-coin generation just described.
+\end{lemma}
+\begin{proof}
+Here is an explicit coin-bijection proof. Fix the observed party's
+nonzero evaluation point $x$. On changing an honest dealer's secret
+constant from $c$ to $c'$, replace its fresh slope $a$ by
+$a+(c-c')/x$. This preserves the value seen at $x$. Keep every coin
+of the observed dealer unchanged. Induct through input sharings and
+multiplication resharings. The observed party's local wire shares
+are preserved; consequently its own product constants and sent
+messages also remain unchanged. The translation of each fresh slope
+depends only on earlier states, making the entire map triangular
+and invertible.
+
+If the observed party receives an output, compare executions with
+the same such output. The final degree-one sharing has the same
+value at zero and at $x$, so every reconstructed share is unchanged.
+If it is not a recipient, it sees no other output shares. If the
+observed party is Arthur, translate each hidden relay pad to preserve
+its ciphertext when its plaintext changes. These pads are fresh and
+unobserved by Arthur. If the observed party is a prover, it knows
+the relay pads, but every message on its incident edge is already
+preserved. For coin generation, keep $u_M,u_N$ fixed when observing
+Arthur and translate the corresponding tape masks; when observing
+a prover, keep its whole tape fixed and translate only the other
+prover's unobserved $u$ and honest fresh coins. None of these masks
+or $u$ values is reused elsewhere. These are invertible translations
+preserving exactly the observed view. This proves the lemma and also
+justifies composition with later messages depending on inputs/outputs.
+\end{proof}
+This is the elementary passive three-party instance of
+Ben-Or--Goldwasser--Wigderson~\cite{BGW}.
+
+\section{The complete message schedule}
+Use the base proof's parameters
+\[
+ R=\min\{r:(15/16)^r\leq\delta/4\},\quad
+ m=\min\{j:2^{-j}\leq\delta/(4R)\},\quad
+ T=\lceil32m/\Delta^2\rceil,
+\]
+and $t=\lceil T(1/2+(\varepsilon_1+\varepsilon_2)/4)\rceil$.
+Arthur draws and keeps both samples $Y_j\sim P,Z_j\sim Q$,
+chooses independent uniform $B_j$, and discloses only the selected
+$X_j$. Let $V$ be the padded per-party virtual-view length from
+the base proof and $C=5R(T+V)$ the number of commitment cells
+actually sent. Set $U=2^T10^R$ and choose $\kappa$ with
+$8^\kappa\geq4CU^2/\delta$.
+
+All randomness below is fresh unless an explicit equality is stated.
+In particular the comparison pads, virtual-view coins, private-coin
+masks, relay pads and commitment pads use disjoint tape segments.
+\begin{enumerate}[leftmargin=*]
+\item Run Lemma~\ref{masked} in parallel for the $T$ rounded-rank
+comparisons. Arthur keeps $a\in\{0,1\}^T$; both provers obtain
+$e=g(X)\oplus a$. No source label $B_j$ is used in this phase.
+\item Prepare an arithmetic circuit of size depending only on
+$T,R,V$, not on $k$. Its prover input is $(e,\rho)$, where
+$\rho$ is a fresh shared tape segment providing the five-party
+virtual sharings and coins. Its Arthur input is $a$ and the
+independent uniform field masks described next. The circuit
+recovers $g=e+a$ and, for each repetition, creates five fresh
+additive shares of $g$. For \emph{every} $\beta\in\{0,1\}^T$
+it emulates the base proof's five-party threshold computation
+on those same preinput shares with source labels $\beta$.
+The virtual computation coins are fresh across repetitions and
+label contexts. Generate its view even when its predicate is false.
+\item Arthur supplies independent uniform masks $z^{\rm pre}$ for
+the $5RT$ input-share cells and $z^{\rm post}_{\beta}$ for every
+view cell in every label context. The preprocessing outputs
+\[
+ E^{\rm pre}=v^{\rm pre}+z^{\rm pre},\qquad
+ E^{\rm post}_{\beta}=v^{\rm post}_{\beta}+z^{\rm post}_{\beta}
+\]
+to both provers and no output to Arthur. Execute this circuit by
+Lemma~\ref{three}. Implement the XOR defining the recovered bit by field addition in characteristic two. Nimue may supply a duplicate $(e,\rho)$ as
+auxiliary input; the circuit uses Merlin's copy. The source string
+$B$ is not a circuit input, and no action so far depends on it
+apart from the already disclosed $X$.
+\item End every prover-to-prover relay. Only now generate all the
+binding challenges independently of preprocessing. Arthur sends
+$a^{\rm pre}_{c}\in\F^\kappa$ to Merlin, who responds with
+$c_c=a^{\rm pre}_cE^{\rm pre}_c+r_c$ using fresh shared uniform
+pads $r_c\in\F^\kappa$. No response is relayed to Nimue.
+\item Arthur discloses $B$ and independent post-challenges to Merlin.
+Merlin commits in the same manner to $E^{\rm post}_B$ only, using
+fresh pads. Merlin sends no message after these responses.
+\item Arthur sends Nimue only $B$ and the independent vector $J$ of
+two-party virtual-view queries. A pair is chosen by four fair bits
+modulo ten, so each pair has probability at least $1/16$.
+Nimue opens the corresponding preinput and postview ciphertext
+cells and their commitment pads. Arthur verifies the commitments,
+subtracts his corresponding $z$ masks, and makes exactly the base
+proof's local, cross-message, input-link and output-one checks.
+He sends no acceptance or abort feedback to either prover.
+\end{enumerate}
+The word ``ciphertext'' here denotes a field one-time pad, not a
+computational encryption scheme. Arthur never sends a $z$ mask
+to a prover. In particular the opening prover need not learn the
+decoded virtual views. The two provers initially know neither
+the unmasked guesses nor the unmasked virtual views.
+
+\section{Correctness and soundness}
+Honest preprocessing is exact. The decrypted openings reproduce
+the honest base-proof views. Its source-guessing bound gives
+honest rejection probability at most
+$e^{-T\Delta^2/32}\leq\delta/(4R)$.
+
+For soundness, fix arbitrary cheating strategies, including any
+collusion through the allowed preprocessing relays. Conditional
+on $X$, their complete preprocessing interaction and Arthur's
+preprocessing coins are independent of $B$: the algorithm uses
+only $X$, fresh coins and all enumerated label contexts, never
+the actual $B$. Subsequent binding challenges are generated
+independently after this interaction ends. The two-prover
+finite-context binding lemma from the base proof therefore applies
+conditional on this entire preprocessing history.
+
+For precommitment cells compare openings across all $(B,J)$
+contexts; for postcommitment cells compare only contexts with
+the \emph{same} $B$, since postcommitments may depend on it.
+With probability at least $1-CU^2 8^{-\kappa}$, every committed
+ciphertext has an extracted context-independent opening within
+the relevant contexts. Subtracting Arthur's fixed masks gives
+extracted preinput shares independent of $B$, and postviews
+independent of $J$ for each fixed $B$. The preinput masks have
+only one copy, independent of label context; this is essential.
+
+There are at most $R$ extracted guess vectors. Nonbinary summed
+shares fail the same bitness predicate as in the base proof.
+For binary guesses the base source-guessing lemma still applies,
+since all additional preprocessing randomness is independent of
+$B$ conditional on $X$. Thus the probability any extracted guess
+passes the threshold on a no-instance is at most
+$R e^{-T\Delta^2/8}\leq\delta/4$. If all fail, fixed postviews
+have an inconsistent or rejecting pair in each repetition, and
+all repetitions pass with probability at most $(15/16)^R\leq\delta/4$.
+Adding binding failure gives soundness at most $3\delta/4$.
+No correctness, privacy, or robustness of the preprocessing
+computation against these malicious strategies was assumed.
+
+\section{Full-view simulation for Arthur}
+The simulator draws the same $2T$ samples and all Arthur coins,
+including unused samples, $B$, comparison masks, computation
+coins, all $z$ masks, challenges and pair queries. Conditional
+on the comparison masks, simulate the uniform indices and tables
+from Lemma~\ref{masked}, with the prescribed replies.
+
+For preprocessing, use the one-party simulator in
+Lemma~\ref{three} with Arthur's complete input and no outputs.
+For fixed inputs its view law is independent of the other inputs
+$(e,\rho)$, and consequently independent of their later
+deterministic outputs when these inputs are held fixed. Thus
+this simulation can be composed jointly with the final phase;
+it is not merely a marginal-view argument. The fresh comparison
+randomness is independent of the virtual tape $\rho$ and of
+all masks, and its uniform transcript is independent of $e$
+conditional on Arthur's comparison mask and the fixed inputs.
+
+For the final phase, choose dummy guesses $g'=B$ and generate
+fresh virtual sharings and the two queried views of each
+output-one computation. Mask their opened field cells using
+the simulator's already chosen Arthur masks. Simulate every
+commitment response as an independent uniform vector; for each
+opened cell with ciphertext $E$, its opening pad is uniquely
+$r=c-aE$. Unopened responses remain independent uniform.
+
+Whenever the honest guesses pass the threshold, the base proof's
+two-view privacy, fresh two-share privacy, and input-link coupling
+make these queried decoded views identically distributed to the
+real ones. Fixed field masks are bijective relabelings, preserving
+that equality. No other label-context view is disclosed. The
+preprocessing simulation has the joint independence just proved.
+Hence the complete Arthur view differs from the real one only
+on honest threshold failure, with probability at most
+$\delta/(4R)\leq\delta$. It uses exactly the original $2T$ samples.
+
+\section{Perfect HIPO simulation}
+Fix the observed prover and give the simulator its input distribution
+and sample access to both distributions. It samples the same $2T$
+samples and labels to generate $(X,B)$, then samples the whole
+shared prover tape. It computes that prover's own rounded ranks
+and sent comparison messages. Choose a uniform $e$ and form its
+received comparison lookup bits from $e$ and its selected pads.
+By Lemma~\ref{masked}, this is the exact comparison view.
+
+Choose the prover's coin-generation message uniformly and set
+its computation coins as prescribed. Conditional on $e$, the
+shared tape and that prover's input, the entire output vector
+$(E^{\rm pre},(E^{\rm post}_\beta)_\beta)$ is uniform: every
+field cell has its own independent Arthur mask, and no mask is
+independently released to a prover. A mask of an already-known
+plaintext cell (for example a virtual-coin cell) can of course be
+inferred from that plaintext and its ciphertext; the masks of all
+other cells remain independent, and no mask is reused. Sample the
+entire ciphertext vector uniformly and simulate the
+preprocessing view given the prover's own input and this output,
+using Lemma~\ref{three}. This statement conditions on the entire
+shared tape, including the virtual coins, so those coins cannot
+cause an unaccounted-for leakage.
+
+For an explicit simulation of this circuit, fix the simulated prover
+input $(e,\rho)$, the observed coins and the sampled output array $E$.
+Choose a dummy guess $g^*=0^T$ and set Arthur's dummy comparison mask
+$a^*=e$. Compute the deterministic array $V^*=V(g^*,\rho)$ and use
+the field masks $z_c^*=E_c-V_c^*$. Run the honest preprocessing on
+these inputs with the observed coins fixed and fresh unobserved coins.
+Retain the observed prover's view. This execution has the prescribed
+local input, coins and output. The coin bijection in
+Lemma~\ref{three} gives its required conditional distribution.
+
+Finally sample the independent binding challenges for Merlin,
+or the pair queries for Nimue, and compute that prover's own
+messages from the sampled ciphertext array and its shared
+commitment pads. Merlin receives $B$ and challenges; Nimue
+receives only $B,J$ and never any commitment responses or
+decryption masks. These are precisely the real subsequent
+views. Arthur's acceptance decision is never sent. This
+simulation is exact even on instances where the predicate
+fails; in particular it is perfect HIPO on every yes-instance.
+It uses no probability evaluations of the other distribution
+and only $2T$ samples.
+
+\section{Resources and audit boundaries}
+The $T$ masked comparisons use $O(TD+T\log(k+1))$ bits and
+constant rounds. Every subsequent circuit, array and commitment
+has size depending on $T,R,V,\kappa$ only. Its explicit enumeration
+of $2^T$ contexts is finite and independent of $k$. The three-party
+computation can run gate by gate, so no constant-round secure
+computation theorem for growing circuits is required. For fixed
+thresholds and error, both its circuit size and depth are constants.
+All fields are fixed size. This proves the theorem's round and
+communication bounds, while explicitly accounting for its large
+parameter dependence.
+
+The construction supplies both honest-party privacy guarantees
+along with the constant-round, logarithmic-domain communication
+requirements appearing in Theorem 5.2 and Open Problem 3
+of~\cite{CPS}. It remains a research proof with internal checks,
+not an assertion of external validation or established priority.
+
+
+\section{Sharp sample dependence up to universal factors}
+\begin{theorem}
+Let $k\ge2$, $0\le\varepsilon_1<\varepsilon_2\le1$,
+$\Delta=\varepsilon_2-\varepsilon_1$, and $0<\delta<1/3$.
+The minimax total number of verifier samples for tolerant farness
+verification in this model is
+\[
+ \Theta\!\left(\frac{1-\varepsilon_1}{\Delta^2}\log(1/\delta)\right).
+\]
+The upper bound holds with both privacy guarantees proved above. The
+lower bound holds for every sample-only verifier with completeness and
+soundness error at most $\delta$, even without either privacy requirement.
+For $k=1$ the far side is empty and the always-reject verifier needs no samples.
+\end{theorem}
+\begin{proof}
+Keep the same protocol, $R$, $m$, and acceptance fraction, and put
+$a=(1-\varepsilon_1)/2$, $T=\lceil128am/\Delta^2\rceil$.
+In terms of failures the threshold is $b=a-\Delta/4$.
+On the far side the honest per-coordinate failure probability is at
+most $q=a-3\Delta/8$ by the rounding bound. The honest failures are
+independent. A binomial with parameter $q$ stochastically dominates
+their sum; the chance of more than $Tb$ failures is at most
+\[
+ \exp\!\left(-\frac{T(\Delta/8)^2}{2(q+\Delta/24)}\right)
+ \le \exp(-T\Delta^2/(128a))
+\]
+by Bernstein's inequality. Here $\Delta\le2a$, and
+$q+\Delta/24\le a$. On the near side the optimal coordinatewise
+likelihood decisions have failure probability at least $a$.
+The conditional coupling in the base proof bounds the probability
+that any guess vector fixed before disclosure has at most $Tb$
+failures by the lower tail of $\mathrm{Bin}(T,a)$. Multiplicative
+Chernoff bounds it by $\exp(-T\Delta^2/(32a))$. Using the ceiling
+on the number of required successes gives exactly the condition of
+at most $Tb$ failures for acceptance. Both error budgets are thus
+at most $\exp(-m)\le\delta/(4R)$. The same inequalities cover the
+honest failure event in the verifier simulator. Commitments,
+preprocessing over the $2^T$ contexts, masking, and selective
+openings use this new $T$ throughout. The verifier draws $2T$
+samples. As $R=O(\log(1/\delta))$, this proves the upper bound
+uniformly over the thresholds. The same choice applies to the
+verifier-private base protocol.
+
+For the converse, let $P_t$ and $Q_t$ be Bernoulli distributions on
+two domain elements with parameters $(1+t)/2$ and $(1-t)/2$.
+Their total variation distance is $t$. In a near instance at
+$t=\varepsilon_1$, the cheating provers run the honest algorithms
+for the fixed far instance at $t=\varepsilon_2$, sharing randomness
+with precisely its honest distribution. Their strategy is allowed to
+ignore their actual inputs. In both executions the only differing
+kernels are therefore the verifier's oracle responses. For either
+oracle, the relative entropy in the direction far to near is at most
+its chi-squared divergence, namely $\Delta^2/(1-\varepsilon_1^2)$.
+This direction is valid even for $\varepsilon_2=1$ because
+$\varepsilon_1<1$. For an adaptive verifier using at most $N$ total
+oracle samples, pad unused calls after stopping and apply the
+relative-entropy chain rule to the transcript with all random tapes.
+Data processing to the acceptance bit yields
+\[
+ N\frac{\Delta^2}{1-\varepsilon_1^2}
+ \ \ge\ (1-2\delta)\log\frac{1-\delta}{\delta}
+ \ \ge\ \tfrac16\log(1/\delta).
+\]
+The first lower bound is the binary relative entropy at acceptance
+probabilities $1-\delta$ and $\delta$; increasing the former or
+decreasing the latter only increases it. The last inequality uses
+$1-2\delta>1/3$ and $1-\delta>\sqrt{\delta}$. Finally
+$1-\varepsilon_1^2\ge1-\varepsilon_1$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{CPS} C. Canonne, S. Polgar, A. V. Singh,
+S. A. Thyagarajan, J. Q. Yang.
+\emph{Verification of Statistical Properties: Redefining the Possible},
+ECCC TR25-199, revision 2, February 2026.
+\url{https://eccc.weizmann.ac.il/report/2025/199/revision/2/download/}.
+Definitions 1.4, 1.6, 1.7; Theorem 5.2; Open Problem 3.
+\bibitem{FKN} U. Feige, J. Kilian, M. Naor.
+\emph{A Minimal Model for Secure Computation}, STOC 1994,
+revised full version, Section 2.
+\url{https://www.wisdom.weizmann.ac.il/~naor/PAPERS/fkn.pdf}. \href{https://doi.org/10.1145/195058.195408}{Conference record}.
+\bibitem{BGW} M. Ben-Or, S. Goldwasser, A. Wigderson.
+\emph{Completeness Theorems for Non-Cryptographic Fault-Tolerant
+Distributed Computation}, STOC 1988.
+\url{https://mit6875.github.io/PAPERS/BGW.pdf}.
+\end{thebibliography}
+\end{document}

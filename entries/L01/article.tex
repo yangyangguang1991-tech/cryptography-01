@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Binary local simultaneous state discrimination for any number of players},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{L01-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-L01}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Binary local simultaneous\\ state discrimination for any number of players}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+For any finite number of players with finite classical questions and any joint prior including a hidden bit, the maximum probability that everyone guesses that bit is the same with classical, entangled and nonsignalling resources independent of the source.
+\end{abstract}
+
+\section{Proof}
+For any nonsignalling strategy let $p_i(x_i)$ be player $i$'s marginal probability of output one. It depends only on that question. Share a single independent uniform $U$ on $[0,1]$ and answer one exactly when $U\le p_i(x_i)$. For each question tuple the probability of all ones becomes $\min_i p_i(x_i)$, an upper bound on the original intersection. The probability of all zeros becomes $1-\max_i p_i(x_i)$, also an upper bound on the corresponding intersection. The same coupling attains both. Weight by the joint masses of the two labels and sum. A fixed threshold does at least as well as the average. Resource inclusion proves equality.
+
+\section{Scope and limitations}
+Candidate answer to the arbitrary-player question in Section 1.2 of the cited work. For each fixed answer the players' threshold intervals are nested. The two unanimous outcomes are disjoint. The argument requires one common binary target and classical questions.
+
+\section{Relation to prior work}
+Majenz et al., Proposition 3.3, prove equality for two players with binary observations and a binary target. Escolà-Farràs et al., Theorem C.6, prove the corresponding three-player theorem. Their Section 1.2 asks about more players. Here the common target remains binary and each finite observation alphabet is unrestricted~\cite{prior1,prior2}.
+
+\paragraph{Supporting manuscript.} See~\cite{cry1} for details and the scope of the argument.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Binary local simultaneous state discrimination for any number of players}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/L01/papers/binary-guesses/main.pdf}{CRY-01-L01}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Llorenç Escolà-Farràs, Jaròn Has, Maris Ozols, Christian Schaffner, Mehrdad Tahmasbi. \emph{Parallel repetition of local simultaneous state discrimination}. \href{https://arxiv.org/abs/2211.06456v2}{arXiv:2211.06456v2 (2025)}. \href{https://arxiv.org/pdf/2211.06456v2\#page=4}{p. 4}, \href{https://arxiv.org/pdf/2211.06456v2\#page=33}{Theorem C.6}.
+\bibitem{prior2} Christian Majenz, Maris Ozols, Christian Schaffner, Mehrdad Tahmasbi. \emph{Local simultaneous state discrimination}. \href{https://arxiv.org/abs/2111.01209}{Physical Review A 109 (2024), 052217. Preprint, Proposition 3.3}.
+\end{thebibliography}
+\end{document}

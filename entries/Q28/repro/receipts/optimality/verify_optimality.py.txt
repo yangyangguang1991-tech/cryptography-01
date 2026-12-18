@@ -1,0 +1,2 @@
+Consistent sector, budget and direct probabilities in 250 tests
+Swap on antisymmetric state and old versus new pairing -0.9999999999999998 0.9999999999999998 0.0 0.9999999999999998

@@ -1,0 +1,624 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={One-Round Statistical Zero Knowledge for Farness of Flat Distributions},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{flat-inputs-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 067}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0.5pt}
+\linespread{0.978}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\Unif}{\operatorname{Unif}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\View}{\operatorname{View}}
+\title{One-Round Statistical Zero Knowledge for Farness of Flat Distributions}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+Two provers know respectively the supports of two unknown flat
+distributions on a domain of size $k$. A verifier has sample access only.
+We give a one-round, information-theoretic protocol distinguishing
+positive constant total-variation distance from equality. For any
+$0<\varepsilon\le1$ and $0<\delta<1/3$, it has completeness at least
+$1-\delta$, soundness at most $\delta$, honest-verifier statistical
+zero-knowledge error at most $\delta$, and perfect honest interactive
+prover-only zero knowledge. It uses
+$O(\varepsilon^{-1}\log^2(1/\delta))$ oracle samples and that quantity
+times $O(\log(k+1))$ communication bits. Both the verifier and simulator
+are efficient. The proof combines flat tensor powers, a multiplicative
+likelihood quantization, and an explicit private simultaneous-message
+encoding. The same one-round construction handles every fixed tolerant
+flat gap, with sample cost polynomial in $1/\delta$, and handles
+arbitrary non-flat distributions when the no-case is equality.
+A two-round flat extension improves the tolerant sample cost to a
+polynomial in $\log(1/\delta)$, without asserting prover-only privacy.
+No computational assumption or
+extra setup beyond the model's shared random tape is used.
+\end{abstract}
+
+\section{Problem and precise scope}
+The motivating statement is the flat-distribution SZK conjecture in
+Remark~5.8 of Canonne, Polgar, Singh, Thyagarajan, and Yang~\cite{CPS}.
+We use their Definition~1.4 for the communication model and
+Definitions~1.6 and~1.7 for the two privacy notions. The latest revision
+listed on ECCC when checked on 16 November 2026 was revision~2,
+15 February 2026. The main theorem supplies an affirmative existence
+result in this flat setting, retaining one round and both privacy
+notions. It does not settle their Open Problem~3 for arbitrary
+non-flat distributions and all tolerant gaps.
+
+Here is the complete model needed below. The public domain is $[k]$,
+$k\ge1$. The inputs are nonempty supports $S,U\subseteq[k]$, with
+$P=\Unif(S)$ and $Q=\Unif(U)$. Merlin initially knows only $S$ and
+Nimue only $U$. They share a uniformly random read-only bit string,
+independent of all inputs and of Arthur's private coins and oracle
+samples. Arthur can privately draw independent samples from each
+distribution. A round consists of Arthur sending a message to each
+participating prover and receiving a response. Messages have fixed
+public lengths; malformed responses cause rejection. Arthur's output
+is private, with no final announcement to the provers.
+
+Honest-verifier SZK means that, on every yes-instance, a simulator
+given only sample access produces Arthur's entire view, including
+his coins, all samples, messages and decision, within the specified
+total-variation error. Its sample budget must match Arthur's up to
+a constant factor. Perfect HIPOZK means exact simulation of each
+honest prover's view, given that prover's own input and the same
+sample access. Neither definition here asserts privacy against a
+malicious verifier or against a coalition containing Arthur and a
+prover. Soundness, in contrast, holds against arbitrary cheating
+provers, including centralized collusion knowing both inputs.
+
+\begin{theorem}\label{thm:main}
+For every $k\ge1$, $0<\varepsilon\le1$, and $0<\delta<1/3$, there is
+a one-round protocol for the promises
+\[
+\mathrm{YES}:\ \TV(P,Q)\ge\varepsilon,
+\qquad \mathrm{NO}:\ P=Q,
+\]
+with completeness $1-\delta$, soundness $\delta$, HV-SZK error
+$\delta$, and perfect HIPOZK. It uses $2Tr$ original oracle samples,
+where
+\[
+T=\min\{t\ge1:2^{-t}\le\delta\},\qquad
+r=\min\{s\ge1:(1-\varepsilon)^s\le\delta/T\}.
+\]
+Its communication and shared randomness are
+$O(Tr\log(k+1))$ bits, and its verifier and simulator run in time
+polynomial in $Tr$ and $\log(k+1)$. In particular, with
+$\delta(t)=2^{-t-2}$, all these costs are polynomial in the security
+parameter $t$ and $\log(k+1)$ for fixed $\varepsilon>0$.
+\end{theorem}
+
+\section{Three elementary ingredients}
+\begin{lemma}[Exact tensor distance for flat distributions]\label{lem:flat}
+Put $m=|S|$, $n=|U|$, $c=|S\cap U|$, and $d=\TV(P,Q)$. Then
+\[
+d=1-\frac{c}{\max(m,n)},\qquad
+\TV(P^{\otimes r},Q^{\otimes r})=1-(1-d)^r.
+\]
+\end{lemma}
+\begin{proof}
+For any two mass functions, $1-\TV(P,Q)=\sum_x\min(P(x),Q(x))$.
+In the flat case the sum is $c/\max(m,n)$. The tensor powers are
+uniform on $S^r,U^r$, whose sizes and intersection size are $m^r,n^r,c^r$.
+\end{proof}
+
+\begin{lemma}[A finite private table encoding]\label{lem:psm}
+Let $M=2^q$, $i\in\{0,\ldots,M-1\}$, and let $y$ be a second
+party's arbitrary input. Every fixed Boolean function $f(i,y)$ can
+be computed by a referee from simultaneous messages of $q+1$ and
+$M$ bits respectively, with perfect privacy of the inputs given
+the output. The parties use $q+M$ shared uniform bits.
+\end{lemma}
+\begin{proof}
+Interpret $q$ of the shared bits as an index mask $R$, and the
+remaining bits as independent pads $W_0,\ldots,W_{M-1}$. The first
+party sends
+\[
+I=i\mathbin{\oplus}R,\qquad Z=W_i.
+\]
+The second sends the table, in public index order,
+\[
+D_j=f(j\mathbin{\oplus}R,y)\mathbin{\oplus}W_{j\mathbin{\oplus}R}
+\quad(0\le j<M).
+\]
+The referee outputs $D_I\oplus Z=f(i,y)$. To simulate the messages
+from a specified output $v$ alone, sample $I$ uniformly, sample $Z$
+uniformly, choose all $D_j$ for $j\ne I$ independently uniformly,
+and set $D_I=v\oplus Z$.
+
+Indeed, for fixed $i,y$, conditioning on $I$ fixes $R$. The pad
+$W_i$ remains uniform, and all other pads independently mask the
+other entries. This is exactly the simulator's distribution. The
+construction uses a binary index mask, not a permutation whose
+exact sampling would require variable-length randomness. The
+function on any padded input indices can be defined arbitrarily.
+This is an elementary private simultaneous-message (PSM)
+construction, specifically an XOR-index variant of the masked-table
+construction in Section~2 of~\cite{FKN}. This primitive and its
+general functionality are not claimed here as new.
+\end{proof}
+
+\begin{lemma}[Quantized likelihood decisions]\label{lem:quant}
+Let $b=1+1/(2r)$, let
+$L=\min\{\ell\ge0:b^\ell\ge k\}$, and encode a support size $m$
+by $a(m)=\min\{a\ge0:b^a\ge m\}$. For a tuple $x\in[k]^r$, define
+\[
+\widehat p(x)=\frac{\mathbf1\{x\in S^r\}}{b^{r a(m)}},\qquad
+\widehat q(x)=\frac{\mathbf1\{x\in U^r\}}{b^{r a(n)}}.
+\]
+The decision $g(x)=\mathbf1\{\widehat p(x)<\widehat q(x)\}$,
+with output $0$ on ties, has source-guessing error at most $(1-d)^r$
+for a uniformly random source $P^{\otimes r}$ or $Q^{\otimes r}$.
+\end{lemma}
+\begin{proof}
+For $m\ge1$, $m\le b^{a(m)}<bm$. Writing $p_r,q_r$ for the true
+tensor likelihoods gives
+\[
+b^{-r}p_r\le\widehat p\le p_r,\qquad
+b^{-r}q_r\le\widehat q\le q_r.
+\]
+If the decision is $0$, its error contribution at $x$ is $q_r(x)/2$.
+The comparison implies $p_r(x)\ge b^{-r}q_r(x)$, so this is at most
+$b^r\min(p_r(x),q_r(x))/2$. The case of decision $1$ is symmetric.
+Thus the total error is at most
+\[
+\frac{b^r}{2}\sum_x\min(p_r(x),q_r(x))
+=\frac{b^r}{2}(1-d)^r\le(1-d)^r.
+\]
+Finally, $b^r<2$: expand the binomial and use
+$\binom rj\le r^j$, obtaining
+$b^r\le\sum_{j=0}^r2^{-j}<2$.
+This includes zero likelihoods and ties. All bucket values are
+rational, so no transcendental computation is required.
+\end{proof}
+
+\section{The one-round protocol}
+Use $T,r,b,L$ as above. A prover's local data for one challenge
+consist of a bucket $a\in\{0,\ldots,L\}$ and one bit $\sigma$
+indicating that all coordinates of the challenge lie in its support.
+Encode these as $i=2a+\sigma$. Set $N=2(L+1)$ and let $M$ be the
+smallest power of two at least $N$. Use a fresh independent shared
+seed of length $\log_2 M+M$ for each challenge.
+
+\begin{enumerate}[leftmargin=*]
+\item Arthur chooses independent uniform hidden source bits
+$B_1,\ldots,B_T$. For each $j$, he draws $r$ samples from $P$ and
+$r$ from $Q$, independently, and forms $X_j$ from the $P$ tuple if
+$B_j=0$ and from the $Q$ tuple otherwise. He retains both tuples
+privately and sends the batch $(X_1,\ldots,X_T)$ to both provers.
+Drawing both tuples makes the query budget fixed; the unused tuple
+is still part of Arthur's view.
+\item For each $j$, Merlin computes
+$i_j=2a(m)+\mathbf1\{X_j\in S^r\}$ and sends the first message
+$(I_j,Z_j)$ from Lemma~\ref{lem:psm}.
+\item Independently and simultaneously, Nimue computes
+$y_j=(a(n),\mathbf1\{X_j\in U^r\})$ and sends the second PSM
+message $D^{(j)}$. The public function encoded in the table is
+\[
+f(2a+\sigma,(e,\tau))
+=\mathbf1\{\sigma b^{-ra}<\tau b^{-re}\},
+\]
+with $f=0$ on indices at least $N$.
+\item Arthur decodes $G_j=D^{(j)}_{I_j}\oplus Z_j$ and accepts
+exactly when every $G_j=B_j$. He sends no further messages.
+\end{enumerate}
+
+\section{Security and resource proofs}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\emph{Completeness.} On a yes-instance, Lemma~\ref{lem:quant} gives
+$\Pr[G_j\ne B_j]\le(1-\varepsilon)^r\le\delta/T$ for each $j$.
+A union bound proves acceptance at least $1-\delta$.
+
+\emph{Soundness.} When $P=Q$, the entire hidden vector
+$B=(B_1,\ldots,B_T)$ is uniform and independent of the challenge
+batch $X$. The provers see only $X$, the public parameters, and
+their randomness, which is independent of $B$. Their joint
+responses, and hence the decoded vector $G$, are functions of
+that information. Even giving both inputs to one centralized
+cheater cannot increase $\Pr[G=B]$ above $2^{-T}\le\delta$.
+Invalid messages only cause rejection. This argument does not
+assume that a cheating strategy factors over the challenges and
+does not invoke a general parallel-repetition theorem.
+
+\emph{HV-SZK.} The simulator draws Arthur's coins and both sets of
+oracle samples exactly as the protocol does. For each challenge,
+it samples the PSM transcript simulator of Lemma~\ref{lem:psm}
+using the output value $B_j$, and reconstructs the sent messages
+and Arthur's resulting acceptance decision. It uses exactly
+$2Tr$ samples and never knows either support.
+
+Condition on the entire Arthur sampling record, including unused
+samples and source bits. The real PSM transcript is distributed
+as the exact PSM simulator with output $g(X_j)$. The simulated
+one instead uses $B_j$. Couple their fresh randomness. The two
+views coincide whenever $g(X_j)=B_j$ for every $j$; the probability
+of the complementary event is at most $\delta$. The coupling
+inequality therefore proves total-variation error at most
+$\delta$ for the \emph{entire} view, including the decision.
+Fresh PSM randomness is essential for the product conditional
+law and is part of the protocol, not an extra assumption.
+
+\emph{Perfect HIPOZK.} To simulate Merlin, draw Arthur's sample
+record as above, then an independent shared tape of the prescribed
+length. Using the given support $S$, generate Merlin's local input
+and outgoing PSM messages. His entire view consists exactly of
+his own input, this tape, the challenge batch, and those messages;
+he receives no other prover's response and no final feedback.
+This law is identical to the real law. The same construction
+works for Nimue using $U$ instead. It again uses exactly $2Tr$
+samples. The assertion is unconditional on acceptance, as in
+the definition. If the final decision were additionally broadcast,
+this perfect-privacy assertion would require a separate analysis;
+no such broadcast is part of this protocol.
+
+\emph{Resources.} Let $w=\lceil\log_2(k+1)\rceil$ and $q=\log_2 M$.
+The total communication is at most
+\[
+2Trw+T(q+1+M),
+\]
+and the shared tape has $T(q+M)$ bits. The elementary inequality
+$\log(1+x)\ge x/(1+x)$ gives
+\[
+L\le1+(2r+1)\log k,\qquad M<4(L+1).
+\]
+For $k=1$, $L=0$ and $M=2$ directly. Thus the stated communication
+bound holds for every $k$. The verifier only copies the challenges,
+checks lengths, and reads one table entry per challenge. The
+simulator fills the same tables with fair bits. Both are efficient.
+The prescribed $T,r$ obey
+$Tr=O(\varepsilon^{-1}\log^2(1/\delta))$. Rational table comparisons
+can also be done efficiently by the honest provers from their
+support membership answers; when both flags are $1$, only the
+bucket indices need comparison. This proves all claims.
+\end{proof}
+
+\section{One-round tolerant flat farness and non-flat equality testing}
+\begin{theorem}\label{thm:one-tolerant}
+For every fixed $0\le\varepsilon_1<\varepsilon_2\le1$, all $k\ge1$,
+and all $0<\delta<1/3$, there is a one-round protocol for flat pairs
+with $\TV(P,Q)\ge\varepsilon_2$ versus $\TV(P,Q)\le\varepsilon_1$.
+It has completeness $1-\delta$, soundness $\delta$, HV-SZK error
+$\delta$, and perfect HIPOZK. Its oracle sample cost is polynomial
+in $1/\delta$, independent of $k$, and its communication is this
+sample cost times $O(\log(k+1))$. The verifier and simulators are
+polynomial-time in their actual sample budget and $\log(k+1)$.
+The polynomial degree may depend on the fixed thresholds; this
+theorem does not claim polynomial cost in $\log(1/\delta)$.
+\end{theorem}
+\begin{proof}
+Let $a=1-\varepsilon_1>b=1-\varepsilon_2\ge0$. Choose
+\[
+A=\min\{j\ge1:2^{-j}\le\delta\},\quad
+r=\min\{j\ge1:(2A+1)(b/a)^j\le\delta\},\quad
+T=\left\lceil\frac{2A}{a^r}\right\rceil.
+\]
+Since $a>0$ and $b/a<1$, these integers exist; if $b=0$ take $r=1$.
+Run exactly the one-round protocol already specified, with these
+$r,T$. Its honest source-guessing error on a yes-instance is at
+most $b^r$ per challenge. Hence
+\[
+\Pr[\text{some honest error}]\le Tb^r
+\le (2A+a^r)(b/a)^r\le\delta.
+\]
+Both the completeness proof and the full-view SZK coupling carry
+over unchanged. The perfect HIPO simulation is unchanged as well.
+
+For soundness, let $d=\TV(P,Q)\le\varepsilon_1$. Even a centralized
+cheater knowing both distributions has optimal probability of
+recovering all $T$ independent source bits from their challenge
+batch equal to
+\begin{align*}
+&\sum_{x_1,\ldots,x_T}\max_{v\in\{0,1\}^T}
+2^{-T}\prod_j D_{v_j}(x_j)\\
+&\hspace{12mm}=
+\left(\frac12\sum_x\max(D_0(x),D_1(x))\right)^T
+=\left(1-\frac{(1-d)^r}{2}\right)^T,
+\end{align*}
+where $D_0=P^{\otimes r}$ and $D_1=Q^{\otimes r}$. The maximum
+and the sum factor coordinatewise. This accounts for arbitrary
+correlated batch strategies. As $1-d\ge a$, the last expression is
+\[
+\le (1-a^r/2)^T\le e^{-Ta^r/2}\le e^{-A}\le2^{-A}\le\delta.
+\]
+For fixed thresholds, $r=O(\log(1/\delta))$ and
+$T\le2A a^{-r}+1$ is polynomial in $1/\delta$ (including
+$a=1$ and $b=0$). The resource proof of the main protocol now
+applies verbatim. At any fixed confidence, the sample count is
+constant in $k$ and communication is $O(\log(k+1))$.
+\end{proof}
+
+\begin{theorem}\label{thm:nonflat}
+The flatness promise can be removed from Theorem~\ref{thm:main}
+at sample cost $O(\varepsilon^{-2}\log^2(1/\delta))$ and this
+quantity times $O(\log(k+1))$ communication. The no-case remains
+$P=Q$. The protocol is still one-round, HV-SZK with error at most
+$\delta$, and perfect HIPOZK, with efficient verifier and simulators.
+\end{theorem}
+\begin{proof}
+Choose the least $T\ge1$ with $2^{-T}\le\delta$, put $\eta=\delta/T$,
+and choose the least $r\ge1$ with
+$(1-\varepsilon^2)^r\le(\eta/2)^2$.
+Write $K=k^r$. Set $L=\min\{j\ge0:2^{-j}\le\eta/(2K)\}$ and
+$\lambda=2^{-L}$. For each challenge tuple $x$, a prover computes
+its own tensor likelihood $p_r(x)$ or $q_r(x)$. A value below
+$\lambda$ is encoded as zero; otherwise encode the largest dyadic
+value $2^{-a}$, $0\le a\le L$, that does not exceed it. Thus the
+local alphabet has $N=L+2$ values, irrespective of the complexity
+of the original probability description. The provers encode the
+comparison of their two quantized values using Lemma~\ref{lem:psm}.
+This transmits neither real numbers nor descriptions of the inputs.
+
+Where both likelihoods are at least $\lambda$, each rounded value
+lies between one half and one times its true value. The guessing
+error contribution there is therefore at most
+$\min(p_r(x),q_r(x))$. Where exactly one value is below $\lambda$,
+the comparison selects the larger likelihood correctly, with error
+$\min(p_r(x),q_r(x))/2$. Where both values are below $\lambda$,
+the error is at most $\lambda/2$. Summing gives
+\[
+\Pr[G\ne B]\le\sum_x\min(p_r(x),q_r(x))+K\lambda/2.
+\]
+For completeness set $F=\sum_x\sqrt{P(x)Q(x)}$. Cauchy--Schwarz
+gives $\TV(P,Q)\le\sqrt{1-F^2}$, as detailed in the next section.
+Thus the tensor overlap is at most
+$F^r\le(1-\varepsilon^2)^{r/2}\le\eta/2$. Since
+$K\lambda/2\le\eta/4$, the error per challenge is at most
+$3\eta/4\le\eta$. The same completeness and full-view SZK
+arguments apply. When $P=Q$ the source vector is independent of
+the challenge batch, proving soundness $2^{-T}$. Each prover
+receives only the challenge, so the perfect HIPO simulation also
+applies without change.
+
+There are $2Tr$ original oracle samples. Here
+$r=O(\varepsilon^{-2}\log(1/\delta))$ and
+$L=O(r\log(k+1)+\log(1/\eta))$. Taking a power-of-two table
+length at most $2(L+2)$ gives the asserted communication and
+simulation bounds. This theorem does not address a positive
+no-case tolerance for arbitrary non-flat distributions.
+\end{proof}
+
+\section{A tolerant extension with efficient two-round simulation}
+For clarity, this section asserts HV-SZK, not HIPOZK. It supplies
+an additional all-domain theorem without using the stronger privacy
+claim of Theorem~\ref{thm:main} outside its proved range.
+
+\begin{theorem}\label{thm:tolerant}
+Fix $0\le\varepsilon_1<\varepsilon_2\le1$. For every flat pair on
+$[k]$ and every $0<\delta<1/3$, there is a two-round protocol for
+$\TV(P,Q)\ge\varepsilon_2$ versus $\TV(P,Q)\le\varepsilon_1$,
+with completeness at least $1-\delta$, soundness at most $\delta$,
+and HV-SZK error at most $\delta/2$. It uses
+$\operatorname{poly}(\log(1/\delta))$ samples and that quantity
+times $O(\log(k+1))$ communication bits. Polynomial constants and
+degrees may depend on the fixed thresholds. The verifier and
+simulator are efficient. Prover-only privacy is not asserted.
+\end{theorem}
+
+We give all polarization estimates instead of using a polarization
+lemma with an inapplicable threshold condition. First choose $r_0\ge1$
+such that
+\[
+\alpha=1-(1-\varepsilon_2)^{r_0},\quad
+\beta=1-(1-\varepsilon_1)^{r_0},\quad \beta<\alpha^2.
+\]
+This is always possible: writing $a=1-\varepsilon_1>b=1-\varepsilon_2$,
+it suffices, when $b>0$, to have $(a/b)^{r_0}>2$. If $b=0$ take
+$r_0=1$. If the thresholds are not rational, fixed rational inner
+thresholds between them give a computable choice with the same
+promises. Lemma~\ref{lem:flat} shows that the base pair
+$P_0=P^{\otimes r_0},Q_0=Q^{\otimes r_0}$ has distance at least
+$\alpha$ in the yes-case and at most $\beta$ in the no-case.
+
+For any pair $A,B$, define $\operatorname{XOR}_\ell(A,B)$ to be
+the pair of distributions obtained by sampling independent source
+choices conditioned on even and odd parity, respectively. Its
+point probabilities at $x=(x_1,\ldots,x_\ell)$ are
+\[
+E(x),O(x)=2^{-\ell}\left(
+\prod_i(A(x_i)+B(x_i))\ \mathbin{\pm}\
+\prod_i(A(x_i)-B(x_i))\right).
+\]
+Consequently $\TV(E,O)=\TV(A,B)^\ell$, directly by subtracting,
+taking absolute values, and summing. Also, if $d=\TV(A,B)$, then
+\begin{equation}\label{eq:tensorbounds}
+\TV(A^{\otimes n},B^{\otimes n})\le nd,\qquad
+\TV(A^{\otimes n},B^{\otimes n})\ge1-e^{-nd^2/2}.
+\end{equation}
+For the upper bound, tensor a maximal coupling, or telescope the
+product difference. For the lower bound set $F=\sum_x\sqrt{A(x)B(x)}$.
+Cauchy--Schwarz applied to
+$|\sqrt A-\sqrt B|(\sqrt A+\sqrt B)$ gives $d\le\sqrt{1-F^2}$.
+Since $\sum\min(A,B)\le F$ and fidelity tensorizes, the tensor
+distance is at least $1-F^n\ge1-(1-d^2)^{n/2}\ge1-e^{-nd^2/2}$.
+
+Choose positive integers and parameters in this order:
+\begin{align*}
+T&=\min\{t\ge1:(2/3)^t\le\delta\},&\eta&=\delta/T,\\
+R&=\min\{r\ge1:2^{-r}\le\eta\},&
+A&=\min\{a\ge1:2^{-a}\le\eta/R\},\\
+\ell&=\min\{j\ge1:6A(\beta/\alpha^2)^j\le1\},&
+n&=\left\lceil 2A/\alpha^{2\ell}\right\rceil.
+\end{align*}
+If $\beta=0$, the displayed choice gives $\ell=1$. Construct the
+pair $P_*,Q_*$ by the following sampling circuit:
+\[
+(P_0,Q_0)\ \xrightarrow{\operatorname{XOR}_\ell}\ (E,O)
+\ \xrightarrow{\otimes n}\ (E^{\otimes n},O^{\otimes n})
+\ \xrightarrow{\operatorname{XOR}_R}\ (P_*,Q_*).
+\]
+One sample uses $s=r_0\ell nR$ original sample slots. In the no-case,
+the distance before the last XOR is at most
+\[
+n\beta^\ell\le(2A+1)(\beta/\alpha^2)^\ell\le\tfrac12.
+\]
+After that XOR it is at most $2^{-R}\le\eta$. In the yes-case,
+the distance before the last XOR is at least
+$1-e^{-A}\ge1-2^{-A}\ge1-\eta/R$, hence afterward at least
+$(1-\eta/R)^R\ge1-\eta$. Thus
+\begin{equation}\label{eq:polarized}
+\mathrm{YES}:\TV(P_*,Q_*)\ge1-\eta,
+\qquad \mathrm{NO}:\TV(P_*,Q_*)\le\eta.
+\end{equation}
+For fixed thresholds, $T,R,A=O(\log(1/\delta))$,
+$\ell=O(\log\log(1/\delta))$ when $0<\beta<\alpha^2$, and
+$n=\operatorname{poly}(\log(1/\delta))$. The zero-$\beta$ and
+$\alpha=1$ cases are covered directly. Hence $Ts$ is polynomial
+in $\log(1/\delta)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:tolerant}]
+Arthur makes $T$ independent hidden-source challenges $X_j$ from
+$P_*$ or $Q_*$, using the preceding sampling circuit. For every
+original sample slot he draws both a $P$ and a $Q$ value and
+privately selects the required one; this costs exactly $2Ts$
+oracle queries and keeps all internal source choices private.
+He sends the batch to Merlin.
+
+Merlin forms a fixed-length plaintext containing $m=|S|$ in
+$\lceil\log_2(k+1)\rceil$ bits and, for each of the $T(s/r_0)$
+base blocks, one bit saying whether all its coordinates lie in $S$.
+He XORs this plaintext with a fresh shared pad of precisely this
+public length and sends the ciphertext $C$ to Arthur. In round
+two, Arthur sends $(X,C)$ to Nimue. Nimue decrypts and computes
+the exact likelihoods $P_*(X_j),Q_*(X_j)$ from these data and his
+own support. At each base block these likelihoods start as
+$\sigma/m^{r_0}$ and $\tau/|U|^{r_0}$; the displayed XOR formula
+and products evaluate the entire circuit. No distribution
+description or real-valued probability is transmitted. Nimue
+returns the exact maximum-likelihood source guesses, ties fixed
+to zero. Arthur accepts iff all guesses match his source bits.
+Any malformed message causes rejection. Honest decryption is
+always valid; an invalid decrypted size can be assigned a fixed
+dummy response.
+
+The use of an Arthur-mediated relay is part of the source model,
+as exemplified by Algorithm~3 of~\cite{CPS}; no direct prover
+channel has been added. The source bit affects neither a later
+query nor any feedback except through the already sent challenge.
+
+By~\eqref{eq:polarized}, the honest error in each source guess is
+at most $\eta/2$, giving completeness at least $1-T\eta/2$.
+For soundness, even a centralized decoder knowing both full
+distributions and the entire batch has maximum success
+probability for recovering the whole source vector equal to
+\[
+\sum_{x_1,\ldots,x_T}\max_{b\in\{0,1\}^T}
+2^{-T}\prod_{j=1}^T D_{b_j}(x_j)
+=\left(\frac{1+\TV(P_*,Q_*)}{2}\right)^T,
+\quad D_0=P_*,\ D_1=Q_*.
+\]
+The maximum and sum factor coordinatewise. Shared randomness and
+all induced relay messages provide no extra information about
+the source vector conditional on $X$. Since $\eta<1/3$, the
+no-case success is at most $(2/3)^T\le\delta$.
+
+For HV-SZK, simulate Arthur's complete coins and oracle record
+exactly, choose $C$ as an independent uniform string of its fixed
+length, and put the returned guesses equal to the source vector.
+In the real honest protocol $C$ is exactly uniform, independent
+of that entire record; the decrypted likelihood decision is
+independent of the pad. Coupling the two views therefore gives
+distance at most $T\eta/2=\delta/2$. The simulator uses exactly
+$2Ts$ oracle samples. Communication is $O(Ts\log(k+1))$; all
+likelihood calculations use rational arithmetic of polynomial
+bit complexity in $s$ and $\log(k+1)$. This proves the theorem.
+Nimue learns Merlin's size and queried membership bits, which is
+why no HIPOZK conclusion is attached to this protocol.
+\end{proof}
+
+\section{Audit, reproducibility, and remaining scope}
+The general claims above are proved analytically for every domain
+size and all stated parameters; no finite search is used to justify
+a universal quantifier. The accompanying independent checker
+\texttt{verify-flat-psm-independent.py} imports no discovery code
+and uses only exact Python integer and rational arithmetic. It checks:
+\begin{itemize}[leftmargin=*]
+\item every Boolean function on $[M]\times[2]$ for $M=1,2,4$,
+every input, and every shared seed against the explicit PSM simulator;
+\item quantized point probabilities and decision risks for all pairs
+of nonempty supports on a three-element domain and $r=1,2,3,4$;
+\item full small-instance Arthur transcripts including both private
+oracle draws and both messages, not just the revealed challenge;
+\item centralized batch-guessing optima and exact security-parameter
+inequalities, without assuming independent cheating strategies;
+\item thirty tolerant one-round parameter choices, and dyadic
+likelihood rounding for all pairs of three-point laws on the
+$1/4$ probability grid, including zero probabilities.
+\end{itemize}
+The separate discovery checker \texttt{verify-flat-polarization.py}
+checks the tensor/XOR identities, the recursive pointwise evaluator,
+and thirty exact tolerant-parameter choices. Its ``original samples''
+count denotes selected sample slots; the published protocols draw
+both sources at each slot and therefore use twice that count.
+These are independent implementations and an internal mathematical
+audit, not external peer review or proof-assistant formalization.
+
+The private table encoding and distribution polarization are
+established techniques. The claim proved here is their application
+with the particular compression and simulation above, not a claim
+to have invented those ingredients. Targeted title, conjecture,
+farness, flat-distribution and PSM searches found no directly
+matching subsequent solution; this does not establish originality
+or exhaust the literature. Arbitrary non-flat tolerant farness,
+malicious-verifier ZK, and the general quantum MoE
+question are outside these theorems.
+
+\begin{thebibliography}{9}
+\bibitem{CPS}
+C.~Canonne, S.~Polgar, A.~V.~Singh, S.~A.~Thyagarajan, and J.~Q.~Yang.
+\emph{Verification of Statistical Properties: Redefining the Possible}.
+ECCC TR25-199, revision 2, 15 February 2026.
+\href{https://eccc.weizmann.ac.il/report/2025/199/revision/2/download/}{Original revision PDF};
+\href{https://eccc.weizmann.ac.il/report/2025/199/}{revision record}.
+\bibitem{FKN}
+U.~Feige, J.~Kilian, and M.~Naor.
+\emph{A Minimal Model for Secure Computation}.
+STOC 1994, pp.~554--563; revised author manuscript.
+\href{https://www.wisdom.weizmann.ac.il/~naor/PAPERS/fkn.pdf}{Author manuscript}.
+\end{thebibliography}
+\end{document}

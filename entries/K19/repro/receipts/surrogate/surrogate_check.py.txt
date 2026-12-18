@@ -1,0 +1,1 @@
+63 optimizers, 567 support checks, 3 coupled two-site summands, surrogate at x=2 verified

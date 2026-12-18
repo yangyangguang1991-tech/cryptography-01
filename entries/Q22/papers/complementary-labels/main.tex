@@ -1,0 +1,240 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Two complementary sources give a joint guessing probability of 17/32 for Clifford encryption},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{complementary-labels-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 026}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}[1]{\langle #1\rangle}
+\title{Two complementary sources give a joint guessing probability of $17/32$ for Clifford encryption}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We strengthen the two-source counterexample to Conjecture~1 of Botteron et al. Complex phases in two entries of the local measurements suffice. The product strategy has joint success exactly $17/32$ on every key and bit. A coherent superposition with one modified peripheral register gives a strict violation for every $K\ge218$. The state, channel and two local measurements are specified explicitly. These bounds leave the optimal value open.
+\end{abstract}
+
+\section{Statement}
+Fix $K\ge2$ pairwise anticommuting Hermitian unitaries $\Gamma_i$ on $\mathbb C^d$. The state for key $i$ and bit $m$ is $\rho_{m,i}=(I+(-1)^m\Gamma_i)/d$. A channel splits this input before the key becomes available. Two separated receivers learn $i$ and return bits. Both must be correct. These are the no-cloning game and ciphertext of \cite[Definitions~3--5]{bb}. The associated operator in \cite[Eq.~(12)]{bb} is
+\[
+ H=\sum_i [\Gamma_i\otimes(U_i\otimes I+I\otimes U_i)+I\otimes U_i\otimes U_i],
+\]
+with the \emph{same} finite-dimensional Hermitian unitaries $U_i$ on either side.
+\begin{thm}\label{main}
+For every such family there is a key-independent splitting channel with local binary projective measurements giving, separately for each key and message, joint success at least
+\[
+  p+\frac{1-p}{K},\qquad p=\frac{17}{32}.
+\]
+For $K\ge218$ another explicit resource gives at least $p+4/(7K)$. If $q$ is either guarantee in its specified range, there are identical local tuples as above such that $\|H\|_{\rm op}\ge K(4q-1)$.
+\end{thm}
+The stronger guarantee strictly exceeds $(1+1/\sqrt K)/2$ for $K\ge218$. Indeed $K/32+4/7-\sqrt K/2$ is increasing there and positive at $218$, by squaring. The candidate in \cite[Definition~5]{bb} has $K=2\lambda+(\lambda\bmod 2)$, hence a strict violation for every $\lambda\ge109$. Even the product construction has a constant advantage, ruling out weak security for this candidate. We make no inference about other schemes.
+
+\newpage
+\section{A small guessing problem}
+Use Pauli $Z,X$ in the standard convention. Let $\ket{x_k}=(\ket0+(-1)^k\ket1)/\sqrt2$. On a central triple $(R,B,C)$ and a peripheral triple $(F,B',C')$ of dimensions $(2,3,4)$ and $(2,4,3)$ respectively prepare
+\[
+ U=\frac12\sum_{j=0}^1\ket j(\ket{0,j}+\ket{1+j,2+j}),\qquad
+ V=\frac12\sum_{k=0}^1\ket{x_k}(\ket{k,0}+\ket{2+k,1+k}).
+\]
+Both are normalized. Number $BB'$ pairs by $4b+b'$ and $CC'$ pairs by $3c+c'$ starting at zero. Define $P,Q$ by the nonzero upper entries in the table and Hermitian conjugation. The diagonal is zero. Put $a=\sqrt6/4$ and $\mathrm i=\sqrt{-1}$.
+\begin{center}
+\begin{tabular}{@{}cll@{}}\toprule
+Entry& Positions in $P$ & Positions in $Q$\\\midrule
+$-\mathrm i$ & $(0,1)$ & $(0,3)$\\
+$1$ & $(6,11),(7,10)$ & $(8,10)$\\
+$-1$ & & $(7,11)$\\
+$1/2$ & $(2,3)$ & $(6,9)$\\
+$a$ & $(2,5),(2,9),(3,8)$ & $(2,9),(4,6),(5,6)$\\
+$-a$ & $(3,4)$ & $(1,9)$\\
+$3/4$ & $(4,5)$ & $(1,4)$\\
+$-3/4$ & $(8,9)$ & $(2,5)$\\
+$1/4$ & $(5,8)$ & $(2,4)$\\
+$-1/4$ & $(4,9)$ & $(1,5)$\\\bottomrule
+\end{tabular}
+\end{center}
+Each matrix consists of three two-by-two swaps with phases and a remaining six-by-six part. The latter is the Hermitian dilation of one of the matrices below, with the indicated row and column index sets.
+\[
+\begin{array}{c|c|c|c}
+ &\text{rows}&\text{columns}&\text{block}\\\hline
+ P&(2,4,8)&(3,5,9)&
+ \begin{pmatrix}1/2&a&a\\-a&3/4&-1/4\\a&1/4&-3/4\end{pmatrix}\\[8pt]
+ Q&(1,2,6)&(4,5,9)&
+ \begin{pmatrix}3/4&-1/4&-a\\1/4&-3/4&a\\a&a&1/2\end{pmatrix}
+\end{array}
+\]
+The rows are orthonormal by $a^2=3/8$. Thus both observables are reflections. Define commuting reflections $J=Z_RZ_FP$ and $T=X_RX_FQ$ and the projection $\Pi=(I+J)(I+T)/4$. The signs from the two qubits cancel when commuting the reflections.
+
+Write $s,t$ for the branch bits of $U,V$, and let
+\[
+ b(j,k,s,t)=4s(1+j)+k+2t,\qquad c(j,k,s,t)=3(j+2s)+t(1+k).
+\]
+The state $U\otimes V$ is the equal superposition of the sixteen vectors $\ket{j,x_k}\ket b\ket c$.
+
+\newpage
+\paragraph{Single moments.}
+For $J$, $k$ flips and $j$ contributes $(-1)^j$. Matching the unchanged $c$ index forces $t=t'=0$ and $s=s'$. For $s=0$ the $j$ signs cancel. For $s=1$ the corresponding entries $P_{4,5}$ and $P_{8,9}$ have opposite signs and absolute value $3/4$. Thus $\E{J}=3/16$. For $T$, $j$ flips, $k$ contributes $(-1)^k$ and matching $b$ forces $s=s'=0$ and $t=t'$. For $t=0$ the $k$ signs cancel. The other entries $Q_{1,4},Q_{2,5}$ give $\E{T}=3/16$.
+
+\paragraph{Joint moment.}
+The operator $Z_RX_RZ_FX_F$ flips both $j,k$ with factor $-(-1)^{j+k}$. For each of the four choices of $j,k$, substitute $b,c$ into the table to get
+\[
+ \left[-(-1)^{j+k}P_{b',b}Q_{c',c}\right]_{s't',st}
+ =\begin{pmatrix}
+ 1&0&0&0\\0&1/8&3/8&0\\0&3/8&1/8&0\\0&0&0&1
+ \end{pmatrix},
+\]
+where $b',c'$ use $(1-j,1-k,s',t')$ and the order is $00,01,10,11$. For example, on $00$ the two imaginary entries contribute $\mathrm i(-1)^k$ and $\mathrm i(-1)^j$, producing precisely the required sign. The middle diagonal products have magnitude $(1/2)(1/4)$ and the middle off-diagonal products have magnitude $a^2$. Hence $\E{JT}=4\cdot3/16=3/4$. It follows that
+\[
+  \E{\Pi}_{U\otimes V}=\frac{1+3/16+3/16+3/4}{4}=\frac{17}{32}.
+\]
+
+\section{Many peripheral systems}
+Take $K$ disjoint copies of the peripheral triple and use the same central triple for every label. Let $\psi=U\otimes V^{\otimes K}$, write $\Pi_i$ for the projection just constructed on the central triple and copy $i$, and set $S=\sum_i\Pi_i$. Define the compression
+\[
+ A=(I\otimes\bra V)\Pi(I\otimes\ket V).
+\]
+For $i\ne j$, successive contractions on disjoint peripheral triples give $\E{\Pi_i\Pi_j}_\psi=\bra U A^2\ket U\ge p^2$, even though the projections need not commute. Thus $\mu_r=\E{S^r}_\psi$ satisfies $\mu_1=Kp$ and $\mu_2\ge Kp+K(K-1)p^2$. Since $S$ is positive, Cauchy--Schwarz gives $\mu_1\mu_3\ge\mu_2^2$. In the symmetric resource $S\psi/\sqrt{\mu_2}$ the score for each label is therefore
+\[
+ \frac{\mu_3}{K\mu_2}\ \ge\ \frac{\mu_2}{K\mu_1}\ \ge\ p+\frac{1-p}{K}.
+\]
+This is a fixed state prepared independently of the ciphertext. The construction does not select successful runs after seeing the key. Already this strategy violates the conjecture for $K>225$.
+
+\newpage
+\section{A stronger finite-size estimate}
+In the next calculation operators on the central triple are tensored with the identity on the peripheral triple when acting on a two-triple vector. Define
+\[
+ d_0=(\Pi-pI)(U\otimes V),\qquad w=(I+2A+8A^2)d_0 .
+\]
+Straight matrix multiplication using Section~2 gives $AU=pU$ and
+\[
+ z=\langle d_0,w\rangle=\frac{164563}{524288},\quad
+ t_0=\|w\|^2=\frac{113435697}{268435456},\quad
+ a_0=\bra w A\ket w=\frac{925135625}{17179869184}.
+\]
+Here is an integer recipe for reproducing every entry of this calculation. Set $u=2U$, $v=\sqrt8V$, $L=(4I+4J)(4I+4T)$ and $M=(I\otimes\bra v)L(I\otimes\ket v)$. Thus $L=64\Pi$, $M=512A$ and $Mu=272u$. Form
+\[
+ D=(L-34I)(u\otimes v),\qquad W=(512^2 I+1024M+8M^2)D.
+\]
+For $N=64\cdot512^2$, compute $z,t_0,a_0$ as
+\[
+ \frac{\langle D,W\rangle}{32\cdot64 N},\qquad
+ \frac{\langle W,W\rangle}{32N^2},\qquad
+ \frac{\langle W,MW\rangle}{32\cdot512N^2}.
+\]
+All products before division are in $\mathbb Z[\mathrm i,\sqrt6]$. The companion program \texttt{verify.py} performs these steps with integer coefficients.
+
+The contraction $(I\otimes\bra V)d_0=(A-pI)U$ vanishes, hence so does $(I\otimes\bra V)w$. Embed $w$ into the central and $i$th peripheral registers, filling every other peripheral register with $V$, and call the resulting vector $w_i$. They are pairwise orthogonal and orthogonal to $\psi$. Set $r=9/5$ and normalize the invariant resource
+\[
+                       \eta=\psi+\frac rK\sum_i w_i.
+\]
+Its squared norm is $1+r^2t_0/K$. In $\langle\eta,S\eta\rangle$, a term involving $w_i$ on just one side vanishes unless the projection acts at that index. Terms between $w_i,w_j$ with $i\ne j$ also vanish since at least one of these two peripheral systems is untouched. On $w_i$ the sum of the $K-1$ projections at other indices contributes $(K-1)a_0$. Dropping the remaining nonnegative term gives
+\[
+ \frac{\langle\eta,S\eta\rangle}{\|\eta\|^2}
+ \ \ge\ \frac{Kp+2rz+r^2(1-1/K)a_0}{1+r^2t_0/K}.
+\]
+The right side is at least $Kp+4/7$ if
+\[
+ 2rz+r^2(a_0-pt_0)-\frac47-\frac{r^2}{K}\left(a_0+\frac47t_0\right)\ge0.
+\]
+The left side increases with $K$ and equals $164273224751/131082401873920>0$ at $218$. By symmetry each individual score is at least $p+4/(7K)$ in this range.
+
+\newpage
+\section{Legal channel and operator witness}
+We give the lifting argument to specify the tensor factors and transposes. Let $G_i$ be a copy of the Clifford family on the input, with complex conjugation chosen below. On the input together with $R,F_1,\ldots,F_K$ set
+\[
+ D_i=G_i Z_R Z_{F_i},\qquad E_i=G_i X_R X_{F_i}.
+\]
+Each family consists of anticommuting reflections. Every $D_i$ commutes with every $E_j$. For distinct indices the negative signs occur at the input and at $R$, and for equal indices they occur at $R$ and $F_i$. In particular $D_iE_i=Z_RX_RZ_{F_i}X_{F_i}$.
+
+For bit strings $\alpha,\beta$ use products in increasing index order and let
+\[
+ W\phi=2^{-K}\!\!\sum_{\alpha,\beta\in\{0,1\}^K}
+       \ket\alpha_L\ket\beta_M\otimes D^\alpha E^\beta\phi,\qquad
+ L_i\ket\alpha=(-1)^{\sum_{j>i}\alpha_j}\ket{\alpha\oplus e_i}.
+\]
+Define $M_i$ by the same rule. The controlled words are unitaries, so $W$ is isometric. Right multiplication of a word by one generator changes exactly the indicated sign, proving $WD_i=L_iW$ and $WE_i=M_iW$.
+
+Prepare the chosen resource, apply $W$ leaving the helper labels alone, and discard the last factor. Give $L,B,B'_1,\ldots,B'_K$ to Bob and $M,C,C'_1,\ldots,C'_K$ to Charlie. This is a trace-preserving completely positive channel. The respective dimensions are $2^K3\cdot4^K$ and $2^K4\cdot3^K$. For key $i$ use $\mathcal B_i=L_iP_{BB_i'}$, $\mathcal C_i=M_iQ_{CC_i'}$, with sign $(-1)^m$ interpreted as bit $m$. For ciphertexts take $G_i=\Gamma_i$. Pulling back the two correct projectors uses $G_i\rho_{m,i}=(-1)^m\rho_{m,i}$ and yields exactly the expectation of $\Pi_i$ on the resource, for each $i,m$.
+
+For the conjectured operator use $G_i=\overline{\Gamma_i}$ and input half of a maximally entangled state. Since $\Gamma_i\otimes\overline{\Gamma_i}$ fixes that state, the expectation of $\Gamma_i\mathcal B_i+\Gamma_i\mathcal C_i+\mathcal B_i\mathcal C_i$ equals $4\E{\Pi_i}-1$. Take $U_i=\mathcal B_i\oplus\mathcal C_i$ at both sites and embed the two outputs into the first and second summands respectively. Summing the expectations proves Theorem~\ref{main}.
+
+\newpage \paragraph{Comparison of the two local tables.}
+Botteron~\cite[Theorem~3.1 and Appendix~A, p.~16]{bot2026} gives the same
+$17/32$ achievement. Apply a Hadamard to each reference bit of his two
+sources and write the second receiver's pair in the opposite order.
+Then $a=j$, $b=k$ and the two binary summation indices select exactly
+the summands of $U,V$ above. In zero-based notation set
+\[
+ p=(0,6,1,7,2,8,4,10,3,9,5,11),\quad
+ q=(0,2,3,6,8,9,1,4,5,7,10,11).
+\]
+Write $D_S$ for the diagonal sign change on $S$. With $M,N$ from that appendix,
+\[
+ P=D_{\{8,9\}}\,\overline{M[p,p]}\,D_{\{8,9\}},\qquad
+ Q=D_{\{9\}}\,\overline{N[q,q]}\,D_{\{9\}} .
+\]
+Indeed the first permutation locates $(u(1+j),k,v)$ in the order
+of the appendix, and the second locates $(v(1+k),j,u)$.
+Substitution of the three blocks of each off-diagonal unitary
+gives the upper entries in our table, with zeros elsewhere.
+On the sixteen source terms a negative sign on either side occurs
+precisely for $j=u=1,\ v=0$, so the two signs cancel.
+The file \texttt{proofs/local\_tables.py} compares all 288 entries exactly.
+These are identities of local data under common complex conjugation.
+They do not identify conjugation with a physical local unitary or imply
+equivalence of the full channels or their resource costs.
+
+\paragraph{Reproducibility.}
+The proof here uses the exact entries in Section~2 and the rational computation in Section~4. Neither a numerical optimum nor a claim of priority is needed.
+\begin{thebibliography}{9}
+\bibitem{bb} P. Botteron, A. Broadbent, E. Culf, I. Nechita, C. Pellegrini and D. Rochette.
+\emph{Towards Unconditional Uncloneable Encryption}.
+\href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum \textbf{10}, 2157 (2026)}.
+\href{https://arxiv.org/html/2410.23064v2}{arXiv:2410.23064v2}.
+\bibitem{bot2026} Pierre Botteron. \emph{The Anticommuting Candidate for Unclonable Encryption Is Insecure}. \href{https://arxiv.org/abs/2612.27196v1}{arXiv:2612.27196v1 (2026)}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,151 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Commuting-operator soundness and a separation for two-exchange farness verification},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{commuting-soundness-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 023}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\title{Commuting-operator soundness and a separation for two-exchange farness verification}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We analyze the soundness of a two-exchange protocol for verifying distribution farness. Its quantitative guarantee extends to commuting measurements on arbitrary Hilbert spaces. A time-ordered nonsignalling construction separates this guarantee from the corresponding statement for a larger class of strategies.
+\end{abstract}
+
+\section*{Relation to prior work}
+The farness verification task is from Canonne et al. The communication bounds below are conditional on a specified level of honest-verifier privacy~\cite{prior1}.
+
+\noindent This supplement uses the construction and parameters in \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04} of the accompanying manuscript, \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{\emph{Polynomial communication for private verification of distribution farness with entangled soundness}}. In particular $\xi=\min(1/8,\delta/8,\eta/4)$, $\sigma=\lceil\log_2(1/\xi)\rceil$, $\gamma$ is the total variation gap, and $n=\lceil32\gamma^{-2}\ln(1/\xi)\rceil$. The full construction is included in the archive.
+\section{The boundary of soundness for the polynomial protocol}
+
+We analyse the exact two-exchange protocol of \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04}. The same soundness bound holds for commuting measurements on an arbitrary Hilbert space. A time-ordered no-signalling correlation, however, succeeds with probability one even on identical distributions. The latter statement concerns this protocol only.
+
+\paragraph{Notation.}
+Fix the sample questions $x$. The hidden labels $b$ have their posterior law given $x$, and $\mu(x)=\max_r\Pr(r\in D_b\mid x)$. A full path $a$ selects one option at each position. It wins if $a+j(m)\in D_b$, where $m=(u,v)$ gives the first replies of Merlin and Nimue. Their fixed bit lengths $r_u,r_v$ satisfy $r_u+r_v=nL+A$. The $n$ blocks $M_i$ of Merlin's reply are copied across the two options to form $\widetilde M$. The independent raw keys $K_{i,c}$ are $L$ bits long, the entries $E_{i,c}$ are $D$ bits long, and the adaptive question to Nimue consists of the seeds $H$ and
+\[
+ C=E+H(K+\widetilde M).
+\]
+All sums on bit strings are over $\mathbb F_2$. Each seed gives $H_{i,c}=[I_D\mid T_{i,c}]$ with an independent uniform Toeplitz tail. Write $Q_0=2^{n+\sigma}$ for the number of possible tokens and $W$ for the target token including the pads. As in \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04}, $L=(n+1)D+A+2\sigma$. We may drop rejection flags and assign fixed legal values to malformed strings for the upper bound.
+
+\paragraph{Commuting model.}
+Let $\psi$ be a common unit vector. Merlin measures a positive operator valued measure $A_u(K)$, with $\sum_u A_u(K)=I$. For Nimue use positive sequential effects $B_{v,z}(m,H,C)$ satisfying
+\[
+ \sum_z B_{v,z}(m,H,C)=B_v,\qquad \sum_v B_v=I .
+\]
+Here the first marginal is independent of all later data. Allowing the whole $m$ to be available in Nimue's last measurement only enlarges her options. Require each Merlin effect to commute with every Nimue effect. The probability of the transcript for the prescribed inputs is the expectation of their product. The usual model with commuting local algebras is included, since the sequential effects belong to Nimue's algebra. No approximation by tensor products is required.
+
+For fixed $b,m,H$ define
+\[
+ F_{b,m,H}(y)=\mathbb E_{\rm enc} B_{v,W}(m,H,E+y),
+\]
+averaging over the fresh randomness of the encoding. These effects satisfy $0\preceq F\preceq B_v\preceq I$. The universal experiment uses the token $Z_1$ for every score and gives $F_{*,m,H}$ with the identical answering strategy. Write $P_b,P_*$ for the respective acceptance probabilities at fixed $x$.
+
+Use normalized Fourier transforms over bit strings. A support here counts blocks $(i,c)$, so selecting both options at one position counts twice. Averaging $y$ outside a given set replaces all outside ciphertexts by independent uniform strings. By the path marginals in \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04}, the constant coefficient is $B_v/Q_0$. Every nonzero coefficient missing an entire position vanishes. A coefficient supported on exactly a full path is zero for a losing path and equals its universal counterpart for a winning path. These operator identities follow by applying the uniform conditional law of the token, or its universal joint law with the selected entries, to the same family of effects $B_{v,z}$.
+
+\paragraph{A vector estimate for the tail.}
+For fixed $H$ the Fourier expansion of the success probability, averaged over $K$, contains the terms
+\[
+ (-1)^{\alpha\cdot H\widetilde M}
+ \left\langle \widehat A_u(H^{\mathsf T}\alpha)\psi,\,
+               \widehat F_{b,m,H}(\alpha)\psi\right\rangle .
+\]
+Indeed $m$ is a summation index, so $\widetilde M$ is fixed inside this term. Let $\mathcal H$ be the set of frequencies supported on at least $n+1$ blocks. A nonzero block under $H_{i,c}^{\mathsf T}$ has its original frequency as prefix and an independent uniform $(L-D)$-bit tail, by the first-nonzero-coordinate argument for Toeplitz matrices in \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04}. The prefix array identifies $\alpha$. Consequently
+\[
+ \sum_{\alpha\in\mathcal H}\Pr_H(H^{\mathsf T}\alpha=\beta)
+       \le 2^{-(n+1)(L-D)}
+\]
+for each $\beta$. Vector Parseval and $A_u^2\preceq A_u$ give
+$\sum_{u,\beta}\|\widehat A_u(\beta)\psi\|^2\le1$. Also
+$\sum_\alpha\|\widehat F_{b,m,H}(\alpha)\psi\|^2
+\le\langle\psi,B_v\psi\rangle$ since $F^2\preceq F\preceq B_v$.
+Hence
+\begin{align*}
+ \mathbb E_H\sum_{u,v}\sum_{\alpha\in\mathcal H}
+       \|\widehat A_u(H^{\mathsf T}\alpha)\psi\|^2
+ &\le 2^{r_v-(n+1)(L-D)},\\
+ \mathbb E_H\sum_{u,v}\sum_{\alpha\in\mathcal H}
+       \|\widehat F_{b,m,H}(\alpha)\psi\|^2
+ &\le 2^{r_u}.
+\end{align*}
+The first estimate repeats each term over $v$, and the second sums $\langle B_v\rangle$ over $v$ before counting $u$. Cauchy--Schwarz bounds the absolute value of the entire high-support contribution by $2^{(nL+A-(n+1)(L-D))/2}=2^{-\sigma}$ in either experiment.
+
+\paragraph{Low supports.}
+The weights $\pi_m=\mathbb E_K\langle\psi,A_u(K)B_v\psi\rangle$ are nonnegative and sum to one. Write $s_{m,a}$ for the contribution of support exactly $a$ in the universal experiment, including the averages over seeds and keys. These numbers are real by commutation. Keeping the true masks on path $a$ only and replacing the other ciphertexts by independent uniform strings gives a nonnegative probability contribution $\pi_m/Q_0+s_{m,a}$. Nonnegativity uses commutation of the two parties' effects. Thus
+\[
+ \sum_{m,a}(s_{m,a})_+
+ \le P_*-Q_0^{-1}+2^{-\sigma}+2^n/Q_0
+ \le 1+2^{-\sigma}+2^n/Q_0 .
+\]
+All $s_{m,a}$ are independent of $b$ at fixed $x$. Each $a+j(m)$ is a fixed prediction. The actual low-support terms therefore give
+\[
+ \mathbb E_{b\mid x}P_b
+ \le Q_0^{-1}+\mu(x)(1+2^{-\sigma}+2^n/Q_0)+2^{-\sigma}.
+\]
+This is the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04} bound. Averaging over $x$ on near inputs gives at most $3\xi+2\xi^2\le\delta$.
+
+\paragraph{A time-ordered no-signalling separation.}
+Use fixed comparison replies with a unique matching slot for each position and decoded $j=0$. This is possible by choosing one common tag and different tags in every other slot, with zero payloads. Nimue's first reply is deterministic. For the remaining outputs define a bipartite conditional distribution with Merlin input $K$ and output $M$, and Nimue input $(H,C)$ and output $z$. Ignore $x$. The marginal of $M$ is uniform on $nL$ bits for every input pair.
+
+For each input triple $(K,H,C)$, the joint law puts all its mass on
+\[
+                 z=f\big(C+H(K+\widetilde M)\big).
+\]
+The deterministic function $f$ takes a complete candidate array and computes the answer on every path, including the pads. For every array, including malformed encodings, use the public instruction slots in order and take the product's last register plus the selected pads. If there is one distinct answer, return it. If there are two with unequal counts, return the less frequent one. In all remaining cases return the answer on the all-zero path.
+
+This is a correlation specification. Nimue need not see $K$ or $M$. To verify the marginal constraints, fix $K,H,C$ and any token increment $t\in\mathbb F_2^{n+\sigma}$. In the first $D$ bits of $M_1$ translate just the coordinates of the appended pad by $t$, leaving every other bit unchanged. Since both $H_{1,c}$ have systematic prefix $I_D$, the candidate array changes by $t$ on the pads of both options at position one and nowhere else. Every path answer is translated by $t$. The selection rule, including its fallback, translates the result by $t$ as well. The transformation of $M$ is a bijection, so $z$ is uniform for every fixed input triple. The output $M$ is itself uniform regardless of the future question. These identities prove no-signalling and the required causal order because Nimue's first reply is fixed. In particular the conditional law of $z$ given $M$ is well defined for every adaptive future question since $M$ has the same strictly positive probabilities for all such questions.
+
+In an actual execution the argument of $f$ equals the full encoding $E$. The winning paths form a Hamming ball with strictly positive size less than $2^{n-1}$. Indeed $\theta\le1$ and $n(\theta-1/2)\ge n\gamma/4>1/2$ with the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04} choice of $n$. Each winning path gives $W$, while all losing paths give the common alternative token with the same pads. The decoder succeeds even if the two tokens coincide. Thus the acceptance probability is one on every input. This separation does not affect the classical or commuting-operator guarantees.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}.
+\end{thebibliography}
+\end{document}

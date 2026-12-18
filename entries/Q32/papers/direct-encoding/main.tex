@@ -1,0 +1,222 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Direct Clifford splitting and an exact memory curve for coherent branch states},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{direct-encoding-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 038}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\I}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\title{Direct Clifford splitting and an exact memory curve for coherent branch states}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We give a direct encoding for the two-receiver guessing game with anticommuting keys. A sign depending on the local word replaces one entire Clifford register. The other receiver carries a single spin representation. For a specified family of coherent superpositions of complementary helpers we determine the optimal limiting success under two independent output-dimension budgets. The converse uses a sparse norm bound for incidence between neighboring Boolean layers. A finite construction attains at least $17/32$ using $O(4^K/\sqrt K)$ dimensions per receiver. We also explain how the direct encoding applies to the earlier collective strategy at 179 keys. The unrestricted optimum in the original game remains unknown.
+\end{abstract}
+
+\section{An encoding with one spin register}
+Let $\Gamma_i$, $1\le i\le K$, be anticommuting Hermitian unitaries on a finite-dimensional input, $K\ge2$. At a uniformly chosen key $i$ the ciphertext for a fair sign $\sigma$ is $(I+\sigma\Gamma_i)/d_{\rm in}$. The channel acts before the key is known. Each receiver learns the key and both must return $\sigma$ \cite{bb}. We use $X,Z$ for the Pauli matrices and $\mathrm i$ for the imaginary unit.
+
+Choose anticommuting reflections $A_0,A_1,\ldots,A_K$ on a space of dimension $D=2^{\lceil K/2\rceil}$. There is a channel from the input to this space sending the $\sigma$ eigenspace of each $\Gamma_i$ into that of $A_i$. For clarity, diagonalize the first reflection. The second exchanges its equal-dimensional eigenspaces. In compatible coordinates these two are $Z\otimes I,X\otimes I$. All further reflections then have the form $Y\otimes R$ with $Y=\mathrm i XZ$, and the $R$'s again anticommute. Iterate. With even $K$ discard the multiplicity space and take an extra product of the $Y$'s. With odd $K$ the last residual reflection splits into two sign spaces. Measure the sign of this residual block, discard multiplicities and record the sign in one qubit on which the last residual reflection is $Z$. Use $X$ for its partner. This works even if one sign is absent.
+
+Use a unit resource vector with coordinates $(j,k;b,c)$ where $j$ is a bit, $k\in\{0,1\}^K$ and $b,c$ are arbitrary local labels, possibly including entangled auxiliaries. Denote its amplitudes by $\eta_{jkbc}$. The isometry from the spin space is
+\begin{equation}\label{isometry}
+ V\phi=\sum_{jkbc}\eta_{jkbc}\ket{k,b}_B\ket{j,c}_C\otimes T_{jk}\phi,
+ \qquad
+ T_{jk}=A_1^{k_1}\cdots A_K^{k_K}(-\mathrm i A_0)^j.
+\end{equation}
+Charlie receives the final factor. Orthogonality of the labels proves $V^*V=I$.
+
+\begin{prop}\label{direct}
+Suppose Bob's label reflection $P_i$ only connects $k$ to $k\oplus e_i$ and Charlie's label reflection $Q_i$ only connects $j$ to $1-j$. Use
+\[
+ B_i=(-1)^{\sum_{\ell>i}k_\ell}P_i,\qquad
+ C_i=Q_i\otimes\mathrm i A_iA_0 .
+\]
+Write $Z_j$ and $Z_{k_i}$ for the diagonal signs on the labels. For each key and either plaintext, the joint success probability is
+\[
+             \ip{\eta,\Pi_i\eta},\qquad
+ \Pi_i=\tfrac14(I+J_i)(I+T_i'),\quad J_i=Z_jP_i,\quad T_i'=Z_{k_i}Q_i .
+\]
+The two factors commute. All statements also hold for Hermitian contractions, interpreted as binary measurements.
+\end{prop}
+\begin{proof}
+The sign in $B_i$ commutes with $P_i$. Right multiplication by $A_i$ gives
+$T_{j,k\oplus e_i}^*T_{jk}=(-1)^{j+\sum_{\ell>i}k_\ell}A_i$.
+The product $\mathrm i A_i A_0$ anticommutes with $A_i$ and commutes with each other $A_\ell$ for $\ell\ge1$. Thus
+\[
+ T_{1-j,k}^*(\mathrm i A_iA_0)T_{jk}=(-1)^{k_i}A_i .
+\]
+Combining the two identities for a double transition gives the sign $-(-1)^{j+k_i}$ after Bob's correction. This is exactly the matrix-element sign of $J_iT_i'$. On a $\sigma$ eigenstate of $A_i$, the two single terms acquire $\sigma$. Expand the two successful outcome effects to finish.
+\end{proof}
+
+The same construction gives a witness with the identical tuple on both sides required by Conjecture 1 of~\cite{bb}. Apply the channel to half a maximally entangled input using $\overline\Gamma_i$ in its construction. Immediately after compression and before the splitting isometry $V$, the state of the reference and compressed spin is supported in the $+1$ eigenspace of $\Gamma_i\otimes A_i$ for every $i$, by the two matching eigenspace conditions. Now apply $V$ and pull the joint winning effect back through $V$ as above. The bare spin need no longer be perfectly correlated after splitting. With $U_i=B_i\oplus C_i$ and the state in the respective summands, the expectation of the sum in that conjecture is $K(4p-1)$ for mean success $p$. Binary contractions may first be dilated separately to reflections on a common doubled space by the usual block matrix with diagonal $R,-R$ and off-diagonal $\sqrt{I-R^2}$.
+
+\section{A family with two branch labels}
+We now fix the local matrices of \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/complementary-labels/main.pdf}{CRY-01-Q01}~\cite{h76}. Choose $s\in\{0,1\}$ and $t\in\{0,1\}^K$ in an arbitrary coherent superposition with unit coefficient vector $w_{s,t}$. In each branch sum over all $j,k$ with amplitude $2^{-(K+1)/2}w_{s,t}$. Use Bob labels
+\[
+    b_0=s(1+j),\qquad b_\ell=2t_\ell+k_\ell
+\]
+and Charlie labels $c_0=2s+j$, $c_\ell=t_\ell(1+k_\ell)$. The displayed labels already contain $k,j$. No further copies are made. At key $i$ the local matrices $P,Q$ act on indices $4b_0+b_i$ and $3c_0+c_i$ respectively, leaving all other labels unchanged. Put $a=\sqrt6/4$. Their nonzero entries are specified by the following blocks and their adjoints.
+\[
+\begin{array}{c|c|c|c}
+ &\text{rows}&\text{columns}&\text{block}\\ \hline
+ P&(2,4,8)&(3,5,9)&
+ \begin{pmatrix}1/2&a&a\\-a&3/4&-1/4\\a&1/4&-3/4\end{pmatrix}\\[8pt]
+ Q&(1,2,6)&(4,5,9)&
+ \begin{pmatrix}3/4&-1/4&-a\\1/4&-3/4&a\\a&a&1/2\end{pmatrix}
+\end{array}
+\]
+Add the upper entries $(0,1,-\mathrm i),(6,11,1),(7,10,1)$ for $P$, and $(0,3,-\mathrm i),(8,10,1),(7,11,-1)$ for $Q$, with their conjugates. The two real blocks are orthogonal. These are reflections satisfying Proposition~\ref{direct}.
+
+\begin{lemma}\label{compressed}
+On the space of branch coefficients the compressed success effect at $i$ is the identity on the other bits tensored with
+\[
+  \frac1{32}\begin{pmatrix}
+  16&0&0&0\\0&15&3&0\\0&3&15&0\\0&0&0&16
+  \end{pmatrix}
+\]
+on $(s,t_i)$ in binary order.
+\end{lemma}
+\begin{proof}
+For the single term $J_i$, changing $k_i$ while preserving Charlie's labels requires $t_i=0$. The factor $(-1)^j$ cancels the contribution at $s=0$ after averaging and gives $3/4$ at $s=1$. Likewise $T'_i$ gives $3/4$ just at $(s,t_i)=(0,1)$. For the product flip both $j,k_i$ and multiply the two corresponding entries by $-(-1)^{j+k_i}$. For each of the four initial bit pairs the endpoint diagonal entries are $1$, both middle diagonal entries are $1/8$, and both middle cross entries are $3/8$. All others vanish. Adding the identity and dividing by four gives the matrix.
+\end{proof}
+
+\section{Two local memory budgets}
+Fix the isometry~\eqref{isometry} with the branch labels above, and measure the cost of each output on its actual support for a full-rank spin input. A channel on the original ciphertext can always use this much memory. The support convention tests the entire spin space even if a particular odd representation uses only one sign sector. Arbitrary amplitudes $w$ and restrictions to the occupied output spaces are allowed. We optimize the score of the prescribed measurements, with no subsequent lossy compression or change of decoding rule.
+
+\begin{lemma}\label{ranks}
+Let $\mathcal F=\supp w$, $N=|\mathcal F|$. The local ranks for a maximally mixed spin input satisfy
+\[
+  2^K N\le d_B\le 2^{K+1}N,\qquad
+  D\sum_{(s,t)\in\mathcal F} 2^{|t|}\le d_C\le
+  2D\sum_{(s,t)\in\mathcal F} 2^{|t|}.
+\]
+\end{lemma}
+\begin{proof}
+On either party the branch can be read from the labels. Tracing out Charlie removes interference between branches and between different $j$'s. Within a fixed $j$ different $k$'s give zero spin trace. Indeed a nonempty word in distinct $A_i$'s with $i\ge1$ has zero trace by conjugating with $A_0$ for odd length or an included generator for even length. Thus each branch contributes $2^K$ or $2^{K+1}$ to Bob's rank. Tracing out Bob removes interference between branches and different $k$'s. Charlie can read the $|t|$ retained bits of $k$ at positions where $t_\ell=1$. In each of those $2^{|t|}$ blocks the fixed-$j$ diagonal block has rank $D$ by unitarity. The whole block has rank at most $2D$.
+\end{proof}
+
+\begin{theorem}\label{rate}
+For memory exponents $b\ge1$, $c\ge1/2$, let $\alpha$ be the largest $x\in[0,1/2]$ satisfying
+\[
+                  1+H(x)\le b,\qquad
+                  1/2+x+H(x)\le c .
+\]
+Among the above branch strategies with $\limsup K^{-1}\log_2 d_B\le b$ and $\limsup K^{-1}\log_2 d_C\le c$, the maximum limiting mean success equals
+\[
+ \boxed{\displaystyle \frac12+\frac{\sqrt{1+32\alpha(1-\alpha)}-1}{64}.}
+\]
+The upper bound holds for the limsup. The achieving sequence gives the same score for every key and both signs. Even if one requires projective measurements on the retained spaces, the leading rates are unchanged.
+\end{theorem}
+
+\begin{proof}
+The sum of the compressed effects preserves $m=s+|t|$. Decompose into these sectors and take a sector of at least the average score. This can only decrease the two support sums. Within a sector the two functions of $t$ for $s=0,1$ are supported on layers $m,m-1$. Let $L$ be the incidence matrix from the latter to the former, restricted to the two supports. By Lemma~\ref{compressed}, the mean score operator on the sector is
+\[
+ \frac I2+\frac1{32K}
+ \begin{pmatrix}-mI&3L\\3L^*&-(K+1-m)I\end{pmatrix}.
+\]
+If a side is empty the score is at most $1/2$. Otherwise its largest eigenvalue is
+\[
+ \frac12+\frac{\sqrt{(K+1-2m)^2+36\|L\|^2}-(K+1)}{64K}.
+\]
+
+Pass to a subsequence with $m/K\to\tau$ and the logarithmic size of the sector support divided by $K$ tending to $r$. Lemma~\ref{ranks} implies $1+r\le b$ and $1/2+\tau+r\le c$. Also $r\le H(\tau)$ by the full layer sizes. Put $x=H^{-1}(r)\in[0,1/2]$. Our companion result~\cite[Theorem 1 or Lemma 3]{layers} gives $\limsup\|L\|/K\le\sqrt{x(1-x)}$. Since $x\le\min(\tau,1-\tau)$, we have $x\le\alpha$ and
+\[
+ (1-2\tau)^2+36x(1-x)\le1+32x(1-x)\le1+32\alpha(1-\alpha).
+\]
+This proves the converse.
+
+For $\alpha>0$ take $m/K\to\alpha$ and use both entire layers. The incidence matrix has norm $\sqrt{m(K+1-m)}$ by its constant row and column sums. Its top singular vectors are the two normalized constant vectors. Combine them with the positive coefficients of the top eigenvector of the displayed two-dimensional reduction. The local ranks have the asserted rates by the binomial entropy formula. Permutation invariance of the compressed score and the sign-independent encoding give the pointwise assertion. For $\alpha=0$ take the all-zero branch. Compress the label measurements to their occupied spaces and use a common factor-two dilation if necessary. 
+
+For the full layers with $0<m<K$ no dilation is needed. To compute the supports use the maximally mixed spin input, since every positive definite input gives the same supports by comparison in positive order. On Charlie's side the only possible off-diagonal block between the two $j$ values has $s=0$. Choose an index $\ell$ with $t_\ell=0$. Pairing the two values of the unrecorded $k_\ell$ cancels this block because conjugating $A_0$ by the spin word contributes $(-1)^{\sum k_i}$. Every retained diagonal block has full spin rank. On Bob's side the trace calculation in Lemma~\ref{ranks} gives the corresponding coordinate support. On both sides each nonzero transition in the displayed reflections preserves $s+t_i$ (check the twelve upper entries and their reverses for each matrix). The full layers include every such endpoint. Thus each support reduces its reflection. The limiting construction can choose $m<K$ throughout.
+\end{proof}
+
+\paragraph{Finite cost of the balanced choice.}
+Take $m=\lfloor(K+1)/2\rfloor$. The score is
+\[
+ \frac12+\frac{\sqrt{9(K+1)^2-8(K+1-2m)^2}-(K+1)}{64K}
+ > \frac{17}{32}\qquad(K\ge2),
+\]
+where squaring against $3K+1$ verifies the inequality. This formula by itself gives a strict violation of the original conjectured score $(1+1/\sqrt K)/2$ for $K\ge255$. At $255$ the advantage over $1/2$ is $256/(32\cdot255)$, which exceeds $1/(2\sqrt{255})$ by squaring. For $K\ge256$ use the strict inequality above. The constant $17/32$ alone ties at $256$ and wins strictly from $257$. Earlier enlarged strategies already reach $K=179$. Here each side has dimension $O(4^K/\sqrt K)$ by the central binomial bound and Lemma~\ref{ranks}. In this family achieving the full $17/32$ limit forces both rates to be at least two. This necessity is specific to the fixed embedding, branch amplitudes and prescribed decoder.
+
+\section{More general states and earlier certificates}
+The encoding of Proposition~\ref{direct} applies to the entire reduced basis of \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/shared-controls/main.pdf}{CRY-01-Q01}~\cite{h82,h84}, where $j$ is the centre bit, the $k_i$ are leaf bits in the $X$ basis, and $b,c$ include any additional local states. In the helper description $Z_R$ gives $(-1)^j$, $Z_{F_i}$ flips $k_i$, $X_R$ flips $j$ and $X_{F_i}$ gives $(-1)^{k_i}$. Thus the restriction of the helper score agrees exactly with Proposition~\ref{direct}. Additional receiver registers in the resource are untouched by the encoding.
+
+For the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/collective-leaves/main.pdf}{CRY-01-Q01} and \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q07/papers/cubic-measurement/main.pdf}{CRY-01-Q07} collective corrections one must check the flip condition on the final reflections. The nonzero seed entries in the rotation tables all flip the indicated bit at the queried location. Products $M_{a\oplus d}Z M_a$ have three flips there. Bob's spectator matrix units are diagonal or connect $q$ to $q+2$, preserving the other $k$ bits. Charlie's spectator matrices leave $j$ unchanged. The controlled auxiliary factors act on separate spaces. Both the baseline and correction therefore anticommute with the queried bit sign and, for Bob, commute with all other bit signs. The odd polynomials and the invertible spectral signs used in the two drafts preserve these relations. This verifies the hypothesis for those measurements. In particular the earlier score at $179$ survives, conditionally on its separate integer certificate.
+
+\newpage
+\paragraph{Counting dimensions.}
+The earlier auxiliary pair carrying $K$ Clifford controls per side may be compressed locally to dimension $D$. Indeed all effects used there belong to the algebra of those controls tensored with label matrices. The reduction at the start of this paper preserves every word in the controls in the dual picture, including the two central blocks at odd $K$. The same holds for functions of the resulting finite matrices. Apply the two local channels to the auxiliary registers of the already prepared state. It is unnecessary to reproduce orthogonality of all marked words in a single irreducible spin space.
+
+With a fixed balanced total on each side the admissible Bob labels are at most
+$2^K[\binom Km+2\binom K{m-1}]$ and the admissible Charlie labels are at most
+$2[2^m\binom Km+2^{m-1}\binom K{m-1}]$ at common total $m$. A constant difference of the two totals near half has no effect on these orders. After support compression the first size is multiplied by $D$ for the auxiliary control and the second by $D^2$ for control and spin. This gives $O(2^{5K/2}/\sqrt K)$ per receiver for the balanced strategies with a shared Clifford control. A constant-factor reflection dilation is allowed. The unassisted balanced strategy of \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/fixed-counts/main.pdf}{CRY-01-Q01} with no such control fits the smaller $O(4^K/\sqrt K)$ estimate. None of these cost comparisons locates the first physical violation or bounds the optimal memory of an arbitrary channel from below.
+
+\paragraph{Finite audit.}
+The program \texttt{memory/physical.py} constructs the full channel for two and three keys, computes 30 individual plaintext and key probabilities for three resources at each size, compares to Lemma~\ref{compressed}, and checks both local ranks. It also checks all 900 seed entries of the earlier rotation table and all 1,212 entries of its 179-key successor. The full-size score calculation belongs to the earlier draft.
+
+\begin{thebibliography}{9}
+\bibitem{bb} P. Botteron et al. \emph{Towards Unconditional Uncloneable Encryption}.
+\href{https://quantum-journal.org/papers/q-2026-07-08-2157/}{Quantum 10, 2157 (2026)}, Definitions 3--5 and Conjecture 1.
+\bibitem{h76} Yang-Guang Yang. \emph{Two complementary sources give a joint guessing probability of $17/32$ for Clifford encryption}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/complementary-labels/main.pdf}{CRY-01-Q01}.
+\bibitem{layers} Yang-Guang Yang. \emph{Sparse matrices between Boolean layers and the spectral profile of Johnson graphs}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/boolean-layers/main.pdf}{CRY-01-Q01}.
+\bibitem{h82} Yang-Guang Yang. \emph{Fixing both branch counts in a Clifford splitting strategy and Shared Clifford controls in the anticommuting splitting game}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/fixed-counts/main.pdf}{CRY-01-Q01 (fixed counts)}, \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/shared-controls/main.pdf}{CRY-01-Q01 (shared controls)}.
+\bibitem{h84} Yang-Guang Yang. \emph{Collective measurements and the two constructions at 179 keys}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/collective-leaves/main.pdf}{CRY-01-Q01 (collective leaves)}, \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q07/papers/fixed-resource/main.pdf}{CRY-01-Q07 (fixed resource)}, \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q07/papers/cubic-measurement/main.pdf}{CRY-01-Q07 (cubic measurement)}.
+\end{thebibliography}
+\end{document}

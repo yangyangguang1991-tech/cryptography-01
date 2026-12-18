@@ -1,0 +1,199 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Sharp absolute-moment comparison for real product scores in a range containing the phase threshold},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{sharp-comparison-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 142}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newtheorem{thm}{Theorem}
+\title{Sharp absolute-moment comparison for real product scores in a range containing the phase threshold}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+For $1/\sqrt2\le x\le\sqrt{306}/8$ we attain the exponential lower bound from the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K24/papers/continuous-mixtures/main.pdf}{companion obstruction theorem} with at most four explicit product components per site. The optimum concerns comparing a fixed mixture with the raw eavesdropper, uniformly over real product scores. The minimization allows arbitrary dependence across sites inside each party's component. The proof optimizes a two-variable absolute-value expression at each heavy letter.
+\end{abstract}
+
+Our source model is the four-letter example of \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf\#page=15}{Renner and Wolf, Section 5}, as studied in \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{Khesin, Tung and Vedula, Section 7}.
+
+\section{Statement and construction}
+Use the masses in \cite[Section 7]{ktv} multiplied by eight, with $x=8a$. As in \cite{obs} scale both heavy rows and columns by $1/\sqrt2$. In this convention with $\tau=x/\sqrt2$ the total matrix $P$ has entries
+\[
+\begin{array}{c|cccc}
+ X\backslash Y&0&1&2&3\\\hline
+ 0&1(0)&1(1)&\tau[02]&\tau[03]\\
+ 1&1(1)&1(0)&\tau[12]&\tau[13]\\
+ 2&\tau[20]&\tau[21]&1(0)&0\\
+ 3&\tau[30]&\tau[31]&0&1(1).
+\end{array}
+\]
+The two parenthesized labels are shared. Each bracketed label identifies one cell. Write $M_z$ for the matrix restricted to label $z$. This diagonal scaling preserves the optimization by an invertible change of scores and a corresponding change of the summands.
+
+For each $n\ge1$ let $C_n$ be the infimum, over integrable nonnegative rank-at-most-one mixtures $\int L_\omega\,d\mu=P^{\otimes n}$, of the uniform factor in
+\[
+ \int |U^{\mathsf T} L_\omega V|\,d\mu
+ \le C \sum_{z^n} \big|U^{\mathsf T}\big(\otimes_{i=1}^n M_{z_i}\big)V\big| .
+\]
+Test every real $U=\otimes_i U_i$, $V=\otimes_i V_i$, including cases with zero right side. The rank restriction concerns the bipartition between whole words.
+\begin{thm}
+If $1/\sqrt2\le x\le\sqrt{306}/8$, then
+\[
+                  C_n=(1+1/(2x^2))^{n/2}
+\]
+and the infimum is attained.
+\end{thm}
+
+The lower bound follows from the product argument in \cite[Section 5]{obs}. First assume $x\ge1$. Write
+\[
+ C=\sqrt{1+1/(4\tau^2)},\quad T=C\tau,\quad
+ d=\sqrt{\tau^2-1/2}.
+\]
+The interval in the theorem gives
+\begin{equation}\label{key}
+ T^2-\tau^2=\tfrac14,\qquad T-d\ge\tfrac14.
+\end{equation}
+Indeed $T^2-d^2=3/4$ and $d\le11/8$. For each $h\in\{2,3\}$ use two matrices with weight $1/2$ each. Only the rows and columns $0,1,h$ are used. On them take
+\[
+       \begin{pmatrix}
+        1/2&1/2&\tau\pm d\\
+        1/2&1/2&\tau\pm d\\
+        \tau\mp d&\tau\mp d&1
+       \end{pmatrix}.
+\]
+They are nonnegative and rank one since $(\tau+d)(\tau-d)=1/2$. Summing the four weighted matrices gives $P$. We show the factor $C$ on one copy. Taking products of these mixtures then suffices since both sides of the comparison factor on product scores.
+
+\section{The one-copy bound}
+By homogeneity and continuity we may impose $U_0+U_1=V_0+V_1=1$. The pairs with nonzero sums are dense, and the comparison before normalization is continuous even at zero denominator. Put
+\[
+ X=|U_0|+|U_1|,\qquad Y=|V_0|+|V_1|,\qquad
+ \lambda=(U_0-U_1)(V_0-V_1).
+\]
+We have $X,Y\ge1$ and $XY\ge|\lambda|$. Define $W_2=(1+\lambda)/2$, $W_3=(1-\lambda)/2$.
+For each $h$ write $u=U_h$, $v=V_h$, $H=uv$, $W=W_h$. The contribution to the raw sum multiplied by $C$ is
+\[
+                  C|W+H|+T(X|v|+Y|u|).
+\]
+The contribution to the mixture is
+\[
+       \max\big\{|1/2+H+\tau(u+v)|,\ d|v-u|\big\}
+\]
+by the real identity $(|a+b|+|a-b|)/2=\max\{|a|,|b|\}$.
+
+Let $M=\max(1,|\lambda|)$ and define
+\[
+    k_+=\sqrt{(T-\tau)(TM-\tau)},\qquad
+    k_-=\sqrt{(T-\tau)(TM+\tau)}.
+\]
+First subtract the first entry of the maximum from the raw contribution. For $H\ge0$ the private cost after subtracting $\tau|u+v|$ is at least
+\[
+  2\sqrt{H}\sqrt{(TX-\tau)(TY-\tau)}\ \ge\ 2\sqrt H\,k_+.
+\]
+For $H<0$, using $|u+v|=\big||u|-|v|\big|$ gives at least
+\[
+  2\sqrt{-H}\min_{\epsilon=\pm1}\sqrt{(TX-\epsilon\tau)(TY+\epsilon\tau)}
+      \ \ge\ 2\sqrt{-H}\,k_-.
+\]
+Indeed $X+Y\le XY+1$ and $|X-Y|\le XY-1$. Substituting these estimates under the square roots and then using $XY\ge M$ gives the stated bounds. Thus this difference is at least
+\[
+          C|W+H|-|1/2+H|+2\sqrt{|H|}\,k_{\operatorname{sign}H}.
+\]
+At $H=0$ the last term means zero. For the second entry of the maximum the analogous lower bound is
+\[
+          C|W+H|+2(T-d)\sqrt{|H|}
+\]
+by the triangle inequality and arithmetic-geometric mean.
+
+Both lower bounds are concave on each interval split by $H=0,-W$, since the negative absolute value is concave. They tend to infinity on the two unbounded ends since $C>1$. Taking endpoints, the raw contribution minus the actual mixture contribution is therefore at least
+\[
+ g(W)=\min\left\{
+ C|W|-\tfrac12,\quad
+ -|\tfrac12-W|+2\sqrt{|W|}\, k_{\operatorname{sign}(-W)},\quad
+ 2(T-d)\sqrt{|W|}
+ \right\}.
+\]
+We prove $g(W_2)+g(W_3)\ge0$.
+
+If $|\lambda|\le1$, then both $W$ lie in $[0,1]$ and $2k_-=1$. On this interval $g$ is concave as the minimum of concave functions. We have $g(0)=-1/2$ and $g(1)\ge1/2$ by \eqref{key}. Hence $g(W)\ge W-1/2$, as needed.
+
+If $|\lambda|>1$ the two weights are $p=1+q$ and $-q$ with $q>0$, so $M=1+2q$. Then
+\[
+ 4k_-^2=1+\frac{2C}{C+1}q\ge p,\qquad
+ 4k_+^2=\frac{C-1}{C+1}+\frac{2C}{C+1}q\ge q .
+\]
+Consequently at $p$ the second term in the minimum is at least $-(p-1/2)+p=1/2$. The other two terms are at least $1/2$ by $p\ge1$ and \eqref{key}. At $-q$ the second term is at least $-(q+1/2)+q=-1/2$, and the others are no smaller than $-1/2$. This proves the asserted bound for $x\ge1$ in the interval.
+
+\section{The smaller parameters}
+For $1/\sqrt2\le x<1$, put $w=2\tau^2\in[1/2,1)$. For each heavy $h$ use on $0,1,h$ the rank-one matrix
+\[
+     \begin{pmatrix}
+        1/2&1/2&\tau\\
+        1/2&1/2&\tau\\
+        \tau&\tau&w
+     \end{pmatrix}
+\]
+and the singleton matrix $(1-w)e_he_h^{\mathsf T}$, each with weight one. Their sum over the heavy letters is $P$. Keep $T,C,M,k_+,k_-$ unchanged, omitting $d$. For the same normalized scores the mixture contribution is
+\[
+           |1/2+wH+\tau(u+v)|+(1-w)|H|.
+\]
+As before, a lower bound for the difference is
+\[
+           C|W+H|-|1/2+wH|-(1-w)|H|+2\sqrt{|H|}\,k_{\operatorname{sign}H}.
+\]
+The same concavity argument reduces to
+\[
+ g(W)=\min\big\{C|W|-1/2,\ -|1/2-wW|-(1-w)|W|
+                 +2\sqrt{|W|}\,k_{\operatorname{sign}(-W)}\big\}.
+\]
+For $|\lambda|\le1$ this is concave on $[0,1]$ with $g(0)=-1/2$ and $g(1)=1/2$ by $w\ge1/2$. For $|\lambda|>1$ the second term at $p$ and $-q$ is unchanged from the previous computation, since $wp\ge1/2$ and $-wq\le0$. Thus again $g(W_2)+g(W_3)\ge0$. This completes the proof. \qed
+
+\paragraph{Scope.}
+The construction need not be realizable by processing Eve's labels. The real product restriction matters for the upper bound. No upper bound at this factor is asserted for arbitrary scores on words. The theorem neither imposes nor excludes conditional independence for each pair of stochastic bit rules separately, as posed in \cite[Conjecture 7.1]{ktv}.
+\begin{thebibliography}{9}
+\bibitem{ktv} A. B. Khesin, A. Tung and K. Vedula.
+\href{https://arxiv.org/pdf/2308.09031v2\#page=16}{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}, Section 7.
+\bibitem{obs} Yang-Guang Yang. \emph{An optimal continuous mixture for one-copy absolute moments at small cross-cell mass}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K24/papers/continuous-mixtures/main.pdf}{CRY-01-K24}, Section 5.
+\end{thebibliography}
+\end{document}

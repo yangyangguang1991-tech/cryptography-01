@@ -1,0 +1,5 @@
+paths 32000 transcripts 55 good 15360
+full [[Fraction(3, 5), Fraction(7, 15), Fraction(7, 15), Fraction(3, 5)], [Fraction(2, 5), Fraction(8, 15), Fraction(8, 15), Fraction(2, 5)]]
+reduced [[Fraction(6, 25), Fraction(6, 25), Fraction(6, 25)], [Fraction(6, 25), Fraction(6, 25), Fraction(6, 25)]]
+Exact checks passed.
+Weighted cancellation and 2560 normalization cases passed.

@@ -1,0 +1,92 @@
+{
+  "id": "A07",
+  "title": "Critical perturbations of Gaussian stability for majority",
+  "field": "Boolean functions, secret sharing and prediction",
+  "classification": "Scoped result",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "Let $m$ be majority on odd $n$ fair signs and write $S_f(\\rho)=\\mathbb E f(X)f(Y)$ for independent coordinate pairs of correlation $\\rho$. Let $R$ be the smallest Hamming fraction of edits giving $S_f(\\rho)<2\\arcsin(\\rho)/\\pi$. For fixed $0<\\rho<1$, the limits of $nR$ for unrestricted and monotone edits respectively are $\\rho/(4\\pi\\sqrt{1-\\rho^2})$ and $\\rho/(8\\sqrt{1-\\rho^2}\\arcsin\\rho)$.",
+  "status": "The limiting statements are research claims. The local calculations test the spectrum, margins and constructions at finite dimensions. They cannot establish uniformity in a moving correlation or sharpness of the separate erasure radius.",
+  "focus": "For fixed positive correlation the editable and monotone limits differ by the factor pi over twice the arcsine. Taking correlation towards zero before the dimension limit changes the unrestricted scale. The monotone construction, small-correlation bound and separate balanced erasure radius must be read with their own quantifiers.",
+  "start_page": 2,
+  "start_heading": "Sharp distances from majority for noise stability",
+  "primary": "papers/majority-radii/main.pdf",
+  "reading_copy": "A07.pdf",
+  "pages": 4,
+  "papers": [
+    {
+      "path": "papers/majority-radii/main.pdf",
+      "title": "Sharp distances from majority for noise stability",
+      "start": 2,
+      "end": 4,
+      "document": "majority-radii"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/majority-radii/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://eccc.weizmann.ac.il/report/2026/063/",
+    "https://arxiv.org/abs/2510.20013v1",
+    "https://arxiv.org/abs/math/9811157v2"
+  ],
+  "associated_identifiers": [],
+  "source_sha256": "703b0da9308fc4cd69bfc522590e68f141dc7512f86c3875fd4e7067322f2509",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-A07",
+  "scope": "The limiting statements are research claims. The local calculations test the spectrum, margins and constructions at finite dimensions. They cannot establish uniformity in a moving correlation or sharpness of the separate erasure radius.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "The weighted-majority stability question originates in Benjamini, Kalai and Schramm, Remark 3.7. Ivanisvili and Xie and Kamath, Kumar and Manurangsi study related majority comparisons. We constrain the Hamming distance from majority.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/A07/papers/majority-radii/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "A07.pdf",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/majority-radii/main.pdf",
+    "papers/majority-radii/main.tex",
+    "proofs/edge_cases.json",
+    "proofs/edge_cases.py",
+    "reader.html",
+    "record.json",
+    "repro/radii/verify-examples.py",
+    "repro/radii/verify-margins.py",
+    "repro/radii/verify-radii.py",
+    "repro/receipts/radii/verify-examples.py.txt",
+    "repro/receipts/radii/verify-margins.py.txt",
+    "repro/receipts/radii/verify-radii.py.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "The odd-level spectral formula and the fixed-correlation asymptotics have different quantifiers. The floating-correlation estimate uses the natural logarithm. Endpoints must be handled before taking a ratio.",
+  "checks": "CHECKS.json",
+  "read_sha256": "0a29c602254d079dc3a16a960694033c10ba21d051fbe25eb28a8fdc69335686",
+  "article_source_sha256": "cbd99cd337d99e1ee0a48ea3feae7a08b61c4a6931b7441b549317268440d561",
+  "article_pdf_sha256": "8371cfc0e2a2b5f3f937c8a19863643adb5a68e69128bd06c121f093868bb9cd",
+  "build_report": "BUILD-REPORT.json"
+}

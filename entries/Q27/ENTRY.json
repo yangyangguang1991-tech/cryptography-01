@@ -1,0 +1,86 @@
+{
+  "id": "Q27",
+  "title": "Design measurements and balanced bits",
+  "field": "Quantum guessing, encryption and moment bounds",
+  "classification": "Construction",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "Given a fair sign conditional on each key, suppose both receivers obtain only the classical outcome of a weighted rank-one projective two-design measured before disclosure. Then the joint guessing value for balanced reflection bits is at most $1/2+1/(2\\sqrt{d+1})$. For one balanced bit a finite weighted measurement attains equality in every even dimension.",
+  "status": "This is a finite weighted construction for a single prescribed bit. It does not establish existence of symmetric informationally complete measurements in general dimensions.",
+  "focus": "The two mixture weights have second moment (1+1/(d+1))/4. Relative fourth-root phases kill the unbalanced terms and each internal ensemble has the correct fourth moments. The absolute expectation saturates Cauchy for the chosen bit.",
+  "start_page": 2,
+  "start_heading": "A finite projective design attaining the balanced-bit bound",
+  "primary": "papers/finite-design/main.pdf",
+  "reading_copy": "Q27.pdf",
+  "pages": 2,
+  "papers": [
+    {
+      "path": "papers/finite-design/main.pdf",
+      "title": "A finite projective design attaining the balanced-bit bound",
+      "start": 2,
+      "end": 2,
+      "document": "finite-design"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/finite-design/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12",
+    "https://doi.org/10.22331/q-2026-07-08-2157",
+    "https://arxiv.org/abs/quant-ph/0604049"
+  ],
+  "associated_identifiers": [],
+  "source_sha256": "bb6cbbec5010022ff211f2ff743c650b948d6a2438a94ebe916f809f8c357826",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-Q27",
+  "scope": "This is a finite weighted construction for a single prescribed bit. It does not establish existence of symmetric informationally complete measurements in general dimensions.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "The guessing objective follows Botteron et al. We apply the weighted projective two-design identity discussed by Scott. Our measurement precedes the key, and the equality statement concerns one balanced bit.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q27/papers/finite-design/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "Q27.pdf",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/finite-design/main.pdf",
+    "papers/finite-design/main.tex",
+    "reader.html",
+    "record.json",
+    "repro/example/q27.py",
+    "repro/receipts/example/q27.py.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "The sign is fair at every supported key. Only the classical measurement result is retained for the later guesses. Equality of the moment bound restricts positive-prior keys and positive-weight outcomes.",
+  "checks": "CHECKS.json",
+  "read_sha256": "82b40437aaefa2ca2f553b0ee1edd9f718845f56f90cfda7eae0d3f5715171ac",
+  "article_source_sha256": "0312cbe1d5c2e15fe8e16ddafa640665b6a07448910350c4f3acfc021ce645a8",
+  "article_pdf_sha256": "c2ca65d5e82988f7fe34f0d70d05565be6fed821237c25022a738187d773189d",
+  "build_report": "BUILD-REPORT.json"
+}

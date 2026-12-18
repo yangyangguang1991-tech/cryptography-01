@@ -1,0 +1,58 @@
+{
+  "id": "K12",
+  "title": "Classifying subspaces for a common processing channel",
+  "topic": "Binarization, intrinsic information and processing channels",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "common-subspaces",
+    "uniform-approximation"
+  ],
+  "check_suites": [
+    "manuscript-tests"
+  ],
+  "commands": [
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "common-subspaces.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/common-subspaces.cjs.txt"
+    },
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "uniform-approximation.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/uniform-approximation.cjs.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula. New Properties of Intrinsic Information and Their Relation to Bound Secrecy. arXiv:2308.09031v2 (2023)",
+      "url": "https://arxiv.org/abs/2308.09031v2"
+    },
+    {
+      "title": "Renato Renner, Stefan Wolf. New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction. EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+      "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    },
+    {
+      "title": "arXiv 2308.09031v2, page 16",
+      "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+    }
+  ],
+  "scope": "A zero product does not count as a sign change. This is a common-channel test. Choosing a separate channel for each individual function weakens the task.",
+  "dependencies": [
+    "Node.js"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-K12",
+  "collection_id": "CRY-01",
+  "statement": "For the four-letter source, let $d\\ne0$ with $\\sum_i d_i=0$. For the three-dimensional space of one-letter rules satisfying $d\\cdot f=0$, a single Eve channel erases the family against the full other letter at some finite noise exactly when $d_0d_1<0$ or $d_2d_3<0$.",
+  "relation_to_prior_work": "The source is due to Renner and Wolf. Khesin, Tung and Vedula study its binarizations. We impose a common processing map for a whole subspace of rules and state the associated normalization."
+}

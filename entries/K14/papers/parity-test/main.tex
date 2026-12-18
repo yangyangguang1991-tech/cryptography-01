@@ -1,0 +1,222 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={A necessary and sufficient parity test against the full opposite word},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{parity-test-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 109}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\title{A necessary and sufficient parity test against the full opposite word}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We characterize when the specified parity observations erase a binary rule against the other party's complete word. The criterion reduces conditional independence to explicit identities and separates joint parity observations from individual adaptive sign queries.
+\end{abstract}
+
+\section*{Relation to prior work}
+Renner and Wolf proposed the four-letter distribution. Khesin, Tung and Vedula developed the binarization questions for this source in Section 7. The hypotheses on the local rules and on the processing of the side information are specified here for each result~\cite{prior1,prior2}.
+
+\section*{Setting and notation}
+Related results appear in \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K14/papers/adaptive-class/main.pdf}{\emph{Adaptive class information and spectral erasure at all lengths}}.
+
+Use the four-letter source of \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{Khesin, Tung and Vedula, Section 7}. With $x=8a\ge1$ its unnormalised masses and Eve labels are
+\[
+ \begin{array}{c|cccc}
+ X\backslash Y&0&1&2&3\\\hline
+ 0&1(0)&1(1)&x[02]&x[03]\\
+ 1&1(1)&1(0)&x[12]&x[13]\\
+ 2&x[20]&x[21]&2(0)&0\\
+ 3&x[30]&x[31]&0&2(1)
+ \end{array}
+\]
+Alice keeps $X^n$, Bob produces a bit with arbitrary probability $g(Y^n)\in[0,1]$ of one. Erasure here means conditional independence of these two outputs. It suffices also for any independent local processing of Alice's word. The test below is exact within a specified family of joint Eve channels and yields genuine erasures in the unrestricted model.
+
+\section*{The retained observations}
+At each position Eve marks shared labels active and marks private cells active independently with probability $1/x$. She sends the mask, consisting of the active set $A$ and the orientation of each inactive pair of complementary classes. On active positions she keeps a sign $h_i$, positive on shared label zero and negative on shared label one. An active private cell takes the sign of its heavy letter, positive for 2 and negative for 3. She discards all other information and may apply any stochastic map to $h\in\{\pm1\}^A$ depending on the mask.
+
+Write $C=(1,1,-1,-1)$, $L=(1,-1,0,0)$, $H=(0,0,1,-1)$. Inactive letters are independent uniform on the indicated classes. In particular we can average $g$ over all inactive Bob letters. Conditional on the mask, $h$ is uniform and the active joint tables given the signs are products of
+\[
+                M_h=m_h m_h^\top+hL L^\top/16,\qquad
+                m_h=(1,1,1+h,1-h)^\top/4.
+\]
+This follows by counting the active masses in the source table. The active conditional table kills a factor $C$ on the Bob side. In the remaining tensor expansion of the averaged rule let
+\[
+ \sum_{V,T} c_{V,T}\,L_V H_T,\qquad
+ b_V(h_{A\setminus V})=\sum_{T\subseteq A\setminus V}
+          2^{-|T|}c_{V,T}\chi_T(h),\qquad
+ \chi_T(h)=\prod_{i\in T}h_i ,
+\]
+denote respectively the part with no $C$ factors and the associated functions. Here $V,T$ are disjoint subsets of $A$, $L_V H_T$ denotes the tensor with the indicated factors and ones elsewhere. The original expansion uses the orthogonal one-letter basis $1,C,L,H$. In particular $b_\varnothing(h)$ is the posterior mean of Bob's bit given the mask and signs.
+
+\begin{thm}\label{h74parity}
+For each fixed mask of positive probability, the following statements are equivalent.
+\begin{enumerate}
+\item Some stochastic processing of the active signs gives erasure.
+\item Sending $b_\varnothing(h)$ itself gives erasure.
+\item For every nonempty $V\subseteq A$, assignment $u$ outside $V$, and value $\theta$ in the range of $b_\varnothing$,
+\[
+      b_V(u)\sum_{\substack{h_{A\setminus V}=u\\b_\varnothing(h)=\theta}}
+                      \chi_V(h)=0. \tag{1}
+\]
+\end{enumerate}
+Any successful processing determines $b_\varnothing(h)$ almost surely. For rational explicitly listed $g$ the test over all masks takes polynomial time in the input length.
+\end{thm}
+\begin{proof}
+For a fixed sign word the column of Alice's probabilities jointly with Bob output one is the product table applied to $g$. On a single active position $M_h1=m_h,\ M_hH=(h/2)m_h,\ M_hL=hL/8,\ M_hC=0$. Thus the column, omitting the independent inactive Alice factors, equals
+\[
+ \sum_{V\subseteq A} 8^{-|V|} b_V(h_{A\setminus V})\chi_V(h)
+       \bigotimes_{i\in A}
+       \begin{cases} L & i\in V,\\ m_{h_i}&i\notin V .\end{cases}
+\]
+The three vectors $m_+,m_-,L$ are linearly independent, so all their tensor products are linearly independent. For any output of a proposed processing let $p_h$ be its transition probabilities from the signs and $\theta$ its conditional probability of Bob output one. Multiply the displayed column by $p_h$ and sum over $h$. Erasure requires the resulting column to equal $\theta\sum_h p_h\bigotimes_i m_{h_i}$, since the common uniform weight can be removed. Comparing the terms for $V=\varnothing$ gives $p_h(b_\varnothing(h)-\theta)=0$ separately for every $h$. Thus each output determines the score $b_\varnothing$. Outputs with the same score can be merged because they have identical Bob marginals and product tables. This proves the first implication. For processing by the score, the nonempty $V$ coefficients of the required equality give precisely (1), proving equivalence. There are at most $3^n$ masks and all enumerations and table calculations per mask have cost at most a constant to the power $n$ times a polynomial in bit length. Since the table has $4^n$ entries and all exact sums have polynomial bit length, this is polynomial in explicit input length.
+\end{proof}
+
+\paragraph{A simpler exact test for fixed revealed positions.}
+Suppose the revealed set $J\subseteq A$ may depend on the mask but must be chosen before seeing any signs. The least possible set is
+\[
+        J_0=\bigcup_{T:\ c_{\varnothing,T}\ne0} T .
+\]
+Indeed the score must be a function of the revealed signs, which by uniqueness of its Walsh expansion forces $J_0\subseteq J$. Summing a nonempty-$V$ coefficient over hidden signs gives zero if $V$ contains a hidden sign. If $V\subseteq J$, comparison for every assignment of the other signs requires $b_V$ to vanish identically. Thus some fixed set works exactly when no nonempty $V\subseteq J_0$ has a nonzero $c_{V,T}$ for any $T$. In this case $J_0$ works.
+
+\section*{A strict advantage over adaptive individual sign queries}
+Take $n=3$ and
+\[
+      g=\tfrac12+\tfrac18(H_1H_2+H_1H_3+H_2H_3+L_1L_2L_3).
+\]
+On the fully active mask, the score depends only on whether all three signs coincide. In each of its two fibres the sum of $\chi_{\{1,2,3\}}$ is zero by sign reversal. This proves (1), as the only light support is the full set. Inactive positions kill the light term, and revealing every active sign works on every other mask. Yet no adaptive decision tree revealing individual signs and retaining its transcript can work on the fully active mask. Every leaf containing the all-positive word must fix all three signs to determine the score, since changing any one sign changes the score. That singleton leaf violates the nonempty coefficient condition. This argument applies also to random choices of queries based only on previously observed signs and independent randomness.
+
+\section*{A strict advantage over arbitrary product Eve channels}
+For $n\ge2$ take
+\[
+     g=\tfrac12+\frac1{4(n+1)}
+        \left(\prod_{i=1}^n H_i+\sum_{i=1}^n L_i\prod_{j\ne i} C_j\right).
+\]
+On the fully active mask only the heavy product survives, so reveal all signs. On a singleton active mask only the corresponding light term survives, so reveal none. On other masks only the constant survives. This gives erasure for every $x\ge1$.
+
+For every $x>1$ no product channel on Eve's original labels gives this erasure. We give the argument to keep the separation independent of any product-channel algorithm. Suppose such a product were possible and write $M_i^w$ for its local unnormalised tables at each position. The span of all rows over all outputs at position $i$ contains the row space of the raw table, since summing over outputs recovers it. The raw row space is
+\[
+          \mathcal H=\{v\in\mathbb R^4:v_0=v_1\},
+\]
+because the first two columns coincide and the minor on $0,2,3$ is $4(1-x^2)$. Thus each span is $\mathcal H$ or $\mathbb R^4$. Write $S$ for the positions with the former span. Let $g_S$ average the two light letters at each position of $S$. This leaves contractions against all local rows unchanged.
+
+For fixed $i,w$, the conditional means obtained by applying any two normalised nonzero rows of $M_i^w$ to $g_S$ must coincide as functions of the remaining Bob inputs. Indeed their difference contracts to zero against every product of normalised nonzero rows from other positions by the assumed full-word erasure. It belongs to the tensor product of the other row spans by the light averaging. Orthogonality to that space proves the claim.
+
+Suppose $i\in S$. The row condition on $M_i^w$ forces equal transition probabilities from shared labels zero and one, and equal supplements in the two light columns of each heavy row. Take an output with strictly positive shared weight. Applying the two normalised heavy rows to $g_S$ gives vectors
+\[
+                 A+\lambda(U-A),\qquad A+\mu(V-A),
+                 \qquad \lambda,\mu>0,
+\]
+where $A$ is the common light row of $g_S$ and $U,V$ are its two heavy rows. In $U-A$ and $V-A$ the coefficient of $\prod_{j\ne i}H_j$ is nonzero with opposite signs. Thus the vectors cannot coincide. Hence $S$ is empty.
+
+At any coordinate the four rows of $g$ are affinely independent. Indeed the three coefficient functions on the other positions for $C,L,H$ are proportional to $\sum_{j\ne i} L_j\prod_{k\ne i,j}C_k$, $\prod_{j\ne i}C_j$, and $\prod_{j\ne i}H_j$, all nonzero and mutually orthogonal. Thus equality after contraction of normalised local rows forces those rows themselves to coincide. An output receiving both shared labels has nonzero heavy rows supported respectively on distinct heavy columns in addition to possible light entries, precluding equality. An output receiving only one shared label has light rows supported on distinct light columns in addition to possible heavy entries, again precluding equality. Some output must receive shared mass. This contradiction proves the separation.
+
+\paragraph{Scope.}
+The example separates product and joint Eve channels when Alice keeps her entire word. It does not prove the same separation for two scalar honest outputs. The parity test assumes a particular initial reduction of Eve's information. Failure in that test does not disprove the original conjecture.
+\paragraph{Exact checks.}
+Remove the five-character prefix from lines beginning with \texttt{\% MP } below and run with Node.js. The script compares (1) to full conditional independence by direct summation over the raw joint tables given each sign. There are 1023 comparisons, of which 200 pass the criterion and 823 fail it. All 63 masks tested across the two examples at applicable lengths two and three pass. These finite checks supplement the proof.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Andrey Boris Khesin, Andrew Tung, Karthik Vedula. \emph{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. \href{https://arxiv.org/abs/2308.09031v2}{arXiv:2308.09031v2 (2023)}. \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{p. 16}.
+\bibitem{prior2} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\end{thebibliography}
+\end{document}
+% MP "use strict"
+% MP const ok=(v,m)=>{if(!v)throw new Error(m)}
+% MP const letters=[0,1,2,3]
+% MP const C=[1,1,-1,-1],H=[0,0,1,-1],L=[1,-1,0,0]
+% MP const signs=[1,-1],maskvals=[0,1,-1]
+% MP const all=(n,vals)=>n?all(n-1,vals).flatMap(a=>vals.map(x=>a.concat(x))):[[]]
+% MP const tst={parity:0,pass:0,fail:0,masks:0}
+% MP function problem(n){
+% MP  const words=all(n,letters),hs=all(n,signs),N=hs.length
+% MP  let P=hs.map(h=>words.map(w=>w.reduce((a,i,j)=>a*(i<2?1:H[i]===h[j]?2:0),1)))
+% MP  let joint=hs.map(h=>words.map(u=>words.map(v=>u.reduce((m,i,k)=>{
+% MP   let j=v[k],s=h[k]
+% MP   return m*(i<2&&j<2?Number(L[i]*L[j]===s):i>=2&&j>=2?2*Number(i===j&&H[i]===s):Number(H[Math.max(i,j)]===s))
+% MP  },1))))
+% MP  return function test(g){
+% MP   const scores=P.map(p=>p.reduce((s,m,i)=>s+m*g[i],0))
+% MP   let levels=new Set(scores),direct=true
+% MP   for(let t of levels)for(let k=0;k<words.length;k++){
+% MP    let err=hs.reduce((s,h,j)=>s+(scores[j]===t?N*joint[j][k].reduce((p,m,z)=>p+m*g[z],0)-P[j][k]*t:0),0)
+% MP    if(err!==0)direct=false
+% MP   }
+% MP   let spectral=true
+% MP   for(let V=1;V<N;V++){
+% MP    let residual=new Map()
+% MP    for(let j=0;j<N;j++){
+% MP     let sig=1,u=0
+% MP     for(let i=0;i<n;i++)if(V>>i&1)sig*=hs[j][i];else if(hs[j][i]<0)u+=1<<i
+% MP     let key=u+","+scores[j]
+% MP     if(!residual.has(key))residual.set(key,{j,c:0})
+% MP     residual.get(key).c+=sig
+% MP    }
+% MP    for(let {j,c} of residual.values())if(c){
+% MP     let v=words.reduce((s,w,k)=>s+g[k]*w.reduce((m,i,r)=>m*(V>>r&1?L[i]:i<2?1:H[i]===hs[j][r]?2:0),1),0)
+% MP     if(v!==0)spectral=false
+% MP    }
+% MP   }
+% MP   ok(spectral===direct,"parity");tst.parity++;if(spectral)tst.pass++;else tst.fail++
+% MP   return direct
+% MP  }
+% MP }
+% MP let seed=741
+% MP const rand=()=>((seed=(1664525*seed+1013904223)>>>0)>>>30)
+% MP for(let n=1;n<=3;n++){
+% MP  let test=problem(n),words=all(n,letters)
+% MP  for(let i=0;i<320;i++)test(words.map(()=>rand()))
+% MP  for(let mask of all(n,maskvals)){
+% MP   let active=mask.filter(x=>x===0).length
+% MP   let check=problem(active)
+% MP   let vals=all(active,letters)
+% MP   const rules=[w=>w.reduce((r,i)=>r*H[i],1)+w.reduce((r,i,j)=>r+L[i]*w.reduce((p,t,k)=>k===j?p:p*C[t],1),0)]
+% MP   if(n===3)rules.push(w=>H[w[0]]*H[w[1]]+H[w[1]]*H[w[2]]+H[w[0]]*H[w[2]]+L[w[0]]*L[w[1]]*L[w[2]])
+% MP   for(let f of rules)if(n>=2){
+% MP    const gs=vals.map(v=>words.filter(w=>{let j=0;return w.every((a,i)=>mask[i]?C[a]===mask[i]:a===v[j++])}).reduce((s,w)=>s+f(w),0))
+% MP    ok(check(gs),"mask");tst.masks++
+% MP   }
+% MP  }
+% MP }
+% MP console.log(JSON.stringify(tst))

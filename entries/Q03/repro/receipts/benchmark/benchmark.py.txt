@@ -1,0 +1,5 @@
+Refined score 217 25951/48608 squared margin -9439/2722048
+Refined score 218 13035/24416 squared margin 281/683648
+K=179 67164095363363/125000000000000 strictly above benchmark False
+K=179 537376682259633/1000000000000000 strictly above benchmark True
+PASS

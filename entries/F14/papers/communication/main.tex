@@ -1,0 +1,375 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Communication accounting, entangled soundness and independent checks for private farness verification},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{communication-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 022}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\F}{\mathbb F}
+\newtheorem{theorem}{Theorem}
+\title{Communication accounting, entangled soundness and independent checks for private farness verification}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We check the exact communication count of the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04} draft against the distribution-verification model of Canonne et al. We also adapt its Fourier argument to the elementary keyed protocol for contextual allocations. One family of alternative keys suffices for this construction. The resulting soundness holds for finite-dimensional entangled provers. The source contains two independent reproducible checks.
+\end{abstract}
+
+\section{Communication check for \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04}}
+Use the notation of the original \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04} draft~\cite{h70} only in this section. At fixed thresholds and errors put
+\[
+  \gamma=\epsilon_2-\epsilon_1>0,\quad
+  \xi=\min(1/8,\delta/8,\eta/4),\quad
+  n=\lceil32\gamma^{-2}\ln(1/\xi)\rceil,\quad
+  \sigma=\lceil\log_2(1/\xi)\rceil .
+\]
+\href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04} takes $n$ samples from each distribution, hence $2n$ calls under Definition 1.4 of~\cite{cpsty}. The verifier's simulator generates both lists, including the entries not used in the questions. The two individual honest-prover simulators have the same access. The original scheme has two exchanges, with a second question only to one prover. Counting individual deliveries separately still gives a constant number of exchanges.
+
+Let $d$ be the bit length of a geometric bin index. For fixed $\gamma$ it is $O(1+\log\log(2k))$. Let $L_0$ be the least power of two at least $d+1$, $s=\lceil\log_2(nL_0/\xi)\rceil$ and $A=2nL_0(s+1)$. For fixed thresholds and errors,
+\[
+  A=O\big((d+1)(1+\log(d+1))\big)=o(\log k).
+\]
+The token length is $\ell=n+\sigma$. The group register has length $m_0$ given by the least power of two at least $n+1$. The group element length is
+$g=\log_2m_0+m_0+(m_0+1)\ell$. The entry length $D=8g+\ell$ is $O(n^2)$, and $L=(n+1)D+A+2\sigma=O(n^3+A)$.
+
+With fixed-length sample indices and an agreed message schedule the transmitted bit count is bounded by
+\[
+ \underbrace{2n\lceil\log_2 k\rceil+2nL}_{\text{first questions}}
+ +\underbrace{nL+A}_{\text{first replies}}
+ +\underbrace{2n(L-1+D)}_{\text{second question}}
+ +\underbrace{\ell}_{\text{last reply}} .
+\]
+The $L-1$ is the number of diagonals in the $D$ by $L-D$ Toeplitz part of one hash. No shared prover tape is charged as communication in Definition 1.4. Thus the full bound is $O(n\log(2k)+n^4+nA)$, which gives $O(\log(2k))$ at fixed precision and thresholds. In particular the polynomial dependence on $n$ in \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04} does not translate to a higher power of $\log k$. The comparison error and honest threshold failure in \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04} sum to at most $2\xi\le\eta$. Its soundness estimate $3\xi+2\xi^2$ is at most $\delta$. These bounds, together with perfect individual simulation, are the resource and error requirements of Theorem 5.2 and Open Problem 4 of~\cite{cpsty}. This count refers to \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04}. In the companion protocol~\cite{ctx} only the selected oracle is sampled at each position.
+
+\section{A single family of alternative keys}
+Adopt the notation of~\cite{ctx}. Given transmitted samples $x$, the two parties send comparison messages and the first additionally sends $M$ bits $Y$. The first party received $K$ independent uniform $M$-bit keys $X^*_\gamma$, one per alternative path $\gamma$. Let $A$ now bound the combined comparison reply length. The entire first transcript of replies $r$ has at most $M+A$ bits. As there, parse any invalid messages at fixed length with a rejection flag. Write $B$ for the hidden origins, $\Lambda$ for the independent selector shift and $b=(B,\Lambda)$. For fixed $r,b$ the verifier computes a predicate $P_\gamma(r,b)$ for each path. The second question, sent only to the second party, consists of independent hashes $H_\gamma=[I_t\mid D_\gamma]$ with $D_\gamma$ uniform binary, and the strings
+\[
+      H_\gamma(X^*_\gamma+Y)+W_{P_\gamma(r,b)}.
+\]
+The tokens $W_0,W_1$ are independent uniform $t$-bit strings. The verifier checks whether the final answer equals $W_1$.
+
+\begin{theorem}\label{quantum}
+For any finite-dimensional entangled strategy the acceptance probability on a near input is at most
+\[
+  2^{-t}+\chi_a(\theta)(1+\zeta+K2^{-t})+\zeta,\qquad
+                    \zeta=2^{(A-M+2t)/2}.
+\]
+Consequently the protocol of Theorem 1 in~\cite{ctx} admits finite-dimensional entangled soundness after increasing $t$ and $M$ as needed, with the same $O(\log(2k))$ communication at fixed parameters.
+\end{theorem}
+
+\begin{proof}
+Condition on $x$ throughout. Write $X^*$ for the entire raw key array. The subnormalised residual states $\rho_{X^*,r}$ on the second party's side after the first replies satisfy
+\[
+     \sum_r\rho_{X^*,r}=\rho,\qquad \tr\rho=1
+\]
+independently of the raw keys. The first party's local operation is trace preserving when its outcome is ignored, and the second party has not seen the keys. One may allow the final measurement to depend on the full first transcript for the upper bound. Conditional on $x$, neither the keys nor these instruments depend on $b$. Drop any rejection flags and complete an invalid final answer to a fixed token.
+
+On the support of $\rho$ put
+$A_r(X^*)=\rho^{-1/2}\rho_{X^*,r}\rho^{-1/2}$.
+These are positive contractions summing to the identity on that support. For fixed $b,r,H$ let $F_{b,r,H}(y)$ be the average, over both tokens, of the second party's effect for answering $W_1$ when its question is
+$(H,(y_\gamma+W_{P_\gamma(r,b)})_\gamma)$. It is a positive contraction. The acceptance probability, with flags dropped, is
+\[
+       P_b=\E_{H,X^*}\sum_r
+          \tr\big(\rho_{X^*,r} F_{b,r,H}(H(X^*+\widetilde Y))\big),
+              \qquad \widetilde Y_\gamma=Y(r).
+\]
+Define the universal experiment $P_*$ by setting every path predicate to one, using exactly the same final measurement rule on every question.
+
+For a matrix-valued function $G$ use $\widehat G(u)=\E_y(-1)^{u\cdot y}G(y)$. The constant coefficient of $F$ is $2^{-t}I$ since a uniform array $y$ hides both tokens. To find coefficients supported on a single nonzero block $\gamma$, average all other blocks uniformly. If $P_\gamma(r,b)=0$, the target token is still independent uniform, so these coefficients vanish. Otherwise they are exactly the universal coefficients. This uses only the law of a single ciphertext, even though tokens are reused among paths.
+
+Let $R_b$ be the signed contribution from frequencies having at least two nonzero blocks. For any Hermitian matrices $C,D$,
+\[
+ \left|\tr\left(\rho^{1/2} C\rho^{1/2}D\right)\right|
+      \le\sqrt{\tr(\rho C^2)\tr(\rho D^2)}
+\]
+by Hilbert--Schmidt Cauchy--Schwarz. Fourier expansion pairs
+$\widehat A_r(H^{\mathsf T}u)$ and $\widehat F_{b,r,H}(u)$ in this trace, times a sign determined by $H,u,r$. Parseval's identity gives
+\[
+ \sum_{r,v}\tr(\rho\widehat A_r(v)^2)\le1,\qquad
+ \sum_u\tr(\rho\widehat F_{b,r,H}(u)^2)\le1 .
+\]
+In the first bound use $\sum_r A_r^2\preceq I$. Applying Cauchy--Schwarz over $r,u,H$ yields
+\[
+ |R_b|^2\le 2^{M+A}
+      \E_H\sum_{\substack{r,u\\|\operatorname{supp}u|\ge2}}
+              \tr(\rho\widehat A_r(H^{\mathsf T}u)^2).
+\]
+Here support counts nonzero blocks. For a fixed frequency $v$ on the raw keys its first $t$ bits per block uniquely specify $u$ if $H^{\mathsf T}u=v$. Every nonzero block of $u$ then imposes $M-t$ fresh independent bits, since the corresponding $D_\gamma$ has independent uniform columns. Thus
+$\sum_{u:\,|\operatorname{supp}u|\ge2}\Pr_H(H^{\mathsf T}u=v)\le2^{-2(M-t)}$.
+The first effects do not depend on the fresh hashes. This proves $|R_b|\le\zeta$ and the same bound for $R_*$.
+
+Let $u_{r,\gamma}$ be the full real contribution of the nonconstant single-block frequencies on path $\gamma$ for transcript $r$ in the universal experiment. Let $\pi_r=\E_{X^*}\tr\rho_{X^*,r}$. Then
+\[
+    P_b=2^{-t}+\sum_{r,\gamma}P_\gamma(r,b)u_{r,\gamma}+R_b,
+       \qquad P_*=2^{-t}+\sum_{r,\gamma}u_{r,\gamma}+R_* .
+\]
+Replacing all hash outputs except $\gamma$ by independent uniform strings gives a nonnegative contribution for transcript $r$, exactly $2^{-t}\pi_r+u_{r,\gamma}$. Hence
+$\sum_{r,\gamma}(u_{r,\gamma})_+\le1+\zeta+K2^{-t}$ from $P_*\le1$. No positivity of the individual Fourier coefficients is required.
+
+For every fixed $r,\gamma$, the candidate label tuple depends at most on $x,r,\gamma$. Averaging over the independent $\Lambda$ gives the rounded allocation at the true origin string. Conditional on $x$, averaging further over $B$ bounds this probability by the contextual maximum $G(t(x))$ of Lemma 1 in~\cite{ctx}. All single-block coefficients above are independent of $b$. Multiplying the positive-mass bound by that contextual maximum and averaging over $x$ proves the result by the same lemma.
+
+Choose $t$ so $K2^{-t}$ is below the desired security tolerance, and $M$ so $\zeta$ is as well. At fixed precision the number $K$ of alternative paths is constant, the comparison length $A=O(\log(2k))$, and one can take $M=O(A+1)$. The honest protocol and simulators are unchanged. This proves Theorem~\ref{quantum}.
+\end{proof}
+
+\paragraph{Scope.}
+The counting proof in~\cite{ctx} remains an independent proof against classical cheaters. The Fourier proof here only strengthens the soundness guarantee of the same protocol. In particular neither proof justifies exchanging a type chosen before sampling with an arbitrary context-dependent type under an iid-only size constraint. The argument uses classical questions and answers. The number of alternative paths here may be exponentially large as a function of the precision and sample budget, unlike the polynomial threshold encoding of \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04}.
+
+\section{Reproducible checks}
+After the end of the document the source contains two JavaScript programs. For each program extract lines beginning with the indicated six-character prefix and strip exactly those six characters. Run the resulting file with Node.js. The programs have no external dependencies.
+
+\paragraph{Sparse-support checks, prefix \texttt{\% S75\ }.}
+The first program tests the posterior energy increment, conditional planted-support mean and variance, the change of weight for the unnormalised predictor, the extra-index overlap estimate, and the posterior square-root isometry. It evaluates 200 random finite conditional experiments using complete subset and sign enumeration within each. In the recorded run it made 8634 comparisons, including 2318 conditional support cases, 200 overlap cases and 198 isometries. The largest relative numerical residual in an equality was below $4\cdot10^{-16}$.
+
+\paragraph{Contextual-allocation checks, prefix \texttt{\% C75\ }.}
+The second program tests 4096 private comparison states, 196608 ciphertext states and 2790 contextual vertices. A three-path, one-bit-token Bell-pair experiment then checks the signed decomposition. Its first strategy yields high-support residual $1/128$ when an odd number of paths win and zero otherwise. The second strategy attains a negative single-path coefficient $-1/2$. These finite tests check algebraic claims and implementations. The general results use the preceding proofs.
+
+\paragraph{Related results.} The hidden-position approach to one-round verification is treated separately in~\cite{sparse}.
+
+\begin{thebibliography}{9}
+\bibitem{cpsty} C. Canonne, S. Polgar, A. V. Singh, S. A. Thyagarajan and J. Q. Yang.
+\href{https://arxiv.org/pdf/2611.26951v1}{Verification of Statistical Properties: Redefining the Possible}. arXiv:2611.26951v1, 2026.
+\bibitem{h70} Yang-Guang Yang. \emph{Polynomial communication for private verification of distribution farness with entangled soundness}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F04/papers/polynomial-table/main.pdf}{CRY-01-F04}.
+\bibitem{ctx} Yang-Guang Yang. \emph{Logarithmic communication for contextual allocations in statistical zero-knowledge farness verification}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F14/papers/allocation-tables/main.pdf}{CRY-01-F14}.
+\bibitem{sparse} Yang-Guang Yang. \emph{Hidden sample positions in one-round zero-knowledge verification of distribution farness}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F15/papers/hidden-surplus/main.pdf}{CRY-01-F15}.
+\end{thebibliography}
+\end{document}
+% S75 "use strict";
+% S75 // Standalone Node verification for the sparse-support argument.
+% S75 // Uses finite exact subset sums and full probability cubes with floating-point arithmetic.
+% S75 let seed=395737;
+% S75 const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32);
+% S75 const integer=n=>Math.floor(n*rand());
+% S75 const table=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+% S75 const sum=a=>a.reduce((s,x)=>s+x,0);
+% S75 const len1=(x,y)=>sum(x.map((u,i)=>Math.abs(u-y[i])));
+% S75 const pi=(x,w)=>x.map(row=>sum(row.map((a,i)=>a*w[i])));
+% S75 const pvec=n=>{let x=table(n,()=>0.05+rand());let z=sum(x);return x.map(a=>a/z)};
+% S75 function list(n,m) {
+% S75  const L=[]; for(let x=0;x<2**n;x++) {
+% S75   let B=table(n,i=>i).filter(i=>(x>>i)&1);
+% S75   if(B.length===m)L.push(B);
+% S75  }
+% S75  return L;
+% S75 }
+% S75 const sign=(v,j)=>((v>>j)&1)?1:-1;
+% S75 const dot=(x,y)=>sum(x.map((a,i)=>a*y[i]));
+% S75 const l2sq=(x,y)=>sum(x.map((a,i)=>(a-y[i])**2));
+% S75 let ntests=0,maxerr=0;
+% S75 function check(p,reason){if(!p)throw Error(reason);ntests++}
+% S75 function eq(a,b,reason){let d=Math.abs(a-b)/(1+Math.abs(a)+Math.abs(b));maxerr=Math.max(maxerr,d);check(d<1e-9,reason)}
+% S75 function weights(L,S) {return L.map(R=>S.every(j=>R.includes(j))?1:0)}
+% S75 let overlapChecks=0,isometries=0,conditionings=0;
+% S75 for(let rep=0;rep<200;rep++) {
+% S75  const n=8,m=1+integer(4),e=0.15+0.65*rand(),subsets=list(n,m),half=list(n,n/2);
+% S75  const count=2+integer(9), d=1+integer(4), signs=()=>table(n,()=>rand()<0.5?-1:1);
+% S75  const r=table(count,i=>{
+% S75      let J=subsets[integer(subsets.length)],b=m+integer(n/2-m+1);
+% S75      let I=J.slice();
+% S75      while(I.length<b){let k=integer(n);if(!I.includes(k))I.push(k)}
+% S75      return {J,I,u:signs(),A:pvec(d)};
+% S75  });
+% S75  const s=pvec(count), w=pvec(count);
+% S75  const identity=table(n,j=>r.map(t=>+t.J.includes(j)));
+% S75  const prob=pi(identity,s),H=table(n,j=>j).filter(j=>prob[j]>.5), D=table(n,j=>j).filter(j=>prob[j]<=.5);
+% S75  const sigma=sum(D.map(j=>prob[j]**2));
+% S75  const scores=half.map(L=>sum(D.map(j=>prob[j]*(+L.includes(j)-.5))));
+% S75  const halfPoster=table(count,i=>{let a=weights(half,r[i].J),t=sum(a);return a.map(v=>v/t)});
+% S75  let second=table(n,()=>0), first=table(n,()=>0);
+% S75  for(let i=0;i<half.length;i++){
+% S75    let mass=s.map((v,l)=>v*halfPoster[l][i]),z=sum(mass);if(z===0)continue;
+% S75    let post=pi(identity,mass).map(v=>v/z);
+% S75    for(let j=0;j<n;j++){first[j]+=z*post[j];second[j]+=z*post[j]**2;}
+% S75  }
+% S75  for(let j=0;j<n;j++){
+% S75    eq(first[j],prob[j],"posterior martingale");
+% S75    check(second[j]-prob[j]**2+1e-10>=.5*prob[j]**2*(1-prob[j]),"energy increment");
+% S75  }
+% S75  for(let t of r)for(let A of [t.I,t.J]){
+% S75     let a=weights(half,A),tot=sum(a),mu=dot(scores,a)/tot;
+% S75     let b=sum(D.filter(j=>A.includes(j)).map(j=>prob[j]));
+% S75     eq(mu, .5*b-A.length/(2*(n-A.length))*(sum(D.map(j=>prob[j]))-b),"planted mean");
+% S75     let v=dot(scores.map(y=>(y-mu)**2),a)/tot;
+% S75     check(v<=sigma/4+1e-10,"planted variance");conditionings++;
+% S75  }
+% S75  const h=H.length,g=D.length;
+% S75  function part(t,A,B,z){let result=1;for(let j=0;j<A.length;j++)if(B.includes(A[j]))result*=1+e*t.u[A[j]]*sign(z,j);return result}
+% S75  let delta=0,before=0,after=0,overlap=0,bound=0,dis=0;
+% S75  const err=table(count,()=>table(d,()=>0));
+% S75  const Agrid=[];
+% S75  for(let x=0;x<2**h;x++){
+% S75    let LH=r.map(t=>part(t,H,t.J,x)), WH=dot(s,LH);
+% S75    let Fsum=table(d,()=>0);
+% S75    let temp=table(count,()=>table(d,()=>0));
+% S75    for(let v=0;v<2**g;v++){
+% S75       let LD=r.map(t=>part(t,D,t.J,v));
+% S75       let W=dot(s,LH.map((u,l)=>u*LD[l]));
+% S75       let products=r.map(t=>part(t,H,t.I,x)*part(t,D,t.I,v));
+% S75       let F=table(d,j=>sum(r.map((t,l)=>w[l]*products[l]*t.A[j]))/WH);
+% S75       let f=pvec(d),df=len1(F,f);
+% S75       delta+=Math.abs(W-WH)/2**n;
+% S75       before+=WH*df/2**n;after+=W*df/2**n;
+% S75       dis+=(W-WH)*sum(F)/2**n;
+% S75       for(let j=0;j<d;j++)Fsum[j]+=F[j]/2**g;
+% S75       for(let i=0;i<count;i++)for(let j=0;j<d;j++)
+% S75         temp[i][j]+=(LD[i]-1)*F[j]/2**g;
+% S75    }
+% S75    Agrid.push(Fsum);
+% S75    for(let i=0;i<count;i++)overlap+=s[i]*LH[i]*sum(temp[i].map(Math.abs))/2**h;
+% S75  }
+% S75  for(let i=0;i<count;i++)bound+=w[i]*sum(D.filter(j=>r[i].I.includes(j)).map(j=>prob[j]))*(2**m+1)*2**m/(1-e)**m;
+% S75  check(Math.abs(dis)<=overlap+1e-10,"mass comparison");
+% S75  check(after<=before+2*delta+overlap+1e-10,"weighted norm comparison");
+% S75  check(overlap<=bound+1e-10,"extra sign overlap");overlapChecks++;
+% S75  if(h>5)continue;
+% S75  let rootgrid=Agrid.map(a=>a.map(Math.sqrt)),B=pvec(d).map(Math.sqrt);
+% S75  const t=r[0];
+% S75  let bs=0,be=0;
+% S75  for(let x=0;x<2**h;x++)bs+=part(t,H,t.J,x)*l2sq(rootgrid[x],B)/2**h;
+% S75  for(let z=0;z<3**h;z++){
+% S75    let c=z,Y=table(h,()=>{let a=(c%3)-1;c=Math.floor(c/3);return a});
+% S75    let weight=1;
+% S75    for(let k=0;k<h;k++)weight*=(Y[k]===0?1-e**2:e**2/2)*(t.J.includes(H[k])?1+t.u[H[k]]*Y[k]:1);
+% S75    let interp=table(d,()=>0);
+% S75    for(let x=0;x<2**h;x++){
+% S75      let L=1;for(let k=0;k<h;k++)L*=(1+Y[k]*sign(x,k)/e)/2;
+% S75      for(let j=0;j<d;j++)interp[j]+=L*rootgrid[x][j];
+% S75    }
+% S75    be+=weight*l2sq(interp,B);
+% S75  }
+% S75  eq(bs,be,"weighted isometry");isometries++;
+% S75 }
+% S75 console.log(JSON.stringify({ntests,overlapChecks,conditionings,isometries,maxerr}));
+% C75 "use strict";
+% C75 // Finite tests for masked contextual allocations. Run with Node.
+% C75 let seed=751;
+% C75 const rand=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/2**32);
+% C75 function assert(b,msg){if(!b)throw Error(msg)}
+% C75 const list=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+% C75 const parity=z=>z===0?0:1^parity(z&(z-1));
+% C75 const dot=(x,y)=>parity(x&y);
+% C75 let compare=0,ciphers=0,ctx=0;
+% C75 for(let truth=0;truth<16;truth++)for(let i=0;i<2;i++)for(let j=0;j<2;j++){
+% C75  const u=1<<i,v=(truth>>(2*j))&3,g=(truth>>(2*j+i))&1;
+% C75  const seen=new Set();
+% C75  for(let r=0;r<4;r++)for(let s=0;s<4;s++)for(let d=0;d<2;d++)for(let w=0;w<2;w++){
+% C75    const a=u^r,b=v^s,c=dot(u,s)^d^w,f=dot(r,v)^dot(r,s)^d;
+% C75    assert((dot(a,b)^c^f)===(g^w),"private comparison");compare++;
+% C75    seen.add([a,b,c,f].join());
+% C75  }
+% C75  assert(seen.size===64,"uniformity");
+% C75 }
+% C75 function hash(h,x){return (x&1)^dot(h,x>>1)}
+% C75 function split(v,n){return list(3,i=>(v>>(n*i))&((1<<n)-1))}
+% C75 for(let beta=0;beta<3;beta++)for(let R=0;R<4;R++)for(let h=0;h<8;h++)for(let P=0;P<8;P++){
+% C75  const A=split(h,1),hist=list(8,()=>0);
+% C75  for(let x=0;x<64;x++)for(let W=0;W<4;W++){
+% C75     let X=split(x,2),Y=X[beta]^R;
+% C75     let C=X.map((k,i)=>hash(A[i],k^Y)^((W>>((P>>i)&1))&1));
+% C75     assert((C[beta]^hash(A[beta],R))===((W>>((P>>beta)&1))&1),"chosen key");
+% C75     hist[C[0]+2*C[1]+4*C[2]]++;ciphers++;
+% C75  }
+% C75  assert(hist.every(t=>t===32),"joint individual simulation");
+% C75 }
+% C75 for(let m=1;m<=5;m++)for(let sample=0;sample<45;sample++){
+% C75  let n=1<<m,T=list(3,()=>list(n,()=>rand())),t=list(m,()=>rand());
+% C75  function G(t){
+% C75   let p=list(n,b=>t.reduce((z,x,i)=>z*(1+x*(2*((b>>i)&1)-1))/2,1));
+% C75   let g=0;
+% C75   for(let a of T)for(let z=0;z<n;z++)g=Math.max(g,p.reduce((s,x,i)=>s+x*a[i^z],0));
+% C75   return g;
+% C75  }
+% C75  let chord=0;
+% C75  for(let I=0;I<n;I++){
+% C75    let H=0;for(let a of T)for(let z=0;z<n;z++){
+% C75     let sum=0,count=0;
+% C75     for(let b=0;b<n;b++)if(((b^z)&I)===0){sum+=a[b];count++;}
+% C75     H=Math.max(H,sum/count);
+% C75    }
+% C75    let eq=G(list(m,i=>(I>>i)&1));
+% C75    assert(Math.abs(eq-H)<1e-12,"vertex");
+% C75    chord+=t.reduce((s,x,i)=>s*(((I>>i)&1)?x:1-x),H);
+% C75    ctx++;
+% C75  }
+% C75  assert(G(t)<=chord+1e-12,"chord");
+% C75 }
+% C75 // Three candidate paths and Bell-pair measurements. First transcript has M=3 bits.
+% C75 function bell(kind) {
+% C75  let full=list(8,()=>0),single=list(3,()=>0),n=0;
+% C75  for(let k=0;k<512;k++){
+% C75   let X=split(k,3),axis=kind===0?0:kind===1?parity(X[0]>>1):parity(k&[101,43,241][kind]);
+% C75   for(let o=0;o<2;o++){
+% C75    let Y=kind===0?(o^parity(k&73))+2*o:kind===1?(X[0]^o):o+2*parity(k&185)+4*parity(k&76);
+% C75    for(let h=0;h<64;h++){
+% C75     let H=split(h,2),D=X.map((z,i)=>hash(H[i],z^Y));
+% C75     function score(c,w){
+% C75       let bobAxis=kind===0?0:kind===1?parity(Y>>1):parity((c+Y*7+h*3)&[5,11,51][kind]);
+% C75       let guess=kind===0?(o^parity(c)):kind===1?((c&1)^o^1):o^parity((c*5+Y*3+h*7)&[3,9,35][kind]);
+% C75       return 1+(axis===bobAxis?(guess===w?1:-1):0);
+% C75     }
+% C75     for(let w=0;w<4;w++){
+% C75       let t=w>>1;
+% C75       for(let P=0;P<8;P++){
+% C75         let c=0;for(let i=0;i<3;i++)c+=(D[i]^((w>>((P>>i)&1))&1))<<i;
+% C75         full[P]+=score(c,t);
+% C75       }
+% C75       for(let i=0;i<3;i++)for(let c=0;c<8;c++)if(((c>>i)&1)===(D[i]^t))
+% C75         single[i]+=score(c,t)/4;
+% C75       n++;
+% C75     }
+% C75    }
+% C75   }
+% C75  }
+% C75  let coeff=single.map(t=>t/(2*n)-.5);
+% C75  let rem=full.map((v,P)=>v/(2*n)-.5-coeff.reduce((s,u,i)=>s+(((P>>i)&1)*u),0));
+% C75  assert(coeff.every(u=>u>=-.5),"negative coefficient");
+% C75  assert(rem.every(x=>x*x<=.5),"large support");
+% C75  return {coeff,rem};
+% C75 }
+% C75 let tests=list(3,bell);
+% C75 assert(tests.some(z=>z.coeff.some(x=>x<0)),"negative test");
+% C75 assert(tests.some(z=>z.rem.some(x=>x!==0)),"nontrivial residual");
+% C75 console.log(JSON.stringify({compare,ciphers,ctx,tests}));

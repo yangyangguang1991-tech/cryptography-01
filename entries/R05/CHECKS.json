@@ -1,0 +1,160 @@
+{
+  "identifier": "CRY-01-R05",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C213",
+      "argv": [
+        "verify-symmetric-two.py"
+      ],
+      "suite": "two-copy",
+      "extended": false,
+      "output": "repro/receipts/two-copy/verify-symmetric-two.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:52:25Z",
+      "end": "2026-12-18T20:52:47Z",
+      "code": 0,
+      "seconds": 21.75,
+      "program_sha256": "d00457166008b95933cb2edef77013db7aa5abd5ce8eaf6fdc278d14416955a2",
+      "generated": [
+        "symmetric-two-checks.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "9cab261999a2887c5174392b09c20844d98c81dfb083672f772a74063518308f",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/two-copy/verify-symmetric-two.py.txt",
+      "replay_sha256": "8635fa8114d06f3bbcbfa2014e017164b740bca12d91986387eec50f3d6af102",
+      "published_log_sha256": "8635fa8114d06f3bbcbfa2014e017164b740bca12d91986387eec50f3d6af102"
+    },
+    {
+      "id": "C214",
+      "argv": [
+        "compression-checks.py"
+      ],
+      "suite": "compress",
+      "extended": false,
+      "output": "repro/receipts/compress/compression-checks.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:57:01Z",
+      "end": "2026-12-18T20:57:09Z",
+      "code": 0,
+      "seconds": 8.406,
+      "program_sha256": "1166ac4d14c42bbe669f62f97217408d97465a92bcb7ed7a20c5b7875448de54",
+      "generated": [
+        "compression-checks.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "f8523bd57e4d77934bb69fc4d84f21ceecdc241d5d77e73e62a56b9d345c1ed4",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/compress/compression-checks.py.txt",
+      "replay_sha256": "243f936283a97c1667fbe397ca29e915e9432204c30fe0696207d2af422ead57",
+      "published_log_sha256": "243f936283a97c1667fbe397ca29e915e9432204c30fe0696207d2af422ead57"
+    },
+    {
+      "id": "C215",
+      "argv": [
+        "complement-checks.py"
+      ],
+      "suite": "compress",
+      "extended": false,
+      "output": "repro/receipts/compress/complement-checks.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:57:15Z",
+      "end": "2026-12-18T20:57:27Z",
+      "code": 0,
+      "seconds": 12.109,
+      "program_sha256": "3ca6b8bebf846bd65e8f10630f7a89a25c60ee6fa9679d1776b58a5f201c56e7",
+      "generated": [
+        "complement-checks.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "09187efb8205364c5f3e34114e76ee965cb80d8fd7e4cef420673be116b68e4b",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/compress/complement-checks.py.txt",
+      "replay_sha256": "6eb77290121de90a22311e2dda09b6bf518fada064022737cbd4fd229b7fe9c1",
+      "published_log_sha256": "6eb77290121de90a22311e2dda09b6bf518fada064022737cbd4fd229b7fe9c1"
+    },
+    {
+      "id": "C216",
+      "argv": [
+        "verify-affine.py"
+      ],
+      "suite": "affine",
+      "extended": false,
+      "output": "repro/receipts/affine/verify-affine.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:52:55Z",
+      "end": "2026-12-18T20:53:16Z",
+      "code": 0,
+      "seconds": 21.328,
+      "program_sha256": "1d3f55123ead2ac5062c18c16bb0dfccc896f4958beec70c5741fd0b29636884",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "029a6994823bf293bf224aa1f7df06f043ed76d2b9a892f8138c619f7803340b",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/affine/verify-affine.py.txt",
+      "replay_sha256": "5ab058246123b0718c52688b364d91af3101f0d7fa298b97f45e84408de5eea0",
+      "published_log_sha256": "5ab058246123b0718c52688b364d91af3101f0d7fa298b97f45e84408de5eea0"
+    },
+    {
+      "id": "D034",
+      "argv": [
+        "verify-books.py"
+      ],
+      "suite": "books",
+      "extended": true,
+      "output": "repro/receipts/books/verify-books.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:47:17Z",
+      "end": "2026-12-18T20:49:28Z",
+      "code": 0,
+      "seconds": 131.687,
+      "program_sha256": "1ed69445f76c7e667948ef6df42ef58a558b6c084f8bbb710b4306457d2433fa",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "40edbad010858e5ec0155476b08f1037145f5dc51e67d28a3e835f48d68ff9e7",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/books/verify-books.py.txt",
+      "replay_sha256": "86240ed8b29a9a3011775e42a53cadb423b0f04c4c78fd4ac2bcd9485077ab75",
+      "published_log_sha256": "86240ed8b29a9a3011775e42a53cadb423b0f04c4c78fd4ac2bcd9485077ab75"
+    },
+    {
+      "id": "D035",
+      "argv": [
+        "verify-five.py"
+      ],
+      "suite": "five",
+      "extended": true,
+      "output": "repro/receipts/five/verify-five.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:47:35Z",
+      "end": "2026-12-18T20:49:31Z",
+      "code": 0,
+      "seconds": 116.547,
+      "program_sha256": "48d1b7a24689665d199d2a3a309cef0057dda9cd9e256fcf082c4c6def70879f",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "a6c65768907443ebf597028b02760c68871bcb464ce5b022e55f6cfdbb64274d",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/five/verify-five.py.txt",
+      "replay_sha256": "315789a616887a4d59cc34bf616e573c6bb89b79252362ab71b4b30d7a1805eb",
+      "published_log_sha256": "315789a616887a4d59cc34bf616e573c6bb89b79252362ab71b4b30d7a1805eb"
+    }
+  ],
+  "supplementary": []
+}

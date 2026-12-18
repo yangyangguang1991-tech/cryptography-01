@@ -1,0 +1,27 @@
+D, surplus numerator above 1, squared gap: 100000000000000000000000000000000000000000 23735633163877066565990494858477291203012 2776933963246614530143494373621442642270921145311589596048922224
+sector, size, terms, determinant bits: 0 25 10422 2577
+sector, size, terms, determinant bits: 1 23 10045 2361
+sector, size, terms, determinant bits: 2 62 70739 6219
+sector, size, terms, determinant bits: 3 61 72176 6100
+sector, size, terms, determinant bits: 4 57 86716 5980
+sector, size, terms, determinant bits: 5 56 82270 5888
+sector, size, terms, determinant bits: 6 57 75434 5614
+sector, size, terms, determinant bits: 7 56 77532 5489
+sector, size, terms, determinant bits: 8 20 18593 2275
+sector, size, terms, determinant bits: 9 22 19723 2474
+sector, size, terms, determinant bits: 10 42 68695 4384
+sector, size, terms, determinant bits: 11 42 68067 4404
+sector, size, terms, determinant bits: 12 22 14842 2184
+sector, size, terms, determinant bits: 13 20 13269 1940
+sector, size, terms, determinant bits: 14 3 1036 377
+sector, size, terms, determinant bits: 15 2 655 250
+sector, size, terms, determinant bits: 16 7 4692 821
+sector, size, terms, determinant bits: 17 8 5541 935
+sector, size, terms, determinant bits: 18 6 2988 638
+sector, size, terms, determinant bits: 19 4 1800 425
+sector, size, terms, determinant bits: 20 7 4253 743
+sector, size, terms, determinant bits: 21 8 4582 854
+sector, size, terms, determinant bits: 22 3 627 351
+sector, size, terms, determinant bits: 23 2 385 193
+Full dimension 124225364 projected columns 615 real coordinates 3099
+All ordinary and moment blocks strictly positive. Strict level-four gap.

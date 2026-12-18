@@ -1,0 +1,174 @@
+{
+  "id": "Q04",
+  "title": "Structure of optimal strategies and robust recovery",
+  "topic": "Quantum guessing, encryption and moment bounds",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "reference-marginal",
+    "seventy-tests",
+    "spectral-stability",
+    "forty-tests",
+    "level-two"
+  ],
+  "check_suites": [
+    "seventy",
+    "forty",
+    "level-two",
+    "levels-audit",
+    "stability",
+    "face-audit"
+  ],
+  "commands": [
+    {
+      "suite": "seventy",
+      "argv": [
+        "check.py"
+      ],
+      "extended": true,
+      "output": "repro/seventy/range.txt",
+      "contains": "PASS 29"
+    },
+    {
+      "suite": "seventy",
+      "argv": [
+        "check.py",
+        "70"
+      ],
+      "extended": true,
+      "output": "repro/seventy/endpoint.txt",
+      "contains": "PASS 1"
+    },
+    {
+      "suite": "seventy",
+      "argv": [
+        "agreement.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/seventy/agreement.py.txt"
+    },
+    {
+      "suite": "forty",
+      "argv": [
+        "exact.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/forty/exact.py.txt"
+    },
+    {
+      "suite": "level-two",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/level-two/check.py.txt"
+    },
+    {
+      "suite": "level-two",
+      "argv": [
+        "fixed.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/level-two/fixed.py.txt"
+    },
+    {
+      "suite": "levels-audit",
+      "argv": [
+        "npa17_author_model_audit.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/levels-audit/npa17_author_model_audit.py.txt"
+    },
+    {
+      "suite": "levels-audit",
+      "argv": [
+        "npa17_full_reynolds.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/levels-audit/npa17_full_reynolds.py.txt"
+    },
+    {
+      "suite": "levels-audit",
+      "argv": [
+        "verify-moe8-16-duals-independent.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/levels-audit/verify-moe8-16-duals-independent.py.txt"
+    },
+    {
+      "suite": "stability",
+      "argv": [
+        "verify-clifford-stability.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/stability/verify-clifford-stability.py.txt"
+    },
+    {
+      "suite": "face-audit",
+      "argv": [
+        "face_alt.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/face-audit/face_alt.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. Towards Unconditional Uncloneable Encryption. Quantum 10, 2157 (2026)",
+      "url": "https://doi.org/10.22331/q-2026-07-08-2157"
+    },
+    {
+      "title": "Anne Broadbent, Eric Culf. Rigidity for Monogamy-of-Entanglement Games. arXiv:2111.08081v2 (2023)",
+      "url": "https://arxiv.org/abs/2111.08081v2"
+    },
+    {
+      "title": "Botteron et al., Quantum 10, 2157, page 12",
+      "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    },
+    {
+      "title": "Pierre Botteron. The Anticommuting Candidate for Unclonable Encryption Is Insecure. arXiv:2612.27196v1 (2026)",
+      "url": "https://arxiv.org/abs/2612.27196v1"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 3.1",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=7"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 4.1",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=8"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 4.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=9"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Proposition 5.1 and Theorem 5.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=10"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Appendix A",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=16"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Appendix B.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=18"
+    }
+  ],
+  "scope": "Constants can depend on $K$. These are Choi-state comparisons in the stated models. The finite reserve check alone gives neither optimality of the exponents nor a worst-input channel norm bound. Sharpness requires the reverse examples.",
+  "dependencies": [
+    "Node.js",
+    "NumPy"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-Q04",
+  "collection_id": "CRY-01",
+  "statement": "For each $2\\le K\\le70$ at equality in the uniform game, both local sign registers can be recovered up to local isometries. For fixed $K$ the trace-distance exponents in the score deficit are $1/2$ for general-channel Choi states and $1/4$ for the isometric realization analyzed here.",
+  "relation_to_prior_work": "Botteron et al. provide the game. Broadbent and Culf establish rigidity for the BB84 monogamy game. Here stability is conditioned on agreement certificates, with an additional marginal constraint for channels. Botteron's Theorem 4.1 gives the physical value through 76. Equality of optimal scores alone yields neither our stability constants nor the rigidity assertion for 71 through 76.",
+  "additional_check": "S019",
+  "additional_checks": [
+    "S019"
+  ]
+}

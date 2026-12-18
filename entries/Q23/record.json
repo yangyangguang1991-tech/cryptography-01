@@ -1,0 +1,184 @@
+{
+  "id": "Q23",
+  "title": "Local changes, transfer between subgames and disagreement bounds",
+  "topic": "Quantum guessing, encryption and moment bounds",
+  "category": "Limitation",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "local-variations",
+    "transfer-moments",
+    "overlap",
+    "parity-representation"
+  ],
+  "check_suites": [
+    "networks",
+    "rewire",
+    "incidence",
+    "memory-audit",
+    "sector-transfer",
+    "single-sos"
+  ],
+  "commands": [
+    {
+      "suite": "networks",
+      "argv": [
+        "verify-local-rows.py",
+        "--write",
+        "rows.json"
+      ],
+      "extended": false,
+      "output": "repro/receipts/networks/verify-local-rows.py.txt"
+    },
+    {
+      "suite": "networks",
+      "argv": [
+        "verify-moments.py",
+        "--write",
+        "moments.json"
+      ],
+      "extended": false,
+      "output": "repro/receipts/networks/verify-moments.py.txt"
+    },
+    {
+      "suite": "networks",
+      "argv": [
+        "verify-tree-parity.py",
+        "--write",
+        "tree.json"
+      ],
+      "extended": false,
+      "output": "repro/receipts/networks/verify-tree-parity.py.txt"
+    },
+    {
+      "suite": "networks",
+      "argv": [
+        "verify-parity-coupling.py",
+        "--write",
+        "coupling.json"
+      ],
+      "extended": false,
+      "output": "repro/receipts/networks/verify-parity-coupling.py.txt"
+    },
+    {
+      "suite": "rewire",
+      "argv": [
+        "verify-rewiring.py",
+        "--write",
+        "replay.json"
+      ],
+      "extended": false,
+      "output": "repro/receipts/rewire/verify-rewiring.py.txt"
+    },
+    {
+      "suite": "incidence",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/incidence/check.py.txt"
+    },
+    {
+      "suite": "memory-audit",
+      "argv": [
+        "verify-clifford-overlap.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/memory-audit/verify-clifford-overlap.py.txt"
+    },
+    {
+      "suite": "memory-audit",
+      "argv": [
+        "verify-clifford-memory.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/memory-audit/verify-clifford-memory.py.txt"
+    },
+    {
+      "suite": "sector-transfer",
+      "argv": [
+        "nov19-sector-average-check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/sector-transfer/nov19-sector-average-check.py.txt"
+    },
+    {
+      "suite": "sector-transfer",
+      "argv": [
+        "nov19-center-independent-large.py"
+      ],
+      "extended": true,
+      "output": "repro/receipts/sector-transfer/nov19-center-independent-large.py.txt"
+    },
+    {
+      "suite": "sector-transfer",
+      "argv": [
+        "nov19-center-independent-extended.py"
+      ],
+      "extended": true,
+      "output": "repro/receipts/sector-transfer/nov19-center-independent-extended.py.txt"
+    },
+    {
+      "suite": "single-sos",
+      "argv": [
+        "verify-moe-degree4-sos.py"
+      ],
+      "extended": true,
+      "output": "repro/receipts/single-sos/verify-moe-degree4-sos.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. Towards Unconditional Uncloneable Encryption. Quantum 10, 2157 (2026)",
+      "url": "https://doi.org/10.22331/q-2026-07-08-2157"
+    },
+    {
+      "title": "Botteron et al., Quantum 10, 2157, page 12",
+      "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    },
+    {
+      "title": "Pierre Botteron. The Anticommuting Candidate for Unclonable Encryption Is Insecure (arXiv:2612.27196v1 (2026))",
+      "url": "https://arxiv.org/abs/2612.27196v1"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 3.1",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=7"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 4.1",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=8"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 4.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=9"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Proposition 5.1 and Theorem 5.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=10"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Appendix A",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=16"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Appendix B.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=18"
+    }
+  ],
+  "scope": "These necessary conditions do not characterize global optimality. The parity sign is positive at even length. Numerical failure to improve a local strategy supplies no proof. Independent keys or a nonuniform law within a parity class require a separate argument.",
+  "dependencies": [
+    "NumPy"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-Q23",
+  "collection_id": "CRY-01",
+  "statement": "The collection of local tests gives restrictions from subgames, single-key readout changes, simultaneous changes and receiver disagreement. A separate odd-copy parity representation preserves the score when the copies share a key and the sign string is uniform conditional on its product.",
+  "relation_to_prior_work": "The reference game is due to Botteron et al. Local perturbations and transfer between key sets supply necessary conditions and bounds for specified subproblems. We apply the subset bound to Botteron's Theorem 4.1 at 76 keys. His Theorem 5.2 gives the stricter asymptotic comparison.",
+  "additional_check": "S020",
+  "additional_checks": [
+    "S013",
+    "S020"
+  ]
+}

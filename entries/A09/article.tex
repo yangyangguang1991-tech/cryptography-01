@@ -1,0 +1,78 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Biased-seed extraction with quantum side information of arbitrary dimension},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{A09-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-A09}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Biased-seed extraction\\ with quantum side information of arbitrary dimension}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+For an $n$-bit classical $X$ with $n\ge2$ and quantum side information $E$ of arbitrary finite dimension, assume unsmoothed $H_{\min}(X\mid E)\ge n-1$ and an independent public nonzero binary seed with law $q$. When the optimization ranges over all finite dimensions of $E$, the largest trace distance of the inner product from a fair bit given the seed and side system is $\|q\|_2/2$.
+\end{abstract}
+
+\section{Argument}
+Whiten the classical blocks $R_x$ on the support of their sum $\rho$, writing $A_x=\rho^{-1/4}R_x\rho^{-1/4}$. The sum of $\operatorname{Tr}(A_x^2)$ is the success of the pretty-good measurement, at most $2^{1-n}$. Walsh Parseval multiplies this sum by $2^n$. The constant component uses one unit. The Schatten H\"older inequality bounds each original trace norm by the corresponding whitened Hilbert--Schmidt norm. This gives the stated norm bound as detailed in the proof. For attainment choose anticommuting traceless reflections $\Gamma_s$ and a uniform $X$. In dimension $d$ encode $x$ by $(I+\sum_s(-1)^{s\cdot x}q_s\Gamma_s/\|q\|_2)/d$. The normalized signed sum squares to the identity. Each density is positive with trace one and bounded by $2I/d$. This bound implies a guessing probability at most $2^{1-n}$. Character orthogonality isolates one reflection for each seed and gives equality.
+
+For an atom cap $r$ with $(2^n-1)r\ge1$, concentrate the mass at the cap until the residual is smaller than $r$. With $j=\lfloor1/r\rfloor$, the optimum is $\sqrt{jr^2+(1-jr)^2}/2$.
+
+\section{Scope and limitations}
+Uniform seeds give $1/(2\sqrt{2^n-1})$. The three-bit instance is $1/(2\sqrt7)$. The entropy assumption varies with dimension. Fixed entropy two for an unassisted source defines a different optimization.
+
+\section{Relation to prior work}
+Tomamichel et al. and Hayashi and Tsurumaru treat privacy amplification. Bach, Moreno Babuglia and Brask study bad-seed probabilities. Doerner and Roy consider oblivious bit fixing. Our functional averages trace distance over a prescribed independent seed law under a guessing constraint~\cite{prior1,prior2,prior3,prior4}.
+
+\paragraph{Supporting manuscript.} See~\cite{cry1} for details and the scope of the argument.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Exact Worst-Case Security of One-Bit Inner-Product Extraction with an Independent Biased Public Seed at One Bit of Conditional Min-Entropy Deficit}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/A09/papers/extraction/main.pdf}{CRY-01-A09}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Marco Tomamichel, Christian Schaffner, Adam Smith, Renato Renner. \emph{Leftover Hashing Against Quantum Side Information}. \href{https://arxiv.org/abs/1002.2436v1}{arXiv:1002.2436v1 (2010)}.
+\bibitem{prior2} Asker Friis Bach, Isabel Moreno Babuglia, Jonatan Bohr Brask. \emph{On the Failure Probability of Quantum Leftover Hashing with Bad Seeds}. \href{https://arxiv.org/abs/2611.03484v1}{arXiv:2611.03484v1 (2026)}.
+\bibitem{prior3} Masahito Hayashi, Toyohiro Tsurumaru. \emph{More Efficient Privacy Amplification With Less Random Seeds via Dual Universal Hash Function}. \href{https://doi.org/10.1109/TIT.2016.2526018}{IEEE Transactions on Information Theory 62 (2016), 2213--2232}.
+\bibitem{prior4} Jack Doerner, Lawrence Roy. \emph{Tighter Bounds for the Oblivious Bit-Fixing Inner Product Extractor on Biased Seeds}. \href{https://doi.org/10.4230/LIPIcs.ITC.2026.1}{ITC 2026, LIPIcs 385, 1:1--1:23}.
+\end{thebibliography}
+\end{document}

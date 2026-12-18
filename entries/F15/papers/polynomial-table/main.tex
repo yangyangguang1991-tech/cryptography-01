@@ -1,0 +1,350 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Polynomial communication for private verification of distribution farness with entangled soundness},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{polynomial-table-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 115}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\title{Polynomial communication for private verification of distribution farness with entangled soundness}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We give an information-theoretic two-exchange protocol for certifying total variation farness between two arbitrary distributions. Its sample complexity is quadratic in the inverse distance gap and logarithmic in the inverse errors. Its communication and the verifier's running time are polynomial in the sample count and the logarithm of the domain size. The honest verifier has statistical zero knowledge, and each honest prover's view has a perfect simulator. Soundness holds even for finite-dimensional entangled provers with classical messages. A randomized group product evaluates a hidden threshold. The soundness analysis separates Fourier coefficients that touch more than one label per position on average from coefficients that specify exactly one complete prediction. It permits arbitrary joint compression of the first questions.
+\end{abstract}
+
+\section{Statement and conventions}
+We address Open Problem 4 in the arXiv version of Canonne, Polgar, Singh, Thyagarajan and Yang~\cite{CPSTY} (Open Problem 3 in~\cite{ECCC}). We use their Definitions 1.4, 1.6 and 1.7. Merlin knows $p$ and Nimue knows $q$, distributions on $[k]$. The honest provers share a read-only uniform random tape. They communicate only with Arthur, who has sample access to both distributions and uses private coins. All messages are classical. The simultaneous first replies are followed by an adaptive question to Nimue. Each delivery and its answer can also be counted separately, giving a constant number of rounds.
+
+\begin{theorem}\label{h70main}
+Fix $0\le\epsilon_1<\epsilon_2\le1$ and error bounds $0<\delta,\eta\le1$. Write
+\[
+ \gamma=\epsilon_2-\epsilon_1,\quad \xi=\min\{1/8,\delta/8,\eta/4\},
+ \quad n=\lceil32\gamma^{-2}\ln(1/\xi)\rceil,\quad
+ \sigma=\lceil\log_2(1/\xi)\rceil .
+\]
+Using $n$ samples from each distribution, Arthur accepts honest proofs with probability at least $1-\delta$ when $\TV(p,q)\ge\epsilon_2$. For $\TV(p,q)\le\epsilon_1$ his acceptance probability is at most $\delta$ against any provers, including those sharing arbitrary finite-dimensional entanglement. On far inputs his full honest view can be simulated to total variation error at most $\eta$ using the same sample access. Each individual honest prover's view can be simulated exactly on every input, given its own distribution and sample access.
+The communication is $O(n\log(2k)+n^4+nA)$ bits, where $A$ is the first comparison length specified below. For fixed thresholds and errors this is $O(\log(2k))$. The verifier uses time polynomial in $n$ and $\log(2k)$ for the specified integer cutoffs.
+\end{theorem}
+
+The comparison in Section~\ref{h70samples} is shared with the earlier exponential-table protocol (\href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F14/papers/staged-test/main.pdf}{CRY-01-F14}). The remaining steps replace the tables. The proof below is self-contained. Group randomization is a standard idea in private simultaneous messages, see, for instance, \href{https://eccc.weizmann.ac.il/report/2018/033/}{the discussion of prior constructions in TR18-033}. We specify the group and the entire experiment to make the marginal distributions needed for soundness explicit.
+
+\section{Samples and a masked comparison}\label{h70samples}
+Draw $X_i^0\sim p,X_i^1\sim q$ independently for $1\le i\le n$, and independent fair bits $b_i$. Let $x_i=X_i^{b_i}$. Only $x=(x_i)$ is used from the samples in questions to the provers. Define
+\[
+ \theta=(2+\epsilon_1+\epsilon_2)/4,\quad
+ D_b=\{r\in\F_2^n:\#\{i:r_i=b_i\}\ge n\theta\}.
+\]
+Given $x$ the hidden bits are independent. For any fixed prediction, changing one coordinate to its conditional mode can only increase the probability of meeting the threshold. The mode on each sample is the index of the larger of $p(x_i),q(x_i)$ and succeeds unconditionally with probability $(1+\TV(p,q))/2$. The mode successes are independent. On near inputs Hoeffding's inequality thus gives
+\begin{equation}\label{h70mu}
+ \E_x\mu(x)\le\exp(-n\gamma^2/8)\le\xi,\qquad
+ \mu(x)=\max_r\Pr(r\in D_b\mid x).
+\end{equation}
+
+Fix a rational $\gamma/32\le\rho_0\le\gamma/16$ and quantise a probability $u$ to zero below $\rho_0/k$ and otherwise to
+$1+\lfloor\log_{1+\rho_0}(uk/\rho_0)\rfloor$. For honest predictions let $r_i=1$ exactly when the bin of $p(x_i)$ is smaller than that of $q(x_i)$. Only ties can lose to the mode. Summing $|p(j)-q(j)|/2$ over the zero-bin ties gives at most $\rho_0/2$, and the sum over the positive ties is at most $\rho_0\sum_j\min(p(j),q(j))/2$. Thus the loss is at most $\rho_0$. On far inputs, by independence and a margin of at least $\gamma/8$,
+\begin{equation}\label{h70good}
+       \Pr(r\notin D_b)\le\exp(-n\gamma^2/32)\le\xi .
+\end{equation}
+
+Choose $d$ bits sufficient for the maximum bin index, let $L_0$ be the least power of two at least $d+1$, and put $s=\lceil\log_2(nL_0/\xi)\rceil$. The provers share a uniform mask $w\in\F_2^n$. The first answers contain comparison strings of total length
+\[
+ A=2nL_0(s+1),\qquad
+ d=O\big(1+\log_2(1+\gamma^{-1}\log(2k/\gamma))\big).
+\]
+The intended result of the comparison is $j=r+w$. For one coordinate let $P,Q$ be the two bin strings, most significant bit first.
+In slots $a=1,\ldots,d$ use the respective keys $P_{\le a}, Q_{<a}(1-Q_a)$. In slot $d+1$ use $P,Q$. Pad with distinct dummy keys. The only equal keys are at the first difference or at the equality slot. For each slot and key use fresh shared randomness consisting of a uniform $s$-bit tag and one fair bit. Each party sends its tag and bit. Merlin adds $w_i+1-P_a$ to his bit at ordinary slots and $w_i$ at other slots, modulo two. Both parties reorder their slots by the same fresh uniform XOR shift of the slot addresses. All randomness is separate across coordinates.
+
+Arthur seeks a unique equal-tag slot per coordinate and adds the two bits there to form $j_i$. Flag any failure, use $j=0$ on failure, finish the questions as prescribed and reject at the end in case of a flag. A spurious tag match anywhere has probability at most $n(L_0-1)2^{-s}\le\xi$. Otherwise $j=r+w$. Even given the samples and Arthur's coins the honest comparison strings have the following exact simulation. Pick a uniform slot per coordinate with a common random tag. All other tags are independent uniform, and all bits are independent fair bits. Indeed the true matched pair has sum $r_i+w_i$, uniform after averaging the independent $w_i$. All other pairs use independent pads. This simulation includes accidental matches.
+
+The shared key tables can use affine pairwise independent maps over $\F_2$ with enough input bits for the distinct keys of each slot. Apply a fresh uniform binary matrix and add an independent uniform vector. For two distinct keys the two outputs are independent uniform, which is the only joint distribution used within a slot. This also bounds the tape length for this implementation by a polynomial. As in the distribution model, the honest provers have their full distributions. Integer protocol lengths and the threshold cutoff can be hardwired for fixed parameters. For rational parameters one may round lengths up using rational upper bounds, or use a dyadic lower bound on the gap within a factor of two.
+
+\section{An encoding of a secret threshold}\label{h70enc}
+Let $\ell=n+\sigma$, $\mathcal Z=\F_2^\ell$ and $Q_0=2^\ell$. Take the least power of two $m_0\ge n+1$. Let $S$ act by cyclically shifting $m_0$ positions forward by one. Positions begin at zero. Use the finite group of tuples
+\[
+ (a,u,v,z)\in \mathbb Z/m_0\mathbb Z\times\F_2^{m_0}\times
+              \mathcal Z^{m_0}\times\mathcal Z ,
+\]
+with multiplication
+\[
+ (a,u,v,z)(a',u',v',z')=
+ (a+a',u+S^a u',v+S^a v',z+z'+u\cdot S^a v').
+\]
+The dot denotes addition of the selected strings. Associativity follows from bilinearity and invariance of the dot under simultaneous shifts. Zero is the identity and the inverse is $(-a,S^{-a}u,S^{-a}v,z+u\cdot v)$. Each group element is exactly
+$g=\log_2 m_0+m_0+(m_0+1)\ell$ bits, with every bit string valid.
+
+Fix $b,j$ and draw two independent uniform tokens $Z_0,Z_1\in\mathcal Z$. We describe an array with two entries per position $i$ indexed by $c\in\F_2$. A path $a=(a_i)\in\F_2^n$ selects the entries $(i,a_i)$. It will recover $Z_1$ if $a+j\in D_b$ and $Z_0$ otherwise.
+Define $P$ as the ordered product of $n$ instructions. At position $i$ the instruction chosen by $a_i$ is the pure shift by $\mathbf1_{a_i+j_i=b_i}$. Thus $P$ shifts by the score $s_a$ between zero and $n$.
+Let $U=(0,e_0,0,0)$, where $e_0$ is the first basis vector, and let $V=(0,0,v,0)$ with
+$v_t=Z_{\mathbf1_{t\ge n\theta}}$ for $0\le t<m_0$. Use the product
+\begin{equation}\label{h70word}
+                 P U P^{-1} V P U^{-1} P^{-1} V^{-1}.
+\end{equation}
+It equals $(0,0,0,v_{s_a})$ because conjugation moves $e_0$ to $e_{s_a}$ and the commutator reads that coordinate of $v$. Inverses of $P$ use the reversed list of inverse instructions. The order and the index read at every step are public and independent of $b,j$. Assign the four constant instructions to position one with identical alternatives at that step.
+
+Let $N=4n+4$ be the instruction count. Draw independent uniform group elements $R_1,\ldots,R_{N-1}$, with $R_0=R_N$ equal to the identity. At step $t$ replace both possible instructions $G_{t,c}$ by $R_{t-1}^{-1}G_{t,c}R_t$. For any fixed path the selected instructions are uniform subject only to their product. Indeed the selected prefix of length $N-1$ determines the internal masks bijectively. This statement concerns a single path, with all its selected entries visible. It imposes no independence between paths.
+
+For each $i,c$ concatenate the randomized instructions for that option, in public order, padding with zero group elements to eight slots. Append an independent uniform string $U_i\in\mathcal Z$ that is the same for both options at position $i$ and independent between positions. The resulting entry $E_{i,c}$ has
+\[
+ D=8g+\ell\quad\text{bits} .
+\]
+The target answer is $W=Z_1+\sum_i U_i$. For the analysis an auxiliary experiment sets $v_t=Z_1$ for every $t$, with all other rules unchanged. Call this the universal experiment.
+
+\begin{lemma}\label{h70path}
+For any fixed set of entries missing both options at some position, $W$ is independent uniform given those entries, even if both options are read at other positions. For a full path $a$ with $a+j\notin D_b$, $W$ is independent uniform given the path. For a full path with $a+j\in D_b$, the joint law of the path and $W$ is exactly that of the universal experiment. In all cases the marginal law of a single full path is independent of $b,j$.
+\end{lemma}
+\begin{proof}
+A missing position leaves an independent uniform $U_i$ in $W$. A failing path has a random instruction sequence with product specified by $Z_0$, independent of $Z_1$. A passing path has product specified by $Z_1$. The claim now follows from the bijection for the masks, independence of the pads, and the identical uniform marginals of the two tokens.
+\end{proof}
+
+\section{Messages and honest simulation}
+Set
+\[
+              L=(n+1)D+A+2\sigma .
+\]
+Arthur chooses $2n$ independent uniform $L$-bit strings $K_{i,c}$, independent of the samples. In the first exchange he sends $x$ to both provers and the entire $K$ only to Merlin. Both reply with their comparison strings. In the same reply Merlin includes $n$ blocks
+\[
+             M_i=K_{i,w_i}+P_i ,
+\]
+where $P_i$ are fresh independent uniform $L$-bit strings on the provers' shared tape. Write $m$ for the entire pair of first replies, including $M$ and the comparisons. Its length is $nL+A$. The first replies can be processed without sending any of Merlin's reply to Nimue.
+
+After forming $j$, Arthur constructs the encoding above. Independently for each $(i,c)$ he samples a uniform binary Toeplitz matrix $T_{i,c}$ of size $D$ by $L-D$, using independent fair bits on its diagonals. Set $H_{i,c}=[I_D\mid T_{i,c}]$. Send only to Nimue all seeds and the strings
+\begin{equation}\label{h70cipher}
+      C_{i,c}= E_{i,c}+H_{i,c}(K_{i,c}+M_i).
+\end{equation}
+There is no further question to Merlin. Nimue knows $w$ and the $P_i$. She unmasks entries $(i,w_i)$ using $H_{i,w_i}P_i$, multiplies their instructions in order, and adds the selected $U_i$ to the last register of the product. She sends that $\ell$-bit string. Arthur requires it to equal $W$ and checks the first flag. No decision is returned. All messages have specified lengths. Malformed replies may be mapped to fixed strings with an automatic rejection, without affecting the subsequent message pattern.
+
+\paragraph{Completeness and Arthur's simulator.}
+The probability of either a spurious tag match or a bad honest prediction is at most $2\xi$ on far inputs, by Section~\ref{h70samples}. Outside that event $w+j=r\in D_b$ and Nimue's answer equals $W$. For simulation draw all samples and verifier randomness, use the comparison simulator, and sample independent uniform strings for $M$. This is exact up to the final reply because the $P_i$ are fresh pads even given $K,w$. Generate the second question normally and use $W$ for the final reply. Coupling with the real execution gives distance at most $2\xi$, including flags, the decision, unused samples and all verifier coins.
+
+\paragraph{Individual simulators.}
+Sample the distributional questions as Arthur does and use the prover's own input and the shared tape for the first reply. Merlin additionally sees independent uniform $K$. For Nimue, even given her entire tape and the first questions and answers she sees locally, the unchosen masks in~\eqref{h70cipher} are uniform and independent of the chosen path conditional on the seeds. Indeed $K_{i,1-w_i}+K_{i,w_i}+P_i$ is fresh uniform for each $i$, and each hash is surjective. Sample the chosen instruction list using an independent uniform central token, a uniform prefix and the forced last element. Sample the $U_i$ independently. Fill the chosen ciphertexts using $P_i$, and fill all unchosen ciphertexts with independent uniform bits. Lemma~\ref{h70path} gives exactly the required marginal even on a comparison failure. Compute the reply honestly. This simulates the prover's own view without revealing the other transcript or the decision.
+
+\section{Soundness with entangled provers}\label{h70sound}
+Drop all rejection flags for an upper bound, keeping the fixed-length parsing convention. Assume a valid final answer is always returned by replacing any invalid answer by a fixed token. Fix the transmitted samples $x$. The posterior law of $b$ may now be biased. It is independent of $K$ and all initial prover systems. Neither prover has been sent anything else depending on $b$. Dependence of the entire first transcript on $K$ will be allowed.
+
+\subsection{First replies and Fourier expansion}
+Let $\rho_{K,m}$ be Nimue's subnormalised state including any local memory just after the first replies, indexed by the classical transcript $m$. We may make that transcript available to her for the upper bound. Then
+\begin{equation}\label{h70ns}
+ \rho_{K,m}\succeq0,\qquad \sum_m\rho_{K,m}=\rho,\qquad \tr\rho=1 ,
+\end{equation}
+where $\rho$ is independent of $K$. Summing over Merlin's first outcome applies a trace-preserving local operation on his side. Nimue's own first instrument receives only $x$, so its averaged output is independent of $K$. This proves~\eqref{h70ns} before adding any copy of $m$ to Nimue's side information. In the analysis $m$ simply indexes her next measurement. Classical shared coins can be fixed initially and averaged at the end.
+
+For a fixed seed array $H$, transcript $m$ and labels $b$, let $F_{b,m,H}(y)$ be the average of Nimue's POVM element for the correct answer $W$ on question $(H,E+y)$. Average over the fresh encoding randomness, including both tokens and pads. The array $y$ has $2n$ blocks of $D$ bits. The operator $F$ is a positive contraction. In the universal experiment write $F_{*,m,H}$. Both functions use exactly the same answering strategy on each possible question. The acceptance probability at fixed $x,b$ is
+\[
+ P_b=\E_{H,K}\sum_m\tr\!\left(\rho_{K,m}
+ F_{b,m,H}\big(H(K+\widetilde M)\big)\right),
+ \qquad \widetilde M_{i,c}=M_i ,
+\]
+where $H$ acts separately on all blocks and $\widetilde M$ is a function of $m$. Use the same definition for $P_*$. In particular $P_*\le1$.
+
+For a matrix-valued function $f$ on bit strings use the normalisation
+$\widehat f(\alpha)=\E_y(-1)^{\alpha\cdot y}f(y)$.
+The support of a frequency consists of the blocks where it is nonzero. Averaging $F$ over uniform $y$ outside a set $J$ makes the ciphertexts outside $J$ independent uniform. This gives the following two facts by Lemma~\ref{h70path}.
+\begin{enumerate}
+\item $\widehat F(0)=Q_0^{-1}I$, and all nonzero frequencies whose support misses a position have coefficient zero.
+\item Among frequencies with at most $n$ nonzero blocks the only remaining supports are full paths $a$. For such a path the coefficients are zero if $a+j(m)\notin D_b$, and otherwise equal the corresponding universal coefficients.
+\end{enumerate}
+For the first assertion, conditioning on the remaining entries still leaves $W$ uniform, so summing the POVM over its $Q_0$ outcomes yields $Q_0^{-1}I$ after averaging. For the second assertion average outside the path and then take its nonconstant Fourier coefficients.
+
+\subsection{\texorpdfstring{The cost of more than $n$ blocks}{The cost of more than n blocks}}
+We bound the total signed contribution $R_b$ of all frequencies of support size at least $n+1$, for either experiment. On the support of $\rho$ put
+$A_m(K)=\rho^{-1/2}\rho_{K,m}\rho^{-1/2}$. Thus $0\preceq A_m\preceq I$ and $\sum_m A_m=I$ on that support. Compress all effect operators to it. By the character orthogonality identity, valid entrywise even for noncommuting matrices,
+\begin{align}
+ \sum_{m,\beta}\tr(\rho\,\widehat A_m(\beta)^2)
+ &=\E_K\sum_m\tr(\rho A_m(K)^2)\le1, \label{h70mass}\\
+ \sum_\alpha\tr(\rho\,\widehat F_{b,m,H}(\alpha)^2)
+ &=\E_y\tr(\rho F_{b,m,H}(y)^2)\le1 .\nonumber
+\end{align}
+In the expansion, the term indexed by $m,\alpha$ contains an irrelevant sign $(-1)^{\alpha\cdot H\widetilde M}$ and the trace
+\[
+ \tr\big(\rho^{1/2}\widehat A_m(H^{\mathsf T}\alpha)
+                  \rho^{1/2}\widehat F_{b,m,H}(\alpha)\big).
+\]
+For Hermitian $B,C$ the absolute value of $\tr(\rho^{1/2}B\rho^{1/2}C)$ is at most
+$\sqrt{\tr(\rho B^2)\tr(\rho C^2)}$, by Hilbert--Schmidt Cauchy--Schwarz. Apply Cauchy--Schwarz again over $m,\alpha,H$, using seed probability as the weight. With $\mathcal H$ denoting the frequencies under consideration,
+\begin{equation}\label{h70high}
+ |R_b|^2\le 2^{nL+A}
+   \E_H\sum_{m,\alpha\in\mathcal H}
+    \tr(\rho\,\widehat A_m(H^{\mathsf T}\alpha)^2).
+\end{equation}
+Here the factor $2^{nL+A}$ counts all possible first replies. In particular the comparison strings are charged even when the cheaters use them to communicate information about $K$.
+
+For any nonzero $D$-bit vector $\alpha_0$, $H_{i,c}^{\mathsf T}\alpha_0$ has prefix $\alpha_0$ and a uniform tail of $L-D$ bits. To see uniformity, index the entries of $T$ by $T_{r,s}=t_{s-r}$. If $r_0$ is the least index with $(\alpha_0)_{r_0}=1$, the $s$th tail bit contains $t_{s-r_0}$ and otherwise only diagonals of smaller index. Exposing the bits in order gives one fresh fair bit at each step. Different blocks use independent seeds. The prefix array determines $\alpha$ uniquely. Consequently every possible $\beta$ has aggregate weight
+\[
+ \sum_{\alpha\in\mathcal H}\Pr_H(H^{\mathsf T}\alpha=\beta)
+                  \le 2^{-(n+1)(L-D)} .
+\]
+The functions $A_m$ are fixed before $H$ is sampled. Substituting~\eqref{h70mass} in~\eqref{h70high} gives the uniform estimate
+\begin{equation}\label{h70remainder}
+    |R_b|,\ |R_*|\le 2^{(nL+A-(n+1)(L-D))/2}=2^{-\sigma}.
+\end{equation}
+
+\subsection{Full paths and signed coefficients}
+For each $m,a$ let $u_{m,a}$ be the total real contribution of support exactly $a$ for transcript $m$ in the universal experiment, with the expectations over $H,K$ included. Write $\pi_m=\E_K\tr\rho_{K,m}$, so $\sum_m\pi_m=1$. The preceding decomposition yields
+\begin{align*}
+ P_b&= Q_0^{-1}+\sum_{m,a}\mathbf1_{a+j(m)\in D_b}u_{m,a}+R_b,\\
+ P_*&= Q_0^{-1}+\sum_{m,a}u_{m,a}+R_*.
+\end{align*}
+These contributions need not be positive. In the universal experiment for a fixed $m$, keep the actual hash arguments on a single path $a$, replacing the other hash outputs by independent uniform strings. This is a legitimate nonnegative acceptance contribution. Its expansion consists exactly of $\pi_m/Q_0+u_{m,a}$ since every nonempty proper subset of the path misses a position. Therefore
+\[
+ u_{m,a}\ge-\pi_m/Q_0,\qquad
+ \sum_{m,a}(u_{m,a})_+\le1+2^{-\sigma}+2^n/Q_0 .
+\]
+The second inequality uses $P_*\le1$ and~\eqref{h70remainder}. It explains the choice of an $n+\sigma$ bit token.
+
+For fixed $x$ the coefficients just bounded are independent of $b$. For each $m,a$ the string $a+j(m)$ is a fixed candidate. Thus
+\[
+ \E_{b\mid x}P_b
+ \le Q_0^{-1}+\mu(x)(1+2^{-\sigma}+2^n/Q_0)+2^{-\sigma}.
+\]
+Averaging and using~\eqref{h70mu} gives soundness error at most $3\xi+2\xi^2\le\delta$. There was no conditioning on unused samples, no assumption of honest comparison, and no requirement that a cheating strategy specify a path.
+
+\section{Resources and scope}
+Each Toeplitz seed costs $L-1$ bits. Besides sample indices, the first questions cost $2nL$ bits, the first answers $nL+A$ bits, the second question $2n(L-1+D)$ bits and the last answer $\ell$ bits. Since $\sigma=O(n)$, we have $D=O(n^2)$ and $L=O(n^3+A)$. Matrix multiplication, group operations and parsing all take polynomial time. This proves Theorem~\ref{h70main}. The result concerns the honest verifier and each individual honest prover. It does not provide malicious-verifier privacy, a simulator for colluding provers, or perfect simulation of Arthur on every far input.
+
+\paragraph{Independent finite checks.}
+The source after the end of the document includes a JavaScript verifier. Extract lines with prefix \texttt{\% J0 }, remove those five characters, and run the result with Node.js. The code directly evaluates the encoded product for every target, prediction and integer cutoff from zero to $n+1$ for $1\le n\le5$, with seeded masks and two-bit tokens. There are 9100 such cases and 208736 prefix inversions. It also tests 4650 nonzero-frequency and seed pairs for the transpose of the hash.
+
+A separate one-position test uses a Bell pair, two four-bit raw keys and one-bit entries. It enumerates both raw keys, both hash seeds, both tokens and the first measurement outcome. The four possible winning sets are represented by bits of an integer $d$. Entry $c$ is $Z_1$ if it wins and $Z_0$ otherwise, with one exception: for $d=0$ the second entry is $Z_0+Z_1$. This small encoding has the same single-path marginals required by the soundness lemma. It allows the high-support term to be nonzero. In four tests the residuals at $d=0$ are $1/64,0,0,-1/256$. The third test has a negative path contribution for each of 16 first transcripts. All probability sums in this test are dyadic and accumulated with integer numerators. The general bounds follow from the analytic argument above.
+\begin{thebibliography}{9}
+\bibitem{CPSTY} C. L. Canonne, S. Polgar, A. V. Singh, S. A. Thyagarajan and J. Q. Yang.
+\href{https://arxiv.org/pdf/2611.26951v1}{Verification of Statistical Properties: Redefining the Possible}. arXiv:2611.26951v1, 20 November 2026. Definitions 1.4, 1.6, 1.7, Theorem 5.2 and Open Problem 4.
+\bibitem{ECCC} The same authors, \href{https://eccc.weizmann.ac.il/report/2025/199/revision/2/download/}{ECCC TR25-199, revision 2}. Section 5.2.1, Open Problem 3.
+\end{thebibliography}
+\end{document}
+% J0 "use strict";
+% J0 // Direct finite checks. Vectors of bits are represented by little-endian integers.
+% J0 let seed=709913;
+% J0 function rnd(n){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed>>>8)%n}
+% J0 function ok(b,s){if(!b)throw Error(s)}
+% J0 const list=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+% J0 const pop=t=>t===0?0:1+pop(t&(t-1));
+% J0 let cases=0,chains=0,hashes=0;
+% J0 function group(m){
+% J0  // use two-bit tokens (values 0 to 3)
+% J0  let shift=(a,s)=>list(m,j=>a[(j-s+m)%m]);
+% J0  let add=(a,b)=>a.map((z,i)=>z^b[i]);
+% J0  let dot=(a,b)=>a.reduce((t,z,i)=>t^(z?b[i]:0),0);
+% J0  let zero=list(m,()=>0),I=[0,zero,zero,0],random=()=>[rnd(m),list(m,()=>rnd(2)),list(m,()=>rnd(4)),rnd(4)];
+% J0  let mul=([a,u,v,z],[b,r,t,w])=>[(a+b)%m,add(u,shift(r,a)),add(v,shift(t,a)),z^w^dot(u,shift(t,a))];
+% J0  let inv=([a,u,v,z])=>[(m-a)%m,shift(u,-a),shift(v,-a),z^dot(u,v)];
+% J0  let eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+% J0  let prod=L=>L.reduce(mul,I);
+% J0  return {zero,I,mul,inv,eq,random,prod}}
+% J0 for(let n=1;n<=5;n++){
+% J0  let m=2**Math.ceil(Math.log2(n+1)),{zero,I,mul,inv,eq,random,prod}=group(m);
+% J0  let U=[0,list(m,i=>+(i===0)),zero,0];
+% J0  for(let i=0;i<101;i++){
+% J0  let a=random(),b=random(),c=random();
+% J0  ok(eq(mul(a,inv(a)),I)&&eq(mul(inv(a),a),I)&&eq(mul(a,mul(b,c)),mul(mul(a,b),c)),"group")}
+% J0  for(let target=0;target<1<<n;target++)for(let cutoff=0;cutoff<=n+1;cutoff++){
+% J0  let z0=rnd(4),z1=z0^(1+rnd(3)),V=[0,zero,list(m,i=>i>=cutoff?z1:z0),0];
+% J0  let P=list(n,i=>[i,...list(2,c=>[+((target>>i&1)===c),zero,zero,0])]);
+% J0  let back=P.slice().reverse().map(([i,p,q])=>[i,inv(p),inv(q)]);
+% J0  let instructions=[...P,[0,U,U],...back,[0,V,V],...P,[0,inv(U),inv(U)],...back,[0,inv(V),inv(V)]];
+% J0  let R=[I,...list(instructions.length-1,random),I];
+% J0  let enc=instructions.map(([i,p,q],t)=>[i,...[p,q].map(x=>prod([inv(R[t]),x,R[t+1]]))]);
+% J0  for(let w=0;w<1<<n;w++){
+% J0  let path=enc.map(row=>row[1+(w>>row[0]&1)]),pass=n-pop(w^target)>=cutoff;
+% J0  ok(eq(prod(path),[0,zero,zero,pass?z1:z0]),"product");cases++;
+% J0  let last=I;
+% J0  for(let t=0;t<path.length;t++){
+% J0  let row=instructions[t];last=prod([inv(row[1+(w>>row[0]&1)]),last,path[t]]);
+% J0  ok(eq(last,R[t+1]),"prefix inverse");chains++}
+% J0  }}}
+% J0 function toe(D,L,seed,x){let z=x&((1<<D)-1);
+% J0  for(let r=0;r<D;r++)for(let s=0;s<L-D;s++)z^=(((seed>>(s-r+D-1))&(x>>(D+s)))&1)<<r;return z}
+% J0 for(let D=1;D<=4;D++)for(let L=D+1;L<=D+4;L++)for(let a=1;a<1<<D;a++){
+% J0  let seen=list(1<<L,()=>0);for(let seed=0;seed<1<<(L-1);seed++){
+% J0  let y=0;for(let i=0;i<L;i++)y|=(pop(a&toe(D,L,seed,1<<i))&1)<<i;
+% J0  seen[y]++;hashes++}
+% J0  for(let y=0;y<seen.length;y++)ok(seen[y]===((y&((1<<D)-1))===a?1<<(D-1):0),"transpose")}
+% J0 // One position, two one-bit entries and four-bit raw keys.
+% J0 // m contains an outcome on a Bell pair as well as bits of K.
+% J0 // Bob measures X or Z. Nimue is even given m. Each probability
+% J0 // is accumulated with denominator 4 before averaging the classical data.
+% J0 const L=4,SM=1<<(L-1),N=1<<L;
+% J0 function bell(kind){
+% J0  let hist=list(4,()=>list(N,()=>[0,0,0])),base=list(N,()=>0);
+% J0  for(let k=0;k<N;k++)for(let t=0;t<N;t++)for(let o of [0,1]){
+% J0  let axis=(k>>1)&1, m=o|(axis<<1)|((k^t)&8)|((([k^t,k,t,k^t][kind])&1)<<2);
+% J0  base[m]++;
+% J0  for(let h=0;h<SM;h++)for(let g=0;g<SM;g++){
+% J0  let y=toe(1,L,h,k^m),v=toe(1,L,g,t^m);
+% J0  for(let z0=0;z0<2;z0++)for(let z1=0;z1<2;z1++)for(let d=0;d<4;d++){
+% J0  let c0=y^((d&1)?z1:z0),c1=v^((d&2)?z1:z0)^(d?0:z1);
+% J0  function mass(a,b){
+% J0  let axis2=(m>>1&1)^(kind===3?(a&b):0);
+% J0  // guess is the final output for the matching-axis outcome o
+% J0  let guess=(m>>2&1)^([a^b,a^o,b^o^1,a&b][kind]);
+% J0  return 1+(axis===axis2?(guess===z1?1:-1):0)}
+% J0  let row=hist[d][m];row[0]+=2*mass(c0,c1);
+% J0  row[1]+=mass(c0,0)+mass(c0,1);row[2]+=mass(0,c1)+mass(1,c1);
+% J0  } }}
+% J0  let den=N*N*SM*SM*4*4*2;
+% J0  let sums=[0,0,0,0],rem=[0,0,0,0],neg=0;
+% J0  for(let m=0;m<N;m++){
+% J0  let b=base[m]*SM*SM*4*2;
+% J0  let u=hist[3][m][1]-b,v=hist[3][m][2]-b;
+% J0  ok(u>=-b&&v>=-b,"negative mass");
+% J0  if(u<0||v<0)neg++;
+% J0  for(let d=0;d<4;d++){
+% J0  let [full,left,right]=hist[d][m];
+% J0  ok(left===b+((d&1)?u:0)&&right===b+((d&2)?v:0),"support");
+% J0  sums[d]+=full;rem[d]+=full-left-right+b;
+% J0  }}
+% J0  for(let d=0;d<4;d++)ok((rem[d]/den)**2<=2**(L-2*(L-1)),"tail");
+% J0  return {value:sums.map(x=>x/den),tail:rem.map(x=>x/den),negative:neg}}
+% J0 let tests=list(4,bell);
+% J0 ok(tests.some(t=>t.negative>0)&&tests.some(t=>t.tail.some(x=>x!==0)),"degenerate");
+% J0 console.log(JSON.stringify({cases,chains,hashes,tests}));
+% J0

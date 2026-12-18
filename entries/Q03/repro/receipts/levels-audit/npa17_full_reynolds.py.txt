@@ -1,0 +1,23 @@
+Constructed exact full moment matrix: 868 ordered orbits 148
+Exact PD block and Reynolds contribution: trivial 7
+Exact PD block and Reynolds contribution: standard 9
+Exact PD block and Reynolds contribution: symmetric 3
+Exact PD block and Reynolds contribution: antisymmetric 3
+{
+  "K": 17,
+  "input_sha256": "0f4348951dcb8242fab60b4403a6f8c8869df2fc46bba1f3a0331a0d9af30f49",
+  "full_basis_size": 868,
+  "ordered_entry_orbits": 148,
+  "exact_full_reconstruction_entries_checked": 753424,
+  "exact_full_reconstruction_nonzero_residuals": 0,
+  "exact_identity_frame_reconstruction_entries_checked": 753424,
+  "matrix_positive_definite": true,
+  "representation_completeness_assumed": false,
+  "floating_point_used": false,
+  "objective_H": "126237889791/5000000000",
+  "objective_above_K_plus_2sqrtK": true,
+  "exact_squared_gap_witness": "563554414662023681/25000000000000000000",
+  "scope": "A feasible rational point of the real swap/permutation symmetric NPA2 relaxation; not a physical strategy.",
+  "elapsed_seconds": 16.21050524711609,
+  "status": "Exact positive small-block lifts reconstruct all full moment-matrix entries; NPA2 strictly exceeds the conjectured target at K=17."
+}

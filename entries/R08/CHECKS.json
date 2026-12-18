@@ -1,0 +1,66 @@
+{
+  "identifier": "CRY-01-R08",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C219",
+      "argv": [
+        "discussion-checks.py"
+      ],
+      "suite": "discussion",
+      "extended": false,
+      "output": "repro/receipts/discussion/discussion-checks.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:51:12Z",
+      "end": "2026-12-18T20:51:55Z",
+      "code": 0,
+      "seconds": 42.407,
+      "program_sha256": "a58adef866b5c71c0ac63e902d67c576fa77d9b54c82c64f7a6ce9565f979d63",
+      "generated": [
+        "discussion-checks.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "893b1625419bc3866c3414f6d8a860543e81ddd7f81f676196fcf9fad85a8d52",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/discussion/discussion-checks.py.txt",
+      "replay_sha256": "9e6642c5755a290e312682a03542b6e0e7d879398084f812882c5a61045d6810",
+      "published_log_sha256": "9e6642c5755a290e312682a03542b6e0e7d879398084f812882c5a61045d6810"
+    },
+    {
+      "id": "C220",
+      "argv": [
+        "coarse-checks.py"
+      ],
+      "suite": "coarse",
+      "extended": false,
+      "output": "repro/receipts/coarse/coarse-checks.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:51:57Z",
+      "end": "2026-12-18T20:52:21Z",
+      "code": 0,
+      "seconds": 23.922,
+      "program_sha256": "d8374cc6f9c2ba3b0eb03989ab62643d1fc4ecc067cdfa45b562eb8fec370e84",
+      "generated": [
+        "coarse-checks.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "7d066b4adab1ef7ce3ddd507b37b657ed0b3b556b83051b608260e90bf6d9656",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/coarse/coarse-checks.py.txt",
+      "replay_sha256": "53f371dfe1c801ef1c209a6573b9c09fdd9ce3f466624fa84293bb1edcc59bcd",
+      "published_log_sha256": "53f371dfe1c801ef1c209a6573b9c09fdd9ce3f466624fa84293bb1edcc59bcd"
+    }
+  ],
+  "supplementary": []
+}

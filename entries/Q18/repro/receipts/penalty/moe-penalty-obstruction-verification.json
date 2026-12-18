@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "arithmetic": "Gaussian integers, Fraction, and integer square-root enclosure",
+  "K": 5,
+  "dimensions": [
+    4,
+    4,
+    4
+  ],
+  "measurement_type": "Exact Hermitian contractions, hence valid binary POVMs",
+  "Gershgorin_rows": 40,
+  "minimum_integer_Gershgorin_margin": "19613995333",
+  "near_reflection_Gershgorin_rows": 40,
+  "operator_bound": "0 < I-B_i^2,I-C_i^2 <= (1/100000) I",
+  "spectral_sign_replacement_norm_bound": "1/100000 per measurement",
+  "projectivization_score_error_bound": "1/5000",
+  "projective_strong_penalty_excess_lower_bound": "199/5000",
+  "Clifford_basis_vector_relations": 960,
+  "state_norm_integer": "10000000000037208",
+  "X": {
+    "numerator": "4969039261277646425037277",
+    "denominator": "1000001000003720803720800"
+  },
+  "Z": {
+    "numerator": "95195906060905933246615878693883",
+    "denominator": "25000050000118020186040093020000"
+  },
+  "H": {
+    "numerator": "4571291912892263037785592283871",
+    "denominator": "520834375002458753875835271250"
+  },
+  "disagreement_D": {
+    "numerator": "29804343939684167683584586406117",
+    "denominator": "25000050000118020186040093020000"
+  },
+  "strong_penalty_excess_interval": [
+    {
+      "numerator": "6921579353601662367381741917896914092222433039443401071987177276715873",
+      "denominator": "166667000000786801240267286800000000000000000000000000000000000000000000"
+    },
+    {
+      "numerator": "10382369030402493551072612876845371138368747487195495564511053807910751",
+      "denominator": "250000500001180201860400930200000000000000000000000000000000000000000000"
+    }
+  ],
+  "excess_lower_bound": "1/25",
+  "original_MoE_conjecture_gap_lower": {
+    "numerator": "724244194336521343055249968927974606384222213617332986390387057051",
+    "denominator": "1041668750004917507751670542500000000000000000000000000000000000000"
+  },
+  "eta_3_over_5_excess_lower": {
+    "numerator": "41728808311165698068729382449900787231138905265332060216125217681",
+    "denominator": "2083337500009835015503341085000000000000000000000000000000000000000"
+  },
+  "not_an_original_MoE_counterexample": true,
+  "additional_analytic_K4_counterexample": {
+    "dimensions": [
+      4,
+      1,
+      4
+    ],
+    "eta": "2/3",
+    "R": "9/10",
+    "score": "(67+3 sqrt(313))/15",
+    "target": "8",
+    "exact_separation": "9*313=2817 >2809=53^2"
+  },
+  "certificate_sha256": "1fadedce7f520c15ce367133f1e4c4376945e963aa33e5b91e9e6570aac4c919",
+  "checker_sha256": "1905940a5f53d7a55f7c435fc6ff246a7c47cf59a9a727044339bac14150dead"
+}

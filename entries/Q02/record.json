@@ -1,0 +1,233 @@
+{
+  "id": "Q02",
+  "title": "Unrestricted physical success probabilities for finitely many keys",
+  "topic": "Quantum guessing, encryption and moment bounds",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "eight-observables",
+    "nine-observables",
+    "sixteen-observables",
+    "forty-tests",
+    "seventy-tests",
+    "level-two"
+  ],
+  "check_suites": [
+    "seventy",
+    "forty",
+    "four-gap",
+    "nine",
+    "level-two",
+    "nine-audit",
+    "levels-audit",
+    "face-audit"
+  ],
+  "commands": [
+    {
+      "suite": "seventy",
+      "argv": [
+        "check.py"
+      ],
+      "extended": true,
+      "output": "repro/seventy/range.txt",
+      "contains": "PASS 29"
+    },
+    {
+      "suite": "seventy",
+      "argv": [
+        "check.py",
+        "70"
+      ],
+      "extended": true,
+      "output": "repro/seventy/endpoint.txt",
+      "contains": "PASS 1"
+    },
+    {
+      "suite": "seventy",
+      "argv": [
+        "agreement.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/seventy/agreement.py.txt"
+    },
+    {
+      "suite": "forty",
+      "argv": [
+        "exact.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/forty/exact.py.txt"
+    },
+    {
+      "suite": "four-gap",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/four-gap/check.py.txt"
+    },
+    {
+      "suite": "four-gap",
+      "argv": [
+        "young.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/four-gap/young.py.txt"
+    },
+    {
+      "suite": "nine",
+      "argv": [
+        "verify-moe9-certificate.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/nine/verify-moe9-certificate.py.txt"
+    },
+    {
+      "suite": "nine",
+      "argv": [
+        "verify-moe9-blocks.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/nine/verify-moe9-blocks.py.txt"
+    },
+    {
+      "suite": "level-two",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/level-two/check.py.txt"
+    },
+    {
+      "suite": "level-two",
+      "argv": [
+        "fixed.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/level-two/fixed.py.txt"
+    },
+    {
+      "suite": "nine-audit",
+      "argv": [
+        "verify-moe9-blocks-independent.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/nine-audit/verify-moe9-blocks-independent.py.txt"
+    },
+    {
+      "suite": "nine-audit",
+      "argv": [
+        "verify-moe9-independent.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/nine-audit/verify-moe9-independent.py.txt"
+    },
+    {
+      "suite": "levels-audit",
+      "argv": [
+        "npa17_author_model_audit.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/levels-audit/npa17_author_model_audit.py.txt"
+    },
+    {
+      "suite": "levels-audit",
+      "argv": [
+        "npa17_full_reynolds.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/levels-audit/npa17_full_reynolds.py.txt"
+    },
+    {
+      "suite": "levels-audit",
+      "argv": [
+        "verify-moe8-16-duals-independent.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/levels-audit/verify-moe8-16-duals-independent.py.txt"
+    },
+    {
+      "suite": "face-audit",
+      "argv": [
+        "face_alt.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/face-audit/face_alt.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. Towards Unconditional Uncloneable Encryption. Quantum 10, 2157 (2026)",
+      "url": "https://doi.org/10.22331/q-2026-07-08-2157"
+    },
+    {
+      "title": "Pierre Botteron, Sébastien Designolle, Omar Fawzi. Pauli Encodings & Unclonable Encryption. arXiv:2607.28602v2 (2026)",
+      "url": "https://arxiv.org/abs/2607.28602v2"
+    },
+    {
+      "title": "Clayton Conway. Exact Operator-Valued NPA Bounds and the 3-dB Unheralded Loss Cliff for Pauli Unclonable Encryption, with Typicality-Sliced Shortened-Hamming Thresholds for Noisy Certified Deletion. Zenodo, version 1.0.0 (2026), Theorem 1(1)",
+      "url": "https://doi.org/10.5281/zenodo.25157931"
+    },
+    {
+      "title": "Miguel Navascués, Stefano Pironio, Antonio Acín. A convergent hierarchy of semidefinite programs characterizing the set of quantum correlations. arXiv:0803.4290 (2008)",
+      "url": "https://arxiv.org/abs/0803.4290"
+    },
+    {
+      "title": "Botteron et al., Quantum 10, 2157, page 12",
+      "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    },
+    {
+      "title": "arXiv 2607.28602v2, page 24",
+      "url": "https://arxiv.org/pdf/2607.28602v2#page=24"
+    },
+    {
+      "title": "Conway, Zenodo concept record",
+      "url": "https://doi.org/10.5281/zenodo.25157930"
+    },
+    {
+      "title": "Pierre Botteron. The Anticommuting Candidate for Unclonable Encryption Is Insecure. arXiv:2612.27196v1 (2026)",
+      "url": "https://arxiv.org/abs/2612.27196v1"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 3.1",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=7"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 4.1",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=8"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 4.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=9"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Proposition 5.1 and Theorem 5.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=10"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Appendix A",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=16"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Appendix B.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=18"
+    }
+  ],
+  "scope": "The fourth-level gap at 71 marks the end of this proof of physical equality. It supplies no physical violation at 71. At degree five Botteron proves equality through 76. The comparison leaves 77 through 178 unsettled. The trivial one-key case is treated separately.",
+  "dependencies": [
+    "NumPy",
+    "Node.js"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-Q02",
+  "collection_id": "CRY-01",
+  "statement": "For a uniformly chosen key, the optimal physical probability of joint success is $p_K=(1+1/\\sqrt K)/2$ for $1\\le K\\le70$. We give an attaining strategy and verify matching upper bounds by finite moment certificates.",
+  "relation_to_prior_work": "Botteron et al., Section 4.2 and Theorem 9, already prove the noiseless bound through seven keys. Conway's Theorem 1(1) explicitly extends their identity to noise. Botteron, Designolle and Fawzi report third-level numerical checks through forty. The claims for larger key counts rely on exact finite certificates. Botteron, Theorem 4.1 and Appendix B.2, gives equality through 76 keys, with degree-five squares for 71 through 76. Our fourth-level proof ends at 70. Combining the two bounds with the construction in CRY-01-Q01 leaves 77 through 178 undecided by this comparison.",
+  "additional_check": "S022",
+  "additional_checks": [
+    "S022"
+  ]
+}

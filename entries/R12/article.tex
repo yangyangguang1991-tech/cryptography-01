@@ -1,0 +1,85 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={A directed-cycle criterion for asymmetric flags},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{R12-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-R12}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{A directed-cycle criterion for asymmetric flags}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+On matches Eve sees one common flag and on errors the ordered pair. With positive diagonal masses $d_i$, absence of a directed cycle with $\prod P_{ij}<\prod d_i$ characterizes zero intrinsic information and separability of the corresponding coherent state. A violating cycle of length two or three suffices for positive key.
+\end{abstract}
+
+\section{Argument}
+Any zero off-diagonal entry already violates a two-cycle inequality because both diagonal masses are positive. For the remaining case all off-diagonal entries are positive. The logarithmic edge weights are $\log(P_{ij}/d_i)$. Nonnegative cycle sums permit vertex potentials and hence a rank-one table with diagonal $d_i$ dominated entrywise by $P$. Pool the common flag with the required portions of the known errors, leaving residual point masses. This gives conditional independence. Conversely let $Q^w$ be the rank-one slices of an erasure. The common flag gives $Q^w_{ii}=\lambda_w d_i$ with $\sum_w\lambda_w=1$. On a cycle $C$ of length $h$ write $i^+$ for the successor. By H\"older and rank one,
+\[
+ \Big(\prod_{i\in C}P_{i,i^+}\Big)^{1/h}
+ \ge\sum_w\Big(\prod_{i\in C}Q^w_{i,i^+}\Big)^{1/h}
+ =\sum_w\lambda_w\Big(\prod_{i\in C}d_i\Big)^{1/h}.
+\]
+This includes a diagonal split across several outputs. Phase averaging the corresponding product vectors realizes the separable decomposition. Two-letter violation is the usual crossed-mass test. A three-letter violation requires its own grouped filter.
+
+\section{Scope and limitations}
+On at most three symbols the short cycles exhaust simple cycles. On four cyclic labels take weights $1,1/2,4,4$ by displacement. All short tests pass and the forward four-cycle has product $1/16$. The longer-cycle positive-key question is left open. The equivalence uses one common matching flag and distinct ordered error flags. Other disclosures need a separate analysis.
+
+\newpage \section{Relation to prior work}
+The comparison uses the classical positivity criterion of Gohari, Günlü and Kramer and the flag models in the recent QKD literature. The key-generation implication of the cycle test is restricted to the indicated short cycles~\cite{prior1,prior2,prior3,prior4}.
+
+The separability equivalence follows also from Tomar~\cite{tomar}, Lemmas 6.3 and 7.4, in coherence rank one. We give the specialization explicitly in the directed-cycles paper. Zero intrinsic information and positive key for short violations require the separate classical arguments.
+
+\paragraph{Supporting manuscript.} See~\cite{cry1} for details and the scope of the argument.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Cycle products for a common match flag}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/R12/papers/directed-cycles/main.pdf}{CRY-01-R12}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Amin Gohari, Onur Günlü, Gerhard Kramer. \emph{Coding for Positive Rate in the Source Model Key Agreement Problem}. \href{https://arxiv.org/abs/1709.05174v7}{arXiv:1709.05174v7 (2020)}. \href{https://arxiv.org/pdf/1709.05174\#page=9}{p. 9}.
+\bibitem{prior2} Shin Sun, Daniel Bhatti, David Elkouss. \emph{Existence of bound secrecy in six-state quantum key distribution}. \href{https://arxiv.org/abs/2611.37185v2}{arXiv:2611.37185v2 (2026)}.
+\bibitem{prior3} Ansh Mishra, Aryan Senthilkumar. \emph{Resolution of the BB84 bound-secrecy problem and exact limits of classical key distillation}. \href{https://arxiv.org/abs/2612.06566v1}{arXiv:2612.06566v1 (2026)}.
+\bibitem{prior4} Ueli Maurer, Stefan Wolf. \emph{Unconditionally Secure Key Agreement and the Intrinsic Conditional Information}. \href{https://crypto.ethz.ch/publications/MauWol99a.html}{IEEE Transactions on Information Theory 45 (1999), 499--514}.
+\bibitem{tomar} Tejasvi Singh Tomar. \emph{The PPT$^2$ conjecture through a qutrit: diagonal-unitary twirls when the coherence matrix has rank at most two}. \href{https://www.mefyi.com/papers/ppt2-qutrit-twirls/}{Public manuscript}, \href{https://www.mefyi.com/papers/ppt2-qutrit-twirls/ppt2-qutrit-twirls.pdf\#page=37}{Lemmas 6.3 and 7.4, pp.~37--40}.
+\end{thebibliography}
+\end{document}

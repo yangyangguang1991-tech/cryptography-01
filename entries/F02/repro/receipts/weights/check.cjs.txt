@@ -1,0 +1,1 @@
+{"weights":2053,"norms":719,"intersections":1680,"one":384,"graphs":161764,"nonzero":143644}

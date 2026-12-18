@@ -1,0 +1,95 @@
+{
+  "id": "Q29",
+  "title": "Two parity representations and bounded-degree Majorana products",
+  "topic": "Quantum guessing, encryption and moment bounds",
+  "category": "Reduction",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "parity-representation",
+    "complementary-labels"
+  ],
+  "check_suites": [
+    "incidence",
+    "basis"
+  ],
+  "commands": [
+    {
+      "suite": "incidence",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/incidence/check.py.txt"
+    },
+    {
+      "suite": "basis",
+      "argv": [
+        "verify.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/basis/verify.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. Towards Unconditional Uncloneable Encryption. Quantum 10, 2157 (2026)",
+      "url": "https://doi.org/10.22331/q-2026-07-08-2157"
+    },
+    {
+      "title": "Pierre Botteron, Sébastien Designolle, Omar Fawzi. Pauli Encodings & Unclonable Encryption. arXiv:2607.28602v2 (2026)",
+      "url": "https://arxiv.org/abs/2607.28602v2"
+    },
+    {
+      "title": "Seyoon Ragavan. Efficient Unclonable Encryption from Pauli Eigenstates. arXiv:2607.21811v2 (2026)",
+      "url": "https://arxiv.org/abs/2607.21811v2"
+    },
+    {
+      "title": "Botteron et al., Quantum 10, 2157, page 12",
+      "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    },
+    {
+      "title": "arXiv 2607.28602v2, page 24",
+      "url": "https://arxiv.org/pdf/2607.28602v2#page=24"
+    },
+    {
+      "title": "Pierre Botteron. The Anticommuting Candidate for Unclonable Encryption Is Insecure. arXiv:2612.27196v1 (2026)",
+      "url": "https://arxiv.org/abs/2612.27196v1"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 3.1",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=7"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 4.1",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=8"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 4.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=9"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Proposition 5.1 and Theorem 5.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=10"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Appendix A",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=16"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Appendix B.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=18"
+    }
+  ],
+  "scope": "Algebraic representation does not alone control the row weights. The advantage claim requires that additional bound and does not classify every Pauli ensemble.",
+  "dependencies": [
+    "NumPy"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-Q29",
+  "collection_id": "CRY-01",
+  "statement": "A family of reflections with pairwise commuting or anticommuting signs admits a two-way isometric parity representation. For encryption assume tracelessness for each key. A uniformly bounded product length on keys of fixed positive total prior mass suffices for a constant advantage in the construction. The constructions preserve scores in both directions without requiring mutually inverse unitaries.",
+  "relation_to_prior_work": "The comparison is with Clifford encodings and the Pauli framework of Botteron and coauthors. The representation argument preserves the commutation signs and the specified incidence constraints. Ragavan studies a related Pauli encryption protocol. Botteron's Appendix A gives equivalent local reflection data for the two-source score. The calculation here treats the graph-dependent sign relations and the resulting weighted score."
+}

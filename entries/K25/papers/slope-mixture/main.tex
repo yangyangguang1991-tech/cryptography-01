@@ -1,0 +1,234 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={A mixture of slopes extends the exact product-score interval for the four-letter source},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{slope-mixture-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 150}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\title{A mixture of slopes extends the exact product-score interval for the four-letter source}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We optimize a fixed mixture of independent pairs of words for comparison with the raw absolute moments of a four-letter source. A family with equal light and heavy diagonals and variable off-diagonal ratio attains the earlier lower bound up to scaled mass $e^2/2-e^{-2}/8$. We prove sharpness of that endpoint within this construction and give an additional upper bound at all larger masses. The comparison applies to real product scores.
+\end{abstract}
+
+Our source model is the four-letter example of \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf\#page=15}{Renner and Wolf, Section 5}, as studied in \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{Khesin, Tung and Vedula, Section 7}.
+
+\section{Statement}
+Take the source in \cite[Section 7]{ktv}, multiply masses by eight and scale both heavy rows and columns by $1/\sqrt2$, as in \cite{lower}. Put $\tau=8a/\sqrt2>0$. The two labels in parentheses are shared. Each bracketed label occurs on a single cell. With $M_z$ the restriction to label $z$, the sum $P=\sum_zM_z$ is
+\[
+ \begin{pmatrix}
+ 1(0)&1(1)&\tau[02]&\tau[03]\\
+ 1(1)&1(0)&\tau[12]&\tau[13]\\
+ \tau[20]&\tau[21]&1(0)&0\\
+ \tau[30]&\tau[31]&0&1(1)
+ \end{pmatrix}.
+\]
+For $n\ge1$ take any integrable family of nonnegative rank-at-most-one matrices $\int L_\omega\,d\mu=P^{\otimes n}$ on the two whole words. Take the infimum $C_n$ over these mixtures of the least uniform factor in
+\[
+ \int |U^\top L_\omega V|\,d\mu
+ \ \le\ C_n^{\rm test}\sum_{z^n}|U^\top(\otimes_i M_{z_i})V|
+\]
+for all real product scores $U=\otimes_i U_i$, $V=\otimes_i V_i$. Include tests with zero right side. The scaling is invertible on scores and matrices and acts separately on each coordinate. No independence across sites is required of the summands.
+
+Write $a_0=e^{-2}$, $\tau_*=1/(2a_0)-a_0/8$.
+\begin{thm}\label{thm}
+For $\sqrt{153}/8\le\tau\le\tau_*$ and every $n\ge1$,
+\[
+                       C_n=\left(1+\frac1{4\tau^2}\right)^{n/2}.
+\]
+For $\tau\ge\tau_*$ we have
+\[
+ C_n\le \left(1+\frac{1}{\tau}
+          \min\left\{\frac{a_0}{4},\frac{\sqrt{\tau^2+1}-\tau}{2}\right\}
+        \right)^n.
+\]
+\end{thm}
+The lower bound is the tensor obstruction of \cite{lower}. The first interval continues the one in \cite{sharp}. We first reduce all one-copy real scores to a one-parameter test. All upper bounds then pass to product scores by taking independent products of the mixtures.
+
+\section{A sufficient family of one-copy tests}
+For each $h=2,3$ use nonnegative rank-one matrices supported on $0,1,h$ with a light block constant $r$, a heavy diagonal $w$, and private entries $s$ in column $h$ and $u$ in row $h$. Thus
+\[
+          L=\begin{pmatrix} r&r&s\\ r&r&s\\ u&u&w \end{pmatrix},
+          \qquad rw=su.
+\]
+Use the same measure for each $h$ with
+\[
+       \int r=\tfrac12,\qquad \int w=1,\qquad \int s=\int u=\tau.
+\]
+The sum is $P$. For a proposed single-site factor $C>1$ put $T=C\tau$.
+\begin{lem}\label{test}
+Assume $T\ge1$ and $T^2-\tau^2\ge1/4$. The comparison with factor $C$ holds for all real scores if and only if
+\begin{equation}\label{cancel}
+ \frac12+\int|w-r+\epsilon(s/t-u t)|
+          \le T(t+t^{-1})\qquad (t>0,\ \epsilon=\pm1).
+\end{equation}
+\end{lem}
+\begin{proof}
+Necessity follows by taking the one shared label with a single matching light cell and heavy diagonal, for example $U=e_0+\epsilon t e_2$, $V=-e_0+\epsilon t^{-1}e_2$. For sufficiency normalize $U_0+U_1=V_0+V_1=1$ by homogeneity, passing to zero sums by continuity. Write
+\[
+ X=|U_0|+|U_1|,\quad Y=|V_0|+|V_1|,\quad
+ \lambda=(U_0-U_1)(V_0-V_1),\quad M=\max(1,|\lambda|).
+\]
+Then $X,Y\ge1$, $XY\ge M$. On a given heavy letter let $W$ be $(1+\lambda)/2$ or $(1-\lambda)/2$ respectively, and write $A=U_h$, $B=V_h$, $H=AB$. Its contribution to the difference of scaled raw budget and mixture is
+\[
+         C|W+H|+T(X|B|+Y|A|)-\int |r+wH+sB+uA|.
+\]
+For any measurable sign $\sigma$ use $r',w',s',u'$ for the integrals of $r,w,s,u$ against $\sigma$. To dominate the integral of the absolute value it suffices to dominate every such signed integral. For fixed signs $\alpha,\beta$ of $A,B$, a lower bound on the signed difference is
+\begin{equation}\label{conc}
+ C|W+H|-r'-w'H+
+  2\sqrt{|H|}\sqrt{(TX-\beta s')(TY-\alpha u')}.
+\end{equation}
+This is arithmetic-geometric mean. All factors are positive. On each sign ray cut by $H=-W$ this is concave on the resulting intervals and grows to infinity at the unbounded end, since $|w'|\le1<C$. Thus it suffices to check $H=0,-W$. At zero the bound is at least $C|W|-1/2$.
+
+For $0\le W\le1$, our target is $W-1/2$. At $H=-W$ use $X=Y=1$ to lower bound \eqref{conc}. Subtracting the target gives a concave function of $W$. At zero the assertion follows from $r'\le1/2$. At one it follows from \eqref{cancel} because the signs are opposite and the infimum of the two private costs over $|A|=t$, $|B|=1/t$ is exactly the geometric mean bound. More explicitly, replace the absolute value in \eqref{cancel} by $-\sigma$ times its argument before taking this infimum. The complementary weights add to one, giving the desired result for $M=1$.
+
+If $M>1$, put $p=1+q$ and $M=1+2q$ with $q>0$. The weights are $p$ and $-q$. We seek respective bounds $1/2,-1/2$, which hold at $H=0$. At $W=p$, $H=-p$, put $a=\beta s'$, $b=\alpha u'$. If $a,b\le0$, the private term in \eqref{conc} is at least $2T\sqrt{pM}\ge 2p$, which covers $1/2+r'-p w'\le1+p$. Otherwise
+\[
+             (TX-a)(TY-b)\ \ge\ p(T-a)(T-b).
+\]
+To see this, decrease $XY$ to $M$ while preserving $X,Y\ge1$. With $Y=M/X$, the only nonconstant terms of the product are $-TbX-TaM/X$. If $a,b\ge0$ this is concave in $X$. For opposite signs it is monotone. The minimum is at an endpoint. There, $TM-a\ge p(T-a)$ and $TM-b\ge p(T-b)$ since $|a|,|b|\le\tau\le T$. Thus the private term is at least $p$ times its old lower bound at $W=1$, covering $p(1/2+r'-w')\ge1/2+r'-p w'$.
+
+At $W=-q$, $H=q$, the private term is at least
+\[
+    2\sqrt{q(T-\tau)(TM-\tau)}
+           \ \ge\ 2q\sqrt{2T(T-\tau)}\ \ge\ q,
+\]
+using $X+Y\le XY+1$ and $2T(T-\tau)\ge T^2-\tau^2\ge1/4$. This covers $r'+qw'-1/2$. The lemma follows.
+\end{proof}
+
+\section{Continuous slopes and the endpoint of their exact interval}
+Choose a positive measure $\nu$ of mass $1/2$ on $0<a\le1$ with finite reciprocal moment. For each $h$ use the following summands:
+\begin{itemize}
+\item At slope $a$ take $r=w=1$, $(s,u)=(a,1/a)$ or $(1/a,a)$ with equal weights, integrated against $\nu$.
+\item Add two matrices with $r=0$, $w=1/4$, and $(s,u)=(s_0/2,0)$ or $(0,s_0/2)$, where
+\[
+          s_0=2\tau-\int(a+1/a)\,d\nu\ge0.
+\]
+\end{itemize}
+These satisfy all the mass and rank conditions. In \eqref{cancel} the two orientations and signs reduce to the larger case $0<t\le1$, $\epsilon=1$. Indeed the slope pairs have even average under reversing $\epsilon$ and interchanging $t,1/t$. The two remaining terms have average absolute value proportional to the maximum of a constant times $t+t^{-1}$ and the absolute value of a positive constant plus a multiple of $\epsilon(t^{-1}-t)$. The latter is largest for the given choice.
+
+Set
+\[
+ Z(t)=\frac{t^2}{1+t^2},\qquad
+ f(Z)=\frac{\sqrt{Z(1-Z)}}{2},\qquad
+ L(Z)=\int\min\{a,(a+1/a)Z\}\,d\nu(a).
+\]
+After dividing the left side of \eqref{cancel} by $t+t^{-1}$ and subtracting $\tau$, the excess is exactly
+\begin{equation}\label{excess}
+     f(Z(t))-L(Z(t))+\frac{(t/2-s_0 t^2)_+}{1+t^2}.
+\end{equation}
+The first term is the contribution of the unmatched heavy family. At a slope $a$, averaging the two absolute values and subtracting $(a+1/a)/2$ after division gives $-(a+1/a)Z$ for $t\le a$ and $-a$ for $t\ge a$. The last term follows by taking the sum $|1/4+s_0/(2t)|+|1/4-s_0t/2|$ in the two extra matrices.
+
+For $a_0\le b\le\sqrt5-2$ first take $d\nu_b=da/(4a)$ on $[b,1]$. Its mass is $\frac14\log(1/b)\le1/2$ and its slope moment is
+\[
+             S_b=\int(a+1/a)d\nu_b=(1/b-b)/4\ge1.
+\]
+For the corresponding function $L_b$ one has
+\[
+ f(Z(t))-L_b(Z(t))=
+ \begin{cases}
+ \displaystyle b/4-\frac{(t-b)^2}{4b(1+t^2)},&0<t\le b,\\
+ b/4,& b\le t\le1 .
+ \end{cases}
+\]
+For $t\le b$ use $L_b(Z)=S_b Z$. For $b<t<1$ the derivative of $L_b$ with respect to $Z$ is $\int_t^1 (a+1/a)\,da/(4a)=(1/t-t)/4=f'(Z(t))$. To reach mass exactly $1/2$, interpolate $\nu_b$ with the measure of mass $S_b/2$ at $a=1$. This preserves $S_b$ and can only increase $L_b(Z)$ on $[0,1/2]$ since the latter measure gives $S_b Z$. At $b=a_0$ use $\nu_b$ itself.
+
+If $s_0\ge3/(4b)$ the excess \eqref{excess} is at most $b/4$ everywhere. The extra term vanishes for $t\ge b$ and for $t\le b$ we use
+\[
+              4b(t/2-s_0t^2)_+\le(t-b)^2
+\]
+by $(2t-b)^2\ge0$. When $b$ runs from $\sqrt5-2$ down to $a_0$, the choice
+\[
+ \tau=\frac{1}{2b}-\frac b8,\qquad
+ T=\tau+\frac b4,\qquad T^2-\tau^2=\frac14
+\]
+covers the interval from $\tau_1=1/(2(\sqrt5-2))-(\sqrt5-2)/8$ to $\tau_*$. Indeed $s_0=2\tau-S_b=3/(4b)$. The lemma gives the matching factor $C=T/\tau$. Keeping $b=a_0$ and increasing $\tau$ gives the first upper bound beyond $\tau_*$.
+
+For the remaining interval $\sqrt{153}/8\le\tau\le\tau_1$ choose $\nu$ of mass $1/2$ at one and put $T=\sqrt{\tau^2+1/4}$, $\eta=T-\tau$. Now $s_0=2\tau-1$ and the excess equals
+\[
+    \frac{\max\{t-2\tau t^2,\ t/2-t^2\}}{1+t^2}.
+\]
+The first branch is at most $\eta$ since $4\eta(2\tau+\eta)=1$. The second branch is at most $\eta$ since $4\eta(1+\eta)\ge1/4$, with equality at $\tau_1$. This completes the exact interval of Theorem~\ref{thm}.
+
+\paragraph{Limitation of this construction.}
+For every slope measure above, put a probability law on $[a_0,1]$ with density $k(1+t^{-2})$ and an atom $k(a_0+1/a_0)$ at $a_0$, where $k=a_0/2$. Then $\mathbb E f(Z(t))=3k/2$ and
+\[
+ \mathbb E\min\{a,(a+1/a)Z(t)\}=
+    \begin{cases}a,&a<a_0,\\ 2k,&a\ge a_0.\end{cases}
+\]
+Indeed for $a\ge a_0$ the $Z$ integral up to $a$ inclusive is $ka$ and the mass above is $k(1/a-a)$. Thus \eqref{excess} has supremum at least $k/2=a_0/4$ for any $\nu$ of mass $1/2$. This rules out extending exact attainment past $\tau_*$ with these equal-diagonal slope matrices and the indicated two other summands. It does not preclude different mixtures.
+
+\section{An alternative for larger mass}
+Take one matrix of constant light block $1/2$, private entries $\tau/2$ in the two heavy columns, all other entries zero. Add its transpose. For each heavy $h$ take a matrix with $1/2$ on the heavy diagonal, both private entries in column $h$ equal to $\tau/2$, and zeros elsewhere. Add its transpose. Each of the six summands has rank one and they sum to $P$. Use
+\[
+            T=(\tau+\sqrt{\tau^2+1})/2,\qquad C=T/\tau,
+               \qquad 4T(T-\tau)=1.
+\]
+Normalize scores and write $W,A,B,X,Y,H$ as before. Split the light constant using $W_2+W_3=1$ in the first two absolute values and apply the triangle inequality. This bounds the total mixture by the sum over $h$ of
+\[
+       \frac{|W+\tau A|+|W+\tau B|+|H+\tau A|+|H+\tau B|}{2}.
+\]
+Subtract this expression from the scaled raw budget. For each of the four absolute values take a fixed sign, then apply arithmetic-geometric mean to the private costs as in Lemma~\ref{test}. The two coefficients subtracted from $TX,TY$ have absolute value at most $\tau$, and the coefficient of $H$ has absolute value at most one. Thus the same concavity and growth argument reduces to $H=0,-W$. At zero the signed endpoint bound is at least $(C-1)|W|$. At $H=-W$ the displayed sum becomes
+\[
+          \max\{|W|,\tau|A|\}+\max\{|W|,\tau|B|\}.
+\]
+If both private terms attain the maxima, the private budget suffices. If both constant terms attain them, use $T(X|B|+Y|A|)\ge2T\sqrt{XY|W|}\ge2|W|$ since $XY\ge M\ge |W|$ and $T\ge1$. In the mixed case, say $\tau|A|+|W|$, the budget after covering $\tau|A|$ is at least
+\[
+ 2\sqrt{TX(TY-\tau)|W|}\ge 2\sqrt{T(T-\tau)XY|W|}\ge |W|.
+\]
+These bounds hold at every endpoint choice of $A,B$; taking the infimum of the signed private costs at $H=-W$ therefore preserves them. This proves the other upper bound.
+
+\paragraph{Scope and verification.}
+The upper bounds above concern real product scores. They do not give a processing of the labels to establish the conditional independence of stochastic bits in \cite[Conjecture 7.1]{ktv}. The accompanying \texttt{check.py} checks exact rational instances and the boundary identities independently of the proof.
+\begin{thebibliography}{9}
+\bibitem{ktv} A. B. Khesin, A. Tung and K. Vedula.
+\href{https://arxiv.org/pdf/2308.09031v2\#page=16}{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}, Section 7.
+\bibitem{lower} Yang-Guang Yang. \emph{An optimal continuous mixture for one-copy absolute moments at small cross-cell mass}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K24/papers/continuous-mixtures/main.pdf}{CRY-01-K24}, Section 5.
+\bibitem{sharp} Yang-Guang Yang. \emph{Sharp absolute-moment comparison for real product scores in a range containing the phase threshold}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K25/papers/sharp-comparison/main.pdf}{CRY-01-K25}.
+\end{thebibliography}
+\end{document}

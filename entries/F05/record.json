@@ -1,0 +1,66 @@
+{
+  "id": "F05",
+  "title": "Finite-communication feasibility and obstructions to equality",
+  "topic": "Distribution testing, zero knowledge and communication",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "feasibility",
+    "optimum-error",
+    "separated-inputs",
+    "finite-transcripts",
+    "transfer",
+    "single-sample",
+    "zero-distance",
+    "positive-frontier",
+    "boundary-rays",
+    "leaf-weights",
+    "variational-formula",
+    "simulation-exponents",
+    "polynomial-table",
+    "commuting-soundness"
+  ],
+  "check_suites": [
+    "manuscript-tests"
+  ],
+  "commands": [
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "polynomial-table.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/polynomial-table.cjs.txt"
+    },
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "simulation-exponents.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/simulation-exponents.cjs.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. Verification of Statistical Properties: Redefining the Possible. arXiv:2611.26951v1 (2026)",
+      "url": "https://arxiv.org/abs/2611.26951v1"
+    },
+    {
+      "title": "arXiv 2611.26951v1, page 22",
+      "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+    }
+  ],
+  "scope": "The attainable binary testing curve alone cannot settle equality on general alphabets. The entangled extension requires input-independent initial resources and the stated soundness model. If strategies can depend on the pair, take $a=0$, $e=s=1/2$, $m=1$. A prover can hardwire a maximum-posterior source table and guess the origin of a fair mixture draw. Near identical laws give success $1/2$ against any table, and far success is at least $3/4=B_1(s)$. This removes the strict boundary in that example.",
+  "dependencies": [
+    "Node.js"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-F05",
+  "collection_id": "CRY-01",
+  "statement": "For $0\\le a<e<1$ and $0<s<c<1$, there exist finite classical communication trees at sample budget $m$, one for each alphabet size $k$, that meet near acceptance at most $s$ and far acceptance at least $c$ on general alphabets exactly when $c<B_m(s)$. For each $k$ the same local honest rules apply to every input pair, each rule using only its own distribution and allowed randomness.",
+  "relation_to_prior_work": "We use the sampling model of Canonne et al. Finite transcript counts enter through additional constraints on the possible simulations."
+}

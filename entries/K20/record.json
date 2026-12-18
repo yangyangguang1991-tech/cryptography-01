@@ -1,0 +1,72 @@
+{
+  "id": "K20",
+  "title": "Scope of harmonic tests",
+  "topic": "Binarization, intrinsic information and processing channels",
+  "category": "Limitation",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "logarithmic-test",
+    "harmonic-remainder",
+    "harmonic-tail",
+    "replica",
+    "covariance"
+  ],
+  "check_suites": [
+    "harmonic",
+    "logarithm"
+  ],
+  "commands": [
+    {
+      "suite": "harmonic",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/harmonic/check.py.txt"
+    },
+    {
+      "suite": "harmonic",
+      "argv": [
+        "clone_check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/harmonic/clone_check.py.txt"
+    },
+    {
+      "suite": "logarithm",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/logarithm/check.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula. New Properties of Intrinsic Information and Their Relation to Bound Secrecy. arXiv:2308.09031v2 (2023)",
+      "url": "https://arxiv.org/abs/2308.09031v2"
+    },
+    {
+      "title": "Renato Renner, Stefan Wolf. New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction. EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+      "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    },
+    {
+      "title": "arXiv 2308.09031v2, page 16",
+      "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+    }
+  ],
+  "scope": "Counterexamples to a stronger test do not settle the harmonic inequality for arbitrary positive functions. The fractional exponent range excludes both endpoints. At $x=1/2$ and $F=G=(1,1,2,2)$ the shared and private labels give $H=9/10$ and $9/8$ with probabilities $2/3$ and $1/3$. Thus $\\mathbb E H=39/40<1$, illustrating the importance of the parameter range.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-K20",
+  "collection_id": "CRY-01",
+  "statement": "For the four-letter source with finite $x\\ge1$, put $H=(\\mathbb E[F\\mid Z]+\\mathbb E[G\\mid Z])^2/(4\\mathbb E[FG\\mid Z])$ for positive scores. At one site $\\mathbb E\\log H\\ge0$. At any length the harmonic inequality $\\mathbb E H\\ge1$ holds when one score factors over sites and the other is arbitrary. The logarithmic inequality fails even for two product scores. Each strengthening $\\mathbb E H^p\\ge1$ with $0<p<1$ also has counterexamples.",
+  "relation_to_prior_work": "Renner and Wolf introduced the four-letter candidate. The underlying problem is the binarization question of Khesin, Tung and Vedula. We analyze a restricted family of harmonic tests and the information certified by that family.",
+  "additional_check": "S030",
+  "additional_checks": [
+    "S030"
+  ]
+}

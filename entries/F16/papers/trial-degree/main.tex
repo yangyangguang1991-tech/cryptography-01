@@ -1,0 +1,96 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Bernstein coefficients and the trial budget},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{trial-degree-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 164}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\title{Bernstein coefficients and the trial budget}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We revisit Wästlund's example of a separation between polynomial degree and trial count. We characterize the number of Bernoulli trials required to realize a prescribed success polynomial by its Bernstein coefficients. An explicit separation shows that the polynomial degree can underestimate this number.
+\end{abstract}
+
+\section*{Relation to prior work}
+The polynomial gives the probability of the complement of the event in Wästlund, Example 4.2. Equation (8) there gives the finite-string counting criterion. We reproduce this example and explicitly allow independent randomization, for which the admissible coefficients need only lie in the unit interval. The separation itself is prior work~\cite{prior1,prior2,prior3}. The general Bernoulli factory problem goes back to Keane and O'Brien~\cite{extlit1}.
+
+\section{An exact finite criterion}
+A procedure has an independent random seed and at most $n$ calls to a coin returning one with probability $z\in[0,1]$. It has no other access to $z$. Success is one designated terminal event. We show that a function $p$ is realizable under this cap exactly when
+\[
+ p(z)=\sum_{j=0}^n b_j\binom nj z^j(1-z)^{n-j},\qquad 0\le b_j\le1 .
+\]
+Generate the entire coin string before the procedure starts, ignoring the unused suffix. For each string average the success indicator over the independent seed. Average these numbers uniformly over the $\binom nj$ strings of weight $j$ to obtain $b_j$. Grouping the probabilities of all strings proves necessity, including the endpoint laws by evaluation. Conversely draw $n$ times and use the independent seed to accept with probability $b_j$ conditional on count $j$. For fixed $n$ the coefficients are unique because division by $(1-z)^n$ on the open interval gives a polynomial in $z/(1-z)$ on the positive half-line. Equal polynomials have equal coefficients.
+\section{Strict separation}
+Accepting exactly the strings $000$ and $111$ gives $p(z)=z^3+(1-z)^3=1-3z+3z^2$. At $n=2$, the endpoints force $b_0=b_2=1$ and the linear coefficient forces $-2+2b_1=-3$, or $b_1=-1/2$. This is impossible. A cap smaller than two could be padded to two, so the least cap is three. The argument allows arbitrary early stopping under a hard cap. It says nothing about a bound only on expected calls.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}.
+\bibitem{prior2} Johan Wästlund. \emph{Functions Arising by Coin Flipping}. \href{https://www.math.chalmers.se/~wastlund/coinFlip.pdf}{May 1999, Section 4, equation (8) and Example 4.2}.
+\bibitem{prior3} Serban Nacu, Yuval Peres. \emph{Fast simulation of new coins from old}. \href{https://arxiv.org/abs/math/0309222}{arXiv:math/0309222 (2003)}.
+\bibitem{extlit1} M. S. Keane, George L. O'Brien. \emph{A Bernoulli factory}. \href{https://doi.org/10.1145/175007.175019}{ACM Transactions on Modeling and Computer Simulation 4 (1994), 213--219}.
+\end{thebibliography}
+\end{document}

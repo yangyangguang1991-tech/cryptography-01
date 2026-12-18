@@ -1,0 +1,1 @@
+{"verified": true, "conditional": 20, "averaged": 10, "success": 1}

@@ -1,0 +1,183 @@
+lead,entries,mention,disposition,local_matches
+1,Q03,rawk.json,"Indexed or archived certificate name. See the local tail, forty or seventy suite as applicable.",
+2,Q01,search.py,"Exploratory search, excluded from the proof requirements. The fixed certificates and calculations are described in the entry.",
+3,Q07,box.log,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q07/repro/spectator/box.log
+4,Q07,box.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q07/repro/spectator/box.py
+5,Q07,domain.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q07/repro/spectator/domain.py
+6,Q07,orthobox.log,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q07/repro/spectator/orthobox.log
+7,Q07,orthobox.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q07/repro/spectator/orthobox.py
+8,Q07,orthogonal180.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q07/repro/floating/initial/orthogonal180.py entries/Q07/repro/physical/orthogonal180.py
+9,K21,search.py,"Exploratory search, excluded from the proof requirements. The fixed certificates and calculations are described in the entry.",
+10,Q02 Q04,moeK-level4-reduction.json,"Indexed or archived certificate name. See the local tail, forty or seventy suite as applicable.",
+11,Q02 Q04,npaK-degree4-exact-dual.json,"Indexed or archived certificate name. See the local tail, forty or seventy suite as applicable.",
+12,Q02 Q04,agreement.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q02/repro/seventy/agreement.py entries/Q04/repro/seventy/agreement.py
+13,Q02 Q04,verify-field70.py,Three archives cover keys 41 through 70. Run the endpoint check from the seventy suite for key 70.,entries/Q02/repro/seventy/check.py entries/Q04/repro/seventy/check.py
+14,Q02 Q03,raw.json,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q02/repro/four-gap/raw.json entries/Q03/repro/four-gap/raw.json
+15,Q02 Q03,extend.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q03/repro/extra-gap/extend.py
+16,Q01,phase_check.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q01/repro/bridge/phase_check.py
+17,Q01,syndrome_check.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q01/repro/bridge/syndrome_check.py
+18,Q01,edge.dat,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q01/repro/bridge/edge.dat
+19,Q01,edge.dat,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q01/repro/bridge/edge.dat
+20,Q01,edge.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q01/repro/bridge/edge.py
+21,Q01,syndrome_check.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q01/repro/bridge/syndrome_check.py
+22,Q03 Q06,fixed.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q03/repro/level-two/fixed.py entries/Q06/repro/level-two/fixed.py
+23,Q03 Q06,fixed.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q03/repro/level-two/fixed.py entries/Q06/repro/level-two/fixed.py
+24,Q02 Q03 Q06,EK.json,"Indexed or archived certificate name. See the local tail, forty or seventy suite as applicable.",
+25,Q02 Q03 Q06,exact.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q02/repro/forty/exact.py entries/Q03/repro/forty/exact.py
+26,Q02 Q03 Q06,face2.py,"Exploratory search, excluded from the proof requirements. The fixed certificates and calculations are described in the entry.",
+27,Q02 Q03 Q06,face4.py,"Exploratory search, excluded from the proof requirements. The fixed certificates and calculations are described in the entry.",
+28,Q02 Q03 Q06,face_alt.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q02/repro/face-audit/face_alt.py entries/Q03/repro/face-audit/face_alt.py
+29,Q03 Q06,points.json,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q03/repro/three-gap/points.json entries/Q06/repro/three-gap/points.json
+30,Q03 Q06,dual.json,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q03/repro/three-gap/dual.json entries/Q06/repro/three-gap/dual.json
+31,Q03 Q06,points.json,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q03/repro/three-gap/points.json entries/Q06/repro/three-gap/points.json
+32,Q03 Q06,upper.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q03/repro/three-gap/upper.py entries/Q06/repro/three-gap/upper.py
+33,Q05,fine4.json,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q05/repro/orbit-upper/fine4.json entries/Q05/repro/priors/fine4.json
+34,Q05,joint.json,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q05/repro/priors/joint.json
+35,Q05,second.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q05/repro/orbit-upper/second.py entries/Q05/repro/priors/second.py
+36,Q05,small.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q05/repro/priors/small.py
+37,Q24,independent.cjs,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q24/repro/control/independent.cjs
+38,K20,clone_check.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/K20/repro/harmonic/clone_check.py
+39,Q24,bell.py,See the exact projection check for Q24. Exploratory searches are optional.,entries/Q24/proofs/projections.py
+40,Q24,bell.py,See the exact projection check for Q24. Exploratory searches are optional.,entries/Q24/proofs/projections.py
+41,Q24,search.py,"Exploratory search, excluded from the proof requirements. The fixed certificates and calculations are described in the entry.",
+42,Q01,bell.py,See the exact projection check for Q24. Exploratory searches are optional.,entries/Q24/proofs/projections.py
+43,Q01,independent.cjs,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+44,Q01,asymmetric-check.cjs,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+45,Q01,clifford-check.cjs,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+46,Q01,twelve-check.cjs,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+47,K05,ktv-dual-JJ.cjs,See the listed implementation in the distributed layout and the corresponding entry instructions.,entries/K05/repro/manuscript-tests/polynomial-dual.cjs
+48,K12,ktv-subspace-SS.cjs,See the listed implementation in the distributed layout and the corresponding entry instructions.,entries/K12/repro/manuscript-tests/common-subspaces.cjs
+49,F03 F13,dec01-farness-encoding-check.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+50,F03 F13,dec01-private-comparison.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+51,Q08,dec01-cubic-spectrum.json,For the exact separation use the spectral suite in Q08. Auxiliary search outputs are not required.,
+52,Q08,dec01-transfer-check.json,For the exact separation use the spectral suite in Q08. Auxiliary search outputs are not required.,
+53,Q08,dec01b-gram-audit.json,For the exact separation use the spectral suite in Q08. Auxiliary search outputs are not required.,
+54,Q08,dec01b-spectral-point.json,For the exact separation use the spectral suite in Q08. Auxiliary search outputs are not required.,
+55,Q17,dec01b-cut-audit.py,For the exact separation use the spectral suite in Q08. Auxiliary search outputs are not required.,
+56,Q17,dec01b-strong-gram.py,For the exact separation use the spectral suite in Q08. Auxiliary search outputs are not required.,
+57,Q09,dec03i-alternating.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+58,Q13,moe44-level4-reduction.json,"Indexed or archived certificate name. See the local tail, forty or seventy suite as applicable.",
+59,Q03,dec04-orbits.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+60,Q03,level4-integer-sdp.json,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+61,Q03,verify-limit.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+62,Q03,dual-factors.json,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+63,Q03,positive-gap.json,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+64,Q03,finite-primal.json,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+65,Q03,moe45-level4-reduction.json,"Indexed or archived certificate name. See the local tail, forty or seventy suite as applicable.",
+66,Q03,npa45-degree4-exact-dual.json,"Indexed or archived certificate name. See the local tail, forty or seventy suite as applicable.",
+67,H03,ication.json,Extraction fragment or program syntax. No separate dependency inferred.,
+68,Q08,augmented-face.json,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+69,Q08,verify-face.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+70,Q08,verify-finite.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+71,Q08,verify-local.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+72,Q08,verify-rank.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+73,Q08 Q20,verify-local.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+74,Q08 Q20,verify-parity.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+75,Q08,flipped-grams.json,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+76,Q08,verify-chart.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+77,Q08,verify-symbolic.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+78,H05,ification.json,Extraction fragment or program syntax. No separate dependency inferred.,
+79,H05,verify-physical.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+80,Q23,verify-minimax.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+81,Q08 Q23,joint-verification.json,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+82,Q08 Q23,rify-opposite.py,Extraction fragment or program syntax. No separate dependency inferred.,
+83,Q08 Q23,verify-joint.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+84,H02 H06,solve-chains.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/H02/repro/asymptotic/solve-chains.py entries/H06/repro/asymptotic/solve-chains.py
+85,H02,audit.json,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+86,H02,nvelope.py,Extraction fragment or program syntax. No separate dependency inferred.,
+87,H02,transfer.json,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+88,Q09,ient.py,Extraction fragment or program syntax. No separate dependency inferred.,
+89,H02,verify-polar.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+90,H02 H06 Q05,stage-H43.json,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+91,H02 H06 Q05,v5438575l1-transfer.json,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q05/repro/uniform/v5438575l1-transfer.json
+92,F12,K58-replay.json,Use the product or agreement reconstruction in the seventy suite for this task.,
+93,Q17,K59-replay.json,Use the product or agreement reconstruction in the seventy suite for this task.,
+94,Q17,K60-replay.json,Use the product or agreement reconstruction in the seventy suite for this task.,
+95,L01,verify-frontier.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+96,L01,verify-local-rows.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+97,L01,verify-moments.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+98,L01,verify-parity-coupling.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+99,L01,verify-release.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+100,L01,verify-resource-rates.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+101,L01,verify-tree-parity.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+102,F14 L01 L02,verify-full-ns.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/L01/repro/cuts/verify-full-ns.py entries/L02/repro/cuts/verify-full-ns.py
+103,F14,literature-dec11.json,Bibliographic lead. Consult the references in the entry.,
+104,F14,verify-orbits.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+105,F17,verify-cutoff.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+106,F17,verify-joint.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+107,F17,verify-logical.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+108,F17,verify-tags.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+109,Q26,codes.json,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+110,Q26,verify-codes.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+111,Q26,verify-haar.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q26/repro/haar/verify-haar.py
+112,Q26,verify-repetition.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+113,Q26,verify-twirl.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q26/repro/haar/verify-twirl.py
+114,A01 A02 A03 Q02,verification-results.json,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+115,A01 A02 A03 Q02,verify-results.mjs,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+116,A03 Q02 Q16,verify-wp-ternary.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/A03/repro/sharing/verify-wp-ternary.py
+117,A03 Q02 Q16,wp-ternary-certificate.json,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/A03/repro/sharing/wp-ternary-certificate.json
+118,Q02,classical-literature.json,Bibliographic lead. Consult the references in the entry.,
+119,Q02,quantum-literature.json,Bibliographic lead. Consult the references in the entry.,
+120,A04 A08,erasure-envelope.json,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/A04/repro/seven/erasure-envelope.json
+121,A06 Q15,verify-majority-edits.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/A06/repro/edits/verify-majority-edits.py
+122,R05 R06,field-books.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/R05/repro/affine/field-books.py entries/R05/repro/books/field-books.py entries/R05/repro/five/field-books.py entries/R06/repro/affine/field-books.py entries/R06/repro/books/field-books.py entries/R06/repro/five/field-books.py
+123,R05 R06,verify-books.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/R05/repro/books/verify-books.py entries/R06/repro/books/verify-books.py
+124,K09,verify.cjs,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/K09/repro/cones/verify.cjs
+125,F14,verify.cjs,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+126,Q09,console.log,Extraction fragment or program syntax. No separate dependency inferred.,
+127,Q10,console.log,Extraction fragment or program syntax. No separate dependency inferred.,
+128,Q01 Q07,numeric.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q01/repro/floating/numeric.py entries/Q07/repro/floating/numeric.py
+129,F12,verify-farness-bgw.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/F12/repro/origin-proof/verify-farness-bgw.py
+130,F12,verify-flat-polarization.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/F12/repro/origin-proof/verify-flat-polarization.py
+131,F12,verify-flat-psm-independent.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/F12/repro/origin-proof/verify-flat-psm-independent.py
+132,Q02,moe9-rational-certificate.json,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q02/repro/nine-audit/moe9-rational-certificate.json entries/Q02/repro/nine/moe9-rational-certificate.json
+133,Q02,moe9-certificate-verification.json,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q02/repro/nine-audit/moe9-certificate-verification.json
+134,Q02,moe9-rational-certificate.json,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q02/repro/nine-audit/moe9-rational-certificate.json entries/Q02/repro/nine/moe9-rational-certificate.json
+135,Q02,moe9-symmetry-blocks.json,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q02/repro/nine-audit/moe9-symmetry-blocks.json entries/Q02/repro/nine/moe9-symmetry-blocks.json
+136,Q02,verify-moe9-blocks-independent.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q02/repro/nine-audit/verify-moe9-blocks-independent.py
+137,Q02,verify-moe9-certificate.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q02/repro/nine/verify-moe9-certificate.py
+138,Q02,verify-moe9-independent.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q02/repro/nine-audit/verify-moe9-independent.py
+139,Q02,verify-moe9-certificate.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q02/repro/nine/verify-moe9-certificate.py
+140,Q02,npa20-degree3-exact-dual.json,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+141,Q02,moe20-young-degree3-independent-verification.json,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+142,Q02,verify-moe-young-independent.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+143,Q02,general.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+144,Q02,npaK-reduced-exact-dual.json,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+145,Q02,npa17-primal-witness.json,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q02/repro/levels-audit/npa17-primal-witness.json
+146,Q02,npa17_author_model_audit.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q02/repro/levels-audit/npa17_author_model_audit.py
+147,Q02,npa17_full_reynolds.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q02/repro/levels-audit/npa17_full_reynolds.py
+148,Q02,verify-moe8-16-duals-independent.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q02/repro/levels-audit/verify-moe8-16-duals-independent.py
+149,Q02,npa17-degree3-exact-dual.json,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+150,Q02,npa18-degree3-exact-dual.json,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+151,Q02,npa19-degree3-exact-dual.json,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+152,Q02,npa17-primal-witness.json,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q02/repro/levels-audit/npa17-primal-witness.json
+153,Q02,verify-moe-degree3-independent.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+154,Q02,moe-young-primal.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+155,Q02,npa41-degree3-exact-primal.json,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+156,Q02,verification.json,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+157,Q02,verify-moe-young-primal.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+158,Q02,moe-level4-reduction.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+159,Q02,moe41-level4-reduction.json,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+160,Q02,npa41-degree4-exact-dual.json,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+161,Q02,verify-moe-degree4-sos.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+162,Q02,moe-young-primal.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+163,Q02,npa41-degree3-exact-primal.json,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+164,Q02,verify-moe41-agreement.py,Use the product or agreement reconstruction in the seventy suite for this task.,
+165,Q02,verify-moe-synchronous-examples.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+166,Q02,verify-moe-degree4-sos.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+167,Q16,verify-moe-correlation-bessel.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q16/repro/correlation-audit/verify-moe-correlation-bessel.py
+168,Q16,verify-moe-qubit-padding.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q16/repro/correlation-audit/verify-moe-qubit-padding.py
+169,Q16,verify-clifford-memory.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+170,Q16,verify-clifford-overlap.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+171,Q16,verify-clifford-stability.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q16/repro/stability/verify-clifford-stability.py
+172,Q16,search.py,"Exploratory search, excluded from the proof requirements. The fixed certificates and calculations are described in the entry.",
+173,Q16,moe-penalty-obstruction-certificate.json,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+174,Q16,verify-moe-penalty-obstruction.py,This name or fragment is outside the required inputs. The final manuscript file map and entry commands identify the reproducible calculations.,
+175,Q23,npa41-degree4-exact-dual.json,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q23/repro/single-sos/npa41-degree4-exact-dual.json
+176,Q23,verify-moe-degree4-sos.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q23/repro/single-sos/verify-moe-degree4-sos.py
+177,Q23,nov19-cap-endpoint.json,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q23/repro/sector-transfer/nov19-cap-endpoint.json
+178,Q23,nov19-sector-average-check.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q23/repro/sector-transfer/nov19-sector-average-check.py
+179,Q23,nov19-center-independent-large.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q23/repro/sector-transfer/nov19-center-independent-large.py
+180,Q23,nov19-centeropt-exact-certificate.json,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q23/repro/sector-transfer/nov19-centeropt-exact-certificate.json
+181,Q23,nov19-center-independent-extended.py,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/Q23/repro/sector-transfer/nov19-center-independent-extended.py
+182,A02,verify-qubit-refinement.mjs,The release contains this basename. Use the suite named by the entry to disambiguate duplicate names.,entries/A02/repro/qubit/verify-qubit-refinement.mjs

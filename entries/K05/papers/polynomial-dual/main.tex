@@ -1,0 +1,370 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={A monotone polynomial dual for two stochastic bits and an asymmetric obstruction for the four-letter source},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{polynomial-dual-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 114}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\title{A monotone polynomial dual for two stochastic bits and an asymmetric obstruction for the four-letter source}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We formulate a polynomial dual criterion for conditional independence after stochastic processing of finite labels. For two binary outputs, the resulting transportation constraints imply an asymmetric obstruction in the four-letter source model.
+\end{abstract}
+
+\section*{Relation to prior work}
+Renner and Wolf proposed the four-letter distribution. Khesin, Tung and Vedula developed the binarization questions for this source in Section 7. The hypotheses on the local rules and on the processing of the side information are specified here for each result~\cite{prior1,prior2}.
+
+\section*{Setting and notation}
+We use the model of \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{Khesin, Tung and Vedula, Conjecture 7.1}.
+The parties use independent private randomness and probabilities $f(X^n),g(Y^n)$ of one.
+Eve can use any joint stochastic processing of her label word $Z^n$.
+Erasure means independence of the bits conditional on the resulting output.
+The one-coordinate table lists unnormalised masses and labels with $x=8a$.
+\[
+ \begin{array}{c|cccc}
+ X\backslash Y&0&1&2&3\\\hline
+ 0&1(0)&1(1)&x[02]&x[03]\\
+ 1&1(1)&1(0)&x[12]&x[13]\\
+ 2&x[20]&x[21]&2(0)&0\\
+ 3&x[30]&x[31]&0&2(1)
+ \end{array}
+\]
+The two parenthesised labels are shared and the eight bracketed labels reveal both letters.
+For each length $n$ let $x_n$ be the least noise parameter admitting erasure for every pair of bit rules. The lower bound below applies to any admissible parameter, independently of the fixed-length existence theorem.
+
+\begin{thm}\label{kt75bounds}
+For every $n\ge1$ one has
+\[
+ x_n>\frac{104342995784}{100000000008}>1.0434299577.
+\]
+For the particular pair giving this bound, taking $x=400000000000/383351078767<1.0434299580$ suffices.
+The two rational bounds differ by less than $1/4000000000$.
+\end{thm}
+The upper bound here concerns only that pair. No upper bound independent of $n$ for general rules follows.
+
+\section*{Duality for arbitrary finite labelled sources}
+Use $z$ to index all labels of positive mass, including label words, and let $p$ be their probability vector.
+Write $a_z,b_z,c_z$ for the conditional means of $f,g,fg$ given $z$.
+For a label distribution $\mu$, let $a_\mu,b_\mu,c_\mu$ be the corresponding linear averages.
+The bit covariance is $D_\mu=c_\mu-a_\mu b_\mu$.
+If $D_p=0$ Eve may forget everything. For $D_p<0$ replace $g$ by $1-g$, which preserves erasure and makes $D_p>0$.
+
+\begin{lem}\label{kt75price}
+For $D_p>0$ erasure fails exactly when some real prices $u_z$ satisfy
+\[
+ p\cdot u>0,\qquad
+ \mu\cdot u\ge0\quad\Longrightarrow\quad D_\mu>0
+ \quad\text{for every label distribution }\mu. \tag{1}
+\]
+\end{lem}
+\begin{proof}
+Let $K$ be the convex hull of distributions with $D_\mu\le0$. This is compact.
+Every erasing channel writes $p$ as a barycentre of posteriors with $D_\mu=0$, hence $p\in K$ even if the output is not finite.
+Conversely a finite convex decomposition of $p$ in $K$ into nonpositive posteriors gives a stochastic split of labels. If the summands are $\alpha_i\mu_i$, send $i$ on $z$ with probability $\alpha_i\mu_i(z)/p_z$.
+For the resulting unnormalised bit tables $M_i$ we have $\det M_i\le0$. Write $M=\sum_i M_i$.
+Since $\det M>0$, choose finite $\lambda_i\ge0$ with $\det(M_i+\lambda_i M)=0$ by continuity.
+On receiving group $j$, send $i$ with probability $(\mathbf1_{i=j}+\lambda_i)/(1+\sum_l\lambda_l)$. The new tables have zero determinant.
+Finally, strict separation of $p\notin K$ and $K$, followed by subtracting a constant from every price, gives $p\cdot u>0>\sup_{\mu\in K}\mu\cdot u$. If $K$ is empty use constant positive prices. This proves (1).
+\end{proof}
+
+\begin{thm}\label{kt75graph}
+Suppose $D_p>0$. Erasure fails if and only if there are two polynomials $w,T$ with rational coefficients such that on $[0,1]$ one has $w>0$, $T'>0$, $T(0)=0$, $T(1)=1$ and
+\[
+ \sum_z p_z\min_{0\le t\le1}
+ w(t)\,\mathbb E[(f-t)(g-T(t))\mid z]>0. \tag{2}
+\]
+In particular this is a one-variable test family even when the two bit rules differ and the number of copies is unrestricted.
+\end{thm}
+\begin{proof}
+If (2) holds, use the individual minima as prices. For any $\mu$, evaluating at $t=a_\mu$ gives $\mu\cdot u\le w(a_\mu)D_\mu$. Thus (1) follows.
+
+Conversely take (1), and set $B=\{\mu:\mu\cdot u\ge0\}$ in the probability simplex.
+It is compact and convex, and $D_\mu\ge2\eta$ on $B$ for some $\eta>0$.
+For each $t$ seek a common $y\in[0,1]$ with
+\[
+ Q_\mu(t,y)=D_\mu+(a_\mu-t)(b_\mu-y)\ge\eta\qquad(\mu\in B).
+\]
+Define
+\begin{align*}
+ L(t)&=\max\Bigl(0,\sup_{\mu\in B:\,a_\mu<t}
+          \bigl[b_\mu-(D_\mu-\eta)/(t-a_\mu)\bigr]\Bigr),\\
+ U(t)&=\min\Bigl(1,\inf_{\mu\in B:\,a_\mu>t}
+          \bigl[b_\mu+(D_\mu-\eta)/(a_\mu-t)\bigr]\Bigr).
+\end{align*}
+These are continuous nondecreasing functions. Indeed each individual lower bound clipped at zero extends by zero to $t\le a_\mu$, continuously in both variables since $D_\mu-\eta\ge\eta$. The upper bounds extend similarly by one. Extrema over $B$ preserve continuity.
+
+We have $L(t)<U(t)$. Each lower bound is strictly below one, each upper bound strictly above zero. If an active lower bound from $\mu$ met or exceeded an active upper bound from $\nu$, take $y$ between them. Then $Q_\mu(t,y),Q_\nu(t,y)\le\eta$.
+Mix these distributions to get $\rho\in B$ with $a_\rho=t$. Since $Q$ is linear in the distribution, $D_\rho=Q_\rho(t,y)\le\eta$, a contradiction.
+
+It follows that $T_0(t)=(1-t)L(t)+tU(t)$ satisfies all the desired inequalities and has endpoint values zero and one.
+Its increase between two points is at least their distance times $\min(U-L)>0$.
+Approximate $T_0$ uniformly by a Bernstein polynomial, keeping its endpoint coefficients zero and one and rounding its other Bernstein coefficients to rationals sufficiently closely to preserve strict increase of the coefficient sequence. The derivative is a positive linear combination of Bernstein basis functions on the closed interval. With a sufficiently accurate approximation $T$, we have $Q_\mu(t,T(t))\ge\eta/2$ for all $\mu\in B$.
+
+Write $q_z(t)=Q_{\delta_z}(t,T(t))$. For every $u_i>0$, $q_i\ge\eta/2$. Therefore
+\[
+ w_0(t)=\max_{i:\,u_i>0}\frac{u_i}{q_i(t)}
+\]
+is continuous and strictly positive. It satisfies $w_0 q_z\ge u_z$ for all $z$. The only case to check is $q_j<0$, which implies $u_j<0$.
+For any $u_i>0$ the mixture with masses proportional to $-u_j,u_i$ on $i,j$ lies in $B$. Thus $(-u_j)q_i+u_iq_j>0$, proving the claim.
+The left side of (2) with $w_0$ is at least $p\cdot u>0$.
+Since $|q_z|\le1$, a sufficiently close uniform approximation of $w_0$ by a rational polynomial $w$ keeps both positivity statements strict.
+\end{proof}
+
+\section*{A family of finite transportation tests}
+Fix a polynomial $T$ as above and let $q_z(t)=\mathbb E[(f-t)(g-T(t))\mid z]$.
+Use
+\[
+ I=\{i:\min_{[0,1]}q_i>0\},\qquad J=I^c,\qquad
+ r_{ij}=\max_{[0,1]}\frac{-q_j}{q_i}\quad(i\in I,\ j\in J).
+\]
+\begin{cor}\label{kt75transport}
+For $D_p>0$ erasure holds if and only if, for every such $T$, the following programme is feasible in nonnegative variables $b_{ij}$:
+\[
+ \sum_i b_{ij}\le p_j\quad(j\in J),\qquad
+ \sum_j r_{ij} b_{ij}\ge p_i\quad(i\in I). \tag{3}
+\]
+\end{cor}
+\begin{proof}
+Suppose an erasing posterior with masses $m_z$ has first mean $t$. Then $\sum_z m_z q_z(t)=0$.
+Allocate the available amounts $m_j(-q_j(t))_+$ to cover $m_iq_i(t)$.
+A payment of $v>0$ from $j$ to $i$ costs $v/(-q_j(t))$ units of $j$, covering at least $v/q_i(t)$ units of $i$ in (3). Summing over a finite erasing channel proves necessity.
+
+Conversely, if erasure fails, take $w,T$ from Theorem~\ref{kt75graph} and $u_z=\min wq_z$.
+Then $u_i>0$ on $I$ and $u_j\le0$ on $J$.
+Evaluating at a maximiser of $-q_j/q_i$ gives $-u_j\ge r_{ij}u_i$. Consequently (3) would give
+$\sum_i p_i u_i\le\sum_j p_j(-u_j)$, a contradiction.
+\end{proof}
+
+\paragraph{An obstruction that cannot tensorise into a counterexample.}
+For the four-letter law at $x\ge1$, constant $w$ cannot witness (2) at any length, even for arbitrary $T$.
+Indeed, independently at each position mark every shared label active and every private label active with probability $1/x$.
+On an inactive coordinate report only the class of Alice's letter. Both letters are then independent on complementary classes.
+On an active coordinate report $h=+1$ for label zero or a private cell with heavy letter $2$, and $h=-1$ otherwise.
+Conditional on activity the two signs are equiprobable and their respective joint tables are
+\[
+ m_h m_h^\top+h LL^\top/16,\qquad
+ m_h=(1,1,1+h,1-h)^\top/4,\qquad L=(1,-1,0,0)^\top .
+\]
+This identity follows from the source table. Thus the average conditional joint table equals the average of the products of conditional marginals.
+It remains true under tensor powers by coordinate independence.
+For the full record $R$ we obtain $\mathbb E D_R=0$ for all rules. Each minimum in (2) may be bounded above by evaluating at the random $t=a_R$ given its label. Averaging then gives the upper bound $w\,\mathbb E D_R=0$ for constant $w$.
+This argument leaves nonconstant weights uncontrolled.
+
+\section*{A finite test for any proposed price certificate}
+Let $P_i$ be the normalised bit table conditional on $i$.
+The nonnegative mass vectors $m$ with $m\cdot u\ge0$ form a cone generated by
+\[
+ e_i\ (u_i\ge0),\qquad (-u_j)e_i+u_i e_j\ (u_i>0>u_j).
+\]
+Indeed positive-price mass can pay every negative charge by splitting its contributions, leaving only nonnegative-price singletons.
+Map the listed generators to tables via $m\mapsto\sum_i m_i P_i$.
+\begin{lem}\label{kt75rays}
+The second condition of (1) holds exactly when every listed table $R$ has $\det R>0$ and every two distinct listed tables $R,S$ obey
+\[
+ h=\det(R+S)-\det R-\det S\ \ge0
+ \qquad\text{or}\qquad h^2<4\det R\det S . \tag{4}
+\]
+\end{lem}
+\begin{proof}
+Normalising the tables to mass one gives a convex hull. At a fixed first mean $a$ the covariance $c-ab$ is linear in the mixture weights.
+The constraints on these weights apart from nonnegativity are just total mass one and the specified first mean. A linear minimum therefore has a solution on at most two generators. On two unnormalised generators the determinant of $R+sS$ is $\det R+hs+s^2\det S$. Its strict positivity for all $s\ge0$, together with positivity at the singleton endpoints, is exactly (4).
+\end{proof}
+
+\section*{Two rational certificates}
+Take one-letter rules $f=(1+F)/2$, $g=(1+G)/2$, with
+\[
+ 100000 F=(91689,62866,100000,-100000),\qquad
+ 100000 G=(37925,-24907,100000,-100000).
+\]
+Use indices $0,1$ for the shared labels, then $2,\ldots,9$ in the following order.
+\[
+\begin{array}{c|cccccccc}
+i&2&3&4&5&6&7&8&9\\\hline
+\text{cell}&20&02&21&12&30&03&31&13
+\end{array}
+\]
+
+\paragraph{Lower bound.}
+Use prices
+\[
+\begin{array}{c|r@{\qquad}c|r}
+ i & u_i & i & u_i\\\hline
+ 0&10678785279 & 1&15406963667\\
+ 2&-2333873724 & 3&-952224610\\
+ 4&-13466360205& 5&-17378869742\\
+ 6&-25567893518& 7&-19354299766\\
+ 8&-7202661012 & 9&-13743817431
+\end{array}
+\]
+These give 18 generators. All their table determinants are strictly positive. Of the 153 pairs, 11 have negative $h$ and each satisfies the strict inequality in (4).
+Below we give the full integer algorithm for these finite checks. Thus every singular output of positive mass has strictly negative average price. Erasure forces
+\[
+                 104342995784-100000000008x<0,
+\]
+by summing prices over the two labels of mass four and eight cells of mass $x$.
+This implication needs no orientation assumption.
+
+\paragraph{Upper bound for these two rules.}
+Let $K=10^{11}$.
+Each row of the following table specifies one group $mP_j+nP_k+qP_i$, with $i$ shared.
+\[
+\begin{array}{ccc|rrr}
+ i&j&k&m&n&q\\\hline
+ 0&3&2&100000000000&72607369370&24785486868\\
+ 0&5&2&9801864801&27392630630&21938475798\\
+ 0&5&4&90198135199&100000000000&272894115431\\
+ 0&7&6&21519045767&10329555183&63733000670\\
+ 1&7&6&78480954233&69836289385&214481632837\\
+ 1&9&6&26743943869&19834155432&56771825702\\
+ 1&9&8&73256056131&100000000000&112097620230
+\end{array}
+\]
+All seven determinants are strictly negative. Each private label is used to mass $K$, and the shared labels to masses $S=383351078767$ and $S+2$ respectively.
+Scale all three groups for label one by $S/(S+2)$ and leave any spare private mass separate.
+This gives shared masses $S,S$ and all private masses $K$, hence the desired source at $x=4K/S$.
+Its total determinant is positive, so the final mixing in Lemma~\ref{kt75price} gives erasure. At larger $x$ reveal the extra private mass separately.
+
+At any blocklength use the same two rules on the first copy only. In any channel one can average the remaining labels over their independent law to obtain a one-letter channel with the identical joint law of the bits and Eve's output. Conversely a one-letter channel can ignore the other coordinates. This proves Theorem~\ref{kt75bounds}.
+
+\small\paragraph{Reproducible integer checks.}
+Here is the complete arithmetic logic in pseudocode. The accompanying \texttt{polynomial-dual.cjs} uses arbitrary-precision integers and is also embedded as comments at the end of this source.
+Set $D=100000$, $A=DF$, $B=DG$.
+For each source cell $(i,j)$ form a length-four vector indexed by $s,t\in\{-1,1\}$ in lexicographic order,
+\[
+                 V_{ij}(s,t)=(D+sA_i)(D+tB_j).
+\]
+Then compute
+\[
+\begin{aligned}
+ Z_0&=V_{00}+V_{11}+2V_{22},&
+ Z_1&=V_{01}+V_{10}+2V_{33},&
+ Z_k&=4V_{ij}\quad(k\ge2\text{ indexing }ij).
+\end{aligned}
+\]
+Every $Z_i=16D^2 P_i$. Write $d(a,b,c,e)=ae-bc$ and use componentwise vector arithmetic.
+\begin{verbatim}
+R = [Z[0], Z[1]]
+for i in 0..1, j in 2..9:
+    append (-u[j])*Z[i] + u[i]*Z[j] to R
+for i in 0..17:
+    assert d(R[i]) > 0
+    for j in 0..i-1:
+        h = d(R[i]+R[j]) - d(R[i]) - d(R[j])
+        if h < 0: assert h*h < 4*d(R[i])*d(R[j])
+for each row (i,j,k,m,n,q):
+    assert d(m*Z[j]+n*Z[k]+q*Z[i]) < 0
+assert d(S*(Z[0]+Z[1]) + K*sum(Z[2..9])) > 0
+\end{verbatim}
+The certificate verifies the displayed interval only. Search over the rule parameters or the active groups does not prove global optimality at one letter, and the polynomial dual by itself does not decide whether $\sup_n x_n$ is finite.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Andrey Boris Khesin, Andrew Tung, Karthik Vedula. \emph{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. \href{https://arxiv.org/abs/2308.09031v2}{arXiv:2308.09031v2 (2023)}. \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{p. 16}.
+\bibitem{prior2} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\end{thebibliography}
+\end{document}
+% JJ "use strict"
+% JJ const D=100000n
+% JJ const F=[91689n,62866n,D,-D],G=[37925n,-24907n,D,-D]
+% JJ const w=[10678785279n,15406963667n,2333873724n,952224610n,13466360205n,17378869742n,25567893518n,19354299766n,7202661012n,13743817431n]
+% JJ const priv=["20","02","21","12","30","03","31","13"]
+% JJ const z=Array.from({length:10},()=>[0n,0n,0n,0n])
+% JJ function add(U,P,k){return U.map((u,i)=>u+k*P[i])}
+% JJ for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+% JJ   if(i>=2&&j>=2&&i!==j)continue
+% JJ   let p=(i<2)!==(j<2), id=p?2+priv.indexOf(""+i+j):i<2?i^j:i-2
+% JJ   let m=p?4n:i<2?1n:2n
+% JJ   let t=[]
+% JJ   for(let a of [-1n,1n])for(let b of [-1n,1n])
+% JJ     t.push((D+a*F[i])*(D+b*G[j]))
+% JJ   z[id]=add(z[id],t,m)
+% JJ }
+% JJ function det([a,b,c,d]){return a*d-b*c}
+% JJ function check(ok){if(!ok)throw Error("failed")}
+% JJ for(let M of z)check(M.reduce((a,b)=>a+b)===16n*D*D)
+% JJ const zero=[0n,0n,0n,0n],R=z.slice(0,2)
+% JJ for(let i=0;i<2;i++)for(let j=2;j<10;j++)
+% JJ   R.push(add(add(zero,z[i],w[j]),z[j],w[i]))
+% JJ let tests=0,negative=0
+% JJ for(let i=0;i<R.length;i++){
+% JJ   let A=det(R[i]);check(A>0n)
+% JJ   for(let j=0;j<i;j++){
+% JJ     let B=det(R[j]),h=det(add(R[i],R[j],1n))-A-B
+% JJ     tests++
+% JJ     if(h<0n){negative++;check(h*h<4n*A*B)}
+% JJ   }
+% JJ }
+% JJ let N=4n*(w[0]+w[1]),P=w.slice(2).reduce((a,b)=>a+b)
+% JJ check(N===104342995784n&&P===100000000008n)
+% JJ check(N*10000000000n>10434299577n*P)
+% JJ const K=100000000000n
+% JJ const groups=[
+% JJ  [0,3,2,100000000000n,72607369370n,24785486868n],
+% JJ  [0,5,2,9801864801n,27392630630n,21938475798n],
+% JJ  [0,5,4,90198135199n,100000000000n,272894115431n],
+% JJ  [0,7,6,21519045767n,10329555183n,63733000670n],
+% JJ  [1,7,6,78480954233n,69836289385n,214481632837n],
+% JJ  [1,9,6,26743943869n,19834155432n,56771825702n],
+% JJ  [1,9,8,73256056131n,100000000000n,112097620230n]
+% JJ ]
+% JJ let used=Array(10).fill(0n)
+% JJ for(let [i,j,k,m,n,q] of groups){
+% JJ   let V=add(add(add(zero,z[j],m),z[k],n),z[i],q)
+% JJ   check(det(V)<0n)
+% JJ   used[i]+=q;used[j]+=m;used[k]+=n
+% JJ }
+% JJ check(used[0]===383351078767n&&used[1]===383351078769n)
+% JJ check(used.slice(2).every(v=>v===K))
+% JJ let S=used[0],T=4n*K
+% JJ let M=z.reduce((A,B,i)=>add(A,B,i<2?4n*S:T),zero)
+% JJ check(det(M)>0n)
+% JJ check(T*10000000000n<10434299580n*S)
+% JJ check((T*P-N*S)*4000000000n<P*S)
+% JJ console.log({rays:R.length,tests,negative,groups:groups.length,
+% JJ   lower:N+"/"+P,upper:T+"/"+S})
+% JJ

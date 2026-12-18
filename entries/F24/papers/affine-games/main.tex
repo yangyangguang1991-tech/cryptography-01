@@ -1,0 +1,233 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Compressing a hidden subset test without changing its value},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{affine-games-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 003}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\I}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\Lin}{\operatorname{span}}
+\newcommand{\Fam}{\mathcal S}
+\newcommand{\F}{\mathbb F}
+\title{Compressing a hidden subset test without changing its value}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+The staged table test gives the best prior probability of guessing a member of a hidden random set, up to an affine rescaling. We determine exactly which finite-field linear encodings preserve this value for all priors, including against commuting operators. For the family of all sets of size at most $L$ the optimal dimension over sufficiently large binary fields is $\min(N,2L)$, with one parity exception. For all binary Hamming balls of fixed radius on $m$ bits we give a nonuniform representation with $\Theta_r(m)$ question bits at fixed answer length. It uses the Helly theorem of Alon, Jin and Sudakov and a square-zero algebra. The bounds on dimension apply within the specified encoding model.
+\end{abstract}
+
+\section{Preservation of the verification probability}
+Let $\Fam\subseteq 2^{[N]}$ be a nonempty set family and $S$ a hidden member drawn from a known prior. Put $b_*=\max_i\Pr(i\in S)$. The goal is a test with value
+\[
+                        2^{-t}+(1-2^{-t})b_* .
+\]
+A strategy has no prior side information about the realization of $S$. Each player must see a uniform question, independent of $S$. If both know a selected label $i\in S$, they should be able to give answers that are uniform conditional on success even given the verifier's coins. The original test uses $Nt$ question bits on each link. This paper keeps the number $t\ge1$ of answer bits fixed even when the working field grows.
+
+Take $F=\F_{2^a}$, $a\ge t$, and a surjective binary linear map $\pi:F\to\F_2^t$. Fix columns $v_i\in F^d$ and a functional $\lambda$ with $\lambda(v_i)=1$ for all $i$. Use the ordinary coordinate pairing over $F$. Independently of $S$, choose $C\in F$ uniformly. Conditional on $S,C$, choose $Z$ uniformly subject to
+\[
+                     v_i\cdot Z=C\quad(i\in S).
+\]
+This is consistent using $C$ times the coefficient vector of $\lambda$. Send uniform independent $X\in F^d$ to one player and $Y=X+Z$ to the other. Accept when the two $t$-bit answers sum to $\pi(C)$. For an agreed label $i$, use $\pi(v_i\cdot X)+R,\pi(v_i\cdot Y)+R$ with a shared fresh uniform $t$-bit mask $R$. For $i\in S$ these answers are uniform on all passing pairs given all verifier randomness. Each question by itself is uniform even given $S,C$. With standard basis columns and $a=t$ this recovers the old table game.
+
+\begin{theorem}\label{criterion}
+Write $H(S)=\aff_F\{v_i:i\in S\}$ and $H(\varnothing)=\varnothing$. The classical and commuting values of the encoded game both equal
+\[
+           2^{-t}+(1-2^{-t})\,\max_{z\in F^d}\Pr(z\in H(S)).
+\]
+It preserves the target value for every prior if and only if every nonempty subfamily $\mathcal T\subseteq\Fam$ satisfies
+\begin{equation}\label{nerve}
+    \bigcap_{S\in\mathcal T}H(S)\ne\varnothing
+       \quad\Longrightarrow\quad \bigcap_{S\in\mathcal T}S\ne\varnothing .
+\end{equation}
+\end{theorem}
+\begin{proof}
+
+Fix a nonconstant character of the answer group. Applied to $\pi(C)$ it is $(-1)^{\operatorname{Tr}_{F/\F_2}(uC)}$ for a unique $u\ne0$ by nondegeneracy of the field trace pairing. Frequencies of questions are indexed by $w\in F^d$ with characters $(-1)^{\operatorname{Tr}_{F/\F_2}(w\cdot X)}$. Averaging over $X$ forces the same frequency on the other side. The remaining multiplier for fixed $S$ is
+\[
+ \E_{Z,C\mid S}(-1)^{\operatorname{Tr}_{F/\F_2}(w\cdot Z+uC)}
+   =\I\{(w,u)\in\Lin_F\{(v_i,1):i\in S\}\}
+   =\I\{w/u\in H(S)\}.
+\]
+Indeed $(Z,C)$ is uniform on the homogeneous solution space because every $C$ has equally many lifts. A trace character trivial on an $F$-subspace annihilates it over $F$ by testing all scalar multiples. This gives the row-span equality, including the empty set.
+
+For a fixed answer character take the signed sums of the two POVMs, giving Hermitian contractions $A(X),B(Y)$. For a unit state $\psi$, Parseval gives $\sum_w\|\widehat A(w)\psi\|^2\le1$ and likewise for $B$. The absolute character correlation is at most the largest averaged multiplier times the sum of products of these vector norms. Cauchy--Schwarz bounds that sum by one. Expanding the acceptance indicator in answer characters gives the upper bound. Use the same maximizing $z$ for every character, in the honest answer formula in place of $v_i$. The displayed multiplier identity gives equality.
+
+If~\eqref{nerve} holds, for every point in some $H(S)$ there is a label belonging to all sets whose hull contains that point. Its membership probability dominates the point's. Columns give the opposite inequality. In case of a violation the uniform law on a violating subfamily gives point probability one but $b_*<1$.
+\end{proof}
+
+\paragraph{Separating examples.}
+Preserving pairwise intersections alone need not suffice. In the affine plane over any binary field, take columns $(1,0,0),(1,1,0),(1,0,1),(1,1,1)$ and the family of all triples. Every pair of sets intersects, all their hulls are the full plane and the four triples have no common index. Under the uniform prior the point probability is one and the label probability is $3/4$.
+
+\section{All sparse sets}
+\paragraph{A fixed field.}
+For singleton tests the condition is exactly distinctness of the normalized columns. Two repeated columns violate it on their two singleton sets. Conversely the affine hulls of distinct singleton columns are disjoint. In dimension $d$ over a field of size $q$ there are $q^{d-1}$ columns with first coordinate one, and any $N$ distinct ones suffice. Thus the minimum for $L=1$ is $1+\lceil\log_q N\rceil$, which is three for $q=4,N=5$. The field hypothesis below is relevant to the general formula.
+
+\begin{theorem}\label{sparse}
+For the family of all subsets of $[N]$ of size at most $L$, $1\le L\le N$, and $|F|\ge N$, the least $d$ satisfying~\eqref{nerve} in this model is
+\[
+ d_{\min}=\begin{cases}
+     N-1 & N=2L\ \text{and }L\text{ is even},\\
+     \min(N,2L)&\text{otherwise}.
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+
+In the usual dimension choose columns $(1,\alpha,\ldots,\alpha^{d-1})$ at distinct field elements. Any at most $2L$ available columns are independent by the Vandermonde determinant. Each affine point has at most one coefficient vector of support at most $L$ summing to one. Its nonempty support is contained in every set representing the point, giving~\eqref{nerve}. In the exceptional case take the $N-1$ unit columns and their sum. The all-ones functional normalizes them. The only relation up to scalar is the sum of all $N$ columns. Two different affine representations with support size at most $L$ would have disjoint supports of size $L$ and identical nonzero coefficients throughout. Their sums would be zero since $L$ is even. This is impossible.
+
+Conversely, every linear relation has coefficient sum zero by $\lambda$. Consider one of support size $s\le 2L$ with nonzero coefficients on that support. Splitting the support into two nonempty parts of size at most $L$ with a nonzero partial sum produces intersecting hulls of disjoint sets after normalization. For $s\le L+1$ split off one coefficient. Size one is impossible by normalization. For $L+2\le s<2L$, if all allowed partial sums vanished, adding any one coefficient to a set of size $s-L$ would make that coefficient zero, since size $s-L+1$ is also allowed. For $s=2L$ all $L$-term sums must vanish. Swapping one term forces all coefficients equal, hence $L$ even. If $N>2L$ and $d<2L$, every $2L$-subset would now have an all-ones relation. Two such subsets differing by a swap give equal columns, violating~\eqref{nerve} on singletons. This proves all lower bounds.
+\end{proof}
+
+\section{Hamming balls with fixed radius}
+Let the $N=2^m$ labels be binary strings and let $\Fam$ consist of all radius-$r$ Hamming balls $B(b,r)$ with $0\le r<m$. This is the translated threshold family in the two-stage verification draft. The sparse-set bound alone can be used with $L=\sum_{j=0}^r\binom mj$. The following different bound removes the polynomial dependence of the field dimension on $m$ at fixed $r$.
+
+\begin{theorem}\label{balls}
+Set
+\[
+ h=2^{r+1},\quad s=\min\{m,\max(2r+1,2r(h-1))\},\quad
+ D=2^s,\quad p=\sum_{j=0}^r\binom sj .
+\]
+There is a choice of normalized columns satisfying~\eqref{nerve} with
+\[
+ d\le\min(D,2p),\qquad a=O_r(m+t)
+\]
+over a field of size $2^a$. Every valid choice has $d\ge h$ and $a(d-1)\ge m$. When $r\ge1$ and $m\ge2r+2$, also $d\ge h+1$. Consequently at fixed $r,t$ the minimum question length per player in this model is $\Theta_r(m)$ as $m\to\infty$. The existence statement allows a public nonuniform choice of matrices.
+\end{theorem}
+
+\begin{proof}
+
+\emph{Short witnesses.}
+Alon, Jin and Sudakov~\cite[Theorem 1.1]{ajs} proved that an empty intersection of equal-radius Hamming balls already has an empty subfamily of size at most $h$. Take such a witness. If two centers have distance at least $2r+1$, retaining just $2r+1$ coordinates of disagreement certifies emptiness. Otherwise all centers differ from the first in at most $2r$ positions each. Retain the union of these differences. At most $2r(h-1)$ positions are used, and a solution on them would extend by the common bits. Thus every empty family has a witness of at most $h$ centers whose projected radius-$r$ balls are disjoint in the sense of having no common point, on at most $s$ coordinates.
+
+\emph{The algebra.}
+Use the commutative $F$-algebra
+\[
+ \mathcal A=F[z_1,\ldots,z_s]/(z_1^2,\ldots,z_s^2).
+\]
+Its squarefree monomials are a basis of size $D$. Let $U$ be the span of monomials of degree at most $r$, of dimension $p$. Choose linear forms $\ell_i$ in the $z_j$ for the $m$ input positions. Write
+\[
+ v_x=\prod_{i:x_i=1}(1+\ell_i),\qquad W_b=v_b U .
+\]
+The constant coefficient normalizes $v_x$. Each $1+\ell_i$ is its own inverse in characteristic two. Hence $v_xv_b=v_{x+b}$, and $x\in B(b,r)$ implies $v_x\in W_b$. Membership in $W_b$ is the vanishing of all degrees above $r$ in $v_b v$ for the tested vector $v$.
+
+\emph{Nonzero minors for each witness.}
+For one empty witness specialize the retained forms to distinct coordinate variables and all other forms to zero. The elements $\prod_{j\in A}(1+z_j)$, $A\subseteq[s]$, form another basis by triangular expansion. In that basis $U$ is exactly the coordinate space of the subsets of size at most $r$. Multiplication by the specialized $v_b$ permutes the basis by symmetric difference with the retained support of $b$. The $W_b$ are now coordinate spaces of the projected balls with any extra coordinates padded by common zeros. A point in their intersection of labels would project to a solution on the retained positions. Thus $\bigcap_b W_b=\{0\}$ for this specialization.
+
+Stack the linear membership equations for these $W_b$. We have exhibited rank $D$, so some $D$-row minor is a nonzero polynomial in the $ms$ coefficients of the forms. Its total degree is at most $mD$. Select one such minor for each empty witness of size at most $h$. Their product is nonzero over $\F_2$ and has degree at most $mD(N+1)^h$. A field larger than this degree permits one simultaneous choice with every selected minor nonzero. This follows by applying the univariate root bound inductively in each variable. For these columns every empty family has zero intersection of the corresponding $W_b$, so cannot have a common affine point of constant coefficient one.
+
+\emph{Reducing the dimension.}
+If $2p<D$, project to $F^{2p}$ with first row the constant functional, keeping the map injective on $W_b+W_c$ for every pair of centers, including equal centers. This sum has dimension at most $2p$. The first row is nonzero on it, since it contains $v_b$. For each pair the row can therefore be completed to an injective restriction. A nonzero minor in the remaining row variables witnesses this, of degree at most $2p$. The same product argument over all $N^2$ pairs works when $|F|>2pN^2$. If several projected affine hulls contain the same point, choose a preimage from each original affine hull. Pairwise injectivity forces all the preimages to coincide. This proves~\eqref{nerve} after projection. It is enough throughout to choose
+\[
+            a\ge t,\qquad 2^a>mD(N+1)^h+2pN^2 .
+\]
+This gives $a=O_r(m+t)$ and $\min(D,2p)\le 2^{O((r+1)^2)}$.
+
+\emph{Lower bounds.}
+Distinct labels have distinct columns. In fact the intersection of all balls containing a given $x$ is exactly $\{x\}$, since for $y\ne x$ one can go up to $r$ more steps from $x$ away from $y$ until distance $m$ is reached. If two columns coincided, the union of the two families of balls containing those labels would contradict~\eqref{nerve}. Counting normalized columns gives $2^{a(d-1)}\ge2^m$.
+
+Take an $(r+1)$-dimensional coordinate subcube. A ball centered at each of its vertices contains every other vertex of that subcube except its antipode, and contains its own center. The intersection of all these $h$ balls is empty, since the complement of any proposed point on the free coordinates specifies a failing center. Their $h$ columns must be linearly independent. Otherwise one of the columns is an affine combination of the others by normalization. It then belongs even to the hull of the ball excluding it, giving a common point in violation of~\eqref{nerve}. Therefore $d\ge h$.
+
+If $d=h$, every ball hull is a hyperplane in the ambient affine space of dimension $h-1$. Indeed it contains $h-1$ independent subcube points, and cannot contain the missing vertex by the same witness. Disjoint balls give disjoint, hence parallel, hyperplanes. When $m\ge2r+2$, the graph of disjoint balls is connected because the binary translations of weights $m,m-1$ generate every single-bit flip. All hyperplanes would be parallel. For $r\ge1$ adjacent cube centers have intersecting balls, so their hyperplanes would coincide. Connectivity of the cube then contradicts disjointness of antipodal balls.
+\end{proof}
+
+\paragraph{Reduction versus implementation.}
+The question length is $ad$ on each link. The lower bound uses the column model alone. At $r=0$ the dimension two construction already suffices. At $r=m-1$ the dimension must be $2^m$. For fixed $r$ the construction's public coefficients can be fixed by finite search. With coefficients supplied, products and the linear sampling step are efficient in $m$ at fixed $r$ since the ball can be enumerated. Uniform efficient selection of coefficients is a separate question. In the distribution test the Hamming radius typically grows with the sample count. The fixed-radius statement supplies no linear bound in that regime.
+
+\section{A smaller realization at radius one}
+\begin{prop}\label{one}
+For $r=1$ and $m\ge3$, dimension seven suffices with $a=O(m+t)$. For $m=2,3$ the minimum is four.
+\end{prop}
+\begin{proof}
+
+The two-bit case follows from the preceding extremal case. For three bits let $B_i$ be the radius-one ball with center $i$ in binary order. Take columns $(1,u,v,w)$ with the last coordinates indicating membership in $B_0,B_1,B_2$. In order from $0$ through $7$ the triples are
+\[
+111,\ 110,\ 101,\ 011,\ 100,\ 010,\ 001,\ 000 .
+\]
+For the eight centers in the same order the ball equations set the following respective forms equal to one:
+\[
+ u,\ v,\ w,\ 1+u+v+w,\ u+v+w,\ 1+w,\ 1+v,\ 1+u.
+\]
+Each plane contains four distinct binary points, hence contains an affine basis since a binary line contains only two. The basis remains independent over any extension of the binary field. Solubility of any subsystem over the extension implies solubility over the binary field by row reduction. Every binary solution is a listed triple. Conversely any common word supplies a solution. This proves~\eqref{nerve} in dimension four. The square lower bound gives equality.
+
+For the seven-dimensional construction consider $m\ge3$.
+If any pair has distance at least three, three coordinates witness this. Otherwise translate a first center to zero. All other centers are singletons or pairs in subset notation. A failure needs some pair since otherwise zero works. All pairs intersect, and every singleton must belong to every pair. If two different singletons occur, the pair between them together with zero and those singletons gives the full square. If one occurs, it is a solution. With no singletons, the pairs must have no common vertex, hence contain a triangle. To see the last assertion take two edges with common endpoint and a third edge missing that endpoint. Thus the remaining obstruction is a triangle and zero in three coordinates.
+
+Use the three-variable algebra above and quotient by the line of the top monomial $\Omega=z_1z_2z_3$. It is an ideal. For the square and the triangle witnesses specialize to the selected coordinates. In the translated basis indexed by the eight vertices, $\Omega$ is the sum of all eight basis vectors. Any two of the witness balls intersect and their union is a proper subset of the cube. Thus any two representatives supported on their respective balls that agree modulo $\Omega$ are equal. The total intersection of the quotient spaces is zero. A full-rank minor of their stacked membership equations in the quotient stays nonzero generically.
+
+For a far pair of centers require, in the \emph{full} algebra, that $U\cap v_bv_c U=0$ and that $v_bv_c$ have nonzero linear part. These polynomial conditions are attainable together by specializing three differing positions to distinct variables and the rest to zero. Put $f=v_bv_c$. A normalized common point in the quotient, after translating by $v_b$, would give $u+fv=\alpha\Omega$ with $u,v\in U$ both of constant coefficient one. The decomposition in $U+fU$ is unique. Multiplying by $f$ fixes $\Omega$ and interchanges the summands, so $u=v$. But $(1+f)u$ has nonzero linear part, a contradiction. As before take the product of the chosen minors and one nonzero linear coefficient for each far pair. There are at most $(N+1)^4$ witnesses of the indicated sizes, with degree $O(m)$ per condition, so $a=O(m+t)$ suffices. For $m=2$ use the lower bound and the coordinate basis.
+\end{proof}
+
+\paragraph{Scope and checks.}
+The dimension seven upper bound and the lower bound five for $m\ge4$ leave a gap. The companion tests enumerate finite field examples, including a direct examination of all minimal empty families in a small cube. None of these tests supplies a proof for all $m$. Higher-order MDS theory~\cite{mds} studies intersections of spans with different genericity requirements. Here condition~\eqref{nerve} records only the existence of a common normalized point, for one prescribed family.
+
+\paragraph{An elementary witness bound for the linear growth claim.}
+One can also prove the fixed-radius order of growth without the sharp Helly number. In a family with empty intersection include one ball centered at $b$. A solution must differ from $b$ on a set of at most $r$ positions. Start with no required changes. At a node with required set $A$, test the word obtained by flipping just $A$. Include one ball that excludes it. If $|A|=r$ stop. Otherwise pick $r+1$ disagreements of this word with the excluding center. Any solution extending $A$ must correct one of these disagreements by a new flip outside $A$. Branch separately on each such flip, stopping if there is none. A solution to the selected balls would follow a branch to a contradiction. Thus at most $1+\sum_{i=0}^r(r+1)^i$ balls suffice. Substituting this larger constant for the witness count in the construction still gives a dimension bounded in terms of $r$ and a field degree $O_r(m+t)$. The sharper displayed parameters use the cited theorem.
+\paragraph{Related results.} The table test specializes the two-exchange verification framework in~\cite{h68}.
+
+\begin{thebibliography}{9}
+\bibitem{ajs} N. Alon, Z. Jin and B. Sudakov.
+\emph{The Helly number of Hamming balls and related problems}.
+\href{https://arxiv.org/abs/2405.10275}{arXiv:2405.10275}, Theorem 1.1.
+\bibitem{mds} J. Brakensiek, S. Gopi and V. Makam.
+\emph{Generic Reed--Solomon Codes Achieve List-decoding Capacity}.
+\href{https://arxiv.org/abs/2206.05256v4}{arXiv:2206.05256v4}.
+\bibitem{h68} Yang-Guang Yang. \emph{Two exchanges for private verification of distribution farness}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F14/papers/staged-test/main.pdf}{CRY-01-F14}.
+\end{thebibliography}
+\end{document}

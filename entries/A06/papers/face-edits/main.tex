@@ -1,0 +1,108 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Antipodal pairing on observed faces},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{face-edits-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 049}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\title{Antipodal pairing on observed faces}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We examine two changes of labels in an odd-dimensional majority function and derive a corresponding erasure estimate. We also show how a bound for balanced signs would imply a bound for affine threshold functions.
+\end{abstract}
+
+\section*{Relation to prior work}
+We use the erasure objective studied by Ivanisvili and Xie and by Kamath, Kumar and Manurangsi. The optimization is restricted to exchanging the values at two inputs~\cite{prior1,prior2}. The implication for thresholds has the Benjamini--Kalai--Schramm conjecture as its conclusion. See Remark 3.7 of their paper and Conjecture 3 of Fang and Wang for the Fourier-weight formulation~\cite{extlit1,extlit2}.
+
+\section{A sharp two-input edit}
+Let $m$ denote majority on odd $n$ uniform signs. Choose the mask independently of the signs with a law invariant under coordinate permutations. This includes independent retention with common probability. Reverse one positive input $u$ and one negative input $v$. For every retention probability the best possible erasure bias $\E|\E[f|\mathrm{view}]|$ among these edits is attained by reversing $w,-w$ with $\sum w_i=1$.
+
+\begin{proof}
+For a fixed revealed set $I$, the objective conditional on that set is $2^{-n}$ times the sum of absolute signed face sums. Write $D_I(u)$ for the majority sum of the face of $u$. For nonempty $I$ the two faces of an antipodal edit are distinct and opposite. Their net change is $2(|D_I(u)-2|-|D_I(u)|)$ when $u$ is positive. If $u,v$ are on distinct faces the change for the original edit is exactly the average for the antipodal edits at $u,-u$ and $-v,v$. If they coincide it is zero, and the average is $|D-2|+|D+2|-2|D|\ge0$. At the empty face every edit preserves balance. Thus some antipodal edit has at least the given average score.
+
+Now $|D-2|-|D|$ is nonincreasing in $D$. Changing a positive coordinate of $u$ to negative while preserving majority can only reduce $D_I(u)$, by coupling completions of the remaining coordinates. Repeating gives total sign sum one. All such boundary inputs have the same expected score under the permutation-invariant mask law. This works also for the endpoint mask laws.
+\end{proof}
+
+\section{The erasure implication for affine thresholds}
+In this section the mask is independent of the input and retains each coordinate independently with probability $p$. The coordinate pairs in the noise coupling are independent across coordinates. For a sign $F$ write $W_j$ for the sum of squares of its degree-$j$ Walsh coefficients. For coordinatewise correlated uniform inputs with common correlation $\rho$ let $S_F(\rho)=\E F(X)F(Y)$. Orthogonality and independence give $S_F(\rho)=\sum_j W_j\rho^j$, with $\sum W_j=1$.
+
+On a face with revealed set $I$ couple every completion with the one obtained by negating all hidden signs. If $a,b$ are the probabilities of pairs with both labels positive and both negative, the conditional absolute mean is $|a-b|\le a+b$, with equality precisely when one probability vanishes. For a strict homogeneous threshold, both labels of a same-sign pair must agree with the sign of the visible weighted sum, by adding the two linear forms. Thus equality holds face by face. The coupled inputs have correlation $2p-1$. For an odd threshold this proves
+\[
+ 2\Phi_p(F)=1+S_F(2p-1)=1-S_F(1-2p).
+\]
+
+We recall the tie-free homogenization of Fang and Wang~\cite[Observation~1, p.~11]{extlit2}. For any affine threshold $f(x)=\sgn(w\cdot x-t)$ first perturb $t$ slightly to remove boundary equalities without changing the finite classification. Then $F(x,z)=\sgn(w\cdot x-tz)$ is homogeneous, strict, odd and balanced. Its restrictions at $z=1,-1$ are $f(x),-f(-x)$. Therefore $\widehat F(\{z\})=\E f$ and $\widehat F(\{i\})=\E x_i f(x)$. Add an ignored sign if needed to make the dimension odd. Consequently $W_1(F)=W_0(f)+W_1(f)=w_0$.
+
+If the proposed upper bound $\Phi_p(F)\le(2/\pi)\arcsin\sqrt p$ holds for all balanced signs in odd dimensions and $0<p<1/2$, the preceding equality implies $S_F(\rho)\ge(2/\pi)\arcsin\rho$ for $0<\rho<1$ by the double-angle identity. Divide by $\rho$ and let it decrease to zero. This proves $w_0\ge2/\pi$. Conversely if $w_0=2/\pi-\delta$ with $\delta>0$, only odd degrees remain and $S_F(\rho)\le w_0\rho+(1-w_0)\rho^3$. For $0<\rho<\sqrt{\delta/(1-w_0)}$ this is strictly below $(2/\pi)\rho$. The lifted example then violates the erasure bound. The argument is a conditional implication, with no assumption that the erasure conjecture has been settled.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Paata Ivanisvili, Xinyuan Xie. \emph{Counterexample to majority optimality in NICD with erasures}. \href{https://arxiv.org/abs/2510.20013v1}{arXiv:2510.20013v1 (2025)}.
+\bibitem{prior2} Pritish Kamath, Ravi Kumar, Pasin Manurangsi. \emph{When Majority Fails: Tight Bounds for Correlation Distillation Conjectures}. \href{https://eccc.weizmann.ac.il/report/2026/063/}{ECCC TR26-063 (2026)}.
+\bibitem{extlit1} Itai Benjamini, Gil Kalai, Oded Schramm. \emph{Noise Sensitivity of Boolean Functions and Applications to Percolation}. \href{https://arxiv.org/abs/math/9811157v2}{arXiv:math/9811157v2, Remark 3.7}.
+\bibitem{extlit2} Xuan Fang, Tianyu Wang. \emph{A Two-regime Khintchine Inequality and an Improved Bound on the Degree-1 Fourier Weight for Linear Threshold Functions}. \href{https://arxiv.org/abs/2608.27908v2}{arXiv:2608.27908v2 (2026), Conjecture 3}.
+\end{thebibliography}
+\end{document}

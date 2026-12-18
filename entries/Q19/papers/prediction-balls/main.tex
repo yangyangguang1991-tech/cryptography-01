@@ -1,0 +1,139 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Two sharp bias regions for anticommuting measurements},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{prediction-balls-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 119}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.062}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\title{Two sharp bias regions for anticommuting measurements}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+For a single receiver we bound the squared norm of the signed bias vector at every Schmidt-number budget. We characterize the region at budget two. With maximally mixed referee marginal the construction may use a classical flag in addition to a qubit. For several receivers we derive a weighted formula in the nonsignalling assemblage model.
+\end{abstract}
+
+\section*{Relation to prior work}
+The anticommuting referee measurements are those of Botteron et al. We study a single receiver's prediction region with a bound on the Schmidt number~\cite{prior1}. The single-state uncertainty relation for anticommuting observables is due to Wehner and Winter~\cite{extlit1}.
+
+Throughout $\Gamma_i$ are pairwise anticommuting Hermitian involutions on $\C^d$. Their real linear combinations satisfy $(\sum u_i\Gamma_i)^2=\|u\|_2^2 I$. Therefore the vector of expectations in any normalized state has Euclidean norm at most one. The first model restricts entanglement with one receiver. The second permits nonsignalling assemblages and asks for joint success.
+
+\section{One receiver}
+Let $c_i=\tr\rho_{AB}(\Gamma_i\otimes B_i)$ for arbitrary Hermitian contractions $B_i$.
+\begin{thm}
+Schmidt number at most $r$ implies $\sum_i c_i^2\le\min(2r-1,3r/2)$. For $r=2$ all points of this ball in the unit cube are attainable with a single qubit when the referee state is free. With maximally mixed referee they remain attainable if an additional classical flag is allowed.
+\end{thm}
+\begin{proof}
+First take a pure state of Schmidt rank $s$ with reduced density $\rho=\sum_{a=1}^s p_a\ket a\bra a$. Expanding in Schmidt bases gives
+$|c_i|\le\|\sqrt\rho\,\Gamma_i\sqrt\rho\|_1\le\sqrt{s\,\tr(\rho\Gamma_i\rho\Gamma_i)}$.
+For fixed $a$ the vectors $\Gamma_i\ket a$ are orthonormal in the realification because the distinct products are anti-Hermitian. Apply Bessel to $\ket b$ and $\mathrm i\ket b$ to bound $\sum_i|\langle b|\Gamma_i|a\rangle|^2$ by two. For $a=b$ the imaginary parts vanish, improving this to one. Summing with weights $sp_ap_b$ yields $s(2-\tr\rho^2)\le2s-1$. 
+For the second bound use the phase average of \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q16/papers/spectral-stability/main.pdf}{CRY-01-Q16}. Write
+\[
+ P=\sum_a p_a^2,\qquad S=\sum_i\tr(\rho\Gamma_i\rho\Gamma_i),\qquad
+ u_a=(\langle a|\Gamma_i|a\rangle)_i .
+\]
+We have $S\le 2-P$ and $\|u_a\|\le1$. Let $v=\sum_a\sqrt{p_a}\zeta_a\ket a$ with independent uniform fourth roots of unity $\zeta_a$. The two pairings of conjugate phases count the all-equal term twice. Subtracting its extra copy gives
+\[
+ 1\ge\mathbb E\sum_i\langle v|\Gamma_i|v\rangle^2
+ =\Big\|\sum_a p_a u_a\Big\|^2+S-\sum_a p_a^2\|u_a\|^2
+ \ge S-P .
+\]
+Adding $S\le1+P$ and $S\le2-P$ gives $S\le3/2$. Hence $\sum_i c_i^2\le sS\le 3s/2$. Convexity of the squared norm extends both bounds to mixtures. For example, at $r=3$ and $K=5$ five biases of $49/50$ have squared norm $2401/500$, strictly between $9/2$ and $5$. The first inequality alone cannot characterize this region.
+
+For $K\ge3$ increase $c_i^2$ to $h_i\le1$ summing to three. There is a real rank-three orthogonal projection with this diagonal. Here is a direct construction. While two coordinates are fractional, replace them by $0,s$ if their sum $s\le1$, and $1,s-1$ otherwise. Each step reduces the number of fractional coordinates. Start at the final diagonal projection and undo the steps by plane rotations. The row and column of a zero or unit diagonal entry of a projection vanish off the diagonal by idempotence. The two desired entries are consequently convex mixtures of the two new entries with a common squared cosine, as required. Thus $h_i$ are the sums of squares of the first three rows in column $i$ of an orthogonal matrix $O$.
+
+Set $G_j=\sum_iO_{ji}\Gamma_i$. The Hermitian involution $\mathrm iG_1G_2G_3$ commutes with the first three and anticommutes with all others. Take a joint eigenvector of this product and $G_3$. Together with its $G_1$ image it spans an orthonormal plane, invariant for $G_1,G_3$ and hence also $G_2$ by the product identity. Every further generator compresses to zero since it changes the product eigenvalue. Thus the compressions $A_i$ of $\Gamma_i$ have square $h_i I_2$. Use a maximally entangled state on this plane and a qubit, taking $B_i=c_i A_i^\top/h_i$ when $h_i>0$ and zero otherwise. Its norm is at most one and $\tr(A_i^\top B_i)/2=c_i$. For two generators take an eigenvector of the first and its second-generator image, then use the same construction with $h_i=1$. For one generator use an eigenvector and a scalar contraction of the appropriate sign.
+\end{proof}
+At budget two, Cauchy--Schwarz now gives the uniform single-receiver success $(1+\sqrt{\min(3,K)/K})/2$ by equal biases. This is a marginal calculation. 
+\paragraph{Fixing the referee marginal.}
+In each chirality eigenspace choose a basis of the positive $G_3$ subspace. Its $G_1$ image is a basis of the negative subspace. The paired vectors partition the space into the planes above. Mix their maximally entangled states with weights $2/d$ and record the plane on the receiver. The marginal is $I/d$, the Schmidt number is at most two and the conditional biases on every plane are the desired $c_i$. Two generators admit the analogous pairing. For a single balanced reflection, measure its transpose and attenuate the reported sign to the required bias. The channel interpretation uses transposed generators on the reference.
+\paragraph{Why the flag can matter.}
+For $K=4$ take $(1,1,1,0)$. A qubit output with referee marginal $I/d$ would give a unital completely positive adjoint $\Phi:M_2\to M_d$ with $\Phi(B_i)=\Gamma_i^\top$ for the first three tests. Indeed a contraction attaining normalized trace pairing one with a reflection equals that reflection by equality in Cauchy--Schwarz. Write $\Phi(B)=W^*(B\otimes I)W$ with $W$ isometric. Equality of norms forces $(B_i\otimes I)W=W\Gamma_i^\top$. Thus the range of $\Phi$ contains all products of the first three transposed generators. Their eight ordered monomials are trace orthogonal, since each nonidentity monomial changes sign under conjugation by one of the four generators. This contradicts $\dim M_2=4$. For comparison, with just the three Pauli generators the maximally entangled qubit pair and the transposed tests give three unit biases with no flag. The fourth generator is essential to the trace-orthogonality argument.
+
+\newpage \section{Several receivers without signalling}
+Let $K,R\ge2$, let the key prior be $\pi$ and allow positive referee matrices $\sigma_{a|i}$ indexed by every receiver question tuple and answer tuple. Their sum over answers is a fixed density and every marginal obtained by summing over some receivers' answers is independent of those receivers' questions. Each referee question $j$ is scored against all answers when the question tuple is constantly $j$. Write $l=\min(K,R)$.
+\begin{thm}
+The maximum score equals
+\[
+ \tfrac12(1+\max_x\pi\cdot x),\qquad
+ \sum_{i\in U} x_i^2\le1\quad(|U|\le l).
+\]
+For uniform keys this is $(1+l^{-1/2})/2$.
+\end{thm}
+\begin{proof}
+Permuting receivers uniformly keeps feasibility and joint score. Write $x_i$ for the resulting single-receiver correlation of answer sign with $\Gamma_i$. A unanimous success is a success for this marginal. Assign distinct keys of $U$ to different receivers, filling other positions arbitrarily. In each positive-probability answer branch normalize its referee matrix. Its expectations on $U$ have norm at most one by the opening identity. Multiply each coordinate by its assigned answer sign, then average. The vector remains in the ball and equals $x_U$ by nonsignalling. This proves the upper bound.
+
+Conversely let $U$ be the distinct keys of any question tuple. Assign zero to inconsistent answers on repeated keys and assign the consistent signs $a_j$ the matrix
+\[
+ (I+\textstyle\sum_{j\in U} a_jx_j\Gamma_j)/(d\,2^{|U|}).
+\]
+It is positive by the constraints. The sum is $I/d$. Summing a sign occurring at just one position removes its term and doubles the other terms. Deleting a repeated occurrence leaves exactly one consistent choice. These operations prove every required marginal relation. At a constant question all signs coincide and give bias $x_j$, proving attainment. Averaging all size-$l$ constraints gives $\sum x_i^2\le K/l$. Cauchy--Schwarz proves the uniform bound and $x_i=1/\sqrt l$ attains it.
+\end{proof}
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. \emph{Towards Unconditional Uncloneable Encryption}. \href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}. \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=12}{p. 12}.
+\bibitem{extlit1} Stephanie Wehner, Andreas Winter. \emph{Higher entropic uncertainty relations for anti-commuting observables}. \href{https://arxiv.org/abs/0710.1185v2}{arXiv:0710.1185v2}.
+\end{thebibliography}
+\end{document}

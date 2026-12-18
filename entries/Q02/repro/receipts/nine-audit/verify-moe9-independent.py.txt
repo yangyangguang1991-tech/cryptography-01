@@ -1,0 +1,14 @@
+PASS raw noncommutative identity: 15-H = v*Zv; no orbit averaging
+PASS exact projection and support identities
+PASS exact Frobenius inequality; hence A>0 and Z>=0
+{
+  "certificate_sha256": "882ab282ac22a5c91bbf9b94fdb4c9af83996136e403635b6be23bb657fea288",
+  "basis_size": 244,
+  "raw_word_residual_count": 0,
+  "projection_denominator": 216,
+  "dual_denominator": "199039965958707660000000",
+  "psd_residual_numerator": "365339143850832818817754432633012675480409413747572403741669874227578",
+  "psd_residual_denominator": "356552172439591536921457596084080400000000000000000000000000000000000000000000000000",
+  "floating_point_arithmetic_used": false,
+  "status": "independent exact integer verification passed"
+}

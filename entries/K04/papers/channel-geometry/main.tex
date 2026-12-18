@@ -1,0 +1,406 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Which finite channels admit conditional independence on the Renner--Wolf source?},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{channel-geometry-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 013}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\title{Which finite channels admit conditional independence on the Renner--Wolf source?}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We analyze stochastic processing of a four-letter source when one party retains an entire letter and the other uses a finite channel. Rank-one factorizations of the conditional tables give criteria for erasure and restrictions on the possible sign patterns.
+\end{abstract}
+
+\section*{Relation to prior work}
+Renner and Wolf proposed the four-letter distribution. Khesin, Tung and Vedula developed the binarization questions for this source in Section 7. The hypotheses on the local rules and on the processing of the side information are specified here for each result~\cite{prior1,prior2}.
+
+\section*{Setting and notation}
+\paragraph{Scope.}
+Use the four-letter source in \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{Khesin, Tung and Vedula, Section 7}. With $x=8a$, the masses and Eve labels are
+\[
+\begin{array}{c|cccc}
+X\backslash Y&0&1&2&3\\ \hline
+0&1(0)&1(1)&x[02]&x[03]\\
+1&1(1)&1(0)&x[12]&x[13]\\
+2&x[20]&x[21]&2(0)&0\\
+3&x[30]&x[31]&0&2(1)
+\end{array}
+\]
+where $[ij]$ identifies both letters. Bob applies any fixed finite stochastic channel $K$ to $Y$, with four probability rows $A,B,U,V$ in that order. Call $K$ erasable at $x$ if some stochastic map $Z\to W$ makes Alice's full letter independent of Bob's output given $W$. We allow arbitrary finite output alphabets for Eve and impose no transition restrictions. Every one-coordinate sufficiency construction preceding the product-channel section can send the two shared labels identically to themselves or to one common output, and each private label to these outputs or itself. Thus the statements also apply to the narrower transition convention used in the local filtering paper.
+
+\begin{thm}\label{rw73exist}
+There is a finite $x>0$ at which $K$ is erasable if and only if one of the following holds.
+\begin{enumerate}
+\item $K$ has real row rank at most two.
+\item $K$ has real row rank three and the two closed segments $[A,B]$ and $[U,V]$ are disjoint.
+\end{enumerate}
+In either case the same conclusion holds at every larger $x$, with channels chosen for that $x$. In particular no rank-four channel is erasable. The qualifying $x$ can depend on $K$.
+\end{thm}
+
+\begin{proof}
+Scale Alice's last two rows by $1/2$, which preserves conditional independence because every conditional joint table has the same rank after scaling. The cross capacities are now $h=x$ from light rows and $l=x/2$ from heavy rows. At each Eve output the four rows of the unnormalised joint table are
+\[
+\begin{array}{l}
+ pA+qB+u_0U+v_0V,\\
+ qA+pB+u_1U+v_1V,\\
+ pU+s_2A+r_2B,\\
+ qV+s_3A+r_3B .
+\end{array} \tag{RW1}
+\]
+Here $p,q$ are the transition probabilities from $0,1$ respectively. Each sums to one over all outputs. All supplements are nonnegative masses, with individual sums at most $h$ for light rows and $l$ for heavy rows. Unused cross mass may be returned to its own private output. Increasing $x$ only increases the capacities.
+
+If $p,q>0$ at an output, proportionality of the last two nonzero rows forces a dependence among $A,B,U,V$ with strictly opposite coefficients on $U,V$. If exactly one of $p,q$ is positive, proportionality of the first two rows forces strictly opposite coefficients on $A,B$. At least one such output exists. Rank four is thus impossible. In rank three the dependence is unique up to scale. As the four rows are probability vectors, the coefficients sum to zero. The two segments intersect precisely when neither pair has strictly opposite coefficients. Indeed one can then orient the dependence to have nonnegative coefficients on the light pair and nonpositive ones on the heavy pair, and normalise the common nonzero sum. This proves necessity.
+
+For rank at most two the rows lie on an affine line or at a single point, so the channel factors through a binary stochastic channel. Apply the binary construction of the local filtering paper, valid at $x\ge\sqrt2$. An explicit alternative is given below in the contrast rule.
+
+In rank three with disjoint segments there are two constructions. If the coefficients on $U,V$ have opposite signs, write $U=tV+\alpha A+\beta B$, $t>0$. Merge the shared labels ($p=q=1$). Choose $z>0$ large enough that $tz\ge\max(\alpha,\beta)$. Take the first two rows equal to $A+B+V/z$ and the last two rows equal to
+\[
+ U+(tz-\alpha)A+(tz-\beta)B,\qquad V+zA+zB .
+\]
+These are proportional. All cross costs are finite and nonnegative.
+
+Otherwise the coefficients on $A,B$ have strictly opposite signs. After interchanging the light indices as necessary, write
+\[
+ B=tA-\gamma U-\delta V,\qquad \gamma,\delta\ge0,\quad t=1+\gamma+\delta .
+\]
+The interchange permutes the light rows and columns simultaneously, preserving the shared labels. Keep the two shared labels separate. At $(p,q)=(1,0)$ take the rows
+\[
+ A+U,\quad B+(t+\gamma)U+\delta V=t(A+U),\quad U+A,\quad 0 .
+\]
+At $(p,q)=(0,1)$ take
+\[
+ B+\gamma U+(t+\delta)V=t(A+V),\quad A+V,\quad 0,\quad V+A .
+\]
+Again all costs are finite and the nonzero rows are proportional.
+\end{proof}
+
+\section*{Sharp thresholds for two sign patterns}
+The following tests apply under the indicated dependence relations at rank three. They do not assert an optimal threshold for every disjoint quadrilateral.
+\begin{thm}\label{rw73threshold}
+For $x\ge\sqrt2$, $h=x,\ l=x/2$, the following conditions are necessary and sufficient for erasure in their respective cases.
+\begin{enumerate}
+\item If $U=tV+\alpha A+\beta B$ with $t>0$ and $\alpha,\beta\ge0$, then $l\ge\max(\alpha,\beta)/t$.
+\item If $B=tA-\gamma U-\delta V$ with $\gamma,\delta\ge0$, then
+\[
+ h\ge
+ \begin{cases}
+ \max(\gamma,\delta)+t/l & \gamma\delta>0,\\
+ \max(\gamma,\delta,t/l) & \gamma\delta=0<\gamma+\delta,\\
+ 1/(2l) & \gamma=\delta=0 .
+ \end{cases}
+\]
+The second case holds for every $x>0$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+In case 1 an output receiving shared mass must receive both labels, by the dependence test for the light pair. For such an output divide the two heavy rows by $p,q$ respectively. In the independent basis $A,B,V$, proportionality and comparison of the $V$ coefficient show
+\[
+ s_3/q\ge\alpha/t,\qquad r_3/q\ge\beta/t .
+\]
+Summing proves necessity. For sufficiency use the merged construction with $z=l$. The light cost $1/l$ is at most $h$, and the two third-row supplements are between zero and $l$ since $t\le1$.
+
+In case 2 no output can receive both shared labels. Consider outputs with $p>0$ and divide (RW1) by $p$. At each such output the third row is $U+sA+rB$, with $\sum p s\le l$ and $\sum p r\le l$ over these outputs. In the independent basis $A,U,V$ it has coordinates $(s+tr,1-\gamma r,-\delta r)$. The first row has first coordinate one and nonnegative last coordinate. When $\delta>0$ this forces $r=0$, $s>0$. The first row is $A+U/s$, and the second requires supplements $\gamma+t/s$ on $U$ and $\delta$ on $V$. Thus $h\ge\gamma+t/l$ by Jensen's inequality, since $\sum p=1$. For $q>0$ the same calculation with $U,V$ and the two light rows exchanged gives $h\ge\delta+t/l$ if $\gamma>0$. When both are positive, take $s=l$ in each of these constructions. The combined costs on the two light rows are respectively $(1/l+\gamma,t/l+\delta)$ and $(t/l+\gamma,1/l+\delta)$. These fit exactly under the asserted condition.
+
+If $\delta=0,\gamma>0$, the $q>0$ calculation requires $h\ge t/l$ and also $h\ge\gamma$ from the $U$ supplement on the first light row. At $(p,q)=(0,1)$ use $s=l$ as above. At $(1,0)$ take
+\[
+ s=l,\quad r=\min(l,1/\gamma),\quad u=(1-\gamma r)/(l+tr).
+\]
+Use $A+uU$ and $B+(\gamma+tu)U$ on the light rows. Both are proportional to the third row $U+lA+rB$. Combined costs on those rows are $(\gamma+u,t/l)$ and $(\gamma+tu,1/l)$. If $u=0$ they fit. Otherwise $\gamma l<1$ and $\gamma+tu=(\gamma l+t)/((1+t)l)\le1/l$. The other single-zero case follows by exchanging heavy rows and columns along with a light-row swap and the two shared labels. If both vanish, $A=B$. The third row at each $p>0$ then reads $(s+r)A+U$. Each light row needs $1/(s+r)$ units of $U$, and $\sum p(s+r)\le 2l$. This gives $h\ge1/(2l)$, attained by taking $s=r=l$ at both of the separate outputs.
+\end{proof}
+
+\section*{One source parameter for all blocklengths under a contrast condition}
+\begin{thm}\label{rw73contrast}
+Let $x\ge\sqrt2$. The four rows $A,B,U,V$ may now be arbitrary finite nonnegative weight vectors, with unequal or zero sums allowed. If $A-B$ and $U-V$ are linearly dependent, some Eve channel makes every table (RW1) have rank at most one. In particular this applies to arbitrary stochastic rows of rank at most two and also to affine planes with parallel light and heavy segments.
+\end{thm}
+\begin{proof}
+Choose $1/l\le t\le h$. If $A=B$, keep the labels separate. Under shared label zero add $tU$ to each light row and $A/t$ to the third row. Under label one add $tV$ to each light row and $A/t$ to the fourth row. Other heavy rows are zero at the respective outputs. Otherwise write $U-V=d(A-B)$, assuming $d\ge0$ by interchanging both light indices.
+If $td\le1$, merge the labels and add $t(U+V)$ to each light row. Supplement the third and fourth rows respectively by
+\[
+ \frac{(1-td)A+(1+td)B}{2t},\qquad
+ \frac{(1+td)A+(1-td)B}{2t}.
+\]
+Both resulting rows equal the light row divided by $2t$.
+If $td>1$, keep the labels separate. At $(1,0)$ take
+\[
+ A+(t-1/d)U+V/d=B+tU,\quad B+tU,\quad U+B/t,\quad 0.
+\]
+At $(0,1)$ take
+\[
+ B+U/d+(t-1/d)V=A+tV,\quad A+tV,\quad 0,\quad V+A/t .
+\]
+Each light cross cell pays at most $t$ in total and each heavy cross cell at most $1/t$. All identities remain valid for zero rows.
+\end{proof}
+
+Now let the parties have $n$ independent source samples. They apply arbitrary nonnegative local weights $K^A(x^n,a),K^B(y^n,b)$ on finite retained alphabets. These can include local abort by rescaling to subchannels. For position $i$, unfold one party's weights into four rows indexed by the input at $i$ with columns given by the remaining inputs and that party's output. Say this unfolding is erasable if its product on the left by each of the four-by-four source tables at some Eve channel's outputs has rank at most one. For Alice use the transposed tables.
+\begin{thm}\label{rw73block}
+If at each position at least one of the two parties has an erasable unfolding, then a product channel on Eve's labels makes the retained outputs conditionally independent on joint acceptance. Different parties may qualify at different positions. This holds in particular when at each position one party satisfies the contrast condition of Theorem~\ref{rw73contrast}. For a fixed block of total stochastic channels, Theorem~\ref{rw73exist} also gives a sufficient test at some finite noise level, since each unfolding can be normalised by a single common factor.
+\end{thm}
+\begin{proof}
+Let $S$ be the set of positions assigned to Bob, with the complement assigned to Alice. Fix any tuple of Eve outputs, and write $M_i$ for the corresponding local joint mass matrices before rescaling rows. Form the array
+\[
+  \sum_{y_S} K^B(y^n,b)\prod_{i\in S}M_i(x_i,y_i).
+\]
+For every $i\in S$ its unfolding in $x_i$ has rank at most one. Indeed, the sum over $y_i$ already has that property, and the other sums and multiplications act only on the remaining indices. It therefore factors as $R_B(y_{S^c},b)\prod_{i\in S}f_i(x_i)$, with nonnegative factors. This follows by successively extracting a nonzero row and the scalar multiples of that row. The zero array requires no further argument. Likewise contraction on Alice's side gives $R_A(x_S,a)\prod_{i\notin S}g_i(y_i)$. Multiplying these two arrays and summing over $x_S,y_{S^c}$ yields a rank-one or zero table in $a,b$.
+\end{proof}
+
+In a finite public-discussion protocol with private coins, fixing the full public transcript turns the two local output rules into such weights. This follows by requiring each local random tape to be consistent with its own outgoing messages and output on the specified incoming messages. Thus if every positive-probability transcript satisfies the theorem, Eve can select the corresponding product channel after seeing the transcript. Independent retained bits given the resulting record cannot serve as a secret key. For instance, at each record Eve's best probability of guessing Alice's bit is at least the conditional probability of agreement. This argument does not bound protocols with a transcript outside the criterion.
+
+\paragraph{An example with no rank-two first step on either side.}
+Let $X_1,X_2$ and $Y_1,Y_2$ be the two inputs on each side. Define a bit with probability of one
+\[
+ K^A(x_1,x_2,1)=\tfrac18+\tfrac14 T(x_1,x_2),\qquad
+ T=\begin{pmatrix}0&0&1&1\\0&1&1&2\\1&0&0&2\\1&1&0&3\end{pmatrix}.
+\]
+Let Bob use the transpose. At Alice's first coordinate, rows $3-2$ equal rows $1-0$ as differences, including the complementary bit. The same holds for Bob's second coordinate. The first unfolding on Alice's side has rank three. Her second unfolding has rank four. Indeed, after subtracting the first column of $T$ from the others, the three-by-three determinant in the first three rows is $-3$. Appending the complementary bit makes affine independence into linear independence. The symmetric claim holds for Bob. Thus neither party admits a rank-two leaf, but Theorem~\ref{rw73block} applies.
+
+\section*{Exact product-channel decision at every blocklength}
+Let Bob apply a fixed stochastic map $K$ on $Y^n$ with any finite output alphabet and no abort. Alice keeps the full $X^n$. Assume $x=8a\ge\sqrt2$. Restrict Eve to product channels on her labels, allowing different finite channels at different positions.
+
+For $T\subseteq[n]$ write $K_T$ for $K$ with the two light inputs averaged in every position of $T$. In a given position this replaces both light rows by their average and leaves the heavy rows unchanged. These operations commute. If $i\in T$, its unfolding in $K_T$ has rows $A,A,U,V$. Use the test
+\[
+ \mathcal L_i(T)\quad\Longleftrightarrow\quad
+ U-A=r(V-A)\quad\text{for some }r\in[(1+x)^{-1},1+x].
+\]
+It passes when all rows coincide. Begin with all $n$ positions in $T$. Repeatedly remove a position failing this test until none fails. Write $T_*$ for the final set.
+
+\begin{thm}\label{rw73product}
+The final set $T_*$ is independent of removal order. There exists a product Eve channel giving conditional independence of $X^n$ and Bob's output exactly when each position outside $T_*$ has an erasable unfolding of $K_{T_*}$, in the single-coordinate sense of (RW1). With rational $x$ and explicitly listed rational $K$, this decision takes polynomial time in the input bit length. The input table itself grows exponentially with $n$.
+\end{thm}
+\begin{proof}
+For coordinate $i$ let $M_i^w$ be the raw four-by-four source table after the local Eve channel for output $w$. Let $V_i$ be the real span of all rows of all $M_i^w$. Summing these matrices over $w$ recovers the raw source table. Its row space is
+\[
+     H=\{v\in\mathbb R^4:v_0=v_1\}.
+\]
+The first two columns coincide and the minor on indices $0,2,3$ is $4(1-x^2)\ne0$. Thus $V_i$ is either $H$ or all of $\mathbb R^4$. Let $S$ be the set of positions with $V_i=H$. Contraction against the local rows is unchanged when $K$ is replaced by $K_S$.
+
+Suppose conditional independence holds. Fix $i,w_i$ and two values of $X_i$ with positive local row sums. For every assignment of $w_j,X_j$ at the other positions, dividing the two local rows at $i$ by their respective sums gives the same distribution of Bob's output after contraction with the other normalised rows. This uses that $K$ is stochastic, so the total row mass before normalisation is the product of local row masses. A zero row of any other factor yields the zero equation automatically. Taking linear combinations shows that the difference of the two normalised contractions vanishes against the full tensor product of the other row spaces. As $K_S$ is already averaged in all relevant light pairs, that difference itself belongs to this tensor product in each output column. Thus the two normalised rows after contracting just $i$ in $K_S$ coincide as whole arrays. In other words $M_i^{w_i}$ times the unfolding of $K_S$ has rank at most one. Conversely if these local rank conditions hold and all $i\in S$ have row spans contained in $H$, then the full product contraction factors by extracting a scalar for each $X_i$ as in Theorem~\ref{rw73block}. This proves conditional independence.
+
+For positions in $S$ the local channels must themselves have only light-equal rows. In (RW1) this means $p=q$ and equal light supplements in each heavy row. Divide by the common positive $p$ at an output receiving shared mass. The heavy rows, after normalising their total coefficients, have vectors
+\[
+ A+(U-A)/(1+2s),\qquad A+(V-A)/(1+2t),
+\]
+where $s,t$ are the per-light-cell supplements after division. Equality gives $U-A=r(V-A)$ with $r=(1+2s)/(1+2t)$ unless both differences vanish. The rows of the unfolding all have the same total mass, so these normalisations preserve the proportionality test. Taking the $p$-weighted sums over shared outputs, $\sum p s,\sum p t\le l=x/2$ yields $(1+x)^{-1}\le r\le 1+x$. This proves necessity of $\mathcal L_i(S)$.
+
+For sufficiency, interchange the heavy roles if necessary and write $U=A+D,\ V=A+dD$ with $(1+x)^{-1}\le d\le1$. Merge the two labels and aim for $A+D/(1+x)$. Give the third row $x/2$ units of each light column, and the fourth row $(d(1+x)-1)/2$ of each. Give each light row $z$ units of each heavy column, where
+\[
+                  z=\frac{2}{(1+d)(1+x)-2}\le \frac2x\le x .
+\]
+The normalised rows have the claimed common vector. The same formula works if $D=0$. To dispose of leftover heavy-to-light supplements, merge the two unused light cells in each heavy row into a new output reserved for that row. Their equal masses ensure the row space stays in $H$. Unused light-to-heavy cells may retain separate private outputs. All these additional outputs have at most one nonzero row. This step uses the unrestricted product-channel convention, without the extra transition restriction of KTV Conjecture 7.5.
+
+Finally if $i\in S\subseteq T$ then $\mathcal L_i(S)$ implies $\mathcal L_i(T)$ by applying the extra averaging maps to the row relation. No set passing every required test can lose any of its members in the deletion procedure. The final set passes its tests and is the greatest such set, independent of order. For a feasible product channel its $S$ is contained in $T_*$. For every $i\notin T_*$, the rank-one conditions for $K_S$ persist after the additional contractions giving $K_{T_*}$. This proves necessity of the residual local tests. For the converse use the light-equal constructions on $T_*$ and the passing single-coordinate channels elsewhere.
+
+For complexity, each remaining local test has an equivalent formulation with at most ten Eve outputs. Each output is represented by a nonnegative vector of ten transition probabilities indexed by the original labels. The vector of all ones must be their sum. The rank conditions are homogeneous in each vector, so any linear dependence among more than ten nonzero vectors allows scaling some to zero without changing the sum or the conditions. This gives at most 100 real variables. The constraints are linear or quadratic, using all two-by-two minors. Fixed-dimensional real algebraic feasibility is polynomial in the explicit rational input size at bounded degree. Averaging and deletion use polynomially many exact rational operations on numbers of polynomial bit length.
+\end{proof}
+
+\paragraph{An exact Boolean corollary.}
+Before any light-pair averaging, an unfolding of a deterministic bit rule has entries in $\{0,1\}$, including the complementary bit. Its single-coordinate erasure at $x\ge\sqrt2$ is equivalent to linear dependence of $A-B$ and $U-V$. For the converse to the contrast rule, rank four is impossible and rank below three gives parallel differences. At rank three, a duplicate across classes forces segment intersection, and a duplicate within a class gives a zero difference. If all four vectors are distinct they lie in an affine plane. Choose two coordinates giving an injective affine projection of that plane to $\mathbb R^2$. Their four projected points are the corners of the Boolean square. The only disjoint segment pairings use opposite sides, and the inverse affine map preserves parallelism. This proves the corollary. It does not automatically apply after averaging, which can turn deterministic slices into fractional ones.
+
+\paragraph{Strict gain from eliminating an entire set.}
+Let $u=(1,-1,0,0)$ and $v=(0,0,1,-1)$. Use the two-coordinate channel
+\[
+ K(y_1,y_2,1)=\tfrac12+\tfrac14
+       \big(u(y_1)v(y_2)+v(y_1)u(y_2)\big).
+\]
+Both unfoldings have rank three and intersecting segments since both pair averages are the constant probability $1/2$. Neither can be erased against the whole opposite input by the original local test, for any finite $x$. Averaging the two positions together kills both products. Thus $T_*=\{1,2\}$ and a product Eve channel suffices. Eve need not send any information in this example because the unconditional raw rows already have equal light entries.
+
+\paragraph{Extra exhaustive check.}
+The script marked \texttt{\% PC } after the end of this document, with the five-character prefix removed, verifies both removal orders against all candidate subsets at $x=2$ for all 65536 Boolean functions of two four-letter inputs. The greatest sets have counts $57728,3248,3248,1312$ for neither, first only, second only, and both coordinates. It also checks the Boolean corollary and 47116 rational instances of the light-equal construction. It does not test an unrestricted joint Eve channel.
+
+\paragraph{What this leaves open.}
+The disjoint-segment criterion is a one-sided statement with a channel-dependent finite noise level. It cannot provide a uniform noise for all ternary channels. For example take $A,B,V$ to be the three distinct simplex vertices, and $U=tV+(1-t)A$ with $0<t<1$. The first sharp test forces $x\ge 2(1-t)/t$. The contrast theorem does have a uniform parameter but a general Boolean block function may have rank four along every coordinate. Further, erasing two scalar block outputs does not require first erasing either against the entire opposite raw word. Failure of the local tests is therefore not a counterexample to KTV Conjecture 7.1. The general high-noise secret-key rate also remains unresolved. Compare the separate family studied by \href{https://arxiv.org/html/2607.25838v2}{Pauwels, Gisin and Renner}.
+\paragraph{Exact arithmetic tests.}
+The script in this source uses rational arithmetic. Extract all lines beginning with \texttt{\% RW } and remove these five characters to run it in Node.js. Among 10,000 channels from four input letters to three output letters with probabilities in thirds, 1,252 have rank below three, 4,032 have rank three with intersecting segments, and 4,716 have rank three with disjoint segments. The script verifies all constructed channels in the last case at $x=512$ by multiplying the raw tables and checking all rank-one conditions, transitions and capacities. It also checks 2,700 parameter-specific constructions and 36 complete output pairs of the two-coordinate example. The all-parameter results rely on the proofs above.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Andrey Boris Khesin, Andrew Tung, Karthik Vedula. \emph{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. \href{https://arxiv.org/abs/2308.09031v2}{arXiv:2308.09031v2 (2023)}. \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{p. 16}.
+\bibitem{prior2} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\end{thebibliography}
+\end{document}
+
+% RW "use strict";
+% RW // Exact rational arithmetic for all tests. No packages are needed.
+% RW const range=n=>Array.from({length:n},(_,i)=>i)
+% RW const ok=(x,s)=>{if(!x)throw new Error(s)}
+% RW function gcd(a,b){while(b){[a,b]=[b,a%b]}return a<0n?-a:a}
+% RW class F{
+% RW  constructor(n,d=1n){n=BigInt(n);d=BigInt(d);ok(d!==0n,"zero denominator");let g=gcd(n,d);if(d<0n)g=-g;this.n=n/g;this.d=d/g}
+% RW  add(b){b=f(b);return new F(this.n*b.d+b.n*this.d,this.d*b.d)}
+% RW  mul(b){b=f(b);return new F(this.n*b.n,this.d*b.d)}
+% RW  div(b){b=f(b);return new F(this.n*b.d,this.d*b.n)}
+% RW  sub(b){return this.add(f(b).mul(-1))}
+% RW  le(b){return this.sub(b).n<=0n}
+% RW  eq(b){return this.sub(b).n===0n}
+% RW }
+% RW const f=x=>x instanceof F?x:new F(x),sum=a=>a.reduce((s,x)=>s.add(x),f(0)),zero=()=>range(4).map(()=>range(4).map(()=>f(0)))
+% RW const det=([a,b,c])=>a[0]*(b[1]*c[2]-b[2]*c[1])+a[1]*(b[2]*c[0]-b[0]*c[2])+a[2]*(b[0]*c[1]-b[1]*c[0])
+% RW const transpose=m=>m[0].map((x,i)=>m.map(r=>r[i]))
+% RW const mm=(A,B)=>A.map(r=>transpose(B).map(c=>sum(c.map((y,i)=>f(y).mul(r[i])))))
+% RW function rank1(M){let r=M.find(x=>x.some(y=>!f(y).eq(0)))
+% RW  if(!r)return true
+% RW  let j=r.findIndex(x=>!f(x).eq(0))
+% RW  return M.every(t=>t.every((x,i)=>f(x).mul(r[j]).eq(f(t[j]).mul(r[i]))))}
+% RW function mix(t,alpha,beta,z){
+% RW  let M=zero()
+% RW  for(let i of [0,1]){M[i][0]=M[i][1]=f(1);M[i][3]=f(1).div(z)}
+% RW  M[2]=[t.mul(z).sub(alpha),t.mul(z).sub(beta),f(1),f(0)]
+% RW  M[3]=[z,z,f(0),f(1)]
+% RW  return [M]}
+% RW function pure(t,g,d,l){let M=zero(),N=zero()
+% RW  let r=g.eq(0)?(d.eq(0)?l:f(0)):d.eq(0)?(l.mul(g).le(1)?l:f(1).div(g)):f(0)
+% RW  let w=d.eq(0)?(g.eq(0)?l:f(0)):g.eq(0)?(l.mul(d).le(1)?l:f(1).div(d)):f(0)
+% RW  let u=f(1).sub(g.mul(r)).div(l.add(t.mul(r))),v=f(1).sub(d.mul(w)).div(l.add(t.mul(w)))
+% RW  M[0]=[f(1),f(0),u,f(0)]
+% RW  M[1]=[f(0),f(1),g.add(t.mul(u)),d]
+% RW  M[2]=[l,r,f(1),f(0)]
+% RW  N[0]=[f(0),f(1),g,d.add(t.mul(v))]
+% RW  N[1]=[f(1),f(0),f(0),v]
+% RW  N[3]=[l,w,f(0),f(1)]
+% RW  return [M,N]}
+% RW function verify(K,h,seq){let l=f(h).div(2),left=[[1,1,h,h],[1,1,h,h],[l,l,1,0],[l,l,0,1]].map(r=>r.map(f))
+% RW  for(let M of seq){
+% RW  ok(M[0][0].eq(M[1][1])&&M[0][0].eq(M[2][2])&&M[0][1].eq(M[1][0])&&M[0][1].eq(M[3][3]),"labels")
+% RW  ok(rank1(mm(M,K)),"minor")
+% RW  for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+% RW  ok(f(0).le(M[i][j]),"negative");left[i][j]=left[i][j].sub(M[i][j]);ok(f(0).le(left[i][j]),"capacity")}}
+% RW  let full=seq.slice()
+% RW  for(let i=0;i<4;i++)for(let j=0;j<4;j++)if(!left[i][j].eq(0)){
+% RW  ok((i<2)!==(j<2),"leftover")
+% RW  let m=zero();m[i][j]=left[i][j];full.push(m)}
+% RW  return full.map(m=>m.map((row,i)=>row.map(x=>x.mul(i<2?1:2))))}
+% RW const V=[]
+% RW for(let i=0;i<=3;i++)for(let j=0;j<=3-i;j++)V.push([i,j,3-i-j])
+% RW const counts={channels:0,line:0,crossing:0,mixed:0,pure:0,thresholds:0,composite:0}
+% RW for(let id=0;id<V.length**4;id++){
+% RW  let K=range(4).map(i=>V[Math.floor(id/V.length**i)%V.length])
+% RW  let [a,b,c,d]=range(4).map(i=>det(K.filter((_,j)=>j!==i))*(i%2?-1:1))
+% RW  counts.channels++
+% RW  if(!(a||b||c||d)){counts.line++;continue}
+% RW  if(c*d<0){
+% RW  let t=new F(-d,c),e=new F(-a,c),g=new F(-b,c),z=f(1)
+% RW  while(!e.le(t.mul(z))||!g.le(t.mul(z)))z=z.add(1)
+% RW  verify(K,f(512),mix(t,e,g,z));counts.mixed++
+% RW  if(e.n>=0n&&g.n>=0n){
+% RW  let x=f(2).mul(e.le(g)?g:e).div(t)
+% RW  if(x.mul(x).le(2))x=f(2)
+% RW  verify(K,x,mix(t,e,g,x.div(2)));counts.thresholds++}
+% RW  }else if(a*b<0){
+% RW  if(b*(c+d)<0){[a,b]=[b,a];[K[0],K[1]]=[K[1],K[0]]}
+% RW  let t=new F(-a,b),g=new F(c,b),e=new F(d,b)
+% RW  verify(K,f(512),pure(t,g,e,f(1)));counts.pure++
+% RW  for(let n=1;n<=24;n++){
+% RW  let h=new F(n,2),l=h.div(2),y=e.le(g)?g:e
+% RW  let pass=g.n&&e.n?y.add(t.div(l)).le(h):g.n||e.n?y.le(h)&&t.div(l).le(h):f(1).div(l.mul(2)).le(h)
+% RW  if(pass){verify(K,h,pure(t,g,e,l));counts.thresholds++;break}}
+% RW  }else{
+% RW  let p=f(a+b);ok(!p.eq(0),"intersection")
+% RW  for(let j=0;j<3;j++)ok(a*K[0][j]+b*K[1][j]===-c*K[2][j]-d*K[3][j],"intersection witness")
+% RW  counts.crossing++
+% RW  }}
+% RW 
+% RW // Two different parties supply the local certificates, so this builds the
+% RW // full accepted 2x2 table at each output pair in the original normalization.
+% RW let T=[[0,0,1,1],[0,1,1,2],[1,0,0,2],[1,1,0,3]]
+% RW let bit=m=>m.map(r=>r.map(t=>[7-2*t,1+2*t]))
+% RW let A=bit(T),B=bit(transpose(T))
+% RW let K=A.map(r=>r.flat())
+% RW let P=[[1,0,1,1],[0,1,2,0],[0,new F(1,2),1,0],[0,0,0,0]].map(r=>r.map(f))
+% RW let Q=[[0,1,1,1],[1,0,0,2],[0,0,0,0],[new F(1,2),0,0,1]].map(r=>r.map(f))
+% RW let local=verify(K,f(2),[P,Q])
+% RW for(let left of local)for(let right of local){
+% RW  let M=[[f(0),f(0)],[f(0),f(0)]]
+% RW  for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let k=0;k<4;k++)for(let l=0;l<4;l++){
+% RW  let x=left[k][i].mul(right[j][l]);if(x.eq(0))continue
+% RW  for(let a=0;a<2;a++)for(let b=0;b<2;b++)M[a][b]=M[a][b].add(x.mul(A[i][j][a]*B[k][l][b]))
+% RW  }
+% RW  ok(rank1(M),"whole tensor");counts.composite++}
+% RW ok(counts.channels===counts.line+counts.crossing+counts.mixed+counts.pure,"counts")
+% RW console.log(JSON.stringify(counts))
+
+% PC "use strict";
+% PC let tests=0,annihilation=0;
+% PC const ok=(x,s)=>{if(!x)throw Error(s)},I=[0,1,2,3];
+% PC function parallel(a,b){return I.every(i=>I.every(j=>a[i]*b[j]===a[j]*b[i]))}
+% PC function diff(a,b){return a.map((x,i)=>x-b[i])}
+% PC function project(K,i){
+% PC  return K.map((row,u)=>row.map((v,w)=>i===0?(u>=2?2*v:K[0][w]+K[1][w]):(w>=2?2*v:row[0]+row[1])))}
+% PC function local(K,i,m){
+% PC  if(i===1)K=I.map(a=>I.map(b=>K[b][a]))
+% PC  let a=diff(K[2],K[0]),b=diff(K[3],K[0]);
+% PC  if(!parallel(a,b))return false
+% PC  return a.every((v,j)=>v===0?b[j]===0:v*b[j]>0&&Math.abs(v)<=m*Math.abs(b[j])&&Math.abs(b[j])<=m*Math.abs(v))}
+% PC let hist=[0,0,0,0];
+% PC for(let k=0;k<65536;k++){
+% PC  let K=I.map(i=>I.map(j=>(k>>(4*i+j))&1))
+% PC  let [A,B,U,V]=K;
+% PC  let direct=parallel(diff(A,B),diff(U,V))
+% PC  let d=new Set(K.map(a=>a.join(""))).size,criterion=d<=2
+% PC  if(d===3)criterion=A.join("")===B.join("")||U.join("")===V.join("")
+% PC  if(d===4)criterion=I.every(i=>A[i]+U[i]===B[i]+V[i])||I.every(i=>A[i]+V[i]===B[i]+U[i])
+% PC  ok(criterion===direct,"Boolean")
+% PC  let valid=[]
+% PC  for(let s=0;s<4;s++){
+% PC  let P=K;for(let i=0;i<2;i++)if(s>>i&1)P=project(P,i)
+% PC  if([0,1].every(i=>!(s>>i&1)||local(P,i,3)))valid.push(s)}
+% PC  for(let ord of [[0,1],[1,0]]){
+% PC  let s=3
+% PC  while(true){
+% PC  let P=K;for(let i of ord)if(s>>i&1)P=project(P,i)
+% PC  let i=ord.find(i=>(s>>i&1)&&!local(P,i,3))
+% PC  if(i===undefined)break
+% PC  s^=1<<i}
+% PC  ok(valid.includes(s)&&valid.every(t=>(s&t)===t),"greatest")
+% PC  if(ord[0]===0)hist[s]++}
+% PC  tests++}
+% PC for(let x=2;x<=40;x++)for(let den=1;den<=50;den++)for(let num=1;num<=den;num++){
+% PC  if(num*(1+x)<den)continue
+% PC  // z=2*den/((den+num)*(x+1)-2den)
+% PC  let p=2*den,q=(den+num)*(x+1)-2*den
+% PC  ok(p<=x*q&&num*(x+1)-den<=x*den,'capacity')
+% PC  ok(p*(den+num)*(1+x)===den*(2*q+2*p),'light')
+% PC  ok(num*(1+x)===den+num*(x+1)-den,'heavy')
+% PC  annihilation++}
+% PC console.log(JSON.stringify({tests,hist,annihilation}));

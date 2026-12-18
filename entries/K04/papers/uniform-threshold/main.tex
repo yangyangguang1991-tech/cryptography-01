@@ -1,0 +1,164 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={A uniform high-noise threshold at each fixed blocklength},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{uniform-threshold-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 171}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\title{A uniform high-noise threshold at each fixed blocklength}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+At every fixed blocklength we establish a high-noise threshold uniform over stochastic binary rules on the four-letter source. The conclusion persists under sufficiently small multiplicative perturbations that depend only on the eavesdropper's label word.
+\end{abstract}
+
+\section*{Relation to prior work}
+Renner and Wolf proposed the four-letter distribution. Khesin, Tung and Vedula developed the binarization questions for this source in Section 7. The hypotheses on the local rules and on the processing of the side information are specified here for each result~\cite{prior1,prior2}.
+
+\section*{Formulation and proof}
+Consider the source of \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{Khesin, Tung and Vedula, Conjecture 7.1}. With $x=8a$ its unnormalised masses and Eve's labels are
+\[
+ \begin{array}{c|cccc}
+ X\backslash Y&0&1&2&3\\\hline
+ 0&1(0)&1(1)&x[02]&x[03]\\
+ 1&1(1)&1(0)&x[12]&x[13]\\
+ 2&x[20]&x[21]&2(0)&0\\
+ 3&x[30]&x[31]&0&2(1)
+ \end{array}
+\]
+Parenthesised labels are shared. Bracketed labels reveal the two letters and will be called private cells. Hence the level of a label word is its number of shared coordinates. We allow unrestricted joint stochastic processing by Eve.
+
+\begin{thm}\label{rw73uniform}
+For each integer $n\ge1$ there are $X_n<\infty$ and $\epsilon_n\in(0,1)$ with the following property. At every $x\ge X_n$ multiply the unnormalised mass of each cell by an arbitrary factor $w_z\in[1-\epsilon_n,1+\epsilon_n]$ depending only on its label word $z$, then normalise. For every pair of bit rules with arbitrary real probabilities $f(X^n),g(Y^n)\in[0,1]$ of one, using independent private randomness, some channel $Z^n\to W$ makes the resulting bits independent given $W$.
+\end{thm}
+
+\begin{proof}
+A cell is a supported pair of words. Its unperturbed mass at level $k$ is $c x^{n-k}$, where $c$ is the product of its shared-coordinate masses. For a group of cells with masses $m_i$ and points $(f_i,g_i)$ the determinant of the unnormalised joint bit table is
+\[
+ \Delta=\sum_{i<j}m_i m_j(f_i-f_j)(g_i-g_j). \tag{1}
+\]
+Thus centring either rule and rescaling by positive factors preserves the sign. If the full determinant vanishes Eve may forget everything. Otherwise complement Bob's bit if necessary so the total table $M$ has positive determinant. It suffices to split the labels into groups of nonpositive determinant, using the same fractions for every cell of a label. For each group table $M_i$ choose $\lambda_i\ge0$ so that $\det(M_i+\lambda_i M)=0$. This is possible by continuity and the positive leading coefficient. If $t_i(z)$ is the fraction of label $z$ in group $i$, send output $i$ with probability $(t_i(z)+\lambda_i)/(1+\sum_j\lambda_j)$. All resulting tables are singular.
+
+Induct on $n$, assuming the assertion at all shorter positive lengths. If it fails at $n$, take a sequence of counterexamples with $x\to\infty$ and $w_z\to1$ for every label. All functions and masses may vary along the sequence. Use the positive orientation above, then centre both rules at the all-zero word. The centred functions are still denoted by $f,g$ in sign computations.
+
+\paragraph{Scales on fully shared labels.}
+Call level $n$ the top level. For a top label $z\in\{0,1\}^n$, the projections of its cells on both sides equal
+\[
+ S_z=\prod_{i=1}^n\{0,1,2+z_i\}.
+\]
+Every supported pair lies in some $S_z\times S_z$ since heavy letters in a coordinate must coincide when both are heavy. A pair in this box need not have label $z$. Put $s_z=\max_{S_z}|f|,\ t_z=\max_{S_z}|g|$. Pass to a subsequence on which each scale is identically zero or everywhere positive, all ratios between positive scales on the same side have limits in $[0,\infty]$, and all word values divided by each positive scale on their side converge in the extended real line. This uses only finitely many extractions.
+
+Ignore for now labels with $s_zt_z=0$, which have zero determinant individually. If none remain, keep all top labels separate and proceed to the lower-level step below. Otherwise order the remaining pairs by domination, writing $z\preceq z'$ if $s_z=O(s_{z'})$ and $t_z=O(t_{z'})$. Take the maximal classes under mutual domination. Assign each remaining top label to one maximal class dominating it. Members of maximal classes are assigned to their own class.
+
+Fix one maximal class and choose representative scales $s,t$. Write $F(u),G(v)$ for the limits of $f(u)/s,g(v)/t$. A word is bounded on its side if this limit is finite. A label is bounded if all words in both projections are bounded. A fundamental observation is
+\[
+ |F(u)|=\infty,\ (u,v)\text{ supported}\quad\Longrightarrow\quad G(v)=0, \tag{2}
+\]
+and likewise with the sides exchanged. Otherwise the top box containing $(u,v)$ would dominate the representative strictly. All labels assigned to this class are bounded. A bounded top label with both limiting functions nonconstant must belong to this class, since both projections contain the zero word and both ratios of scales are bounded away from zero. The representative label itself is nonsimple, where a label is called simple if at least one limiting function is constant on it. Indeed each of its two maxima in absolute value is one in the limit and each projection contains the zero word.
+
+\paragraph{Lower points.}
+Let $\mathcal P$ be the points $(F(u),G(v))$ of bounded level-zero cells. Call a set ordered when every pair has nonnegative product of coordinate differences. If $\mathcal P$ is not ordered, two such cells form a strictly negative group at level zero. The allocation step below explains how it handles all assigned top labels. Otherwise let $k$ be the first level with a bounded nonsimple label, so $1\le k\le n$.
+
+Every finite point of a cell at level below $k$ belongs to $\mathcal P$. Indeed two cells $(u,v),(u',v')$ in the same label can be crossed to $(u,v'),(u',v)$ in the support. Within each shared coordinate the options are two light pairs and one heavy diagonal pair. If the two cells differ in light/heavy pattern the crossing lowers the level, and otherwise it preserves the level and all private coordinates. Given any cell at positive level choose a partner of differing pattern. For a bounded simple label one crossing preserves both point coordinates because one function is constant on the label. For an unbounded label with a divergent Alice word, every Bob word of the label has limit zero by (2). Indeed every pair of projected words of a common label is supported, by the same crossing rule. Thus both sides cannot diverge on one label. Cross preserving the original bounded Alice word to preserve the point. For a divergent Bob word do the reverse. Descent proves the assertion.
+
+\paragraph{The first nonsimple level.}
+Fix a bounded nonsimple label at level $k$ and fix its $k$ shared positions and all private cells outside them. The collection of level-$k$ labels with these choices is a face. Within the face call a subword light if its $k$ letters are all light, and nonlight otherwise. All light subwords on both sides are bounded as they occur on the selected label. Every light subword combines with every opposite nonlight subword at a lower level. The resulting point, when finite, belongs to $\mathcal P$. In the face itself, both subwords have the same pattern. We use coefficient weights $c$ in (1) for these limiting computations.
+
+First suppose that every subword of the face is bounded.
+\begin{itemize}
+\item If both light restrictions vary, all nonlight Bob values have a common value $b$ since each pairs in $\mathcal P$ with every light Alice value. Likewise all nonlight Alice values equal some $a$. For every light $u,v$ we have $(F(u)-a)(G(v)-b)\le0$ by comparing $(F(u),b),(a,G(v))$ in $\mathcal P$. At least one such product is strictly negative. Pool the face. Its light-light part is a product measure because all light-light pairs occur with coefficient one. The other cells have point $(a,b)$. Thus (1) is strictly negative.
+\item If just the light Alice restriction varies, the nonlight Bob values again coincide. They differ from the light Bob constant by nonsimplicity. In each label only comparisons across the light and nonlight parts can contribute to (1). They are nonpositive because crossing gives lower points and reverses sign. At least one is strictly negative in each label, since every light Alice value occurs there. Treat labels separately. The reverse case is symmetric.
+\item Suppose both light restrictions are constant, with values $a,b$. For all nonlight $u,v$, comparing $(F(u),b),(a,G(v))$ gives
+\[
+                    (F(u)-a)(G(v)-b)\le0 . \tag{3}
+\]
+If $(a,b)\notin\mathcal P$, both differences are nonzero for every nonlight choice, with fixed opposite signs. For $k=1$ each label has a single nonlight cell, giving strict negativity against the light cells. For $k\ge2$ take any nonlight $u$ and a compatible nonlight $v$ of a different pattern. This is possible by matching all common heavy positions. Compare $(F(u),G(v))$ with $(F(u'),b)$ for every nonlight $u'$. Both displayed points are in $\mathcal P$. Depending on the fixed sign of $G(v)-b$, every $F(u)$ must be a minimum or every one a maximum among the nonlight values. Hence $F$ is constant on nonlight subwords, and similarly $G$. Each label has strictly negative determinant. The remaining possibility $(a,b)\in\mathcal P$ is handled below.
+\end{itemize}
+
+If the face has a divergent Alice word, every light Bob value is zero by (2), and some nonlight Bob value is zero as well, by choosing a compatible nonlight word. If the light Alice values varied, ordering of $\mathcal P$ would force all bounded nonlight Bob values to coincide, hence to vanish. This contradicts the selected bounded nonsimple label. Thus the light restrictions have constants $a,b$ with $b=0$, and $(a,b)\in\mathcal P$ by pairing a light Alice word with a nonlight zero Bob word. The same reasoning applies with a divergent Bob word. The face as a whole may have divergent words on both sides, in which case $a=b=0$. Equation (3) holds for all bounded subwords by the same comparison of lower points.
+
+\paragraph{A private witness.}
+It remains to handle constant light restrictions with $(a,b)\in\mathcal P$. Choose cells on the selected label witnessing $F\ne a$ and $G\ne b$, respectively. Crossing gives a pair with strictly negative product in (3). It cannot be at lower level, by ordering against $(a,b)$. Its label in the face is bounded. In fact if any divergent Alice word occurs in the face then $b=0$, so the crossed Bob value is nonzero, excluding divergent Alice words in its label by (2). The symmetric argument excludes divergent Bob words. The crossed label is nonsimple since both light constants also occur there. Together with a sufficiently large fixed coefficient mass from a private-only witness of $(a,b)$ this label gives a strictly negative group. Indeed all products in (3) for its cells are nonpositive with one strict, and the witness contributes their weighted sum times its mass to (1).
+
+If $k=n$, in this last construction pool \emph{all} assigned top labels with that witness. They are bounded, $a=b=0$ by centring, and the crossed nonsimple top label is assigned to this class. Thus the strict sign persists with a sufficiently large fixed witness mass. In the earlier cases with $k=n$ and every face word bounded, the face is the entire top level and there is only one maximal class, since all top scales are bounded by the representative pair up to constants. Use the indicated strictly negative group or groups on the entire top level, including the previously ignored simple labels in the pooled case.
+
+\paragraph{Allocation.}
+For each maximal class with a strict group at level $k<n$ (including $k=0$), choose one such group. Use $x^{-1/2}$ of each of its level-$k$ labels and, if needed, the indicated fixed witness coefficient times $x^{n-k-1/2}$ of private-only mass. In units $x^{n-k-1/2}$ the masses converge to the limiting coefficients. Add all assigned top labels. Their mass in these units tends to zero and their normalised point coordinates stay bounded. Thus by (1) the resulting group is strictly negative eventually. For $k=n$ the indicated top groups have strictly negative limiting determinants and any required private-only witness uses bounded mass. In all cases convergence of $w_z$ to one preserves the strict signs. Distinct classes use disjoint assigned top labels and altogether use an $o(1)$ fraction of every lower label. Any unused top labels have zero determinant individually.
+
+\paragraph{Lower-level step.}
+Process levels $r=n-1,\ldots,1$ in descending order. For each choice of $r$ shared positions and private cells outside, use a shorter block of length $r$ with noise $\sqrt x$, multiplied by $x^{n-r}$. On its top labels use as multipliers the exact remaining fractions of the original unperturbed masses, which are $1+o(1)$. On every lower label use multiplier one. A global label of level $l<r$ in this block contributes a fraction
+\[
+                      x^{-(r-l)/2}
+\]
+of its unperturbed mass, since its coefficient is unchanged. Hence the required amounts exist for all large indices and lower residual multipliers remain $1+o(1)$, as there are only finitely many faces. By induction each shorter block can be split into singular groups for the original bit rules restricted to the fixed outside words. Its top labels are exhausted. The remaining level-zero mass may be kept separate. When $n=1$ there are no shorter positive lengths to process. We have obtained a valid nonpositive splitting for every sufficiently late member of the purported counterexample sequence, a contradiction.
+\end{proof}
+
+\paragraph{Scope and checks.}
+This compactness argument does not make $X_n$ independent of $n$ and does not settle Conjecture 7.1. It gives no numerical bound on $X_n$. The \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K04/papers/arbitrary-bits/main.pdf}{companion paper} on arbitrary stochastic bits gives an explicit bound with probability gaps. Its exact integer checks on all $81^2$ one-letter pairs at three probability values and selected two- and three-letter instances test the bounded face arguments. The subsequence and divergent cases require the proof above.
+
+\paragraph{Effective search at fixed length.}
+One may choose a threshold by a terminating algorithm, with no efficiency guarantee. Put $L=10^n$. For an Eve output let $v\in\mathbb R_+^L$ list its transition probabilities over the label words. Its unnormalised table is linear in $v$, with entries polynomial in $x,w,f,g$. Singularity is a homogeneous quadratic condition in $v$. A channel into such outputs exists precisely when the all-ones vector is a sum of nonnegative vectors satisfying this condition. It suffices to take at most $L$ summands. Indeed, if there are more, use a linear dependence and subtract the largest possible common multiple of its coefficients from the coefficients of the sum, after choosing its sign with at least one positive entry. This preserves nonnegativity and deletes a summand. Homogeneity allows the remaining factors to be absorbed into the vectors. If arbitrary output spaces are allowed, take the average posterior label vector under a uniform prior on labels. Each posterior lies almost surely in the closed subset of the simplex defined by the same determinant equation. Its convex hull is compact, so the barycentre is a finite convex combination, giving the same reduction.
+
+For integers $h\ge2$, decide by real quantifier elimination the following sentence. For every $x\ge h$, every label multiplier in $[1-1/h,1+1/h]$, and every pair of local probability tables in their unit cubes, there exist $L$ such output vectors summing to the all-ones vector. Zero vectors pad shorter channels. The theorem guarantees a positive answer eventually as $h$ increases. This is an algorithm for a sufficient threshold at the specified length. It yields no bound common to all lengths.
+
+\paragraph{Least thresholds and the order of quantifiers.}
+For the unperturbed source define $A_n$ to consist of the real $x\ge0$ for which the erasure assertion holds for all independent stochastic bit rules at length $n$. Then
+\[
+        A_n=[x_n,\infty),\qquad 1\le x_n\le x_{n+1}<\infty .
+\]
+Each $x_n$ is a real algebraic number, computable in principle by quantifier elimination.
+
+First, $A_n\subseteq A_j$ for $1\le j\le n$. Take rules using only the first $j$ letters. The remaining labels are independent of these letters and their labels. Averaging Eve's channel over those remaining labels gives a valid length-$j$ channel with the same output and bit law. Next suppose $x\in A_n$ with $x>0$, and $x'>x$. At parameter $x'$ let Eve independently mark each private position with probability $1-x/x'$ and never mark a shared position. Reveal the mark set and the private labels there. Conditional on these data the two letters at every marked position are fixed. Each unmarked position has the original source with parameter $x$, independently across these positions, since thinning changes the private weights from $x'$ to $x$ and preserves the shared weights. Apply the shorter erasing channel to the remaining labels and the bit rules with all marked letters fixed. If no positions remain, independent local coins suffice. This proves upward closure.
+
+To see the necessary bound $x\ge1$ at length one, let both bits indicate a heavy letter. For each Eve output let $u$ be the sum of the transition probabilities from the two shared labels. The two diagonal masses are both $2u$. If the two off-diagonal masses are $v,w$, singularity requires $\sqrt{vw}=2u$. Summing over outputs and using Cauchy--Schwarz gives $4\le\sqrt{(4x)(4x)}=4x$.
+
+Finally, for fixed rules the feasible set of $x$ is closed because the stochastic matrices with at most $10^n$ outputs form a compact set after padding and the determinant constraints are continuous. Intersect over the rules. The resulting set is semialgebraic over the rationals by the formula above with $w=1$ and $x$ free. It is nonempty by the theorem, so the endpoint exists and is algebraic. Thus Conjecture 7.1 with unrestricted joint processing by Eve is equivalent to $\sup_n x_n<\infty$. If this supremum is finite it itself works at every length. The existence of each individual endpoint does not prove that the sequence is bounded.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Andrey Boris Khesin, Andrew Tung, Karthik Vedula. \emph{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. \href{https://arxiv.org/abs/2308.09031v2}{arXiv:2308.09031v2 (2023)}. \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{p. 16}.
+\bibitem{prior2} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,201 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Two copies of the three-letter source under every deterministic binary map},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{paired-channels-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 104}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{theorem}{Theorem}
+\title{Two copies of the three-letter source under every deterministic binary map}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+For the distribution in Section 6 of Khesin, Tung and Vedula, we give exact stochastic channels for Eve covering all 512 deterministic binary maps on two copies. The other honest party keeps its original word. This includes both examples for which previously imposed restrictions on Eve or on the target values obstructed a solution. The certificates are embedded in this file. Their verification uses integer arithmetic only.
+\end{abstract}
+
+\section*{Relation to prior work}
+The source appears at $\alpha=4$ in Example~3 of Gisin and Wolf~\cite{gw}. Gisin, Renner and Wolf give a later treatment~\cite{prior2}. We use the presentation in Section~6 of Khesin, Tung and Vedula~\cite{prior1} and address deterministic binary rules on two copies in Conjecture~6.1.
+
+\section{Statement}
+Use the notation of \href{https://arxiv.org/pdf/2308.09031v2#page=12}{Khesin, Tung and Vedula, arXiv:2308.09031v2, Section 6}. Take the transpose of their table so that $X$ indexes rows and $Y$ indexes columns. From now on use indices $0,1,2$ and relabel Eve's symbols. The unnormalised masses $p$ and the label function $\lambda$ are
+\[
+ p=\begin{pmatrix}2&1&4\\4&2&1\\1&4&2\end{pmatrix},
+ \qquad
+ \lambda=\begin{pmatrix}0&1&2\\4&0&3\\5&6&0\end{pmatrix}.
+\]
+The joint probability of $i,j,\lambda(i,j)$ is $p_{ij}/21$.
+
+To check the identification, at $\alpha=4$ the rows indexed by $Y$ in~\cite{gw} have masses $(2,1,4),(4,2,1),(1,4,2)$. Simultaneously interchanging the last two letters of both alphabets gives the table of~\cite{prior1}, up to renaming the six private labels. Transposition then gives the matrix above. The diagonal shares one label throughout.
+\begin{theorem}
+For every $b:\{0,1,2\}^2\to\{0,1\}$ there is a stochastic channel $Z^2\to W$ with at most ten outputs such that $X^2$ and $b(Y_1,Y_2)$ are independent conditional on $W$.
+\end{theorem}
+The two deterministic maps in Theorems 6.7 and 6.8 of the preprint are included. The freedom to choose both the output targets and the channel is essential to our construction. No restriction to transitions in one row or column is imposed.
+
+This statement concerns the total, deterministic, two-copy case of Conjecture 6.1. Randomising between deterministic maps does not follow by convexity, since the required channel for Eve can depend on the choice of map. A local abort is also a different operation. In particular the positive key rate in \href{https://arxiv.org/html/2607.25838v2#A9}{Pauwels, Gisin and Renner, Appendix I.4} uses two accepted cosets and a rejected coset.
+\newpage
+\section{Finite proof}
+Independently cycling both honest letters in each coordinate preserves $p$ and only permutes the labels. Swapping the two copies and complementing the output bit also preserve the assertion. Taking the lexicographically least row-major binary word under these 36 operations gives the 22 representatives below. Here $m$ counts maps in the orbit. For a representative we use outputs $w=0,\ldots,q$, with target probabilities $w/q$, and channel entries of denominator $d$. The last column counts nonzero transition entries. Neither $q$ nor $d$ is claimed optimal.
+\begin{center}
+\small
+\begin{tabular}{crrrr}
+\hline
+$b$ & $m$ & $q$ & $d$ & entries\\\hline
+\texttt{000000000}&2&1&1&49\\
+\texttt{000000001}&18&9&25088&69\\
+\texttt{000000011}&36&5&2400&71\\
+\texttt{000000111}&12&3&16&55\\
+\texttt{000001010}&18&4&144&66\\
+\texttt{000001011}&18&2&16&56\\
+\texttt{000001100}&18&4&192&68\\
+\texttt{000001101}&36&3&64&64\\
+\texttt{000001110}&36&3&96&64\\
+\texttt{000001111}&36&4&144&70\\
+\texttt{000011010}&18&4&864&71\\
+\texttt{000011011}&18&4&1152&76\\
+\texttt{000011100}&36&4&192&70\\
+\texttt{000011101}&36&2&16&58\\
+\texttt{000011110}&36&3&240&66\\
+\texttt{000011111}&36&3&64&63\\
+\texttt{001001110}&18&4&1728&73\\
+\texttt{001010100}&6&3&96&62\\
+\texttt{001010101}&18&3&48&64\\
+\texttt{001010110}&18&3&32&65\\
+\texttt{001100010}&6&2&4&52\\
+\texttt{001100011}&36&2&16&58\\
+\hline
+Total &512&&&1410\\\hline
+\end{tabular}
+\end{center}
+The source of this document contains one comment per representative starting with \texttt{\% certificate}. After $b,q,d$ each pair $t/v$ records the positive integer $Q_{w,e}=v$ at $t=49w+e$, where $e=7Z_1+Z_2$. Unlisted entries are zero. For every $e$ the sum over $w$ is $d$, giving a channel $Q_{w,e}/d$. The verifier below checks, for all $w,i,k$,
+\[
+ \sum_{j,l=0}^2 p_{ij}p_{kl} Q_{w,\,7\lambda(i,j)+\lambda(k,l)}
+                      (q b_{jl}-w)=0.
+\]
+The identity makes the probability of bit one equal to $w/q$ on each positive row of each output, and holds automatically on empty rows. This proves the assertion for each representative and hence for its entire orbit. The search used a linear feasibility problem at fixed targets, followed by rational reconstruction. Only the displayed identities and the exact certificates enter the proof.
+\newpage
+\section{Reproduction}
+Save this source as \texttt{main.tex}. In the same directory, copy the code below into \texttt{check.py} and run \texttt{python check.py} with assertions enabled. It reads the 22 data lines after the end of the document. The expected output is \texttt{512 22 1410}.
+\begingroup\footnotesize
+\begin{verbatim}
+from itertools import product
+from collections import Counter
+from pathlib import Path
+
+p = ((2,1,4),(4,2,1),(1,4,2))
+lab = ((0,1,2),(4,0,3),(5,6,0))
+I = range(3)
+def canonical(b):
+    forms = []
+    for a,c,t,r in product(I,I,range(2),range(2)):
+        def index(i,j):
+            x,y = (j,i) if t else (i,j)
+            return 3*((x+a)%3)+(y+c)%3
+        forms.append(''.join(str(int(b[index(i,j)])^r)
+                             for i,j in product(I,I)))
+    return min(forms)
+
+reps = Counter(canonical(format(m,'09b')) for m in range(512))
+def check(b, q, d, nodes):
+    assert b in reps and q>0 and d>0
+    table = [[0]*49 for w in range(q+1)]
+    for item in nodes:
+        t,v = map(int,item.split('/'))
+        w,e = divmod(t,49)
+        assert 0<=w<=q and 0<v<=d and not table[w][e]
+        table[w][e] = v
+    assert all(sum(col)==d for col in zip(*table))
+    for w,row in enumerate(table):
+        for i,k in product(I,I):
+            s = 0
+            for j,l in product(I,I):
+                e = 7*lab[i][j]+lab[k][l]
+                s += row[e]*p[i][j]*p[k][l]*(q*int(b[3*j+l])-w)
+            assert s==0,(b,w,i,k,s)
+    return reps.pop(b)
+
+src = Path('main.tex').read_text(encoding='utf-8')
+total = channels = entries = 0
+for line in src.splitlines():
+    if line.startswith('% certificate '):
+        b,q,d,*nodes = line[14:].split()
+        total += check(b,int(q),int(d),nodes)
+        channels += 1
+        entries += len(nodes)
+assert not reps and (total,channels,entries)==(512,22,1410)
+print(total,channels,entries)
+\end{verbatim}
+\endgroup
+\paragraph{Consequence for arbitrarily many samples.}
+Partition any number of independent copies into disjoint pairs and singletons. Apply a deterministic bit to each pair, and a binary channel to each singleton, then allow any randomised postprocessing of all resulting bits, including rejection. Eve uses independent channels on the different blocks. Here is a direct justification for singletons. Let $b_j$ be the one-probability on column $j$. If all three agree there is nothing to prove. Otherwise put $F_j=b_j-t$ and take the smallest $t$ with $p_{ii}(F_i)_+\le\sum_{j\ne i}p_{ij}(-F_j)_+$ for all $i$. This point lies strictly between the minimum and maximum since every off-diagonal entry is positive. At least one positive row $i$ is tight, since zero or negative rows have strict slack from another negative column or are already satisfied in a neighborhood by negativity. At this point each positive row can balance its diagonal contribution from negative columns. For every negative row $j$, tightness gives $p_{ij}(-F_j)\le p_{ii}F_i$. Since $p_{ij}p_{ji}=p_{ii}p_{jj}=4$, column $i$ supplies enough to balance that row as well. Route these fractions to the common diagonal label and keep unused mass separate. Thus the bit has the same conditional mean on every active row at the common output, while each remaining output fixes a row. Conditional on their outputs, the honest raw word and the whole vector of bits are independent by the product law. The assertion persists under the final postprocessing and conditioning on acceptance. An arbitrary local filter on the raw side is allowed as well, by the same factorisation.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Andrey Boris Khesin, Andrew Tung, Karthik Vedula. \emph{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. \href{https://arxiv.org/abs/2308.09031v2}{arXiv:2308.09031v2 (2023)}. \href{https://arxiv.org/pdf/2308.09031v2\#page=12}{p. 12}.
+\bibitem{prior2} Nicolas Gisin, Renato Renner, Stefan Wolf. \emph{Linking Classical and Quantum Key Agreement: Is There a Classical Analog to Bound Entanglement?}. \href{https://crypto.ethz.ch/publications/GiReWo02.html}{Algorithmica 34 (2002), 389--412}.
+
+\bibitem{gw} Nicolas Gisin and Stefan Wolf. \emph{Linking Classical and Quantum Key Agreement: Is There \textquotedblleft Bound Information\textquotedblright?} \href{https://arxiv.org/pdf/quant-ph/0005042\#page=14}{arXiv:quant-ph/0005042 (2000), Example~3}.
+\end{thebibliography}
+\end{document}
+% certificate 000000000 1 1 0/1 1/1 2/1 3/1 4/1 5/1 6/1 7/1 8/1 9/1 10/1 11/1 12/1 13/1 14/1 15/1 16/1 17/1 18/1 19/1 20/1 21/1 22/1 23/1 24/1 25/1 26/1 27/1 28/1 29/1 30/1 31/1 32/1 33/1 34/1 35/1 36/1 37/1 38/1 39/1 40/1 41/1 42/1 43/1 44/1 45/1 46/1 47/1 48/1
+% certificate 000000001 9 25088 1/25088 4/25088 7/25088 8/25088 9/21235 10/25088 11/25088 18/23654 20/13552 22/25088 25/25088 26/25088 27/25088 28/25088 29/25088 30/23654 31/25088 32/25088 33/25088 34/21952 38/25088 39/25088 40/25088 44/13552 45/25088 46/21952 47/25088 48/12544 49/25088 51/5488 52/25088 54/25088 55/25088 63/5488 65/1470 66/6076 70/25088 72/6076 73/25088 83/3136 84/25088 90/25088 91/25088 95/3136 97/12544 100/8064 110/25088 111/25088 112/8064 114/2304 115/4608 117/25088 121/4608 134/25088 135/25088 141/25088 149/11536 161/11536 163/5768 164/14404 165/1434 167/11536 170/14404 177/1434 191/11536 260/25088 261/7840 401/3853 408/7706
+% certificate 000000011 5 2400 4/2400 5/2400 7/2400 8/2400 12/2400 18/600 19/525 25/2400 26/2400 28/2400 29/2400 30/2400 31/2400 32/2000 33/2400 34/2100 35/2400 36/2400 38/2400 39/2400 45/2400 49/2400 50/672 51/2400 52/2400 55/600 58/2400 59/2400 60/2400 63/200 64/2400 65/46 66/2400 67/1150 69/125 70/2400 72/2184 81/300 83/300 86/2400 89/2400 90/2400 91/2400 92/2400 93/2136 95/2400 96/2400 97/1050 99/1152 104/1800 114/96 118/600 120/672 121/216 125/2400 142/216 146/1350 148/576 160/2400 161/1800 163/1458 165/600 169/1728 171/2400 179/100 191/48 210/400 212/800 214/50 215/1875 216/1675
+% certificate 000000111 3 16 10/16 12/16 28/16 29/16 30/16 31/16 32/16 33/16 34/16 35/16 36/16 38/16 40/16 43/16 45/16 47/16 49/16 50/16 51/16 52/16 53/16 54/16 55/16 64/16 65/3 66/16 67/3 68/16 69/3 70/16 71/16 72/16 73/16 74/16 75/16 76/16 86/16 88/16 90/16 91/16 93/16 95/16 97/16 105/16 106/16 107/16 109/16 111/16 112/2 114/13 116/11 118/11 161/14 165/2 167/2
+% certificate 000001010 4 144 4/144 8/144 12/144 13/48 16/144 17/144 18/33 19/144 24/144 25/144 26/144 28/144 29/144 30/33 31/144 32/72 33/144 34/108 35/72 36/144 37/44 38/144 39/144 43/144 46/99 49/144 50/144 51/144 52/144 54/144 55/72 56/144 58/144 60/144 63/144 64/144 67/108 69/36 70/144 72/144 79/108 81/72 83/36 84/72 89/144 91/72 93/33 95/45 96/144 97/108 104/72 118/36 125/144 139/144 140/72 142/36 143/144 146/36 157/144 160/96 165/3 167/72 169/144 177/3 184/100 191/75
+% certificate 000001011 2 16 4/16 5/16 8/16 11/16 18/11 25/16 26/16 28/16 29/16 30/11 31/16 32/15 33/16 34/14 35/16 38/16 39/16 40/16 46/14 47/16 49/16 50/16 51/16 52/16 55/16 56/16 58/16 59/16 61/16 62/16 63/16 64/16 65/16 66/16 67/5 68/16 69/11 70/16 71/16 72/16 73/16 76/16 79/5 81/1 83/2 85/16 86/16 90/16 91/16 92/16 93/11 94/16 95/2 97/16 118/5 142/5
+% certificate 000001100 4 192 1/192 6/192 8/192 11/56 12/192 13/192 15/192 16/24 17/192 20/178 24/192 27/192 28/192 30/18 31/192 32/192 33/192 34/90 35/192 36/192 37/24 38/192 39/192 40/192 46/36 48/78 49/180 51/192 52/192 53/180 54/192 56/192 59/192 63/192 65/123 67/81 68/124 70/72 72/192 74/96 78/192 79/174 83/102 90/192 91/90 92/192 93/18 95/156 97/114 98/12 102/12 107/192 114/45 116/9 117/68 118/14 119/120 120/192 123/96 124/192 140/102 142/48 143/192 145/192 158/136 165/102 184/168 191/126
+% certificate 000001101 3 64 6/62 11/10 20/6 27/64 28/64 29/64 30/4 31/64 32/64 33/64 34/23 46/28 49/64 50/64 51/32 52/64 53/64 54/48 55/2 56/64 57/64 59/64 61/64 62/60 63/52 66/64 67/25 68/64 69/58 70/64 71/64 72/64 73/64 74/64 79/52 83/41 84/64 87/64 88/64 89/64 90/60 91/64 92/64 94/64 95/36 96/64 97/64 100/32 103/16 107/64 109/54 111/4 112/12 113/64 114/42 116/39 124/64 128/8 134/64 135/64 139/4 142/24 163/22 191/40
+% certificate 000001110 3 96 11/36 13/96 16/51 23/96 24/96 28/96 29/96 30/9 31/96 32/84 33/96 34/96 36/96 37/60 46/48 49/96 50/72 51/96 52/96 53/88 55/96 57/96 58/96 61/96 63/36 64/96 65/45 67/22 68/96 69/24 70/96 74/64 75/96 79/87 81/12 84/96 88/96 89/96 90/56 91/80 93/17 95/48 96/96 97/96 99/24 102/8 103/96 105/96 108/96 109/60 112/60 115/96 116/74 118/72 120/96 123/32 125/96 135/36 136/96 139/40 140/16 141/96 142/79 143/96
+% certificate 000001111 4 144 12/144 28/144 30/69 31/144 32/117 33/144 34/81 40/144 46/9 50/48 53/108 55/36 59/144 64/8 67/9 68/24 70/144 72/36 73/144 75/144 79/75 81/27 83/63 84/144 87/144 88/144 95/99 96/144 98/144 100/72 101/144 102/36 103/144 104/108 106/144 112/72 114/45 115/144 117/120 118/42 120/144 121/108 123/144 125/144 127/144 134/144 135/144 139/144 140/144 142/45 143/144 144/36 146/144 148/96 149/72 154/144 156/144 158/144 160/144 161/72 162/136 163/92 165/126 167/54 190/144 191/60 212/7 214/9 216/48 240/39
+% certificate 000011010 4 864 12/864 16/864 18/378 19/864 23/864 24/864 25/864 29/864 30/108 31/864 32/432 34/198 36/864 37/864 38/864 46/424 49/864 50/216 51/864 52/864 53/864 56/864 58/864 60/864 62/432 63/864 64/756 66/864 67/432 70/864 75/864 76/864 77/864 79/621 81/432 82/864 83/486 91/144 92/852 94/48 95/360 99/648 103/864 104/432 106/864 108/864 111/432 113/108 116/54 118/216 120/864 128/135 132/108 133/864 137/864 138/864 139/264 140/240 141/12 142/144 143/816 153/432 167/648 181/72 188/600 189/480 191/720 193/80 194/864 195/642 244/222
+% certificate 000011011 4 1152 4/1152 11/1152 18/594 28/522 30/451 32/849 34/43 49/36 50/528 52/1152 62/192 63/102 64/168 68/1152 70/1152 72/1152 74/1152 76/1152 77/630 78/1152 79/306 80/1152 82/1152 83/720 86/1152 87/1152 88/1152 89/1152 92/132 94/896 95/771 97/15 98/1116 100/1152 103/1152 104/402 105/1152 107/1152 108/1152 110/1152 112/1050 113/984 114/990 116/462 118/27 120/1152 128/369 130/279 132/336 133/1152 134/1152 140/162 144/216 145/1144 146/13 148/624 153/750 155/1152 163/162 164/1152 165/96 167/1125 171/1152 173/1152 177/26 179/24 181/53 188/1152 189/990 190/1020 191/1152 193/165 194/8 209/960 241/256 244/1124
+% certificate 000011100 4 192 11/136 12/192 15/192 16/12 20/192 22/192 24/192 27/48 30/60 31/192 32/156 33/192 34/24 49/72 50/192 51/180 53/150 54/192 55/156 56/192 57/192 59/192 63/192 65/168 67/27 68/192 72/192 74/192 77/192 78/192 79/132 81/27 83/168 84/192 85/192 86/192 92/192 95/183 97/16 98/120 100/12 101/192 102/42 104/36 107/192 111/192 114/12 115/192 116/123 119/192 124/192 125/144 130/9 137/192 138/192 140/162 142/57 145/152 146/17 158/56 165/42 185/192 188/192 189/30 191/45 192/192 193/9 194/40 195/159 240/90
+% certificate 000011101 2 16 11/16 12/16 20/12 22/16 27/16 28/16 29/16 30/4 31/16 32/15 33/16 34/3 38/16 46/4 49/16 50/16 51/16 52/16 53/16 54/16 55/16 56/16 59/16 62/16 63/16 64/16 65/12 66/16 67/15 68/16 69/4 70/16 72/16 73/16 74/16 75/16 79/12 81/1 83/13 84/16 85/16 86/16 88/16 89/16 90/16 91/16 93/5 94/16 95/12 96/16 97/5 106/16 107/16 114/4 116/1 141/16 142/11 146/11
+% certificate 000011110 3 240 11/30 16/63 23/182 24/240 28/12 29/240 30/106 31/240 32/240 33/240 34/96 36/240 49/208 50/240 51/240 52/240 53/156 55/120 56/56 58/240 61/240 63/146 64/240 65/177 68/240 69/33 74/56 75/240 77/228 79/134 83/140 86/240 89/240 90/212 92/32 95/230 98/32 102/84 103/240 104/120 105/184 106/240 108/240 109/210 111/240 112/94 115/240 116/240 118/207 119/240 120/240 121/58 123/184 125/240 132/4 133/240 136/240 137/240 139/28 140/240 141/208 142/240 143/240 144/10 145/240 195/240
+% certificate 000011111 3 64 28/64 29/64 30/13 31/64 32/16 34/14 50/64 51/4 52/64 53/48 64/20 67/16 70/64 71/64 73/64 74/64 76/64 79/44 81/48 82/64 83/32 85/64 86/64 87/64 88/64 95/44 98/64 100/60 102/16 103/64 104/64 105/64 106/64 107/32 108/64 109/64 110/64 111/64 112/64 114/64 116/36 117/64 118/48 121/64 124/64 128/7 132/18 133/64 138/64 139/64 140/64 142/34 144/20 145/64 156/32 162/44 164/64 165/12 167/16 190/64 191/30 192/64 195/64
+% certificate 001001110 4 1728 11/640 24/1728 29/336 32/1296 34/108 53/1692 56/1728 59/1728 62/1728 63/486 64/1312 65/1497 67/3 69/9 70/1728 77/1512 79/36 80/1728 81/342 82/1728 83/1620 84/1728 86/1224 88/1728 91/540 92/1728 95/1620 97/1458 98/1728 100/1008 101/1728 102/36 103/1728 104/1728 106/1728 110/1728 112/468 114/198 117/1728 118/558 120/1728 121/1728 123/1728 124/1728 125/1728 126/216 128/360 130/90 135/504 138/1728 139/1728 140/1188 142/540 143/1728 144/72 145/1728 146/270 148/1728 149/720 158/1088 161/774 163/33 164/1728 165/1725 167/1161 176/1392 177/1332 183/1728 185/1728 191/1188 193/36 205/1728 211/416
+% certificate 001010100 3 96 10/96 11/72 12/96 20/90 22/96 24/96 29/96 32/96 36/96 40/96 44/96 46/9 47/96 49/96 50/96 51/96 52/96 53/96 54/96 55/96 56/96 58/96 62/48 63/96 64/96 65/96 67/36 68/96 70/96 74/32 75/96 76/96 77/80 79/32 80/96 82/96 83/92 84/96 86/32 88/68 91/80 92/96 94/96 95/87 97/32 109/24 111/48 115/96 116/60 118/6 121/96 123/64 126/16 128/64 132/4 135/64 136/96 137/28 139/96 140/16 146/64 155/96
+% certificate 001010101 3 48 10/48 20/6 22/48 29/48 32/48 36/48 40/48 41/42 44/42 49/32 52/48 53/48 54/48 55/28 56/48 60/48 62/40 63/8 65/3 66/48 68/48 69/42 72/48 74/28 75/48 76/48 77/48 79/4 80/48 82/48 83/44 84/16 87/48 88/48 91/16 93/6 94/48 95/48 96/48 97/1 98/16 99/48 100/48 104/20 107/48 110/48 111/8 112/40 113/48 114/24 116/48 119/48 122/48 123/20 128/44 132/4 133/32 135/48 139/6 140/32 141/48 146/47 155/48 163/21
+% certificate 001010110 3 32 12/32 23/12 29/32 32/32 36/32 44/24 50/32 51/32 52/32 53/24 54/32 55/12 56/32 58/32 59/32 63/4 64/24 65/32 66/32 67/1 69/8 70/32 74/16 76/8 77/32 79/8 80/32 82/32 83/32 84/32 86/32 88/32 90/32 91/24 92/32 93/8 94/32 95/24 96/32 98/32 102/8 104/20 106/32 109/32 111/32 112/28 116/26 117/32 118/24 120/32 121/20 122/32 123/16 124/32 125/16 128/24 138/32 140/8 144/8 146/18 162/8 165/5 174/8 185/32 195/14
+% certificate 001100010 2 4 8/4 9/4 10/4 13/3 16/4 17/4 18/4 19/4 23/3 24/4 25/4 26/4 29/4 32/4 33/4 34/4 36/4 39/3 40/4 41/4 43/4 44/4 45/4 48/4 49/4 50/4 51/4 52/4 53/4 54/4 55/4 56/4 60/4 61/4 62/1 63/4 64/4 69/4 70/4 71/4 72/1 76/4 77/4 79/4 80/4 84/4 86/4 87/4 88/1 91/4 95/4 96/4
+% certificate 001100011 2 16 10/16 18/12 25/16 26/16 29/16 32/15 33/16 34/12 36/16 39/16 40/16 41/16 44/4 45/16 48/8 49/16 50/16 51/16 52/16 53/16 54/16 55/16 56/16 57/16 58/16 60/16 62/16 63/16 65/9 66/16 67/4 68/16 69/8 70/16 71/16 72/16 73/16 76/16 77/16 79/11 80/16 81/1 83/4 84/16 86/16 87/16 91/16 92/16 93/12 95/11 96/16 97/8 110/16 113/16 114/7 118/8 128/5 144/5

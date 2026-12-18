@@ -1,0 +1,268 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Growing block size is necessary for products of Eve channels on the four-letter Renner--Wolf source},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{growing-blocks-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 072}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\title{Growing block size is necessary for products of Eve channels on the four-letter Renner--Wolf source}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We show that processing the eavesdropper's observations independently on blocks of bounded size can fail to erase binary outputs. The obstruction is obtained by constructing a rule that simultaneously avoids the linear constraints associated with the admissible partitions.
+\end{abstract}
+
+\section*{Relation to prior work}
+Renner and Wolf proposed the four-letter distribution. Khesin, Tung and Vedula developed the binarization questions for this source in Section 7. The hypotheses on the local rules and on the processing of the side information are specified here for each result~\cite{prior1,prior2}.
+
+\section*{Setting and notation}
+Use the four-letter distribution in \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{Khesin, Tung and Vedula, Section 7}. For $x=8a$ the unnormalised masses and Eve labels are
+\[
+ \begin{array}{c|cccc}
+ X\backslash Y&0&1&2&3\\\hline
+ 0&1(0)&1(1)&x[02]&x[03]\\
+ 1&1(1)&1(0)&x[12]&x[13]\\
+ 2&x[20]&x[21]&2(0)&0\\
+ 3&x[30]&x[31]&0&2(1)
+ \end{array}
+\]
+There are $n$ independent samples. The honest parties return bits with probabilities $f(X^n),g(Y^n)$ of one and independent local randomness. Erasure means conditional independence given Eve's output. For a partition $\mathcal B$ of the positions, a product channel sends a tuple with conditional law $\prod_{B\in\mathcal B}P_B(w_B\mid z_B)$. Each block can have arbitrary local stochastic processing. The argument can use finite output alphabets even when arbitrary local record spaces are allowed. At each block use as its record the posterior vector on its finitely many labels. Its mean is the block prior. Conditional joint tables are continuous in this vector, since the conditional laws given individual labels are fixed. For a product of block channels the posterior vectors have independent laws. A determinant or minor vanishing almost surely therefore vanishes on the product of their closed supports by continuity. The mean of each posterior law lies in the convex hull of its compact support. In the simplex on $m$ labels it is a convex combination of at most $m$ support points, by eliminating affine dependencies. Use these finite mixtures independently, realizing each by Bayes' rule on the positive prior coordinates. Every surviving tuple still satisfies the required identities. The whole tuple is the output. Additional joint processing of the tuple is not part of this restriction.
+
+\begin{thm}\label{h74blocks}
+Let $t\ge1$ and $\lceil n/t\rceil\ge10t+8$. There is a single pair of stochastic bit rules such that
+\begin{enumerate}
+\item for every $x\ge1$ a joint Eve channel gives erasure, even against Alice's full word in place of her bit,
+\item for every $x>1$ no product channel on any partition into blocks of size at most $t$ gives erasure of the two bits.
+\end{enumerate}
+The pair can be specified by a formula with algebraic Alice probabilities and rational Bob probabilities. Pairs with both lists rational exist as well.
+\end{thm}
+
+In particular $t=1$ is excluded for all $n\ge18$ by suitable rules. Taking $t$ proportional to $\sqrt n$ with a sufficiently small constant gives a growing obstruction to bounded block methods. The unrestricted conjecture remains open. The example itself admits a simple joint erasure.
+
+\section*{A rule involving every boundary}
+Use the one-letter basis $1,C,L,H$, where
+\[
+ C=(1,1,-1,-1),\qquad L=(1,-1,0,0),\qquad H=(0,0,1,-1).
+\]
+Subscripts indicate positions and indices are cyclic modulo $n$. Choose
+\[
+        g=\tfrac12+\frac{1}{4(n+1)}
+               \left(\prod_i H_i+\sum_i L_i C_{i+1}\right).
+ \tag{1}
+\]
+The rule lies in $[1/4,3/4]$.
+
+\begin{lem}\label{h74full}
+For $n\ge2$ and $x\ge1$ some joint channel erases (1) against Alice's full word. If $x>1$, this is impossible for a product over any partition with at least two blocks.
+\end{lem}
+\begin{proof}
+Mark shared labels active, and each private cell active independently with probability $1/x$. Send the set of active positions, together with the class orientation of each inactive pair. Inactive positions now have independent uniform letters in the two indicated complementary classes. At active positions the conditional law is the source at $x=1$. Its table is $u u^\top+H H^\top/16$, $u=(1,1,1,1)^\top/4$. The active sign $h$ is positive on shared label zero and negative on shared label one. On an active private cell it is the sign of the heavy letter. The conditional table given the sign is $m_hm_h^\top+hLL^\top/16$, $m_h=u+hH/4$, by counting the cells.
+
+Reveal all signs if every position is active, and no signs otherwise. In the first case the conditional mean of $H(Y_i)$ given Alice's letter and the sign equals $h_i/2$, and the mean of $C(Y_i)$ vanishes. In the second case some inactive $H$ has zero mean, and every $L(Y_i)$ has zero mean given the record and Alice's letter, whether active or inactive. Conditional independence across positions for each record proves the positive statement.
+
+Suppose full-word erasure is possible under a product. Fix a block $B$, a positive output $w$ there, and two Alice block words of positive probability given $w$. The two conditional means of $g$ agree after contracting against any product of normalised rows from the other blocks. This follows by conditional independence and the product form. In particular they agree after averaging the other outputs given the other Alice letters. That contraction sends the outside functions $H,L,C$ respectively to $H/(1+x),0,(1-x)C/(1+x)$. Comparing the resulting functions of the outside letters forces equality of the two conditional means of
+\[
+       H_B=\prod_{j\in B}H_j,\qquad
+       L_i\quad(i\in B,\ i+1\notin B).
+\]
+Indeed the associated outside factors are nonzero multiples of $H_{B^c}$ and distinct $C_{i+1}$, which are mutually orthogonal and orthogonal to constants. Edges wholly inside $B$ contribute only a constant outside. There is at least one indicated $i$ because $B$ is nonempty and proper on the cycle.
+
+Choose $w$ receiving some fully shared block label $z\in\{0,1\}^{B}$ with positive transition probability. For the Alice block word $u_j=2+z_j$ the conditional mean of $H_B$ is nonzero and has sign $\prod_{j\in B}(-1)^{z_j}$. In fact the only possible all-heavy Bob word there is $u$, with label $z$. Now fix the Alice letters $u_j$ off $i$. Let $p,q$ be the sums of transition probabilities to $w$ weighted by the outside-of-$i$ cell masses within $B$, with label at $i$ respectively zero and one. At least one is positive. For Alice letters zero and one at $i$, the unnormalised numerators of the conditional mean of $L_i$ are $p-q$ and $q-p$, with both denominators positive. Equality forces $p=q>0$. Consequently changing $u_i$ to the other heavy letter still gives positive mass at $w$, by using the opposite shared label at $i$. For this new all-heavy Alice word the conditional mean of $H_B$ is zero or has opposite sign. This contradicts its required constancy.
+\end{proof}
+
+\section*{Linear constraints on a scalar Alice rule}
+Fix a partition with $k$ blocks of size at most $t$, and a product Eve channel. For each block $j$ let $B_j$ be the matrix whose columns are Alice's conditional distributions given the positive-probability local outputs $w$. For a function $\phi$ of Bob's block define $A_j(\phi),D_j(\phi)$ by their columns
+\[
+   \mathbb E[\mathbf e_{X_{\rm block}}\phi(Y_{\rm block})\mid w],
+      \qquad
+   B_j(:,w)\,\mathbb E[\phi(Y_{\rm block})\mid w],
+\]
+where $\mathbf e$ is a coordinate unit vector. Both matrices equal $B_j$ for $\phi=1$. Write $A_j,D_j$ without arguments for the choice of the product of all $H$ factors in the block. Use the linear map $\mathcal T$ on Bob functions defined on products by
+\[
+    \mathcal T\left(\prod_j\phi_j\right)
+       =\bigotimes_j A_j(\phi_j)-\bigotimes_j D_j(\phi_j).
+\]
+This is well defined by multilinearity. For the bracket in (1) its matrix is
+\[
+       T=\bigotimes_j A_j-\bigotimes_j D_j+R,\qquad
+       R=\sum_i\mathcal T(L_i C_{i+1}). \tag{2}
+\]
+Every summand in $R$ is a sum of product matrices equal to $B_j$ off at most two blocks. A column of $T$ is the conditional covariance of Alice's vector of singleton indicators with the bracket in (1). Thus the bit rule $f=1/2+\eta F$, $\eta>0$, is erased exactly when $F^\top T=0$.
+
+Let $\mathcal V$ be spanned by basis words in $1,C,L,H$ of order greater than $2t$, where order is the number of nonconstant letters. Write $P$ for orthogonal projection onto $\mathcal V$. Restrict $F$ to $\mathcal V$ with $\langle F,H_{[n]}\rangle\ne0$, where $H_{[n]}=\prod_i H_i$.
+
+\begin{lem}\label{h74rank}
+For a channel giving erasure with such an $F$, every $B_j$ has rank at least two and
+\[
+                        \operatorname{rank}(P T)\ge 2^{k-2t-5}.
+\]
+\end{lem}
+\begin{proof}
+Average the columns of $T$ with the actual probabilities of the output tuples. On a block of size $r$, the average column of $B_j$ is uniform, and the average column of $A_j$ is $4^{-r}(1+x)^{-r}H_{\rm block}$ by the raw conditional expectations. If $B_j$ has rank one its columns are uniform, so the average column of $D_j$ vanishes, since the unconditional mean of $H_{\rm block}$ is zero. The average of $R$ lies in the space of functions of order at most $2t$, because all untouched blocks average to uniform and at most two blocks occur in each summand. Thus a rank-one $B_j$ would give
+\[
+             F^\top \mathbb E_{\rm columns} T
+               =4^{-n}(1+x)^{-n}\langle F,H_{[n]}\rangle\ne0,
+\]
+contradicting erasure.
+
+We use contractions of a matrix factor $M$ of the form $M\mapsto a^\top M b$. Such contractions on separate blocks cannot increase the ordinary matrix rank of a tensor, since they amount to pre- and postmultiplication. The contractions vanishing on a fixed nonzero matrix $B$ span its full annihilator in the dual matrix space. Indeed if they all vanish on $M$, then $M b\in\operatorname{span}(B b)$ for every $b$, with $M b=0$ on $\ker B$. Hence $M$ factors through $B$ by a linear map on its image taking each vector to a multiple of itself. That map is scalar. This proves the spanning assertion by taking annihilators.
+
+Suppose first that $R\ne0$. In each matrix space choose a basis starting with $B_j$. Expand $R$ in these bases, calling the blocks with other basis elements the support. Every support has size at most two. Choose an inclusion-maximal support with a nonzero coefficient. Contract its blocks by rank-one functionals annihilating $B_j$ so as to leave a nonzero multiple of the product of $B_j$ on the other blocks. This is possible by the spanning assertion applied on the selected support. All terms missing a selected block vanish and no larger support occurs.
+
+Use at most two other blocks to kill the two long products in (2) while preserving the remaining product of $B_j$. Indeed $A_j$ is not proportional to $B_j$, since their average columns are a nonzero multiple of $H_{\rm block}$ and the uniform vector. A nonzero $D_j$ is not proportional to $B_j$ either, as its column sums average to zero and are not all zero. If a long product has already vanished it needs no further contraction. Otherwise use the spanning assertion with the roles of the matrices exchanged.
+
+On another $2t+1$ blocks use contractions $a^\top B_j b\ne0$ with $a$ orthogonal to the all-ones vector. This is possible because $B_j$ has rank at least two. The resulting row contractions kill every basis word of order at most $2t$, since some chosen block must then have only constant factors. Thus the entire contraction is unchanged by replacing $T$ with $PT$ before contracting. A nonzero multiple of a product of at least $k-2t-5$ matrices $B_j$ remains. This proves the bound when $R\ne0$.
+
+If $R=0$ and some $D_j=0$, averaging (2) gives the same contradiction as above. Otherwise each $A_j$ has rank at least two, because its span contains the nonzero zero-sum vector $H_{\rm block}$ and a column of nonzero sum. By Lemma~\ref{h74full}, $T\ne0$, so some $A_j\ne D_j$. Their identical column sums force them to be nonproportional. Use one contraction there to kill $D_j$ and preserve $A_j$. Now take $2t+1$ more centred contractions on distinct blocks as before, this time preserving the $A_j$ factors. This gives the stronger bound $2^{k-2t-2}$.
+\end{proof}
+
+\section*{Avoiding every small partition simultaneously}
+A block of size $r$ needs at most $10^r$ output symbols. Its output columns are nonnegative vectors of $10^r$ transition probabilities summing to the all-ones vector. If more nonzero columns occur, a linear dependence permits rescaling to remove a column while preserving that sum and all normalised tables at the surviving outputs. This preserves erasure of every surviving product tuple. Repeat on each block. Thus the total number of transition parameters is at most
+\[
+       \sum_{B\in\mathcal B}100^{|B|}\le (n/t)100^t\le k_0\,100^t,
+                  \qquad k_0=\lceil n/t\rceil .
+\]
+Here $100^r/r$ is increasing for $r\ge1$. Put
+\[
+       K=2^{k_0-2t-5},\qquad
+       D=\dim\mathcal V=\sum_{j>2t}\binom{n}{j}3^j .
+\]
+Then $D>K>k_0\,100^t+1$. The first inequality follows already from the $3^n$ words of order $n$. For the second take $k_0=10t+8$, giving $2^{8t+3}>(10t+8)100^t+1$ at $t=1$ and then by induction, since $256/100>(10t+18)/(10t+8)$. The ratio only improves as $k_0$ increases.
+
+Write $F=\sum_{j=0}^{D-1} y_j v_j$ in the lexicographically ordered basis of $\mathcal V$, using $1,C,L,H$ in that order. On any fixed set of positive outputs the equations $F^\top T=0$ can be cleared of denominators with coefficients polynomial over the rationals of degree at most $4n$ in $x$ and the transitions. Indeed each unnormalised block column has degree at most $r+1$, and the scalar normalising mass occurs at most twice per block. Multiply a tuple's equation by the product of the squared normalisers.
+
+Lemma~\ref{h74rank} gives an invertible minor of order $K$ in the linear equations for $y$ at every successful channel. On each choice of partition, outputs and minor, Cramer's rule expresses all $D$ coordinates of $y$ as rational functions in at most
+\[
+                   N=D-K+k_0\,100^t+1<D
+\]
+variables. These consist of the free coordinates, the channel parameters and $x$. The common denominator and numerators have degree at most $h=4nK+1$. Only finitely many choices of partition, outputs and minor occur.
+
+Here is a single formula avoiding all such images. Set
+\[
+ d=1+D!(N+h)^N,\qquad b=d+1,\qquad
+ \tau=2^{1/b^D},\qquad y_j=\tau^{b^j},\qquad \eta=\frac1{8D}.
+\]
+For each rational parametrisation, the $\binom{D+d}{D}$ monomials in its coordinates of degree at most $d$, cleared by the common denominator to power $d$, have degree at most $hd$ in $N$ variables. Since
+\[
+            \binom{D+d}D\ge d^D/D!>(N+h)^N d^N\ge\binom{N+hd}N ,
+\]
+a nonzero rational polynomial of degree at most $d$ vanishes on its image. Substituting $y_j=z^{b^j}$ sends distinct monomials to distinct powers of $z$ below $b^D$ by uniqueness of base-$b$ expansion. Eisenstein's criterion at two gives $\tau$ degree $b^D$. Thus the proposed $y$ avoids all the images and also the hyperplane $\langle F,H_{[n]}\rangle=0$. Every coefficient lies between one and two, so $|\eta F|\le1/4$. This proves the algebraic construction. A rational vector sufficiently close to $y$ avoids the same finite union of polynomial zero sets and still gives a valid probability rule, proving the rational existence statement.
+\paragraph{Independent finite checks.}
+Remove the five-character prefix from the lines beginning with \texttt{\% PB } below and run under Node.js. The script checks full-word erasure by enumerating all 142 output records at lengths two through four. It checks 64 boundary choices in 52 proper blocks through length five and directly tests outside contractions at $x=2$ through length four. It also checks the numerical dimension inequality on 3000 integer pairs. The companion two-letter separation script separately tests the tensor rank mechanism. The large algebraic witness is given by formula, not by an enumeration.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Andrey Boris Khesin, Andrew Tung, Karthik Vedula. \emph{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. \href{https://arxiv.org/abs/2308.09031v2}{arXiv:2308.09031v2 (2023)}. \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{p. 16}.
+\bibitem{prior2} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\end{thebibliography}
+\end{document}
+% PB "use strict"
+% PB const ok=(x,m)=>{if(!x)throw Error(m)}
+% PB const C=[1,1,-1,-1],L=[1,-1,0,0],H=[0,0,1,-1]
+% PB const arr=(n,f)=>Array.from({length:n},(_,i)=>f(i))
+% PB const words=(n,v)=>n?words(n-1,v).flatMap(u=>v.map(x=>u.concat(x))):[[]]
+% PB const prod=(u,F)=>u.reduce((m,a)=>m*F[a],1)
+% PB const rule=y=>prod(y,H)+y.reduce((s,i,k)=>s+L[i]*C[y[(k+1)%y.length]],0)
+% PB const cells=[]
+% PB for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+% PB  let p=C[i]!==C[j],m=p?1:i<2?1:i===j?2:0
+% PB  if(m)cells.push({i,j,p,m,h:i<2&&j<2?L[i]*L[j]:H[Math.max(i,j)]})
+% PB }
+% PB const local=[cells.filter(a=>a.p&&a.i<2),cells.filter(a=>a.p&&a.i>=2),cells,
+% PB  cells.filter(a=>a.h===1),cells.filter(a=>a.h===-1)]
+% PB let counts={records:0,boundaries:0,blocks:0,sizes:0}
+% PB for(let n=2;n<=4;n++){
+% PB  let records=words(n,[0,1,2]).filter(u=>u.some(a=>a<2)).concat(words(n,[3,4]))
+% PB  for(let r of records){
+% PB   const tab=new Map()
+% PB   function walk(i,x,y,m){
+% PB    if(i===n){
+% PB     let [s,t]=tab.get(x)||[0,0]
+% PB     tab.set(x,[s+m*rule(y),t+m]);return
+% PB    }
+% PB    for(let a of local[r[i]])walk(i+1,4*x+a.i,y.concat(a.j),m*a.m)
+% PB   }
+% PB   walk(0,0,[],1)
+% PB   let [p,q]=tab.values().next().value
+% PB   for(let [s,t] of tab.values())ok(s*q===t*p,"full erasure")
+% PB   counts.records++
+% PB  }
+% PB }
+% PB for(let n=2;n<=5;n++)for(let mask=1;mask<2**n-1;mask++){
+% PB  const inside=i=>!!((mask>>i)&1),B=arr(n,i=>i).filter(inside),O=arr(n,i=>i).filter(i=>!inside(i))
+% PB  const bd=B.filter(i=>!inside((i+1)%n))
+% PB  ok(bd.length!==0,"boundary");counts.blocks++
+% PB  for(let i of bd){
+% PB   for(let z of words(B.length,[0,1])){
+% PB    let a=prod(z.map(j=>j+2),H)
+% PB    let b=prod(z.map((j,k)=>B[k]===i?3-j:j+2),H)
+% PB    ok(a===-b&&a!==0,"opposite parity")
+% PB   }
+% PB   counts.boundaries++
+% PB  }
+% PB  // Average over outside letters at x=2, contracting against H on all
+% PB  // outside Alice letters, or C at the first boundary's successor.
+% PB  if(n<=4){
+% PB   const j=(bd[0]+1)%n
+% PB   for(let v of words(B.length,[0,1,2,3])){
+% PB    let a=0,b=0,y=arr(n,i=>v[B.indexOf(i)])
+% PB    function walk(d,hh,cc,w){
+% PB     if(d===O.length){let z=rule(y);a+=w*hh*z;b+=w*cc*z;return}
+% PB     for(let r of cells){
+% PB      y[O[d]]=r.j
+% PB      walk(d+1,hh*H[r.i],cc*(O[d]===j?C[r.i]:1),w*(r.p?2:r.m))
+% PB     }
+% PB    }
+% PB    walk(0,1,1,1)
+% PB    ok(a===4**O.length*prod(v,H),"heavy extraction")
+% PB    ok(b===-8*24**(O.length-1)*L[v[B.indexOf(bd[0])]],"light extraction")
+% PB   }
+% PB  }
+% PB }
+% PB for(let t=1n;t<=100n;t++)for(let k=10n*t+8n;k<10n*t+38n;k++){
+% PB  ok(2n**(k-2n*t-5n)>k*100n**t+1n,"dimension");counts.sizes++
+% PB }
+% PB console.log(JSON.stringify(counts))

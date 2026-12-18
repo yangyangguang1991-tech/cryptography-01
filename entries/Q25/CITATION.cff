@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite CRY-01-Q25 in Cryptography, Volume I. Cite the underlying papers separately."
+type: dataset
+title: "CRY-01-Q25 — A partial-transpose criterion for assisted Bell guessing"
+version: "1.0.0"
+authors:
+  - family-names: "Yang"
+    given-names: "Yang-Guang"
+    orcid: "https://orcid.org/0000-0001-9236-7544"
+license:
+  - CC-BY-4.0
+  - MIT
+abstract: "Two effects that separately pass the restricted partial-transpose test can fail when combined. A conditional score after a trigger must be compared with its trigger probability."
+url: "https://github.com/yangyangguang1991-tech/cryptography-01/tree/main/entries/Q25"

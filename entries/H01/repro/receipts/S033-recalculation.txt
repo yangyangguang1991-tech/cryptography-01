@@ -1,0 +1,1 @@
+{"entry": "H01", "example": {"minimum": "1/8", "shared_port_simulator_calls": 0, "trees": 2187}, "verified": true}

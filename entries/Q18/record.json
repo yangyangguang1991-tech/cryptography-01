@@ -1,0 +1,57 @@
+{
+  "id": "Q18",
+  "title": "Exact scope of the quadratic comparison",
+  "topic": "Quantum guessing, encryption and moment bounds",
+  "category": "Limitation",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "weighted-squares",
+    "penalty"
+  ],
+  "check_suites": [
+    "square",
+    "penalty"
+  ],
+  "commands": [
+    {
+      "suite": "square",
+      "argv": [
+        "verify-square.py",
+        "--write",
+        "square.json"
+      ],
+      "extended": false,
+      "output": "repro/receipts/square/verify-square.py.txt"
+    },
+    {
+      "suite": "penalty",
+      "argv": [
+        "verify-moe-penalty-obstruction.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/penalty/verify-moe-penalty-obstruction.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. Towards Unconditional Uncloneable Encryption. Quantum 10, 2157 (2026)",
+      "url": "https://doi.org/10.22331/q-2026-07-08-2157"
+    },
+    {
+      "title": "Botteron et al., Quantum 10, 2157, page 12",
+      "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    }
+  ],
+  "scope": "Invalidating this intermediate comparison alone does not disprove the original monogamy inequality. A physical counterexample to the game must compare its actual joint winning probability with the benchmark.",
+  "dependencies": [
+    "NumPy"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-Q18",
+  "collection_id": "CRY-01",
+  "statement": "A proposed quadratic comparison for the anticommuting game fails on physical reflection families. Its valid-prior restrictions and the conjugate Clifford spectrum describe the reach of this proof method.",
+  "relation_to_prior_work": "The quadratic inequality under examination is a strengthening of a bound for the game of Botteron et al. An obstruction to the strengthening need not violate the underlying conjecture."
+}

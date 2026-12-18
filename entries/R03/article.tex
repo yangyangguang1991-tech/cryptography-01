@@ -1,0 +1,80 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={A covariance criterion for positive two-way key rates},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{R03-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-R03}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.018}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{A covariance criterion for positive two-way key rates}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+A finite memoryless classical source has positive two-way rate exactly when some finite power has a positive-mass rectangle and local signs $h,k$ with $4\operatorname{Cov}(h,k)>\operatorname{Var}(\mathbb E[h+k\mid Z])$ after conditioning. Allowing nonnegative acceptance weights and real scores gives the same existence test.
+\end{abstract}
+
+\section{Argument}
+Start from the finite-block overlap witness of Gohari, Günlü and Kramer. Under a normalized product filter, tilt the two possible outputs on each side by $\exp(\pm uh)$ and $\exp(\pm uk)$, applying common rescaling to keep the probabilities legal. The matched overlap is $\mathbb E_Z\sqrt{\mathbb E[e^{u(h+k)}\mid Z]\mathbb E[e^{-u(h+k)}\mid Z]}$. The crossed term is $\sqrt{\mathbb E e^{u(h-k)}\mathbb E e^{-u(h-k)}}$. Both are even in $u$. The difference has quadratic coefficient $(\mathbb E\operatorname{Var}(h+k\mid Z)-\operatorname{Var}(h-k))/2$, exactly half the displayed gap. A positive gap therefore gives a strict overlap witness. In the reverse paired construction a zero crossed ratio leaves a strictly positive overlap. The matched laws have common support, so their pointwise minimum has positive sum already with one paired block.
+
+Conversely, use the disjoint word sets of the finite-block criterion (Gohari, Günlü and Kramer, Theorem 4). Write $p_{ij}$ for their four cell masses and $P_0,P_1$ for the conditional Eve laws in the matched cells. Set $m=p_{00}p_{11}>0$, $s=p_{01}p_{10}/m$, $P=P_0\otimes P_1$ and $Q=P_1\otimes P_0$. The strict criterion is $r=\sum_z\sqrt{P(z)Q(z)}>s$. Pair blocks and locally call the order $01$ positive and $10$ negative. Accept only strings of $j$ pairs with all signs equal. This is a deterministic rectangle. Each matched word class weighs $m^j$, each unmatched one $(ms)^j$. Thus the signs are fair and disagree with probability $e=s^j/(1+s^j)$.
+
+If $a_z,b_z$ denote the normalized matched masses with Eve record $z$ and $p_z$ its total mass, a quarter of the desired gap is $1-2e-\sum_z(a_z-b_z)^2/p_z$. Since $p_z\ge a_z+b_z$, this is at least $-e+4\sum_z a_zb_z/(a_z+b_z)$, hence at least $(\sum_z\min(P^j(z),Q^j(z))-s^j)/(1+s^j)$, omitting null terms. Under $T=\sqrt{PQ}/r$ the log ratio $L=\ln(P/Q)$ has mean zero by exchange and finite variance $\sigma^2$ on the common support. The overlap is $r^j\mathbb E_{T^j}\exp(-|\sum L|/2)$, at least $r^j\exp(-\sigma\sqrt j)/2$ by Chebyshev. It eventually exceeds $s^j$. This argument explicitly allows a longer block.
+
+\ifnum\value{page}=1\relax\newpage\fi
+\section{Scope and limitations}
+The blocklength is existential. Failure to find a witness through a fixed blocklength alone gives no zero-rate conclusion. For a fixed rational rectangle the real-score test is a rational symmetric-matrix sign test.
+
+\section{Relation to prior work}
+Gohari, Günlü and Kramer, Theorem 4, already give a rectangular characterization of positivity. The statement here reformulates the finite-block criterion in terms of conditional covariance and compares it with a weighted test~\cite{prior1,prior2,prior3}.
+
+\paragraph{Supporting manuscript.} See~\cite{cry1} for details and the scope of the argument.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{From positive rate to finite rectangles}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/R03/papers/positive-rectangles/main.pdf}{CRY-01-R03}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Amin Gohari, Onur Günlü, Gerhard Kramer. \emph{Coding for Positive Rate in the Source Model Key Agreement Problem}. \href{https://arxiv.org/abs/1709.05174v7}{arXiv:1709.05174v7 (2020)}. \href{https://arxiv.org/pdf/1709.05174v7\#page=9}{Theorem 4}.
+\bibitem{prior2} Jef Pauwels, Nicolas Gisin, Renato Renner. \emph{Bipartite Bound Information Exists}. \href{https://arxiv.org/abs/2607.25838v2}{arXiv:2607.25838v2 (2026)}. \href{https://arxiv.org/pdf/2607.25838v2\#page=14}{p. 14}.
+\bibitem{prior3} Ueli Maurer, Stefan Wolf. \emph{Unconditionally Secure Key Agreement and the Intrinsic Conditional Information}. \href{https://crypto.ethz.ch/publications/MauWol99a.html}{IEEE Transactions on Information Theory 45 (1999), 499--514}.
+\end{thebibliography}
+\end{document}

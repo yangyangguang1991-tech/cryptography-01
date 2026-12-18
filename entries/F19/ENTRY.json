@@ -1,0 +1,92 @@
+{
+  "id": "F19",
+  "title": "Threshold tails for independent finite-field challenges",
+  "field": "Distribution testing, zero knowledge and communication",
+  "classification": "Bounds",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "Allow local classical responses with shared randomness or local quantum measurements on a shared state, without communication. For each independent challenge take uniform $x$ in the field of order eight and an independent fair bit $b$. One player sees only the field-element string and the other only the bit string. The players separately return $c,p$ in the field and win if $c+p=bx$. If $N$ counts wins in $n$ coordinates, $\\Pr(N\\ge nq)\\le\\exp[-nD(q\\Vert v)]$ for $v=(1+7/\\sqrt2)/8<q\\le1$. The complete question strings are mutually independent and independent of the shared state.",
+  "status": "For arbitrary nonsignalling answers the conclusion fails. Draw the first answer string uniformly and set the second to the coordinatewise target minus the first. Both marginals are uniform for every question pair, yet every coordinate wins.",
+  "focus": "Independent field and bit strings are assigned to different players using local classical or quantum responses. Unrestricted nonsignalling responses can win every coordinate. Reusing a single bit also invalidates the independent challenge analysis.",
+  "start_page": 2,
+  "start_heading": "Subset bounds and upper tails for two parallel tests",
+  "primary": "papers/subset-tails/main.pdf",
+  "reading_copy": "F19.pdf",
+  "pages": 3,
+  "papers": [
+    {
+      "path": "papers/subset-tails/main.pdf",
+      "title": "Subset bounds and upper tails for two parallel tests",
+      "start": 2,
+      "end": 3,
+      "document": "subset-tails"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/subset-tails/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/2611.26951v1#page=22",
+    "https://arxiv.org/abs/2611.26951v1",
+    "https://arxiv.org/abs/1502.02974v2",
+    "https://doi.org/10.1137/S0097539793250767",
+    "https://eccc.weizmann.ac.il/report/2010/072/"
+  ],
+  "associated_identifiers": [
+    "Q30"
+  ],
+  "source_sha256": "d2422425845ebf12d04fd70fc061b06f045ebe02a13450879b52b8a819245b1b",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-F19",
+  "scope": "For arbitrary nonsignalling answers the conclusion fails. Draw the first answer string uniformly and set the second to the coordinatewise target minus the first. Both marginals are uniform for every question pair, yet every coordinate wins.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "The character expansion follows the method of generalized XOR games. The subset-to-tail implication is the generalized Chernoff bound of Panconesi and Srinivasan, stated by Impagliazzo and Kabanets as Theorem 1.1.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F19/papers/subset-tails/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "F19.pdf",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/subset-tails/main.pdf",
+    "papers/subset-tails/main.tex",
+    "proofs/edge_cases.json",
+    "proofs/edge_cases.py",
+    "reader.html",
+    "record.json",
+    "repro/example/f19.py",
+    "repro/receipts/example/f19.py.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "Character support counting bounds the probability of success on a specified subset of independent coordinates. The exponential moment uses nonnegative coefficients. It supplies a tail bound rather than an exact optimal score.",
+  "checks": "CHECKS.json",
+  "read_sha256": "1001af81cf1eef2c4138163afdeebb42b090d4385beb4168f11af6d66326323f",
+  "article_source_sha256": "bc5dce9b03ae27429631f0b0d29cad7974c89075bcf5279dca749d118126f74c",
+  "article_pdf_sha256": "a5c3c4b97079daddf52c6f7bfd6ed2cc35a23b364d4e0c489d9c7cf6ec808c20",
+  "build_report": "BUILD-REPORT.json"
+}

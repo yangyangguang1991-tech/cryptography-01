@@ -1,0 +1,5 @@
+Verified integer products through block 12
+Verified integer products through block 24
+Verified integer products through block 36
+Verified integer products through block 48
+PASS spectral SOS 0.5541426008482847 0.55414177593 gap 4.09407e-06

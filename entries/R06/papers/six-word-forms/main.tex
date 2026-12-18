@@ -1,0 +1,113 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Exact score tests for a common six-word set},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{six-word-forms-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 148}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\title{Exact score tests for a common six-word set}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We reduce a restricted binary filtering problem for the four-letter source to two positive semidefinite tests. Exhaustive enumeration of the specified finite family supplies the certificate for the resulting exclusion.
+\end{abstract}
+
+\section*{Relation to prior work}
+Gohari, Günlü and Kramer, Theorem 4, already give a rectangular characterization of positivity. The statement here reformulates the finite-block criterion in terms of conditional covariance and compares it with a weighted test. The four-letter application concerns the Renner--Wolf example. Pauwels, Gisin and Renner give the positive-rate direction below the transition in Appendix H~\cite{prior1,prior2,prior3}.
+
+\section{Reduction to two positive semidefinite tests}
+Use the uniform fourteen-cell source and the gap $D$ from the proof on positive rectangles. Both parties retain exactly the same six-word set and use equal weights. Their real score functions $h,k$ are arbitrary. Put $W_{ij}=1$ on compatible ordered pairs and zero otherwise. Compatibility forbids a heavy mismatch in any coordinate. Write $R=W\mathbf1$ and $m=\mathbf1^\top R$. Each Eve record on this rectangle defines a partial matching. For nonempty records let $u_z,v_z$ be row and column indicators and $k_z$ the number of edges. Write
+\[
+ A=\sum_z u_z u_z^\top/k_z,\qquad B=\sum_z u_z v_z^\top/k_z .
+\]
+Transposition permutes records, so $A$ also equals the column version and $B$ is symmetric. The two unconditional means are $R^\top h/m$ and $R^\top k/m$. The conditional mean of their sum at $z$ is $(u_z^\top h+v_z^\top k)/k_z$. Hence
+\[
+ mD=4h^\top Wk-h^\top Ah-k^\top Ak-2h^\top Bk+
+ (R^\top(h-k))^2/m .
+\]
+Exchange invariance splits this quadratic form into the sum of its restrictions to $(p,p)$ and $(s,-s)$, where $p=(h+k)/2$, $s=(h-k)/2$. Nonpositivity in all directions is exactly
+\[
+ A+B-2W\succeq0,\qquad A-B+2W-2RR^\top/m\succeq0 .
+\]
+Both matrices kill constants, so subtract the last coordinate from every coordinate before testing, leaving a principal block of size five. For the second matrix use the bordered block with upper-left part $(A-B+2W)_{1:5,1:5}$, last column $R_{1:5}$ and last diagonal $m/2>0$. Its Schur complement is the desired second principal block.
+
+\section{Finite proof by exhaustion}
+The included C++17 verification generates all six-element subsets by their combinatorial ranks. Coordinate permutations and simultaneous flips of the two light indices in each coordinate only permute records and relabel scores. Enumerate the orbit of each unvisited set, count distinct elements and mark their ranks. These group operations partition the family, so one test per orbit suffices. For each representative, scaling the first principal block and the second \emph{bordered} test matrix by $60$ clears the denominators, since $1\le k_z\le6$ and $2$ divides $60$. The Schur complement itself need not become integral under this scaling. Fraction-free symmetric elimination on a positive pivot preserves the sign test by the Schur complement. A negative pivot fails and a zero pivot with nonzero off-diagonal fails by the corresponding two-by-two minor. An all-zero pivot row and column can be removed. Before elimination each row norm is below $2700$ since entries of $A,B$ are at most six, entries of $W$ at most one, entries of $R$ at most six and $m/2\le18$. The fraction-free update uses products of minors of order at most five. The bound $2\cdot2700^{10}<2^{127}$ by Hadamard suffices for signed 128-bit arithmetic.
+\[
+\begin{array}{r|r|r|r}
+ n&\binom{4^n}{6}&\text{orbits checked}&\text{sets with a positive direction}\\ \hline
+ 2&8\,008&1\,166&0\\
+ 3&74\,974\,368&1\,677\,098&0
+\end{array}
+\]
+The saved result includes the nullity counts and the reproduction guide gives the compilation command. The conclusion concerns exactly these two lengths, a common support and equal acceptance weights. A negative curvature test on one rectangle does not exclude a finite-amplitude witness or a positive direction at a longer block.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Jef Pauwels, Nicolas Gisin, Renato Renner. \emph{Bipartite Bound Information Exists}. \href{https://arxiv.org/abs/2607.25838v2}{arXiv:2607.25838v2 (2026)}. \href{https://arxiv.org/pdf/2607.25838v2\#page=14}{p. 14}.
+\bibitem{prior2} Amin Gohari, Onur Günlü, Gerhard Kramer. \emph{Coding for Positive Rate in the Source Model Key Agreement Problem}. \href{https://arxiv.org/abs/1709.05174v7}{arXiv:1709.05174v7 (2020)}. \href{https://arxiv.org/pdf/1709.05174\#page=9}{p. 9}.
+\bibitem{prior3} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\end{thebibliography}
+\end{document}

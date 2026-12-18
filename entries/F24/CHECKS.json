@@ -1,0 +1,109 @@
+{
+  "identifier": "CRY-01-F24",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C040",
+      "argv": [
+        "staged-test.cjs"
+      ],
+      "suite": "manuscript-tests",
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/staged-test.cjs.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T21:00:24Z",
+      "end": "2026-12-18T21:00:25Z",
+      "code": 0,
+      "seconds": 0.859,
+      "program_sha256": "117d0114fc773b704ca36c2f0a897d5999101a84379b97b35a99b6e05a184b3f",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "d12f51c7111b5eb3814da1cbf6b2fa22b2ca42ce30bd9f75aa57fd2d5a2993ff",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/manuscript-tests/staged-test.cjs.txt",
+      "replay_sha256": "d12f51c7111b5eb3814da1cbf6b2fa22b2ca42ce30bd9f75aa57fd2d5a2993ff",
+      "published_log_sha256": "d12f51c7111b5eb3814da1cbf6b2fa22b2ca42ce30bd9f75aa57fd2d5a2993ff"
+    },
+    {
+      "id": "C053",
+      "argv": [
+        "verify_affine.py"
+      ],
+      "suite": "affine",
+      "extended": false,
+      "output": "repro/receipts/affine/verify_affine.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:44Z",
+      "end": "2026-12-18T20:59:46Z",
+      "code": 0,
+      "seconds": 1.61,
+      "program_sha256": "782e0d663c9b01ffd040b049cdb039f74cdeddd507f2666d60eca586709e8740",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "d8199b2525cae8d11b00aa55eb4f5054b33b9e1f34d69d23bd4338cdb3cbbe00",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/affine/verify_affine.py.txt",
+      "replay_sha256": "a2c353de4903ca7c1e9ca06b78e5c9489ad8884d2170343feebfb5704e238fde",
+      "published_log_sha256": "a2c353de4903ca7c1e9ca06b78e5c9489ad8884d2170343feebfb5704e238fde"
+    }
+  ],
+  "supplementary": [
+    {
+      "id": "F24",
+      "check_id": "S029",
+      "command": "proofs/example.py",
+      "source": "7592d12bce54dc487abc5085f53c31958170808c749bbd7289c4a32f79f0c618",
+      "passed": true,
+      "code": 0,
+      "start": "2026-12-18T20:04:13Z",
+      "end": "2026-12-18T20:04:15Z",
+      "output": "repro/receipts/S029-recalculation.txt",
+      "log_sha256": "b79bd60ffa5b4c26ff40f3642b4ed893e2dc416ca870219fde0ac003f64de096",
+      "replay_output": "repro/receipts/S029-recalculation.txt",
+      "replay_sha256": "b79bd60ffa5b4c26ff40f3642b4ed893e2dc416ca870219fde0ac003f64de096",
+      "expected_example": {
+        "minimum_dimension": 3,
+        "tested": 1024,
+        "witness": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            3
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      "checks": "For singleton sets, distinct normalized columns are necessary and sufficient. Check every ordered five-column assignment in dimension two over the four-element field and exhibit five distinct columns in dimension three."
+    }
+  ]
+}

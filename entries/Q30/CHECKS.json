@@ -1,0 +1,39 @@
+{
+  "identifier": "CRY-01-Q30",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C207",
+      "argv": [
+        "q30.py"
+      ],
+      "suite": "example",
+      "extended": false,
+      "output": "repro/receipts/example/q30.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T21:00:23Z",
+      "end": "2026-12-18T21:00:24Z",
+      "code": 0,
+      "seconds": 1.141,
+      "program_sha256": "a97adc59e95127b7312d7fad729426a9eabe7068760aa7c8a1ffbfd25131b6ab",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "1c65aca7ddb8b9f6e0f3079cdcf2d780fc0f832e9fe67767a519fa4c2d892364",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/example/q30.py.txt",
+      "replay_sha256": "991ac88dde19cef6577df156a95d35a7ece0f670977962ad44f8934d5b1cee36",
+      "published_log_sha256": "991ac88dde19cef6577df156a95d35a7ece0f670977962ad44f8934d5b1cee36"
+    }
+  ],
+  "supplementary": []
+}

@@ -1,0 +1,62 @@
+{
+  "identifier": "CRY-01-K21",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C104",
+      "argv": [
+        "check.py"
+      ],
+      "suite": "phase",
+      "extended": false,
+      "output": "repro/receipts/phase/check.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:37Z",
+      "end": "2026-12-18T20:59:40Z",
+      "code": 0,
+      "seconds": 2.188,
+      "program_sha256": "c748074028d94dca9ec6a7cdcc6e21f8c23fee69469d56cdb76ef3d2d80d50b5",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "601a7bbea31d1ba9b38df3825b7884964e48e618fed216817852fef69fd065e6",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/phase/check.py.txt",
+      "replay_sha256": "454ef38c7cd6deb5c389cb605c87987f665bec14f66fbf6a20676b1c86b183bf",
+      "published_log_sha256": "454ef38c7cd6deb5c389cb605c87987f665bec14f66fbf6a20676b1c86b183bf"
+    },
+    {
+      "id": "C105",
+      "argv": [
+        "check.py"
+      ],
+      "suite": "sharpness",
+      "extended": false,
+      "output": "repro/receipts/sharpness/check.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:57:16Z",
+      "end": "2026-12-18T20:57:24Z",
+      "code": 0,
+      "seconds": 7.953,
+      "program_sha256": "fc65c0ac6dc490c9baff712830edeb5ab684bd921460abfac7f53d8eb87f1e99",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "ec9d2834f4f02c110231c2ca65c19650a8378e3c2790b52dfc649ded6021467b",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/sharpness/check.py.txt",
+      "replay_sha256": "ffa2c422da7fa6cbf976b353220d365d6cba16fa591ec66fae48dcee6623d3b1",
+      "published_log_sha256": "ffa2c422da7fa6cbf976b353220d365d6cba16fa591ec66fae48dcee6623d3b1"
+    }
+  ],
+  "supplementary": []
+}

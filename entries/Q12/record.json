@@ -1,0 +1,85 @@
+{
+  "id": "Q12",
+  "title": "Finite optimization for arbitrary sign graphs on one side",
+  "topic": "Quantum guessing, encryption and moment bounds",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "signed-menus",
+    "qubit-receiver"
+  ],
+  "check_suites": [
+    "weighted",
+    "cones",
+    "manuscript-tests"
+  ],
+  "commands": [
+    {
+      "suite": "weighted",
+      "argv": [
+        "verify-local-graph.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/weighted/verify-local-graph.py.txt"
+    },
+    {
+      "suite": "weighted",
+      "argv": [
+        "verify-weighted-axes.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/weighted/verify-weighted-axes.py.txt"
+    },
+    {
+      "suite": "weighted",
+      "argv": [
+        "verify-weighted-graph.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/weighted/verify-weighted-graph.py.txt"
+    },
+    {
+      "suite": "cones",
+      "argv": [
+        "cones.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/cones/cones.py.txt"
+    },
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "qubit-receiver.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/qubit-receiver.cjs.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. Towards Unconditional Uncloneable Encryption. Quantum 10, 2157 (2026)",
+      "url": "https://doi.org/10.22331/q-2026-07-08-2157"
+    },
+    {
+      "title": "Zhen-Peng Xu, René Schwonnek, Andreas Winter. Bounding the joint numerical range of Pauli strings by graph parameters. arXiv:2308.00753v2 (2024)",
+      "url": "https://arxiv.org/abs/2308.00753v2"
+    },
+    {
+      "title": "Botteron et al., Quantum 10, 2157, page 12",
+      "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    }
+  ],
+  "scope": "The graph signs are part of the input to this reduction. The special multipartite formula uses uniformity inside parts. This supplies no finite-dimensional algorithm for unrestricted pairs of menus.",
+  "dependencies": [
+    "NumPy",
+    "Node.js"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-Q12",
+  "collection_id": "CRY-01",
+  "statement": "When one side's reflection pairs have specified commuting or anticommuting signs, arbitrary-prior optimization reduces to a finite semidefinite program. Complete multipartite graphs with uniform probabilities within each part admit a second-order cone reduction.",
+  "relation_to_prior_work": "We study the game of Botteron et al. under specified pairwise commutation signs at one receiver. The resulting finite optimization depends on these signs. Xu, Schwonnek and Winter study Pauli numerical ranges via graph parameters."
+}

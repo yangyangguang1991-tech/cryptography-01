@@ -1,0 +1,165 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Linear private simultaneous comparison with perfect transcript privacy},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{comparison-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 024}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\I}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\title{Linear private simultaneous comparison with perfect transcript privacy}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+Two senders share randomness hidden from the referee. Each holds an $n$-bit integer. We give a simultaneous protocol with linear communication and a linear shared random tape. Its decoder has error below $1/8$, while the joint transcript is exactly simulable from the true comparison bit alone. The construction combines noisy equality, private permutations of subtrees and triangular masking of leaf messages. A prefix argument gives matching orders for both links and for the entropy of the random tape.
+\end{abstract}
+
+\section{The comparison experiment}
+Let $g=\I\{x>y\}$, where the strings are compared most significant bit first. The senders compute fixed-length messages $U(x,R)$ and $V(y,R)$ from their respective inputs and a common secret tape $R$ independent of the inputs. All encoding coins are counted in $R$. The referee sees just the two messages. Perfect transcript privacy means that their joint law is a function of $g$ only, including when the output of a decoder might be wrong. This is a bounded-error private simultaneous message problem. For background and other input regimes see~\cite{shin,ball}. Our claim concerns two long inputs and this specified predicate.
+
+\begin{theorem}\label{linear}
+For each $n\ge1$ there is such a protocol with $O(n)$ bits on each link, $O(n)$ uniform tape bits, perfect transcript privacy and worst-case error $<1/8$. For any fixed common bit $w$ known to the senders the protocol can instead encode $g+w$ with identical costs and the same error, with simulation from $g+w$ alone. All bit sums below are modulo two unless they count resources.
+\end{theorem}
+
+Append a zero to Alice's string and a one to Bob's. Pad both on the right with zeros to $L=2^{\lceil\log_2(n+1)\rceil}$. Denote the extended strings by $x,y$. If $J$ is their first mismatch, then $x_J=g$ even in the original tie case. Make a full binary tree over these $L$ positions. At a node of height $h$ (leaves have height zero), equality of the two left halves of the associated interval gives a direction bit. One means right and zero means left. Starting at the root with exact comparisons gives the path to $J$.
+
+\section{Hidden branches}
+At height $h\ge1$ put
+\[
+ m=2^{h-1},\qquad r=3+2\lceil\log_2 h\rceil,\qquad D=2^r,\qquad
+ \delta_h=\frac{2D-1}{2D^2}.
+\]
+Use one shared random binary linear hash $H_h$ from $m$ bits to $r$ bits for the entire height. Its $i$th row consists of $m$ consecutive bits starting at index $i$ of an $(m+r-1)$-bit seed. For a fixed nonzero difference vector, the last nonzero coordinate gives successive distinct pivots in the seed for the rows. The image is therefore uniform. Distinct strings collide with probability $1/D$.
+
+Use two independent height coins $E_h,N_h$ with probabilities of one equal to $1-\delta_h$ and $1/(2D^2)$, respectively. They are independent of the hash. Use independent seeds and coins at distinct heights. The noisy direction is $E_h$ for equal hashes and $N_h$ otherwise. At every fixed node it flips the exact direction with probability $\delta_h$, since for unequal strings
+\[
+ (1-\delta_h)/D+(1-1/D)/(2D^2)=\delta_h.
+\]
+At the nodes of the \emph{true} path the flips are independent. Correlations among other nodes at the same height are allowed.
+
+\paragraph{Encoding a node.}
+At each public internal node $v$ use a fresh common bit $p_v$ to swap its two children. The senders thus know which original interval is at each public node even though neither knows $J$. Let $u$ be the length-$D$ unit vector indexed by Alice's hash of the left half of that interval. Let $v'$ be the length-$D$ vector with $E_h$ at Bob's hash index and $N_h$ elsewhere. Its inner product with $u$ is the noisy direction. From fresh independent common uniform vectors $a,b$ of length $D$ and a common fair bit $c$, Alice and Bob respectively send
+\[
+              (u+a,\ u\cdot b+c),\qquad
+              (v'+b,\ a\cdot(v'+b)+c+p_v).
+\]
+The referee adds the inner product of the two transmitted vectors to both scalar bits. The result $s_v$ is the noisy direction plus $p_v$.
+
+\begin{lemma}\label{hide}
+Conditioned on the input strings, the entire list of internal messages consists of independent uniform bits independent of all height seeds and height coins. Given these messages, the public address of the true leaf can be sampled by starting at the root and following $s_v+Z_h$ with independent $Z_h\sim{\rm Bernoulli}(\delta_h)$.
+\end{lemma}
+\begin{proof}
+Fix the height data. Process public nodes in an order with each parent first. Given all earlier local masks, the interval is known. The new four fields are uniform by exposing $a,b,c,p_v$ in that order, with vectors exposed first. Equivalently the fields determine those masks bijectively. This gives the conditional uniform law for every choice of height data. For fixed inputs, the errors on the true path are functions of the height data only, irrespective of where the swaps put that path. They keep their product law given the public gates. At a true node the correct public child is exactly $s_v$ plus the true-path error. Induction down the tree proves the address claim.
+\end{proof}
+
+\section{Hiding the unused leaves}
+Independently of the tree randomness choose fresh common bits $\beta_i,\gamma_i$ for $1\le i\le L$ and $\tau_d$ for $1\le d<L$, all independent and uniform. In public leaf order use, for original index $i$, the respective messages
+\[
+ A_i=\beta_i+x_i+w+\gamma_i x_i+\sum_{j<i}\tau_{i-j}x_j,\qquad
+ B_i=\beta_i+\gamma_i(1+y_i)+\sum_{j<i}\tau_{i-j}y_j.
+\]
+For standard comparison set $w=0$. These messages are local. Their sum is
+\[
+ A_i+B_i=x_i+w+\gamma_i(1+x_i+y_i)+\sum_{j<i}\tau_{i-j}(x_j+y_j).
+\]
+For $i<J$ the fresh pivot is $\gamma_i$. At $J$ the sum is exactly $g+w$. For $i>J$ the fresh pivot is $\tau_{i-J}$ since all smaller input positions than $J$ agree, and earlier sums do not involve that bit. Thus all sums except the active one are independent uniform bits. Conditional even on these sums and the internal randomness the vector $A$ is uniform by the $\beta_i$ pads. This law survives permutation to public order with only the active location changing.
+
+\paragraph{Exact simulation and decoding.}
+Given $g+w$, draw uniform internal messages, sample the active public leaf by Lemma~\ref{hide}, and draw all leaf pairs uniformly and independently except for the required sum $g+w$ there. The preceding conditional laws prove exact simulation. The referee follows the public bits $s_v$ without correcting any error and outputs the sum of the leaf pair found. It reaches the active leaf exactly when every true-path direction is correct. Otherwise it reads an independent fair sum. Hence the exact error is
+\[
+ \frac12\left(1-\prod_{h=1}^{\log_2 L}(1-\delta_h)\right)
+ \le \frac12\sum_{h\ge1}\frac{1}{8h^2}<\frac18 .
+\]
+The final strict inequality follows by bounding the tail beyond the first term by the integral of $s^{-2}$ from one to infinity.
+
+\paragraph{Accounting for the tape.}
+The gate messages cost $\sum_h(L/2^h)(2D_h+2)$ bits with $D_h=2^{3+2\lceil\log_2 h\rceil}<32h^2$ for $h\ge1$. Their local masks use the same number of shared tape bits. The height randomness uses
+\[
+ \sum_{h=1}^{\log_2L}\big(2^{h-1}+r_h-1+4r_h+2\big)=O(L)
+\]
+bits since a coin with denominator $2D_h^2$ uses $2r_h+1$ bits. Leaves add $2L$ message bits and $3L-1$ random bits. With $L\le2n$ all costs are linear. A direct implementation takes polynomial time. Independent repetitions and majority give any error $\eta<1/8$ at cost $O(n\log(1/\eta))$. The same $w$ is used for all repetitions, so the simulator always uses one common target. This proves Theorem~\ref{linear}. \hfill$\square$
+
+\section{Lower bounds}
+\begin{prop}
+For unmasked comparison with worst-case error $\epsilon<1/2$, each fixed message length is at least $n(1-h_2(\epsilon))$, where $h_2$ is binary entropy. Under perfect transcript privacy the same lower bound holds for $H(R)$.
+\end{prop}
+\begin{proof}
+For uniform $X$, a receiver with $U,R$ and $X_{<j}$ can form Bob's message for $y=X_{<j}\,0\,1^{n-j}$ and decode $X_j$ with error at most $\epsilon$. Binary Fano's inequality and the entropy chain rule imply
+\[
+ I(X;U\mid R)=n-\sum_j H(X_j\mid X_{<j},U,R)
+             \ge n(1-h_2(\epsilon)).
+\]
+For the other direction take uniform $Y$ and $x=Y_{<j}\,1\,0^{n-j}$. Then $g=1-Y_j$. This gives the second link bound. Setting $y=1^n$ in the privacy condition shows that $U$ has a common law for every $x$. Hence $H(R)\ge H(U\mid X)=H(U)\ge I(X;U\mid R)$. The tape convention includes every encoder's coins.
+\end{proof}
+The bounds match in order at constant error. They do not determine the zero-error complexity or the optimal dependence on vanishing error.
+
+\paragraph{Checks and provenance.}
+Here the referee may recover the masked target with bounded error, allowing direct use in two stages. The companion code tests the triangular ranks and local encoders. A separate exact histogram test uses two leaves and a reduced hash alphabet $D=2$ to check privacy, with the error adjusted accordingly.
+
+\paragraph{Relation to prior work.} The underlying two-sender private simultaneous message model is due to Feige, Kilian and Naor~\cite{extlit1}.
+
+\begin{thebibliography}{9}
+\bibitem{shin} K. Shinagawa, R. Eriguchi, S. Satake and K. Nuida.
+\emph{Private Simultaneous Messages Based on Quadratic Residues}.
+\href{https://arxiv.org/abs/2209.01859v2}{arXiv:2209.01859v2}.
+\bibitem{ball} M. Ball, V. Podolskii and M. Prior.
+\emph{Quasipolynomial-size Private Simultaneous Messages, Improved PIR and LDC}.
+\href{https://arxiv.org/abs/2612.15483v1}{arXiv:2612.15483v1}. This work addresses general functions with many one-bit senders.
+\bibitem{extlit1} Uri Feige, Joe Kilian, Moni Naor. \emph{A minimal model for secure computation (extended abstract)}. \href{https://doi.org/10.1145/195058.195408}{STOC 1994, 554--563}.
+\end{thebibliography}
+\end{document}

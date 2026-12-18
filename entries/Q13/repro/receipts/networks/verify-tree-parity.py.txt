@@ -1,0 +1,1 @@
+{"verified": true, "exact_four_outcome_probability_pairs": 41041, "denominator": 10, "original_tripartite_product_win_probability_checks": 140, "full_weighted_tree_saturations": 28}

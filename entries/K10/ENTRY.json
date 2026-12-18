@@ -1,0 +1,88 @@
+{
+  "id": "K10",
+  "title": "The 512 deterministic binary maps of a three-letter source",
+  "field": "Binarization, intrinsic information and processing channels",
+  "classification": "Scoped result",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "For two copies of the three-letter source of Gisin and Wolf as presented by Khesin, Tung and Vedula in Section 6, all 512 deterministic binary rules on one side admit an exact erasing channel when the other party retains the full input.",
+  "status": "The calculation permits those deterministic two-copy maps. Taking convex combinations of rules with different channels need not give one channel for every stochastic rule.",
+  "focus": "Independent three-cycles on each coordinate, the copy swap and complementation give 36 actions. The 22 orbit sizes sum to 512. Integer row identities include empty rows. The singleton construction uses reciprocal off-diagonal products equal to four.",
+  "start_page": 2,
+  "start_heading": "Two copies of the three-letter source under every deterministic binary map",
+  "primary": "papers/paired-channels/main.pdf",
+  "reading_copy": "K10.pdf",
+  "pages": 5,
+  "papers": [
+    {
+      "path": "papers/paired-channels/main.pdf",
+      "title": "Two copies of the three-letter source under every deterministic binary map",
+      "start": 2,
+      "end": 5,
+      "document": "paired-channels"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/paired-channels/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/2308.09031v2#page=12",
+    "https://arxiv.org/abs/2308.09031v2",
+    "https://crypto.ethz.ch/publications/GiReWo02.html",
+    "https://arxiv.org/pdf/quant-ph/0005042#page=14"
+  ],
+  "associated_identifiers": [],
+  "source_sha256": "ea0c806943224ee196f3ee63bd03047afd2afe57e01637a990ae0d5331aebe99",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-K10",
+  "scope": "The calculation permits those deterministic two-copy maps. Taking convex combinations of rules with different channels need not give one channel for every stochastic rule.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "The distribution is the specialization at $\\alpha=4$ of Example 3 of Gisin and Wolf (2000), after relabelling. Gisin, Renner and Wolf give a later treatment. The two-copy calculation concerns deterministic binary rules in Conjecture 6.1 of Khesin, Tung and Vedula.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K10/papers/paired-channels/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "K10.pdf",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/paired-channels/main.pdf",
+    "papers/paired-channels/main.tex",
+    "reader.html",
+    "record.json",
+    "repro/paired/check.py",
+    "repro/paired/main.tex",
+    "repro/receipts/paired/check.py.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "Transporting the tables requires separate permutations of inputs and output complements. The 22 integer representatives generate 512 distinct tables. Each resulting channel is normalized column by column.",
+  "checks": "CHECKS.json",
+  "read_sha256": "24351b22c9d23f045b7800efd27ebde6723a6f8844a210b824a60f141f1ae71e",
+  "article_source_sha256": "6ffcfefae447733cce90595b50d4b29a0b6942eb838c60270d04da8137f80592",
+  "article_pdf_sha256": "c1878401554f516bed22f3f2ded6150dc84b641474268ec2185a408b4a5f5a83",
+  "build_report": "BUILD-REPORT.json"
+}

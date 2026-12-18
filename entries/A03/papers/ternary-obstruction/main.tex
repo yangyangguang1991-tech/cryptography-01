@@ -1,0 +1,120 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={An exhaustive support obstruction for threshold sharing},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{ternary-obstruction-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 158}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\title{An exhaustive support obstruction for threshold sharing}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We give an independent finite certificate for a threshold sharing bound with privacy defined by equality of unauthorized supports. We prove that four symbols are necessary and sufficient for a three-out-of-four scheme and derive the corresponding obstruction for larger thresholds.
+\end{abstract}
+
+\section*{Prior results and the scope of the exclusion}
+The finite-support definition is Definition~3 of Beimel and Franklin~\cite{prior2}. Beimel et al.~\cite[p.~7]{prior3} discuss large thresholds. All theorem and page numbers for Bogdanov and Chen~\cite{prior1} refer to the sixteen-page IACR ePrint version.
+
+Theorem~1 (pp.~2--4) gives a four-symbol construction for ordinary $(n-1)$-out-of-$n$ sharing. Its differential guarantee implies weak privacy. Theorem~1 gives an upper bound at $n=4$. Corollary~6 and Proposition~7 (p.~3) instead concern permutation-invariant schemes, with the lower bound of five restricted to $n\ge5$. In particular, that proposition does not exclude ordered ternary supports at $n=4$. The search in the authors' linked program uses multisets of shares.
+
+The constraint formulation on p.~4 permits an unused word or a word carrying either secret. We encode the same three possibilities by two mutually exclusive indicators. The reduction by fixing a share is used in the proof of Proposition~7 (p.~12). Section~6 reports a plain optimum of four for three out of six and a lower bound of four for four out of six. Neither lower bound alone excludes the setting below. Removing players preserves an existing scheme at the same threshold when enough players remain. It does not take impossibility for six players to impossibility for four. The proof below certifies the four-party instance directly. It makes no assertion of historical priority.
+
+\section*{Formulation and proof}
+A bit is shared among $n$ players with threshold $t$ when any $t$ shares determine it with zero error, and every smaller coalition sees the same support for each secret. No probabilities on a common support are required to agree. The two nonempty sets of possible words are sufficient data, since uniform laws on each realize those supports.
+\begin{thm}
+For $(t,n)=(3,4)$ the minimum largest alphabet size is four. Size at most three is impossible whenever $3\le t<n$. Size at most two is possible exactly for $t=1$ or $t=n$.
+\end{thm}
+\begin{proof}
+Pad smaller alphabets with unused symbols. For four ternary coordinates let $v_{s,w}$ indicate that $w\in\{0,1,2\}^4$ has secret $s$. Correctness excludes every opposite pair of words at Hamming distance zero or one. For each secret-zero word there are $1+4\cdot2$ such opposite words, giving 729 clauses $\neg v_{0,w}\lor\neg v_{1,w'}$. For each $s,w$ and each two-element set $I$ require
+\[
+ \neg v_{s,w}\ \lor\bigvee_{w'|_I=w|_I,\ w'_j\ne w_j\ (j\notin I)}v_{1-s,w'} .
+\]
+This is necessary by privacy and correctness, and sufficient for equality of all pair projections and hence all smaller projections. There are $162\cdot6=972$ clauses of this kind. Permute symbols independently to put $0000$ in the zero support. Equality of the last two coordinates' projection forces an opposite word with those two zeros and two nonzeros. Renaming the nonzeros puts $1100$ in the other support. These two unit clauses enforce nonemptiness without loss. Variable numbering is $1+81s+\sum_{i=0}^3 3^i w_i$, with coordinates taken in written order.
+
+The finite part is the local proof tree \texttt{wp-ternary-certificate.json} in the sharing directory. The following recursion specifies the complete proof rule independently of its encoding. Regenerate the 1,703 clauses just described and start with an empty assignment. Delete true clauses and false literals. An empty clause closes the node. Whenever a singleton remains set its literal true and repeat. At a nonclosed node the supplied split variable must be free. Recurse on both extensions with the same simplified clauses. Reject any unclosed leaf. The local checker reconstructs the clause set, follows 164 splits, and closes 165 leaves by this rule, visiting 329 nodes. A singleton is forced in every satisfying extension. A split partitions all remaining extensions. Induction from the closed leaves excludes every assignment at the root. This is an exhaustive finite proof, with the tree, executable checker and output supplied locally.
+
+For attainment use the polynomial interpolation principle of Shamir~\cite{prior4}, with the secret in the leading coefficient. Take $\F_4=\F_2[u]/(u^2+u+1)$. With secret $s=0$ or $1$, choose $a,b$ independently uniformly in $\F_4$ and give the four evaluations of $a+bx+sx^2$ at all field elements. The two-row matrix with columns $1,x$ is invertible at distinct arguments, giving uniform pair projections. Three evaluations recover all coefficients by interpolation.
+
+For general $3\le t<n$ fix any $t-3$ players at a view in the common support and keep four other players. For each retained pair, append the fixed view to any attainable pair value. This view of size $t-1$ occurs for both secrets. In particular, both conditional supports are nonempty. Each retained triple with the fixed view reconstructs. Thus the forbidden four-player instance would result if all alphabets were at most three.
+
+Finally if $2\le t<n$ and alphabets are binary keep $t+1$ players. Opposite words cannot differ in fewer than two places. Privacy for the complement of any two positions forces flipping that pair to change the secret, since both coordinates have to change. The flips of pairs $12,23$ compose to the flip of $13$, forcing both the original and the opposite secret for the same word. Replication works for threshold one. Uniform binary words conditioned on their parity being the secret work for threshold $n$, since each proper projection has the same number of completions.
+\end{proof}
+\section*{Independent search on ordered supports}
+The program \path{repro/sharing/support_search.py} uses no proof tree. A state consists of two disjoint sets of already selected words, $A$ and $B$. Start with $A=\{0000\}$ and $B=\varnothing$. There is no second normalization. An opposite word is inadmissible if it agrees in at least three positions with any selected word. For each pair of positions and each ordered pair of values, consider the fibre of words having these values. A fibre occupied on just one side must be met on the other. Choose such a fibre with the fewest admissible words and branch by adding each candidate to the missing side.
+
+A demand with no candidate precludes every completion. Each feasible extension of the present supports contains at least one candidate at a branch, so at least one child preserves that extension. Different children need not describe disjoint sets of completions. Each step adds a previously absent word, so the depth is finite. If every demand is met, both supports are nonempty and all constraints are satisfied. Thus an exhaustive search with no such terminal state proves nonexistence. The implementation visits $6{,}455$ states and closes $680$ branches, with maximum total selected support size $23$.
+
+For comparison, specialize Theorem~1 of Bogdanov and Chen to four parties. For secret $s$, use pairs of even-parity words $x,y\in\mathbb F_2^4$ with $\sum_{i<j}x_i y_j=s$ in $\mathbb F_2$, distributing the pairs $(x_i,y_i)$. The independent enumerator obtains supports of sizes $36$ and $28$. The polynomial construction has $16$ words for each secret. In each case the check compares all six pair projections for equality of supports and all four triple projections for disjointness. For the polynomial construction it also checks equality of the projected probabilities.
+
+Combining the theorem proved here with Theorem~1 of Bogdanov and Chen shows that four symbols suffice and are necessary for ordinary $(n-1)$-out-of-$n$ sharing whenever $n\ge4$. We do not infer any new anonymous lower bound or settle the four-out-of-six four-symbol existence question.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Andrej Bogdanov, Yanbo Chen. \emph{New Imperfect High Threshold and Slice Secret Sharing Schemes}. \href{https://doi.org/10.1007/978-3-032-43588-0_2}{TCC 2026, LNCS 17191, 38--59}. \href{https://eprint.iacr.org/2026/2008}{IACR ePrint 2026/2008}, \href{https://opencryptology.org/2026/2008.pdf\#page=2}{Theorem 1}, \href{https://opencryptology.org/2026/2008.pdf\#page=3}{Proposition 7}, \href{https://opencryptology.org/2026/2008.pdf\#page=12}{Sections 5 and 6}, \href{https://github.com/yanbo-chen/search-for-weak-threshold-secret-sharing/blob/299538d188e24478663106adfec58b2b32b23bb8/awptss.py}{Anonymous search program}.
+\bibitem{prior2} Amos Beimel, Matthew Franklin. \emph{Weakly-Private Secret Sharing Schemes}. \href{https://doi.org/10.1007/978-3-540-70936-7_14}{TCC 2007, 253--272}. \href{https://www.cs.bgu.ac.il/~beimel/Papers/BFTCC.pdf\#page=6}{Definition 3}.
+\bibitem{prior3} Amos Beimel, Yuval Ishai, Eyal Kushilevitz, Hanjun Li. \emph{Cryptography with Weak Privacy}. \href{https://eprint.iacr.org/2025/1978}{IACR ePrint 2025/1978, p. 7}.
+\bibitem{prior4} Adi Shamir. \emph{How to Share a Secret}. \href{https://doi.org/10.1145/359168.359176}{Communications of the ACM 22 (1979), 612--613}.
+\end{thebibliography}
+\end{document}

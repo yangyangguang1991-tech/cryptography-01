@@ -1,0 +1,69 @@
+{
+  "identifier": "CRY-01-H05",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C064",
+      "argv": [
+        "verify-experiments.py"
+      ],
+      "suite": "experiments",
+      "extended": false,
+      "output": "repro/receipts/experiments/verify-experiments.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:36Z",
+      "end": "2026-12-18T20:59:38Z",
+      "code": 0,
+      "seconds": 1.329,
+      "program_sha256": "b46ee862908dd949d957ac7c5fb294f542fea5cdc2c09cdc8c60a54f7e073a13",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "dca228ea12d6dae4a9468f93d6e189ae6df24924ffaa4c79864b064ee955f32d",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/experiments/verify-experiments.py.txt",
+      "replay_sha256": "e01bebccdecc1e4ecf72ddc101dcdb7781cdf40db951affbb6387d08b905d490",
+      "published_log_sha256": "e01bebccdecc1e4ecf72ddc101dcdb7781cdf40db951affbb6387d08b905d490"
+    }
+  ],
+  "supplementary": [
+    {
+      "id": "H05",
+      "check_id": "S034",
+      "command": "proofs/example.py",
+      "source": "a4f001ed67a333b117496ffcbead003c5356901545ccd2d0f38e4b4d90966223",
+      "passed": true,
+      "code": 0,
+      "start": "2026-12-18T20:04:25Z",
+      "end": "2026-12-18T20:04:26Z",
+      "output": "repro/receipts/S034-recalculation.txt",
+      "log_sha256": "6fac34e007a37c800e27e7643ad9ce011cbb3eb59a04b30c19a3168e22be5d48",
+      "replay_output": "repro/receipts/S034-recalculation.txt",
+      "replay_sha256": "6fac34e007a37c800e27e7643ad9ce011cbb3eb59a04b30c19a3168e22be5d48",
+      "expected_example": {
+        "disjoint": true,
+        "ordered_inclusions": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "samples": 1
+      },
+      "checks": "For two point masses, enumerate the ordered support inclusions. Check one-sample copying and the failure of mutual absolute continuity on the off-diagonal pairs."
+    }
+  ]
+}

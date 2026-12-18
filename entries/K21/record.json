@@ -1,0 +1,66 @@
+{
+  "id": "K21",
+  "title": "One-copy constants for complex phase tests",
+  "topic": "Binarization, intrinsic information and processing channels",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "phase-test",
+    "complex-phases",
+    "small-leakage"
+  ],
+  "check_suites": [
+    "phase",
+    "sharpness"
+  ],
+  "commands": [
+    {
+      "suite": "phase",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/phase/check.py.txt"
+    },
+    {
+      "suite": "sharpness",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/sharpness/check.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula. New Properties of Intrinsic Information and Their Relation to Bound Secrecy. arXiv:2308.09031v2 (2023)",
+      "url": "https://arxiv.org/abs/2308.09031v2"
+    },
+    {
+      "title": "Renato Renner, Stefan Wolf. New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction. EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+      "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    },
+    {
+      "title": "Jef Pauwels, Nicolas Gisin, Renato Renner. Bipartite Bound Information Exists. arXiv:2607.25838v2 (2026)",
+      "url": "https://arxiv.org/abs/2607.25838v2"
+    },
+    {
+      "title": "Ansh Mishra, Aryan Senthilkumar. Resolution of the BB84 bound-secrecy problem and exact limits of classical key distillation. arXiv:2612.06566v1 (2026)",
+      "url": "https://arxiv.org/abs/2612.06566v1"
+    },
+    {
+      "title": "arXiv 2308.09031v2, page 16",
+      "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+    }
+  ],
+  "scope": "Erasing a specific pair of bits with probability scores $F,G$ implies the factor-one inequality for $U=a+bF$ and $V=c+dG$ with complex coefficients. At $x=1$ the choice $U=V=(1,0,\\mathrm i/\\sqrt2,0)$ has ratio $\\sqrt2$, by cancellation on the shared labels. Its three noncollinear values preclude such an affine representation. The general sharp factor does not decide binary erasure. The multicopy result requires the stated restrictions on slices.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-K21",
+  "collection_id": "CRY-01",
+  "statement": "For one copy of the four-letter XOR source and arbitrary complex local functions $U,V$, the sharp factor comparing $|\\mathbb E[\\overline U V]|$ to $\\mathbb E|\\mathbb E[UV\\mid Z]|$ is $\\max(1,\\sqrt2/x)$ for $x>0$.",
+  "relation_to_prior_work": "The source is due to Renner and Wolf and analyzed by Khesin, Tung and Vedula. We compare one-copy phase bounds with the secrecy criteria of Pauwels, Gisin and Renner and of Mishra and Senthilkumar."
+}

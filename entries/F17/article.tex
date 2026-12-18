@@ -1,0 +1,75 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Single-prover parallel repetition and arbitrary rewards},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{F17-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-F17}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Single-prover parallel repetition and arbitrary rewards}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+One classical prover answers independent finite tests in parallel. For any coordinatewise nondecreasing reward the optimum is obtained by independent optimal play. For general rewards the stated inclusions hold for every collection of independent tests with the given acceptance intervals. Both bounds are sharp across such collections.
+\end{abstract}
+
+\section{Argument}
+For a coordinate with attainable interval $[l,u]$ compare a forced zero of probability $1-u$, a forced one of probability $l$ and a free bit of probability $u-l$. Independent such choices define a random face. The upper comparison selects any vertex on the realized face. The lower comparison randomizes among products of attainable marginal laws. For an increasing reward the maximal face vertex has independent parameters $u$, so the comparisons coincide. The attached proof supplies the coupling and simultaneous tightness constructions.
+
+\section{Scope and limitations}
+Independence of verifier experiments and the single-prover model matter. General rewards require the full set comparison. This argument does not solve multiprover parallel repetition. We allow arbitrary private mixing by the prover.
+
+\section{Relation to prior work}
+Molina and Watrous study hedging in independently administered tests. Artstein gives the random-selection criterion. We use a single classical prover and ask which outcome laws and payoffs follow from individual acceptance intervals. Canonne et al. motivate the verification setting~\cite{prior1,prior2,prior3}.
+
+\paragraph{Supporting manuscript.} See~\cite{cry1} for details and the scope of the argument.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{What single-test acceptance probabilities determine in classical parallel verification}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F17/papers/parallel-outcomes/main.pdf}{CRY-01-F17}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}.
+\bibitem{prior2} Abel Molina, John Watrous. \emph{Hedging bets with correlated quantum strategies}. \href{https://arxiv.org/abs/1104.1140v2}{arXiv:1104.1140v2 (2011)}.
+\bibitem{prior3} Zvi Artstein. \emph{Distributions of random sets and random selections}. \href{https://doi.org/10.1007/BF02762891}{Israel Journal of Mathematics 46 (1983), 313--324}.
+\end{thebibliography}
+\end{document}

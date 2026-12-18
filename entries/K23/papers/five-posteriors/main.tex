@@ -1,0 +1,194 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Five distinct posteriors are necessary and sufficient for the optimal phase-test tradeoff},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{five-posteriors-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 060}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0.5pt}
+
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.065}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\PP}{\mathbb P}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\title{Five distinct posteriors are necessary and sufficient for the optimal phase-test tradeoff}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+At every interior leakage, equality in the complex phase-test bound requires at least five distinct posterior laws of the output signs at almost every accepted transcript. The known five-label construction therefore has minimal cardinality. A second variation at the optimal complex scores forces a dispersion bound whenever the fair equal posterior is absent. Compactness gives a positive gap for four posteriors even after arbitrary public mixing.
+\end{abstract}
+
+The general results concern finite sources subject to their stated phase conditions. One motivating example is the four-letter source of \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf\#page=15}{Renner and Wolf, Section 5}, as studied in \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{Khesin, Tung and Vedula, Section 7}.
+
+\section{The cardinality problem}
+Let $(X,Y,Z)$ be a finite classical source, with $Z$ observed by Eve. Take $n$ independent copies and assume that for all complex functions $U$ of $X^n$ and $V$ of $Y^n$ one has
+\begin{equation}\label{phase}
+ \big|\E[\overline U V]\big|\le\E\big|\E[UV\mid Z^n]\big| .
+\end{equation}
+Use finite public communication, independent private coins, and independent public randomness included in the transcript $T$. Acceptance has positive probability and is determined by $T$. In the accepted law, let $A,B$ be the output signs and put
+\[
+ R_{\rm out}=\E[AB],\qquad d_{\rm out}=\E|\E[A\mid Z^n,T]|.
+\]
+Thus $d_{\rm out}$ is twice the total variation leakage of the first sign in the convention of~\cite{phase}. At fixed $T=t$ count the \emph{distinct} posterior laws
+\[
+    m_t=\#\big\{\mathcal L(A,B\mid Z^n=z,T=t):
+                         \PP(Z^n=z\mid T=t)>0\big\}.
+\]
+Repeated copies of the same posterior count only once.
+
+For $0<d<1$ let $s$ be the unique parameter in $(0,\sqrt2-1)$ satisfying
+\[
+ d=\frac{8s^3}{(1+s^2)(1-3s^2)},\qquad
+ R=\frac{s^2(3-s^2)}{1-3s^2},\qquad
+ \ell_s(v)=s^2+\frac{(1+s^2)^2}{4s}v .
+\]
+By \cite[Theorem 1]{full}, $R=\ell_s(d)$ is the maximum correlation under $d_{\rm out}\le d$. More generally $R_{\rm out}\le\ell_u(d_{\rm out})$ for every $0<u<1$.
+
+\begin{thm}\label{minimal}
+For every $0<d<1$ there is $g_d>0$, independent of the source, blocklength and protocol, such that whenever $d_{\rm out}\le d$,
+\[
+ R-R_{\rm out}\ \ge\ \frac{(1+s^2)^2}{4s}(d-d_{\rm out})
+                         +g_d\,\PP(m_T\le4) .
+\]
+In particular every optimizer has at least five distinct posteriors at almost every accepted transcript. Five suffice with one copy, no communication and binary observations. For each closed subinterval of $(0,1)$ a common strictly positive gap constant works.
+\end{thm}
+
+The sufficiency statement is existential over sources. Indeed in the construction of~\cite{full}, one posterior is a fair equal pair with mass $R-d$. Two have the first sign fair and the second fixed at either sign, each of mass $(1-R)/2$. Two are deterministic equal pairs of opposite signs, each of mass $d/2$. All five are distinct with positive masses. At $d=0$ one posterior suffices by independent fair signs. At $d=1$ one posterior suffices by constant equal signs, since marginal fairness is not imposed separately. Both one-posterior examples obey \eqref{phase} by independence.
+
+\section{Equality and posterior dispersion}
+At any accepted transcript of positive probability conditional on the public coins, the two output signs with Eve's word obey \eqref{phase} on one copy. In fact the transcript and signs $a',b'$ have conditional probabilities $p_{a'}(X^n)q_{b'}(Y^n)$ given the two words and public coins, since the consistent private coin choices are separate. For arbitrary complex $f,g$ use $U=\sum_{a'}p_{a'} f(a')$, $V=\sum_{b'}q_{b'}g(b')$ and divide by the transcript probability. This also proves the assertion almost surely when public coins have a nonatomic part.
+
+Consider a single output law with this one-copy phase property. Write its leakage and correlation as $v,r_0$. Suppose $r_0=\ell_s(v)$. Since $r_0\le\ell_u(v)$ for all $0<u<1$, differentiating in $u$ at $s$ gives $v=d$, hence $r_0=R$. For convenience set
+\[
+ \alpha=\frac{2s}{1-s^2},\quad \beta=\alpha^{-1},\quad
+ T_0=\sqrt{1+\alpha^2}=\frac{1+s^2}{1-s^2},\quad
+ \mu=1-R,\quad k=1+R .
+\]
+In particular $0<\alpha<1$ and $k=\mu T_0+d(\alpha+\beta)$.
+
+For a posterior of positive mass write $(a,b,r)$ for its conditional means of $(A,B,AB)$. These determine its law. We record the relevant equality conditions from~\cite{full}. Put
+\[
+ N(u,v')=\big|\E[(A+\bar u)(B+v')]\big|,\qquad
+ D(u,v')=\E\big|r+u b+v'a+uv'\big| .
+\]
+The phase test gives $D\ge N$. At $u=\ii\alpha,v'=\ii\beta$ there is equality, because
+\[
+ k\le N\le D
+ \le\E[T_0(1-r)+(\alpha+\beta)|a|]=k .
+\]
+The pointwise bound uses $|b-a|\le1-r$ and the triangle inequality separating $\ii(\alpha+\beta)a$. For $a\ne0$ that triangle inequality is strict unless $r=1$, which gives $a=b$. For $a=0$ the bound requires $|b|=1-r$. Thus the possible posterior types are
+\[
+ \mathrm{I}=(a,a,1),\ a\ne0,\qquad
+ \mathrm{II}=(0,b,1-|b|),\ b\ne0,\qquad
+ \mathrm{III}=(0,0,1).
+\]
+Here $\E|a|=d$ and $\E[|b|\mathbf1_{\mathrm{II}}]=\mu$.
+
+Both output signs are fair. To see this let $D_1=\E a$ and $M_1=\E[b\mathbf1_{\mathrm{II}}]$. Equality of the real part with the modulus at the chosen scores gives $\beta D_1=\alpha(D_1+M_1)$. Along $u=\ii\alpha e^{\ii\theta},v'=\ii\beta e^{-\ii\theta}$, the derivative of $N$ at zero therefore vanishes. The type III terms of $D$ vanish identically, and type I contributes $d|u+v'|$ with zero derivative. Each type II modulus is $|b|\sqrt{1+\alpha^2+2\alpha\,\operatorname{sgn}(b)\sin\theta}$, so $D$ has derivative $\alpha M_1/T_0$. Equality and nonnegativity of $D-N$ imply $M_1=0$ and then $D_1=0$. In particular types I and II each require both signs, and the total positive and negative contributions to the type II absolute mean are $\mu/2$ each.
+
+\begin{lem}\label{disp}
+Suppose type III is absent. Let $q$ be the total probability of type II and put $J=\E[\mathbf1_{\mathrm{II}}/|b|]$, interpreting the summand as zero outside that type. Then
+\begin{align}
+ q&=\frac{\mu}{1-s^2}, \label{q}\\
+ J&\ge \frac{q^2+(q-\mu)^2}{\mu}
+     +\frac{\mu s^2\big[4(1-s^2)^2-(3s^3-s)^2\big]}{9(1-s^2)^4}.
+ \label{J}
+\end{align}
+The last term is strictly positive.
+\end{lem}
+\begin{proof}
+No modulus vanishes at the equality scores. First vary $v'=\ii\beta(1+\tau)$ with $u=\ii\alpha$ fixed. The derivative of $N$ at $\tau=0$ is one. Type I contributes $\beta d$ to the derivative of $D$, and type II contributes $q/T_0$. Equality gives $q=T_0(1-\beta d)$, which is \eqref{q}.
+
+Now take the real variation
+\[
+          u=\ii\alpha+x\tau,\qquad v'=\ii\beta+\tau,\qquad
+          x=\alpha^2/2,\qquad y=\beta x+\alpha .
+\]
+Primes below refer to $\tau$ at zero. By fairness,
+\[
+ N''=2x+\frac{(\beta x-\alpha)^2}{k}.
+\]
+For each type I posterior the modulus is
+\[
+ \big|\ii a(\alpha+\beta)+[a(x+1)+\ii y]\tau+x\tau^2\big|,
+\]
+with second derivative $|a|(x+1)^2/(\alpha+\beta)$. For type II write $w=|b|$. Its modulus is
+\[
+ \big|-w+\ii\alpha b+[xb+\ii y]\tau+x\tau^2\big|,
+\]
+with second derivative $(y+\alpha w x)^2/(wT_0^3)-2x/T_0$. These formulas follow by differentiating the squared modulus. Hence
+\begin{equation}\label{curv}
+ 0\le D''-N''
+ =\frac{d(x+1)^2}{\alpha+\beta}
+  +\frac{y^2J+2y\alpha x q+\alpha^2x^2\mu}{T_0^3}
+  -\frac{2xq}{T_0}-2x-\frac{(\beta x-\alpha)^2}{k}.
+\end{equation}
+Substituting $J_0=(q^2+(q-\mu)^2)/\mu$ for $J$ on the right gives
+\[
+ \frac{\mu s^4\big[(3s^3-s)^2-4(1-s^2)^2\big]}{(1-s^4)^3}.
+\]
+This is negative since $0<s<\sqrt2-1<1/2$ and $|3s^3-s|<s$. The coefficient $y^2/T_0^3$ is positive. Solving \eqref{curv} gives \eqref{J}.
+\end{proof}
+
+\section{Minimality and strict separation}
+If type III is present, the two signs for each of types I and II already give five distinct posteriors in total. Otherwise suppose type II has just one posterior of each sign, of masses $m_\pm=(q\pm h)/2$. Each satisfies $m_\pm|b_\pm|=\mu/2$, hence $|h|\le q-\mu$ because $|b_\pm|\le1$. But then
+\[
+ J=\frac{2(m_+^2+m_-^2)}{\mu}
+  =\frac{q^2+h^2}{\mu}\le \frac{q^2+(q-\mu)^2}{\mu},
+\]
+contradicting Lemma~\ref{disp}. This proves the five-posterior lower bound on every output law attaining the supporting line.
+
+To obtain Theorem~\ref{minimal}, merge labels with identical posterior laws, which preserves $v,r_0$ and both sides of the output phase test. The class of sign laws with at most four posteriors now has a parametrization by a probability vector on four labels and four probability vectors on the sign pairs. Zero masses are allowed. The subset satisfying the phase test is compact, since every fixed pair of complex scores imposes a closed inequality. Both $v$ and $r_0$ are continuous on this set. Hence the minimum of $\ell_s(v)-r_0$ on it is strictly positive by the preceding argument. Use this minimum as $g_d$. The same compactness argument allows $s$ to range over the compact set corresponding to any closed subinterval of interior $d$ values.
+
+At almost every accepted transcript the output law satisfies the phase test, so its supporting-line deficit is nonnegative and at least $g_d$ when $m_t\le4$. Average over transcripts and use affinity of $\ell_s$ to prove the claim. In particular a sequence approaching the optimal value at fixed $d$ must have $\PP(m_T\le4)\to0$.
+
+\paragraph{Scope and verification.}
+This counts posterior laws of the two outputs conditioned on Eve and a fixed transcript. It does not require five labels in a single source coordinate at blocklength greater than one, or imply sufficiency of arbitrary five-label sources. Run \texttt{python -B check.py} for polynomial identities over the integers and rational evaluations of the two variations. The all-parameter proof is independent of these checks.
+
+\begin{thebibliography}{9}
+\bibitem{phase} Yang-Guang Yang. \emph{Complex phases as a test for conditional independence and a bound on classical secret-bit protocols}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K21/papers/complex-phases/main.pdf}{CRY-01-K21}.
+\bibitem{full} Yang-Guang Yang. \emph{An exact agreement--leakage tradeoff under the complex phase test}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K22/papers/phase-frontier/main.pdf}{CRY-01-K22}.
+\end{thebibliography}
+\end{document}

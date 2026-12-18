@@ -1,0 +1,510 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Five-Round Honest-Verifier Statistical Zero Knowledge for General Tolerant Farness Verification},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{five-rounds-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 061}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\F}{\mathbb F_8}
+\newcommand{\View}{\operatorname{View}}
+\title{Five-Round Honest-Verifier Statistical Zero Knowledge for General Tolerant Farness Verification}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We describe an information-theoretic, two-prover protocol for distinguishing
+$\TV(P,Q)\geq\varepsilon_2$ from $\TV(P,Q)\leq\varepsilon_1$, for arbitrary
+distributions and every $0\leq\varepsilon_1<\varepsilon_2\leq1$. The verifier
+has sample access only, and initially each prover knows only its own
+distribution. The protocol uses five rounds, a number of samples independent
+of the domain size, and $O(\log(k+1))$ bits for fixed thresholds and error.
+It achieves honest-verifier statistical zero knowledge with the same sample
+budget. The construction commits to source guesses before revealing the
+hidden labels, and then proves only a threshold predicate using five virtual
+parties. We give a finite-context binding argument tailored to the complete
+message schedule, and a bijective proof of two-view privacy. The protocol
+does not assert privacy of one prover's data against the other prover.
+\end{abstract}
+
+\section{Statement and model}
+The motivating question is Open Problem~3 of Canonne et al.~\cite{CPS},
+in the literal honest-verifier SZK sense of their Definition~1.6.
+Their revision~2, dated 15 February 2026, was the latest version listed
+on ECCC when checked on 16 November 2026. The theorem below supplies the
+round, sample, and communication guarantees with that verifier-privacy
+notion. It does \emph{not} preserve the separate perfect HIPO property of
+their Theorem~5.2. If ``similar guarantees'' is interpreted to require both
+privacy notions simultaneously, that stronger interpretation is not
+resolved here.
+
+The public domain is $[k]$. Arthur $A$ has independent sample oracles for
+$P,Q$; Merlin $M$ initially knows only $P$, and Nimue $N$ initially knows
+only $Q$. Provers share a read-only uniform secret random tape independent
+of inputs and Arthur's randomness. There is no direct prover-to-prover
+channel. The verifier may relay messages: this is the same convention
+used by Algorithm~3 of~\cite{CPS}. In this construction the only relays
+occur before the first commitments. Soundness is against arbitrary
+classical prover strategies, including correlated private randomness.
+No entangled-prover soundness is claimed.
+
+Every message has a fixed public length. A malformed message sets a
+private rejection flag; Arthur substitutes a fixed default string and
+continues the prescribed schedule. He never sends acceptance feedback.
+Thus message absence, length, and early termination cannot communicate
+commitment information to the opening prover.
+
+\begin{theorem}\label{thm:main}
+Fix $k\geq1$, $0\leq\varepsilon_1<\varepsilon_2\leq1$, and
+$0<\delta<1/3$. There is a five-round protocol in the model above with
+completeness at least $1-\delta$, soundness at most $\delta$, and
+honest-verifier statistical zero-knowledge error at most $\delta$.
+Writing $\Delta=\varepsilon_2-\varepsilon_1$, its sample complexity is
+\[
+ O\!\left(\Delta^{-2}\log\frac{\log(1/\delta)+1}{\delta}\right).
+\]
+Its communication is $O(T\log(k+1)+\operatorname{poly}(T,R,
+\log(1/\delta),\log(1/\Delta)))$, where
+$T=O(\Delta^{-2}\log((R+1)/\delta))$ and $R=O(\log(1/\delta))$.
+In particular it is $O(\log(k+1))$ for fixed thresholds and error.
+The verifier and the simulator run in polynomial time in these
+parameters and $\log(k+1)$, and both use exactly $2T$ samples.
+\end{theorem}
+For uniform algorithmic statements, thresholds and error may be rational
+inputs. For arbitrary fixed real thresholds, one may hardcode rational
+intermediate thresholds with strictly positive slack. No finite precision
+assumption on the probabilities $P(x),Q(x)$ is used.
+
+\section{Source guessing with arbitrary joint strategies}
+Arthur chooses independent uniform bits $B_1,\ldots,B_T$, draws
+$Y_j\sim P$, $Z_j\sim Q$ independently for each $j$, and sets
+$X_j=Y_j$ if $B_j=0$, and $X_j=Z_j$ otherwise. Only $X$ is disclosed
+before commitment. Arthur keeps both used and unused samples.
+Set
+\[
+ \theta=\frac12+\frac{\varepsilon_1+\varepsilon_2}{4},\qquad
+ t=\lceil\theta T\rceil.
+\]
+Choose a dyadic $h=2^{-\ell}\leq\Delta/(8k)$, and define
+$\widehat p(x)=h\lfloor P(x)/h\rfloor$ and similarly $\widehat q$.
+Let $g(x)=0$ if $\widehat p(x)\geq\widehat q(x)$ and $g(x)=1$ otherwise.
+
+\begin{lemma}\label{lem:guess}
+The honest guess has success probability
+$w\geq(1+\TV(P,Q))/2-kh$.
+On a yes-input,
+\[
+ \Pr\left[\#\{j:g(X_j)=B_j\}<t\right]
+ \leq e^{-T\Delta^2/32}.
+\]
+On a no-input, any (possibly randomized) entire vector $H(X)$ whose
+additional randomness is independent of $B$ conditional on $X$ satisfies
+\[
+ \Pr\left[\#\{j:H_j(X)=B_j\}\geq t\right]
+ \leq e^{-T\Delta^2/8}.
+\]
+The vector $H$ may depend jointly on every coordinate of $X$, and may
+know both distributions.
+\end{lemma}
+\begin{proof}
+The optimum one-sample success is $(1+\TV(P,Q))/2$. At a point where
+quantization changes a likelihood decision, its loss is at most
+$((P-\widehat p)+(Q-\widehat q))/2$. Summing gives loss at most $kh$.
+On yes-inputs, $w\geq\theta+\Delta/8$. The honest success indicators
+are independent Bernoulli variables. The event with the integer ceiling
+is exactly a strict inequality below $\theta T$, so Hoeffding gives
+$\exp(-2T(\Delta/8)^2)$.
+
+For soundness, condition on $X$. The posterior bits $B_j$ are independent.
+For any fixed vector of guesses, each match probability is at most
+the coordinatewise MAP match probability. Coupling Bernoulli variables
+with the same independent uniforms proves stochastic domination for
+their sum. This also holds for a mixture of guess vectors. Without
+conditioning, the coordinatewise MAP matches are independent Bernoulli
+variables of mean $(1+\TV(P,Q))/2\leq\theta-\Delta/4$.
+The upper-tail Hoeffding inequality gives the stated bound. Zero-mass
+values of $X$ are irrelevant. No independence between the chosen
+coordinates of $H$ is assumed.
+\end{proof}
+
+\section{A finite-context commitment lemma}
+Use $\F=\mathbb F_2[z]/(z^3+z+1)$ with its fixed three-bit encoding.
+To commit one field element $v$, Arthur sends a uniform
+$a\in\F^\kappa$ to $M$ only. The honest response is
+$c=av+r$, for a fresh shared uniform $r\in\F^\kappa$.
+An opening from $N$ consists of $(v,r)$ and is accepted precisely when
+$c=av+r$. Each committed field cell uses independent challenges and pads.
+Nimue never receives any $a$ or $c$.
+
+In the protocol below, Nimue's only message after the preprocessing is
+the final query $(B,J)$, where $J$ is a vector of $R$ pairs of five virtual
+parties. Thus the number of possible final query contexts is
+\[U=2^T10^R.\]
+
+\begin{lemma}\label{lem:binding}
+Suppose $C$ field cells are committed in two phases: pre-responses are
+sent before revealing $B$ to $M$, and post-responses may depend on $B$
+but precede $J$. Fix the inputs, $X$, all prover random tapes, and the
+preprocessing. If no commitment challenges or responses reach $N$,
+then with probability at least $1-CU^2 8^{-\kappa}$ over Arthur's
+commitment challenges the following both hold:
+\begin{enumerate}[nosep]
+\item each pre-cell has at most one validly openable value across all
+contexts $(B,J)$;
+\item for every fixed $B$, each post-cell has at most one validly openable
+value across all pair vectors $J$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+With the indicated quantities fixed, Nimue's proposed opening of a
+given cell in each context is fixed and independent of all the challenges.
+Ignore contexts in which that cell is not requested. For two proposed
+openings $(v,r),(v',r')$ with $v\neq v'$, validity against the \emph{same}
+response $c$ requires
+\[a=(r'-r)/(v-v').\]
+This is one vector in $\F^\kappa$, so its probability is $8^{-\kappa}$.
+The conclusion is independent of how Merlin chooses $c$ as a function
+of all challenges. For pre-cells, all contexts use the same $c$.
+For post-cells we compare only contexts with the same $B$; these also
+use the same $c$. There are at most $U^2$ comparisons per cell.
+Union bound proves the claim, even though challenges of different
+cells may be used jointly by Merlin in constructing his responses.
+The bound holds uniformly for every fixed preprocessing, so averaging
+over preprocessing and prover coins is legitimate.
+\end{proof}
+
+For clarity, a post-cell can legitimately have different values for
+different $B$. Comparing such openings would not prove binding.
+On the good event of Lemma~\ref{lem:binding}, extract a pre-value by
+examining \emph{all} contexts and taking its unique valid value, or zero
+if no valid opening exists. Off that event use any deterministic
+tie-breaking rule. These extracted pre-values are functions of $X$,
+the prover tapes, preprocessing and $a_{\rm pre}$, not of the actual
+$B$ and not of $a_{\rm post}$. This is an information-theoretic
+definition, not an efficient extraction algorithm. A post-value is
+extracted across all $J$ for the fixed actual $B$ and fixed challenges.
+The good event and these post-values do not depend on the actual $J$.
+
+\section{The virtual computation and its complete privacy proof}
+There are five virtual parties with private inputs
+$s_1,\ldots,s_5\in\F^T$. For public $B$, define
+\[
+ F_B(s_1,\ldots,s_5)=
+ \mathbf 1\!\left\{g'=\sum_i s_i\in\{0,1\}^T,
+                  \ \#\{j:g'_j=B_j\}\geq t\right\}.
+\]
+This function has an explicit arithmetic circuit over $\F$. Bitness is
+tested by $\beta(v)=1+(v^2+v)^7$: it is one precisely on $\{0,1\}$.
+Multiply all the bitness indicators. A match bit is $1+g'_j+B_j$.
+For the threshold, use a Boolean dynamic program $D_{0,0}=1$,
+$D_{0,r}=0$ for $r>0$, $D_{j,0}=1$, and
+\[
+ D_{j,r}=D_{j-1,r}\mathbin{\mathrm{OR}}
+    (\mathrm{match}_j\mathbin{\mathrm{AND}}D_{j-1,r-1}).
+\]
+Translate AND by multiplication and OR by $a+b+ab$ in characteristic
+two. Finally multiply $D_{T,t}$ by all bitness indicators. The result
+is correct also on nonbinary inputs, because their bitness product is
+zero. The multiplication count is at most $G=2T^2+6T+1$; the exact
+count may be smaller. The circuit shape and length are fixed before $B$.
+
+Use distinct nonzero evaluation points $\alpha_1,\ldots,\alpha_5$
+with three-bit representations $1,2,3,4,5$. Each owner shares every
+private input using $f(x)=v+ax+bx^2$, with fresh independent uniform
+$(a,b)\in\F^2$. Addition and public constants are evaluated locally.
+For multiplication, let $u_i,v_i$ be the two local shares and let
+$\lambda_i$ be the degree-four interpolation coefficients at zero
+for these five points. Party $i$ shares $\lambda_i u_iv_i$ by a fresh
+random degree-two polynomial; the parties sum the received values.
+The output shares are broadcast and interpolated at zero.
+This is a passive BGW-type computation~\cite{BGW}; all five parties
+are emulated offline, so no additional real party or setup is present.
+
+\begin{lemma}\label{lem:bgw}
+This computation is perfectly correct for every input tuple and every
+choice of coins. For any two virtual parties, their joint view has the
+same distribution on any two input tuples agreeing on their own inputs
+and on the public output. Each view has at most
+$13T+12G+5\leq V:=20(T+G+1)$ field elements in the representation below.
+\end{lemma}
+\begin{proof}
+Every wire is represented by a polynomial of degree at most two with
+the proper constant term. Multiplying two such polynomials produces
+degree at most four. Interpolation gives
+$\sum_i\lambda_i u_iv_i=uv$ at zero; resharing these five quantities
+and summing restores degree two. Induction over the circuit proves
+correctness, including all choices of the coins.
+
+For privacy, fix the two observed points $x,y$, which are distinct and
+nonzero. The map
+\[
+ (a,b)\longmapsto (c+ax+bx^2,\ c+ay+by^2)
+\]
+is bijective for every constant $c$, because its determinant is
+$xy(y-x)\neq0$. Consider two input tuples with identical observed
+inputs and identical output. We construct a bijection between their
+complete random tapes preserving the observed views. Process all
+polynomial-sharing events in chronological order. Preserve the coins
+of the two observed parties. For each other dealer, change its fresh
+coefficients to the unique coefficients with the new constant term
+and the same evaluations at $x,y$. This is a translation of the two
+fresh coefficients; the translation depends only on earlier events
+and the two inputs, not on these fresh coefficients.
+
+Inductively, the two observed parties have the same local states,
+sent messages, received messages, and private coins. For a dealer
+among them, its polynomial constant is therefore unchanged. At the
+output, the two executions' output polynomials agree at $x,y$ and
+at zero (the same function value). Degree at most two implies that
+they are identical; thus the whole output broadcast agrees. Reversing
+the roles of the two inputs reverses each translation and the entire
+map. A bijection preserves the uniform distribution on the finite
+coin space, proving perfect joint privacy, including the private
+coins and the final broadcast.
+
+A view stores its $T$ input elements, $2T+2G$ polynomial coefficients,
+$5T+5G$ sent elements, $5T+5G$ received elements, and five output
+broadcast elements. All wires and the claimed output are recomputed.
+Zero padding to length $V$ is required and checked. This gives the
+claimed length. The argument also proves the two-view privacy of
+every circuit size, not only the sizes exercised in the tests.
+\end{proof}
+
+\section{Five-round protocol}
+Choose integers in this order:
+\begin{align*}
+ R&=\min\{r\geq1:(15/16)^r\leq\delta/4\},\\
+ m&=\min\{a\geq1:2^{-a}\leq\delta/(4R)\},\\
+ T&=\lceil32m/\Delta^2\rceil,\quad t=\lceil\theta T\rceil,\\
+ C&=5R(T+V),\qquad U=2^T10^R,\\
+ \kappa&=\min\{a\geq1:8^a\geq4CU^2/\delta\}.
+\end{align*}
+$C$ counts field cells, not commitment-pad elements, so it is independent
+of $\kappa$. Every use of the shared tape below has a separate public
+index range: two relay pads, additive shares for each repetition,
+virtual MPC coins, and every commitment pad are mutually independent.
+
+\begin{enumerate}[leftmargin=*,label=Round \arabic*.]
+\item Arthur samples as in Section~2 and sends $X$ to Merlin. Merlin
+returns a one-time-pad encryption of the $T$ integers
+$\lfloor P(X_j)/h\rfloor$, using exactly $\ell+1$ bits per integer.
+\item Arthur sends $X$ and that ciphertext to Nimue. Nimue decrypts,
+computes the quantized comparison $g=(g(X_j))_{j=1}^T$, and returns
+its encryption under a second, independent $T$-bit pad.
+\item Arthur sends the second ciphertext and $5RT$ independent
+pre-challenges to Merlin. Merlin decrypts $g$. In repetition $r$,
+the honest provers use fresh additive shares
+$s_{r,1},\ldots,s_{r,5}\in\F^T$ of $g$: the first four are uniform,
+and the fifth makes the sum $g$. Merlin commits all $5RT$ input cells.
+The shares are fresh across repetitions, rather than a reused sharing.
+\item Arthur sends $B$ and $5RV$ new post-challenges to Merlin only.
+Merlin emulates the five-party computation of $F_B$ for each repetition
+with its precommitted inputs, and commits all five padded views.
+\item Arthur draws independent four-bit strings $z_r$ for $r\in[R]$.
+List the ten unordered pairs of five parties lexicographically, and
+let $J_r$ be pair number $z_r\bmod10$, with zero-based numbering.
+Each pair thus has probability at least $1/16$, without a
+rejection-sampling loop. Arthur sends \emph{only} $B$ and the pair
+vector $J$ to Nimue. Nimue opens each selected party's precommitted
+input cells and its complete postcommitted view. She can reconstruct
+the honest views using the shared tape and the now-revealed $B$.
+\end{enumerate}
+Arthur checks all openings, input links, zero padding, local
+computations, messages in both directions between each selected pair,
+and output one in both views. He accepts if all repetitions pass and
+no format flag is set. In particular, he checks the claimed output
+broadcasts against each selected party's own recomputed output share. In each selected pair check each recipient's copy of the other party's broadcast as well as all point-to-point messages. Every purported five-value output word must interpolate to a degree-at-most-two polynomial with constant one. Thus a party cannot claim an output by altering its record of an unchecked sender when all ten pairs pass.
+After Round~3 begins, no Merlin response or commitment challenge is
+ever relayed to Nimue. After Round~4 there are no further messages
+from Merlin. The final decision is not disclosed.
+
+\section{Correctness and soundness}
+\begin{proof}[Completeness]
+All honest opening, linking, computation, and consistency checks pass.
+If the honest vector $g$ has at least $t$ matches, every virtual output
+is one. By Lemma~\ref{lem:guess}, the failure probability is at most
+\[
+ e^{-T\Delta^2/32}\leq e^{-m}\leq2^{-m}
+ \leq\delta/(4R)\leq\delta/4.
+\]
+\end{proof}
+
+\begin{proof}[Soundness]
+Fix any cheating strategies and a no-input. Lemma~\ref{lem:binding}
+bounds the commitment bad event by $\delta/4$. Define extracted pre-input
+tuples as above even off that event. Each sum $g_r=\sum_i s_{r,i}$ is
+fixed before the actual $B$ is disclosed; conditioning on $X$, its
+remaining randomness is independent of $B$. If nonbinary, it never
+satisfies $F_B$. Otherwise Lemma~\ref{lem:guess} applies, so
+\[
+ \Pr[\text{at least one extracted tuple satisfies }F_B]
+ \leq R e^{-T\Delta^2/8}
+ \leq R2^{-4m}\leq\delta/4.
+\]
+Different repetitions need not encode the same cheating guess vector.
+The union bound is precisely what permits independent sharings without
+an additional equality proof.
+
+Fix all randomness except $J$, on the complement of these two events.
+All extracted input tuples are false and all post-views are fixed.
+For any repetition, if all local views are valid, linked to their
+inputs, mutually message-consistent, and output one, induction over
+the virtual protocol would give a complete honest execution on a false
+input with output one, contradicting Lemma~\ref{lem:bgw}. Hence there
+is a locally bad view or an inconsistent pair. Some pair detects this;
+its probability is at least $1/16$. Any actual accepted opening equals
+the extracted cell values. A cell that has no valid opening cannot
+help acceptance. Thus actual acceptance is contained in the event
+that each selected pair passes checks on the fixed extracted data.
+These events depend separately on the independent $J_r$, so their
+joint probability is at most $(15/16)^R\leq\delta/4$.
+The three bad-event bounds give soundness at most $3\delta/4<\delta$.
+This is a direct proof; no general parallel-repetition theorem for MIP
+is assumed.
+\end{proof}
+
+\section{Full-view statistical zero knowledge}
+\begin{proof}[Proof of zero knowledge]
+The simulator draws Arthur's entire random tape and all $2T$ oracle
+samples according to the real protocol. In particular it keeps the
+unused samples, the hidden bits $B$, all commitment challenges, and
+the four-bit pair coins. It samples the two relay ciphertexts
+independently uniformly. It sets a dummy guessed vector $g'=B$,
+generates fresh additive sharings of $g'$ for each repetition, and
+emulates the honest virtual computations, commitments, and openings
+for those dummy shares. It outputs the complete simulated Arthur view.
+The dummy predicate always equals one. This procedure needs no
+probability values and makes exactly $2T$ oracle queries.
+
+Fix Arthur's sampling record and all his random coins. Suppose the real
+honest $g(X)$ satisfies the threshold. Conditional on this record, the
+two real relay ciphertexts are independent uniform strings: their pads
+are independent of every later shared-tape segment. In each repetition,
+the two selected additive shares are independent uniform elements of
+$\F^T$, regardless of their sum, and sharings are independent across
+repetitions. Given those two inputs and output one,
+Lemma~\ref{lem:bgw} identifies exactly the distribution of their two
+opened views, independently of the other three inputs. It is therefore
+the same for the real $g$ and the dummy $B$.
+
+For each fixed challenge $a$, every honest commitment response
+$c=av+r$ is uniform independently of all committed values, jointly
+over all pre- and post-cells. Once an opened value is specified, the
+opened pad is uniquely $r=c-av$. Hence attaching all commitment
+responses and the selected pads preserves the equality in distribution
+of the opened data. Unopened pads are not sent. This also accounts for
+correlations between pre-inputs and post-view copies of those inputs.
+The final decision is accept in both executions on this event.
+
+Thus the complete conditional real and simulated view distributions
+are identical whenever the honest guess passes. Their conditional
+distance is at most one otherwise. Lemma~\ref{lem:guess} bounds the
+probability of that event by $\delta/4$. Averaging proves statistical
+distance at most $\delta/4\leq\delta$, including all private coins,
+unused samples, outgoing queries, responses, and the final decision.
+There is no claim that the simulator follows the chronological knowledge
+restrictions of an actual prover: it is an offline simulator of the view.
+\end{proof}
+
+\section{Resources, scope, and audit evidence}
+Only the probability relay depends on the domain size beyond sending
+the samples themselves. It takes $T(\ell+1)=O(T\log(k/\Delta))$ bits;
+the second relay takes $T$ bits. The arithmetic circuit has
+$O(T^2)$ gates, $V=O(T^2)$, and $C=O(RT^2)$.
+Moreover
+\[\kappa=O(T+R+\log(C/\delta)).\]
+All commitments, challenges, and openings use $O(C(\kappa+1))$ field
+elements, each three bits. The integers $U,8^\kappa$ have polynomial
+bit length; computing parameters does not enumerate the context set.
+Each simulator and verifier computation is polynomial in the stated
+parameters. Five rounds are used regardless of error amplification.
+This proves Theorem~\ref{thm:main}.
+
+The proof uses established ideas: two-prover information-theoretic
+commitments~\cite{BGKW}, passive secret-sharing computation~\cite{BGW},
+and the two-view MPC-in-the-head method~\cite{IKOS}. The binding proof
+above is stated for this particular finite-context schedule instead
+of appealing to an unspecified composition theorem. The BGW privacy
+proof is an explicit bijection. The proof of local-versus-global
+consistency is the elementary induction underlying~\cite[Lemma 2.3
+and Theorem 3.1]{IKOS}. These techniques are not claimed as new.
+
+The separate standalone program \texttt{verify-farness-bgw.py}
+checks field identities, all small threshold inputs including nonbits,
+invertible privacy transformations for full virtual executions, local
+verification and mutations, binding equations and exhaustive small
+opening strategies, and exact optimal joint source-decoding identities.
+The accompanying JSON records counts and the source hash. These are
+finite implementation checks, not a replacement for the arbitrary-size
+proof and not a proof-assistant formalization.
+
+The HIPO property is not established: Nimue learns the quantized
+$P(X_j)$ values and Merlin learns the comparison vector. Verifier SZK
+does not by itself imply prover-to-prover privacy. Neither malicious-
+verifier SZK nor entangled-prover soundness is asserted. A search not
+finding a prior application cannot establish originality. 
+
+\begin{thebibliography}{9}
+\bibitem{CPS} C. Canonne, S. Polgar, A. V. Singh, S. A. Thyagarajan,
+J. Q. Yang. \emph{Verification of Statistical Properties: Redefining
+the Possible}. ECCC TR25-199, revision 2, 15 February 2026.
+\url{https://eccc.weizmann.ac.il/report/2025/199/revision/2/download/}.
+\bibitem{BGKW} M. Ben-Or, S. Goldwasser, J. Kilian, A. Wigderson.
+\emph{Multi-Prover Interactive Proofs: How to Remove Intractability
+Assumptions}. STOC 1988.
+\url{https://www.math.ias.edu/~avi/PUBLICATIONS/MYPAPERS/GKBW88/GKBW88.pdf}.
+This scanned primary source was located; the present commitment lemma
+is proved directly rather than relying on an unread composition claim.
+\bibitem{BGW} M. Ben-Or, S. Goldwasser, A. Wigderson.
+\emph{Completeness Theorems for Non-Cryptographic Fault-Tolerant
+Distributed Computation}. STOC 1988, Theorem 1 and its proof.
+\url{https://mit6875.github.io/PAPERS/BGW.pdf}.
+\bibitem{IKOS} Y. Ishai, E. Kushilevitz, R. Ostrovsky, A. Sahai.
+\emph{Zero-Knowledge Proofs from Secure Multiparty Computation}.
+SIAM J. Comput. 39(3), 1121--1152 (2009); preliminary version STOC 2007.
+\url{https://web.cs.ucla.edu/~rafail/PUBLIC/77.pdf}.
+\end{thebibliography}
+\end{document}

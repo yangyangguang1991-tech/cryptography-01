@@ -1,0 +1,116 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Classical outcome budgets for a Haar key},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{haar-memory-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 074}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-1.7ex plus -1ex minus -.2ex}{0.8ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\title{Classical outcome budgets for a Haar key}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\linespread{0.954}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We examine the prediction of a Haar-random balanced reflection under the specified restriction on accessible memory. A reduction to a finite partition yields an optimization problem whose saturation conditions can be stated explicitly.
+\end{abstract}
+
+\section*{Relation to prior work}
+The Haar-random encoding is compared with the uncloneable-bit construction of Bhattacharyya, Broadbent and Culf. The memory restriction is part of the optimization~\cite{prior1}.
+
+\section{Reduction to a finite partition}
+Let $d=2n$, $D$ a reflection with equal positive and negative ranks, and $U$ Haar unitary. Encode an independent uniform sign $b$ as $(I+bUDU^\dagger)/d$. Before learning $U$ a channel distributes two systems. Suppose a complete receiver marginal is measure-and-prepare with at most $L\ge1$ outcomes. Write $A_r=\E|\tr(P_rUDU^\dagger)|$ for any rank-$r$ orthogonal projection. Then the maximum joint bias (twice success minus one) equals
+\[
+ \frac1d\max_{\substack{r_1+\cdots+r_L=d\\r_j\ge0\ {\rm integers}}}\sum_j A_{r_j}.
+\]
+
+Indeed joint success is bounded by this receiver's success. Giving the receiver the actual classical outcome can only improve prediction, since it can prepare the corresponding state itself. For POVM effects $E_j$ the difference of the two conditional outcome probabilities equals $2\tr(E_jUDU^\dagger)/d$. The most likely sign rule thus gives bias $\sum_j \Phi(E_j)/d$ where $\Phi(E)=\E|\tr(EUDU^\dagger)|$. Conversely broadcast the outcome to both sides and use that rule. They always agree, giving equality.
+
+The function $\Phi$ is convex by the triangle inequality and unitarily invariant by Haar invariance. At trace $a+\theta$, $a$ integral and $0\le\theta<1$, the eigenvalues lie in the unit cube on a fixed-sum plane. At an extreme point at most one coordinate is fractional, since two fractional entries could be oppositely perturbed. Thus convexity gives $\Phi(E)\le(1-\theta)A_a+\theta A_{a+1}$ for nonintegral trace and $\Phi(E)\le A_a$ at integral trace. This follows by mixing the adjacent projections in the same eigenbasis. The fractional parts of all effect traces have integer sum because the POVM sums to identity. Their vector is itself a convex mixture of zero-one vectors with that sum, by the same extreme-point argument. The bound becomes a mixture over integer rank partitions. Some partition is at least as good. Orthogonal subspaces with those dimensions and their projective measurement realize its value. This also gives a finite recursion by maximizing $A_r$ plus the best sum at remaining total $d-r$ and one fewer part, starting with one part.
+
+\section{Saturation}
+Splitting projections into rank-one summands gives $A_r\le r A_1$ by subadditivity. For $L\ge d$ all unit ranks are possible, so the bias is $A_1$. A Haar unit vector is a normalized vector of independent standard complex Gaussians. The sum of the first $n$ squared moduli divided by the total is a ratio of an independent gamma$(n,1)$ variable to the sum of two such variables. Changing to total and fraction gives density $u^{n-1}(1-u)^{n-1}/B(n,n)$ for the fraction. Hence
+\[
+ A_1=\frac{2}{B(n,n)}\int_{1/2}^1(2u-1)u^{n-1}(1-u)^{n-1}\,du
+ =\frac{2\,4^{-n}}{nB(n,n)}=\binom{2n}n 4^{-n}.
+\]
+The integral uses the derivative of $u^n(1-u)^n$. The argument optimizes a classical outcome restriction on an entire marginal. Retained quantum memory without this restriction is a different model.
+
+\paragraph{Integral convention for larger ranks.}
+Put $d=2n$. Complementing the projection gives $A_{d-r}=A_r$ by tracelessness. For $1\le r\le n$ the complex Jacobi integral used for the finite examples is
+\[
+ A_r=\frac{\int_{[0,1]^r}|2\sum_i t_i-r|\,W(t)\,dt}
+ {\int_{[0,1]^r}W(t)\,dt},\qquad
+ W(t)=\prod_i[t_i(1-t_i)]^{n-r}\prod_{i<j}(t_i-t_j)^2 .
+\]
+For a derivation, orthonormalize a $2n$ by $r$ standard complex Gaussian matrix. Its two halves give independent Gram matrices $X,Y$ with densities proportional to $e^{-\mathrm{Tr}X}\det(X)^{n-r}$ and its analogue for $Y$. Indeed Gram--Schmidt gives independent squared residual lengths of gamma shapes $n-j+1$ and independent standard complex coefficients above the diagonal. In the triangular-to-Gram change with positive diagonal entries $b_j$, the real Jacobian is $\prod_j 2b_j^{2(r-j)+1}$ by eliminating one row at a time. Dividing the triangular density by it leaves the stated determinant power.
+
+Conditional on $S=X+Y$, write $X=S^{1/2}TS^{1/2}$. The Jacobian now depends only on $S$, so the density of $0<T<I$ is proportional to $\det(T)^{n-r}\det(I-T)^{n-r}$. Each complex off-diagonal rotation in diagonalization contributes $(t_i-t_j)^2$ by differentiating the unitary conjugation. The eigenvalues are those of the compression of the positive spectral projection to the random frame, giving the absolute trace above. All constants, including the ordering factor, cancel.
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\small
+\bibitem{prior1} Archishna Bhattacharyya, Anne Broadbent, Eric Culf. \emph{The uncloneable bit exists}. \href{https://arxiv.org/abs/2603.08916v3}{arXiv:2603.08916v3 (2026)}.
+\end{thebibliography}
+\end{document}

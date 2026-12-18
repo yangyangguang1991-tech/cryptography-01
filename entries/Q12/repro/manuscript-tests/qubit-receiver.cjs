@@ -1,0 +1,11 @@
+const check=ok=>{if(!ok)throw Error("rational bound");};
+check(2n*707n**2n < 1000n**2n && 2n*708n**2n > 1000n**2n);
+check(9n*2320n*(2707n-2320n)>8000000n);
+check(9n*2330n*(2708n-2330n)<8000000n);
+check(9n*2320n*192n>4000000n);
+check(1527n**2n>2330000n && 439n**2n>192000n);
+check(8708n**2n*8124n<9n*8540n**2n*1000n);
+check(4330n*1527n+2n*2192n*439n<8540000n);
+check(8n*595n**4n>1000n**4n && 8n*354n**2n>1000n**2n);
+check(4n*595n*8540n*81000n+16n*354n*4707n**2n<988n*81n*4707n**2n);
+console.log("rational bounds OK");

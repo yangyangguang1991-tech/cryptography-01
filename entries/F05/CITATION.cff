@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite CRY-01-F05 in Cryptography, Volume I. Cite the underlying papers separately."
+type: dataset
+title: "CRY-01-F05 — Finite-communication feasibility and obstructions to equality"
+version: "1.0.0"
+authors:
+  - family-names: "Yang"
+    given-names: "Yang-Guang"
+    orcid: "https://orcid.org/0000-0001-9236-7544"
+license:
+  - CC-BY-4.0
+  - MIT
+abstract: "A uniform local strategy across input pairs yields an obstruction to exact optimality. Allowing a separate strategy for each pair changes the quantifiers and the conclusion."
+url: "https://github.com/yangyangguang1991-tech/cryptography-01/tree/main/entries/F05"

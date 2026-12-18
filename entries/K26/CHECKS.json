@@ -1,0 +1,62 @@
+{
+  "identifier": "CRY-01-K26",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C112",
+      "argv": [
+        "check.py"
+      ],
+      "suite": "triple",
+      "extended": false,
+      "output": "repro/receipts/triple/check.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:57:20Z",
+      "end": "2026-12-18T20:57:31Z",
+      "code": 0,
+      "seconds": 11.313,
+      "program_sha256": "4f1eca6b1630384094724629fb03f5a32d320d6951fb5242b4909cae3043a3ff",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "2155b29f5979bc9161976817d318e1bdd8f5eb00d782b9c6d92bb5da7605aa04",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/triple/check.py.txt",
+      "replay_sha256": "955f68d120ddb7632b28e646c2a4d644a4498b34956ac936c08532b9d81b2c41",
+      "published_log_sha256": "955f68d120ddb7632b28e646c2a4d644a4498b34956ac936c08532b9d81b2c41"
+    },
+    {
+      "id": "C113",
+      "argv": [
+        "independent.py"
+      ],
+      "suite": "triple",
+      "extended": false,
+      "output": "repro/receipts/triple/independent.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:56:34Z",
+      "end": "2026-12-18T20:56:43Z",
+      "code": 0,
+      "seconds": 8.906,
+      "program_sha256": "04ce2004614d0e1773a3fcafe2840f53f4fc89d7f4a2266bc5fd92b225d2ef4d",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "647cb11f4f17666327fcb903e8a6a642e82d713966c7545516c6e31ba0ce2529",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/triple/independent.py.txt",
+      "replay_sha256": "f7f9bb016cd549d4db5666cfdb1f8c904b5966698d707ecdad2271c2ea057b12",
+      "published_log_sha256": "f7f9bb016cd549d4db5666cfdb1f8c904b5966698d707ecdad2271c2ea057b12"
+    }
+  ],
+  "supplementary": []
+}

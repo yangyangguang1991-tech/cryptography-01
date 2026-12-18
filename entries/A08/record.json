@@ -1,0 +1,73 @@
+{
+  "id": "A08",
+  "title": "A conditional spectral bound for affine threshold functions",
+  "topic": "Boolean functions, secret sharing and prediction",
+  "category": "Construction",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "face-edits"
+  ],
+  "check_suites": [
+    "chow"
+  ],
+  "commands": [
+    {
+      "suite": "chow",
+      "argv": [
+        "verify-chow.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/chow/verify-chow.py.txt"
+    },
+    {
+      "suite": "chow",
+      "argv": [
+        "verify-limits.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/chow/verify-limits.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pritish Kamath, Ravi Kumar, Pasin Manurangsi. When Majority Fails: Tight Bounds for Correlation Distillation Conjectures. ECCC TR26-063 (2026)",
+      "url": "https://eccc.weizmann.ac.il/report/2026/063/"
+    },
+    {
+      "title": "Paata Ivanisvili, Xinyuan Xie. Counterexample to majority optimality in NICD with erasures. arXiv:2510.20013v1 (2025)",
+      "url": "https://arxiv.org/abs/2510.20013v1"
+    },
+    {
+      "title": "Itai Benjamini, Gil Kalai, Oded Schramm. Noise Sensitivity of Boolean Functions and Applications to Percolation. arXiv:math/9811157v2, Remark 3.7",
+      "url": "https://arxiv.org/abs/math/9811157v2"
+    },
+    {
+      "title": "Xuan Fang, Tianyu Wang. A Two-regime Khintchine Inequality and an Improved Bound on the Degree-1 Fourier Weight for Linear Threshold Functions. arXiv:2608.27908v2 (2026), Conjecture 3",
+      "url": "https://arxiv.org/abs/2608.27908v2"
+    },
+    {
+      "title": "Fang and Wang, Observation 1, p. 11",
+      "url": "https://arxiv.org/pdf/2608.27908v2#page=11"
+    },
+    {
+      "title": "Ryan O'Donnell. Analysis of Boolean Functions (arXiv:2105.10386 (2021))",
+      "url": "https://arxiv.org/pdf/2105.10386#page=115"
+    }
+  ],
+  "scope": "The singleton weight alone does not determine the full erasure curve. The finite spectral comparison is restricted to the specified classes and cannot be used as a nine-variable optimum over all balanced signs. The executable examples check 20 affine lifts and 60 erasure comparisons. The implication is proved analytically and assumes the revised conjecture.",
+  "dependencies": [
+    "NumPy"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-A08",
+  "collection_id": "CRY-01",
+  "statement": "For independent coordinate retention with probability $p$, if every balanced sign in odd dimension obeys the revised Gaussian erasure bound for $0<p<1/2$, every affine threshold sign $f$ obeys $W_0(f)+W_1(f)\\ge 2/\\pi$. Here $W_j$ sums squared Walsh coefficients of degree $j$.",
+  "relation_to_prior_work": "Conjecture 2 of Kamath, Kumar and Manurangsi is the premise. Ivanisvili and Xie treat the original erasure problem. The target is the Benjamini–Kalai–Schramm conjecture, in the degree-zero-plus-one formulation of Fang and Wang, Conjecture 3. Only the implication is asserted. The tie-free homogenization is Fang and Wang, Observation 1 on page 11. The dimension-free target appears in O'Donnell's Conjecture 5.3. This implication concerns the constant alone.",
+  "additional_check": "S036",
+  "additional_checks": [
+    "S036"
+  ]
+}

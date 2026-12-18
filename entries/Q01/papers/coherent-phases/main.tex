@@ -1,0 +1,200 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={A coherent choice of two local phases and a physical violation from 214 keys},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{coherent-phases-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 018}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\ii}{\mathrm i}
+\title{A coherent choice of two local phases and a physical violation from 214 keys}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+An extra qubit at each receiver for each key permits a correlated change of signs in two matrix entries. We use a symmetric state with two fixed branch totals and at most two exceptional leaves. The gain over $17/32$ exceeds $627/(1000K)$ at every integer $K\ge214$. It certifies a physical violation for each of these key counts.
+\end{abstract}
+
+\section{Two measurement choices}
+Use the notation, local reflections $P,Q$, reduced basis and channel of the accompanying \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/fixed-counts/main.pdf}{\emph{Fixing both branch counts in a Clifford splitting strategy}}. We give all changes to that construction here. The encryption model is the one in \cite{bb}.
+
+\begin{thm}
+For every $K\ge214$ and every finite-dimensional family of $K$ pairwise anticommuting Hermitian unitaries, a key-independent channel and local binary projective measurements have joint success probability strictly above
+\[
+                        \frac{17}{32}+\frac{627}{1000K}
+                       >\frac12+\frac{1}{2\sqrt K}
+\]
+for each key and each message. The same strict lower bound holds for the physical monogamy game.
+\end{thm}
+
+Give each leaf two additional qubits, one for Bob and one for Charlie. Bob measures with $P_0=P$ on flag zero. On flag one he uses $P_1$ obtained by reversing the sign at $(6,11)$ and $(11,6)$, with zero-based indices. Charlie uses $Q_0=Q$ or $Q_1$ obtained by reversing the sign at $(7,11)$ and $(11,7)$. Each change affects an isolated two-by-two block, preserving the reflection property. The controlled local reflections depend only on their respective local qubits. No prior measurement of the flags is needed.
+
+For a common flag value $f$, put
+\[
+          \Pi_f=(I+Z_R Z_F P_f)(I+X_R X_F Q_f)/4.
+\]
+Both reflections preserve equal flags. In that two-dimensional flag space choose the basis
+\[
+  w_0=\frac{\sqrt3\ket{00}+\sqrt2\ket{11}}{\sqrt5},
+  \qquad
+  w_1=\frac{\sqrt2\ket{00}-\sqrt3\ket{11}}{\sqrt5}.
+\]
+Ordering by these two vectors, the local projection $\Pi$ for correct guesses has the scaled form
+\[
+ H=1280\Pi=
+ \begin{pmatrix}
+       3H_0+2H_1&\sqrt6(H_0-H_1)\\
+       \sqrt6(H_0-H_1)&2H_0+3H_1
+ \end{pmatrix},\qquad H_f=256\Pi_f.
+\]
+The signs on the two isolated blocks cancel in their joint product, while the separate terms change. The off-diagonal block above records these differences in the new basis.
+
+\section{The state and its integer coefficients}
+Write $r=(j,b,s)$ for the centre vector $\ket{j,b,2s+j}$, with $b=0,1,2$ and $j,s=0,1$. Its counts are $([b>0],s)$. Let $v_l$ for $0\le l<12$ denote the ordered modes of the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/fixed-counts/main.pdf}{companion paper}, including its two main modes $v_0,v_1$ with counts $(0,0)$ and $(1,1)$. Our new mode $l+12f$ is $v_l\otimes w_f$ and has the same counts as $v_l$. The sum of the local projection terms over the leaves is denoted by $S$.
+
+Set $n=\lfloor(K+3)/2\rfloor$ and $m=K-n$. Choose a multiset $E$ of $t\le2$ exceptional modes from $2,\ldots,23$. Write $(u,v)$ for the sum of their count pairs. For each $r$, retain the class only if
+\[
+                        a=[b>0]+u=s+v .
+\]
+Let $x$ denote the occupation vector. In addition to the exceptional modes put $x_1=n-a$ and $x_0=m-t+a$. Both are positive. Every string in the class has both count totals $n$.
+
+For $t=0,1$ use the following list of $106$ pairs $(c,d)$. Read across each line, first taking $E$ empty, then the singletons in increasing order. At each $E$ take the retained $r$ in lexicographic order. Put $z_i$, the amplitude of \emph{each ordered string} in class $i=(r,x)$, equal to
+\[
+ z_i=
+ \begin{cases}
+     5000K [b=s(j+1)]+c+\ii d,&t=0,\\
+     \sqrt2(c+\ii d),&t=1 .
+ \end{cases}
+\]
+\begingroup
+\small
+\begin{verbatim}
+(0,0) (2780,25) (-184,-270) (1,6) (-174,273) (2762,8)
+(17,-3473) (19,493) (1819,0) (17,3472) (1824,0) (19,-494)
+(-89,2) (-80,0) (5,0) (-90,-1) (-11,0) (-80,1)
+(-202,-19) (-1432,111) (1436,115) (226,-3) (-1544,145) (3379,243)
+(3374,-228) (-1519,-117) (1298,-284) (-1281,-284) (915,-62) (-127,-57)
+(3327,-2) (-917,-62) (-586,-2) (124,-58) (1444,97) (3082,-262)
+(-3074,-252) (-1411,83) (199,-39) (-1585,-118) (-1589,120) (221,19)
+(-1676,-292) (-1659,291) (922,64) (-144,59) (586,-2) (-920,64)
+(-3327,-2) (146,60) (-3,0) (-3,0) (0,0) (-3,0)
+(0,0) (-3,0) (-44,0) (-46,0) (-1,1) (-44,0)
+(-1,-1) (-46,0) (0,-1) (0,-1) (0,0) (0,-1)
+(0,0) (0,-1) (0,0) (0,0) (0,0) (0,0)
+(0,0) (0,0) (13,-24) (4,0) (4,-17) (0,-2)
+(0,0) (0,0) (0,0) (0,0) (0,13) (3,2)
+(-1,-7) (0,-8) (-81,0) (0,-7) (-3275,0) (-1,-7)
+(0,0) (0,0) (0,0) (0,0) (19,-1) (-2,-17)
+(1,0) (-10,-24) (-5,0) (1,11) (1,7) (0,8)
+(3275,0) (1,7) (81,0) (2,7)
+\end{verbatim}
+\endgroup
+
+For $t=2$ the following rows give $(l,h,c,d)$. Take $E=\{l,h\}$ with multiplicity, including both copies when $l=h$. Use only the retained centres with $b=s(j+1)$ and amplitude $z_i=c+\ii d$. All other amplitudes are zero.
+\begingroup
+\small
+\begin{verbatim}
+(6,9,-36,-180) (4,10,-44,169) (6,8,137,3) (11,11,-159,0)
+(4,6,93,-8) (2,3,85,0) (3,23,80,0) (3,19,-80,0)
+(7,7,99,0) (3,11,-66,-2) (3,7,66,-2) (10,16,60,-10)
+(10,21,-59,-13) (7,19,60,0) (5,6,-40,38) (2,11,21,51)
+(2,7,-21,51) (11,23,-55,0) (6,16,51,13) (7,23,50,0)
+(6,21,48,-11) (8,18,45,-2) (11,19,-44,0) (5,18,45,3)
+(5,22,-44,3) (8,22,41,2) (2,2,-55,0) (8,10,-38,4)
+(7,11,-30,0) (2,23,-26,-4) (2,19,26,-4) (5,10,24,-2)
+(9,10,0,8) (4,22,-6,-1) (23,23,-9,0) (9,22,4,4)
+\end{verbatim}
+\endgroup
+
+These $36$ exceptional pairs contribute four classes each. With the first $106$ classes this gives a list of $250$ classes, allowing zero coefficients. Before normalization the vector is denoted by $\eta$. It is nonzero, independent of the input, and symmetric under leaf permutations.
+
+\section{A uniform integer verification}
+The multiplier of the size of a class in our calculation is $\rho=2(m+1)/\binom Kn$. Write $j_E=2$ if the exceptional modes form a repeated pair, and $j_E=1$ otherwise. The scaled class size is
+\[
+             f_i=\rho\frac{K!}{\prod_l x_l!}
+                 =\frac{2}{j_E}(n)_a(m+1)_{1+t-a},
+\]
+where $(q)_r=q!/(q-r)!$. In particular its degree in $K$ at fixed parity is $1+t$. By counting the positions that can change from mode $l$ to mode $h$, form
+\[
+\begin{aligned}
+  \mathcal N&=\rho\|\eta\|^2=\sum_{i=(r,x)} f_i |z_i|^2 ,\\
+  \mathcal S&=1280\rho\langle\eta,S\eta\rangle
+    =\sum_{i=(r,x)} f_i\sum_{l,h,r'}
+       x_l H_{r'h,rl}\,\overline{z_{(r',x-e_l+e_h)}}z_i .
+\end{aligned}
+\]
+The number of exceptions changes by at most one. Thus for a source with $t=2$, every nonzero target amplitude has degree zero. A source with $t=1$ contributes factors of degrees at most $2,1,1,0$ from $f_i,x_l$, the target and the source amplitudes respectively. For $t=0$ all four degrees are at most one. These bounds and the formula for $\mathcal N$ show that for $K=214+\epsilon+2y$ and $\epsilon=0,1$ the expression
+\[
+     F_\epsilon(y)=1000\mathcal S-
+                  (680000 K+1280\cdot627)\mathcal N
+\]
+has degree at most four. The allowed transitions are independent of $y\ge0$.
+
+Use $\Delta F(y)=F(y+1)-F(y)$. The integer verifier
+\texttt{python -B phase\_check.py}, run alongside the companion
+\texttt{check.py}, gives the following lower bounds on $\Delta^jF_\epsilon(0)$.
+The fourth differences vanish exactly.
+\[
+\begin{array}{c|rr}
+ j&\epsilon=0&\epsilon=1\\\hline
+ 0&103864477160910799&238868815288344511\\
+ 1&23735160981613218&26512378573042514\\
+ 2&824357465848574&852395755370161\\
+ 3&11086173180078&11086173180078\\
+ 4&0&0
+\end{array}
+\]
+The operations take place in $\mathbb Z[\ii,\sqrt2,\sqrt3]$. For the final signs each real radical is enclosed by integer square roots at scale $10^{20}$. The expansion $F_\epsilon(y)=\sum_{j=0}^4 \binom yj\Delta^j F_\epsilon(0)$ now proves strict positivity on all nonnegative integers. Consequently the expectation of $S/K$ in the normalized state strictly exceeds $17/32+627/(1000K)$, and by symmetry this is the score at every key.
+
+Use the companion isometry on the input, $R$ and all $F_i$, leaving the flags and other labels untouched. Deliver the two flags at every leaf to their respective receivers. The proof in the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/fixed-counts/main.pdf}{companion paper} applies to the controlled reflections, since they act on disjoint helper spaces and commute with the isometry. It gives the score for each input sign, and also for monogamy using the conjugate family. Finally $K/32+627/1000-\sqrt K/2$ is increasing from $214$ onwards and is positive at $214$ by squaring. This proves the theorem.
+
+\paragraph{How the list was found.}
+The numerical search used the largest eigenvector on the space of two exceptions at $K=214$. To reduce the list, the amplitudes with two exceptions were restricted to the four preferred centre states with equal coefficients, and $36$ pairs were retained. The proof uses the printed list, independent of numerical optimality. This construction leaves the limiting lower bound $17/32$ unchanged.
+
+\begin{thebibliography}{9}
+\bibitem{bb} P. Botteron, A. Broadbent, E. Culf, I. Nechita, C. Pellegrini and D. Rochette.
+\href{https://arxiv.org/pdf/2410.23064v2}{Towards Unconditional Uncloneable Encryption}, Quantum 10, 2157 (2026).
+\end{thebibliography}
+\end{document}

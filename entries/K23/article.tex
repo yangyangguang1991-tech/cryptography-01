@@ -1,0 +1,88 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Five posteriors for optimal agreement},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{K23-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-K23}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.055}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-1.7ex plus -1ex minus -.2ex}{0.8ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Five posteriors for optimal agreement}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+At each interior leakage budget $0<d<1$, the minimum number of distinct posterior laws needed to attain the maximal agreement probability under the phase test is five. The lower bound holds at almost every accepted transcript. Binary observations and no discussion suffice for attainment.
+\end{abstract}
+
+\section{Mathematical setting}
+Use $n$ independent copies of any finite source satisfying $|\mathbb E[\overline U V]|\le\mathbb E|\mathbb E[UV\mid Z^n]|$ for all complex local functions of the two words. Acceptance is public and has positive probability. On acceptance write $A,B$ for the output signs and $T$ for the transcript including public coins. The constraint is $\mathbb E|\mathbb E[A\mid T,Z^n]|\le d$. The private coins are independent of each other, the source and the public coins. Public randomness is independent of the source. There is no additional shared secret. The budget $d$ is twice the total variation distance allowed from a fair independent sign, conditional on acceptance.
+
+\section{Argument}
+Write a posterior by its conditional means of $A,B,AB$ in that order. Equality allows three types
+\[
+ (a,a,1)\ (a\ne0),\qquad (0,b,1-|b|)\ (b\ne0),\qquad (0,0,1).
+\]
+In the second type the first mean vanishes and the second may vary. Each of the two noncentral families needs both signs. If the central law occurs, this gives at least five posteriors. Otherwise a second variation rules out having just two posteriors of the second type, one for each sign of $b$. Compactness then gives a strict deficit for at most four posteriors. The five-label construction attains the bound.
+
+\newpage \section{Scope and limitations}
+Count distinct conditional laws of the two outputs at a fixed accepted transcript. Five is the minimum. The result does not classify every attaining source. At zero leakage independent fair outputs give one posterior and zero correlation. At unit leakage constant equal outputs give one posterior and perfect agreement.
+
+\section{Relation to prior work}
+Renner and Wolf introduced the four-letter candidate. The source and its secrecy motivation follow Khesin, Tung and Vedula and Pauwels, Gisin and Renner. We examine the support size of a posterior representation of the stated optimum. Mishra and Senthilkumar, Lemma 1, give a related zero-rate criterion~\cite{prior1,prior2,prior3,prior4}.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2,cry3,cry4}.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{An exact agreement--leakage tradeoff under the complex phase test}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K23/papers/phase-frontier/main.pdf}{CRY-01-K23}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{Five distinct posteriors are necessary and sufficient for the optimal phase-test tradeoff}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K23/papers/five-posteriors/main.pdf}{CRY-01-K23}, \emph{Cryptography, Volume I}.
+\bibitem{cry3} Yang-Guang Yang. \emph{Complex phases as a test for conditional independence and a bound on classical secret-bit protocols}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K23/papers/complex-phases/main.pdf}{CRY-01-K23}, \emph{Cryptography, Volume I}.
+\bibitem{cry4} Yang-Guang Yang. \emph{The sharp small-leakage constant for the complex phase test}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K23/papers/small-leakage/main.pdf}{CRY-01-K23}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Andrey Boris Khesin, Andrew Tung, Karthik Vedula. \emph{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. \href{https://arxiv.org/abs/2308.09031v2}{arXiv:2308.09031v2 (2023)}. \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{p. 16}.
+\bibitem{prior2} Jef Pauwels, Nicolas Gisin, Renato Renner. \emph{Bipartite Bound Information Exists}. \href{https://arxiv.org/abs/2607.25838v2}{arXiv:2607.25838v2 (2026)}. \href{https://arxiv.org/pdf/2607.25838v2\#page=14}{p. 14}.
+\bibitem{prior3} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\bibitem{prior4} Ansh Mishra, Aryan Senthilkumar. \emph{Resolution of the BB84 bound-secrecy problem and exact limits of classical key distillation}. \href{https://arxiv.org/abs/2612.06566v1}{arXiv:2612.06566v1 (2026)}.
+\end{thebibliography}
+\end{document}

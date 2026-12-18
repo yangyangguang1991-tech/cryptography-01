@@ -1,0 +1,1 @@
+{"entry": "F18", "example": [{"cardinality": 32, "dimension": 6, "success": "7/9"}, {"cardinality": 1024, "dimension": 12, "success": "49/81"}, {"cardinality": 32768, "dimension": 18, "success": "343/729"}], "verified": true}

@@ -1,0 +1,79 @@
+{
+  "id": "K17",
+  "title": "Smooth duality, required degree and support",
+  "topic": "Binarization, intrinsic information and processing channels",
+  "category": "Limitation",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "smooth-witnesses",
+    "growth",
+    "degeneration",
+    "recurrence"
+  ],
+  "check_suites": [
+    "growth",
+    "barrier",
+    "manuscript-tests"
+  ],
+  "commands": [
+    {
+      "suite": "growth",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/growth/check.py.txt"
+    },
+    {
+      "suite": "barrier",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/barrier/check.py.txt"
+    },
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "degeneration.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/degeneration.cjs.txt"
+    },
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "smooth-witnesses.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/smooth-witnesses.cjs.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula. New Properties of Intrinsic Information and Their Relation to Bound Secrecy. arXiv:2308.09031v2 (2023)",
+      "url": "https://arxiv.org/abs/2308.09031v2"
+    },
+    {
+      "title": "Renato Renner, Stefan Wolf. New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction. EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+      "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    },
+    {
+      "title": "arXiv 2308.09031v2, page 16",
+      "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+    }
+  ],
+  "scope": "This only constrains the specified regular dual class. Passing the necessary hidden-symbol test does not imply positive intrinsic information. Some passing examples admit exact erasure. The eight-label residual violates the finite-difference bound required in the four-letter model.",
+  "dependencies": [
+    "NumPy",
+    "Node.js"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-K17",
+  "collection_id": "CRY-01",
+  "statement": "For the four-letter source, let the normalized continuous positive weight be bounded uniformly away from zero and let the increasing homeomorphism and its inverse have uniformly bounded Lipschitz constants. A positive dual score requires $\\log_2 n\\ge(x-1)^2/2-O((\\log x)^2)$ as $x$ grows.",
+  "relation_to_prior_work": "Renner and Wolf introduced the four-letter candidate. The question originates in the search for obstructions to the erasure problem of Khesin, Tung and Vedula. We impose explicit smoothness and support hypotheses on the witnesses."
+}

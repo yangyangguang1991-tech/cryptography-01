@@ -1,0 +1,387 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={An exact monogamy bound for arbitrary Clifford directions at one receiver},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{clifford-directions-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 016}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{theorem}{Theorem}
+\title{An exact monogamy bound for arbitrary Clifford directions at one receiver}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+For every number of questions, we establish the sharp monogamy bound when one receiver uses real Clifford directions of arbitrary rank, possibly together with scalar observables. The other receiver may use arbitrary reflections. The proof reduces the operator comparison to a scalar inequality.
+\end{abstract}
+
+\section*{Relation to prior work}
+The underlying conjecture is due to Botteron et al. The additional Clifford-direction restriction at one receiver is essential in the proof~\cite{prior1}.
+
+\begin{theorem} For every integer $K\ge1$, every referee Clifford tuple, every Bob tuple of real Clifford directions of arbitrary rank together with any number of scalar labels, and every Charlie tuple of reflections, the operator of twice the uniform joint success probability minus one is bounded above by $qI$, where $q=K^{-1/2}$. In particular the bound is exact even if the rank grows as $K$. Bob may also be an orthogonal direct sum of such tuples. This result constrains one receiver. The general conjecture in \href{https://arxiv.org/html/2410.23064v2}{Botteron et al., Eq.~(12)} allows arbitrary reflections at both receivers, beyond the class treated here. The final scalar estimate uses an exact, reproducible interval certificate over continuous variables.
+
+\end{theorem}
+\section{Notation and elementary cases}
+
+Write $X_i=\Gamma_i B_i$, $Y_i=\Gamma_i C_i$, $Q_i=(I+X_i)/2$ with tensor identities suppressed. The $\Gamma_i$ are pairwise anticommuting self-adjoint unitaries. Write
+\[
+ b=q^2,\qquad H=\sum_i b\big(Q_i(I+Y_i)-I\big).
+\]
+In a fixed block let $S$ consist of the $m$ nonscalar labels of Bob. On $S$, $B_i=\sum_j n_{ij}\sigma_j$ for real unit vectors $n_i$ and pairwise anticommuting self-adjoint unitaries $\sigma_j$. Define
+\[
+ \mathcal E T_i=\sum_{i\in S} b T_i,\qquad r=mb,\qquad
+ X_0=\sum_{i\notin S} bX_i,\qquad X=\mathcal E X_i.
+\]
+Each scalar label contributes at most $bX_i$, and $X_0^2=q^2(1-r)I$.
+
+If $r\le 2q+2b$, set $U=\mathcal E(X_i+Y_i)/2$, $V=\mathcal E(X_i-Y_i)/2$ and $D=\mathcal E(I-B_i C_i)/2$. Then $H\preceq X_0+U-D$. For $i\ne j$, $X_i$ anticommutes with $Y_j$. Therefore $(X_0+U)^2=q^2I+V^2-2bD$. Cauchy--Schwarz gives $V^2\preceq rD$. Applying $L\preceq(q^2I+L^2)/(2q)$ to $L=X_0+U$ proves $H\preceq qI$.
+
+Henceforth $r>2q+2b$. Define
+\[
+ a=r+2q,\qquad p=r/a\in(1/2,1),\qquad
+ \ell=q/\sqrt r=1/\sqrt m,\qquad z=q/r.
+\]
+In particular $m>2\sqrt K+2$ and $m\le K$ imply $m\ge 8$. We use the parameter bounds
+\[
+ \ell\le1/\sqrt8<0.354,\qquad
+ \frac{1}{2(1-\ell^2)}\le p\le\frac1{1+2\ell}.
+\]
+Indeed $1/p=1+2\sqrt K/m$ and $\sqrt m\le\sqrt K<(m-2)/2$.
+
+\section{An adjustable congruence}
+
+The following computation allows general Bob tuples. Let
+\[
+ A_i=(X+B_i X B_i)/2,\qquad V_i=X-A_i,\qquad A=\mathcal E A_i.
+\]
+The operator $V_i$ commutes with $X_i$ and anticommutes with $Y_i$. This follows by expanding the referee letters, since the coefficient at $i$ vanishes and every other Bob coefficient of $V_i$ anticommutes with $B_i$. Also $\|V_i\|\le r<a$. Conjugating $(aI-V_i)(aI+V_i)^{-1}$ by $Y_i$ gives its inverse, so the positive operator dominates $Y_i$. Indeed for positive invertible $D$ with $Y_i D Y_i=D^{-1}$, the Hermitian $D^{-1/2}Y_iD^{-1/2}$ squares to the identity. This gives
+\[
+ H\preceq X_0-rI+a\,\mathcal E (I+X_i)(aI+V_i)^{-1}.
+\]
+
+Let $P$ be Hermitian, commuting with $X$ and anticommuting with $X_0$. Put $L=X-P$, $F=aI+L$ and assume $\|L\|<a$. Put
+\[
+ \Delta=\mathcal E (A_i-P)(I+X_i)(aI+V_i)^{-1}(A_i-P).
+\]
+Then
+\begin{equation}
+\begin{aligned}
+ F(H-qI)F\preceq{}&(a^2 I-L^2)(X_0-qI)\\
+ &+a\big(2qP+A-P^2+brI+\Delta\big).
+\end{aligned}
+\end{equation}
+To verify (1), substitute $F=(aI+V_i)+(A_i-P)$ into the positive summands. The terms of degree zero and one in $A_i-P$ sum to
+\[
+ (rI+X)(aI+2L)-\mathcal E(I+X_i)V_i
+ =(rI+X)(aI+2L)-rX+A-X^2+brI .
+\]
+Here $\mathcal E X_i V_i=X^2-br I$, by pairing $i\ne j$ in the commutator expansion $\sum_{i,j\in S}b^2\Gamma_i\Gamma_j[B_i,B_j]/2$. Also $F X_0 F=(a^2 I-L^2)X_0$. Collect terms using $2XL-X^2=L^2-P^2$ and $a=r+2q$.
+
+\section{Covariance and diagonal comparison}
+
+Diagonalise $\rho=m^{-1}\sum_{i\in S} n_i n_i^\top$ and rotate the $\sigma_j$ correspondingly. Let $w_j$ denote the positive eigenvalues of $\rho$ with sum one. On the referee define
+\[
+ G_j=(m w_j)^{-1/2}\sum_{i\in S} n_{ij}\Gamma_i .
+\]
+These are anticommuting reflections, so $U_j=G_j\sigma_j$ are commuting reflections. Put
+\[
+ T=\sum_j\sqrt{w_j}U_j,\qquad Y=\sum_j w_j^{3/2}U_j,\qquad h=\sum_j w_j^2 .
+\]
+Here $Y$ is a referee--Bob operator distinct from the individual $Y_i$. The identities $(\sigma_j+B_i\sigma_j B_i)/2=n_{ij}B_i$ give
+\[
+ X=q\sqrt r\,T,\qquad A=q r^{3/2}Y,\qquad
+ A_i^2=br u_i I,\qquad u_i=n_i^\top\rho n_i,\qquad
+ \mathcal E u_i=r h .
+\]
+In particular $\|A_i\|\le q\sqrt r$. All the $U_j$ anticommute with $X_0$. In (1) we will use a real linear combination $P$ of the $U_j$, or a scalar multiple of $A$. Then $A,P,L$ commute and anticommute with $X_0$.
+
+If $\Delta\preceq D_0$ for a matrix $D_0$ diagonal in the $U_j$ and commuting with $X_0$, define
+\[
+ \alpha=\frac{a(br I-P^2+D_0)}{a^2 I-L^2},\qquad
+ \beta=\frac{a(2qP+A)}{a^2 I-L^2}.
+\]
+All fractions of commuting Hermitian operators denote ordinary spectral quotients. Since $\beta$ anticommutes with $X_0$,
+\[
+ X_0+\beta-qI\preceq(\beta^2-q^2rI)/(2q).
+\]
+Consequently it suffices to verify
+\begin{equation}
+   \frac{2\alpha}{qr}+\frac{\beta^2}{q^2r}\preceq I .
+\end{equation}
+Indeed $a^2 I-L^2$ commutes with all the resulting terms in (1). For a violation there must be a sign sector violating (2) for any such admissible comparison.
+
+
+\section{A finite scalar criterion}
+
+An entirely pure covariance, $h=1$, has rank one. Then all the active observables are signed copies of one reflection, so all Bob observables commute and $H\preceq X_0+X\preceq qI$ by squaring. Suppose $h<1$ and pad the list $w_j$ with zeros to length $m$. Put
+\[
+ P=A/r,\quad x=\ell\sum_j\sqrt{w_j},\qquad
+ \lambda=\ell\sum_j\sqrt{w_j}(1-w_j),\qquad D=1-p^2\lambda^2.
+\]
+We have $\|L\|\le r\lambda\le r x\le r$ by the simultaneous expansion and Cauchy--Schwarz. Also $\|V_i\|\le\|X\|\le r x$, since $V_i=(X-B_i X B_i)/2$. The identity
+\[
+ \mathcal E(A_i-P)^2=br^2(hI-Y^2)
+\]
+and $0\preceq I+X_i\preceq2I$ permit the choice
+\[
+ D_0=\frac{2br^2(hI-Y^2)}{a-rx}.
+\]
+It is positive by the sum-of-squares identity. Using $2qP+A=aP$ in (2), it suffices for each $Y$-eigenvalue $y=\sum_j\delta_j w_j^{3/2}$, $\delta_j\in\{-1,1\}$, that
+\[
+  \frac{y^2}{D^2}+\frac{1-p}{D}
+  \left(1-y^2+\frac{2p(h-y^2)}{1-px}\right)\le1.
+\]
+Indeed $P^2=br Y^2$, $2q/a=1-p$ and $a^2I-L^2\succeq a^2 D I$. Multiplying by $D$ and dividing the rearranged inequality by $p>0$ gives
+\begin{equation}
+ c h+(u-c)y^2\le1-p\lambda^2,\qquad
+ c=\frac{2(1-p)}{1-px},\qquad u=1+\frac{p\lambda^2}{1-p^2\lambda^2}.
+\end{equation}
+The sign information we need is
+\[
+    \max(0,2h-1)\le y^2\le h .
+\]
+The upper bound is Cauchy--Schwarz, and the lower follows from
+\[
+ 1-2h+\sum_j w_j^3
+   =\sum_j w_j(1-w_j)^2
+   \ge\sum_{j<k}w_jw_k(w_j+w_k)
+   \ge2\sum_{j<k}(w_jw_k)^{3/2}.
+\]
+
+\subsection{A weighted Cauchy--Schwarz bound}
+
+Write $s=\sqrt h$, $d=s+\ell(1-s)>s$. Since $w_j\le s$,
+\[
+ \lambda^2\le(d-h)\ell^2\sum_j\frac{(1-w_j)^2}{d-w_j}.
+\]
+Use $(1-w)^2/(d-w)=2-d-w+(1-d)^2/(d-w)$ and
+\[
+ \ell^2\sum_j(d-w_j)^{-1}\le\frac1d+\frac{\ell^2}{d(d-s)},
+\]
+the latter by subtracting $1/d$ from each summand. Since $d-h=(s+\ell)(1-s)$ this gives
+\[
+ \frac{\lambda^2}{1-s}\le
+ \frac{s+\ell}{d}\big(1-d\ell^2+\ell(1-s)(1-\ell)^2\big)
+ \le(1+\ell)\big(1+\ell(1-\ell)^2\big)\le1+2\ell .
+\]
+Here $(s+\ell)/d=1+s\ell/d\le1+\ell$ and $(1+\ell)(1-\ell)^2\le1$. In particular
+\begin{equation}
+    \sqrt h\le 1-p\lambda^2.
+\end{equation}
+
+If $c\le u$, the left side of (3) is at most $u h$. This is at most $1-p\lambda^2$ because (4) holds and
+\[
+    (1-p\lambda^2)u=1-\frac{p^2(1-p)\lambda^4}{1-p^2\lambda^2}\le1 .
+\]
+If $c>u$ and $h\le1/4$, the left side of (3) is at most $c h\le2h\le\sqrt h$, so again (4) suffices.
+
+\subsection{Two scalar inequalities remaining}
+
+Suppose $c>u$ and $h\ge1/4$. Since $u\ge1$, we have $p(2-x)<1$. For a fixed $h$, replacing $x,\lambda$ by upper bounds in $c,u$ and on the right of (3) can only make the desired test harder, after choosing the lower bound on $y^2$ using the original $c>u$. Explicitly, the sufficient tests for $h\le1/2$ and $h\ge1/2$ are respectively
+\begin{align}
+   c h+p\lambda^2 &\le1,\\
+   (2-c)(1-h)&\ge p\lambda^2\left(1+\frac{2h-1}{1-p^2\lambda^2}\right).
+\end{align}
+For the second inequality use $y^2\ge2h-1$ in (3) and rearrange.
+
+We bound both $x$ and $\lambda$ at fixed $h$ by replacing the spectrum by one large coordinate $w$ and $m-1$ equal coordinates $\nu$, where
+\[
+  w=\frac{1+\sqrt{(m-1)(mh-1)}}m,\qquad \nu=\frac{1-w}{m-1}.
+\]
+To see this, $w_j^2+(1-w_j)^2/(m-1)\le h$ for every coordinate, so each $w_j\le w$. Both functions $g(v)=\sqrt v$ and $g(v)=\sqrt v(1-v)$ have positive third derivative for $v>0$. The quadratic interpolating $g$ at $\nu$ with its first derivative there, and at $w$ with its value there, dominates $g$ on $[0,w]$. Indeed the interpolation remainder at a positive coordinate has the sign of $(v-\nu)^2(v-w)$ by Rolle's theorem, and continuity covers zero. The nodes are distinct here because $h\ge1/4>1/m$, and $\nu>0$ since $h<1$. The quadratic sums agree on the two spectra since their first and second moments and lengths agree. Summing the majorants proves the assertion.
+
+Put $t=\sqrt{1-w}$, $d=\sqrt{1-\ell^2}$, and $v=\sqrt{1-t^2}$. After replacement the parameters are
+\begin{equation}
+ h=1-2t^2+t^4/d^2,\quad x=\ell v+d t,\quad
+ \lambda=t M,\quad M=d+\ell t v-\ell^2 t^2/d .
+\end{equation}
+The new $x$ is still at most one, and $p(2-x)<1$ still holds. Here $0\le t\le d$ and $h$ decreases with $t$ on this interval. At $t=4/5$ it is below $1/4$ for every $\ell\le0.354$, so it suffices to consider $0\le t\le4/5$. For (6) divide by $t^2>0$ and use
+\begin{equation}
+ (2-c)(2-t^2/d^2)\ge
+     p M^2\left(1+\frac{2h-1}{1-p^2t^2M^2}\right).
+\end{equation}
+
+\section{Exact certificate for (5) and (8)}
+
+The following self-contained JavaScript program uses integer interval arithmetic to cover the entire real parameter box. The only numerical decisions about the inequalities use BigInt operations on integers. The program checks (5) if $h\le1/2$ is possible and (8) if $h\ge1/2$ is possible. It reports $1507$ visited boxes and maximum recursion depth $22$. The finite check certifies inequalities over whole parameter intervals, including the limits as $m,K$ tend to infinity.
+
+All endpoints are in units of $1/N$. The functions \texttt{F,C} round products down and up, \texttt{R} rounds quotients up, and \texttt{sq} rounds a square root down. All quantities used in these operations are nonnegative. The box for $(\ell,t,p)$ is $[A,B]\times[T,U]\times[P,Q]$ in scaled units. Discard tests use the parameter bounds, $h\ge1/4$ and $p(2-x)<1$. The variables \texttt{d2,D2} bound $d^2$ below and above. The variables \texttt{g,h} bound $h$ below and above by the monotonicity of (7). Upper bounds on $d,v,x,M,\lambda,\lambda^2$ and $c$ are stored in \texttt{D,v,x,M,L,L2,c}. For $M$ the subtracted term is rounded down using the upper endpoint of $d$. Since $x\le1$, $c$ decreases with $p$ and increases with $x$. The variable \texttt{den} bounds $1-p^2\lambda^2$ below. Testing (8) requires a positive lower bound on this denominator. An unresolved box is bisected with its midpoint included on both sides. Exceeding the depth limit throws an error. This proves that a successful return certifies every point of the stated domain.
+
+{\footnotesize
+\begin{verbatim}
+const N=100000000n, F=(a,b)=>a*b/N, C=(a,b)=> (a*b+N-1n)/N,
+      R=(a,b)=>(a*N+b-1n)/b;
+function sq(x){
+ let i=0n,j=N+1n;
+ while(j-i>1n){let k=(i+j)/2n;if(k*k<=x*N)i=k;else j=k;}
+ return i;
+}
+let count=0,depth=0;
+function box(A,B,T,U,P,Q,k){
+ count++;depth=Math.max(depth,k);
+ let d2=N-C(B,B),D2=N-F(A,A);
+ if(2n*Q*D2<N*N||P*(N+2n*A)>N*N)return;
+ let t2=F(T,T),u2=C(U,U),
+     h=N-2n*t2+R(C(t2,t2),d2),g=N-2n*u2+F(u2,u2)*N/D2;
+ if(h<N/4n)return;
+ let D=sq(D2)+1n,v=sq(N-t2)+1n,x=C(B,v)+C(D,U);if(x>N)x=N;
+ if(P*(2n*N-x)>N*N)return;
+ let M=D+C(C(B,U),v)-F(F(A,A),t2)*N/D,
+     L=C(U,M),L2=C(L,L),c=R(2n*(N-P),N-C(P,x)),den=N-C(C(Q,Q),L2);
+ let first=g>N/2n||C(c,h<N/2n?h:N/2n)+C(Q,L2)<=N;
+ let second=h<N/2n||(den>0n&&c<=2n*N&&
+     F(2n*N-c,2n*N-R(u2,d2))>=
+     C(C(Q,C(M,M)),N+R(2n*h-N,den)));
+ if(first&&second)return;
+ if(k>=50)throw Error([A,B,T,U,P,Q,h,g,x,M,c,first,second].join());
+ let a=(A+B)/2n,t=(T+U)/2n,p=(P+Q)/2n;
+ if(2n*(U-T)>=B-A&&2n*(U-T)>=Q-P){box(A,B,T,t,P,Q,k+1);box(A,B,t,U,P,Q,k+1)}
+ else if(B-A>=Q-P){box(A,a,T,U,P,Q,k+1);box(a,B,T,U,P,Q,k+1)}
+ else {box(A,B,T,U,P,p,k+1);box(A,B,T,U,p,Q,k+1)}
+}
+box(0n,35400000n,0n,80000000n,N/2n,N,0);
+console.log([count,depth]);
+\end{verbatim}
+}
+
+Together with the preceding analytic reductions this proves the theorem.
+
+\section{Scope}
+
+The theorem includes arbitrary binary measurements on a qubit. A nonscalar qubit reflection has a real unit Pauli vector. A binary POVM is a convex combination of such projective measurements and scalar ones by diagonalising its Hermitian contraction and choosing random signs with the prescribed means. The game operator is separately affine in each binary measurement. In higher dimensions the scalar-plus-Clifford condition is imposed only on Bob. Charlie remains unrestricted.
+
+For the free referee the bound is attained in this class by fixed signs and a top eigenstate of the associated signed sum on the referee. For a fair ciphertext measure the normalized sum of ciphertext generators before disclosure. Send the same outcome to both receivers. The answer is constant within each flag block, and trace orthogonality gives the same value. The supremum is unchanged even when full rank $K$ is required. Take $K$ independent real unit directions converging to a common direction. In the limit Bob guesses a fixed sign on an eigenspace of the common reflection. Continuity of the finite-dimensional norm gives the same supremum. Arbitrary tuples may have nonscalar anticommutators within an irreducible block. The proof above uses scalar anticommutators to diagonalise the covariance and to control $A_i^2$.
+
+
+\section{Arbitrary weights on scalar labels}
+
+Take positive priors $\pi_i$ summing to one. Suppose all nonscalar labels of Bob in a given block have the same prior $b$ and admit the same real Clifford-direction representation as in the exact proof. Scalar labels can have arbitrary priors. Then
+\[
+ \sum_i \pi_i\big(Q_i(I+Y_i)-I\big)\preceq\|\pi\|_2 I .
+\]
+Other blocks may have different active subsets and different common active priors. Zero weights can be dropped.
+
+For the proof set $q=\|\pi\|_2$, $r=mb$ and $X_0=\sum_{i\notin S}\pi_i X_i$. Then $X_0^2=(q^2-br)I$. The active sums $\mathcal E$ still have constant weight $b$. Thus
+\[
+  (X_0+U)^2=q^2 I+V^2-2bD,\qquad V^2\preceq rD .
+\]
+This proves the sparse case $r\le2q+2b$. Otherwise, $q\ge\sqrt{br}=r/\sqrt m$ implies $m\ge8$ and
+\[
+  \frac{1}{2(1-1/m)}<p=\frac r{r+2q}\le\frac{1}{1+2/\sqrt m}.
+\]
+Equation (1) uses no relation between $b$ and $q$. In the covariance expansion replace $q\sqrt r$ by $\sqrt{br}$ and $q r^{3/2}$ by $r\sqrt{br}$. The identity $\mathcal E(A_i-P)^2=br^2(hI-Y^2)$ for $P=A/r$ remains unchanged. The comparison with $X_0$ is now
+\[
+ X_0+\beta-qI\preceq\frac{\beta^2-br I}{2q}.
+\]
+Accordingly replace (2) by $2q\alpha/(br)+\beta^2/(br)\preceq I$. The ratios $\sqrt{br}/r=1/\sqrt m$ and $2q/a=1-p$ bring this back to exactly the same scalar test (3). The remainder of the proof, including the certificate, is unchanged. This argument does not allow different positive weights on the active labels within a single block.
+
+\section{Algebra and limitations}
+
+The congruence (1) is also valid when $P$ is Hermitian and anticommutes with $X_0$ but need not commute with $X$. Still assume $\|X-P\|<a$. In the expansion replace $(rI+X)(aI+2L)$ by $\{rI+X,aI+2L\}/2$, where $\{S,T\}=ST+TS$. Then $\{X,L\}-X^2=L^2-P^2$ gives the same right side. The later spectral comparison requires additional commutations and cannot be inferred from the congruence alone. The trial in (1) is equivalently a function of $Q_i X Q_i$ in its corner. The trial alone does not establish its required upper estimate for general tuples.
+
+Conversely, if the anticommutators of all active Bob reflections are scalar on a block, the Clifford-direction representation in the exact proof exists automatically. Write $\{B_i,B_j\}/2=g_{ij}I$. The real symmetric matrix $g$ is positive semidefinite since $(\sum_i t_i B_i)^2=(t^\top g t)I$ for real coefficients. On the quotient by $\ker g$, the map $[t]\mapsto\sum_i t_i B_i$ is well-defined. Images of an orthonormal basis for the induced inner product are anticommuting reflections, and the images of the coordinate vectors are the given $B_i$ with real unit coefficients. The same argument works blockwise when the active anticommutators are central in the generated algebra. An arbitrary family of reflections need not have this property.
+
+\section{A sufficient condition on arbitrary Bob tuples}
+
+The comparison above extends beyond simultaneous diagonalisation. Use uniform priors and all $K$ labels as active, including any scalar labels, so $r=1$, $b=q^2=1/K$, $a=1+2q$, $p=1/a$, $X_0=0$. Write $E$ for uniform averaging and
+\[
+ X=E X_i,\qquad A_i=(X+B_i X B_i)/2,\qquad P=E A_i,\quad
+ V_i=X-A_i,\qquad L=X-P .
+\]
+Set
+\[
+ x=\|X\|,\qquad \lambda=\|L\|,\qquad h=\|E A_i^2\|/b,\qquad
+ D=1-p^2\lambda^2 .
+\]
+Then $\|V_i\|\le x\le1$, $\lambda\le x$, and $Y=P/\sqrt b$ satisfies $Y^2\preceq h I$. The last inequality follows from $P^2\preceq E A_i^2$.
+
+\textbf{Criterion.} For arbitrary Bob reflections, if
+\[
+   c h+(u-c)y^2\le1-p\lambda^2,\qquad
+   c=\frac{2(1-p)}{1-px},\qquad
+   u=1+\frac{p\lambda^2}{1-p^2\lambda^2}
+\]
+for every eigenvalue $y$ of $Y$, then $H\preceq qI$ against arbitrary Charlie. In particular $\max(c,u)h\le1-p\lambda^2$ suffices.
+
+\textbf{Proof.} Let $F=aI+L$, $J=a^2I-L^2\succeq a^2 D I$. Apply the symmetrised identity above, using
+\[
+ \Delta\preceq \frac{2}{a-x}(b hI-P^2).
+\]
+It gives
+\[
+ F(H-qI)F\preceq -q J+a^2P+a\left[bI-P^2+
+                             \frac{2}{a-x}(b hI-P^2)\right].
+\]
+For $\beta=a^2J^{-1/2}P J^{-1/2}$ one has
+\[
+ \beta\preceq (q^2 I+\beta^2)/(2q),\qquad
+ \beta^2\preceq (a^2/D) J^{-1/2}P^2 J^{-1/2}.
+\]
+Congruence by $J^{1/2}$ therefore bounds $a^2P$ by $qJ/2+a^2P^2/(2qD)$, without assuming that $P$ commutes with $X$. Substitute $J\succeq a^2DI$ into the resulting negative term, then multiply by $2q/(a^2 b)$. It suffices that
+\[
+ \frac{y^2}D-D+(1-p)\left(1-y^2+\frac{2p(h-y^2)}{1-px}\right)\le0
+\]
+for every eigenvalue of $Y$. Rearranging gives the criterion.
+
+\textbf{Corollary.} The exact conjectured inequality holds for every $K$ and every Bob tuple with
+\[
+ \frac1K\sum_i\left(1+\sum_{j\ne i}
+                 \|\{B_i,B_j\}/2\|\right)^2\le \frac{25}{16}.
+\]
+In particular $\|\{B_i,B_j\}/2\|\le1/(4(K-1))$ for every $i\ne j$ suffices for $K\ge2$, with arbitrary directions of these matrix anticommutators.
+
+For $K\le7$ use the sparse proof. Otherwise $q\le1/\sqrt8<9/25$. By expanding
+$A_i=\sum_j b \Gamma_j\{B_i,B_j\}B_i/2$
+the hypothesis gives $h\le25 q^2/16$. Now $c\le2$ and $u\le 1+(1+2q)/(4q(1+q))$. Both
+\[
+ \frac{25}{16}q(1+2q)\cdot 2,\qquad
+ \frac{25}{16}(1+2q)\left(q+\frac{1+2q}{4(1+q)}\right)
+\]
+are increasing on $[0,9/25]$ and strictly less than $2$ at the right endpoint. Hence $\max(c,u)h\le 2q/(1+2q)=1-p\le1-p\lambda^2$ as required.
+
+This condition permits non-scalar anticommutators and does not require a dimension bound. For example, start with a Clifford family $\sigma_1,\dots,\sigma_K$ with $K\ge4$. Replace $\sigma_1$ by $\cos\theta\,\sigma_1+\sin\theta\,\mathrm i\sigma_2\sigma_3\sigma_4$. Its summands are anticommuting reflections, hence the new operator is a reflection. Its anticommutator with $\sigma_2$, divided by two, is $\sin\theta\,\mathrm i\sigma_3\sigma_4$, noncentral for $\sin\theta\ne0$ as it anticommutes with $\sigma_3$. All pairwise anticommutator norms divided by two are at most $|\sin\theta|$ for distinct labels. Thus sufficiently small nonzero angles give genuine examples outside the blockwise Clifford-direction theorem.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. \emph{Towards Unconditional Uncloneable Encryption}. \href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}. \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=12}{p. 12}.
+\end{thebibliography}
+\end{document}

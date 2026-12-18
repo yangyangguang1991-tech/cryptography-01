@@ -1,0 +1,221 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Adaptive class information and spectral erasure at all lengths},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{adaptive-class-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 002}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\title{Adaptive class information and spectral erasure at all lengths}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We study conditional independence of two binary outputs obtained from independent copies of the four-letter Renner--Wolf source. A support condition in an orthogonal product basis yields an adaptive disclosure rule. For generic coefficients the condition is also necessary within the specified family of rules.
+\end{abstract}
+
+\section*{Relation to prior work}
+Renner and Wolf proposed the four-letter distribution. Khesin, Tung and Vedula developed the binarization questions for this source in Section 7. The hypotheses on the local rules and on the processing of the side information are specified here for each result~\cite{prior1,prior2}.
+
+\section*{Setting and notation}
+Consider the model of \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{Khesin, Tung and Vedula, Conjecture 7.1}. At $x=8a$ the unnormalised masses and Eve labels are
+\[
+ \begin{array}{c|cccc}
+ X\backslash Y&0&1&2&3\\\hline
+ 0&1(0)&1(1)&x[02]&x[03]\\
+ 1&1(1)&1(0)&x[12]&x[13]\\
+ 2&x[20]&x[21]&2(0)&0\\
+ 3&x[30]&x[31]&0&2(1)
+ \end{array}
+\]
+On $n$ independent samples the honest parties produce bits independently given their words, with probabilities $f(X^n)$ and $g(Y^n)$ of one. All claims below allow arbitrary $n$ and $x\ge1$ but use a particular family of joint channels on Eve's actual labels. We give a sufficient test for general rules and a necessary test for generic coefficients within this family. A failure does not imply positive intrinsic information.
+
+\section*{The observation and its moments}
+Use the four orthogonal one-letter functions
+\[
+ 1=(1,1,1,1),\quad C=(1,1,-1,-1),\quad
+ L=(1,-1,0,0),\quad H=(0,0,1,-1).
+\]
+Expand $f,g$ in the tensor-product basis of these functions. A basis word is specified by the three disjoint sets $(D,V,T)$ on which $C,L,H$ appear, respectively. The remaining factors are one.
+
+On each coordinate mark the two shared labels active, and mark each private label active independently with probability $1/x$. Reveal the active set $A$. At inactive positions reveal only the class of Alice's letter (light or heavy). There the parties' letters are independent and uniform on complementary classes. The resulting list is called the mask. At an active position let $h=+1$ for shared label zero and $h=-1$ for shared label one. On an active private cell use the sign of its heavy letter, positive for 2 and negative for 3. Conditional on the mask all active signs are independent fair signs.
+
+The active law is the original one at $x=1$. Its joint table with sign hidden is
+\[
+         u u^\top+ H H^\top/16,\qquad u=1/4\cdot(1,1,1,1)^\top .
+\]
+With sign $h$ revealed the conditional table is
+\[
+         m_h m_h^\top+h L L^\top/16,\qquad m_h=u+h H/4 .
+\]
+Here functions in outer products are column vectors. Both formulas follow by direct entrywise addition. In particular the conditional cross-covariance of $H,H$ at a hidden sign is $1/4$, and that of $L,L$ at a revealed sign is $h/4$. At a revealed sign the mean of $H$ on either side is $h/2$. In either active table $C$ contributes zero, even in a product with any one-letter function of the other party.
+
+\paragraph{A useful average identity.}
+Suppose every sign is revealed and the resulting record is $R$. Then
+\[
+   \mathbb E\,\mathrm{Cov}(f(X^n),g(Y^n)\mid R)=0 .
+\]
+Indeed conditional on a mask the average over the signs of the two conditional marginals' outer product equals the conditional joint table, by the formulas above and independence across positions. This identity alone does not give independence at every record.
+
+\section*{A support test and its converse for generic coefficients}
+For each mask choose $I\subseteq A$ to hide, revealing the signs on $J=A\setminus I$. A term $(D,V,T)$ survives if
+\[
+ D\subseteq A^c,\qquad V\cup T\subseteq A,\qquad V\cap I=\varnothing.
+\]
+For each surviving term record the pair $(V,T\cap I)$, called its signature. A signature is nonempty if at least one set is nonempty.
+
+\begin{thm}\label{h74mask}
+Suppose that for each possible mask there is an $I$ for which no nonempty signature occurs in both $f$ and $g$. The mask and corresponding revealed signs then give conditional independence. The test works for every $x>1$ if used on all masks, and for $x=1$ only $A=[n]$ is needed.
+
+For any prescribed supports, outside a finite union of proper polynomial zero sets in the two lists of nonzero coefficients, this condition is also necessary for a channel which, after sending the mask, reveals individual active signs by an adaptive decision tree and sends the transcript. Here the two coefficient lists vary independently. This converse concerns only these channels.
+\end{thm}
+\begin{proof}
+Fix a mask and the signs on $J$. Each inactive coordinate kills factors $L,H$ and replaces $C$ by its known class sign on Alice's side and the opposite on Bob's. On $A$ a factor $C$ kills the term. On $I$ only $H$ can contribute a nonconstant interaction. On $J$ only $L$ can do so. More precisely the joint expectation of two surviving terms vanishes unless their signatures coincide. For equal signatures it is the product of the two inactive class signs, meaning all the respective $C$ factors there, times
+\[
+ 4^{-|V|-|T\cap I|}\prod_{i\in V}h_i\,
+ \prod_{i\in T\cap J} (h_i/2)
+ \prod_{i\in T'\cap J}(h_i/2),
+\]
+where $T'$ refers to the second term. For the empty signature this is just the product of means. For a nonempty common signature both means vanish. This proves sufficiency by bilinearity and the Bernoulli output rule.
+
+At a leaf of an adaptive decision tree the uninspected signs are still independent fair signs, since every decision uses only the mask and signs already revealed. Repeating queries is unnecessary. Thus the leaf obeys the same formulas. If it has a nonempty common signature, the conditional covariance polynomial has a nonzero monomial, the product of the two corresponding coefficients with exactly the displayed nonzero multiplier and the class signs. No other pair produces that monomial. There are finitely many masks, subsets and sign assignments. Outside the resulting exceptional union, a failed mask has no possible independent leaf. This proves the converse.
+\end{proof}
+
+\paragraph{Finding a valid set without trying all subsets.}
+Fix $A$ and discard terms violating the first two survival tests. Only pairs with equal $V$ can cause trouble. For pairs with $V=\varnothing$ put $B=T\cap T'$ and $E=T\mathbin{\triangle}T'$. The requirement is
+\[
+             I\cap B\ne\varnothing\quad\Longrightarrow\quad
+             I\cap E\ne\varnothing .
+\]
+Begin with $I=A$. Whenever $I\cap E=\varnothing$ delete all of $B$ from $I$. Repeat to stability. No feasible subset loses a member, and the final set satisfies these requirements, so it is the greatest one. For each pair with $V\ne\varnothing$ the remaining requirement is $I\cap (V\cup E)\ne\varnothing$. These requirements are monotone under enlarging $I$, so checking them only on the greatest set is exact. This is polynomial in the explicit table size, including the enumeration of masks.
+
+\paragraph{An exact adaptive test with cancellations.}
+For real rules with known coefficients the generic condition may be stronger than necessary. A state specifies at each coordinate one of two inactive class orientations, an active unrevealed sign, or one of two revealed signs. Compute its conditional determinant from the product tables above. Mark it successful if this vanishes, or if some unrevealed coordinate has both children successful upon revealing its sign. Backward induction is exact for this transcript model. There are at most $5^n$ states and each weighted sum over raw words is polynomial in the explicit table length $4^n$. Rational arithmetic suffices for rational rules. An analogous recursion with nonpositive instead of zero determinants gives a sufficient test after orienting the total determinant positively. Indeed each nonpositive table $M_i$ can be made singular by adding $\lambda_i M_{\rm tot}$ for some $\lambda_i\ge0$ by continuity. From leaf $j$ output $i$ with probability $(\mathbf 1_{i=j}+\lambda_i)/(1+\sum_k\lambda_k)$. This extra stochastic step is outside the transcript model.
+
+\section*{Examples beyond a fixed local choice}
+For every $n\ge2$ let both rules be the same function
+\[
+ f=g=\tfrac12+\frac{1}{4(n+1)}
+ \left(\prod_i H_i+\sum_i L_i\prod_{j\ne i} C_j\right).
+\]
+Here each one-letter factor acts on its indicated input. These are valid probabilities. On the fully active mask only the heavy product survives. Reveal all signs. On a mask with precisely one active coordinate $i$ only the corresponding light term can survive, so hide its sign. For other masks no nonconstant term survives. This gives independence for every $x\ge1$. For $x>1$ no fixed choice of positions to reveal works for this scheme. On a singleton active set revealing its sign produces a nonzero conditional covariance. On the fully active set hiding even one sign produces a nonzero covariance from the heavy product. The unconditional covariance is
+\[
+            \frac{1}{16(n+1)^2}\left(\frac{1}{2(1+x)}\right)^n>0
+\]
+because the raw joint table kills $L$ and $\mathbb E[H(X)H(Y)]=1/(2(1+x))$.
+
+Each one-coordinate unfolding of either stochastic bit rule, with its complementary column included, has rank four. Indeed its coefficient functions on the other positions for $C,L,H$ are proportional to $\sum_{j\ne i}L_j\prod_{k\ne i,j}C_k$, $\prod_{j\ne i}C_j$, and $\prod_{j\ne i}H_j$. These are nonzero and mutually orthogonal. Thus no rank-two first step is available.
+
+\paragraph{An obstruction even after stochastic processing of the full signs.}
+Conditional on a fixed mask write $a(h)=\mathbb E[f\mid h]$ and $d(h)=\mathrm{Cov}(f,g\mid h)$, suppressing the known mask. Suppose both parties have equal conditional means $a(h)$ for all sign words. If a stochastic postprocessing of the signs, keeping the mask, gives independence, then the average identity and total covariance give
+\[
+           0=\mathbb E[d(h)]+\mathbb E[\mathrm{Var}(a(h)\mid W)]
+            =\mathbb E[\mathrm{Var}(a(h)\mid W)].
+\]
+Thus $a$ must be determined by $W$. In particular $\mathbb E[d(h)\mid a(h)]=0$. Conversely this last condition suffices by sending $a(h)$ itself. On the fully active one-letter mask take $f=g=1/2+(L+H)/4$. The two means $1/2+h/8$ are distinct while $d(h)=h/64$. No such postprocessing works. This is a failure of first reporting the mask and reducing all active information to the signs. It does not disprove the unrestricted conjecture.
+\paragraph{Exact checks.}
+After removing the five-character prefix from the lines beginning with \texttt{\% MS } below, run the script under Node.js. It derives all 80 local moments directly from the source cells. On the example it tests every partial sign state at lengths two through four by summing raw masses, with $13,43,129$ nonzero determinants respectively out of $25,125,625$ states. Finally it tests the deletion algorithm against exhaustive subset enumeration on 4000 generated constraint lists. The calculations use integers within the exact range and binary fractions.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Andrey Boris Khesin, Andrew Tung, Karthik Vedula. \emph{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. \href{https://arxiv.org/abs/2308.09031v2}{arXiv:2308.09031v2 (2023)}. \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{p. 16}.
+\bibitem{prior2} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\end{thebibliography}
+\end{document}
+% MS "use strict"
+% MS const ok=(x,s)=>{if(!x)throw Error(s)}
+% MS const C=[1,1,-1,-1],H=[0,0,1,-1],L=[1,-1,0,0]
+% MS const terms=[Array(4).fill(1),C,L,H]
+% MS const signs=[1,-1]
+% MS const alpha=(x,y)=>x<2&&y<2?(-1)**(x+y):H[Math.max(x,y)]
+% MS const raw=[]
+% MS for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+% MS  let c=C[i]*C[j],m=c<0?1:i<2?1:i===j?2:0
+% MS  if(m)raw.push({i,j,m,c,h:alpha(i,j)})
+% MS }
+% MS const states=[
+% MS  raw.filter(a=>a.c<0&&a.i<2),
+% MS  raw.filter(a=>a.c<0&&a.i>=2),
+% MS  raw,...signs.map(h=>raw.filter(a=>a.h===h))
+% MS ]
+% MS let checks=0,tests=0
+% MS for(let t=0;t<5;t++)for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+% MS  let s=0,m=0
+% MS  for(let a of states[t]){m+=a.m;s+=a.m*terms[i][a.i]*terms[j][a.j]}
+% MS  let h=t===3?1:-1
+% MS  let u=k=>k===0?1:k===1&&t<2?(t===0?1:-1):k===3&&t>2?h/2:0
+% MS  let pred=u(i)*u(j)*(j===1?-1:1)+(i===3&&j===3&&t===2?0.25:i===2&&j===2&&t>2?h/4:0)
+% MS  ok(s===pred*m,"local table");checks++
+% MS }
+% MS function visit(n,path,f){if(path.length===n)return f(path)
+% MS  for(let s=0;s<5;s++)visit(n,path.concat(s),f)}
+% MS let dpCounts=[]
+% MS for(let n=2;n<=4;n++){
+% MS  let zeros=0,nonzeros=0
+% MS  const rule=w=>w.reduce((r,i)=>r*H[i],1)+w.reduce((r,i,j)=>r+L[i]*w.reduce((p,t,k)=>k===j?p:p*C[t],1),0)
+% MS  function check(path){
+% MS   let sf=0,sg=0,sfg=0,m=0
+% MS   function walk(j,u,v,mass){
+% MS    if(j===n){let f=rule(u),g=rule(v);m+=mass;sf+=mass*f;sg+=mass*g;sfg+=mass*f*g;return}
+% MS    for(let a of states[path[j]])walk(j+1,u.concat(a.i),v.concat(a.j),mass*a.m)
+% MS   }
+% MS   walk(0,[],[],1)
+% MS   let count=path.filter(s=>s>=2).length
+% MS   let predicted=count===n?path.includes(2):count===1&&path.some(s=>s>2)
+% MS   ok((sfg*m!==sf*sg)===predicted,"adaptive signs")
+% MS   if(predicted)nonzeros++;else zeros++
+% MS  }
+% MS  visit(n,[],check);dpCounts.push({n,zeros,nonzeros})
+% MS }
+% MS let seed=7301
+% MS const rand=n=>((seed=(1664525*seed+1013904223)>>>0)>>>10)%n
+% MS for(let b=1;b<=8;b++)for(let k=0;k<500;k++){
+% MS  let all=(1<<b)-1,rs=Array.from({length:20},()=>{let v=rand(1<<b),a=rand(1<<b)&~v,c=rand(1<<b)&~v;return [v,a&c,a^c]})
+% MS  let i=all,old
+% MS  do{old=i;for(let [v,p,e] of rs)if(!v&&!(i&e))i&=~p}while(old!==i)
+% MS  let feasible=j=>rs.every(([v,p,e])=>v?j&(v|e):!(j&p)||j&e)
+% MS  let any=false
+% MS  for(let j=0;j<=all;j++)if(feasible(j)){ok(!(j&~i),"maximal");any=true}
+% MS  ok(feasible(i)===any,"deletion");tests++
+% MS }
+% MS console.log(JSON.stringify({checks,tests,dpCounts}))

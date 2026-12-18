@@ -1,0 +1,133 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={From positive rate to finite rectangles},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{positive-rectangles-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 118}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-1.7ex plus -1ex minus -.2ex}{0.8ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\title{From positive rate to finite rectangles}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\linespread{0.954}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We relate positivity of the two-way key rate of a finite memoryless classical source to a finite-power rectangle criterion. We then apply the criterion to a critical source, distinguishing the general reduction from exclusions obtained for particular classes of filters.
+\end{abstract}
+
+\section*{Relation to prior work}
+Gohari, Günlü and Kramer, Theorem 4, already give a rectangular characterization of positivity. The statement here reformulates the finite-block criterion in terms of conditional covariance and compares it with a weighted test. The four-letter application concerns the Renner--Wolf example. Pauwels, Gisin and Renner give the positive-rate direction below the transition in Appendix H~\cite{prior1,prior2,prior3,prior4}.
+
+\section{The binary test}
+Consider a finite classical memoryless source $(X,Y,Z)$ with passive Eve, authenticated public discussion and private randomness. Rate means asymptotically reliable secret bits per sample. We use the finite-block criterion of \href{https://arxiv.org/abs/1709.05174}{Gohari, G\"unl\"u and Kramer, Theorem 4}. For clarity, the input theorem used here is that positive two-way rate is equivalent to existence at some finite power of disjoint word sets on each side for logical outputs zero and one, rejection elsewhere, such that
+\[
+ F=\sum_z\sqrt{p_{00}(z)p_{11}(z)}>\sqrt{p_{01}p_{10}}.
+ \tag{1}
+\]
+Here $p_{ij}(z)$ are the joint masses of those outputs and Eve word $z$, and $p_{ij}=\sum_z p_{ij}(z)$. A common normalizing factor cancels. Nonnegative weights on the four local word lists are sufficient as well. Scale the two functions on each side by a common factor to make their pointwise sum at most one and sample the resulting logical letter or rejection privately. The derived finite source, with rejection flagged, now has a deterministic witness in its logical alphabet. Taking independent blocks realizes the derived experiment at finite cost.
+
+\begin{thm}
+Positive rate is equivalent to existence of a positive-probability rectangle at some finite power with local signs $h,k$ satisfying
+\[
+ D=4\Cov(h,k)-\Var(\E[h+k\mid Z])>0
+\]
+under the conditional law. Product acceptance weights and real local functions give the same existence criterion.
+\end{thm}
+\begin{proof}
+Given real scores and product acceptance weights, normalize the accepted law. Multiply each side's acceptance weights by $\exp(\pm u h)$ or $\exp(\pm u k)$ for its two outcomes, with common rescaling as above. Removing common factors, the two sides of (1) are
+\[
+ \E_Z\sqrt{\E[e^{u(h+k)}\mid Z]\E[e^{-u(h+k)}\mid Z]},\qquad
+ \sqrt{\E e^{u(h-k)}\E e^{-u(h-k)}}.
+\]
+They are even analytic functions near zero with common constant one. The coefficient of $u^2$ in their difference is
+$(\E\Var(h+k\mid Z)-\Var(h-k))/2=D/2$ by total variance. This proves sufficiency.
+
+Conversely take deterministic disjoint sets in (1). Set $m=p_{00}p_{11}>0$, $s=p_{01}p_{10}/m$, and let $P_0,P_1$ be Eve's conditional laws on the two matched cells. Put $P=P_0\otimes P_1$, $Q=P_1\otimes P_0$. Squaring (1) gives $r=\sum_z\sqrt{P(z)Q(z)}>s$. Pair blocks and call local order $01$ positive and $10$ negative. For $j$ pairs accept only constant signs on each side. This is a deterministic rectangle. Each matched sign pair has mass $m^j$, each crossed sign pair $(ms)^j$. The signs are fair with disagreement $e=s^j/(1+s^j)$.
+
+Let $a_z,b_z$ be the two matched masses at record $z$ after normalization, and $p_z$ the total there. Then
+\begin{align*}
+ D/4&=1-2e-\sum_z (a_z-b_z)^2/p_z\\
+ &\ge -e+4\sum_z a_zb_z/(a_z+b_z)\\
+ &\ge\frac{\sum_z\min(P^{\otimes j}(z),Q^{\otimes j}(z))-s^j}{1+s^j}.
+\end{align*}
+Indeed $p_z\ge a_z+b_z$ and $2ab/(a+b)\ge\min(a,b)$, omitting null terms. Under $T=\sqrt{PQ}/r$ the log ratio $L=\ln(P/Q)$ on the common support has mean zero by exchange and finite variance $\sigma^2$. The sum of minima equals $r^j\E_{T^{\otimes j}}\exp(-|\sum L|/2)$ by factoring out the geometric mean. Chebyshev bounds this below by $r^j e^{-\sigma\sqrt j}/2$ (also true for zero variance). This eventually exceeds $s^j$, proving necessity.
+\end{proof}
+
+\section{The critical source}
+Take $q$ light and $q$ heavy letters. Light pairs $(i,j)$ have weight one and give Eve a Latin-square label $\ell(i,j)$. Equal heavy pairs $(H_b,H_b)$ have weight $q$ and give the same label $b$. Unequal heavy pairs are forbidden. Mixed pairs weigh $x$ and identify the ordered pair to Eve. The normalizer is $2q^2(1+x)$. Write $S_q(x)$ for the two-way rate, suppressing the fixed square. For $0\le x\le y$,
+\[
+ (1+y) S_q(y)\le(1+x) S_q(x).
+\]
+Indeed, with public probability $p=(1+x)/(1+y)$ use a real sample at $x$ and otherwise generate a uniform public mixed cell. This gives exactly the law at $y$. Given its Eve label the additional public information can be sampled independently of the honest letters, since mixed labels specify both letters and shared labels require real selection. To produce $n$ samples reserve $\lceil n(p+\epsilon)\rceil$ real ones and abort on overrun. The probability tends to zero by the law of large numbers. Applying a protocol at $y$ and letting $\epsilon$ decrease proves the inequality.
+
+At $x=\sqrt q$ retain light letters always and each heavy independently with probability $1/\sqrt q$. Joint acceptance gives unit weights on all allowed cells. Conversely start with unit weights, retain heavy always and light with probability $1/\sqrt q$ and multiply surviving weights by $q$ to recover the original ratios. In either case announce the acceptance bits, use joint successes and discard other samples. Given success both flags are fixed. Independent repetitions yield a positive fraction of accepted samples, preserving positivity in both directions. Thus zero rate throughout $x\ge\sqrt q$ is equivalent to zero on the uniform support. For XOR with $q=2$, $x=8a$, this support has $3q^2+q=14$ cells. In general choose $L_i,H_{\ell(i,i)}$ on both sides. The matched labels coincide and the two sides of (1) are proportional to $\sqrt q$ and $x$. Thus all $x<\sqrt q$ give positive rate. For XOR take $i=0$. On the uniform support one tests (1) using integer counts of matched pairs per record and total crossed counts. The existence question still ranges over all finite lengths.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Amin Gohari, Onur Günlü, Gerhard Kramer. \emph{Coding for Positive Rate in the Source Model Key Agreement Problem}. \href{https://arxiv.org/abs/1709.05174v7}{arXiv:1709.05174v7 (2020)}. \href{https://arxiv.org/pdf/1709.05174\#page=9}{p. 9}.
+\bibitem{prior2} Jef Pauwels, Nicolas Gisin, Renato Renner. \emph{Bipartite Bound Information Exists}. \href{https://arxiv.org/abs/2607.25838v2}{arXiv:2607.25838v2 (2026)}. \href{https://arxiv.org/pdf/2607.25838v2\#page=14}{p. 14}.
+\bibitem{prior3} Ueli Maurer, Stefan Wolf. \emph{Unconditionally Secure Key Agreement and the Intrinsic Conditional Information}. \href{https://crypto.ethz.ch/publications/MauWol99a.html}{IEEE Transactions on Information Theory 45 (1999), 499--514}.
+\bibitem{prior4} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\end{thebibliography}
+\end{document}

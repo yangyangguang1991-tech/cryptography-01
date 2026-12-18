@@ -1,0 +1,456 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={An Exact Sum-of-Squares Proof for the Eight-Observable Anticommuting Monogamy-of-Entanglement Game},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{eight-observables-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 042}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Id}{I}
+\newcommand{\sq}[1]{\left(#1\right)^*\left(#1\right)}
+\title{An Exact Sum-of-Squares Proof for the Eight-Observable Anticommuting Monogamy-of-Entanglement Game}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We prove the fixed $K=8$ conjectured value
+$\frac12+\frac1{4\sqrt2}$ for the monogamy-of-entanglement game in which
+Alice measures a uniformly chosen member of an eight-element
+anticommuting family of Hermitian involutions. The upper bound applies
+to arbitrary finite-dimensional adversarial systems and is attained by
+a constant-output strategy. We give an explicit weighted noncommutative
+sum-of-squares certificate, using coefficients in $\mathbb Q(\sqrt2)$
+and square factors of degree at most three. The proof is algebraic and
+does not depend on floating-point semidefinite optimization. The certificate treats only this fixed game. We do not prove the conjecture for arbitrary
+$K$, and we do not identify the true cloning game with its
+monogamy-of-entanglement relaxation.
+\end{abstract}
+
+\section*{Relation to prior work}
+Botteron et al. prove the noiseless bound for $2\le K\le7$ in \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=17}{Section 4.2} and give the first-level value in \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=21}{Theorem 9}. Botteron, Designolle and Fawzi report numerical comparisons through $K=17$ at level two and $K=40$ at level three in \href{https://arxiv.org/pdf/2607.28602v2\#page=24}{their analysis of Pauli encodings}. The moment method builds on the hierarchy of Navascués, Pironio and Acín~\cite{prior1}.
+
+\section{The game and the result}
+
+Let $\Gamma_1,\ldots,\Gamma_8$ be Hermitian involutions on Alice's
+finite-dimensional Hilbert space $\mathcal H_A$ satisfying
+\begin{equation}\label{eq:gamma}
+ \Gamma_i^2=\Id_A,\qquad
+ \Gamma_i\Gamma_j=-\Gamma_j\Gamma_i\quad(i\ne j).
+\end{equation}
+A concrete choice on four qubits, with $\dim\mathcal H_A=16$, is
+\begin{align*}
+ \Gamma_{2j-1}&=\sigma_z^{\otimes(j-1)}\otimes\sigma_x
+                   \otimes\Id^{\otimes(4-j)},\qquad 1\le j\le4,\\
+ \Gamma_{2j}&=\sigma_z^{\otimes(j-1)}\otimes\sigma_y
+                   \otimes\Id^{\otimes(4-j)},\qquad 1\le j\le4.
+\end{align*}
+
+Before the key is sampled, the adversaries choose any normalized state
+$\sigma_{ABC}$, with arbitrary finite-dimensional $\mathcal H_B$ and
+$\mathcal H_C$. A key $k\in\{1,\ldots,8\}$ is sampled uniformly and
+independently of this state. Alice measures
+\[
+ A_{a\mid k}=\frac{\Id_A+(-1)^a\Gamma_k}{2},\qquad a\in\{0,1\}.
+\]
+Bob and Charlie receive $k$ and apply local binary POVMs
+$\{B_{a\mid k}\}_{a=0,1}$ and $\{C_{a\mid k}\}_{a=0,1}$. They do not
+communicate after receiving the key. They win if both outputs equal
+Alice's outcome. The game value is
+\begin{equation}\label{eq:game}
+ \omega_8=sup_{\sigma,B,C}\frac18\sum_{k=1}^8\sum_{a=0}^1
+ \Tr\!\left[\sigma_{ABC}
+ (A_{a\mid k}\otimes B_{a\mid k}\otimes C_{a\mid k})\right],
+\end{equation}
+where there is no fixed upper bound on either adversarial dimension.
+
+\begin{theorem}\label{thm:game}
+For the game \eqref{eq:game},
+\begin{equation}\label{eq:gamevalue}
+ \omega_8=\frac12+\frac1{4\sqrt2}.
+\end{equation}
+The upper bound follows from an explicit weighted sum-of-squares
+certificate valid in every Hilbert-space representation of the
+relations in \eqref{eq:algebra} below. The lower bound is attained with
+Bob and Charlie always outputting zero.
+\end{theorem}
+
+The family and conjectured values arise in the study of uncloneable
+encryption in~\cite{BBCCPR}, which gives analytical proofs through
+$K=7$ and higher-$K$ numerical evidence, and are further studied
+in~\cite{BDF}. The present theorem treats only the fixed $K=8$
+monogamy-of-entanglement problem as defined above.
+
+\section{Reduction to a dimension-independent operator inequality}
+
+We may assume Bob's and Charlie's binary measurements are projective on
+enlarged local Hilbert spaces. Explicitly, a Hermitian contraction $B_k$
+has a Hermitian involution dilation on $\mathcal H_B\oplus\mathcal H_B$:
+\[
+ \widetilde B_k=
+ \begin{pmatrix}B_k&(\Id-B_k^2)^{1/2}\\
+ (\Id-B_k^2)^{1/2}&-B_k\end{pmatrix}.
+\]
+All eight dilations use the same local space and the same embedding
+$\psi\mapsto(\psi,0)$. Apply the analogous construction on Charlie's
+space. The embedded state and the dilated local effects preserve every
+joint probability in \eqref{eq:game}. Thus write
+\[
+ B_{a\mid k}=\frac{\Id+(-1)^a B_k}{2},\qquad
+ C_{a\mid k}=\frac{\Id+(-1)^a C_k}{2},
+ \qquad B_k^2=C_k^2=\Id.
+\]
+Define operators on the full space by
+\[
+ b_i=\Gamma_i\otimes B_i\otimes\Id_C,\qquad
+ c_i=\Gamma_i\otimes\Id_B\otimes C_i.
+\]
+They obey precisely the relations needed here:
+\begin{equation}\label{eq:algebra}
+ \begin{gathered}
+ b_i=b_i^*,\quad c_i=c_i^*,\quad b_i^2=c_i^2=\Id,\\
+ b_ic_i=c_ib_i,\qquad b_ic_j=-c_jb_i\quad(i\ne j).
+ \end{gathered}
+\end{equation}
+No relation between distinct $b_i$'s or between distinct $c_i$'s is
+assumed. Summing the two winning-outcome effects gives
+\[
+ \sum_{a=0}^1 A_{a\mid i}\otimes B_{a\mid i}\otimes C_{a\mid i}
+ =\frac14(\Id+b_i+c_i+b_ic_i).
+\]
+Consequently, with
+\begin{equation}\label{eq:HP}
+ H=\sum_{i=1}^8(b_i+c_i+b_ic_i),\qquad
+ P=(8+4\sqrt2)\Id-H,
+\end{equation}
+every strategy has winning probability
+\begin{equation}\label{eq:winningH}
+ \frac14+\frac1{32}\Tr(\sigma H).
+\end{equation}
+It suffices to prove $P\succeq0$ using only \eqref{eq:algebra}. In
+particular, we do not need a converse representation theorem or equality
+between a commuting-operator relaxation and a finite-dimensional model.
+
+\section{Definitions and basic identities for the certificate}
+
+All sums in the rest of the proof range over $i=1,\ldots,8$, unless
+otherwise specified. Define Hermitian operators
+\begin{gather}
+ d_i=b_i-c_i,\qquad\ell_i=b_i+c_i,\qquad
+ D=\sum_i d_i,\qquad L=\sum_i\ell_i,\qquad T=\sum_i b_ic_i,
+ \label{eq:defs1}\\
+ E_i=d_i-D/8,\qquad R=8\sum_i d_i^2-D^2,\qquad
+ Q=L-4\sqrt2\Id,\qquad
+ \gamma=\frac34-\frac{\sqrt2}{2}.\label{eq:defs2}
+\end{gather}
+Relations \eqref{eq:algebra} imply
+\begin{equation}\label{eq:localids}
+ \ell_id_i=d_i\ell_i=0,\qquad
+ \ell_i^2+d_i^2=4\Id,
+ \qquad\{\ell_i,\ell_j\}=\{d_i,d_j\}\quad(i\ne j).
+\end{equation}
+The following identities will be used repeatedly:
+\begin{align}
+ R&=8\sum_i E_i^2=\sum_{i<j}(d_i-d_j)^2,\label{eq:R}\\
+ \sum_iE_id_i&=\sum_i d_iE_i=R/8,\label{eq:Ed}\\
+ L^2&=D^2+4T=32\Id+\frac34D^2-\frac14R,\label{eq:L2}\\
+ D^2&=\frac43(L+4\sqrt2\Id)Q+\frac13R,\label{eq:D2}\\
+ \ell_iD&=-8\ell_iE_i.\label{eq:ellD}
+\end{align}
+For instance, the mixed anticommutators in \eqref{eq:algebra} give
+$L^2-D^2=4T$, while $\sum_i d_i^2=16\Id-2T$ gives the second equality
+in \eqref{eq:L2}. These are identities in the noncommutative algebra;
+none requires different $d_i$'s or $\ell_i$'s to commute.
+
+\section{Four explicit auxiliary sum-of-squares identities}
+
+\subsection{The first identity}
+
+Set
+\begin{equation}\label{eq:S}
+ \mathcal S=D^4-32D^2+64R
+ =(LD)^*(LD)+128\sum_i(d_iE_i)^*(d_iE_i).
+\end{equation}
+To verify it, \eqref{eq:localids} gives
+$D^2=32\Id+L^2-2\sum_i\ell_i^2$. Sandwiching by $D$ yields
+\[
+ D^4-32D^2=(LD)^*(LD)-2\sum_i(\ell_iD)^*(\ell_iD).
+\]
+Use \eqref{eq:ellD} and $64R=512\sum_i E_i^2$ to obtain
+\begin{align*}
+ 64R-2\sum_i(\ell_iD)^*(\ell_iD)
+ &=128\sum_i E_i(4\Id-\ell_i^2)E_i\\
+ &=128\sum_i(d_iE_i)^*(d_iE_i),
+\end{align*}
+as claimed. In particular, $\mathcal S\succeq0$.
+
+\subsection{The second identity}
+
+Set
+\begin{equation}\label{eq:G}
+ \begin{split}
+ \mathcal G=256R-R^2
+ =\sum_i\Bigg[&\sq{32\sqrt2 E_i-\frac{d_iR}{4\sqrt2}}\\
+              &+\sq{\frac{\ell_iR}{4\sqrt2}}\Bigg].
+ \end{split}
+\end{equation}
+For verification, the leading terms sum to
+$2048\sum_iE_i^2=256R$. The two cross terms sum to
+\[
+ -8\sum_i(E_id_iR+Rd_iE_i)=-2R^2
+\]
+by \eqref{eq:Ed}. The terms with $R$ at both ends sum to
+\[
+ \frac1{32}R\left(\sum_i(d_i^2+\ell_i^2)\right)R=R^2.
+\]
+This proves \eqref{eq:G}, with multiplication order preserved, and
+establishes $\mathcal G\succeq0$.
+
+\subsection{The third identity}
+
+Fix a derangement $\pi$ of $\{1,\ldots,8\}$, for example the cyclic
+permutation $\pi(i)=i+1$ with $\pi(8)=1$, and define
+\[
+ w_i=b_i+c_{\pi(i)}.
+\]
+Since $\pi(i)\ne i$, \eqref{eq:algebra} implies $w_i=w_i^*$ and
+$w_i^2=2\Id$. Also $\sum_iw_i=L$. Therefore
+\begin{equation}\label{eq:J}
+ \begin{split}
+ \mathcal J&=288\Id-(L+4\sqrt2\Id)^2\\
+ &=\sum_{i<j}(w_i-w_j)^2
+   +4\sum_i(w_i-\sqrt2\Id)^2.
+ \end{split}
+\end{equation}
+Indeed the first sum is $128\Id-L^2$ and the second displayed
+contribution is $128\Id-8\sqrt2L$. Their sum is exactly
+$288\Id-(L+4\sqrt2\Id)^2$. Thus $\mathcal J\succeq0$.
+
+\subsection{The fourth identity}
+
+Put
+\begin{equation}\label{eq:UV}
+ U=\frac43(L+4\sqrt2\Id)Q,\qquad V=R/3.
+\end{equation}
+Equation \eqref{eq:D2} states $U+V=D^2$. Define
+\begin{equation}\label{eq:C}
+ \begin{split}
+ \mathcal C&=640Q^2+\frac{1280}{9}R-D^4\\
+ &=\frac14(U-4V)^*(U-4V)
+    +\frac{20}{9}Q\mathcal JQ+\frac59\mathcal G.
+ \end{split}
+\end{equation}
+The general noncommutative identity
+\[
+ \frac14(U-4V)^*(U-4V)
+ =\frac54U^*U+5V^*V-(U+V)^*(U+V)
+\]
+retains both mixed products and does not assume that $U,V$ commute.
+Here
+\[
+ U^*U=\frac{16}{9}Q(L+4\sqrt2\Id)^2Q,\qquad
+ V^*V=R^2/9,\qquad (U+V)^*(U+V)=D^4.
+\]
+Substitution of \eqref{eq:G} and \eqref{eq:J} verifies
+\eqref{eq:C} exactly. Moreover $Q\mathcal JQ$ is explicitly an SOS:
+\begin{equation}\label{eq:QJQ}
+ \begin{split}
+ Q\mathcal JQ={}&\sum_{i<j}[(w_i-w_j)Q]^*[(w_i-w_j)Q]\\
+ &+4\sum_i[(w_i-\sqrt2\Id)Q]^*[(w_i-\sqrt2\Id)Q].
+ \end{split}
+\end{equation}
+Consequently $\mathcal C\succeq0$.
+
+\section{The final certificate and the upper bound}
+
+\begin{theorem}\label{thm:certificate}
+For Hermitian involutions satisfying \eqref{eq:algebra}, the following
+exact identity holds:
+\begin{equation}\label{eq:final}
+ \boxed{\begin{aligned}
+ 8\sqrt2\,P={}&(10\sqrt2-14)Q^2
+  +\frac{134\sqrt2-165}{36}R\\
+  &+\frac{\gamma}{32}(\mathcal C+\mathcal S).
+ \end{aligned}}
+\end{equation}
+Together with \eqref{eq:R}, \eqref{eq:S}, \eqref{eq:G},
+\eqref{eq:J}, \eqref{eq:C}, and \eqref{eq:QJQ}, this is an explicit
+weighted sum-of-squares certificate for $P\succeq0$.
+\end{theorem}
+
+\begin{proof}
+First,
+\[
+ \mathcal C+\mathcal S
+ =32\left(20Q^2+\frac{58}{9}R-D^2\right).
+\]
+The right-hand side of \eqref{eq:final} consequently equals
+\[
+ Q^2+(1-\gamma)R-\gamma D^2,
+\]
+because
+\[
+ 10\sqrt2-14+20\gamma=1,\qquad
+ \frac{134\sqrt2-165}{36}+\frac{58}{9}\gamma=1-\gamma.
+\]
+For a direct check against $P$, let
+$\delta=8\Id-T=(R+D^2)/16$. Equation \eqref{eq:L2} gives
+$L^2=32\Id+12\delta-R$, and hence
+\begin{align*}
+ Q^2+(1-\gamma)R-\gamma D^2
+ &=Q^2+R-16\gamma\delta\\
+ &=64\Id-8\sqrt2L+(12-16\gamma)\delta\\
+ &=8\sqrt2(4\sqrt2\Id-L+\delta)=8\sqrt2P.
+\end{align*}
+This proves the identity. Every coefficient of the auxiliary SOS
+decompositions is nonnegative. The three outer coefficients in
+\eqref{eq:final} are strictly positive: $10\sqrt2>14$ because
+$200>196$; $134\sqrt2>165$ because $35912>27225$; and
+$\gamma>0$ because $9>8$. Therefore \eqref{eq:final} implies
+$P\succeq0$.
+\end{proof}
+
+All coefficient arithmetic in the displayed certificate takes place
+in $\mathbb Q(\sqrt2)$. The factors in \eqref{eq:G} contain terms
+such as $d_iR$ of degree three. Thus the certificate has square factors
+of degree at most three, or total SOS degree at most six before
+reduction by the relations; higher-degree terms cancel in the final
+degree-two polynomial $P$. The certificate is weighted, so it is not
+necessary to adjoin square roots of its positive weights. They can be
+absorbed into the square factors if an unweighted sum is preferred.
+
+Because each summand is a positive operator in any representation,
+the proof covers arbitrary finite-dimensional adversarial spaces and
+also any bounded-operator Hilbert-space representation of
+\eqref{eq:algebra}. Applying it to the physical representation and
+\eqref{eq:winningH} proves
+\[
+ \omega_8\le\frac14+\frac{8+4\sqrt2}{32}
+ =\frac12+\frac1{4\sqrt2}.
+\]
+
+\section{An explicit attaining strategy}
+
+Take Bob and Charlie to have trivial local systems and always output
+zero, so $B_i=C_i=\Id$ for every key. Let
+$G=\sum_{i=1}^8\Gamma_i$. Anticommutation gives $G^2=8\Id_A$.
+Every $\Gamma_i$ is traceless: conjugation by any distinct $\Gamma_j$
+sends it to its negative. Thus $\Tr G=0$, and its eigenvalues include
+$+\sqrt8$. Choose Alice's state to be a normalized eigenvector
+$|\alpha\rangle$ with this eigenvalue, and take
+$\sigma_{ABC}=|\alpha\rangle\langle\alpha|$ with the two trivial
+factors. The winning probability is
+\[
+ \frac18\sum_{i=1}^8\langle\alpha|A_{0\mid i}|\alpha\rangle
+ =\frac12+\frac1{16}\langle\alpha|G|\alpha\rangle
+ =\frac12+\frac1{4\sqrt2}.
+\]
+This matches the upper bound and completes Theorem~\ref{thm:game}.
+
+\section{Verification, prior work, and the scope of the conclusion}
+
+The certificate was derived symbolically, then checked independently
+by a second algebraic review and an exact noncommutative polynomial
+checker using rational coefficients in $\mathbb Q(\sqrt2)$.
+The checker reduces words by moving all $b$ generators before all
+$c$ generators with the specified signs, and canceling adjacent
+equal generators within each word. The reported nine checked
+identities have zero exact residual. These internal checks supplement
+the explicit derivation above; they are not an assertion of external
+peer review or formal verification in a proof assistant.
+
+The fixed $K=8$ conjectured value is proved in this paper.
+The source problem and its analytical and numerical background are
+documented in~\cite{BBCCPR,BDF}. The former gives an analytical SOS
+family through $K=7$ and discusses its failure of positivity at $K=8$;
+the latter develops further bounds for Pauli encodings and their
+monogamy-of-entanglement relaxations. The present finite-instance
+certificate does not establish a formula for arbitrary $K$ or an
+asymptotic security theorem. Searches of related sources do not by
+themselves establish the absence of an earlier identical proof;
+originality and bibliographic priority remain unestablished.
+
+The game \eqref{eq:game} permits an arbitrary initial state
+$\sigma_{ABC}$. A true cloning-channel formulation can impose
+additional conditions, including a fixed Choi marginal on Alice's
+register. This paper does not assert equality of those two models.
+An upper bound for the MoE relaxation bounds the corresponding
+restricted cloning problem, but the attaining MoE strategy above is
+not claimed to satisfy a cloning-channel Choi constraint. No conclusion
+of general unconditional uncloneable encryption, or of strong
+uncloneable-indistinguishability security, is drawn from this fixed
+eight-key calculation.
+
+
+\section*{Comparison for the noiseless game}
+C. Conway, \emph{Exact Operator-Valued NPA Bounds and the 3-dB Unheralded Loss Cliff for Pauli Unclonable Encryption, with Typicality-Sliced Shortened-Hamming Thresholds for Noisy Certified Deletion}, 13 December 2026, Theorem 1(1), p.~8, DOI 10.5281/zenodo.25157931 (record 10.5281/zenodo.25157930).
+At zero noise the sign condition on the second square is $K-2\le 2\sqrt K$.
+For integer $K\ge2$ this is $2\le K\le7$. The author credits an earlier noiseless identity.
+This argument does not supply the interval from eight to seventy or the three level thresholds. The cutoff of a relaxation is distinct from a cutoff for physical strategies.
+\begin{thebibliography}{9}
+
+\bibitem{BBCCPR}
+P.~Botteron, A.~Broadbent, E.~Culf, I.~Nechita, C.~Pellegrini,
+and D.~Rochette,
+``Towards Unconditional Uncloneable Encryption,''
+\emph{Quantum} 10, 2157 (2026).
+Version consulted: arXiv:2410.23064v2, 25 June 2026, especially
+Sections 3.3 and 4.
+\url{https://arxiv.org/abs/2410.23064v2}.
+\href{https://arxiv.org/html/2410.23064v2}{Full text}.
+
+\bibitem{BDF}
+P.~Botteron, S.~Designolle, and O.~Fawzi,
+``Pauli Encodings \& Unclonable Encryption,''
+arXiv:2607.28602v2, 31 July 2026.
+\url{https://arxiv.org/abs/2607.28602v2}.
+\href{https://arxiv.org/html/2607.28602v2}{Full text}.
+
+\bibitem{prior1} Miguel Navascués, Stefano Pironio, Antonio Acín. \emph{A convergent hierarchy of semidefinite programs characterizing the set of quantum correlations}. \href{https://arxiv.org/abs/0803.4290}{arXiv:0803.4290 (2008)}.
+\end{thebibliography}
+\end{document}

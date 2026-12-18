@@ -1,0 +1,104 @@
+{
+  "id": "F02",
+  "title": "Separate sample budgets for a malicious verifier and a simulator",
+  "topic": "Distribution testing, zero knowledge and communication",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "sample-budgets",
+    "fixed-layers",
+    "common-label",
+    "quantum-soundness",
+    "optimum-error",
+    "variational-formula",
+    "reference-tables",
+    "simulation-exponents",
+    "polynomial-table",
+    "commuting-soundness"
+  ],
+  "check_suites": [
+    "budgets",
+    "layers",
+    "weights",
+    "quantum"
+  ],
+  "commands": [
+    {
+      "suite": "budgets",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/budgets/check.py.txt"
+    },
+    {
+      "suite": "layers",
+      "argv": [
+        "check.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/layers/check.cjs.txt"
+    },
+    {
+      "suite": "weights",
+      "argv": [
+        "check.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/weights/check.cjs.txt"
+    },
+    {
+      "suite": "quantum",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/quantum/check.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. Verification of Statistical Properties: Redefining the Possible. arXiv:2611.26951v1 (2026)",
+      "url": "https://arxiv.org/abs/2611.26951v1"
+    },
+    {
+      "title": "Bhaswar B. Bhattacharya, Gregory Valiant. Testing Closeness With Unequal Sized Samples. arXiv:1504.04599",
+      "url": "https://arxiv.org/abs/1504.04599"
+    },
+    {
+      "title": "Jiantao Jiao, Yanjun Han, Tsachy Weissman. Minimax Estimation of the $L_1$ Distance. arXiv:1705.00807",
+      "url": "https://arxiv.org/abs/1705.00807"
+    },
+    {
+      "title": "Oded Goldreich, Tal Herman, Guy Rothblum. Interactive proof systems for FARNESS. ECCC TR25-201 (2025)",
+      "url": "https://eccc.weizmann.ac.il/report/2025/201/"
+    },
+    {
+      "title": "arXiv 2611.26951v1, page 22",
+      "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+    }
+  ],
+  "scope": "Classical capped verifier, $k\\ge3$, positive correctness error and possibly zero simulation error. The disjoint endpoint requires its own argument. This is a farness-specific tradeoff.",
+  "dependencies": [
+    "NumPy",
+    "Node.js"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "supplementary_examples": [
+    "reference-tables/reference.py",
+    "reference-tables/circuit.py",
+    "simulation-exponents/simulation-exponents.cjs",
+    "polynomial-table/polynomial-table.cjs"
+  ],
+  "global_id": "CRY-01-F02",
+  "collection_id": "CRY-01",
+  "statement": "Use $M$ for the sample cap on honest and deviating verifiers and $S$ for the simulator. For fixed thresholds, decision error in $(0,1/8]$ and simulation error in $[0,1/8]$, $S=\\Omega(M)$. For $0<a<e<1$ also $S=\\Omega(\\min\\{k/\\log(2+M),k^2/M^2\\})$. For $a=0<e<1$ also $S=\\Omega(k/\\sqrt M)$.",
+  "relation_to_prior_work": "Canonne et al., Open Problem 2, ask about verifier privacy beyond the honest model. Bhattacharya and Valiant study unequal sample sizes, and Jiao, Han and Weissman study distance estimation. We distinguish the sample caps of the deviating verifier and simulator. Goldreich, Herman and Rothblum consider a different access model with a single prover.",
+  "additional_checks": [
+    "S002"
+  ],
+  "additional_check": "S002"
+}

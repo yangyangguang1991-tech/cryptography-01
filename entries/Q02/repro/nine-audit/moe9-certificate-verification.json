@@ -1,0 +1,17 @@
+{
+  "status": "PASS: exact integer verification",
+  "K": 9,
+  "basis_size": 244,
+  "polynomial_coefficients_checked": 27460,
+  "polynomial_nonzero_residuals": 0,
+  "projection_denominator": 216,
+  "dual_denominator": "199039965958707660000000",
+  "strict_integer_positivity_inequality": true,
+  "residual_squared_numerator": "365339143850832818817754432633012675480409413747572403741669874227578",
+  "residual_squared_denominator": "356552172439591536921457596084080400000000000000000000000000000000000000000000000000",
+  "certificate_sha256": "882ab282ac22a5c91bbf9b94fdb4c9af83996136e403635b6be23bb657fea288",
+  "operator_upper_bound": 15,
+  "game_value": "2/3",
+  "seconds": 6.727,
+  "limitations": "Computer-assisted proof, not proof-assistant formalization; originality not established."
+}

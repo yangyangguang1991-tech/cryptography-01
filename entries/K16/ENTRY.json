@@ -1,0 +1,115 @@
+{
+  "id": "K16",
+  "title": "Exact decorrelation by an appended parity block",
+  "field": "Binarization, intrinsic information and processing channels",
+  "classification": "Construction",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "In the four-letter XOR source with $x>1$, fix prefix scores $F,G$ and append class parities. The minimum positive suffix length admitting erasure differs from the first length that passes the necessary test by at most a constant depending only on $x$. The test itself depends on $F,G$.",
+  "status": "The suffix changes the functions being binarized. Ignoring extra samples does not confer the same benefit.",
+  "focus": "The threshold test uses r positive after a possible sign change. Both unused sign masses exceed one quarter, and the signal attenuation bound is at most 9/16. The suffix cost increment works since both nu<1 and lambda/nu<1.",
+  "start_page": 2,
+  "start_heading": "Exact erasure by a class parity in the four-letter source",
+  "primary": "papers/class-parity/main.pdf",
+  "reading_copy": "K16.pdf",
+  "pages": 20,
+  "papers": [
+    {
+      "path": "papers/class-parity/main.pdf",
+      "title": "Exact erasure by a class parity in the four-letter source",
+      "start": 2,
+      "end": 7,
+      "document": "class-parity"
+    },
+    {
+      "path": "papers/covariance/main.pdf",
+      "title": "A partial-transpose proof of covariance domination for all powers of a four-letter source",
+      "start": 8,
+      "end": 15,
+      "document": "covariance"
+    },
+    {
+      "path": "papers/harmonic-remainder/main.pdf",
+      "title": "A sharp tensor remainder and a harmonic test for the four-letter source",
+      "start": 16,
+      "end": 20,
+      "document": "harmonic-remainder"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/class-parity/main.tex",
+    "papers/covariance/main.tex",
+    "papers/harmonic-remainder/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/2308.09031v2#page=16",
+    "https://arxiv.org/abs/2308.09031v2",
+    "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+  ],
+  "associated_identifiers": [
+    "K19",
+    "K20"
+  ],
+  "source_sha256": "02f52156a962bc8ddb37bf520dfe57808b19dabf08d6123d4efaf0da51a20ebf",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-K16",
+  "scope": "The suffix changes the functions being binarized. Ignoring extra samples does not confer the same benefit.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "Renner and Wolf introduced the four-letter candidate. We work in the binarization framework of Khesin, Tung and Vedula. Appending a parity block changes the tested output and the required length.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K16/papers/class-parity/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K16/papers/covariance/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K16/papers/harmonic-remainder/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K19/papers/absolute-covariance/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K19/papers/lipschitz/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "K16.pdf",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/class-parity/main.pdf",
+    "papers/class-parity/main.tex",
+    "papers/covariance/main.pdf",
+    "papers/covariance/main.tex",
+    "papers/harmonic-remainder/main.pdf",
+    "papers/harmonic-remainder/main.tex",
+    "reader.html",
+    "record.json",
+    "repro/global/check.py",
+    "repro/raw/check.py",
+    "repro/receipts/global/check.py.txt",
+    "repro/receipts/raw/check.py.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "The prefix scores are fixed before comparing the necessary suffix test with the optimum. A constant record handles zero joint moment. Changing a sign reduces the remaining case to positive moment.",
+  "checks": "CHECKS.json",
+  "read_sha256": "0f446f0b805f1b73a91f334e4bba1f72b4cb99a98e743899672d0c2afb0a337e",
+  "article_source_sha256": "2389263acbfba413a382c82e538177e22e4e79e5b499a1a547a83fb0e8451fcd",
+  "article_pdf_sha256": "dcc06826f0e77a60e0d4a0e3ce019aef8e9b0791e3bfee10513094620c4b25e1",
+  "build_report": "BUILD-REPORT.json"
+}

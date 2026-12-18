@@ -1,0 +1,62 @@
+{
+  "identifier": "CRY-01-F23",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C051",
+      "argv": [
+        "compare.py"
+      ],
+      "suite": "comparison",
+      "extended": false,
+      "output": "repro/receipts/comparison/compare.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:20Z",
+      "end": "2026-12-18T20:59:24Z",
+      "code": 0,
+      "seconds": 3.219,
+      "program_sha256": "2b93b54b1a4eb1b1e36a9cd1239d8600fc1bb952f0df7d720202a8355d9f6d62",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "200876d9861bc763775a3ad554961f2a6b0a55547492117e2ac3ee7d20a70873",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/comparison/compare.py.txt",
+      "replay_sha256": "933b2ebdd6314ab11d3add6a1eba1e81361511a11ba57dcf19eb14a00eba1ce5",
+      "published_log_sha256": "933b2ebdd6314ab11d3add6a1eba1e81361511a11ba57dcf19eb14a00eba1ce5"
+    },
+    {
+      "id": "C052",
+      "argv": [
+        "verify_comparison.py"
+      ],
+      "suite": "comparison",
+      "extended": false,
+      "output": "repro/receipts/comparison/verify_comparison.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:58:01Z",
+      "end": "2026-12-18T20:58:08Z",
+      "code": 0,
+      "seconds": 6.828,
+      "program_sha256": "22cd246b09a4bb73713ae4091c27e856befbeaae1b055447a561c4696bc597e1",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "69aeb3f764ddf71ad100a781c40cdbb57af48adc5fb17d289f4f8c15d36d0bb5",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/comparison/verify_comparison.py.txt",
+      "replay_sha256": "aee0f72421f06500438fa67f8bca3d61a428b6d75dc5a48869a33fa3d05b3b2e",
+      "published_log_sha256": "aee0f72421f06500438fa67f8bca3d61a428b6d75dc5a48869a33fa3d05b3b2e"
+    }
+  ],
+  "supplementary": []
+}

@@ -1,0 +1,92 @@
+{
+  "id": "R09",
+  "title": "Two-way simulation for partitions and finite group quotients",
+  "field": "Secret-key rates, source models and quantum side information",
+  "classification": "Construction",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "For class-preserving local partitions of a Latin-square source the intrinsic information is $f(t)+(1-t)C/2$, with $t=x/(1+x)$ and $f(t)=1-h_2(t)$ up to one half and zero above it. Here $C$ is the lower convex envelope at the uniform label law of the sum of the light- and heavy-block mutual informations as functions of the posterior label law.",
+  "status": "The convex optimization applies to arbitrary class-preserving partitions. The stronger equivalence of secret-key rates uses the group structure. It leaves the quotient's numerical two-way rate to be determined.",
+  "focus": "The supporting face for a uniform barycenter has dimension at most q-1, allowing q posterior points. The simulation uses normal subgroups, a stronger hypothesis than the one used for the convex envelope.",
+  "start_page": 3,
+  "start_heading": "Latin-square sources, information and communication",
+  "primary": "papers/latin-sources/main.pdf",
+  "reading_copy": "R09.pdf",
+  "pages": 6,
+  "papers": [
+    {
+      "path": "papers/latin-sources/main.pdf",
+      "title": "Latin-square sources, information and communication",
+      "start": 3,
+      "end": 6,
+      "document": "latin-sources"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/latin-sources/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/2607.25838v2#page=14",
+    "https://arxiv.org/abs/2607.25838v2",
+    "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+    "https://crypto.ethz.ch/publications/MauWol99a.html"
+  ],
+  "associated_identifiers": [
+    "R01",
+    "R02",
+    "R08"
+  ],
+  "source_sha256": "2da201ddb5aad2c79540b9b37a0ecdb4e45b068cbd66e80b2cfc0a63691515b6",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-R09",
+  "scope": "The convex optimization applies to arbitrary class-preserving partitions. The stronger equivalence of secret-key rates uses the group structure. It leaves the quotient's numerical two-way rate to be determined.",
+  "article_pages": 2,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "Renner and Wolf introduced the four-letter example. Pauwels, Gisin and Renner provide the four-letter context. The formula extends the partition calculation under a class-preservation assumption, with a separate simulation for the stated quotient maps.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/R09/papers/latin-sources/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "R09.pdf",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/latin-sources/main.pdf",
+    "papers/latin-sources/main.tex",
+    "reader.html",
+    "record.json",
+    "repro/groups/entropy_tools.py",
+    "repro/groups/group-checks.py",
+    "repro/receipts/groups/group-checks.py.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "The supporting hyperplane reduces the posterior mixture to at most the label count. In the reverse group simulation the public index is already determined by the degraded record.",
+  "checks": "CHECKS.json",
+  "read_sha256": "2cd62db4f0eb8d816e929028ba344732ace7136d67796fd1e4e98d87bde383b7",
+  "article_source_sha256": "01b0545a7ab78608c6737081536b532102a00c925cd028761a1d84c05165c778",
+  "article_pdf_sha256": "708a037be6eb1384f1278cddb39dbc742f25481e3b1866cb50e8d2b769bef22d",
+  "build_report": "BUILD-REPORT.json"
+}

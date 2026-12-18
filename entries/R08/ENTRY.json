@@ -1,0 +1,93 @@
+{
+  "id": "R08",
+  "title": "Information revealed by a public interactive transcript",
+  "field": "Secret-key rates, source models and quantum side information",
+  "classification": "Scoped result",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "Merge the two light symbols of one party to form $U=u(X)$ and retain both heavy labels. Among protocols with $I(X^n;F\\mid U^n)=o(n)$ for public transcript $F$, the four-letter rate is positive exactly at $a<1/8$.",
+  "status": "The complete letters may be reused at extraction. The restriction applies to public discussion. The interval $1/8\\le a<\\sqrt2/8$ admits an unrestricted positive-rate witness.",
+  "focus": "At x=1 the merged test loses strictness. The information charge conditions on the coarse data of the speaking party and still allows the original letters in the final key. Dividing by blocklength rules out a positive rate under the stated restriction.",
+  "start_page": 2,
+  "start_heading": "Latin-square sources, information and communication",
+  "primary": "papers/latin-sources/main.pdf",
+  "reading_copy": "R08.pdf",
+  "pages": 5,
+  "papers": [
+    {
+      "path": "papers/latin-sources/main.pdf",
+      "title": "Latin-square sources, information and communication",
+      "start": 2,
+      "end": 5,
+      "document": "latin-sources"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/latin-sources/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/2607.25838v2#page=14",
+    "https://arxiv.org/abs/2607.25838v2",
+    "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+  ],
+  "associated_identifiers": [
+    "R01",
+    "R02",
+    "R09"
+  ],
+  "source_sha256": "2da201ddb5aad2c79540b9b37a0ecdb4e45b068cbd66e80b2cfc0a63691515b6",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-R08",
+  "scope": "The complete letters may be reused at extraction. The restriction applies to public discussion. The interval $1/8\\le a<\\sqrt2/8$ admits an unrestricted positive-rate witness.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "Renner and Wolf introduced the four-letter example. The secrecy problem follows Pauwels, Gisin and Renner. The converse applies to interaction under a specified sublinear bound on the information revealed about the light symbols.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/R08/papers/latin-sources/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "R08.pdf",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/latin-sources/main.pdf",
+    "papers/latin-sources/main.tex",
+    "reader.html",
+    "record.json",
+    "repro/coarse/coarse-checks.py",
+    "repro/discussion/discussion-checks.py",
+    "repro/discussion/entropy_tools.py",
+    "repro/receipts/coarse/coarse-checks.py.txt",
+    "repro/receipts/discussion/discussion-checks.py.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "The transcript bound uses the factorization at a fixed message prefix under the coarse conditioning. Coarsening each party separately preserves the needed independence. The endpoint $a=1/8$ corresponds to $x=1$.",
+  "checks": "CHECKS.json",
+  "read_sha256": "eb6520b4fe76c2883bfb01758736f8df3427b0a58779d89541fcb981e0e239f2",
+  "article_source_sha256": "67f0f5d4ab8052ba787b9dfd0b7a81160d13e5dafb0077527c131f0fd5314227",
+  "article_pdf_sha256": "37e37439d82221975b26702de8c4a34ea8050d351c290e96fc9312183b80fc8f",
+  "build_report": "BUILD-REPORT.json"
+}

@@ -1,0 +1,164 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Latin-square sources, information and communication},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{latin-sources-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 084}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\title{Latin-square sources, information and communication}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We analyze a family of sources defined by Latin squares. We relate one-way key rates to marginal simulation and compute intrinsic information under the specified partitions. In the group case, normal subgroups provide further operational constructions.
+\end{abstract}
+
+\section*{Relation to prior work}
+Renner and Wolf introduced the four-letter candidate. We follow the normalization in Appendix H of Pauwels, Gisin and Renner after setting $x=8a$. The one-way framework is due to Ahlswede and Csiszár, and intrinsic information to Maurer and Wolf~\cite{prior1,prior2,prior3,prior4}. For the one-way coding formula see Csiszár and Körner and the explicit statement in Sutter, Renes and Renner, Theorem 2~\cite{extlit1,extlit2}.
+
+\section{Normalization}
+Let $\ell$ be a Latin square on $q$ labels. Each party has light letters $L_i$ and heavy letters $H_h$. Light pairs $(i,j)$ weigh one and give Eve $\ell(i,j)$. Equal heavy pairs $(h,h)$ weigh $q$ and give Eve $h$ in the same label set. Unequal heavy pairs have weight zero. Mixed pairs weigh $x\ge0$ each and give Eve the ordered pair including direction. Divide by $2q^2(1+x)$, and put $t=x/(1+x)$. The four-letter case uses XOR and $x=8a$. All logarithms for information are base two. Samples are independent. Discussion is public and authenticated.
+
+\section{One-way key and simulation of the marginal channel}
+For either direction the one-way rate is positive exactly when $x<1/3$. A stochastic map from Eve's output to the receiver's output with the correct conditional law for every sender letter exists exactly when $x\ge1/2$.
+
+Indeed, under the given source the class bit is fair. Use its binary symmetric perturbation with correlation $u$ as an auxiliary. Its advantage in mutual information with the receiver over Eve is $b((1-2t)u)-t b(u)$, where
+\[
+ b(z)=1-h_2((1+z)/2)=\frac1{\ln2}\sum_{j\ge1}\frac{z^{2j}}{2j(2j-1)}.
+\]
+The identity follows by integrating the power series of the derivative, then continuity at the endpoints. The receiver has crossover $t$, and Eve learns the class on mixed pairs only. The quadratic coefficient $((1-2t)^2-t)/(2\ln2)$ is positive at $t<1/4$. Information reconciliation and privacy amplification therefore give positive rate by the one-way key formula.
+
+A simulation map on shared label $j$ must place zero on every heavy letter other than $H_j$ by the row for $H_j$. That row limits each light probability to $x/q$, and light input rows limit the probability of $H_j$ to $x$. Thus $2x\ge1$. Conversely place half on $H_j$ and half uniformly on light letters. In a light input row this allocates weight $1/2$ to each letter. In a heavy row it allocates $q/2$ to the matching heavy and $1/2$ to each light letter. The residuals are nonnegative for $x\ge1/2$ and sum to the available mixed mass in each row. Distribute that mass according to the normalized residual. The mixed labels identify the row, and only its class and heavy index when heavy are needed.
+
+For the remaining converse merge light inputs to $L$, writing $S$ for this input. The receiver's light index is independent uniform conditional on a light output. The reduced receiver channel returns $S$ with probability $1-t$, otherwise exchanges classes, choosing a uniform heavy when starting light. Reduce Eve's record to a flagged observation of $S$ with probability $t$ and otherwise a label $J$ uniform for $L$, equal to $j$ for $H_j$. The flag is independent of the input. All these conditional laws hold separately in every original input row. We prove the reduced Eve channel less noisy, meaning $I(W;E)\ge I(W;Y)$ for every input law and auxiliary $W$ preceding the input.
+
+At $t=1/4$ take an interior prior $p,p_j$ on $L,H_j$. Put $k_j=q p_j/p$, $m=\E k_j$, where the expectation is uniform in $j$. For a tangent with $\dot p=s\ne0$ put $w_j=q\dot p_j/s$, so $\E w_j=-1$. For an output probability vector $a$ use the quadratic form $\sum \dot a_i^2/a_i$. Write $G$ for the Eve form minus the receiver form. Substitution of the channels gives
+\[
+ \frac{4p}{s^2}G=1-\frac4{3+m}
+ +\E\left[\frac{w^2}{k}+\frac{3(w+1)^2}{k+1}-\frac{(3w+1)^2}{3k+1}\right].
+\]
+Write the bracket as $Aw^2+2Bw+C$ with $d=3k^2-2k+1$,
+\[
+ A=\frac d{k(k+1)(3k+1)},\quad B=\frac{6k}{(k+1)(3k+1)},\quad C=\frac{8k+2}{(k+1)(3k+1)}.
+\]
+For $e_j=(4k_j-2)/d_j$ direct multiplication gives $C-B^2/A=-e_j$, $B/A=2+e_j$, $1/A=k+2+e_j$. Write $e=\E e_j$. Completing squares and using Cauchy--Schwarz gives the lower bound
+\[
+ 1-\frac4{3+m}-e+\frac{(1+e)^2}{m+2+e}
+ =\frac{(m+1)^2(1-e)}{(m+3)(m+2+e)}\ge0
+\]
+since $1-e_j=3(k_j-1)^2/d_j$ and $m+2+e=\E(1/A)>0$. Continuity in the tangent includes $s=0$. Hence $H(Y)-H(E)$ is convex in the prior by its Hessian, including the boundary by continuity. Applying Jensen to the posterior priors gives precisely the less-noisy inequality. At $t=1/3$ the simulation already proved works for the reduced channels. For fixed auxiliary and input, receiver information is convex in the channel by the log-sum inequality and reduced Eve information is affine in $t$ by the flag. Thus the comparison holds between the endpoints. Beyond them use simulation.
+
+For clarity, the converse extends coordinatewise. Conditional on a one-way transcript $F$, expand $I(K;Y^n\mid F)-I(K;E^n\mid F)$ by replacing one coordinate at a time. Each difference conditions on $F$, the preceding receiver outputs and subsequent Eve outputs. Given its input letter the remaining coordinate has its original channels, since the transcript and sender key use only sender data and coins. Each difference is nonpositive. Fano's inequality and secrecy now preclude positive rate. Rows and columns have the same Latin property, proving both directions. The one-way achievability result used here is the standard auxiliary-variable formula, also discussed in \href{https://arxiv.org/abs/1304.3658}{Sutter, Renes and Renner, Theorem 2}.
+
+\section{Arbitrary class-preserving partitions}
+Retain the class at each end and use maps $\phi,\chi$ on the two light indices and $\psi,\omega$ on the two heavy indices. Call the outputs $U,V$. For a distribution $\lambda$ on labels draw $h\sim\lambda$, independently draw $I$ uniform, and choose $J$ uniquely by $\ell(I,J)=h$. Put
+\[
+ L(\lambda)=I(\phi(I);\chi(J)),\quad D(\lambda)=I(\psi(h);\omega(h)),\quad
+ C=\min_{\sum w_\alpha\lambda_\alpha=u_q}\sum_\alpha w_\alpha(L+D)(\lambda_\alpha),
+\]
+where $u_q$ is uniform and $w$ is a probability distribution. The graph of $L+D$ is compact. The lower convex envelope at the interior point $u_q$ has a supporting affine function. Every minimizing mixture is supported on its contact set, so Carath\'eodory in dimension $q-1$ gives at most $q$ posteriors. Write $f(e)=1-h_2(e)$ for $e\le1/2$ and $f(e)=0$ otherwise. We claim
+\[
+ I_\downarrow(U;V\mid Z):=\inf_{Z\to W} I(U;V\mid W)
+ =f(t)+(1-t)C/2.
+\]
+
+Fix a degraded output. The two equal-class blocks have equal mass and the same posterior law $\lambda$ on their shared labels. Write $e$ for the mixed mass and $z$ for the difference between the two mixed directions. By the entropy chain rule retaining class mutual information and within-block terms gives a lower bound. The equal-class terms give $(1-e)(L+D)(\lambda)/2$. For the two class bits the joint entropy is $h_2(e)+1-e b(z/e)$ and each marginal entropy is $1-b(z)$. Thus their mutual information is $1-h_2(e)-2b(z)+e b(z/e)$. If $0<e\le1/2$, the positive series above gives $e b(z/e)\ge b(z)/e\ge2 b(z)$. Use continuity at zero and nonnegativity above one half. Since $f$ is convex with derivative zero at the join, Jensen gives the class contribution at least $f(t)$. The shared-mass-weighted posteriors have mean $u_q$, proving the remaining lower bound. The same argument integrates over general output laws.
+
+For equality send shared $h$ to $\alpha$ with probability $q w_\alpha\lambda_\alpha(h)$. On a mixed pair use its heavy index for the same channel with probability $\gamma=\min(1,1/x)$, taken as one at zero. Otherwise keep the private mixed label. At $\alpha$ the four class weights have ratio $1:x\gamma:x\gamma:1$. Light marginals are uniform in both relevant blocks, heavy marginals are the images of $\lambda_\alpha$, and mixed blocks are products. All dropped terms vanish. For $x\le1$ the class cost is $1-h_2(t)$, otherwise the pooled class table is independent and unpooled outputs are point masses. This proves equality.
+
+With no partitions, $L=\log q-H(\lambda)$ since every row is a permutation, and $D=H(\lambda)$. Thus $C=\log q$, including the four-letter value $(1-t)/2$ for $x\ge1$. More generally $C=0$ exactly when uniform is a mixture of at most $q$ posteriors making both block tables independent. Vanishing two-by-two minors express this as finite polynomial feasibility.
+
+\section{Normal subgroups and operational equivalence}
+For group multiplication take normal subgroups $A,B$ on light letters and $C_0,D_0$ on heavy letters. Write $R=AB$, $P=C_0D_0$, $N=RP$, $Q=G/N$. A visible light coset pair at fixed product $h$ has $|A\cap B|$ lifts with product $h$ exactly when the product modulo $R$ agrees, and zero otherwise. Indeed varying the first lift constrains it to the intersection of two cosets. Normality gives the stated compatibility criterion. Hence $L=\log|G/R|-H(hR)$. Both heavy parties know $hP$, so $D\ge H(hP)$. Since $hN$ is a function of either and $H(hR\mid hN)\le\log|N/R|$, we obtain $L+D\ge\log|Q|$. Mix uniform laws on $P$-cosets. Given that coset the heavy visible lifts are independent uniform since each compatible pair has $|C_0\cap D_0|$ lifts, and $hR$ is uniform over the fiber above $hN$. This gives equality.
+
+Projecting to $Q$ locally gives exactly the unpartitioned quotient source. Given its Eve label, the original Eve refinement is independent of the two quotient observations. On both matching classes the original product or heavy index is uniform in the indicated $N$-coset, even conditional on the two quotient letters. On mixed classes the refinements are independent uniform lifts. Thus quotient protocols retain secrecy.
+
+Conversely weaken original Eve to $Z'$ giving $hP$ on matches, and direction, visible light coset and heavy $hP$ on mixed pairs. In the quotient source take a uniform public $k\in N/P$ and a section $\sigma:Q\to G/P$. At a heavy letter $v$ privately sample a visible coset over $m(v)=\sigma(v)k$ uniformly. At a light letter sample a visible coset over $v$ uniformly. Use independent private randomness. For matches set $Z'=m(z)$ with quotient label $z$. For heavy matches the preceding fiber count proves the correct joint law. For light matches the true product given visible lifts is uniform in their $R$-coset, hence its image modulo $P$ is uniform on the entire fiber over $z$ because $RP=N$. For mixed pairs form $Z'$ from the simulated light coset, direction and heavy $m(v)$. Independence gives the required law there too. The quotient label and $k$ are functions of $Z'$ by projection and inversion of the section. Running a protocol secure against original Eve is therefore secure in this simulation. Independent application per sample proves equality of two-way rates.
+
+\section{A transcript bound after merging the light indices}
+For the four-letter case merge just Alice's lights, keeping both heavy indices, and put $U=u(X)$. Then $X\perp Y\mid U$ by inspection of the light rows. The light block cost is zero under every posterior and point posteriors give zero heavy cost. Thus $I_\downarrow(U;Y\mid Z)=f(t)$.
+
+Let $A_0=(X^n,R_A)$ and $B_0=(Y^n,R_B)$ include independent coins. For a fixed transcript prefix $s$ its indicator factors as $\alpha_s(A_0)\beta_s(B_0)$ by checking each party's messages separately. Hence conditional on $X^n,s$ the remaining Alice randomness is independent of $B_0,Z^n$ and any independent degradation $J^n$ of $Z^n$. Also $A_0\perp B_0\mid U^n,s$ since the prior factors there. Apply a single-letter degradation independently. Bob's next message cannot increase $I(U^n;B_0\mid J^n,s)$ on average by the chain rule. For Alice's message $M$ the increase is
+\begin{align*}
+ &I(M;B_0\mid U^n,J^n,s)-I(M;B_0\mid J^n,s)\\
+ &\qquad\le I(M;X^n\mid U^n,J^n,s)\le I(M;X^n\mid U^n,s).
+\end{align*}
+The first step uses conditional data processing and the second uses independence of the message randomness given $X^n,s$. Sum over messages, including public coins as initial messages. This bounds the final information by $n I(U;Y\mid J)+I(X^n;F\mid U^n)$.
+
+For keys with disagreement $\epsilon\le1/2$ and alphabet $\mathcal K$, the final conditional independence and Fano give $H(K_B\mid U^n,F)= H(K_B\mid K_A,U^n,F)\le h_2(\epsilon)+\epsilon\log|\mathcal K|$. Moreover
+\[
+ H(K_B\mid Z^n,F)\le I(U^n;B_0\mid J^n,F)+H(K_B\mid U^n,F).
+\]
+This follows by degrading Eve, adjoining $U^n$ in the entropy identity and using data processing. Taking the infimum proves the rate bound. Almost surely finite discussions follow by truncation, assigning a fixed output on timeout and taking the limit at fixed block length. For $x\ge1$ any reliable secret rate $R$ therefore requires $\liminf I(X^n;F\mid U^n)/n\ge R$, and likewise on Bob's side. For $x<1$ the two class bits alone have identical matched Eve laws with mixed-to-matched mass ratio $x<1$. The binary overlap criterion of \href{https://arxiv.org/abs/1709.05174}{Gohari, G\"unl\"u and Kramer, Theorem 4} gives a positive rate. This discussion leaks zero conditional information since the source factors given $U$. The restricted threshold is $a=1/8$. Using the full letters $L_0,H_0$ instead gives matched geometric mean $\sqrt2$ and mixed geometric mean $x$, yielding the larger sufficient interval $a<\sqrt2/8$. No zero-rate converse for that latter interval's complement follows.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Jef Pauwels, Nicolas Gisin, Renato Renner. \emph{Bipartite Bound Information Exists}. \href{https://arxiv.org/abs/2607.25838v2}{arXiv:2607.25838v2 (2026)}. \href{https://arxiv.org/pdf/2607.25838v2\#page=14}{p. 14}.
+\bibitem{prior2} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\bibitem{prior3} Rudolf Ahlswede, Imre Csiszár. \emph{Common Randomness in Information Theory and Cryptography. I. Secret Sharing}. \href{https://doi.org/10.1109/18.243431}{IEEE Transactions on Information Theory 39 (1993), 1121--1132}.
+\bibitem{prior4} Ueli Maurer, Stefan Wolf. \emph{Unconditionally Secure Key Agreement and the Intrinsic Conditional Information}. \href{https://crypto.ethz.ch/publications/MauWol99a.html}{IEEE Transactions on Information Theory 45 (1999), 499--514}.
+\bibitem{extlit1} Imre Csiszár, János Körner. \emph{Broadcast Channels with Confidential Messages}. \href{https://doi.org/10.1109/TIT.1978.1055892}{IEEE Transactions on Information Theory 24 (1978), 339--348}.
+\bibitem{extlit2} David Sutter, Joseph M. Renes, Renato Renner. \emph{Efficient One-Way Secret-Key Agreement and Private Channel Coding via Polarization}. \href{https://arxiv.org/abs/1304.3658}{arXiv:1304.3658}.
+\end{thebibliography}
+\end{document}

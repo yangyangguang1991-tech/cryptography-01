@@ -1,0 +1,47 @@
+{
+  "id": "A06",
+  "title": "Optimal perturbation by one opposite-sign swap of majority",
+  "topic": "Boolean functions, secret sharing and prediction",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "face-edits"
+  ],
+  "check_suites": [
+    "edits"
+  ],
+  "commands": [
+    {
+      "suite": "edits",
+      "argv": [
+        "verify-majority-edits.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/edits/verify-majority-edits.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Paata Ivanisvili, Xinyuan Xie. Counterexample to majority optimality in NICD with erasures. arXiv:2510.20013v1 (2025)",
+      "url": "https://arxiv.org/abs/2510.20013v1"
+    },
+    {
+      "title": "Pritish Kamath, Ravi Kumar, Pasin Manurangsi. When Majority Fails: Tight Bounds for Correlation Distillation Conjectures. ECCC TR26-063 (2026)",
+      "url": "https://eccc.weizmann.ac.il/report/2026/063/"
+    },
+    {
+      "title": "arXiv 2510.20013",
+      "url": "https://arxiv.org/abs/2510.20013"
+    }
+  ],
+  "scope": "Gopi's boundary construction and the five-dimensional counterexample of Ivanisvili and Xie precede this comparison. It concerns exactly one exchange. It does not optimize arbitrary balanced truth tables. The finite program also compares small dimensions to a larger majority.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-A06",
+  "collection_id": "CRY-01",
+  "statement": "Assume independent fair signs and an independent mask with permutation-invariant law, including independent retention with probability $p$. For odd $n$ exchange the labels of one positive and one negative input of majority. Flipping $u,-u$ with $\\sum u_i=1$ maximizes the erasure prediction bias over this entire class simultaneously for every retention probability $0\\le p\\le1$.",
+  "relation_to_prior_work": "We use the erasure objective studied by Ivanisvili and Xie and by Kamath, Kumar and Manurangsi. The optimization is restricted to exchanging the values at two inputs."
+}

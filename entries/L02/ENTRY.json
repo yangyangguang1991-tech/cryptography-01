@@ -1,0 +1,99 @@
+{
+  "id": "L02",
+  "title": "Optimal certificates and robustness for binary simultaneous guessing",
+  "field": "Local state discrimination and simultaneous guesses",
+  "classification": "Reduction",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "For finite classical questions and one common binary label, an optimal simultaneous guessing strategy and a matching upper certificate can be obtained by a weighted bipartite cut.",
+  "status": "The local marginal perturbation problem uses its own linear constraints, with averaging over orbits of joint linear-program variables when the constraints and prior are invariant. General multi-label conflict graphs need not be bipartite.",
+  "focus": "Every minimum cut avoids internal arcs. Cutting all source arcs costs at most one, whereas any internal arc costs two. Decompose any maximum flow on the observation vertices and sum the opposing-event inequalities with the residual vertex masses.",
+  "start_page": 2,
+  "start_heading": "Binary local simultaneous state discrimination for any number of players",
+  "primary": "papers/binary-guesses/main.pdf",
+  "reading_copy": "L02.pdf",
+  "pages": 10,
+  "papers": [
+    {
+      "path": "papers/binary-guesses/main.pdf",
+      "title": "Binary local simultaneous state discrimination for any number of players",
+      "start": 2,
+      "end": 10,
+      "document": "binary-guesses"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/binary-guesses/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay",
+    "python -B verify.py --supplementary"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/2211.06456v2#page=4",
+    "https://arxiv.org/abs/2211.06456v2",
+    "https://arxiv.org/abs/2111.01209",
+    "https://doi.org/10.4153/CJM-1956-045-5",
+    "https://arxiv.org/pdf/2211.06456v2#page=33"
+  ],
+  "associated_identifiers": [
+    "L01"
+  ],
+  "source_sha256": "f4eafdddde3f85b392ec0375a01cf06040d060c2f3e9f72137a8e625c17316f5",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-L02",
+  "scope": "The local marginal perturbation problem uses its own linear constraints, with averaging over orbits of joint linear-program variables when the constraints and prior are invariant. General multi-label conflict graphs need not be bipartite.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "We use the discrimination model of Majenz et al. and the binary-target setting of Escolà-Farràs et al. The conflict graph is bipartite. The computation applies the max-flow min-cut theorem of Ford and Fulkerson.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/L02/papers/binary-guesses/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "L02.pdf",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/binary-guesses/main.pdf",
+    "papers/binary-guesses/main.tex",
+    "proofs/edge_cases.json",
+    "proofs/edge_cases.py",
+    "proofs/example.py",
+    "reader.html",
+    "record.json",
+    "repro/cuts/verify-binary.py",
+    "repro/cuts/verify-full-ns.py",
+    "repro/cuts/verify-robust.py",
+    "repro/receipts/S031-recalculation.txt",
+    "repro/receipts/cuts/verify-binary.py.txt",
+    "repro/receipts/cuts/verify-full-ns.py.txt",
+    "repro/receipts/cuts/verify-robust.py.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "The invariant perturbation problem allows averaging joint linear-program variables. Simultaneous input symmetry need not allow either party to discard its own local letter. This distinction leaves the exact nonsignalling orbit argument intact.",
+  "checks": "CHECKS.json",
+  "read_sha256": "8f264e53696a81e53cca6ffe7c2755451836ef541f81b473374be0e4a8acf146",
+  "article_source_sha256": "c9b0f2d8794551abcf8893197a25d667886841f4db92a3a9b9152d1d033f0791",
+  "article_pdf_sha256": "923b778a4710f001fe5ea341645284d693efd2803a7d6fd563d5320d07215622",
+  "build_report": "BUILD-REPORT.json"
+}

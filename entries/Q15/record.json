@@ -1,0 +1,74 @@
+{
+  "id": "Q15",
+  "title": "Signed prediction regions for a single receiver",
+  "topic": "Quantum guessing, encryption and moment bounds",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "prediction-balls"
+  ],
+  "check_suites": [
+    "graphs",
+    "weighted"
+  ],
+  "commands": [
+    {
+      "suite": "graphs",
+      "argv": [
+        "verify-graph.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/graphs/verify-graph.py.txt"
+    },
+    {
+      "suite": "weighted",
+      "argv": [
+        "verify-local-graph.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/weighted/verify-local-graph.py.txt"
+    },
+    {
+      "suite": "weighted",
+      "argv": [
+        "verify-weighted-axes.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/weighted/verify-weighted-axes.py.txt"
+    },
+    {
+      "suite": "weighted",
+      "argv": [
+        "verify-weighted-graph.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/weighted/verify-weighted-graph.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. Towards Unconditional Uncloneable Encryption. Quantum 10, 2157 (2026)",
+      "url": "https://doi.org/10.22331/q-2026-07-08-2157"
+    },
+    {
+      "title": "Stephanie Wehner, Andreas Winter. Higher entropic uncertainty relations for anti-commuting observables. arXiv:0710.1185v2",
+      "url": "https://arxiv.org/abs/0710.1185v2"
+    },
+    {
+      "title": "Botteron et al., Quantum 10, 2157, page 12",
+      "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    }
+  ],
+  "scope": "The dimension of the full output and the Schmidt number impose different constraints. To preserve the maximally mixed marginal, mix the orthogonal Pauli planes with their dimension weights and send the plane index. The bias region is marginal and gives no product formula for joint success.",
+  "dependencies": [
+    "NumPy"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-Q15",
+  "collection_id": "CRY-01",
+  "statement": "For one receiver and referee-receiver Schmidt number at most two, the attainable signed biases are exactly $\\{c\\in[-1,1]^K:\\sum_i c_i^2\\le3\\}$. Measurements may be Hermitian contractions. One qubit suffices with a free referee. With a maximally mixed referee we allow a classical record in addition to the qubit.",
+  "relation_to_prior_work": "The anticommuting referee measurements are those of Botteron et al. We study a single receiver's prediction region with a bound on the Schmidt number. Wehner and Winter give the uncertainty bound for anticommuting observables."
+}

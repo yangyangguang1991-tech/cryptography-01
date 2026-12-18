@@ -1,0 +1,2 @@
+{'noncommuting_examples': 160, 'imaginary_roundoff': 1.360601243225399e-17, 'max_corrected': 0.05557031719231463, 'reverse_order_exceeds_one': 0}
+adjoint order and nonunitary projection examples passed

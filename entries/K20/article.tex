@@ -1,0 +1,82 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Scope of harmonic tests},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{K20-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-K20}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.05}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-1.7ex plus -1ex minus -.2ex}{0.8ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Scope of harmonic tests}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+For the four-letter source with finite $x\ge1$, put $H=(\mathbb E[F\mid Z]+\mathbb E[G\mid Z])^2/(4\mathbb E[FG\mid Z])$ for positive scores. At one site $\mathbb E\log H\ge0$. At any length the harmonic inequality $\mathbb E H\ge1$ holds when one score factors over sites and the other is arbitrary. The logarithmic inequality fails even for two product scores. Each strengthening $\mathbb E H^p\ge1$ with $0<p<1$ also has counterexamples.
+\end{abstract}
+
+\section{Mathematical setting}
+In the basic source each side has $q$ light and $q$ heavy letters. A light pair has weight one and a shared Eve label from a Latin square. A matched heavy pair of index $j$ has weight $q$ and the same label $j$. Other heavy pairs are absent. Each ordered light-heavy or heavy-light pair has weight $x$ and its own Eve label. Divide by $2q^2(1+x)$. For four letters the light indices are $0,1$, the heavy letters $2,3$, the Latin square is XOR and $x=8a$. Intrinsic information minimizes $I(X;Y\mid W)$ over channels from Eve's record $Z$ to $W$.
+
+\section{Argument}
+Tensor the feasible maximizers of the one-sided harmonic dual. Conditional independence of the blocks given the opposite word preserves the dual constraints. The one-site logarithmic bound and Jensen's inequality supply the factors of at least one. For the logarithmic counterexample take both scores to be products of $(1,1,3,3)$ at $x=1$ over 512 sites. The expected logarithm is at most $256\log(4/5)+16\log 3<0$. This does not contradict the first-moment inequality.
+
+\newpage \section{Scope and limitations}
+Counterexamples to a stronger test do not settle the harmonic inequality for arbitrary positive functions. The fractional exponent range excludes both endpoints. At $x=1/2$ and $F=G=(1,1,2,2)$ the shared and private labels give $H=9/10$ and $9/8$ with probabilities $2/3$ and $1/3$. Thus $\mathbb E H=39/40<1$, illustrating the importance of the parameter range.
+
+\section{Relation to prior work}
+Renner and Wolf introduced the four-letter candidate. The underlying problem is the binarization question of Khesin, Tung and Vedula. We analyze a restricted family of harmonic tests and the information certified by that family~\cite{prior1,prior2}.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2,cry3,cry4,cry5}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{A logarithmic inequality at one site and its limits for the four-letter source}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K20/papers/logarithmic-test/main.pdf}{CRY-01-K20}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{A sharp tensor remainder and a harmonic test for the four-letter source}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K20/papers/harmonic-remainder/main.pdf}{CRY-01-K20}, \emph{Cryptography, Volume I}.
+\bibitem{cry3} Yang-Guang Yang. \emph{One-sided optimization and a posterior tail bound for the harmonic test}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K20/papers/harmonic-tail/main.pdf}{CRY-01-K20}, \emph{Cryptography, Volume I}.
+\bibitem{cry4} Yang-Guang Yang. \emph{An exchangeable replica for the four-letter source and a one-sided harmonic inequality}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K20/papers/replica/main.pdf}{CRY-01-K20}, \emph{Cryptography, Volume I}.
+\bibitem{cry5} Yang-Guang Yang. \emph{A partial-transpose proof of covariance domination for all powers of a four-letter source}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K20/papers/covariance/main.pdf}{CRY-01-K20}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Andrey Boris Khesin, Andrew Tung, Karthik Vedula. \emph{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. \href{https://arxiv.org/abs/2308.09031v2}{arXiv:2308.09031v2 (2023)}. \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{p. 16}.
+\bibitem{prior2} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\end{thebibliography}
+\end{document}

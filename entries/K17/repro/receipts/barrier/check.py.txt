@@ -1,0 +1,5 @@
+rho=1, c=1, m=8, N=2048, degree=16384: 45 direct comparisons
+rho=9/10, c=1/3, m=10, N=6743, degree=67430: 8 direct comparisons
+448 nonempty contrasts and 64 coefficient lists
+4096 joint word pairs, all four bit masses equal 1/4
+All exact checks passed.

@@ -1,0 +1,1 @@
+PASS {'verified': True, 'tripartite_integer_witness_checks': 204, 'exact_occupation_basis_spans': 380, 'isotropic_marginal_checks': 84, 'max_clifford_keys_in_span_check': 14}

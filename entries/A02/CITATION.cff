@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite CRY-01-A02 in Cryptography, Volume I. Cite the underlying papers separately."
+type: dataset
+title: "CRY-01-A02 — Classical and quantum gaps in three-bit privacy amplification"
+version: "1.0.0"
+authors:
+  - family-names: "Yang"
+    given-names: "Yang-Guang"
+    orcid: "https://orcid.org/0000-0001-9236-7544"
+license:
+  - CC-BY-4.0
+  - MIT
+abstract: "A small example separates average guessing constraints from pointwise posterior bounds. The quantum comparison takes the inverse on the support and can realize equal squared biases with one qubit. The seed is independent of the joint source and side information."
+url: "https://github.com/yangyangguang1991-tech/cryptography-01/tree/main/entries/A02"

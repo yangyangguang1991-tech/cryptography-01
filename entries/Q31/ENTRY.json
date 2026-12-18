@@ -1,0 +1,95 @@
+{
+  "id": "Q31",
+  "title": "Sparse matrices between Boolean layers and Johnson graphs",
+  "field": "Quantum guessing, encryption and moment bounds",
+  "classification": "Scoped result",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "Consider two Boolean layers with source density tending to $\\tau$ and base-two log size budgets per coordinate tending to $r,u$. Delete $a$ elements and insert $b$ elements, for fixed nonnegative integers $a,b$ with $a+b>0$. The maximum incidence norm divided by $n^{a+b}$ tends to $[x(1-x)]^{(a+b)/2}/(a!b!)$, where $0\\le x\\le1/2$ and $H_2(x)=\\min(r,u,H_2(\\tau))$.",
+  "status": "Whole-cube spectral estimates are prior inputs. If either entropy rate is zero, only the normalized leading term vanishes. The argument does not address growing distances or lower-order terms. On the lower branch the inverse binary entropy is convex. The spectral composite is concave. The distance is fixed in the limit.",
+  "focus": "A fixed endpoint pair admits a! b! ordered deletion and insertion paths of the specified kind. Nonnegative kernel comparison is valid before normalization. A zero effective entropy only forces the normalized leading coefficient to vanish.",
+  "start_page": 2,
+  "start_heading": "Sparse matrices between Boolean layers and the spectral profile of Johnson graphs",
+  "primary": "papers/boolean-layers/main.pdf",
+  "reading_copy": "Q31.pdf",
+  "pages": 5,
+  "papers": [
+    {
+      "path": "papers/boolean-layers/main.pdf",
+      "title": "Sparse matrices between Boolean layers and the spectral profile of Johnson graphs",
+      "start": 2,
+      "end": 5,
+      "document": "boolean-layers"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/boolean-layers/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/abs/0807.1679",
+    "https://arxiv.org/abs/1606.07491",
+    "https://arxiv.org/abs/2609.26050",
+    "https://arxiv.org/abs/0807.1679v1",
+    "https://arxiv.org/abs/1606.07491v3",
+    "https://arxiv.org/abs/2609.26050v1"
+  ],
+  "associated_identifiers": [
+    "Q01",
+    "Q32",
+    "Q33"
+  ],
+  "source_sha256": "65fb802f6cb71bd6e6381abfe8ac08d5d613d682fae0c0178b29b8842cedd6af",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-Q31",
+  "scope": "Whole-cube spectral estimates are prior inputs. If either entropy rate is zero, only the normalized leading term vanishes. The argument does not address growing distances or lower-order terms. On the lower branch the inverse binary entropy is convex. The spectral composite is concave. The distance is fixed in the limit.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "We use cube estimates by Samorodnitsky and joint work by Polyanskiy and Samorodnitsky. Here the two layers are linked by $a$ deletions and $b$ insertions. Their sizes can differ by more than one, or coincide.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/direct-encoding/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q31/papers/boolean-layers/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q31/repro/boolean/check.py"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "Q31.pdf",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/boolean-layers/main.pdf",
+    "papers/boolean-layers/main.tex",
+    "reader.html",
+    "record.json",
+    "repro/boolean/check.py",
+    "repro/receipts/boolean/check.py.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "The inverse entropy function on its lower branch is convex. Concavity enters only after composition with the spectral profile. Deletions and insertions have fixed counts in the limiting argument.",
+  "checks": "CHECKS.json",
+  "read_sha256": "b7b1f9c672d63112f4a53490c2d9a2ea35d9f0ab6048ba6ec9564c9ff96338d2",
+  "article_source_sha256": "162eb9af7a6a075fd7fe3eafeab1c1ae3898e4d72d07fa736e4c0a27da3f347e",
+  "article_pdf_sha256": "faf67e14031ea783f2fa38abe9193f96f73e742a6c4989fa5f1d055f0c70eee6",
+  "build_report": "BUILD-REPORT.json"
+}

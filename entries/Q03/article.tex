@@ -1,0 +1,91 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Exact thresholds for moment relaxations at levels two through four},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{Q03-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-Q03}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Exact thresholds for moment relaxations\\ at levels two through four}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+In the signed moment hierarchy the second, third and fourth relaxations coincide with $p_K$ precisely through $K=16,40,70$ respectively. The least successful levels on 2 through 7, 8 through 16, 17 through 40 and 41 through 70 are respectively 1, 2, 3 and 4.
+\end{abstract}
+
+\section{Mathematical setting}
+For the base game let $\Gamma_1,\ldots,\Gamma_K$ be pairwise anticommuting Hermitian involutions on a $d$-dimensional space. They are traceless by conjugation when $K\ge2$. For a one-key encoding we require $\operatorname{Tr}\Gamma_1=0$. A uniform sign $b$ is encoded as $(I+b\Gamma_i)/d$. Before the key $i$ is disclosed, a channel distributes two registers. After learning it, both noncommunicating receivers must output $b$. With uniform keys the reference probability is $p_K=(1+1/\sqrt K)/2$. With prior $\pi$ it is $(1+\|\pi\|_2)/2$. A relaxation can give an upper bound without giving a realizable strategy.
+
+\section{Argument}
+A dual certificate bounds every feasible point. Beyond a cutoff a separately feasible primal functional proves strict slack. The first second-level gap at $K=17$ has value at least $0.621288389342$ against $p_{17}<0.6212679$, so the gap exceeds $0.000020489342$. Four decimal places conceal it. The third-level check uses different integer matrices for the upper and strict regimes. Level four combines the 41 through 70 dual replay with positive rational moment witnesses beginning at 71 and an integer tail comparison.
+
+\section{Scope and limitations}
+Feasible truncated moments need not have a quantum realization. The first relaxation gap cannot identify the first physical counterexample. The bounds quoted here refer to the particular normalization in the papers.
+
+\section{Comparison with the noiseless threshold}
+Conway, Theorem 1(1), p. 8, on the cited December 13 public version, assumes $(K-2)(1-2\gamma)\le2\sqrt K$. With no noise and $K\ge2$ this is $K^2-8K+4\le0$. Its integer range is 2 through 7. This prior result alone supplies neither the range 8 through 70 nor all level thresholds.
+
+\section{Relation to prior work}
+The first-level value is due to Botteron et al., Theorem 9, restated by Botteron, Designolle and Fawzi in Proposition 5.14. Earlier numerical comparisons reached seventeen keys at level two and forty at level three. The rational witness at seventeen distinguishes numerical agreement from equality at level two. Conway's Theorem 1(1) reproduces the noiseless range through seven~\cite{prior1,prior2,prior3,prior4}.
+
+Botteron~\cite{bot2026}, Section 4 and Appendix B.2, also identifies the cutoffs $7,16,40,70$ and treats 71 through 76 at degree five. We give explicit rational witnesses and propagation of strict gaps beyond the cutoffs at the stated levels. A gap at level four is compatible with a degree-five proof of physical equality.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2,cry3,cry4,cry5,cry6,cry7}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{The exact level-two threshold for anticommuting encodings}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q03/papers/level-two/main.pdf}{CRY-01-Q03}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{Exact monogamy values through forty anticommuting tests via a level-three certificate}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q03/papers/forty-tests/main.pdf}{CRY-01-Q03}, \emph{Cryptography, Volume I}.
+\bibitem{cry3} Yang-Guang Yang. \emph{Integer certificates for a strict level-three gap in anticommuting encodings from 41 labels onward}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q03/papers/level-three-gap/main.pdf}{CRY-01-Q03}, \emph{Cryptography, Volume I}.
+\bibitem{cry4} Yang-Guang Yang. \emph{A length-four certificate and recovery of both sign registers for seventy anticommuting tests}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q03/papers/seventy-tests/main.pdf}{CRY-01-Q03}, \emph{Cryptography, Volume I}.
+\bibitem{cry5} Yang-Guang Yang. \emph{The first strict gap at level four occurs at seventy-one keys}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q03/papers/first-gap/main.pdf}{CRY-01-Q03}, \emph{Cryptography, Volume I}.
+\bibitem{cry6} Yang-Guang Yang. \emph{The exact threshold at level four for the signed moment relaxation of the anticommuting game}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q03/papers/level-four/main.pdf}{CRY-01-Q03}, \emph{Cryptography, Volume I}.
+\bibitem{cry7} Yang-Guang Yang. \emph{Exact Certificates Through Sixteen Observables and a Strict Level-Two NPA Gap at Seventeen}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q03/papers/sixteen-observables/main.pdf}{CRY-01-Q03}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. \emph{Towards Unconditional Uncloneable Encryption}. \href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}. \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=12}{p. 12}, \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=17}{Section 4.2}, \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=21}{Theorem 9}.
+\bibitem{prior2} Pierre Botteron, Sébastien Designolle, Omar Fawzi. \emph{Pauli Encodings \& Unclonable Encryption}. \href{https://arxiv.org/abs/2607.28602v2}{arXiv:2607.28602v2 (2026)}. \href{https://arxiv.org/pdf/2607.28602v2\#page=24}{p. 24}, \href{https://arxiv.org/pdf/2607.28602v2\#page=22}{Proposition 5.14}.
+\bibitem{prior3} Clayton Conway. \emph{Exact Operator-Valued NPA Bounds and the 3-dB Unheralded Loss Cliff for Pauli Unclonable Encryption, with Typicality-Sliced Shortened-Hamming Thresholds for Noisy Certified Deletion}. \href{https://doi.org/10.5281/zenodo.25157931}{Zenodo, version 1.0.0 (2026), Theorem 1(1)}. \href{https://doi.org/10.5281/zenodo.25157930}{Concept record}.
+\bibitem{prior4} Miguel Navascués, Stefano Pironio, Antonio Acín. \emph{A convergent hierarchy of semidefinite programs characterizing the set of quantum correlations}. \href{https://arxiv.org/abs/0803.4290}{arXiv:0803.4290 (2008)}.
+\bibitem{bot2026} Pierre Botteron. \emph{The Anticommuting Candidate for Unclonable Encryption Is Insecure}. \href{https://arxiv.org/abs/2612.27196v1}{arXiv:2612.27196v1 (2026)}.
+\end{thebibliography}
+\end{document}

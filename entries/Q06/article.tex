@@ -1,0 +1,86 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Infinite-key limits of the second and third relaxations},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{Q06-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-Q06}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-1.7ex plus -1ex minus -.2ex}{0.8ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Infinite-key limits of the second and third relaxations}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\linespread{0.954}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+Let the number of keys grow with the relaxation level fixed. The limiting value at level two lies in $[0.579982990556,0.579982991141]$. At level three the enclosure is $[0.555608130893996,0.555608130894325]$.
+\end{abstract}
+
+\section{Mathematical setting}
+For the base game let $\Gamma_1,\ldots,\Gamma_K$ be pairwise anticommuting Hermitian involutions on a $d$-dimensional space. They are traceless by conjugation when $K\ge2$. For a one-key encoding we require $\operatorname{Tr}\Gamma_1=0$. A uniform sign $b$ is encoded as $(I+b\Gamma_i)/d$. Before the key $i$ is disclosed, a channel distributes two registers. After learning it, both noncommunicating receivers must output $b$. With uniform keys the reference probability is $p_K=(1+1/\sqrt K)/2$. With prior $\pi$ it is $(1+\|\pi\|_2)/2$. A relaxation can give an upper bound without giving a realizable strategy.
+
+\section{Argument}
+Use the symmetric word representation and separate the leading coefficients of the multiplicity factors. Positive limiting blocks give primal bounds and the dual inequalities bound the opposite endpoints. The interval widths computed directly from the decimal rationals are $5.85\cdot10^{-10}$ and $3.29\cdot10^{-13}$. Level-specific matrices and limiting arguments are in the accompanying papers.
+
+\section{Scope and limitations}
+The enclosures concern the two relaxations. They are neither closed forms nor confidence intervals for a limiting physical score.
+
+\section{Relation to prior work}
+The limiting semidefinite programs are studied by Botteron, Designolle and Fawzi. Their symmetry reduction and numerical estimates are prior work. Exact constraints and certified bounds are identified separately~\cite{prior1,prior2,prior3}.
+
+The upper bound $0.5437938734$ in Botteron~\cite{bot2026}, Theorem 5.2 concerns the physical limit. The two enclosures here take the number of keys to infinity at a fixed relaxation level.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2,cry3,cry4}.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{The exact level-two threshold for anticommuting encodings}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q06/papers/level-two/main.pdf}{CRY-01-Q06}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{Integer certificates for a strict level-three gap in anticommuting encodings from 41 labels onward}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q06/papers/level-three-gap/main.pdf}{CRY-01-Q06}, \emph{Cryptography, Volume I}.
+\bibitem{cry3} Yang-Guang Yang. \emph{The exact threshold at level four for the signed moment relaxation of the anticommuting game}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q06/papers/level-four/main.pdf}{CRY-01-Q06}, \emph{Cryptography, Volume I}.
+\bibitem{cry4} Yang-Guang Yang. \emph{Exact Certificates Through Sixteen Observables and a Strict Level-Two NPA Gap at Seventeen}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q06/papers/sixteen-observables/main.pdf}{CRY-01-Q06}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Pierre Botteron, Sébastien Designolle, Omar Fawzi. \emph{Pauli Encodings \& Unclonable Encryption}. \href{https://arxiv.org/abs/2607.28602v2}{arXiv:2607.28602v2 (2026)}. \href{https://arxiv.org/pdf/2607.28602v2\#page=24}{p. 24}.
+\bibitem{prior2} Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. \emph{Towards Unconditional Uncloneable Encryption}. \href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}.
+\bibitem{prior3} Miguel Navascués, Stefano Pironio, Antonio Acín. \emph{A convergent hierarchy of semidefinite programs characterizing the set of quantum correlations}. \href{https://arxiv.org/abs/0803.4290}{arXiv:0803.4290 (2008)}.
+\bibitem{bot2026} Pierre Botteron. \emph{The Anticommuting Candidate for Unclonable Encryption Is Insecure}. \href{https://arxiv.org/abs/2612.27196v1}{arXiv:2612.27196v1 (2026)}.
+\end{thebibliography}
+\end{document}

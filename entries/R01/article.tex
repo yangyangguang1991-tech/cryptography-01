@@ -1,0 +1,83 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={One-way key thresholds for four-letter and Latin-square sources},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{R01-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-R01}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.055}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{One-way key thresholds\\ for four-letter and Latin-square sources}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+For the Latin-square source the one-way rate in either direction is positive exactly at $x<1/3$. Simulation of the legitimate marginal channel from Eve's marginal channel is possible exactly at $x\ge1/2$. For four letters $x=8a$, giving $1/24$ and $1/16$.
+\end{abstract}
+
+\section{Mathematical setting}
+In the basic source each side has $q$ light and $q$ heavy letters. A light pair has weight one and a shared Eve label from a Latin square. A matched heavy pair of index $j$ has weight $q$ and the same label $j$. Other heavy pairs are absent. Each ordered light-heavy or heavy-light pair has weight $x$ and its own Eve label. Divide by $2q^2(1+x)$. For four letters the light indices are $0,1$, the heavy letters $2,3$, the Latin square is XOR and $x=8a$. Intrinsic information minimizes $I(X;Y\mid W)$ over channels from Eve's record $Z$ to $W$.
+
+\section{Argument}
+Write $t=x/(1+x)$. Generating a weak auxiliary locally from the class bit, followed by one-way reconciliation and privacy amplification, at correlation $\epsilon$ produces an information advantage of $((1-2t)^2-t)\epsilon^2/(2\ln2)+O(\epsilon^4)$. This is positive at $t<1/4$. For simulation a shared label $j$ can emit only its own heavy symbol and light outputs. Their probability capacities are $x$ and $x/q$ per light output. Summing requires $2x\ge1$. At that point send one half to the matching heavy symbol and distribute the other half uniformly over lights. Complete each row using the private cross labels.
+
+For the intermediate region merge light inputs. Eve sees the merged input with probability $t$ and otherwise a label uniform on light input and deterministic on heavy input. At $t=1/4$ the less-noisy comparison reduces by entropy differentiation and completing squares to $1-\mathbb E[(4k-2)/(3k^2-2k+1)]\ge0$ over heavy-to-light prior ratios $k$. This follows termwise from $3(k-1)^2\ge0$. Interpolate to $t=1/3$ by convexity of Bob's mutual information and affinity on Eve's flagged side.
+
+\ifnum\value{page}=1\relax\newpage\fi
+\section{Scope and limitations}
+For four letters the interval $1/24\le a<\sqrt2/8$ has zero one-way rate but positive two-way rate using the external two-symbol witness in Appendix H of Pauwels, Gisin and Renner. Simulation requires more noise than vanishing one-way rate.
+
+\section{Relation to prior work}
+Renner and Wolf introduce the candidate discussed in Appendix H of Pauwels, Gisin and Renner. The one-way rate formula is due to Csiszár and Körner and Ahlswede and Csiszár, as stated in Sutter, Renes and Renner, Theorem 2. We distinguish positivity from channel simulation for Latin-square sources~\cite{prior1,prior2,prior3,prior4,prior5}.
+
+\paragraph{Supporting manuscript.} See~\cite{cry1} for details and the scope of the argument.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Latin-square sources, information and communication}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/R01/papers/latin-sources/main.pdf}{CRY-01-R01}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Jef Pauwels, Nicolas Gisin, Renato Renner. \emph{Bipartite Bound Information Exists}. \href{https://arxiv.org/abs/2607.25838v2}{arXiv:2607.25838v2 (2026)}. \href{https://arxiv.org/pdf/2607.25838v2\#page=14}{p. 14}.
+\bibitem{prior2} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\bibitem{prior3} Rudolf Ahlswede, Imre Csiszár. \emph{Common Randomness in Information Theory and Cryptography. I. Secret Sharing}. \href{https://doi.org/10.1109/18.243431}{IEEE Transactions on Information Theory 39 (1993), 1121--1132}.
+\bibitem{prior4} Imre Csiszár, János Körner. \emph{Broadcast Channels with Confidential Messages}. \href{https://doi.org/10.1109/TIT.1978.1055892}{IEEE Transactions on Information Theory 24 (1978), 339--348}.
+\bibitem{prior5} David Sutter, Joseph M. Renes, Renato Renner. \emph{Efficient One-Way Secret-Key Agreement and Private Channel Coding via Polarization}. \href{https://arxiv.org/abs/1304.3658}{arXiv:1304.3658}.
+\end{thebibliography}
+\end{document}

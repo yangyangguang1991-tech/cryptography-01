@@ -1,0 +1,148 @@
+{
+  "identifier": "CRY-01-K18",
+  "version": "1.0.0",
+  "author": "Yang-Guang Yang",
+  "scope": "Project manuscripts and original research data use CC BY 4.0. Software and embedded code use MIT. Preserve the terms of third-party material. This record and its own checksum inventory are excluded. Entry folders have separate inventories.",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "56d1bbf937bf04796682060cc1cd22375a8dd258902745c64955df0960dd69a8",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "ffd5b54debcd179ec73a22702103eba0ce175ff103486f01b5f22c5bd752075e",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "BUILD-REPORT.json",
+      "sha256": "a199f15368cda5a1af38d098e78c5ec36693a1307f4d63bfb6734be7a36ee239",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "BUILD.md",
+      "sha256": "3ef84dceedbd83188f8e9135f01e11f1d7bfcce022f4f347106d43e889711d0a",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "CHECKS.json",
+      "sha256": "982a2f2062e810b8dde3a62bfffa4f0156af05e45a41aeb2d555566a91ff7100",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "CITATION.cff",
+      "sha256": "edfea41aa39a298e35ac4c8f12a05b673cce6140e96f408fef3841ff5084162e",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "ENTRY.json",
+      "sha256": "92a64dbb4fe452e66ad00a40d260f1b7bb088a8b323597b553be4d074d0ea1e5",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "EVIDENCE.md",
+      "sha256": "468dba1e1fa2dc6c1e944308deb29d96a893aeeefff6804d20236b2097237cfe",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "K18.pdf",
+      "sha256": "920a711cb313c7f12787726ffd879607690f990e81c74c3b3c768b455282aa52",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "3496e9a30540f1b431e23ab277c46c755b2737d03e2ffe1ff7c396840b46fafb",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "LICENSES/CC-BY-4.0.txt",
+      "sha256": "9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "LICENSES/MIT.txt",
+      "sha256": "403c71a26cd611fad2f1dbbc8ee7e95fe1160a468fd66a9efedbd9b3171d876b",
+      "license": "MIT"
+    },
+    {
+      "path": "README.md",
+      "sha256": "a8ffc69c6351031c787eee97d18ac2d93c5277f322e94a38d1ec445b4e909435",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "REFERENCES.md",
+      "sha256": "b9ec61b6b34156a1055486881a78192a3ca31bd14d3edc958a0e2a97744e55ed",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "REPRODUCE.md",
+      "sha256": "fa994842c4ef54f44f8cc852357e6515931df9ea0981eca074c11eea1995bc9d",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "REVIEW.md",
+      "sha256": "6305866b7bb138dba58c9ca6d1e3ec0125aaf82b3b8bd62249bd87a059170a7a",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "RIGHTS.md",
+      "sha256": "c34aa1967cc9bf7eb0270ceec5837feb604cc263b1960cb418a1970293259467",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "THIRD_PARTY.md",
+      "sha256": "0849dff5e676c792cb589a9948c9e682a43a812f4b8ddd9922450875ae17e532",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "article.pdf",
+      "sha256": "0051fed311e436f29ddcb70de4ea9452d022b9d5ae9f14b17c1e64b05f062606",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "article.tex",
+      "sha256": "3cf2ba5e4adf1aa5b63b636dac4f92225bae4831456b35d477352e491d0dd956",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "papers/uniform-approximation/main.pdf",
+      "sha256": "686038dcd9beeafd154963fabfc1b174f92108fb29f536f7969fc5af29201a3a",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "papers/uniform-approximation/main.tex",
+      "sha256": "e589e7d5ec5d31404bc4b26bc1dcd52674968845563d60b083200f773e2d927c",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "reader.html",
+      "sha256": "4b37e15f03c7fbe6cb16419be6d13b36ef430631cd7215458680d9c254e40a4b",
+      "license": "CC-BY-4.0 AND MIT"
+    },
+    {
+      "path": "record.json",
+      "sha256": "bacd15bbd00986b9e01ab8870852c0efc1ab082bac503e354eccd3c37d0b5a6a",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "repro/manuscript-tests/uniform-approximation.cjs",
+      "sha256": "3e3044b6f16c58db561f88e5dfa9d96043f4e504891a366772bc2a5eee808917",
+      "license": "MIT"
+    },
+    {
+      "path": "repro/receipts/manuscript-tests/uniform-approximation.cjs.txt",
+      "sha256": "616dc8a3fef2d2b9bc019064724f6927c91da06761ddb860499f21ca699e7e59",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "49cffda6dac0c909084aa516875d8c776354053060e9e435b23364aa45bdf3b3",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "verify.py",
+      "sha256": "6992e70f7cde3f81754aee915cc77448f9e4712fa2e6ab060c31f0fce0aca003",
+      "license": "MIT"
+    }
+  ]
+}

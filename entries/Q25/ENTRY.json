@@ -1,0 +1,86 @@
+{
+  "id": "Q25",
+  "title": "A partial-transpose criterion for assisted Bell guessing",
+  "field": "Quantum guessing, encryption and moment bounds",
+  "classification": "Bounds",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "Let the source be separable across $RA:FB$, where the $d$-dimensional systems $R,F$ are measured in a maximally entangled basis. For every helper outcome $g$ assume that the partial transpose of the joint effect $E_g$ on $AB$ with respect to $A$ is nonnegative on all vectors of Schmidt rank at most two. The average guessing probability is then at most $1/d$.",
+  "status": "The score $10/19$ in the postselected example is conditional. The herald probability and a rule on failure would be needed for an unconditional comparison.",
+  "focus": "Move the transpose on the specified subsystem after decomposing into product summands. The interference test involves rank at most two there. The heralded value cannot be substituted for an average including failure.",
+  "start_page": 2,
+  "start_heading": "Partial transpose and Schmidt-rank-two tests for Bell guessing",
+  "primary": "papers/partial-transpose/main.pdf",
+  "reading_copy": "Q25.pdf",
+  "pages": 7,
+  "papers": [
+    {
+      "path": "papers/partial-transpose/main.pdf",
+      "title": "Partial transpose and Schmidt-rank-two tests for Bell guessing",
+      "start": 2,
+      "end": 7,
+      "document": "partial-transpose"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/partial-transpose/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12",
+    "https://doi.org/10.22331/q-2026-07-08-2157",
+    "https://arxiv.org/abs/quant-ph/9604005"
+  ],
+  "associated_identifiers": [],
+  "source_sha256": "d96117f74df19fe0a90d9b124f5d24f43646e6fbd86d02ce8f84c3e4f11e8f0d",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-Q25",
+  "scope": "The score $10/19$ in the postselected example is conditional. The herald probability and a rule on failure would be needed for an unconditional comparison.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "We study a Bell-sign task related to the game of Botteron et al. The partial-transpose hypothesis applies to the indicated effect and source decomposition. We distinguish the Peres criterion on states from a condition on an effect.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q25/papers/partial-transpose/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "Q25.pdf",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/partial-transpose/main.pdf",
+    "papers/partial-transpose/main.tex",
+    "reader.html",
+    "record.json",
+    "repro/ppt/check.py",
+    "repro/receipts/ppt/check.py.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "The probability of a successful trigger divided by the trigger probability is $(10/1764)/(19/1764)=10/19$. The cut for source separability is $RA:FB$. A complete decision rule also specifies what happens without a trigger.",
+  "checks": "CHECKS.json",
+  "read_sha256": "d4794c84d6f2bd97c187efe55f9230b718264bca4f29c292ddde7d64d89b9484",
+  "article_source_sha256": "9afc10dfd596276554764b3dc53bfd6e1f71bdbc18c5fc3a509468cbba57e01a",
+  "article_pdf_sha256": "beae9bb26ed4f33be2fb5abb09f85e983835a86d4aa9b8ca00cb7e7610f63ae3",
+  "build_report": "BUILD-REPORT.json"
+}

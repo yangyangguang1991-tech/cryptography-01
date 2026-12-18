@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite CRY-01-H03 in Cryptography, Volume I. Cite the underlying papers separately."
+type: dataset
+title: "CRY-01-H03 — Hit counts and fractional covers of hidden sets"
+version: "1.0.0"
+authors:
+  - family-names: "Yang"
+    given-names: "Yang-Guang"
+    orcid: "https://orcid.org/0000-0001-9236-7544"
+license:
+  - CC-BY-4.0
+  - MIT
+abstract: "Fractional hitting controls the minimum combined cap for isolated audits. The separation from one informed prover uses a common family of three singleton alternatives."
+url: "https://github.com/yangyangguang1991-tech/cryptography-01/tree/main/entries/H03"

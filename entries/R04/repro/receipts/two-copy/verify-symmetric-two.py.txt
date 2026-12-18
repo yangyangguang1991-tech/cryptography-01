@@ -1,0 +1,1 @@
+[{"copies": 1, "unordered_nonempty_disjoint_pairs": 25, "strictly_below": 19, "equal": 6, "strictly_above": 0}, {"copies": 2, "unordered_nonempty_disjoint_pairs": 21457825, "strictly_below": 21453519, "equal": 4306, "strictly_above": 0}]

@@ -1,0 +1,1 @@
+{"K": 4096, "lower": "22763184127842259/40960000000000000", "positive_endpoint_signs": [1, 1], "positive_pivots": 7, "strictly_concave": true, "transfer": "27781665601761/50000000000000", "upper": "45528644371695869/81920000000000000", "verified": true, "zero_remainder": 2}

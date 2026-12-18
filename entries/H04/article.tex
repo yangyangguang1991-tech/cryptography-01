@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Adaptive lists for one hidden anomaly position},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{H04-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-H04}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Adaptive lists for one hidden anomaly position}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+For $1\le d\le m$ and $0<q<1$, one port among $m$ always answers one. All other ports answer independent Bernoulli $q$ bits. With at most $T$ adaptive queries and a list of size $d$, the maximum prior hit probability is $\sum_{j=1}^m\pi_{(j)}\Pr(Z\ge j-d)$, with descending prior masses and $Z$ binomial with parameters $T,1-q$.
+\end{abstract}
+
+\section{Mathematical setting}
+The index $I$ of the unique exceptional port has known prior $\pi$. Each query selects one port using the previous answers and private randomization. Port $I$ always returns one. Every other call uses a fresh Bernoulli coin of parameter $q$. After at most $T$ calls the player returns a list $L$ of $d$ distinct indices. The objective is $\Pr(I\in L)$. The later comparison of first messages concerns a separate simulation question.
+
+\section{Argument}
+Under the all-background reference law, maintain the likelihood-weighted prior masses. A zero deletes the queried weight and a one divides it by $q$. At zero remaining steps take the sum of the largest $d$ weights. Induct using the decreasing coefficients $\Pr(Z\ge j-d)$. An exchange of the queried rank into the top $d$ cannot reduce the weighted sum. Querying a largest weight realizes the recursion by retaining its rank on success and shifting lower weights up on failure. For a uniform prior permutation symmetry gives minimax value $\mathbb E\min(m,d+Z)/m$.
+
+\section{Scope and limitations}
+For a message reporting the sole exceptional index, the optimal simulation distance is one minus the value at $d=1$. This equality concerns that first message. Additional messages can carry further distinguishing information.
+
+\section{Relation to prior work}
+The underlying detection problem is a finite special case motivated by sample verification. The objective is to include one hidden position in a list of prescribed size~\cite{prior1}.
+
+\paragraph{Supporting manuscript.} See~\cite{cry1} for details and the scope of the argument.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Adaptive lists for a single forced port}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/H04/papers/ranked-lists/main.pdf}{CRY-01-H04}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}.
+\end{thebibliography}
+\end{document}

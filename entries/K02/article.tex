@@ -1,0 +1,85 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Zero-mass rows in KTV Theorem 7.2},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{K02-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-K02}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.02}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-1.7ex plus -1ex minus -.2ex}{0.8ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Zero-mass rows in KTV Theorem 7.2}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+Possible correction to the proof of Khesin, Tung and Vedula, Theorem 7.2. For $m_{iw}=\Pr(X=i,W=w)$ and $q_{iw}=\Pr(X=i,B=0,W=w)$ test $m_{iw}q_{jw}=m_{jw}q_{iw}$. A zero row needs no conditional probability.
+\end{abstract}
+
+\section{Mathematical setting}
+In the basic source each side has $q$ light and $q$ heavy letters. A light pair has weight one and a shared Eve label from a Latin square. A matched heavy pair of index $j$ has weight $q$ and the same label $j$. Other heavy pairs are absent. Each ordered light-heavy or heavy-light pair has weight $x$ and its own Eve label. Divide by $2q^2(1+x)$. For four letters the light indices are $0,1$, the heavy letters $2,3$, the Latin square is XOR and $x=8a$. Intrinsic information minimizes $I(X;Y\mid W)$ over channels from Eve's record $Z$ to $W$.
+
+\section{Argument}
+On page 17 let $\alpha=\Pr(1\mid0)$ and $\beta=\Pr(0\mid1)$ on the shared labels. Table I prints $(1-\alpha,\beta)$ in the heavy cells $(2,2),(3,3)$. Table II repeats those two entries. A single stochastic channel with the stated light rows requires $(\alpha,1-\beta)$ in Table II. Reading both heavy pairs literally forces $\alpha=\beta=1/2$, incompatible with a zero transition.
+
+Take $a=1/4$, $t=1$ and $b=(0,4,8,15)/15$. Keep the shared labels. In order $02,03,12,13,20,21,30,31$, transfer fractions $(3,4,7,0,0,14,0,0)/14$ and $(4,3,0,7,0,0,14,0)/14$ to the two outputs. Keep residuals private. Omitting scale $1/24$, the two tables are the outer products of $(2,2,4,0)$ with $(2/5,3/5)$ and $(2,2,0,4)$ with $(1/2,1/2)$. Each has a missing heavy row although both outputs occur. The ratio comparison on pages 17 and 18 would require four positive denominators.
+
+Here $a$ is the printed parameter. Rescaling a heavy entry from $1/4$ to $2$ multiplies the cross mass by eight as well. Inserting $x=8a=2$ instead in the proposed rule gives $(0,1,2,9)/9$. The filtering paper gives an erasure for this reading too. Neither single example proves the universal statement.
+
+\newpage \section{Scope and limitations}
+This is an interpretation-dependent erratum candidate. The computed table invalidates the proposed witness only. It is the separate all-rules construction in the accompanying filtering paper that addresses the universal claim under this interpretation of stochastic processing. No acceptance of a correction by the authors or publisher is asserted.
+
+\section{Interpretation of the tables}
+Under the channel reading the heavy rows in the second table are complementary to those in the first. The proposed correction concerns this specific interpretation. A particular null row by itself would not establish the general channel construction.
+
+\section{Relation to prior work}
+Renner and Wolf introduced the four-letter candidate. Theorem 7.2 and the displayed tables are due to Khesin, Tung and Vedula. The possible correction concerns zero-mass rows and the conventions used to define conditional probabilities. It remains a proposed clarification~\cite{prior1,prior2}.
+
+\paragraph{Supporting manuscript.} See~\cite{cry1} for details and the scope of the argument.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Binary filtering of the Renner--Wolf source and conditional independence}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K02/papers/filtering/main.pdf}{CRY-01-K02}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Andrey Boris Khesin, Andrew Tung, Karthik Vedula. \emph{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. \href{https://arxiv.org/abs/2308.09031v2}{arXiv:2308.09031v2 (2023)}. \href{https://arxiv.org/pdf/2308.09031v2\#page=17}{p. 17}, \href{https://arxiv.org/pdf/2308.09031v2\#page=19}{p. 19}, \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{p. 16}, \href{https://arxiv.org/pdf/2308.09031v2\#page=18}{p. 18}.
+\bibitem{prior2} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\end{thebibliography}
+\end{document}

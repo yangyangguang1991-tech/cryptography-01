@@ -1,0 +1,51 @@
+{
+  "id": "A01",
+  "title": "Worst-case inner-product extraction with biased seeds in four regimes",
+  "topic": "Boolean functions, secret sharing and prediction",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "extraction"
+  ],
+  "check_suites": [
+    "walsh"
+  ],
+  "commands": [
+    {
+      "suite": "walsh",
+      "argv": [
+        "walsh.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/walsh/walsh.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Marco Tomamichel, Christian Schaffner, Adam Smith, Renato Renner. Leftover Hashing Against Quantum Side Information. arXiv:1002.2436v1 (2010)",
+      "url": "https://arxiv.org/abs/1002.2436v1"
+    },
+    {
+      "title": "Jack Doerner, Lawrence Roy. Tighter Bounds for the Oblivious Bit-Fixing Inner Product Extractor on Biased Seeds. ITC 2026, LIPIcs 385, 1:1–1:23",
+      "url": "https://doi.org/10.4230/LIPIcs.ITC.2026.1"
+    },
+    {
+      "title": "Masahito Hayashi, Toyohiro Tsurumaru. More Efficient Privacy Amplification With Less Random Seeds via Dual Universal Hash Function. IEEE Transactions on Information Theory 62 (2016), 2213–2232",
+      "url": "https://doi.org/10.1109/TIT.2016.2526018"
+    },
+    {
+      "title": "arXiv 1002.2436",
+      "url": "https://arxiv.org/abs/1002.2436"
+    }
+  ],
+  "scope": "Independence is imposed throughout the optimization. A pointwise bound on the largest posterior atom implies the same bound on average guessing probability. The reverse need not hold. A distance bound proved under the pointwise hypothesis need not extend to the average constraint alone. The finite check enumerates all quadruples for three and four bits.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-A01",
+  "collection_id": "CRY-01",
+  "statement": "Let $X\\in\\mathbb F_2^n$ have $H_{\\min}(X)\\ge2$, where $n\\ge3$ and $t=2^{n-3}$. Assume $S\\in\\mathbb F_2^n\\setminus\\{0\\}$ is independent of $X$ and $\\max_s\\Pr[S=s]\\le c$ with $1/(8t-1)\\le c\\le1$. Twice the largest total variation distance of $(S,S\\cdot X)$ from $(S,U_1)$ is successively $(3t-1)c$, $(1+(t-1)c)/2$, $(2t-1)c$ and $1$. The transitions occur at the reciprocals of $5t-1$, $3t-1$ and $2t-1$, in that order. For $t=1$ the last transition is at the endpoint $c=1$.",
+  "relation_to_prior_work": "We use the quantum hashing benchmark of Tomamichel et al. Hayashi and Tsurumaru study nonuniform seeds. Doerner and Roy treat biased seeds for oblivious bit-fixing sources. Here the source varies over all laws with the prescribed min-entropy, and the independent seed varies under an atom cap."
+}

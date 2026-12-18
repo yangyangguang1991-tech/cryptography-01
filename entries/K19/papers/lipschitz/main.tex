@@ -1,0 +1,318 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={A Lipschitz bound for all tensor powers of the four-letter source},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{lipschitz-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 090}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\title{A Lipschitz bound for all tensor powers of the four-letter source}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We prove a Lipschitz estimate for tensor powers of the four-letter source. The argument compares observable contrasts under successive disclosures and gives a necessary condition for divergence of the corresponding sequence of bounds.
+\end{abstract}
+
+\section*{Relation to prior work}
+Renner and Wolf proposed the four-letter distribution. Khesin, Tung and Vedula developed the binarization questions for this source in Section 7. The hypotheses on the local rules and on the processing of the side information are specified here for each result~\cite{prior1,prior2}.
+
+\noindent
+We sharpen the smooth-witness bound in the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K17/papers/smooth-witnesses/main.pdf}{companion note}. A choice between two one-sided trials avoids all second derivatives. This proof is independent of the earlier descent argument.
+
+\paragraph{Problem.} Use the source of \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{Khesin, Tung and Vedula, Conjecture 7.1}, with $x=8a$. In units of $1/[8(1+x)]$ the masses and Eve labels are
+\[
+\begin{array}{c|cccc}
+ X\backslash Y&0&1&2&3\\\hline
+ 0&1(0)&1(1)&x[02]&x[03]\\
+ 1&1(1)&1(0)&x[12]&x[13]\\
+ 2&x[20]&x[21]&2(0)&0\\
+ 3&x[30]&x[31]&0&2(1)
+\end{array}
+\]
+The words $X,Y,Z$ consist of $n$ independent copies. Alice and Bob use private randomness to output bits of respective probabilities $f=f(X)$ and $g=g(Y)$. A positive value of
+\[
+ \mathcal D=\E_Z\min_{t\in[0,1]}
+       w(t)\E[(f-t)(g-T(t))\mid Z]
+\]
+excludes every erasing channel chosen by Eve for this pair. Indeed after erasure one could take $t$ to be the conditional mean of $f$ at Eve's output, giving expected score zero. In the polynomial dual formulation, $w>0$ is normalised by $\max w=1$ and $T$ is an increasing homeomorphism of $[0,1]$. We now allow Lipschitz weights and bi-Lipschitz $T$.
+
+\begin{theorem}\label{lip}
+Let $w_0=\min w$, $K=\Lip(w)$, $m=1/\Lip(T^{-1})$, $M=\Lip(T)$ and $L=\max(1/w_0,K,1/m,M)$. Uniformly over arbitrary blocklengths $n$ and arbitrary stochastic rules,
+\[
+                x\ge1+8L^6\qquad\Longrightarrow\qquad\mathcal D\le0.
+\]
+It suffices more generally that $x\ge2$ and
+\[
+ 2(1-w_0)\rho\max(1/m,M)
+       +K(1+1/M)\sqrt{\frac{\rho M}{2m}}\le w_0,
+ \qquad \rho=\frac1{x-1}.
+\]
+\end{theorem}
+In particular every polynomial certificate of this form must have $L>((x-1)/8)^{1/6}$. This excludes uniform conditioning of such witnesses if there are counterexamples at arbitrarily high noise. The conjecture allows the putative witnesses to vary with $x$ without any conditioning bound.
+
+\section*{Contrasts in an observable record}
+Mark a position active for a parenthesised label and, independently, with probability $1/x$ on a bracketed label. The record $R$ contains the active set $A$, signs $h_i$ for $i\in A$, and the light side at every inactive position. Letters $0,1$ are light and $2,3$ heavy. Active signs are $+1,-1$ on shared labels $0,1$ respectively, or the sign of the heavy letter ($+1$ for 2 and $-1$ for 3) on a bracketed cell. Denote by $I$ and $J$ the inactive positions where respectively Alice and Bob are light. The coordinates are independent, with per-position probabilities
+\[
+ r=\Pr(i\in A)=\frac2{1+x},\qquad
+ q=\Pr(i\in I)=\Pr(i\in J)=\frac{1-r}{2},
+ \qquad \frac r{4q}=\rho .
+\]
+The active signs are conditionally fair. At inactive positions the two letters are independent uniform letters in their classes given the record. Each active coordinate has conditional joint table
+\[
+ m_hm_h^{\mathsf T}+\frac h4\ell\ell^{\mathsf T},\qquad
+ m_h=(1,1,1+h,1-h)^{\mathsf T}/4,\qquad
+ \ell=(1,-1,0,0)^{\mathsf T}/2,
+\]
+by adding its cells. Write $m_i^X,m_i^Y$ for each conditional marginal. For $U\subseteq[n]$ define
+\[
+ F_U=\sum_{u\in\{0,1,2,3\}^n} f(u)
+        \prod_{i\in U}\ell(u_i)\prod_{i\notin U}m_i^X(u_i),
+\]
+and define $G_U$ by using $g,m^Y$. These coefficients depend only on the record outside $U$. Write $a=F_\varnothing,b=G_\varnothing$ for the conditional means. With $h_S=\prod_{i\in S}h_i$, expanding the product table gives
+\[
+ D_R=\cov(f,g\mid R)=\sum_{\varnothing\ne S\subseteq A}
+             4^{-|S|}h_S F_S G_S,\qquad \E D_R=0.
+\]
+The last equality uses the fair signs on $S$. Put
+\[
+ E_f=\sum_{U\ne\varnothing}q^{|U|}\E F_U^2,\qquad
+ E_g=\sum_{U\ne\varnothing}q^{|U|}\E G_U^2 .
+\]
+For $x\ge2$ we have
+\begin{equation}\label{dc}
+ \E |D_R|\le\sum_{U\ne\varnothing}(r/4)^{|U|}\E |F_U G_U|
+           \le \tfrac{\rho}{2}(E_f+E_g).
+\end{equation}
+
+\section*{Revealing one side at a time}
+Given $R$, Eve can additionally read the independent fair signs $\sigma_i$ of Alice's light letters on $I$ from her private cell labels. Put $\sigma_V=\prod_{i\in V}\sigma_i$. The conditional means become $a+u,b$ with
+\[
+ u=\sum_{\varnothing\ne V\subseteq I}\sigma_V F_V,\qquad
+ \E[u\mid R]=0,\qquad \E[u^2\mid R]=U_f:=\sum_{\varnothing\ne V\subseteq I}F_V^2,\qquad
+ \E U_f=E_f.
+\]
+The identities follow by replacing the uniform light marginal at $i$ by that marginal plus $\sigma_i\ell$. The same expansion on the active covariance terms gives conditional covariance $D_R+B_X$ where
+\[
+ B_X=\sum_{\substack{\varnothing\ne V\subseteq I\\\varnothing\ne S\subseteq A}}
+      \sigma_V4^{-|S|} h_S F_{V\cup S}G_S,\qquad \E[B_X\mid R]=0.
+\]
+We claim
+\begin{equation}\label{error}
+                 \E B_X^2\le (\rho/2) E_g .
+\end{equation}
+Indeed, under Alice's conditional product marginal, at each active or Alice-light inactive site use the function $(1,-1,0,0)$ divided by the square root of the light probability. These functions have zero mean and unit norm. Their different products are orthonormal, giving
+\[
+ \sum_{V\subseteq I,S\subseteq A}2^{-|S|}F_{V\cup S}^2\le1.
+\]
+By orthogonality of the $\sigma_V$, the conditional second moment of $B_X$ is the squared norm of the matrix with entries $4^{-|S|} h_S(r/q)^{|S|/2}F_{V\cup S}$ applied to the vector with entries $(q/r)^{|S|/2}G_S$, over nonempty $V,S$. Its squared Hilbert--Schmidt norm is
+\[
+ \sum_{V,S}(\rho/2)^{|S|}2^{-|S|}F_{V\cup S}^2\le\rho/2.
+\]
+The vector has expected squared norm $E_g$ by independence from the record on $S$. This proves \eqref{error}. Revealing Bob's light signs on $J$ instead gives means $a,b+v$ and covariance $D_R+B_Y$ with
+\[
+ \E[v\mid R]=\E[B_Y\mid R]=0,\quad \E v^2=E_g,\quad \E B_Y^2\le (\rho/2) E_f .
+\]
+
+\section*{Two trials}
+\begin{proof}[Proof of Theorem~\ref{lip}]
+For the first refinement set $s=T^{-1}(b)$ and $t_X=(a+u+s)/2$. Then
+\[
+ (a+u-t_X)(b-T(t_X))\le-\frac m4(a+u-s)^2 .
+\]
+For the second refinement set $y=b+v$ and
+$t_Y=a+(y-T(a))/(2M)$. This lies between $a$ and $T^{-1}(y)$ since $T$ has Lipschitz constant $M$. In either order of these endpoints,
+\[
+ (a-t_Y)(y-T(t_Y))\le-\frac{1}{4M}(y-T(a))^2 .
+\]
+Both refinements use only $Z$ and private coins of Eve. Their scores thus upper-bound the original minimum on average. Average the two bounds equally. The two displayed negative terms, multiplied by their weights, contribute at most
+\[
+ -\frac{w_0}{8}\left[m E_f+ E_g/M\right],
+\]
+after dropping the nonpositive contributions from the conditional means. For the part involving $D_R$, subtract $(1+w_0)/2$ from both weights since $\E D_R=0$. This part is at most $(1-w_0)\rho(E_f+E_g)/4$ by \eqref{dc}.
+
+For the remaining part we can subtract from $w(t_X)$ its value at $u=0$ when multiplying $B_X$, since $B_X$ is conditionally centred. Using Cauchy--Schwarz and \eqref{error},
+\[
+ |\E[w(t_X) B_X]|\le \frac K2\,\E |u B_X|
+                      \le\frac K2\sqrt{\rho E_f E_g/2}.
+\]
+For the other trial, subtract the value at $v=0$. The corresponding upper bound has an extra factor $1/M$. Therefore, writing $H=m E_f+E_g/M$, we obtain
+\[
+ \mathcal D\le -\frac{w_0}{8}H+\frac{(1-w_0)\rho}{4}(E_f+E_g)
+       +\frac{K(1+1/M)}4\sqrt{\rho E_f E_g/2}.
+\]
+Now $E_f+E_g\le\max(1/m,M)H$ and $\sqrt{E_f E_g}\le\sqrt{M/m}\,H/2$, proving the more general assertion. If $\rho\le1/(8L^6)$, the left side of the sufficient inequality in the theorem is bounded by $1/(4L^5)+1/(2L)<1/L\le w_0$. Thus the result is strict when $H>0$.
+\end{proof}
+
+\paragraph{What a divergent sequence requires.}
+For polynomials of degrees at most $d$, Markov's inequality on $[0,1]$ gives $\Lip(w),\Lip(T)\le2d^2$ under our normalisation. If these degrees are bounded, positive tests as $x\to\infty$ must have $\min(w_0,\min T')\to0$. This is a restriction on the dual witnesses. The source parameter required by the conjecture must be independent of those witnesses as well as of $n,f,g$.
+
+\paragraph{Arithmetic check.}
+The embedded program computes both trial scores directly by enumeration of source cells and independently via the contrast expansions. It checks the two second moments and the averaged score bound. For blocklengths 1 through 3, five choices of $x$, and three rule pairs per setting, the combined suite for both articles made $282585$ comparisons over $1050$ records. The largest discrepancy among the tested identities was below $2\cdot10^{-14}$. To replay, keep the lines beginning with \texttt{\% KL }, remove those five characters and run the result with Node.js. The finite checks supplement the all-length proof.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Andrey Boris Khesin, Andrew Tung, Karthik Vedula. \emph{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. \href{https://arxiv.org/abs/2308.09031v2}{arXiv:2308.09031v2 (2023)}. \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{p. 16}.
+\bibitem{prior2} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\end{thebibliography}
+\end{document}
+% KL "use strict";
+% KL // All raw cells are built here, independently of the tensor formulas.
+% KL function assert(x,s){if(!x)throw Error(s)}
+% KL let seed=98281,checks=0,masks=0,worst=0,sharp=0;
+% KL function uniform(){seed=(Math.imul(seed,1103515245)+12345)>>>0;return seed/4294967296}
+% KL function eq(x,y){checks++;worst=Math.max(worst,Math.abs(x-y));assert(Math.abs(x-y)<1e-9,"identity "+x+" vs "+y)}
+% KL function le(x,y){checks++;assert(x<y+1e-9,"inequality "+x+" vs "+y)}
+% KL const range=n=>Array.from({length:n},(_,i)=>i),sum=a=>a.reduce((x,y)=>x+y,0),zero=n=>range(n).map(()=>0);
+% KL const L=[1,-1,0,0],pos=(v,i)=>Math.floor(v/4**i)%4;
+% KL const pop=n=>n?n%2+pop(n>>1):0;
+% KL function subs(M){let a=[];for(let u=M;u;u=(u-1)&M)a.push(u);return a}
+% KL const coins=t=>t===0?1:t===1?-1:0;
+% KL function source(x,n){
+% KL  let list=[{i:0,j:0,r:0,z:0,m:1}];
+% KL  for(let k=0;k<n;k++){
+% KL    let out=[];
+% KL    function ins(p,i,j,r,z,m){if(m>0)out.push({i:p.i*4+i,j:p.j*4+j,r:p.r*4+r,z:p.z*20+z,m:p.m*m/(8+8*x)})}
+% KL    for(let p of list)for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+% KL      if(i<2&&j<2)ins(p,i,j,i^j,i^j,1);
+% KL      else if(i===j)ins(p,i,j,i-2,i-2,2);
+% KL      else if((i<2)!==(j<2)){
+% KL        ins(p,i,j,Math.max(i,j)-2,4+i*4+j,1);
+% KL        ins(p,i,j,i<2?2:3,4+i*4+j,x-1);
+% KL      }
+% KL    }
+% KL    list=out;
+% KL  }
+% KL  const grids=range(4**n).map(()=>[]);for(let z of list)grids[z.r].push(z);
+% KL  return grids;
+% KL }
+% KL function run(x,n,trials){
+% KL  const grids=source(x,n),N=4**n,q=(x-1)/(2*(x+1)),r=2/(x+1);
+% KL  for(let j=0;j<trials;j++){
+% KL  const f=range(N).map(()=>uniform()),g=range(N).map(()=>uniform());
+% KL  const w=t=>1-0.3*t*(1-t),dw=t=>0.6*t-0.3,T=t=>t+0.35*t*(1-t),dT=t=>1.35-0.7*t;
+% KL  const M=1.35,m=0.65,w0=.925,kap=w0*m/(4*M),c=w0*kap*m/M;
+% KL  const B=.6+2*1.35+.6*(1+1.35)+.7;
+% KL  const eps=Math.min(kap/(2*M),c/(2*B));
+% KL  let scoreX=0,scoreY=0,testX=0,testY=0;let Et=0,Er=0,Ed=0,Eabs=0,Evar=0,Eshort=0,Eval=0,Ev=0,Ef=0,Eg=0,Eh=0,Ez=0;
+% KL  let meanZ=new Map();
+% KL  for(let grid of grids)for(let l of grid){
+% KL    let a=meanZ.get(l.z)||[0,0];a[0]+=l.m;a[1]+=l.m*(f[l.i]+g[l.j]);meanZ.set(l.z,a)
+% KL  }
+% KL  for(let k=0;k<N;k++){
+% KL    let cells=grids[k],p=sum(cells.map(l=>l.m));if(!p)continue;masks++;
+% KL    const E=b=>sum(cells.map(l=>l.m*b(l.i,l.j,l.z)/p));
+% KL    let a=E(i=>f[i]),b=E((i,j)=>g[j]),d=E((i,j)=>f[i]*g[j])-a*b;
+% KL    Et+=p;Ed+=p*d;Eabs+=p*Math.abs(d);
+% KL    let I=0,J=0,A=0;
+% KL    for(let i=0;i<n;i++){let v=pos(k,i);if(v===2)I|=1<<i;else if(v===3)J|=1<<i;else A|=1<<i}
+% KL    function light(x,U){let s=1;for(let i=0;i<n;i++)if((U>>i)&1)s*=coins(pos(x,i));return s}
+% KL    function tensor(h,y){
+% KL      return range(1<<n).map(U=>sum(range(N).map(x=>{
+% KL        let m=h[x];
+% KL        for(let i=0;i<n;i++){
+% KL         let t=pos(k,i),a=pos(x,i);
+% KL         if((U>>i)&1)m*=L[a]/2;
+% KL         else if(t<2)m*=a<2?1/4:a===t+2?1/2:0;
+% KL         else m*=((t===2)!==y)===(a<2)?1/2:0;
+% KL        }
+% KL        return m;
+% KL      })));
+% KL    }
+% KL    let F=tensor(f,false),G=tensor(g,true);
+% KL    eq(a,F[0]);eq(b,G[0]);
+% KL    function sign(U){let s=1;for(let i=0;i<n;i++)if((U>>i)&1)s*=pos(k,i)===1?-1:1;return s}
+% KL    eq(d,sum(subs(A).map(U=>sign(U)*4**(-pop(U))*F[U]*G[U])));
+% KL    let uf=sum(subs(I).map(U=>F[U]**2)),ug=sum(subs(J).map(U=>G[U]**2));
+% KL    let du=i=>sum(subs(I).map(U=>light(i,U)*F[U])),dv=j=>sum(subs(J).map(U=>light(j,U)*G[U]));
+% KL    let dlt=(i,j)=>du(i)+dv(j);
+% KL    eq(0,E(dlt));eq(uf+ug,E((i,j)=>dlt(i,j)**2));
+% KL    eq(uf,E((i,j)=>dlt(i,j)*f[i]));eq(ug,E((i,j)=>dlt(i,j)*g[j]));
+% KL    let bf=sum(subs(I).map(V=>sum(subs(A).map(S=>F[V]*4**(-pop(S))*sign(S)*F[V|S]*G[S]))));
+% KL    let bg=sum(subs(J).map(V=>sum(subs(A).map(S=>G[V]*4**(-pop(S))*sign(S)*G[V|S]*F[S]))));
+% KL    eq(b*uf+a*ug+bf+bg,E((i,j)=>dlt(i,j)*f[i]*g[j]));
+% KL    let pz=z=>meanZ.get(z)[1]/meanZ.get(z)[0];
+% KL    let variance=E((i,j,z)=>(pz(z)-a-b)**2);
+% KL    Evar+=p*variance;
+% KL    Eshort+=p*E((i,j,z)=>(f[i]-pz(z)/2)*(g[j]-pz(z)/2));
+% KL    Ev+=p*(a-b)**2;
+% KL    Ez+=p*sum(range((1<<n)-1).map(V=>((x*r/4)**pop(V+1))*(F[V+1]**2+G[V+1]**2)));
+% KL    Ef+=p*uf;Eg+=p*ug;Eh+=p*(Math.abs(bf)+Math.abs(bg));
+% KL    if(x>=2){
+% KL     let root=(1.35-Math.sqrt(1.35**2-1.4*b))/.7;
+% KL     eq(T(root),b);
+% KL     let xt=i=>(a+du(i)+root)/2, yt=j=>a+(b+dv(j)-T(a))/(2*M);
+% KL     let bX=i=>sum(subs(I).map(V=>sum(subs(A).map(S=>light(i,V)*4**(-pop(S))*sign(S)*F[V|S]*G[S]))));
+% KL     let bY=j=>sum(subs(J).map(V=>sum(subs(A).map(S=>light(j,V)*4**(-pop(S))*sign(S)*G[V|S]*F[S]))));
+% KL     let sx=E((i,j)=>w(xt(i))*(f[i]-xt(i))*(g[j]-T(xt(i))));
+% KL     let sy=E((i,j)=>w(yt(j))*(f[i]-yt(j))*(g[j]-T(yt(j))));
+% KL     eq(sx,E(i=>w(xt(i))*((a+du(i)-xt(i))*(b-T(xt(i)))+d+bX(i))));
+% KL     eq(sy,E((i,j)=>w(yt(j))*((a-yt(j))*(b+dv(j)-T(yt(j)))+d+bY(j))));
+% KL     scoreX+=p*sx;scoreY+=p*sy;testX+=p*E(i=>bX(i)**2);testY+=p*E((i,j)=>bY(j)**2);
+% KL     let t=0,s=1;
+% KL     for(let j=0;j<75;j++){
+% KL      let u=(t+s)/2,v=dw(u)*(a-u)*(b-T(u))-w(u)*(b-T(u)+dT(u)*(a-u));
+% KL      if(v>0)s=u;else t=u;
+% KL     }
+% KL     let df=w(t)*dT(t)-dw(t)*(b-T(t)),dg=w(t)-dw(t)*(a-t);
+% KL     le(c,df);le(c,dg);
+% KL     eq(df*uf+dg*ug-dw(t)*(bf+bg),E((i,j)=>-dlt(i,j)*(dw(t)*(f[i]-t)*(g[j]-T(t))-w(t)*(g[j]-T(t)+dT(t)*(f[i]-t)))));
+% KL     Eval+=p*E((i,j)=>{let u=t+eps*dlt(i,j);le(0,u);le(u,1);return w(u)*(f[i]-u)*(g[j]-T(u))})
+% KL    }
+% KL  }
+% KL  eq(Et,1);eq(Ed,0);le(2*x*Eabs,Ez);le(Ez,Evar);eq(Eshort,-(Ev+Evar)/4);
+% KL  if(x>=2){
+% KL    let rho=1/(x-1),E=Ef+Eg;
+% KL    le(testX,rho*Eg/2);le(testY,rho*Ef/2);le((scoreX+scoreY)/2,-w0*(m*Ef+Eg/M)/8+(1-w0)*rho*E/4+.3*(1+1/M)*Math.sqrt(rho*Ef*Eg/2)/4);
+% KL    le(Eabs,rho*E/2);le(Eh,Math.sqrt(rho/2)*E);
+% KL    le(Eval,((1-w0)*rho/4-eps*(c-.3*Math.sqrt(rho/2))+B*eps**2/2)*E);
+% KL    if(x>=1+512*(1/m)**14){assert(Eval<0,"high noise");sharp++}
+% KL  }
+% KL  }
+% KL }
+% KL for(let x of [1,2,3,8,1e6])for(let n of [1,2,3])run(x,n,3);
+% KL console.log(JSON.stringify({checks,masks,sharp,worst}));
+% KL

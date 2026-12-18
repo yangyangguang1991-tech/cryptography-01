@@ -1,0 +1,2 @@
+Receivers, keys and exact marginal identities: 4 5 20000
+Receivers, keys and exact marginal identities: 4 3 2592

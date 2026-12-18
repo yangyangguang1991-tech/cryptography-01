@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite CRY-01-K19 in Cryptography, Volume I. Cite the underlying papers separately."
+type: dataset
+title: "CRY-01-K19 — Optimal constants for comparing posterior covariances"
+version: "1.0.0"
+authors:
+  - family-names: "Yang"
+    given-names: "Yang-Guang"
+    orcid: "https://orcid.org/0000-0001-9236-7544"
+license:
+  - CC-BY-4.0
+  - MIT
+abstract: "Local quadratic forms and tensor comparisons give sharp constants for posterior covariance bounds. One of the sharpness regimes uses a limiting family."
+url: "https://github.com/yangyangguang1991-tech/cryptography-01/tree/main/entries/K19"

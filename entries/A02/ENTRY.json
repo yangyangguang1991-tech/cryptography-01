@@ -1,0 +1,115 @@
+{
+  "id": "A02",
+  "title": "Classical and quantum gaps in three-bit privacy amplification",
+  "field": "Boolean functions, secret sharing and prediction",
+  "classification": "Scoped result",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "For a uniform nonzero three-bit seed independent of the joint system of the source and its side information, set the guessing-probability budget to $1/4$. The largest distances from a fair inner-product bit with no, classical and quantum information are $1/7$, $9/56$ and $1/(2\\sqrt7)$ respectively. A qubit suffices for the last value.",
+  "status": "The Walsh program checks the two classical statements. The independent quantum argument has separate hypotheses. The three numerical optima refer to this dimension and this entropy budget.",
+  "focus": "The no-information optimum uses four-point supports. A classical conditional posterior can be rescaled by its own largest atom before averaging. Requiring a pointwise cap of 1/4 would exclude the stated three-element posterior. Check the one-qubit example separately from the general Clifford construction.",
+  "start_page": 2,
+  "start_heading": "The two classical optima in dimension three",
+  "primary": "papers/walsh-three/main.pdf",
+  "reading_copy": "A02.pdf",
+  "pages": 10,
+  "papers": [
+    {
+      "path": "papers/walsh-three/main.pdf",
+      "title": "The two classical optima in dimension three",
+      "start": 2,
+      "end": 2,
+      "document": "walsh-three"
+    },
+    {
+      "path": "papers/extraction/main.pdf",
+      "title": "Exact Worst-Case Security of One-Bit Inner-Product Extraction with an Independent Biased Public Seed at One Bit of Conditional Min-Entropy Deficit",
+      "start": 3,
+      "end": 7,
+      "document": "extraction"
+    },
+    {
+      "path": "papers/single-qubit/main.pdf",
+      "title": "A Single Qubit Attains the Exact Three-Bit Inner-Product Extraction Bound",
+      "start": 8,
+      "end": 10,
+      "document": "single-qubit"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/walsh-three/main.tex",
+    "papers/extraction/main.tex",
+    "papers/single-qubit/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/abs/1002.2436",
+    "https://arxiv.org/abs/1002.2436v1",
+    "https://doi.org/10.1109/TIT.2016.2526018"
+  ],
+  "associated_identifiers": [
+    "A01",
+    "A09"
+  ],
+  "source_sha256": "112e181103a89eb7a00c8cd1679d0dc6b4b865d6c00214beab8b7502508966d8",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-A02",
+  "scope": "The Walsh program checks the two classical statements. The independent quantum argument has separate hypotheses. The three numerical optima refer to this dimension and this entropy budget.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "Tomamichel et al. and Hayashi and Tsurumaru supply the privacy-amplification context. We compare three side-information models for one fixed seven-seed ensemble and guessing budget.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/A02/papers/extraction/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/A02/papers/single-qubit/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/A02/papers/walsh-three/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "A02.pdf",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/extraction/main.pdf",
+    "papers/extraction/main.tex",
+    "papers/single-qubit/main.pdf",
+    "papers/single-qubit/main.tex",
+    "papers/walsh-three/main.pdf",
+    "papers/walsh-three/main.tex",
+    "proofs/edge_cases.json",
+    "proofs/edge_cases.py",
+    "reader.html",
+    "record.json",
+    "repro/qubit/verify-qubit-refinement.mjs",
+    "repro/receipts/qubit/verify-qubit-refinement.mjs.txt",
+    "repro/receipts/walsh/walsh.py.txt",
+    "repro/walsh/walsh.py",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "Cardinality is fixed before comparing singleton weights. The classical budget is an average. The quantum examples use normalized Bloch vectors, with the dimension restriction counted separately.",
+  "checks": "CHECKS.json",
+  "read_sha256": "36533e3b8b055e0d155c4737616657ad8a89b35fee2c7a13445bbb41dc5e32a8",
+  "article_source_sha256": "93f898a1f0dd952dfee1883ec0870dbc68af02e926bdd5b7bac721db779fb1c2",
+  "article_pdf_sha256": "10087fdaade52686ad411617d40d1e417b306bfd85d035b0aeb454ce94d1857f",
+  "build_report": "BUILD-REPORT.json"
+}

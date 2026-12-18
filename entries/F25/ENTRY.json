@@ -1,0 +1,106 @@
+{
+  "id": "F25",
+  "title": "Linear question length for Hamming balls of fixed radius",
+  "field": "Distribution testing, zero knowledge and communication",
+  "classification": "Bounds",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "For all Hamming balls of fixed radius on $m$-bit words, normalized column games can preserve the exact value for every prior with question length $\\Theta(m)$ per party at fixed answer length. At radius one, the minimum column dimension $d$ is four for $m=2,3$, and $5\\le d\\le7$ for $m\\ge4$.",
+  "status": "The matrix may be chosen separately for each length. This is a nonuniform statement with constants depending on the radius. For $m\\ge4$ at radius one the exact minimum is left undetermined. The minimum four counts coordinates over the extension field. The question bit length is the dimension times the extension degree.",
+  "focus": "The four-dimensional construction at length three is verified on all 255 nonempty subfamilies. At greater lengths the construction selects matrices separately for each length.",
+  "start_page": 2,
+  "start_heading": "Compressing a hidden subset test without changing its value",
+  "primary": "papers/affine-games/main.pdf",
+  "reading_copy": "F25.pdf",
+  "pages": 13,
+  "papers": [
+    {
+      "path": "papers/affine-games/main.pdf",
+      "title": "Compressing a hidden subset test without changing its value",
+      "start": 2,
+      "end": 7,
+      "document": "affine-games"
+    },
+    {
+      "path": "papers/staged-test/main.pdf",
+      "title": "Two exchanges for private verification of distribution farness",
+      "start": 8,
+      "end": 13,
+      "document": "staged-test"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/affine-games/main.tex",
+    "papers/staged-test/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay",
+    "python -B verify.py --supplementary"
+  ],
+  "references": [
+    "https://arxiv.org/abs/2405.10275",
+    "https://arxiv.org/abs/2405.10275v2"
+  ],
+  "associated_identifiers": [
+    "F14",
+    "F22",
+    "F24"
+  ],
+  "source_sha256": "fbfd4b0bc6976e7ba7afd8a59c3cb24a7646592ccd2ca937c87af02c5eae0934",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-F25",
+  "scope": "The matrix may be chosen separately for each length. This is a nonuniform statement with constants depending on the radius. For $m\\ge4$ at radius one the exact minimum is left undetermined. The minimum four counts coordinates over the extension field. The question bit length is the dimension times the extension degree.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "The Helly theorem for Hamming balls is due to Alon, Jin and Sudakov. We use it as an input to the fixed-radius encoding argument.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F14/papers/staged-test/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F25/papers/affine-games/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F25/papers/staged-test/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "F25.pdf",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/affine-games/main.pdf",
+    "papers/affine-games/main.tex",
+    "papers/staged-test/main.pdf",
+    "papers/staged-test/main.tex",
+    "proofs/planes.py",
+    "reader.html",
+    "record.json",
+    "repro/affine/verify_affine.py",
+    "repro/manuscript-tests/staged-test.cjs",
+    "repro/receipts/S037-recalculation.txt",
+    "repro/receipts/affine/verify_affine.py.txt",
+    "repro/receipts/manuscript-tests/staged-test.cjs.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "Intersections of binary balls agree with the affine test in the stated construction. For radius one in dimension three the 255 nonempty families give a small exhaustive check. The asymptotic estimate holds at fixed radius.",
+  "checks": "CHECKS.json",
+  "read_sha256": "b476215139e1e11d1130b87a28ad8b38d88d4f9342ccda6b72e9f4f3e38003d0",
+  "article_source_sha256": "4ce964f74f510491f5488e56f6bf6b14e2948275c81e02707e43b4f3afa1ecaf",
+  "article_pdf_sha256": "833f30940c6d3b2d618c080d722a8a5794e8eb89637025fb0715bbcc74bca2bc",
+  "build_report": "BUILD-REPORT.json"
+}

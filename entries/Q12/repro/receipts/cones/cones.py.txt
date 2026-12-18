@@ -1,0 +1,1 @@
+{"verified": true, "central_purifications": 60, "arbitrary_state_upper_bounds": 20, "two_group_closed_form_optima": 3, "joint_sectors": 70, "clifford_angle_checks": 44, "physical_three_party_outcome_probabilities": 704, "tolerance": "8e-8"}

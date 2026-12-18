@@ -1,0 +1,134 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Erasure envelopes by ordered Boolean tables},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{face-envelopes-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 050}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\title{Erasure envelopes by ordered Boolean tables}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We determine finite envelopes for the erasure prediction problem on seven and eight independent fair bits. The proof combines a reduction that never decreases any coefficient, exhaustive profile enumeration and explicit attaining functions. The upper bounds require the enumeration as well as the witnesses.
+\end{abstract}
+
+\section*{Relation to prior work}
+Ivanisvili and Xie gave a five-bit counterexample at $p=0.4$. Kamath, Kumar and Manurangsi analyzed the broader majority conjectures. The question here concerns the entire finite envelope for each of two fixed dimensions~\cite{prior1,prior2}.
+
+\section{A coefficientwise monotone reduction}
+A sign $f$ on $n$ fair bits is balanced if half its values are positive. Reveal each bit independently with probability $p$. The quantity to maximize is $\Phi=\E|\E[f\mid\mathrm{view}]|$. The best guessing probability is $(1+\Phi)/2$ by conditional mode choice. Write $x=p/(1-p)$. If $a_k$ sums the absolute signed sums over all faces with $k$ exposed coordinates, then
+\[
+ 2^n(1+x)^n\Phi=\sum_{k=0}^n a_k x^k.
+\]
+This follows by weighting each face by its size and canceling that size against the conditional average.
+
+First sort the two entries along a coordinate with the larger value at bit one. A face hiding the bit keeps its sum. For faces exposing the bit in opposite ways, the sum of their signed sums stays fixed and the separation increases because the absolute value of a sum is bounded by the sum of absolute values. Thus the sum of the two absolute values cannot decrease. Next sort patterns $01,10$ with the larger value at $10$ in every pair of coordinates, earlier coordinate first. If both or neither are revealed the preceding argument applies. If exactly one is exposed, pair the two choices of which one. For the four sums $a,b,c,d$ on $00,01,10,11$ with the remaining information fixed their contribution is
+$|a+b|+|a+c|+|d+b|+|d+c|$.
+Sorting separates $b,c$ at fixed sum. This convex symmetric expression cannot decrease. The two choices have equal weight at each degree. The inequality can be strict. On two bits, sorting the parity sign along its first coordinate gives a dictator and strictly increases the singleton coefficient. What is preserved is the optimum after restricting to sorted signs.
+
+Repeat until stationary. Every actual move increases the total over positive inputs of a linear form with strictly decreasing positive weights, hence the finite procedure stops. Neither sorting changes the number of positive entries. The positive set is then an upset for the order given by dominance of every prefix count of ones. Indeed increasing individual bits and moving ones earlier are exactly the generating moves, as is seen by matching the $j$th one of the smaller vector to the $j$th one of the larger. Both sorts preserve $f(-z)=-f(z)$ in sign notation, because complementation reverses each comparison and negates its two values. These facts justify both the unrestricted and the odd enumeration.
+
+\section{Finite theorem and its proof}
+For $0\le x\le1$ the maximum numerator in dimension seven is the maximum of the following coefficient rows in ascending degree,
+\[
+\begin{split}
+ &(0,280,840,2240,2240,1848,616,128),\\
+ &(0,276,876,2204,2276,1812,620,128),\\
+ &(0,272,904,2168,2312,1784,624,128),\\
+ &(0,264,944,2104,2376,1744,632,128).
+\end{split}
+\]
+In dimension eight the two rows are
+\[
+\begin{split}
+ A&=(0,560,2356,6160,8936,8176,4824,1488,256),\\
+ B&=(0,560,2352,6160,8960,8176,4816,1488,256).
+\end{split}
+\]
+Here and below finite arithmetic is certified by the executable enumerations packaged with the entry. The following gives their proof rules, so the only external operation needed is exact arithmetic on finite lists.
+
+\paragraph{Exhaustion.}
+Store a positive input set as a bit mask indexed by $\sum_i 2^{i-1}x_i$. In one dimension the upset masks are $0,2,3$. To extend, concatenate two smaller masks $L,H$ indexed by the last bit zero and one. Require $L\subseteq H$ and that the lower half of $H$ is contained in the upper half of $L$ under the natural alignment. These are exactly monotonicity in the last bit and the adjacent swap involving it. All other adjacent constraints hold by induction. Filtering by size only at the final step gives every balanced upset once. The counts before balance in dimensions one through seven are $3,5,10,27,119,1173,44315$. A second enumeration chooses an undecided vertex, branches to include its upward closure or exclude its downward closure, discarding a branch if either side exceeds half the cube. The two branches partition all extensions. On reaching half the inputs assigned to one side the other side is forced. The independent eight-bit checker uses this second recursion.
+
+\paragraph{Profiles.}
+For each exposed subset $I$, accumulate $2\ind_{\rm positive}-1$ into bins indexed by the bitwise intersection with $I$. Sum absolute bin totals into $a_{|I|}$. Equivalently, slice on a last bit, add the two signed face sums before taking absolute values when it is hidden, and add their absolute values when exposed. All counts are integers. The seven-bit enumeration gives 1,007 balanced tables with 293 different profiles. Both eight-bit traversals give 222,132 tables and 56,257 profiles. There are 2,470 odd ordered balanced tables in the latter traversal.
+
+\paragraph{Global upper certificate.}
+For each profile $v$ form the differences $w-v$ for all listed winners $w$ in that dimension. For polynomial coefficients $d_j$ of a difference in degree at most $n$, its Bernstein coefficients on $[0,1]$ are
+$b_i=\sum_{j\le i}d_j\binom ij/\binom nj$.
+Indeed expanding $x^j(x+1-x)^{n-j}$ proves the basis conversion. The basis functions $\binom ni x^i(1-x)^{n-i}$ are nonnegative and sum to one. If any difference has all coefficients nonnegative on an interval, that competitor is covered there. Otherwise bisect and repeat on both children. The coefficients of the halves are the two boundary lists of the repeated adjacent averages $(b_i+b_{i+1})/2$, by binomial expansion. Common positive denominator clearing preserves every comparison. Thus a finite tree with every leaf covered proves the pointwise upper bound including endpoints, even when different winners cover different children. The seven- and eight-bit checks close at maximum depths three and one. Each proposed winner actually occurs as a table, recorded as a hexadecimal mask with a rational strict witness. The same interval test bounds every odd eight-bit profile by B. The eight-bit tables in the certificates are identified by their profiles, so any tie among maximizing tables is harmless.
+
+\paragraph{Attainment and crossing check.}
+For weights $(9,8,7,6,6,5,4,4)$ the sum is odd, so the strict majority of this weighted sum is balanced by complementation. Independent bin summation gives B. Row A beats B at $p=1/503$ since their difference is $4x^2(1-6x^2+2x^4)$ and $x=1/502$. The supplied Sturm calculation removes endpoint roots, constructs the polynomial and its derivative followed by negatives of Euclidean remainders, and isolates the interior roots by differences of sign variations. Ordering rationally disjoint isolators and evaluating witnesses gives the winners between roots. The upper proof above does not depend on rounding these roots.
+
+\paragraph{Additional finite comparisons.}
+To determine the least dimension admitting separation from odd signs, enumerate dimensions one through seven by the same recursion. Retain profiles attained by odd tables. Sampling rational points only selects possible bound rows. Check each competing difference by exhaustive subdivision as above. The local tie checker closes all seven dimensions. Thus for $0<p\le1/2$ none gives strict separation, whereas eight does. For comparison with odd majority on $m$ inputs a fixed $k$-face with $j$ revealed ones has signed sum $2\sum_{l+j>m/2}\binom{m-k}{l}-2^{m-k}$. Multiply the absolute value by $\binom mk\binom kj$ and sum in $j$. On comparing dimensions clear the denominators $2^n(1+x)^n$ and $2^m(1+x)^m$ before applying the interval test. The seven-bit suite includes the five-bit case. It records strict rational failures for smaller odd candidates and covers the full interval first at seven and fifteen for dimensions five and seven respectively. The eight-bit suite gives the analogous threshold seventeen.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Paata Ivanisvili, Xinyuan Xie. \emph{Counterexample to majority optimality in NICD with erasures}. \href{https://arxiv.org/abs/2510.20013v1}{arXiv:2510.20013v1 (2025)}.
+\bibitem{prior2} Pritish Kamath, Ravi Kumar, Pasin Manurangsi. \emph{When Majority Fails: Tight Bounds for Correlation Distillation Conjectures}. \href{https://eccc.weizmann.ac.il/report/2026/063/}{ECCC TR26-063 (2026)}.
+\end{thebibliography}
+\end{document}

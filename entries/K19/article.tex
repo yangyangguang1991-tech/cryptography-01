@@ -1,0 +1,90 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Optimal constants for comparing posterior covariances},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{K19-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-K19}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.027}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-1.7ex plus -1ex minus -.2ex}{0.8ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Optimal constants for comparing posterior covariances}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+On the four-letter source with $x>1$, under the specific randomized processing described in Section~1, the covariance matrix of the two raw conditional means and the raw joint moment dominates $1+\kappa$ times the covariance matrix of the two processed means and their product, in positive semidefinite order. The factor is sharp over all real scores and lengths. It equals $x/(x-1)$ for $x\ge3$.
+\end{abstract}
+
+\section{Mathematical setting}
+In the basic source each side has $q$ light and $q$ heavy letters. A light pair has weight one and a shared Eve label from a Latin square. A matched heavy pair of index $j$ has weight $q$ and the same label $j$. Other heavy pairs are absent. Each ordered light-heavy or heavy-light pair has weight $x$ and its own Eve label. Divide by $2q^2(1+x)$. For four letters the light indices are $0,1$, the heavy letters $2,3$, the Latin square is XOR and $x=8a$. Intrinsic information minimizes $I(X;Y\mid W)$ over channels from Eve's record $Z$ to $W$.
+
+Eve marks every shared label active and marks each private label active independently with probability $1/x$. She reports the activity indicator and, at an inactive site, the light party. At an active site she reports the shared index for a shared label and the within-class heavy index for a private label. Conditional means given this record are the processed means. The third raw statistic is the conditional expectation of the product given the original labels. In symbols, compare the covariance matrices of
+\[
+ (\mathbb E[F\mid Z],\mathbb E[G\mid Z],\mathbb E[FG\mid Z])
+ \quad\text{and}\quad
+ (u,v,uv),
+\]
+where $Z$ is the original record and $u=\mathbb E[F\mid W]$, $v=\mathbb E[G\mid W]$ use its specified processing $W$.
+
+\section{Argument}
+Set $t=x-1>0$ and $\lambda=t/(t+2)$. Take the smaller positive roots $d_1,d_2$ of $(t-2d)(2-(1+\lambda)d)=2d^2$ and $(t+1-(t+2)d)(1-d)=2d^2$. Then $\kappa=\min(1/t,d_1,d_2)$. The frequency decomposition compares covariance matrices term by term after removing light signs. At $t=2$ the second equation has smaller root $1/2$ and the minimum is $1/2$, giving $3/2$ at the join. The third component proves sharpness, using a limiting sequence when the second root controls the bound.
+
+\newpage \section{Scope and limitations}
+The comparison has a fixed direction between the posterior statistics defined in the proof. Taking absolute values changes the functional and can incur an exponential loss.
+
+\section{Relation to prior work}
+Renner and Wolf introduced the four-letter candidate. We use the four-letter table of Khesin, Tung and Vedula. Comparisons of posterior covariance depend on which observations are retained~\cite{prior1,prior2}.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2,cry3,cry4,cry5}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{An exponential obstruction to absolute covariance bounds for the four-letter source}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K19/papers/absolute-covariance/main.pdf}{CRY-01-K19}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{A partial-transpose proof of covariance domination for all powers of a four-letter source}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K19/papers/covariance/main.pdf}{CRY-01-K19}, \emph{Cryptography, Volume I}.
+\bibitem{cry3} Yang-Guang Yang. \emph{A logarithmic inequality at one site and its limits for the four-letter source}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K19/papers/logarithmic-test/main.pdf}{CRY-01-K19}, \emph{Cryptography, Volume I}.
+\bibitem{cry4} Yang-Guang Yang. \emph{A Lipschitz bound for all tensor powers of the four-letter source}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K19/papers/lipschitz/main.pdf}{CRY-01-K19}, \emph{Cryptography, Volume I}.
+\bibitem{cry5} Yang-Guang Yang. \emph{A sharp tensor remainder and a harmonic test for the four-letter source}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K19/papers/harmonic-remainder/main.pdf}{CRY-01-K19}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Andrey Boris Khesin, Andrew Tung, Karthik Vedula. \emph{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. \href{https://arxiv.org/abs/2308.09031v2}{arXiv:2308.09031v2 (2023)}. \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{p. 16}.
+\bibitem{prior2} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\end{thebibliography}
+\end{document}

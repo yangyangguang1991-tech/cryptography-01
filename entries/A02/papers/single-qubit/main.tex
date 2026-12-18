@@ -1,0 +1,256 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={A Single Qubit Attains the Exact Three-Bit Inner-Product Extraction Bound},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{single-qubit-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 146}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\F}{\mathbb F}
+\title{A Single Qubit Attains the Exact Three-Bit Inner-Product Extraction Bound}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+For a three-bit classical input with conditional min-entropy at least two
+bits, and an independent uniformly random nonzero binary inner-product
+seed, the largest possible security distance is $1/(2\sqrt7)$. We give an
+explicit one-qubit side-information ensemble attaining it. Consequently
+the minimum quantum side-information dimension needed to attain this
+value is exactly two. The construction and its proof are exact and do
+not rely on numerical optimization. The dimension lower bound uses the optimum without side information.
+\end{abstract}
+
+\section*{Relation to prior work}
+The privacy amplification setting follows Tomamichel et al. The finite optimization compares two classes of side information for a specified three-bit seed ensemble~\cite{prior1}.
+
+\section{Statement and conventions}
+
+Let $X\in\F_2^3$ be classical, let $E$ be finite-dimensional quantum
+side information, and let $S$ be independent of $XE$ and uniform on
+$\F_2^3\setminus\{0\}$. Set $Z=S\cdot X$. Define
+\[
+ \varepsilon=\frac12\|\rho_{ZSE}-U_Z\otimes\rho_{SE}\|_1,
+ \qquad H_{\min}(X\mid E)=-\log_2 p_{\rm guess}(X\mid E),
+\]
+where the guessing probability is optimized over POVMs and all states
+are normalized. No smoothing is used.
+
+\begin{theorem}
+Under $H_{\min}(X\mid E)\ge2$, the exact maximum of $\varepsilon$ is
+\[
+ \frac1{2\sqrt7}=\frac{\sqrt7}{14}.
+\]
+This maximum is attained with uniform $X$ and a single qubit $E$.
+The smallest dimension of $E$ permitting attainment is exactly $2$.
+In contrast, for $\dim E=1$ the exact maximum is $1/7$.
+\end{theorem}
+
+\section{A dimension-independent upper bound}
+
+Write the cq state as $\rho_{XE}=\sum_x|x\rangle\langle x|\otimes R_x$,
+where $R_x\succeq0$, $\rho=\sum_xR_x$, and $\Tr\rho=1$. Define
+\[
+ D_s=\sum_x(-1)^{s\cdot x}R_x,
+ \quad A_x=\rho^{-1/4}R_x\rho^{-1/4},
+ \quad B_s=\sum_x(-1)^{s\cdot x}A_x.
+\]
+Inverse powers are restricted to $\operatorname{supp}\rho$. The classical
+direct-sum trace norm gives $\varepsilon=\frac1{14}\sum_{s\ne0}\|D_s\|_1$.
+Schatten H\"older implies $\|D_s\|_1\le\|B_s\|_2$, because
+$D_s=\rho^{1/4}B_s\rho^{1/4}$ and $\|\rho^{1/4}\|_4=1$.
+Walsh--Parseval and the pretty-good measurement give
+\[
+ \sum_{s\in\F_2^3}\Tr B_s^2
+ =8\sum_x\Tr A_x^2
+ =8p_{\rm pgm}(X\mid E)
+ \le8p_{\rm guess}(X\mid E)\le2.
+\]
+Indeed $F_x=\rho^{-1/2}R_x\rho^{-1/2}$ is a POVM on the support and its
+success probability is $\sum_x\Tr A_x^2$. Since $B_0=\rho^{1/2}$,
+\[
+ \sum_{s\ne0}\|D_s\|_1^2\le1.
+\]
+Cauchy--Schwarz therefore proves $\varepsilon\le\sqrt7/14$.
+
+\section{An explicit one-qubit construction}
+
+Let $e_0,e_1,e_2$ be the three standard basis vectors of $\F_2^3$, let
+$j=e_0+e_1+e_2$, and put $\bar e_i=j+e_i$. In ordinary Euclidean
+three-space, define
+\[
+ z=(0,0,1),\qquad
+ f_i=(\cos(2\pi i/3),\sin(2\pi i/3),0),\qquad
+ g_i=z\mathbin{\times} f_i,\qquad i=0,1,2.
+\]
+Each $(f_i,g_i,z)$ is an orthonormal frame and
+$\sum_i f_i=\sum_i g_i=0$. Set
+\begin{equation}\label{eq:parameters}
+ a=\frac{\sqrt7-4}{3\sqrt7},\qquad
+ u=\frac2{\sqrt7},\qquad
+ v=\frac{2\sqrt{1+2\sqrt7}}{3\sqrt7}.
+\end{equation}
+Define eight Bloch vectors by
+\begin{equation}\label{eq:bloch}
+ r_0=z,\quad r_j=-z,\qquad
+ r_{e_i}=az+uf_i+vg_i,\quad
+ r_{\bar e_i}=-az+uf_i-vg_i.
+\end{equation}
+The identities
+\[
+ a^2=\frac{23-8\sqrt7}{63},\qquad
+ u^2=\frac47,\qquad
+ v^2=\frac{4+8\sqrt7}{63}
+\]
+show $a^2+u^2+v^2=1$. Thus every $r_x$ has unit length. Also
+$\sum_xr_x=0$ by the triangle identities above.
+
+With the Pauli vector $\boldsymbol\sigma=(\sigma_x,\sigma_y,\sigma_z)$,
+let
+\[
+ \tau_x=\frac{I_2+r_x\cdot\boldsymbol\sigma}{2},\qquad
+ R_x=\frac18\tau_x.
+\]
+These are pure normalized conditional states, $X$ is uniform, and
+$\rho_E=I_2/2$.
+
+\subsection{Exact conditional min-entropy}
+
+For any POVM $\{F_x\}$, purity implies $\tau_x\preceq I_2$, hence
+\[
+ \frac18\sum_x\Tr(F_x\tau_x)
+ \le\frac18\Tr\sum_xF_x=\frac14.
+\]
+Conversely, $F_x=\tau_x/4$ is a POVM because $\sum_x\tau_x=4I_2$,
+and its success probability is
+\[
+ \frac18\sum_x\Tr\left(\frac{\tau_x^2}{4}\right)=\frac14.
+\]
+Therefore $p_{\rm guess}(X\mid E)=1/4$ and
+$H_{\min}(X\mid E)=2$ exactly.
+
+\subsection{All seven parity biases have the required magnitude}
+
+Define the vector-valued Walsh coefficients
+\[
+ c_s=\frac18\sum_{x\in\F_2^3}(-1)^{s\cdot x}r_x.
+\]
+The coefficients for the three nonzero Hamming-weight classes are
+\begin{align}
+ c_{e_i}&=\frac{1+a}{4}z-\frac v2g_i,\label{eq:walsh1}\\
+ c_{\bar e_i}&=\frac u2f_i=\frac1{\sqrt7}f_i,\label{eq:walsh2}\\
+ c_j&=\frac{1-3a}{4}z=\frac1{\sqrt7}z.\label{eq:walsh3}
+\end{align}
+For example, $(-1)^{e_i\cdot e_k}$ is negative precisely when $k=i$,
+and its value on $\bar e_k$ is its negative. The sums of the $f_k$ and
+$g_k$ vanish, giving \eqref{eq:walsh1}; the other classes follow in the
+same way, or by direct substitution into the eight-term definition.
+
+The only remaining magnitude check is
+\[
+ \|c_{e_i}\|^2
+ =\frac{(1+a)^2}{16}+\frac{v^2}{4}
+ =\frac{(\sqrt7-1)^2+(1+2\sqrt7)}{63}
+ =\frac17.
+\]
+Consequently all seven nonzero $c_s$ have magnitude $1/\sqrt7$.
+For nonzero $s$, the scalar part of the Fourier transform of $R_x$
+vanishes, so
+\[
+ D_s=\frac12c_s\cdot\boldsymbol\sigma,
+ \qquad \|D_s\|_1=\|c_s\|=\frac1{\sqrt7}.
+\]
+It follows that $\varepsilon=\frac1{14}\sum_{s\ne0}\|D_s\|_1
+=1/(2\sqrt7)$, attaining the upper bound.
+
+\section{Minimality of the dimension}
+
+When $\dim E=1$, the entropy condition becomes
+$\max_x\Pr[X=x]\le1/4$. The objective is convex in the input
+probability vector, since it is a sum of absolute values of linear
+functions. The extreme points of the probability polytope with this
+coordinate cap are uniform distributions on four-element subsets.
+Thus it suffices to consider such subsets.
+
+Four distinct points in $\F_2^3$ have affine span dimension either two
+or three. For an affine plane, exactly one nonzero character is constant
+on the plane and all other nonzero characters have zero mean. Its
+average distance is therefore $1/14$. For four affinely independent
+points, an invertible affine change of coordinates reduces the set to
+$\{0,e_0,e_1,e_2\}$. The absolute character means equal $1/2$ for
+four nonzero seeds and zero for the other three. The average distance
+is then $1/7$. An invertible affine change only permutes the nonzero
+seed labels and changes possible signs, preserving this average.
+
+Hence the dimension-one maximum is exactly $1/7$, which is strictly
+smaller than $1/(2\sqrt7)$. Dimension two is sufficient by the preceding
+construction, proving the minimum dimension is exactly two.
+\hfill$\square$
+
+\section{Verification and provenance}
+
+The accompanying \texttt{verify-qubit-refinement.mjs} verifies the scalar
+identities in the exact quadratic field $\mathbb Q(\sqrt7)$ and checks
+the eight Bloch vectors and all Walsh coefficients numerically. These
+checks supplement the symbolic proof above; the proof does not infer
+exact attainment from a small numerical residual.
+
+The matrix-valued Fourier and pretty-good-measurement upper bound uses
+established quantum privacy amplification methods. Anticommuting
+observable constructions in quantum random access codes provide a
+related higher-dimensional attaining construction. Relevant primary
+references include
+\href{https://arxiv.org/abs/1002.2436}{Tomamichel--Schaffner--Smith--Renner,
+Leftover Hashing Against Quantum Side Information},
+\href{https://arxiv.org/abs/1404.5153}{Chailloux--Kerenidis--Kundu--Sikora,
+Optimal bounds for parity-oblivious random access codes}, and
+\href{https://arxiv.org/abs/2011.06535}{Doriguello--Montanaro,
+Quantum Random Access Codes for Boolean Functions}.
+These works provide methods and comparison problems. We make no claim of priority for the eight-state construction.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Marco Tomamichel, Christian Schaffner, Adam Smith, Renato Renner. \emph{Leftover Hashing Against Quantum Side Information}. \href{https://arxiv.org/abs/1002.2436v1}{arXiv:1002.2436v1 (2010)}.
+\end{thebibliography}
+\end{document}

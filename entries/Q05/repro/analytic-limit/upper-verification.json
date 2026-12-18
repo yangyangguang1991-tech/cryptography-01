@@ -1,0 +1,23 @@
+{
+  "verified": true,
+  "kernel_sha256": "65ff56d1daca397a3ca06372169e7ac5f08959ff4c100ece3182b7e8dba379f1",
+  "witness_sha256": "1165efb333d805c1adf259ca5021b7ce3235d3d012c10a4845a9b4c2950b340c",
+  "fourth_level_upper": "1360558483498287/2500000024854070",
+  "objective_multiplier": "10000000099416280",
+  "l1_residual_over_multiplier": "10199548418533/10000000099416280",
+  "traces_over_multiplier": [
+    "298992861788927/250000002485407",
+    "34828689158321291/10000000099416280",
+    "7822268432678017/2500000024854070",
+    "328175588848584/1250000012427035",
+    "6956209800337/1250000012427035"
+  ],
+  "psd_dimensions": [
+    48,
+    123,
+    226,
+    252,
+    120
+  ],
+  "consequence": "The limsup of the unrestricted finite-dimensional physical game is at most this rational number."
+}

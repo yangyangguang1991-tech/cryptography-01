@@ -1,0 +1,84 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={The one-copy threshold when one side keeps its entire letter},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{K06-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-K06}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.018}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{The one-copy threshold\\ when one side keeps its entire letter}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+For the four-letter XOR source with unrestricted stochastic processing by Eve, when one party retains its full letter, the exact universal threshold for a stochastic bit on the other side is $x=\sqrt2$. For a deterministic bit it is $a=1/6$. A deterministic three-output rule can keep intrinsic information positive at every finite noise level.
+\end{abstract}
+
+\section{Mathematical setting}
+In the basic source each side has $q$ light and $q$ heavy letters. A light pair has weight one and a shared Eve label from a Latin square. A matched heavy pair of index $j$ has weight $q$ and the same label $j$. Other heavy pairs are absent. Each ordered light-heavy or heavy-light pair has weight $x$ and its own Eve label. Divide by $2q^2(1+x)$. For four letters the light indices are $0,1$, the heavy letters $2,3$, the Latin square is XOR and $x=8a$. Intrinsic information minimizes $I(X;Y\mid W)$ over channels from Eve's record $Z$ to $W$.
+
+\section{Argument}
+For the stochastic lower bound take the rule $(-1,1,r,-r)$ with $r=5/3$, affinely rescaled to probabilities. In the local one-letter proof the middle interval contains $5/3$, giving $x\ge\sqrt2$. The general contrast allocation attains this value. For a deterministic bit separating the two light letters and the two heavy letters, relabel light indices simultaneously on both sides and complement the bit if necessary. This reduces to $r=1$ and the exact formula $4r/(r^2+2)=4/3$.
+
+Here is the upper comparison for all other deterministic rules at $x=4/3$. Divide the heavy rows by two, leaving cross capacities $4/3$ on the light rows and $2/3$ on the heavy rows. Write $A,B,U,V$ for the four unit probability rows of the bit rule. If $A=B$, keep the two shared labels separate. At the first label add one unit of $U$ to each light row and half a unit from each light column to the heavy row carrying $U$. The nonempty rows are $A+U$. Use $V$ and the other heavy row at the second label. Otherwise $A\ne B$ and $U=V$. Relabel the light letters so $U=V=A$. Merge the labels, add half a unit from each heavy column to each light row and half a unit of $B$ to each heavy row. The rows are $2A+B$ and $A+B/2$, hence proportional. Unused private masses remain private. This proves the universal deterministic threshold $a=x/8=1/6$.
+
+For three outputs merge columns zero and two and keep one and three distinct. The three distinct unit rows have rank three and the light and heavy segments intersect at their common endpoint. The finite-channel criterion excludes erasure at any positive finite noise. At zero noise the same necessary dependence argument applies. For completeness, the graph of the conditional mutual information as a continuous function of the posterior on Eve's supported labels is compact. Its convex hull is compact, and fixing the mean posterior at the prior gives an attained minimum. A zero minimum would supply a finite erasing channel by Bayes' rule.
+
+\ifnum\value{page}=1\relax\newpage\fi
+\section{Scope and limitations}
+Both thresholds retain the entire opposite letter. They need not equal the threshold when both parties output bits. Positive intrinsic information alone is insufficient for a positive secret-key rate.
+
+\section{Relation to prior work}
+Renner and Wolf introduced the four-letter candidate. The one-letter problem is extracted from the binarization questions of Khesin, Tung and Vedula. One party retains the entire opposite letter in the comparison~\cite{prior1,prior2}.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2,cry3}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{The sharp universal one-letter threshold against the full opposite letter}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K06/papers/one-letter/main.pdf}{CRY-01-K06}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{Which finite channels admit conditional independence on the Renner--Wolf source?}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K06/papers/channel-geometry/main.pdf}{CRY-01-K06}, \emph{Cryptography, Volume I}.
+\bibitem{cry3} Yang-Guang Yang. \emph{Binary filtering of the Renner--Wolf source and conditional independence}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K06/papers/filtering/main.pdf}{CRY-01-K06}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Andrey Boris Khesin, Andrew Tung, Karthik Vedula. \emph{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. \href{https://arxiv.org/abs/2308.09031v2}{arXiv:2308.09031v2 (2023)}. \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{p. 16}.
+\bibitem{prior2} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\end{thebibliography}
+\end{document}

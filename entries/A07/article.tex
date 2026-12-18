@@ -1,0 +1,77 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Critical perturbations of Gaussian stability for majority},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{A07-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-A07}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Critical perturbations\\ of Gaussian stability for majority}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+Let $m$ be majority on odd $n$ fair signs and write $S_f(\rho)=\mathbb E f(X)f(Y)$ for independent coordinate pairs of correlation $\rho$. Let $R$ be the smallest Hamming fraction of edits giving $S_f(\rho)<2\arcsin(\rho)/\pi$. For fixed $0<\rho<1$, the limits of $nR$ for unrestricted and monotone edits respectively are $\rho/(4\pi\sqrt{1-\rho^2})$ and $\rho/(8\sqrt{1-\rho^2}\arcsin\rho)$.
+\end{abstract}
+
+\section{Argument}
+Taking the infimum over positive correlations before the odd-dimensional limit changes the scales. In the unrestricted class $n\sqrt{\log n}\,R$ tends to $1/(8\sqrt\pi)$. In the monotone class $nR$ tends to $1/8$. The distance is uniform truth-table mass in both statements. To track the margin put $n=2h+1$, $b_j=\binom{2j}{j}/4^j$. The majority mass at degree $2j+1$ is $n b_h b_j b_{h-j}/(2j+1)$. For an edit set $D$ use $f=m-2m1_D$. The loss is $4\langle m1_D,T_\rho m\rangle-4\langle m1_D,T_\rho(m1_D)\rangle$. The second form is positive. Control the first by ordering the signed layers for arbitrary edits and by the monotone constraint on each half for monotone edits. This distinction changes the small-correlation scale.
+
+For the separate erasure objective with independent retention of each coordinate at probability $p$, independently of the input, a sufficient neighborhood is $\Pr(f\ne m)\le1/(200n)$ for balanced $f$. Its bias is strictly below $2\arcsin\sqrt p/\pi$ for $0<p<1/2$. The radius improves to $(1/8-\epsilon)/n$ for fixed $0<\epsilon<1/8$ and sufficiently large odd $n$.
+
+\section{Scope and limitations}
+The limits are taken through odd dimensions. The local calculations test the spectrum, margins and constructions at finite dimensions. They cannot establish uniformity in a moving correlation or sharpness of the separate erasure radius.
+
+\section{Relation to prior work}
+The weighted-majority stability question originates in Benjamini, Kalai and Schramm, Remark 3.7. Ivanisvili and Xie and Kamath, Kumar and Manurangsi study related majority comparisons. We constrain the Hamming distance from majority~\cite{prior1,prior2,prior3}.
+
+\paragraph{Supporting manuscript.} See~\cite{cry1} for details and the scope of the argument.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Sharp distances from majority for noise stability}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/A07/papers/majority-radii/main.pdf}{CRY-01-A07}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Pritish Kamath, Ravi Kumar, Pasin Manurangsi. \emph{When Majority Fails: Tight Bounds for Correlation Distillation Conjectures}. \href{https://eccc.weizmann.ac.il/report/2026/063/}{ECCC TR26-063 (2026)}.
+\bibitem{prior2} Paata Ivanisvili, Xinyuan Xie. \emph{Counterexample to majority optimality in NICD with erasures}. \href{https://arxiv.org/abs/2510.20013v1}{arXiv:2510.20013v1 (2025)}.
+\bibitem{prior3} Itai Benjamini, Gil Kalai, Oded Schramm. \emph{Noise Sensitivity of Boolean Functions and Applications to Percolation}. \href{https://arxiv.org/abs/math/9811157v2}{arXiv:math/9811157v2, Remark 3.7}.
+\end{thebibliography}
+\end{document}

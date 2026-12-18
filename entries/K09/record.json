@@ -1,0 +1,61 @@
+{
+  "id": "K09",
+  "title": "Vanishing intrinsic information when one side is binary",
+  "topic": "Binarization, intrinsic information and processing channels",
+  "category": "Reduction",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "binary-cones"
+  ],
+  "check_suites": [
+    "cones"
+  ],
+  "commands": [
+    {
+      "suite": "cones",
+      "argv": [
+        "verify.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/cones/verify.cjs.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula. New Properties of Intrinsic Information and Their Relation to Bound Secrecy. arXiv:2308.09031v2 (2023)",
+      "url": "https://arxiv.org/abs/2308.09031v2"
+    },
+    {
+      "title": "Jef Pauwels, Nicolas Gisin, Renato Renner. Bipartite Bound Information Exists. arXiv:2607.25838v2 (2026)",
+      "url": "https://arxiv.org/abs/2607.25838v2"
+    },
+    {
+      "title": "Ueli Maurer, Stefan Wolf. Unconditionally Secure Key Agreement and the Intrinsic Conditional Information. IEEE Transactions on Information Theory 45 (1999), 499–514",
+      "url": "https://crypto.ethz.ch/publications/MauWol99a.html"
+    },
+    {
+      "title": "Matthias Christandl, Renato Renner, Stefan Wolf. A Property of the Intrinsic Mutual Information. ISIT 2003",
+      "url": "https://crypto.ethz.ch/publications/files/ChReWo03b.pdf"
+    },
+    {
+      "title": "arXiv 2308.09031v2, page 16",
+      "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+    },
+    {
+      "title": "arXiv 2607.25838v2, page 14",
+      "url": "https://arxiv.org/pdf/2607.25838v2#page=14"
+    }
+  ],
+  "scope": "The test decides vanishing. It does not evaluate an arbitrary positive infimum. A rational input may require irrational transition probabilities.",
+  "dependencies": [
+    "Node.js"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-K09",
+  "collection_id": "CRY-01",
+  "statement": "For a finite source $(X,B,Z)$ with $|X|=m$ and binary $B$, vanishing intrinsic information has a finite semidefinite feasibility test with block order at most $\\lfloor m/2\\rfloor+1$. For two binary terminals second-order cones suffice.",
+  "relation_to_prior_work": "Intrinsic information is due to Maurer and Wolf. Christandl, Renner and Wolf give a cardinality bound. Khesin, Tung and Vedula and Pauwels, Gisin and Renner supply the secrecy context. The conic criterion assumes a binary terminal."
+}

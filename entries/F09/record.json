@@ -1,0 +1,120 @@
+{
+  "id": "F09",
+  "title": "Communication overhead from both complete random tapes",
+  "topic": "Distribution testing, zero knowledge and communication",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "random-tapes",
+    "two-addresses",
+    "interaction",
+    "feedback",
+    "grouped-samples",
+    "fixed-layers",
+    "common-label",
+    "quantum-soundness",
+    "short-transcripts",
+    "optimum-error",
+    "masked-origin",
+    "variational-formula",
+    "simulation-exponents",
+    "polynomial-table",
+    "commuting-soundness"
+  ],
+  "check_suites": [
+    "feedback",
+    "interactive",
+    "roc",
+    "layers",
+    "weights",
+    "quantum"
+  ],
+  "commands": [
+    {
+      "suite": "feedback",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/feedback/check.py.txt"
+    },
+    {
+      "suite": "interactive",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/interactive/check.py.txt"
+    },
+    {
+      "suite": "roc",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/roc/check.py.txt"
+    },
+    {
+      "suite": "layers",
+      "argv": [
+        "check.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/layers/check.cjs.txt"
+    },
+    {
+      "suite": "weights",
+      "argv": [
+        "check.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/weights/check.cjs.txt"
+    },
+    {
+      "suite": "quantum",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/quantum/check.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. Verification of Statistical Properties: Redefining the Possible. arXiv:2611.26951v1 (2026)",
+      "url": "https://arxiv.org/abs/2611.26951v1"
+    },
+    {
+      "title": "Tal Herman. The Communication Complexity of Verifying Distribution Properties. ECCC TR26-321 (2026)",
+      "url": "https://eccc.weizmann.ac.il/report/2026/321/"
+    },
+    {
+      "title": "arXiv 2611.26951v1, page 22",
+      "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+    }
+  ],
+  "scope": "The statement permits separately selected classical strategies. Removing shared tape from the simulated view permits a roughly single-address construction. One link alone does not establish the sum.",
+  "dependencies": [
+    "NumPy",
+    "Node.js"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "supplementary_examples": [
+    "two-addresses/check.py",
+    "short-transcripts/check.py",
+    "masked-origin/check.py",
+    "simulation-exponents/simulation-exponents.cjs",
+    "polynomial-table/polynomial-table.cjs"
+  ],
+  "global_id": "CRY-01-F09",
+  "collection_id": "CRY-01",
+  "statement": "Fix $0\\le a<e<1$, a constant verifier sample cap and targets $0<s<c<1$. Let $R_n(u,v;\\alpha)$ be the maximum power against $\\mathrm{Bin}(n,v)$ at size $\\alpha$ under $\\mathrm{Bin}(n,u)$. Set $p=(1+a)/2$, $r=(1+e)/2$, $J=\\min\\{n:R_n(p,r;s)\\ge c\\}$ and $\\Delta=c-R_{J-1}(p,r;s)$. A single simulator for the given side must simulate its full prover view on every far pair to total variation error $\\delta+o(1)$ with at most $M$ opposite samples for fixed $M$. For a fixed schedule, $\\Phi_M(\\delta)<\\Delta$ forces at least $J\\log_2 k-O(1)$ bits on the opposite link. Variable lengths require a joint condition.",
+  "relation_to_prior_work": "The verification problem is adapted from Canonne et al. The communication accounting includes the information exposed by the complete random tapes. Herman studies communication lower bounds for verifying distribution properties. The two separated provers and the specified transcript model matter here.",
+  "additional_checks": [
+    "S005"
+  ],
+  "additional_check": "S005"
+}

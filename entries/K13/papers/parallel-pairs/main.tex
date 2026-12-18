@@ -1,0 +1,180 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Exact common erasure thresholds for parallel pairs on the four-letter source},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{parallel-pairs-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 106}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\R}{\mathbb R}
+\newtheorem{thm}{Theorem}
+\newtheorem{cor}[thm]{Corollary}
+\title{Exact common erasure thresholds for parallel pairs on the four-letter source}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We determine the least cross-cell mass at which one processing of Eve's observation removes the dependence of an entire three-dimensional space of bit rules on the opposite full letter. For the subspace defined by proportional light and heavy differences, the answer has four regimes. The third is attained by mixing outputs with merged and separated shared labels. We minimize a mass at each output and then take the lower convex envelope.
+\end{abstract}
+
+Our source model is the four-letter example of \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf\#page=15}{Renner and Wolf, Section 5}, as studied in \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{Khesin, Tung and Vedula, Section 7}.
+
+\section{Statement}
+Consider the unnormalized source of \cite[Section 7]{ktv} with $x=8a>0$ and total mass $8(1+x)$.
+\[
+\begin{array}{c|cccc}
+ X\backslash Y&0&1&2&3\\\hline
+ 0&1(0)&1(1)&x[02]&x[03]\\
+ 1&1(1)&1(0)&x[12]&x[13]\\
+ 2&x[20]&x[21]&2(0)&0\\
+ 3&x[30]&x[31]&0&2(1)
+\end{array}
+\]
+Eve's label $Z$ is shared on cells with the same parenthesized index. Each bracket denotes a distinct label. A real function of a letter specifies a stochastic bit after a nonconstant affine rescaling into $[0,1]$. Bit generation uses independent private randomness.
+
+For $B\ge0$ use the space
+\[
+ \HH_B=\{f\in\R^4:f_3-f_2=B(f_1-f_0)\}.
+\]
+A \emph{common channel} is one stochastic processing $W$ of $Z$ making every bit from Bob's rules in $\HH_B$ independent of Alice's full letter $X$ conditionally on $W$. Equivalently, for all $f\in\HH_B$,
+\begin{equation}\label{mean}
+                \E[f(Y)\mid X,W]=\E[f(Y)\mid W].
+\end{equation}
+The criterion follows by affine rescaling and conditional bit probabilities. The paper~\cite{subspace} gives an existence criterion for all three-dimensional spaces containing the constants and an upper bound for the opposite-heavy-sign case that includes this family.
+
+\begin{thm}\label{threshold}
+A common channel for $\HH_B$ exists at $x$ if and only if $x\ge x_B$, where
+\[
+ x_B=\begin{cases}
+ \displaystyle\frac{B+\sqrt{4+2B^2}}{2+B^2/2},
+         &0\le B^2\le2/7,\\[5pt]
+ \displaystyle\frac{2}{B+\sqrt{2-3B^2}},
+         &2/7\le B^2\le8/21,\\[5pt]
+ \displaystyle\frac{3B}{1+9B^2/8},
+         &8/21\le B^2\le8/9,\\[5pt]
+ \sqrt2,& B^2\ge8/9 .
+ \end{cases}
+\]
+A negative coefficient in the rule relation has the threshold for its absolute value. Indeed swapping the two light letters on both sides preserves this source up to private-label names.
+\end{thm}
+
+Conjecture 7.1 in~\cite{ktv} permits a different channel for each pair of bit rules and asks about all lengths at one parameter. The lower bounds here do not pass to that weaker channel requirement.
+
+\section{Reduction to one output}
+A basis for $\HH_B$ consists of the constant and the two coordinates of the points
+\[
+                    (-1,0),\ (1,0),\ (-B,1),\ (B,1).
+\]
+At every output all nonempty rows must have the same mean point. Only outputs using at least one shared label need to be considered. Unused private mass can be sent to individual outputs.
+
+For such an output let $t$ be the sum of its transition probabilities from the two shared labels. Divide its cell masses by $t$. Write $p,q$ for the two normalized fractions, so $p+q=1$, and put $\delta=p-q$. Average these normalized tables with weights $t/2$, which sum to one. Their average multiplied by two must respect every private-cell capacity $x$. This argument also allows arbitrary output spaces. Use the sum of the ten transition laws as a dominating measure and take their densities. Then $t/2$ is a probability density and the same formulas hold almost everywhere on its support.
+
+The two light rows start with unit mass and the heavy rows with $2p,2q$. The common second coordinate lies strictly between zero and one. Indeed one heavy row has positive initial mass at height one and both light rows have positive initial mass at height zero. Thus each light row adds the same total mass $h>0$ in the heavy columns. Write the common point as
+\[
+                         (m,h)/(1+h).
+\]
+A heavy row with zero initial mass must be empty, since its only possible supplements have height zero.
+
+Assume first that $B>0$ and put $z=Bh$. Let $a_{ij}$ denote the normalized private mass in cell $ij$. The row means force
+\begin{align}
+ a_{02},a_{03}&=\tfrac12\big(h\mp(m+\delta)/B\big),&
+ a_{12},a_{13}&=\tfrac12\big(h\mp(m-\delta)/B\big),\label{light}\\
+ a_{20},a_{21}&=(p/h)\big(1\mp(m+z)\big),&
+ a_{30},a_{31}&=(q/h)\big(1\mp(m-z)\big).\label{heavy}
+\end{align}
+The first entry of each pair uses the minus sign. For example the initial horizontal moment in row zero is $-\delta$, so the two supplements must contribute $m+\delta$. Row two adds total mass $2p/h$ with horizontal moment $2p(m+z)/h$. These equations prove both necessity and sufficiency of the displayed table whenever all entries are nonnegative.
+
+The light constraints are $|m|+|\delta|\le z$. If $p,q>0$, the heavy constraints are $|m|+z\le1$. If $p=1$, the two requirements $|m|+1\le z$ and $|m+z|\le1$ force $z\ge1$, $m=1-z$. For $q=1$ they give $z\ge1$, $m=z-1$. The cost on the two private cells $21,30$ together is
+\[
+                a_{21}+a_{30}=\frac{1+z+\delta m}{h}.
+\]
+For $0<z\le1$, minimizing $\delta m$ requires maximizing $u(z-u)$ for $0\le u\le\min(z,1-z)$, with $u=|m|$. Hence the minimum cost over all feasible outputs at a fixed $h$ is $B F(Bh)$ with
+\[
+ F(z)=
+ \begin{cases}
+  1/z+1-z/4,&0<z\le2/3,\\
+  2/z-2+2z,&2/3\le z\le1,\\
+  2/z,&z\ge1.
+ \end{cases}
+\]
+All these minima are attained. Use $(m,\delta)=(z/2,-z/2)$ in the first case, $(1-z,1-2z)$ in the second, and $(1-z,1)$ in the third. At $z=1$ either of the last two choices works.
+
+\section{Convexification and attainment}
+Let $f$ equal $F$ outside $[4/5,4/3]$ and on that interval put
+\[
+                           f(z)=3-9z/8 .
+\]
+This is the lower convex envelope. The first two pieces of $F$ are convex with matching derivatives at $2/3$. The new line is tangent to the second piece at $4/5$ and to the third at $4/3$. It lies below both and cannot be raised between these points by any convex minorant. Thus $f$ is convex and decreasing.
+
+With the averaging convention above, each light row gives $\E h\le x$ and the two cells $21,30$ give $\E[a_{21}+a_{30}]\le x$. Consequently
+\[
+                x\ \ge\ B\E F(Bh)\ \ge\ B f(B\E h)\ \ge\ B f(Bx).
+\]
+Equality in $x=B f(Bx)$ has a unique positive solution. Setting $z=Bx$ gives $B^2=z/f(z)$, whose values at $2/3,4/5,4/3$ are $2/7,8/21,8/9$. Solving on the four intervals gives Theorem~\ref{threshold}.
+
+For the matching construction choose this solution $x$. If $Bx\notin(4/5,4/3)$ take $h=x$ and the minimizing table above. Otherwise mix the minimizing tables at $Bh=4/5,4/3$ with probabilities giving $\E h=x$. In either case, for each table also take its mirror $(m,\delta)\mapsto(-m,-\delta)$ with equal probability. An atom of probability $\pi$ in this mixture uses the normalized table multiplied by $2\pi$, with the two shared labels sent there with probabilities $2\pi p,2\pi q$. The mirror averages guarantee that both shared transition laws sum to one. Every light-row private cell uses total mass $\E h=x$. Each of the two cells $21,30$ uses $\E[B F(Bh)]=x$, and each of $20,31$ uses no more, since $z+\delta m\ge0$ in every minimizing table. Each atom separately has the common row mean by construction. Surplus private mass, including any increase of $x$ above the threshold, is left on its own cell.
+
+For $B=0$ the light rows force $m=\delta=0$. The vertical coordinate still gives $\E h\le x$, and $a_{21}+a_{30}=1/h$ gives $x\ge\E(1/h)\ge1/x$. At $x=1$ take one normalized table with $p=q=1/2$, $h=1$ and every private entry equal to $1/2$. Multiplying the table by two uses the whole source and gives the same mean in every row. This proves the remaining case.
+
+\section{Word scores and two-sided assignments}
+\begin{cor}
+For independent letters at a fixed $x$, the least threshold for one common channel erasing $\bigotimes_{i=1}^n\HH_{B_i}$ on Bob's side against the entire opposite word is $\max_i x_{B_i}$. More generally, assign each coordinate to either party and impose the corresponding local relation on the slices of just that party's bit rule, with $B_i$ fixed across the remaining arguments. At $x\ge\max_i x_{B_i}$ a common channel makes every pair satisfying these assignments conditionally independent.
+\end{cor}
+\begin{proof}
+The first assertion is the tensor principle of~\cite{subspace}. For necessity, test only one coordinate and average Eve's joint channel over the other independent labels. All other factors contain the constants. For sufficiency, use the product of the indicated channels. To see the second assertion directly, condition on the individual Eve outputs. On a coordinate assigned to Bob the conditional product moment of any two local functions factors whenever Bob's function lies in the specified space, by \eqref{mean}. The analogue holds on a coordinate assigned to Alice. The slice hypotheses give exactly a tensor-product subspace on each side, with an unrestricted local factor on unassigned coordinates. This follows by completing local bases and expanding each rule in the resulting product basis. Thus independence across coordinates gives factorization for each pair of basis products, and bilinearity gives it for arbitrary rule pairs. Independent randomization then gives conditional independence of the bits.
+\end{proof}
+
+One extra unrestricted coordinate is allowed when $x\ge\sqrt2$ and the final Eve channel may depend on the rules. Indeed after conditioning on the outputs of the other coordinates, the remaining two single-letter scores are their conditional averages over the processed coordinates. The product expectation over those coordinates factors for every fixed pair of remaining letters by the same argument. The single-letter construction of~\cite{letter} now applies, with its choice depending on the earlier outputs. This gives a valid processing of Eve's word. Arbitrary unrestricted coordinates are not covered.
+
+\paragraph{Verification.}
+Run \texttt{python -B parallel\_check.py}. It reconstructs tables at rational values of $Bx$ in every regime, tests their row means, verifies the mirror allocation and checks the identities underlying the envelope. The proof covers real parameters and arbitrary stochastic output spaces.
+
+\begin{thebibliography}{9}
+\bibitem{ktv} A. B. Khesin, A. Tung and K. Vedula.
+\href{https://arxiv.org/pdf/2308.09031v2\#page=16}{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}, Section 7.
+\bibitem{subspace} Yang-Guang Yang. \emph{Which three-dimensional spaces of rules admit a common erasing channel on the four-letter source?}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K12/papers/common-subspaces/main.pdf}{CRY-01-K12}.
+\bibitem{letter} Yang-Guang Yang. \emph{The sharp universal one-letter threshold against the full opposite letter}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K01/papers/one-letter/main.pdf}{CRY-01-K01}.
+\end{thebibliography}
+\end{document}

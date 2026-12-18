@@ -1,0 +1,1 @@
+{"local_switch_relations": 26, "two_copy_Eve_cells": 196, "nonempty_codebooks": 65535, "all_small_codebooks": {"all_coordinate_alphabets_proper": 2028, "injective_coordinate": 488}, "small_total": 2516, "all_3_perfect_hash_codebooks": {"1": 16, "2": 120, "3": 416, "4": 632, "5": 240, "6": 16}, "exact_cross_cell_list_checks": 85248, "classified_hash_codebooks": 1440}

@@ -1,0 +1,4 @@
+cone rays and left inequalities (530, 28667)
+depth parameter checks 7400
+pair moment identities 24
+Transport columns 2450 strict case verified

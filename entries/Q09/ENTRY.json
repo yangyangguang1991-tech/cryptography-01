@@ -1,0 +1,97 @@
+{
+  "id": "Q09",
+  "title": "Arbitrary-rank Clifford directions on one side",
+  "field": "Quantum guessing, encryption and moment bounds",
+  "classification": "Scoped result",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "If one receiver's measurements admit common blocks of Clifford directions and constant answers, the uniform optimum over this class equals $p_K$ for every $K$. The Clifford rank may grow with $K$.",
+  "status": "The common decomposition is an assumption. General higher-dimensional reflections need not have that representation. Weighted variants require the additional hypotheses in the proof.",
+  "focus": "Orthogonal diagonalization of the direction covariance is performed inside each common block. Constant answers enter a separate scalar sum. An arbitrary reflection tuple need not have scalar anticommutators on its irreducible components.",
+  "start_page": 2,
+  "start_heading": "An exact monogamy bound for arbitrary Clifford directions at one receiver",
+  "primary": "papers/clifford-directions/main.pdf",
+  "reading_copy": "Q09.pdf",
+  "pages": 14,
+  "papers": [
+    {
+      "path": "papers/clifford-directions/main.pdf",
+      "title": "An exact monogamy bound for arbitrary Clifford directions at one receiver",
+      "start": 2,
+      "end": 9,
+      "document": "clifford-directions"
+    },
+    {
+      "path": "papers/arbitrary-rank/main.pdf",
+      "title": "An exact bound for every Clifford rank for sufficiently many questions",
+      "start": 10,
+      "end": 14,
+      "document": "arbitrary-rank"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/clifford-directions/main.tex",
+    "papers/arbitrary-rank/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12",
+    "https://doi.org/10.22331/q-2026-07-08-2157",
+    "https://arxiv.org/abs/0710.1185v2"
+  ],
+  "associated_identifiers": [],
+  "source_sha256": "19a6a75cff089e05ac91e4c522aa54b65751e25a9639af33b228338f8c8eb1f3",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-Q09",
+  "scope": "The common decomposition is an assumption. General higher-dimensional reflections need not have that representation. Weighted variants require the additional hypotheses in the proof.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "The underlying conjecture is due to Botteron et al. The additional Clifford-direction restriction at one receiver is essential in the proof. Wehner and Winter give the uncertainty bound for anticommuting observables.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q09/papers/arbitrary-rank/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q09/papers/clifford-directions/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "Q09.pdf",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/arbitrary-rank/main.pdf",
+    "papers/arbitrary-rank/main.tex",
+    "papers/clifford-directions/main.pdf",
+    "papers/clifford-directions/main.tex",
+    "reader.html",
+    "record.json",
+    "repro/manuscript-tests/clifford-directions.cjs",
+    "repro/receipts/manuscript-tests/clifford-directions.cjs.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "The block decomposition must work simultaneously for every key. In the weighted version the active keys in a block have equal weights. An approximation by full-rank blocks can give only a supremum without a compactness argument.",
+  "checks": "CHECKS.json",
+  "read_sha256": "5e99e283ffcdb2625e3ba474abdc58be4e4367b13342f3b006a637caf0ad163b",
+  "article_source_sha256": "11656611c207984b8000645d82fc0299698f4675d42e1ce306a05f89709df60f",
+  "article_pdf_sha256": "74b97f4fab4c04e3668bad7d887214462b99c5941c5f8674eb17d4c5f4c895aa",
+  "build_report": "BUILD-REPORT.json"
+}

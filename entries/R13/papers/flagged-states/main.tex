@@ -1,0 +1,163 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Pair thresholds and critical moment certificates},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{flagged-states-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 066}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\title{Pair thresholds and critical moment certificates}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+For sources with pure states on correct pairs and orthogonal flags on errors, we derive a pair criterion under a cut representation. We also study critical sources and give a five-letter obstruction to extending the restricted criterion.
+\end{abstract}
+
+\section*{Relation to prior work}
+Sun, Bhatti and Elkouss analyze six-state bound secrecy. Mishra and Senthilkumar analyze the BB84 problem. The criterion stated here imposes diagonal symmetrizability and a product representation of the Gram overlaps. The auxiliary zero-rate argument is conditional on its stated moment constraints~\cite{prior1,prior2,prior3}.
+
+\section{Model and estimator}
+Let $X,Y$ be finite classical observations with joint law $P$ and $d_i=P_{ii}>0$. On a match $i$ Eve has a pure unit vector $\eta_i$ with Gram matrix $G$. On each positive error cell she has a distinct unit flag orthogonal to every other error flag and to the match space. Write $e_z$ for the vector on cell $z$. Samples are independent and classical discussion is public. We use the estimator criterion of \href{https://arxiv.org/abs/2612.06566}{Mishra and Senthilkumar, Lemma 1}, also related to \href{https://arxiv.org/abs/2611.37185v2}{Sun, Bhatti and Elkouss}. We give the implication needed here.
+
+A certificate is a finite decomposition $P=\sum_a Q^a$ into nonnegative rank-one tables and Hermitian $F_a$ with $W_a^z=Q_z^a/P_z$ on positive cells, satisfying
+\[
+ \langle e_z|F_a|e_z\rangle=W_a^z,\qquad
+ \left\|\sum_a u_a F_a e_z\right\|^2\le\sum_a W_a^z|u_a|^2
+ \quad\text{for all complex }u. \tag{1}
+\]
+It implies zero secret-key rate. Indeed sample an auxiliary label $A$ conditionally with probabilities $W^z$. Given $A$ the parties are independent. The norm inequality is a contraction from weighted Euclidean space (zero-weight columns act as zero). Tensor products of the contractions and tables give the same properties at any block length. After conditioning on a fixed transcript and auxiliary sequence the parties including their independent private coins remain independent because each side imposes only its own transcript constraints. This holds also on publicly accepted transcripts.
+
+For a sign key bit let $g(a,f)$ be the conditional mean of Bob's sign given the auxiliary sequence and transcript. The mean squared deviation of Bob's sign from $g$ is at most its squared deviation from Alice's sign in expectation, by conditional independence and least squares. The latter is four times their error probability. For each public $f$, Eve measures the Hermitian observable $\sum_a g(a,f) F_a$ with the tensor operators understood. Conditional on any input and private coins, the first moment equals the auxiliary average of $g$, and the second moment is bounded by the auxiliary average of $g^2$ by (1). Her squared prediction error is thus at most four times the disagreement on average. Rounding to a sign incurs error at most this bound. Reliable secret uniform bits require Eve's guessing probability to approach one half, a contradiction. This conditional argument covers accepted blocks of protocols producing reliable secret bits, and in particular rules out positive asymptotic rate with vanishing abort probability.
+
+\section{Exact pair criterion under a cut representation}
+Suppose positive row and column scaling can make $P$ symmetric and phases can be chosen so that
+\[
+ G_{ij}=\prod_{\ell:b_\ell(i)\ne b_\ell(j)}a_\ell,\qquad
+ b_\ell(i)\in\{0,1\},\quad 0<a_\ell\le1 .
+\]
+Then positive rate is equivalent to some $i\ne j$ satisfying
+\[
+ |G_{ij}|^2>r_{ij}:=\sqrt{P_{ij}P_{ji}/(d_i d_j)}.
+\]
+Positive scaling in either direction is realized by independent local retention, scaling each list down to probabilities and announcing joint success. It costs a fixed positive fraction of samples and preserves $r_{ij}$. Work with symmetric $P$.
+
+For a violating pair retain those letters and equalize diagonals by retaining each letter at both ends proportionally to $1/\sqrt{d_i}$. The resulting binary symmetric source has mixed-to-diagonal ratio $r=r_{ij}$. Let $g=|G_{ij}|$. Alice broadcasts the XOR of a fresh fair bit repeated $m$ times with her $m$ letters. Bob XORs this string with his letters and accepts only a constant result, using its common bit. Conditional on acceptance the error is $q_m=r^m/(1+r^m)$. On correct blocks the broadcast leaves two equiprobable Eve vectors with overlap modulus $g^m$. Their average has eigenvalues $(1\pm g^m)/2$ by the two-dimensional Gram matrix. Even giving Eve the error indicator and bit on errors, the \href{https://arxiv.org/abs/quant-ph/0306078}{Devetak--Winter one-way coding theorem} gives at least
+\[
+ \frac{1-h_2((1+g^m)/2)}{1+r^m}-h_2(q_m)
+\]
+bits per accepted block. The numerator is at least $g^{2m}/(2\ln2)$ by the binary entropy series, while the error term is $O(mr^m)$ when $0<r<g^2$. Thus a fixed finite $m$ works. For $r=0$ take $m=1$. Acceptance has positive probability.
+
+For the converse activate each binary cut independently with probability $1-a_\ell^2$ and partition by the active bits. Let $w_S$ be the probability that $S$ occurs as a whole nonempty class. Then
+\[
+ \sum_{S\ni i}w_S=1,\quad
+ \sum_{S\supseteq\{i,j\}}w_S=|G_{ij}|^2,\quad
+ \sum_{S\supseteq\{i,j,k\}}w_S=G_{ij}G_{jk}G_{ki}. \tag{2}
+\]
+Every cut separating a triple separates exactly two pairs, which gives the last identity. Use tables $Q^S_{ij}=w_S\sqrt{d_i d_j}\ind_{\{i,j\in S\}}$. They fill the diagonal and occupy at most the available error masses by the assumed weak inequalities. Add each residual error as its own singleton cell table.
+
+Here is the operator construction, also valid for complex nonzero overlaps obeying (2). Write $E$ for the matrix with columns $\eta_i$ and $M^S_{yx}=w_S/\overline{G_{yx}}$ for $x,y\in S$, zero otherwise. Ignoring zero weights, (2) gives, entry by entry,
+\[
+ \sum_{S\ni x}M^S_{\cdot x}(M^S_{\cdot x})^\dagger/w_S=G.
+ \tag{3}
+\]
+For off-diagonal entries this is the triple equation with conjugation as required, and repeated indices use the first two moments. Each column lies in the range of $G$, and Hermitian symmetry gives the row condition. Thus $F_S=(E^+)^\dagger M^S E^+$ has $E^\dagger F_SE=M^S$, even for dependent signals. Here $+$ denotes the Moore--Penrose inverse. Conjugating (3) by $(E^+)^\dagger,E^+$ gives the projection onto the signal span, so the matrix with columns $F_S\eta_x/\sqrt{w_S}$ is a contraction. This is (1) on matches, since $M^S_{xx}=W_S^{xx}$. Residual tables act by zero there. On each error flag let all operators act by their scalars $W_a^z$, using Jensen for the norm inequality. This completes the converse.
+
+\section{Arbitrary critical sources}
+
+The argument follows Mishra and Senthilkumar~\cite[Supplementary Lemma S4, Eq.~(S21)]{prior2} through the sum over components. Their displayed Eq.~(S20) uses the arithmetic mean of the directed error masses. Cauchy--Schwarz across rank-one components gives their geometric mean here. Their Lemma S5 analyzes phase saturation for a critical three-symbol family. Here the equality conditions track the support graph, directional balance and subset moments on arbitrary finite alphabets.
+Drop both structural assumptions and instead suppose $r_{ij}=|G_{ij}|^2$ for every distinct pair. Join two vertices if $G_{ij}\ne0$. A certificate (1) exists exactly when every component is a clique, the two oriented probability products around every triangle in a clique coincide, and (2) has nonnegative weights within each clique. The triple equation for distinct vertices is a complex equality. Balance cannot be inferred from the overlap moments alone. For instance, take three identical signal vectors and unnormalized diagonal entries one. Put mass two on each arc of an oriented triangle and $1/2$ on each reverse arc, then normalize the entire table. Every pair is critical and unit weight on the full set gives (2), yet the two triangle products differ by a factor of $64$. The necessity argument below therefore excludes a certificate.
+
+For necessity set $u_i^a=Q^a_{ii}/d_i$, $M^a_{yx}=\langle\eta_y|F_a|\eta_x\rangle$. The constant test in (1) gives $\sum_aF_a\eta_x=\eta_x$ by equality in the unit-vector inner product bound. The adjoint contraction gives $\sum_a |M^a_{yx}|^2/u_x^a\le1$ and the swapped inequality, omitting zero terms. A positive diagonal support of a rank-one table is a clique because both error directions must then be positive. For neighbors $x,y$ put $m_a=M^a_{yx}$. Then
+\begin{align*}
+ |G_{yx}|^2&\le(\sum_a|m_a|)^2\\
+ &\le\left(\sum_a\frac{|m_a|^2}{\sqrt{u_x^a u_y^a}}\right)
+ \sum_a\sqrt{u_x^a u_y^a}
+ \le\sum_a\sqrt{u_x^a u_y^a}\le r_{xy}.
+\end{align*}
+The penultimate inequality uses the arithmetic mean of the two adjoint bounds. The last uses $Q^a_{xx}Q^a_{yy}=Q^a_{xy}Q^a_{yx}$ and Cauchy--Schwarz. All are equalities. In particular all terms with both weights positive have nonzero $m_a$ by equality in weighted Cauchy--Schwarz. Equality in the arithmetic mean forces $u_x^a=u_y^a=w_a$, and the common phase and sum give $m_a=w_a/\overline{G_{yx}}$. The directional ratios of positive entries in a common support satisfy $Q^a_{xy}/Q^a_{yx}=P_{xy}/P_{yx}$.
+
+For each $x$ the adjoint contraction also gives
+\[
+ G-\sum_{a:u_x^a>0} M^a_{\cdot x}(M^a_{\cdot x})^\dagger/u_x^a\succeq0.
+\]
+Its diagonal vanishes at $x$ and every neighbor $y$ by the singleton and pair equalities, so the corresponding rows vanish. If $z$ is a nonneighbor of $x$ distinct from it then all $M^a_{zx}=0$, forcing $G_{yz}=0$. This precludes a nonclosed path of length two. Components are cliques. Within a clique the matrix difference vanishes, giving precisely the triple equality on combining identical supports. Each triangle has a nonzero moment, hence lies in some positive support. Multiplication of the three directional ratios in that rank-one table gives one. This proves triangle balance.
+
+Conversely triangle balance gives $h_i>0$ with $P_{ij}/P_{ji}=h_j^2/h_i^2$ by fixing a base vertex in each clique. Use
+$Q^S_{ij}=w_S\sqrt{d_i d_j}(h_j/h_i)\ind_{\{i,j\in S\}}$.
+The moments and critical ratios fill every intra-clique cell. Add each positive inter-clique error as a singleton. Clique signal spaces are orthogonal, so (3) on each gives (1). Tensoring gives a certificate on any finite power. Conversely condition all but one coordinate on a fixed positive cell sequence. Divide restricted tables by that sequence's probability and compress each operator against the fixed Eve vector. Rank-one factors stay products, expectations are preserved and norms can only decrease. This proves the converse for powers.
+
+\section{A five-letter obstruction}
+Use groups of sizes three and two. Set $r=31/32$, $G_{ii}=1$, with off-diagonals $r^5$ within groups and $r^3$ between them. The within-group zero-sum eigenvalues are $1-r^5$. The normalized group-mean block has positive diagonal and determinant $(1+2r^5)(1+r^5)-6r^6>0$ by rational comparison. Thus these are valid signals. Take equal unnormalized diagonals one, symmetric errors $G_{ij}^2$ and normalize globally.
+
+On every four vertices the exponents are a metric since $5\le3+3$. Any four-point metric $d$ is a sum of cut metrics. To check this, set $s_{ij|kl}=d_{ij}+d_{kl}$ and $s_*=\max s$. Assign the split $ij|kl$ weight $(s_*-s_{ij|kl})/2$. For vertex $i$ take the pair $jk$ not containing it in one fixed maximizing pairing and assign its singleton cut weight $(d_{ij}+d_{ik}-d_{jk})/2$. These are nonnegative. Summing separating weights gives $d_{ij}$ for a maximizing pair since its two singleton weights sum to the half-sum of the four cross distances minus the opposite pair distance and the other two splits supply the difference. For a cross pair the two singleton weights plus the one other nonzero separating split give its distance by cancellation. Exponentiating with base $r$ yields the cut representation, proving feasibility on each restriction.
+
+Globally (2) would give $1-G_{ij}^2=\frac12\sum_S w_S|\ind_S(i)-\ind_S(j)|$. For coefficients $b=(1,1,1,-1,-1)$ the sum over $i<j$ of $b_ib_j$ times a cut distance is $t(1-t)\le0$ with integer $t=\sum_{i\in S}b_i$. The target gives $4(1-r^{10})-6(1-r^6)>0$ by direct substitution. This contradicts feasibility. It rules out this estimator and its tensor extensions. It does not prove positive rate.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Shin Sun, Daniel Bhatti, David Elkouss. \emph{Existence of bound secrecy in six-state quantum key distribution}. \href{https://arxiv.org/abs/2611.37185v2}{arXiv:2611.37185v2 (2026)}.
+\bibitem{prior2} Ansh Mishra, Aryan Senthilkumar. \emph{Resolution of the BB84 bound-secrecy problem and exact limits of classical key distillation}. \href{https://arxiv.org/abs/2612.06566v1}{arXiv:2612.06566v1 (2026)}.
+\bibitem{prior3} Igor Devetak, Andreas Winter. \emph{Distillation of secret key and entanglement from quantum states}. \href{https://arxiv.org/abs/quant-ph/0306078}{arXiv:quant-ph/0306078}.
+\end{thebibliography}
+\end{document}

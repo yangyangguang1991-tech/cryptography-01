@@ -1,0 +1,282 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Communication and feedback in interactive farness verification with prior entanglement},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{interaction-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 081}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tv}{d_{\rm TV}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\KL}{D_{\rm KL}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\title{Communication and feedback in interactive farness verification with prior entanglement}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We study a sample-only classical verifier interacting with two provers who know one distribution each. Their honest local strategies may use arbitrary input-independent entanglement. For a fixed total sample budget we prove a sharp leading communication bound when only a bounded number of answer bits influence questions to the opposite prover. Each prover may still conduct an arbitrarily long adaptive dialogue with the verifier. With unrestricted feedback we obtain a smaller general lower bound, and the sharp coefficient when the testing threshold is one or two samples. The proof controls moments of a matrix-valued function of independent bits by keeping one register for every index shared across a cut of the moment expansion.
+\end{abstract}
+
+\section{Model and results}
+Let $0\le a<e<1$ and $0\le s<c\le1$. On a domain of size $k$, a private-coin verifier takes at most $m$ independent samples in total from two unknown distributions, choosing the oracle adaptively. At total variation distance at least $e$, the honest strategy accepts with probability at least $c-o(1)$. At distance at most $a$, every allowed strategy accepts with probability at most $s+o(1)$. The errors are uniform. Fix $m,a,e,c,s$ as $k$ grows. We use the separate input convention of \cite{cpsty} with one pair of honest local algorithms for all far pairs, allowing commuting local strategies with a common input-independent state. Soundness must include those strategies with arbitrary fixed inputs hardwired. There is no assumption of zero knowledge in the lower bounds.
+
+All messages are classical. The schedule and lengths are fixed for each $k$ and may have arbitrarily many rounds. Write $q_A,q_B$ for the total question lengths and $b_A,b_B$ for the total reply lengths on the two links. Let $C=q_A+q_B+b_A+b_B$. A bit protocol with a prescribed schedule is included. Free signalling by timing or routing is excluded. Verifier coins and samples are initially independent of the provers' state. Operations may use local quantum memories. Equivalently for our proof, at a fixed local input the effects of successive local answer prefixes form a causal measurement tree. The root is the identity and summing the effects over the next answer returns the preceding effect for every choice of the next question. The two local algebras commute, and the probability of a pair of specified consistent paths is the state evaluated on the product of the terminal effects. A sequence of local instruments has this form by composing their adjoints on the identity.
+
+For fixed verifier randomness, including a tape of possible sample names, suppose Bob's sequence of questions can be generated causally from Bob's preceding answers and a string of $f_A$ bits of advice, $0\le f_A\le b_A$. For every actual path there must be some advice string producing its questions. In particular, one may supply all Alice's answers. More economically, if only selected Alice answers ever influence Bob's questions, one may supply just those answers. Advice need not be part of the protocol. We require a family of at most $2^{f_A}$ deterministic question trees for each tape, fixed before Bob's answers, whose union covers all paths. Define $f_B$ symmetrically. These are our feedback parameters.
+
+Put $\pi_z=(1+z)/2$ and
+\[
+ B_{d,b}(p)=\E_{H\sim\Bin(d,p)} b_H,\qquad
+ J=\min\{d:\exists b\in[0,1]^{d+1},\
+ B_{d,b}(\pi_e)\ge c,\ B_{d,b}(\pi_a)\le s\}.
+\]
+The empty minimum is infinite. Write $j=J$ when finite. All logarithms in communication bounds have base two.
+\begin{thm}\label{main}
+We have $m\ge J$. For finite $j$ the following bounds hold with constants depending only on $m,a,e,c,s$.
+\begin{align}
+ q_A+q_B&\ge j\log k-j\log(1+b_A+b_B)-O(1),\label{q}\\
+ q_B+j f_A&\ge j\log k-O_{m,a,e,c,s}(\log(2+b_B+f_A)),\label{fb}\\
+ q_A+j f_B&\ge j\log k-O_{m,a,e,c,s}(\log(2+b_A+f_B)).\label{fa}
+\end{align}
+Consequently, writing $f=f_A+f_B$,
+\begin{align}
+ C&\ge 2j\log k-(j-1)f-O_{m,a,e,c,s}(\log(2+f)),\label{limited}\\
+ C&\ge (j+1)\log k-O_{m,a,e,c,s}(\log\log(4k)).\label{unlimited}
+\end{align}
+For $j=1,2$, the unrestricted conclusion strengthens to $C\ge2j\log k-O(1)$.
+\end{thm}
+
+In particular $f=O(1)$ gives $C\ge2j\log k-O(1)$ even with unbounded reply lengths. With $f=o(\log k)$ the leading coefficient is still $2j$. This coefficient is attained in the closure of the testing guarantees by the one-round protocol of \cite{round,short}. Its questions are simultaneous and $f=0$. It also supplies honest-verifier statistical zero knowledge with simulation error at most $1-c+o(1)$. The present theorem extends the fixed-length part of \cite{mom}. For completely unrestricted feedback and $j\ge3$ the sharp coefficient remains unsettled by this argument. At $e=1$ the separate support test and the universal transcript bound of \cite{short} give coefficient $J$.
+
+To deduce \eqref{limited}, add \eqref{fb} and \eqref{fa}, then absorb the logarithm of the excess reply length into $b_A+b_B-f\ge0$, using
+$\log(2+b_A+b_B)\le\log(2+f)+\log(1+b_A+b_B-f)$.
+For \eqref{unlimited} one may suppose $C\le 2j\log k$. Use $f\le b_A+b_B$ and take the sum of \eqref{fb}, \eqref{fa}, and $j-1$ times \eqref{q}. Its left side is at most $jC$.
+
+\section{Bernstein coefficients and the question budget}
+We recall the proof of the sample bound to specify exactly which testing region is used. On $r=\lfloor k/2\rfloor$ pairs choose independent fair signs $\sigma_i$ and use oracle masses
+\[
+ P_\ell^p(i,h)=\frac{1+(2p-1)(-1)^{\ell+h}\sigma_i}{2r},
+ \qquad \ell,h\in\{0,1\},\quad p\in[0,1].
+\]
+Unused letters have zero mass. Freeze the honest strategies on these inputs at $p=\pi_e$. Under the reference $p=1/2$ the verifier has a tape $X$ of coins and $m$ uniform pairs $(I_l,H_l)$, padding unused samples by dummy queries. At oracle choices $\ell_l$ the likelihood is
+\[
+ L_p=\prod_l (1+(2p-1)(-1)^{\ell_l+H_l}\sigma_{I_l}).
+\]
+This remains true with adaptive choices made before the next draw. Acceptance and rejection probabilities averaged over the hidden signs are nonnegative combinations of degree-$m$ Bernstein functions $\binom mh p^h(1-p)^{m-h}$ summing to one. By uniqueness of the coefficients, the acceptance vector belongs to $[0,1]^{m+1}$. Compactness and the two promised endpoints imply $m\ge J$.
+
+Here and below, if two decision probabilities are uniformly approximated on $[0,1]$ by nonnegative Bernstein combinations of degree at most $j-1$, with errors tending to zero, the limiting acceptance vector is a valid degree-$j-1$ test along a subsequence. Indeed one may elevate the degrees by multiplying by powers of $p+(1-p)$. Evaluation at $j$ distinct points then shows that the coefficients of the sum tend to one. This argument normalizes the sum over all branches, without imposing any separate normalization on a branch.
+
+For a fixed full transcript $\tau$ the reference chance given $X,\sigma$ has the form $A_\tau(X)B_\tau(\sigma)$, where $A_\tau$ indicates consistency with the verifier and $B_\tau$ is the probability of the answer sequence on the specified questions. Put $u_\tau=\E B_\tau$, omitting zero terms, and $d_\tau=-\ln u_\tau$. Conditional on $\tau$, $X,\sigma$ are independent, and the signs have relative entropy at most $d_\tau$ from their uniform prior. For $0<\eta\le1$ call an address heavy if its conditional chance of appearing on the tape exceeds $\eta/(1+d_\tau)$. The remaining sampled signs can be replaced by independent fair signs while retaining the heavy signs and tape, at total variation cost at most $\sqrt{\eta/2}$. Indeed order the heavy signs first in the relative entropy chain rule. For any subset of the others, retaining just that subset and the heavy signs can only reduce the individual contributions by convexity. Averaging the contributions of the retained light signs over the independent conditional tape gives divergence at most $\eta$, proving the claim by Pinsker.
+
+For fixed question strings the $u_\tau$ sum to one by causality. There are at most $2^{b_A+b_B}$ possible answers. Under these probabilities $d_\tau$ exceeds $(b_A+b_B)\ln2+x$ with probability at most $\exp(-x)$ for $x\ge0$. Thus
+\[
+ \sum_\tau u_\tau(1+d_\tau)^j
+ \le O_j(2^{q_A+q_B}(1+b_A+b_B)^j).
+\]
+At most $m(1+d_\tau)/\eta$ addresses are heavy. The reference chance of $j$ or more heavy hits is at most
+$\binom mj(m/(r\eta))^j\sum_\tau u_\tau(1+d_\tau)^j$
+by a union bound before restricting the tape to each transcript. Repeated indices cost at most $\binom m2/r$. If \eqref{q} failed on a subsequence with unbounded deficit, we could take $\eta$ tending to zero slowly enough to discard both events with vanishing cost. The likelihood is bounded by $2^m$. On the remaining tapes each replaced sign integrates its own factor to one. The resulting degree-$j-1$ tests contradict minimality of $j$. This proves \eqref{q}.
+
+\section{A moment estimate with a positive upper bound}
+The following lemma will be applied after regularizing a mean measurement effect. Its dependence on the size of that mean is important.
+
+\begin{lemma}\label{moment}
+Let $V_i$ be independent binary variables, possibly deterministic, and let an independent tape $X$ select at most $m$ indices $S_X$. Suppose positive operators $G_X$ and self-adjoint $H_X(V)$ satisfy
+\[
+ \E_X G_X\preceq I,\qquad
+ \E_X[\ind_{\{i\in S_X\}}G_X]\preceq \gamma I\quad\text{for every }i,
+ \qquad -K G_X\preceq H_X(V)\preceq K G_X .
+\]
+For each tape, $H_X$ depends only on $V_{S_X}$ and has mean zero over $V$. Then, with $D(V)=\E_X H_X(V)$ and $p\ge1$ integral,
+\[
+       \|\E_V D(V)^{2p}\|^{1/(2p)}
+              \le C_m K p^{2m}\sqrt{\gamma}.
+\]
+The estimate uses operator norm and is independent of dimension.
+\end{lemma}
+
+\begin{proof}
+Omit deterministic bits. Put $\xi_i=V_i-\E V_i$, using values zero and one. For fixed $X$ expand $H_X$ as a multilinear polynomial in $\xi_i$. Its constant term vanishes. The coefficient on $S\subseteq S_X$ is obtained by differencing in $S$ and averaging all other bits. Hence its order bounds are $\pm 2^{|S|}K G_X$. After averaging in $X$ this gives
+\[
+ D(V)=\sum_{1\le |S|\le m} D_S\prod_{i\in S}\xi_i,\quad
+ -2^m K G_S\preceq D_S\preceq 2^m K G_S,\quad
+ G_S=\E_X[\ind_{\{S\subseteq S_X\}}G_X].
+\]
+In particular $\sum_S G_S\preceq2^m I$ and $\sum_{S\ni i}G_S\preceq2^m\gamma I$.
+
+Set $n=2p$. In the product of $n$ rows $D_{S_1}\cdots D_{S_n}$ fix the lengths $1\le|S_r|\le m$ and list each set in increasing order. To compute the scalar expectation of the $\xi$ factors, sum over partitions of these at most $mn$ positions into blocks of size at least two. Each block of size $h$ requires equality of its indices, say to $i$, and contributes the scalar $\kappa_h(\xi_i)=h![z^h]\log\E\exp(z\xi_i)$. Distinct blocks may use equal indices. This formula follows by expanding the exponential of the sum of the logarithms of the individual moment generating functions, with a separate variable at each position. The first cumulants vanish by centering. Also $|\kappa_h|\le 8^h h!$ since the series of absolute coefficients of $\log\E\exp(z\xi_i)$ is majorized at $z=1/4$ by $\sum_{r\ge1}(\exp(1/4)-1)^r/r<1$. A block repeated within a row makes no contribution.
+
+Fix one partition. We bound its whole sum over indices directly, preserving the order of operator multiplication. At each cut between rows introduce a register with one index for each block meeting both sides of the cut. External registers are trivial. At row $r$ the matrix from its right register to its left register has the following entries.
+\begin{itemize}
+\item A block present on both sides keeps its value. Inconsistent assignments give entry zero.
+\item Every position in the row belongs to a block present on the left, on the right or on both, because each block has size at least two and occurs at most once in a row. The assignments therefore determine the indices in the row. Unless strictly increasing, the entry is zero. Otherwise it is $D_{S_r}$.
+\end{itemize}
+Insert the scalar weight of a block at the cut just after its first occurrence as a diagonal multiplier on its register. Multiplying the row matrices and these diagonal operators sums exactly all consistent assignments, with the intended weights. In particular no restriction of distinctness between disjoint blocks has to be enforced across the cuts.
+
+For the row matrix alone, at any fixed left assignment distinct nonzero columns have distinct sets $S_r$. Indeed the values carried across the row are fixed, and all new blocks are determined by the ordered set. The same holds with left and right exchanged. Consequently the sums of the corresponding $G_{S_r}$ in any matrix row or column are bounded by $2^m I$. If the given side has some block occurring in the current row, fixing that side fixes an index $i\in S_r$, improving that bound to $2^m\gamma I$. At least one side enjoys this improvement, the same side for all entries of this row matrix.
+
+For clarity, a block matrix with entries $D_{uv}$ satisfying
+$-K'G_{uv}\preceq D_{uv}\preceq K'G_{uv}$ and with row and column sums of $G_{uv}$ bounded by $aI,bI$ has norm at most $K'\sqrt{ab}$. The order bound gives
+\[
+ |\langle x_u,D_{uv} y_v\rangle|
+ \le K'\langle x_u,G_{uv}x_u\rangle^{1/2}
+          \langle y_v,G_{uv}y_v\rangle^{1/2}
+\]
+by factoring through $G_{uv}^{1/2}$, or first adding a positive scalar and passing to the limit. Sum by Cauchy--Schwarz. Each row matrix above thus has norm at most $4^mK\sqrt\gamma$. Scalar multipliers have total norm product at most $(8mn)^{mn}$. There are at most $m^n$ length choices and $(mn)^{mn}$ partitions. Taking the $n$th root proves the estimate.
+\end{proof}
+
+\section{A separate input at each end}
+We recall the random mass construction of \cite{short}. Choose $e<e'<1$ and $0\le a'\le a$ with $a'<a$ when $a>0$, close enough that a degree-$j-1$ test still cannot attain $(c,s)$ at $(\pi_{e'},\pi_{a'})$. This follows by compactness. Fix $L\ge2$ and $R=(1+e')/(1-e')$. At every address independently draw a fair sign $\sigma$ and an independent height $h\in\{0,\ldots,L-1\}$ with probability proportional to $R^{-h}$. Write
+\[
+ w=R^h/\E R^h,\qquad W=\max w,\qquad U=w(1+e'\sigma),\quad V=w(1-e'\sigma).
+\]
+Up to a constant $U=R^{h+\ind_{\{\sigma=1\}}}$. Its endpoint exponents $0,L$ have total weighted mass $\E[w\ind_{\{U\text{ endpoint}\}}]=1/L$. At all other values $\E[w\sigma\mid U]=0$, since weighting by $w$ makes the height uniform. The same is true interchanging $U,V$. The pair determines $(w,\sigma)$ and conditional on all $U$, the different $V_i$ remain independent with at most two possibilities each.
+
+For $p\in[0,1]$ put $z=2p-1$ and sample from oracle $\ell$ with masses $w_i(1+(-1)^\ell z\sigma_i)/(k Z_\ell(z))$, with the normalizer $Z_\ell(z)$ given by summing the numerator and dividing by $k$. Use uniform fallback if it is zero. Freeze the honest inputs at $z=e'$, so they are functions of $U$ and $V$, respectively. On a reference tape $X$ the verifier uses $m$ independent uniform addresses $I_l$ and private coins, including padding as before. Use the unnormalized weight
+\[
+ L_p=\prod_{l=1}^m w_{I_l}(1+(-1)^{\ell_l} z\sigma_{I_l}),\qquad 0\le L_p\le K=(2W)^m .
+\]
+For every decision the resulting averaged probability is uniformly within $O_{L,m}(k^{-1/2})$ of the true one. Indeed $|Z_\ell(z)-1|\le D$ where
+$D=|k^{-1}\sum_i w_i-1|+|k^{-1}\sum_i w_i\sigma_i|$,
+and $D$ is bounded for fixed $L$ with $\E D=O_L(k^{-1/2})$. The unnormalized weight is the true likelihood times the product of the normalizers along the path, even at fallback. Conditioning on the hidden instance, the true likelihood integrates to one, so the error is at most $\E[(1+D)^m-1]$. The distance differs from $|z|$ by at most $2D$ and is zero at $z=0$. Thus the true averaged acceptance $F(p)$ satisfies $F(\pi_{e'})\ge c-o(1)$ and $F(\pi_{a'})\le s+o(1)$.
+
+Repeated indices and sampled endpoints of $U$ on distinct indices cost at most
+\[
+                K\binom m2/k+2^m m/L
+\]
+in weighted probability. For the latter estimate bound $L_p$ by $2^m\prod_l w_{I_l}$ before conditioning on the questions or on $U$. This keeps the endpoint error independent of $W$. We first take limits in $k$ for fixed $L$, then let $L$ grow.
+
+\section{An interactive cut}
+We prove \eqref{fb}. Condition on $U$ and regard the verifier and Alice as one side. A transcript $t$ on Bob's link fixes his questions and replies. Let $B_t(V)$ denote his effect, and let $A_{t,a}(X)$ be Alice's effect along internal reply path $a$ with the questions induced by $X,t,a$, set to zero for inconsistency with $t$. Dependence on $U$ is suppressed. Summing on the internal tree for fixed $X,t$ gives
+\[
+                     A_t(X)=\sum_a A_{t,a}(X)\preceq I .
+\]
+The reference probability for $t,a$ given the tape and hidden input is $\omega(A_{t,a}(X)B_t(V))$, for the fixed initial state $\omega$. The effects belong to commuting algebras across the cut.
+
+Let $E_t$ be the event on $X$ that some allowed feedback advice produces the questions of $t$ against its prescribed replies. Take the union over advice, without multiplicity, and write $l_t=\Pr_X(E_t)$. We have $A_t(X)=0$ off $E_t$. Causality gives
+\begin{equation}\label{count}
+ \sum_t B_t(V)=2^{q_B}I,\qquad
+ \sum_t l_t B_t(V)\preceq 2^{f_A}I,\qquad
+ \sum_t l_t\le 2^{f_A+b_B}.
+\end{equation}
+For the first identity sum over all answers at each fixed question sequence. For the second, at fixed tape and advice the induced adaptive question tree has a complete measurement on Bob's side. Sum over the advice strings and then average the tape. For the third count answer strings for each tape and advice. In all uses the full answer path can influence future oracle choices.
+
+\paragraph{Heavy addresses.}
+Omit $l_t=0$. Use the law of $X$ conditional on $E_t$, writing $\E_t$ for that tape average. An address is heavy for $t$ if the conditional chance it occurs exceeds $\theta$, a common positive threshold. There are at most $m/\theta$ such addresses. The reference mass with at least $j$ heavy hits is at most
+\[
+               2^{q_B}\binom mj\left(\frac{m}{k\theta}\right)^j .
+\]
+Indeed discard $A_t(X)$ using its upper bound $I$, then use the unconditional tape probability at each $t$ and the first identity of \eqref{count}. The likelihood costs at most another factor $K$. Use the exclusions of the preceding section as well. No tape law is renormalized after these exclusions.
+
+For a decision bit $u$, let $g_{t,a}(X,V)$ be $L_p$ times the indicator of retention and decision $u$ on this path, zero on inconsistent paths. Given the heavy values of $V$ for $t$, average $g_{t,a}$ over the independent light variables, writing $\bar g_{t,a}$ for this average. Set
+\[
+ H_t(X,V)=\sum_a (g_{t,a}-\bar g_{t,a}) A_{t,a}(X),\quad
+ D_t(V)=\E_t H_t(X,V),\qquad A_t=\E_t A_t(X).
+\]
+The difference in the weighted decision probabilities is
+$\sum_t l_t \E_V\omega(B_t(V)D_t(V))$.
+Each $H_t$ is centered over the light variables given the heavy variables and $X$. Its order bounds are $\pm K A_t(X)$. Its only light variables are at the at most $m$ light addresses of $X$. The zero terms on discarded tapes are important here.
+
+\paragraph{Regularizing the mean effect.}
+Put $\lambda=2^{-f_A}$, $R_t=A_t+\lambda I$ and $Y_t=R_t^{-1/2}D_tR_t^{-1/2}$. Apply Lemma~\ref{moment} for the conditional tape at each $t$ to the similarly conjugated $H_t$, with $G_X=R_t^{-1/2}A_t(X)R_t^{-1/2}$. Indeed
+$\E_t G_X\preceq I$ and for each light $i$ the mean restricted to tapes containing $i$ is at most $\theta R_t^{-1}\preceq(\theta/\lambda)I$. Uniformly over heavy values, for every positive integer $P$,
+\[
+               \|\E_{\rm light}Y_t^{2P}\|^{1/(2P)}
+                  \le C_m K P^{2m}\sqrt{\theta/\lambda}.
+\]
+The positive functionals on the Alice algebra
+$Z\mapsto l_t\omega(B_t(V)R_t^{1/2}Z R_t^{1/2})$
+have total mass, after summation and averaging, at most two. The contribution of $A_t$ is one by normalization of all actual paths, and $\lambda\sum_t l_t B_t\preceq I$ by \eqref{count}. Jensen's inequality for the scalar spectral measures of $Y_t$ gives
+\begin{align*}
+ \left|\sum_t l_t\E_V\omega(B_t D_t)\right|
+ &\le 2\left(\sum_t l_t \E_V
+    \omega(B_t R_t^{1/2}Y_t^{2P} R_t^{1/2})\right)^{1/(2P)}\\
+ &\le 2(2^{1+f_A+b_B})^{1/(2P)}
+            C_m K P^{2m}\sqrt{\theta/\lambda}.
+\end{align*}
+The last line first removes $B_t$ by commutation and $B_t\preceq I$, then uses the moment bound, $\|R_t\|\le2$ and \eqref{count}. In particular, we do not average independent light variables in a law postselected on Bob's actual answers.
+
+Put $P=1+f_A+b_B$. If
+\[
+              h_k=2^{q_B+j f_A} P^{4mj}/k^j
+\]
+tended to zero on a subsequence, the choice $\theta=\lambda P^{-4m}h_k^{1/(2j)}$ would make the displayed error $O_m(K h_k^{1/(4j)})$ and the weighted heavy-hit error $O_m(K\sqrt{h_k})$. After replacement, each light factor is $\E[w_i\mid U_i]$ independently of $p$ by the interior cancellation. At most $j-1$ heavy factors remain, each a nonnegative multiple of $p$ or $1-p$. The scalar weights $\omega(B_t A_{t,a})$ are nonnegative and independent of $p$. Acceptance and rejection therefore have degree-$j-1$ Bernstein approximations with nonnegative coefficients. Taking $k$ large at fixed $L$, then $L$ large, contradicts the choice of inner endpoints by the normalization argument. This proves \eqref{fb}, even with logarithmic loss $4mj\log(1+f_A+b_B)+O(1)$. Interchanging the parties proves \eqref{fa}.
+
+\section{An unrestricted ordinary degree bound}
+There is a sharper conclusion when only ordinary polynomial degree is needed. Suppose $d\ge1$ is fixed and $2^{q_B+b_B}=o(k^d)$. Use the preceding separate inputs, excluding repeated indices and endpoints of $U$, and condition on $U$. Expand the unnormalized likelihood in $z=2p-1$. We show that all coefficients of degree at least $d$ vanish in the limit for fixed $L$ on these retained paths.
+
+Fix a subset $S\subseteq[m]$ of size $h\ge d$ giving one term in this expansion. At transcript $t$ write the term on the verifier side, for a fixed decision, as
+\[
+        D_t(V)=\E_X\left[
+          \prod_l w_{I_l}\prod_{l\in S}\sigma_{I_l}\,F_t(X)\right].
+\]
+Here $F_t(X)$ sums the internal effects with the retention and decision indicators and the signs $\prod_{l\in S}(-1)^{\ell_l}$. In this section the tape average is unconditional. Thus $-A_t(X)\preceq F_t(X)\preceq A_t(X)$ and $F_t(X)^2\preceq A_t(X)$, the latter by factoring through $A_t(X)^{1/2}$ and using $A_t(X)\preceq I$.
+
+Use a vector state $\psi$ for $\omega$, passing to its cyclic representation if needed. In $\E_V\|D_t(V)\psi\|^2$ take two independent tapes. The scalar expectation over $V$ vanishes unless every marked address of either tape occurs somewhere in the other, because $\E[w_i\sigma_i\mid U_i]=0$ for all sampled addresses on retained paths. For a fixed first tape with distinct indices the probability that the other tape contains its $h$ marked indices is at most $(m/k)^h$. The same holds in reverse. Bounding the vector inner product by half the sum of squared norms yields
+\[
+ \E_V\|D_t(V)\psi\|^2\le W^{2m}(m/k)^h\, a_t,\qquad
+ a_t=\E_X\omega(A_t(X)).
+\]
+With $b_t=\E_V\omega(B_t(V))$, Cauchy--Schwarz bounds the term's magnitude summed over $t$ by
+\[
+       W^m(m/k)^{h/2}\sum_t\sqrt{a_tb_t}
+          \le W^m(m/k)^{h/2}\sqrt{2^{q_B+b_B}}.
+\]
+For the last step $\sum_t a_tb_t=1$. One may run the two sides on independent copies of the restrictions of the initial state, retaining their causal measurement trees. The transcript law of this separate experiment is exactly $a_tb_t$ after averaging the conditionally independent tape and hidden input. No tensor product decomposition of the original state is required.
+
+Thus with the stated transcript budget the true decision curve is uniformly approximated by ordinary degree $d-1$ polynomials, with errors $O_m(1/L)+o_{k\to\infty;L}(1)$. This proof has no feedback cost. For $d=1,2$, boundedness of the true curve on $[0,1]$ forces the limiting Bernstein coefficients to belong to $[0,1]$, since these are just endpoint values. Taking $d=j$ on each link proves the final assertion of Theorem~\ref{main}. For $d\ge3$ the inference from ordinary to Bernstein degree needs additional reasoning. For instance $p\mapsto(2p-1)^2$ lies in $[0,1]$ and its degree-two Bernstein vector is $(1,-1,1)$.
+
+\begin{thebibliography}{9}
+\bibitem{cpsty} C. Canonne, S. Polgar, A. V. Singh, S. A. Thyagarajan and J. Q. Yang.
+\emph{Verification of Statistical Properties: Redefining the Possible}.
+\href{https://arxiv.org/pdf/2611.26951v1\#page=8}{arXiv:2611.26951v1}.
+\bibitem{short} Yang-Guang Yang. \emph{How many samples can a short transcript use? A converse for farness verification}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F11/papers/short-transcripts/main.pdf}{CRY-01-F11}.
+\bibitem{mom} Yang-Guang Yang. \emph{One round of farness verification costs two addresses per effective sample below disjointness}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F09/papers/two-addresses/main.pdf}{CRY-01-F09}.
+\bibitem{round} Yang-Guang Yang. \emph{One simultaneous round for private farness verification with commuting-operator soundness}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F01/papers/quantum-soundness/main.pdf}{CRY-01-F01}.
+\end{thebibliography}
+\end{document}

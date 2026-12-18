@@ -1,0 +1,3 @@
+Full matrix and fixed-space dimensions: 868 31
+Numerator and denominator: 2485153557368 4000000000000
+Integer separation: 1357561856029540486208

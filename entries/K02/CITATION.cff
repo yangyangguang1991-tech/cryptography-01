@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite CRY-01-K02 in Cryptography, Volume I. Cite the underlying papers separately."
+type: dataset
+title: "CRY-01-K02 — Zero-mass rows in KTV Theorem 7.2"
+version: "1.0.0"
+authors:
+  - family-names: "Yang"
+    given-names: "Yang-Guang"
+    orcid: "https://orcid.org/0000-0001-9236-7544"
+license:
+  - CC-BY-4.0
+  - MIT
+abstract: "Two readings of a proposed affine witness both permit erasure under the stated stochastic-channel convention. Missing rows invalidate unconditional ratio comparisons. The all-rules argument is separate."
+url: "https://github.com/yangyangguang1991-tech/cryptography-01/tree/main/entries/K02"

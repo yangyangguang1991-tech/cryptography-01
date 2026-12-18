@@ -1,0 +1,47 @@
+{
+  "id": "K08",
+  "title": "Eliminating private randomness across all blocklengths",
+  "topic": "Binarization, intrinsic information and processing channels",
+  "category": "Reduction",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "private-coins"
+  ],
+  "check_suites": [
+    "example"
+  ],
+  "commands": [
+    {
+      "suite": "example",
+      "argv": [
+        "k08.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/example/k08.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula. New Properties of Intrinsic Information and Their Relation to Bound Secrecy. arXiv:2308.09031v2 (2023)",
+      "url": "https://arxiv.org/abs/2308.09031v2"
+    },
+    {
+      "title": "Renato Renner, Stefan Wolf. New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction. EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+      "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    },
+    {
+      "title": "arXiv 2308.09031v2, page 16",
+      "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+    }
+  ],
+  "scope": "The blocklength changes. The equivalence is consistent with strict separation at a given length.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "Illustration of a proof step",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-K08",
+  "collection_id": "CRY-01",
+  "statement": "For any finite independent-copy source, vanishing intrinsic information after every deterministic bit pair at every blocklength is equivalent to the same property allowing independent local coins. The pair is fixed before the channel is chosen. A deterministic realization may increase the blocklength.",
+  "relation_to_prior_work": "Renner and Wolf introduced the four-letter candidate. We use the all-length formulation motivated by Khesin, Tung and Vedula. The conversion between private randomization and deterministic outputs uses additional independent copies."
+}

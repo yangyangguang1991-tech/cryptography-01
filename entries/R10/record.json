@@ -1,0 +1,73 @@
+{
+  "id": "R10",
+  "title": "Coherent quantum lifts of four-letter sources and local dimension reduction",
+  "topic": "Secret-key rates, source models and quantum side information",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "class-projections"
+  ],
+  "check_suites": [
+    "project"
+  ],
+  "commands": [
+    {
+      "suite": "project",
+      "argv": [
+        "verify-restrictions.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/project/verify-restrictions.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Jef Pauwels, Nicolas Gisin, Renato Renner. Bipartite Bound Information Exists. arXiv:2607.25838v2 (2026)",
+      "url": "https://arxiv.org/abs/2607.25838v2"
+    },
+    {
+      "title": "Renato Renner, Stefan Wolf. New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction. EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+      "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    },
+    {
+      "title": "Asher Peres. Separability Criterion for Density Matrices. Physical Review Letters 77 (1996), 1413–1415",
+      "url": "https://arxiv.org/abs/quant-ph/9604005"
+    },
+    {
+      "title": "Michal Horodecki, Pawel Horodecki, Ryszard Horodecki. Separability of Mixed States: Necessary and Sufficient Conditions. Physics Letters A 223 (1996), 1–8",
+      "url": "https://arxiv.org/abs/quant-ph/9605038"
+    },
+    {
+      "title": "arXiv 2607.25838v2, page 14",
+      "url": "https://arxiv.org/pdf/2607.25838v2#page=14"
+    },
+    {
+      "title": "Piotr Badziąg, Časlav Brukner, Wiesław Laskowski, Tomasz Paterek, Marek Żukowski. Experimentally friendly geometrical criteria for entanglement. Physical Review Letters 100, 140403 (2008)",
+      "url": "https://doi.org/10.1103/PhysRevLett.100.140403"
+    },
+    {
+      "title": "Experimentally friendly geometrical criteria for entanglement, Eqs. (13)–(15)",
+      "url": "https://arxiv.org/pdf/0711.4282#page=3"
+    },
+    {
+      "title": "Satvik Singh. Can entanglement hide behind triangle-free graphs?. Physical Review A 103, 032436 (2021)",
+      "url": "https://doi.org/10.1103/PhysRevA.103.032436"
+    },
+    {
+      "title": "Can entanglement hide behind triangle-free graphs?, Theorem III.4",
+      "url": "https://arxiv.org/pdf/2010.11891#page=4"
+    }
+  ],
+  "scope": "The projection removes one complex line lying entirely within either class on one side. Lines mixing the two classes are outside the result. The quantum statement gives no classical zero-key conclusion. Both matching vectors have squared norm three. The mixture uses their unnormalized outer products.",
+  "dependencies": [
+    "NumPy"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-R10",
+  "collection_id": "CRY-01",
+  "statement": "For the specified coherent lift of the four-letter distribution, write $v=x/\\sqrt2$. The state is entangled for every finite $v\\ge0$ and has positive partial transpose exactly when $v\\ge1$. For $v\\ge1$, projecting either party onto the orthogonal complement of any complex line contained entirely in one class yields a separable operator.",
+  "relation_to_prior_work": "Renner and Wolf discuss the associated quantum state in Section 5. The positive-partial-transpose family appears after partial transposition in Badziąg et al., Eqs. (13)–(15). Singh's Theorem III.4 also detects entanglement. The explicit decompositions after deletion of a line within a class are treated separately, without a priority claim."
+}

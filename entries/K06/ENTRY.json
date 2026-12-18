@@ -1,0 +1,122 @@
+{
+  "id": "K06",
+  "title": "The one-copy threshold when one side keeps its entire letter",
+  "field": "Binarization, intrinsic information and processing channels",
+  "classification": "Scoped result",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "For the four-letter XOR source with unrestricted stochastic processing by Eve, when one party retains its full letter, the exact universal threshold for a stochastic bit on the other side is $x=\\sqrt2$. For a deterministic bit it is $a=1/6$. A deterministic three-output rule can keep intrinsic information positive at every finite noise level.",
+  "status": "Both thresholds retain the entire opposite letter. They need not equal the threshold when both parties output bits. Positive intrinsic information alone is insufficient for a positive secret-key rate.",
+  "focus": "The slope 5/3 lies between the square root of two and 1 plus its reciprocal, while unit slope gives 4/3. The two coincident-row cases fit capacities 4/3 and 2/3. The three-output obstruction uses rank three and intersecting segments.",
+  "start_page": 3,
+  "start_heading": "The sharp universal one-letter threshold against the full opposite letter",
+  "primary": "papers/one-letter/main.pdf",
+  "reading_copy": "K06.pdf",
+  "pages": 22,
+  "papers": [
+    {
+      "path": "papers/one-letter/main.pdf",
+      "title": "The sharp universal one-letter threshold against the full opposite letter",
+      "start": 3,
+      "end": 6,
+      "document": "one-letter"
+    },
+    {
+      "path": "papers/channel-geometry/main.pdf",
+      "title": "Which finite channels admit conditional independence on the Renner–Wolf source?",
+      "start": 7,
+      "end": 13,
+      "document": "channel-geometry"
+    },
+    {
+      "path": "papers/filtering/main.pdf",
+      "title": "Binary filtering of the Renner–Wolf source and conditional independence",
+      "start": 14,
+      "end": 22,
+      "document": "filtering"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/one-letter/main.tex",
+    "papers/channel-geometry/main.tex",
+    "papers/filtering/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/2308.09031v2#page=16",
+    "https://arxiv.org/abs/2308.09031v2",
+    "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+  ],
+  "associated_identifiers": [
+    "K01",
+    "K02",
+    "K03",
+    "K04",
+    "K11"
+  ],
+  "source_sha256": "0071bb2961c402c7ea6fd6a0685d5e58c50fa549e2e42bc0ae51b311daa5d291",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-K06",
+  "scope": "Both thresholds retain the entire opposite letter. They need not equal the threshold when both parties output bits. Positive intrinsic information alone is insufficient for a positive secret-key rate.",
+  "article_pages": 2,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "Renner and Wolf introduced the four-letter candidate. The one-letter problem is extracted from the binarization questions of Khesin, Tung and Vedula. One party retains the entire opposite letter in the comparison.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K06/papers/channel-geometry/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K06/papers/filtering/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K06/papers/one-letter/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "K06.pdf",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/channel-geometry/main.pdf",
+    "papers/channel-geometry/main.tex",
+    "papers/filtering/main.pdf",
+    "papers/filtering/main.tex",
+    "papers/one-letter/main.pdf",
+    "papers/one-letter/main.tex",
+    "reader.html",
+    "record.json",
+    "repro/manuscript-tests/channel-geometry-1.cjs",
+    "repro/manuscript-tests/channel-geometry-2.cjs",
+    "repro/manuscript-tests/one-letter.cjs",
+    "repro/receipts/manuscript-tests/channel-geometry-1.cjs.txt",
+    "repro/receipts/manuscript-tests/channel-geometry-2.cjs.txt",
+    "repro/receipts/manuscript-tests/one-letter.cjs.txt",
+    "repro/receipts/transfer/check-full.cjs.txt",
+    "repro/receipts/transfer/check-ktv.py.txt",
+    "repro/transfer/check-full.cjs",
+    "repro/transfer/check-ktv.py",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "A full opposite letter and a binary rule impose different conditions. In the slope comparison $5/3$ lies strictly between $\\sqrt2$ and $1+1/\\sqrt2$. The three-output example has its own alphabet restriction.",
+  "checks": "CHECKS.json",
+  "read_sha256": "e3fe7f9aa6ed5a846f6c451127177cdd47a76eff58bf85d5cadb67e3490c2b69",
+  "article_source_sha256": "4b75ef5464a0dc832c560f3c2a10b92800e052fd1d28a543be7eabdce7f269c3",
+  "article_pdf_sha256": "bdad7182d21ab9f750b1ceecffd593ac016c2f41e73081554949bb949e672ad6",
+  "build_report": "BUILD-REPORT.json"
+}

@@ -1,0 +1,39 @@
+{
+  "identifier": "CRY-01-K08",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C079",
+      "argv": [
+        "k08.py"
+      ],
+      "suite": "example",
+      "extended": false,
+      "output": "repro/receipts/example/k08.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T21:00:06Z",
+      "end": "2026-12-18T21:00:07Z",
+      "code": 0,
+      "seconds": 1.032,
+      "program_sha256": "1a3253b3a02d1ee2dbd6f071ebc3e13de030eead0b857b9e31f468585ff09a04",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "e9e579f880d0e3c2ed7b73bd6a5bb86dfd374dc8ddec1ad3537e1ba860e4119a",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/example/k08.py.txt",
+      "replay_sha256": "40453798cf4f6d140f24b823ce8a1d4f128a12605e7d33bbea5f0f34d5cc9315",
+      "published_log_sha256": "40453798cf4f6d140f24b823ce8a1d4f128a12605e7d33bbea5f0f34d5cc9315"
+    }
+  ],
+  "supplementary": []
+}

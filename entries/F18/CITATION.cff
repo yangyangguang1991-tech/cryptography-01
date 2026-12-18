@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite CRY-01-F18 in Cryptography, Volume I. Cite the underlying papers separately."
+type: dataset
+title: "CRY-01-F18 — Exponential advantage of joint answers and the critical window"
+version: "1.0.0"
+authors:
+  - family-names: "Yang"
+    given-names: "Yang-Guang"
+    orcid: "https://orcid.org/0000-0001-9236-7544"
+license:
+  - CC-BY-4.0
+  - MIT
+abstract: "For a fixed nondegenerate free-coordinate probability, the best coordinated success over acceptance sets of given size has a transition governed by a binomial window."
+url: "https://github.com/yangyangguang1991-tech/cryptography-01/tree/main/entries/F18"

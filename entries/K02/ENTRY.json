@@ -1,0 +1,100 @@
+{
+  "id": "K02",
+  "title": "Zero-mass rows in KTV Theorem 7.2",
+  "field": "Binarization, intrinsic information and processing channels",
+  "classification": "Possible erratum",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "Possible correction to the proof of Khesin, Tung and Vedula, Theorem 7.2. For $m_{iw}=\\Pr(X=i,W=w)$ and $q_{iw}=\\Pr(X=i,B=0,W=w)$ test $m_{iw}q_{jw}=m_{jw}q_{iw}$. A zero row needs no conditional probability.",
+  "status": "The two parameter conventions give distinct binary rules. Both admit erasure. The filtering theorem supplies the separate universal step. The proposed reading has no confirmed erratum from the original authors.",
+  "focus": "Scale the cross mass together with the heavy entry. Both parameter readings at the same source allow zero rows. The two examples address the proposed witness. Only the general construction handles the quantifier over all rules.",
+  "start_page": 3,
+  "start_heading": "Binary filtering of the Renner–Wolf source and conditional independence",
+  "primary": "papers/filtering/main.pdf",
+  "reading_copy": "K02.pdf",
+  "pages": 11,
+  "papers": [
+    {
+      "path": "papers/filtering/main.pdf",
+      "title": "Binary filtering of the Renner–Wolf source and conditional independence",
+      "start": 3,
+      "end": 11,
+      "document": "filtering"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/filtering/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay",
+    "python -B verify.py --supplementary"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/2308.09031v2#page=17",
+    "https://arxiv.org/pdf/2308.09031v2#page=19",
+    "https://arxiv.org/pdf/2308.09031v2#page=16",
+    "https://arxiv.org/pdf/2308.09031v2#page=18",
+    "https://arxiv.org/abs/2308.09031v2",
+    "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+  ],
+  "associated_identifiers": [
+    "K01",
+    "K03",
+    "K04",
+    "K06",
+    "K11"
+  ],
+  "source_sha256": "a21fa6358e61b9771b9c75c3f5e5932b5ffb1602c05f5dae056de01132d27ea1",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-K02",
+  "scope": "The two parameter conventions give distinct binary rules. Both admit erasure. The filtering theorem supplies the separate universal step. The proposed reading has no confirmed erratum from the original authors.",
+  "article_pages": 2,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "Renner and Wolf introduced the four-letter candidate. Theorem 7.2 and the displayed tables are due to Khesin, Tung and Vedula. The possible correction concerns zero-mass rows and the conventions used to define conditional probabilities. It remains a proposed clarification.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K02/papers/filtering/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "K02.pdf",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/filtering/main.pdf",
+    "papers/filtering/main.tex",
+    "proofs/scale.py",
+    "reader.html",
+    "record.json",
+    "repro/receipts/S041-recalculation.txt",
+    "repro/receipts/transfer/check-full.cjs.txt",
+    "repro/receipts/transfer/check-ktv.py.txt",
+    "repro/transfer/check-full.cjs",
+    "repro/transfer/check-ktv.py",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "Repetition and complementarity alone allow the exceptional choice $\\alpha=\\beta=1/2$. The additional zero-transition requirement rules it out. The proposed interpretation of the two tables remains conditional.",
+  "checks": "CHECKS.json",
+  "read_sha256": "6550ee29a0748db36a730e4ad198b7adb8572c431317e56da549d8901f871b9d",
+  "article_source_sha256": "d16e035daa9ca1febbae280a2d4c031b7a7db80ff9b25cdd95b631825bcfcb5d",
+  "article_pdf_sha256": "16f172c800187ecfb5eb95c9459e3571729d37160efb19a530a27fd5806a1eed",
+  "build_report": "BUILD-REPORT.json"
+}

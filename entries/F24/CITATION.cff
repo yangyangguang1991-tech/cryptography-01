@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite CRY-01-F24 in Cryptography, Volume I. Cite the underlying papers separately."
+type: dataset
+title: "CRY-01-F24 — An affine criterion for preserving table-game values under all priors"
+version: "1.0.0"
+authors:
+  - family-names: "Yang"
+    given-names: "Yang-Guang"
+    orcid: "https://orcid.org/0000-0001-9236-7544"
+license:
+  - CC-BY-4.0
+  - MIT
+abstract: "A normalized column construction preserves the intersection test for every nonempty subfamily. Pairwise checks alone fail, and the field size constrains the necessary dimension."
+url: "https://github.com/yangyangguang1991-tech/cryptography-01/tree/main/entries/F24"

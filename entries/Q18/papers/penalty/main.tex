@@ -1,0 +1,394 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={A Sharp Anticommuting Tradeoff with a Classical Receiver and Exact Obstructions to a Stronger MoE Penalty},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{penalty-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 111}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\tr}{\operatorname{Tr}}
+\title{A Sharp Anticommuting Tradeoff with a Classical Receiver and Exact Obstructions to a Stronger MoE Penalty}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We determine a sharp tradeoff for the anticommuting monogamy game with a classical receiver. We also give exact counterexamples to a proposed stronger disagreement penalty, including an analytic construction with four questions.
+\end{abstract}
+
+\section{The proposed strengthening and its status}
+For anticommuting Alice reflections $\Gamma_i$ and local Bob/Charlie
+binary observables $B_i,C_i$, define
+\[
+ X=\sum_i\Gamma_i(B_i+C_i),\quad
+ Z=\sum_i B_iC_i,\quad H=X+Z,\quad D=KI-Z.
+\]
+Tensor identities are suppressed. The unrestricted main conjecture
+is $H\preceq(K+2\sqrt K)I$ \cite{BDF}.
+Consider the stronger proposal
+\begin{equation}\label{false}
+ H+\eta_KD\preceq(K+2\sqrt K)I,\qquad
+ \eta_K=\frac{2}{\sqrt K+1}.
+\end{equation}
+This is our proposed strengthening, not a claim that this precise
+formula was posed as an open problem in the cited paper.
+The certificate below refutes \eqref{false} at $K=5$.
+A subsequent analytic reduction gives an even simpler counterexample
+at $K=4$ and an exact tradeoff for every $K$ with one classical receiver.
+It does not refute the original inequality without the $D$ term.
+
+\begin{theorem}\label{counter}
+There is an explicitly specified pure state on
+$\mathbb C^4\otimes\mathbb C^4\otimes\mathbb C^4$ and exact
+Hermitian contraction observables $B_i,C_i$ such that, at $K=5$,
+\[
+ \langle H+\eta_5D\rangle-(5+2\sqrt5)>\frac1{25}.
+\]
+Even the smaller rational penalty $3/5$ fails:
+\[
+ \langle H+\tfrac35D\rangle-(5+2\sqrt5)>\frac1{50}.
+\]
+For this same state $\langle H\rangle<5+2\sqrt5$.
+Moreover, replacing each local contraction by its spectral sign
+gives projective binary measurements on the same local
+four-dimensional spaces with
+\[
+ \langle H_{\rm proj}+\eta_5D_{\rm proj}\rangle
+ -(5+2\sqrt5)>\frac{199}{5000}.
+\]
+The projective strategy also remains strictly below the original
+MoE bound.
+\end{theorem}
+
+\section{Exact tradeoff with one classical receiver}
+Suppose Bob gives a deterministic answer $s_i\in\{\pm1\}$ for
+each key. Replacing $\Gamma_i,C_i$ by $s_i\Gamma_i,s_iC_i$ lets
+us assume $s_i=1$. Put $s=\sqrt K$ and, for $K\geq2$,
+\[
+ c=\sqrt{1-1/K},\qquad
+ \alpha_* =\frac{\sqrt{K-1}-1}{\sqrt K}=c-1/s.
+\]
+\begin{theorem}\label{tradeoff}
+For $0\leq\alpha\leq1$, the exact maximum, over arbitrary shared
+states and arbitrary Charlie memory and binary measurements, of
+\[
+ \sum_i\langle\Gamma_i\rangle+
+ \sum_i\langle(\Gamma_i+\alpha I)C_i\rangle
+\]
+is
+\[
+ W_K(\alpha)=
+ \begin{cases}
+  Kc+\dfrac1{c-\alpha},&0\leq\alpha<\alpha_*,\\[4pt]
+  K\alpha+2\sqrt K,&\alpha_*\leq\alpha\leq1.
+ \end{cases}
+\]
+Every representation of the Clifford family attains the bound.
+The same maximum holds when Bob's entire measurement family is
+commuting, by conditioning on its simultaneous eigenspaces.
+For $K=1$, optimizing Bob's constant answer gives $2+\alpha$.
+\end{theorem}
+\begin{proof}
+Let $a_i=\langle\Gamma_i\rangle$, $R^2=\sum_i a_i^2\leq1$,
+and $m=\sum_i a_i$. For each $i$ we first establish
+\begin{equation}\label{biased}
+ \langle(\Gamma_i+\alpha I)C_i\rangle
+ \leq \sqrt{(\alpha+a_i)^2+(1-\alpha^2)(1-R^2)}.
+\end{equation}
+If $R^2-a_i^2>0$, the normalized linear combination
+\[
+ F_i=\frac{\sum_{j\ne i}a_j\Gamma_j}{\sqrt{R^2-a_i^2}}
+\]
+is a reflection anticommuting with $\Gamma_i$. Their algebra can
+be represented as a qubit factor with $\Gamma_i=Z\otimes I$
+and $F_i=X\otimes I$. If the numerator vanishes, choose any other
+generator instead; its expectation is then zero.
+Give Charlie the remaining Alice factor and a purifying environment.
+This only enlarges his options. The qubit marginal has Bloch
+coordinates $(\sqrt{R^2-a_i^2},y,a_i)$ for some real $y$.
+For a qubit density matrix $\sigma$ with these coordinates, the
+optimal observable in a purification yields
+\[
+ \|\sqrt\sigma(Z+\alpha I)\sqrt\sigma\|_1^2
+  =(\alpha+a_i)^2+
+    (1-\alpha^2)(1-R^2-y^2).
+\]
+Indeed, the matrix has trace $\alpha+a_i$ and determinant
+$(\alpha^2-1)\det\sigma\leq0$; the squared trace norm is
+trace squared minus four times the determinant. Dropping $y^2$
+proves \eqref{biased}. The auxiliary qubit factor may be chosen
+separately for each key; only the valid scalar inequalities are
+summed, not incompatible physical relaxations.
+
+Cauchy--Schwarz and $m\leq sR$ now give
+\begin{align*}
+ m+\sum_i\langle(\Gamma_i+\alpha I)C_i\rangle
+ &\leq m+K\sqrt{1+2\alpha m/K-(1-\alpha^2-1/K)R^2}\\
+ &\leq sR+K\sqrt{1+2\alpha R/s-(c^2-\alpha^2)R^2}
+ =:f(R).
+\end{align*}
+The second step uses monotonicity in $m$, since $\alpha\geq0$.
+
+This one-variable bound is attained for every $0\leq R\leq1$.
+Let $d_A$ be Alice's representation dimension and take
+\[
+ G=K^{-1/2}\sum_i\Gamma_i,\qquad
+ \rho_R=(I+RG)/d_A.
+\]
+Every generator is traceless for $K\geq2$, and $G^2=I$.
+Thus $\rho_R$ is a density matrix with $a_i=R/s$.
+Give Charlie a purification. For each key, $G$ and the normalized
+component of $\Gamma_i$ perpendicular to $G$ form a qubit pair.
+The matrix $\sqrt{\rho_R}(\Gamma_i+\alpha I)\sqrt{\rho_R}$
+has $d_A/2$ identical two-dimensional spectral blocks. Its trace
+norm is exactly
+\[
+ \sqrt{1+2\alpha R/s-(c^2-\alpha^2)R^2}.
+\]
+Choosing Charlie's observable as the transpose of its spectral sign
+attains every term simultaneously. Signs on zero eigenspaces can
+be completed arbitrarily to reflections.
+
+It remains to maximize $f$ on $[0,1]$. If $c^2-\alpha^2\leq0$,
+it is increasing. Otherwise $f$ is concave, with positive initial
+derivative, and its derivative at one has the sign of
+$(s\alpha+1)^2-(K-1)$. Therefore the boundary maximum is $f(1)$
+when $\alpha\geq\alpha_*$. When $\alpha<\alpha_*$, the maximizing
+point and the radical there are respectively
+\[
+ R_* =\frac1{\sqrt{K-1}-\alpha\sqrt K}<1,
+ \qquad \sqrt{1+2\alpha R_*/s-(c^2-\alpha^2)R_*^2}=c.
+\]
+This gives the stated formula. For $K=1$, choose Bob's constant
+sign to match an available generator eigenvalue; after absorbing
+that sign the generator eigenstate and $C_1=I$ attain $2+\alpha$.
+The matching upper bound is immediate from operator norms.
+For commuting Bob observables the objective
+is block diagonal in their common eigenspaces, so conditioning
+cannot exceed the deterministic maximum. For commuting binary
+contractions, affine extremality in each scalar eigenvalue gives
+the same conclusion.
+\end{proof}
+
+Consequently, among $0\leq\eta\leq1$, the exact largest penalty
+coefficient compatible with the original bound for this entire
+classical-Bob model is
+\[
+ \boxed{\eta_K^{\rm classical\ receiver}
+ =1+\frac1{\sqrt K}-\sqrt{1-\frac1K}}\qquad(K\geq2).
+\]
+Indeed, $\langle H+\eta D\rangle=\eta K+W_K(1-\eta)$.
+The first branch is strictly above its value at $R=1$; the second
+is exactly $K+2\sqrt K$. This coefficient is an upper restriction
+on any proposed universal penalty. It is not proved sufficient
+when both receivers have noncommuting measurement families.
+
+\subsection*{\texorpdfstring{A short analytic counterexample at $K=4$}{A short analytic counterexample at K=4}}
+Use the first four of the displayed two-qubit Clifford generators,
+Bob's constant answer $+1$, $\alpha=1/3$ (so $\eta_4=2/3$),
+and the attaining construction with $R=9/10$.
+The local dimensions are $(4,1,4)$ and Charlie's measurements
+are reflections. Direct substitution gives
+\[
+ \langle H+\tfrac23D\rangle
+ =\frac{67+3\sqrt{313}}{15}>8=4+2\sqrt4,
+\]
+because $9\cdot313=2817>2809=53^2$.
+The original bound remains valid for this entire model, by
+Theorem~\ref{tradeoff} with $\alpha=1$.
+The numerical $K=5$ counterexample was discovered before this
+reduction; its independently checkable rational certificate is
+retained below as a separate validation route.
+
+\section{\texorpdfstring{Specification of the exact $K=5$ witness}{Specification of the exact K=5 witness}}
+Alice uses the five explicit two-qubit observables
+\[
+ (\Gamma_1,\ldots,\Gamma_5)
+  =(X\otimes I,Y\otimes I,Z\otimes X,Z\otimes Y,Z\otimes Z).
+\]
+The accompanying file
+\path{moe-penalty-obstruction-certificate.json}
+contains a vector $u\in\mathbb Z[i]^{64}$ and ten Hermitian
+Gaussian-integer matrices $M_i,N_i$ of size four. It is a complete
+finite specification of the witness, not a numerical optimization
+recipe. Set
+\[
+ q=100000100,\qquad n=u^\dagger u,\qquad
+ |\psi\rangle=u/\sqrt n,\qquad B_i=M_i/q,\quad C_i=N_i/q.
+\]
+The JSON records $q$ explicitly. The exact verifier computes $n$
+itself and rejects a zero or malformed vector.
+
+The witness was discovered numerically and then rounded and
+strictly contracted. Its validity does not rely on convergence
+of the discovery run or on floating-point eigenvalues.
+All claims in Theorem~\ref{counter} follow from the integer and
+rational calculations below. The certificate's SHA-256 is
+recorded in the verification JSON together with the verifier hash.
+
+\section{Exact positivity and expectation calculations}
+For each of the ten numerator matrices $M$, the verifier checks
+Hermiticity entry by entry. Write
+\[
+ P_M=q^2I-M^2.
+\]
+Every diagonal entry is real. For each of the forty rows it checks
+\begin{align*}
+ (P_M)_{aa}
+  -\sum_{b\ne a}
+     \bigl(|\Re(P_M)_{ab}|+|\Im(P_M)_{ab}|\bigr)&>0,\\
+ (P_M)_{aa}
+  +\sum_{b\ne a}
+     \bigl(|\Re(P_M)_{ab}|+|\Im(P_M)_{ab}|\bigr)&\leq q^2/100000.
+\end{align*}
+These are exact integer inequalities after clearing denominators.
+The complex absolute value is bounded by the displayed sum of
+absolute real and imaginary parts. Hermitian Gershgorin therefore
+proves
+\begin{equation}\label{near}
+ 0\prec I-B_i^2,\ I-C_i^2\preceq10^{-5}I.
+\end{equation}
+In particular each $B_i,C_i$ is a valid binary POVM observable:
+$(I\pm B_i)/2$ and $(I\pm C_i)/2$ are positive and sum to identity.
+
+The verifier implements each $\Gamma_i$ as the stated local Pauli
+action, and checks squares and anticommutation on all 64 tensor
+basis vectors. Bob and Charlie act on separate tensor factors.
+It then computes, in Gaussian integers, the numerators of
+\[
+ x=\langle X\rangle,\qquad z=\langle Z\rangle.
+\]
+Their denominators are respectively $nq$ and $nq^2$.
+The imaginary parts cancel exactly. For orientation only,
+\[
+ x\approx4.969034292224865,\qquad
+ z\approx3.807828626761008.
+\]
+The rational values, not these decimals, are used for certification.
+
+Since $\eta_5=(\sqrt5-1)/2$, the excess in \eqref{false} is
+\[
+ A+R\sqrt5,\qquad
+ A=x+\frac32z-\frac{15}{2},\quad R=\frac{1-z}{2}.
+\]
+Let $L=\lfloor10^{40}\sqrt5\rfloor$ and $U=L+1$.
+The verifier calculates $L$ by integer square root and checks
+\[
+ L^2<5\cdot10^{80}<U^2.
+\]
+Thus $\ell=L/10^{40}<\sqrt5<h=U/10^{40}$.
+Using $\ell$ when $R\geq0$ and $h$ otherwise gives a rational
+lower bound for $A+R\sqrt5$. The exact result is strictly above
+$1/25$; its approximate value is $0.0415293930626$.
+Similarly the rational lower bound
+\[
+ x+\frac25z-2-2h>\frac1{50}
+\]
+certifies failure for $\eta=3/5$.
+Finally, $5+2\ell-x-z>1/5000$ verifies that the original MoE
+inequality is not violated and leaves room for the replacement
+by reflections below.
+
+\section{Projective measurements in the same dimensions}
+By \eqref{near}, every eigenvalue $\lambda$ of each local
+observable satisfies
+\[
+ 1-10^{-5}\leq\lambda^2\leq1.
+\]
+No eigenvalue vanishes. Define
+$\widehat B_i=\operatorname{sign}(B_i)$ and
+$\widehat C_i=\operatorname{sign}(C_i)$ by spectral calculus.
+They are exact Hermitian reflections on the same four-dimensional
+spaces, and
+\[
+ \|\widehat B_i-B_i\|,\ \|\widehat C_i-C_i\|
+ \leq1-\sqrt{1-10^{-5}}\leq10^{-5}.
+\]
+For $\delta=10^{-5}$,
+\[
+ \|\widehat X-X\|\leq2K\delta,\qquad
+ \|\widehat Z-Z\|\leq2K\delta.
+\]
+For the second estimate use
+$\widehat B_i\widehat C_i-B_iC_i
+=(\widehat B_i-B_i)\widehat C_i+B_i(\widehat C_i-C_i)$
+and that all factors have norm at most one.
+
+Since $0<\eta_5<1$, the change in
+$X+(1-\eta_5)Z+\eta_5KI$ has norm at most
+$4K\delta=1/5000$. The certified excess $>1/25$ therefore
+leaves excess $>199/5000$ for the reflected strategy.
+The same norm bound for $H$ and the certified original-bound gap
+show that this strategy is not a counterexample to the original
+MoE conjecture. This proves Theorem~\ref{counter}.
+
+\section{Reproduction and limitations}
+Run the standalone standard-library program
+\path{verify-moe-penalty-obstruction.py}
+beside the certificate. It does not import the numerical search,
+use NumPy, or perform floating-point spectral tests.
+It verifies 40 strict contraction rows, 40 near-reflection rows,
+960 Clifford basis-vector relations, the exact tensor
+expectations, and the rational square-root separation.
+The emitted verification JSON retains the exact fractions and hashes.
+
+The use of finite computation here is appropriate because the
+claim is the existence of one explicit counterexample. This is
+different from using finite tests to infer an inequality for all
+parameters. The analytic norm argument supplies the projective
+version without needing numerical spectral signs.
+
+The counterexample excludes the proposed linear penalty
+\eqref{false}, not all possible disagreement penalties or
+nonlinear agreement bounds. In particular it does not affect the
+previously established, much smaller penalty at $K=41$.
+This argument concerns a specific penalty.
+
+\begin{thebibliography}{9}
+\bibitem{BDF} P. Botteron, S. Designolle, and O. Fawzi,
+\emph{Pauli Encodings \& Unclonable Encryption} (2026), version 2.
+\url{https://arxiv.org/html/2607.28602v2}.
+This is background for the original MoE problem; the refuted
+coefficient in this paper was proposed during this research.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,93 @@
+{
+  "id": "L05",
+  "title": "Finite cutoffs for noncommuting or entangled quantum inputs",
+  "field": "Local state discrimination and simultaneous guesses",
+  "classification": "Construction",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "For two players receiving independent copies of a fair binary source with conditional joint states positive definite on the entire finite local tensor product, collective local measurements and independent shared entanglement eventually give simultaneous parity success exactly $1/2$. Write $\\lambda$ for the smaller joint minimum eigenvalue. It suffices that $(1-\\lambda/4)^n\\le\\sqrt2-1$.",
+  "status": "Full-rank marginals alone do not imply the required joint support. The constant strategy uses the fair prior and only one parity bit.",
+  "focus": "Partial traces fix the two seed marginals uniquely. Substitution in the joint inverse leaves a positive numerator since 49/64 - 1/64 - 1/4 = 1/2. This step uses a positive joint eigenvalue on the full tensor product.",
+  "start_page": 2,
+  "start_heading": "Simultaneous parity guesses with classical and quantum signals",
+  "primary": "papers/parity-cutoffs/main.pdf",
+  "reading_copy": "L05.pdf",
+  "pages": 4,
+  "papers": [
+    {
+      "path": "papers/parity-cutoffs/main.pdf",
+      "title": "Simultaneous parity guesses with classical and quantum signals",
+      "start": 2,
+      "end": 4,
+      "document": "parity-cutoffs"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/parity-cutoffs/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/2211.06456v2#page=4",
+    "https://arxiv.org/abs/2211.06456v2",
+    "https://arxiv.org/abs/2111.01209",
+    "https://arxiv.org/pdf/2211.06456v2#page=33"
+  ],
+  "associated_identifiers": [
+    "L03",
+    "L04"
+  ],
+  "source_sha256": "97794142e4a611c9c66f8741b2c0025ecf98528a88fcb7c5c57738aa310b108c",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-L05",
+  "scope": "Full-rank marginals alone do not imply the required joint support. The constant strategy uses the fair prior and only one parity bit.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "The local discrimination framework follows Majenz et al. and Escolà-Farràs et al. We consider the parity of independent labels when the conditional joint states have full support on the entire local tensor product.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/L05/papers/parity-cutoffs/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "L05.pdf",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/parity-cutoffs/main.pdf",
+    "papers/parity-cutoffs/main.tex",
+    "reader.html",
+    "record.json",
+    "repro/receipts/signals/verify-cutoff.py.txt",
+    "repro/receipts/signals/verify-joint.py.txt",
+    "repro/signals/game_values.py",
+    "repro/signals/verify-cutoff.py",
+    "repro/signals/verify-joint.py",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "The coefficient lower bound is $49/64-1/64-1/4=1/2$. The inverse construction also needs the partial-trace normalization. The noncommuting example and the entangled example test distinct properties.",
+  "checks": "CHECKS.json",
+  "read_sha256": "2267a8997cda967d1fb3416c899d7f30a947c804e4963130f0fa44251ddf3b25",
+  "article_source_sha256": "1be130e4ddc010dd0ccb6169ff8ec36a87825c101012058246aa11c72fca5ff8",
+  "article_pdf_sha256": "051b4c04f934abdcdba8408ba16f494eb8fce29fbd7e1ca749c738e35863303d",
+  "build_report": "BUILD-REPORT.json"
+}

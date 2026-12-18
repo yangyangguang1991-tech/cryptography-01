@@ -1,0 +1,212 @@
+{
+  "K": 41,
+  "level": 4,
+  "all_passed": true,
+  "exact_coefficient_identities": 3099,
+  "regenerated_upper_coefficient_terms": 715082,
+  "strict_Gershgorin_rows": 610,
+  "blocks": [
+    {
+      "sector": 0,
+      "polynomial_columns": 25,
+      "Gram_dimension": 24,
+      "denominator_bits": 608,
+      "positive_Gershgorin_rows": 24,
+      "congruence_margin_lower_millionths": 999999
+    },
+    {
+      "sector": 1,
+      "polynomial_columns": 23,
+      "Gram_dimension": 23,
+      "denominator_bits": 603,
+      "positive_Gershgorin_rows": 23,
+      "congruence_margin_lower_millionths": 999999
+    },
+    {
+      "sector": 2,
+      "polynomial_columns": 62,
+      "Gram_dimension": 61,
+      "denominator_bits": 646,
+      "positive_Gershgorin_rows": 61,
+      "congruence_margin_lower_millionths": 999999
+    },
+    {
+      "sector": 3,
+      "polynomial_columns": 61,
+      "Gram_dimension": 61,
+      "denominator_bits": 641,
+      "positive_Gershgorin_rows": 61,
+      "congruence_margin_lower_millionths": 999999
+    },
+    {
+      "sector": 4,
+      "polynomial_columns": 57,
+      "Gram_dimension": 57,
+      "denominator_bits": 646,
+      "positive_Gershgorin_rows": 57,
+      "congruence_margin_lower_millionths": 999999
+    },
+    {
+      "sector": 5,
+      "polynomial_columns": 56,
+      "Gram_dimension": 56,
+      "denominator_bits": 648,
+      "positive_Gershgorin_rows": 56,
+      "congruence_margin_lower_millionths": 999999
+    },
+    {
+      "sector": 6,
+      "polynomial_columns": 57,
+      "Gram_dimension": 56,
+      "denominator_bits": 628,
+      "positive_Gershgorin_rows": 56,
+      "congruence_margin_lower_millionths": 999999
+    },
+    {
+      "sector": 7,
+      "polynomial_columns": 56,
+      "Gram_dimension": 56,
+      "denominator_bits": 628,
+      "positive_Gershgorin_rows": 56,
+      "congruence_margin_lower_millionths": 999999
+    },
+    {
+      "sector": 8,
+      "polynomial_columns": 20,
+      "Gram_dimension": 20,
+      "denominator_bits": 537,
+      "positive_Gershgorin_rows": 20,
+      "congruence_margin_lower_millionths": 999999
+    },
+    {
+      "sector": 9,
+      "polynomial_columns": 22,
+      "Gram_dimension": 22,
+      "denominator_bits": 539,
+      "positive_Gershgorin_rows": 22,
+      "congruence_margin_lower_millionths": 999999
+    },
+    {
+      "sector": 10,
+      "polynomial_columns": 42,
+      "Gram_dimension": 42,
+      "denominator_bits": 551,
+      "positive_Gershgorin_rows": 42,
+      "congruence_margin_lower_millionths": 999999
+    },
+    {
+      "sector": 11,
+      "polynomial_columns": 42,
+      "Gram_dimension": 42,
+      "denominator_bits": 551,
+      "positive_Gershgorin_rows": 42,
+      "congruence_margin_lower_millionths": 999999
+    },
+    {
+      "sector": 12,
+      "polynomial_columns": 22,
+      "Gram_dimension": 21,
+      "denominator_bits": 513,
+      "positive_Gershgorin_rows": 21,
+      "congruence_margin_lower_millionths": 999999
+    },
+    {
+      "sector": 13,
+      "polynomial_columns": 20,
+      "Gram_dimension": 20,
+      "denominator_bits": 516,
+      "positive_Gershgorin_rows": 20,
+      "congruence_margin_lower_millionths": 999999
+    },
+    {
+      "sector": 14,
+      "polynomial_columns": 3,
+      "Gram_dimension": 3,
+      "denominator_bits": 366,
+      "positive_Gershgorin_rows": 3,
+      "congruence_margin_lower_millionths": 999999
+    },
+    {
+      "sector": 15,
+      "polynomial_columns": 2,
+      "Gram_dimension": 2,
+      "denominator_bits": 366,
+      "positive_Gershgorin_rows": 2,
+      "congruence_margin_lower_millionths": 999999
+    },
+    {
+      "sector": 16,
+      "polynomial_columns": 7,
+      "Gram_dimension": 7,
+      "denominator_bits": 422,
+      "positive_Gershgorin_rows": 7,
+      "congruence_margin_lower_millionths": 999999
+    },
+    {
+      "sector": 17,
+      "polynomial_columns": 8,
+      "Gram_dimension": 8,
+      "denominator_bits": 420,
+      "positive_Gershgorin_rows": 8,
+      "congruence_margin_lower_millionths": 999999
+    },
+    {
+      "sector": 18,
+      "polynomial_columns": 6,
+      "Gram_dimension": 6,
+      "denominator_bits": 413,
+      "positive_Gershgorin_rows": 6,
+      "congruence_margin_lower_millionths": 999999
+    },
+    {
+      "sector": 19,
+      "polynomial_columns": 4,
+      "Gram_dimension": 4,
+      "denominator_bits": 413,
+      "positive_Gershgorin_rows": 4,
+      "congruence_margin_lower_millionths": 999999
+    },
+    {
+      "sector": 20,
+      "polynomial_columns": 7,
+      "Gram_dimension": 7,
+      "denominator_bits": 405,
+      "positive_Gershgorin_rows": 7,
+      "congruence_margin_lower_millionths": 999999
+    },
+    {
+      "sector": 21,
+      "polynomial_columns": 8,
+      "Gram_dimension": 8,
+      "denominator_bits": 420,
+      "positive_Gershgorin_rows": 8,
+      "congruence_margin_lower_millionths": 999999
+    },
+    {
+      "sector": 22,
+      "polynomial_columns": 3,
+      "Gram_dimension": 2,
+      "denominator_bits": 365,
+      "positive_Gershgorin_rows": 2,
+      "congruence_margin_lower_millionths": 999999
+    },
+    {
+      "sector": 23,
+      "polynomial_columns": 2,
+      "Gram_dimension": 2,
+      "denominator_bits": 405,
+      "positive_Gershgorin_rows": 2,
+      "congruence_margin_lower_millionths": 999999
+    }
+  ],
+  "operator_bound": "H_41 <= (41+2 sqrt(41)) I",
+  "game_value": "1/2+1/(2 sqrt(41))",
+  "degree_three_gap_previously_certified": true,
+  "minimum_SOS_factor_degree": 4,
+  "arithmetic": "Integer orbit enumeration, rational field coefficients, exact rational sqrt interval and congruence Gershgorin",
+  "certificate_sha256": "7e61483deeb24c3e81fa7352aa265824ab132449482a51168ce4ad6359e1d588",
+  "basis_sha256": "accd3402e5d2ebe93270747c797970eeeb4883b5c9953d12ec03cd5fcb7dd7ce",
+  "verifier_sha256": "d55b7b4900c73dc2589f9e6e3bb8bc68c7f3fba17cbbb1e64ac6e75f032496e8",
+  "seconds": 875.973,
+  "scope": "Exact K=41 result only; this does not prove other K or the general-K conjecture"
+}

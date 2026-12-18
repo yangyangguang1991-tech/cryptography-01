@@ -1,0 +1,304 @@
+manuscript,entry,literal_or_pattern,role,local_paths
+A03,A03,awptss.py,External citation to the authors’ anonymous search. No local calculation uses it.,COMPARISON.md
+F01,F01,scope.py,Local file,proofs/scope.py
+F12,F12,scope.py,Local file,proofs/scope.py
+F20,F20,scope.py,Local file,proofs/scope.py
+F21,F21,scope.py,Local file,proofs/scope.py
+F23,F23,scope.py,Local file,proofs/scope.py
+H02,H02,three-port.json,Local file,proofs/three-port.json
+H02,H02,three_port.py,Local file,proofs/three_port.py
+H04,H04,scope.py,Local file,proofs/scope.py
+K09,K09,scope.py,Local file,proofs/scope.py
+L03,L03,scope.py,Local file,proofs/scope.py
+Q04,Q04,reserve.py,Local file,proofs/reserve.py
+Q14,Q14,scope.py,Local file,proofs/scope.py
+Q20,Q20,scope.py,Local file,proofs/scope.py
+Q21,Q21,scope.py,Local file,proofs/scope.py
+Q22,Q22,scope.py,Local file,proofs/scope.py
+Q23,Q23,endpoint.py,Local file,proofs/endpoint.py
+Q26,Q26,scope.py,Local file,proofs/scope.py
+R01,R01,scope.py,Local file,proofs/scope.py
+R10,R10,scope.py,Local file,proofs/scope.py
+R12,R12,scope.py,Local file,proofs/scope.py
+binary-cones,K09,verify.cjs,Local file,repro/cones/verify.cjs
+boolean-layers,Q01,check.py,Local file,repro/bridge/check.py repro/collective/check.py repro/incidence/check.py repro/memory/check.py
+boolean-layers,Q31,check.py,Local file,repro/boolean/check.py
+boolean-layers,Q32,check.py,Local file,repro/collective/check.py repro/memory/check.py
+boolean-layers,Q33,check.py,Local file,repro/memory/check.py
+class-parity,K16,check.py,Local file,repro/global/check.py repro/raw/check.py
+coherence,Q22,check.py,Local file,repro/central/check.py repro/finite/check.py
+coherent-phases,Q01,check.py,Local file,repro/bridge/check.py repro/collective/check.py repro/incidence/check.py repro/memory/check.py
+coherent-phases,Q01,phase_check.py,Local file,repro/bridge/phase_check.py
+collective-leaves,Q01,check.py,Local file,repro/bridge/check.py repro/collective/check.py repro/incidence/check.py repro/memory/check.py
+collective-leaves,Q01,enhanced.py,Local file,repro/collective/enhanced.py
+common-subspaces,K12,common-subspaces.cjs,Local file,repro/manuscript-tests/common-subspaces.cjs
+complementary-labels,Q01,local_tables.py,Local file,proofs/local_tables.py
+complementary-labels,Q01,verify.py,Local file,repro/basis/verify.py
+complementary-labels,Q05,local_tables.py,Local file,proofs/local_tables.py
+complementary-labels,Q05,verify.py,Local file,repro/basis/verify.py repro/orbit-upper/verify.py
+complementary-labels,Q22,local_tables.py,Local file,proofs/local_tables.py
+complementary-labels,Q22,verify.py,Local file,repro/basis/verify.py repro/orbit-upper/verify.py
+complementary-labels,Q28,local_tables.py,Local file,proofs/local_tables.py
+complementary-labels,Q28,verify.py,Local file,repro/basis/verify.py
+complementary-labels,Q29,local_tables.py,Local file,proofs/local_tables.py
+complementary-labels,Q29,verify.py,Local file,repro/basis/verify.py
+complementary-labels,Q32,local_tables.py,Local file,proofs/local_tables.py
+complementary-labels,Q32,verify.py,Local file,repro/basis/verify.py
+complementary-labels,Q33,local_tables.py,Local file,proofs/local_tables.py
+complementary-labels,Q33,verify.py,Local file,repro/basis/verify.py
+complex-phases,K21,check.py,Local file,repro/phase/check.py repro/sharpness/check.py
+complex-phases,K22,check.py,Local file,repro/frontier/check.py repro/sharpness/check.py
+complex-phases,K23,check.py,Local file,repro/posteriors/check.py
+covariance,K16,check.py,Local file,repro/global/check.py repro/raw/check.py
+covariance,K19,check.py,Local file,repro/global/check.py
+covariance,K20,check.py,Local file,repro/harmonic/check.py repro/logarithm/check.py
+cubic-measurement,Q01,algebra.py,Local file,repro/cubic/algebra.py
+cubic-measurement,Q01,integer.py,Local file,repro/cubic/integer.py
+cubic-measurement,Q01,numeric.py,Local file,repro/floating/numeric.py
+cubic-measurement,Q07,algebra.py,Local file,repro/cubic/algebra.py
+cubic-measurement,Q07,integer.py,Local file,repro/cubic/integer.py
+cubic-measurement,Q07,numeric.py,Local file,repro/floating/numeric.py
+degree-six,Q22,check.py,Local file,repro/central/check.py repro/finite/check.py
+direct-encoding,Q01,physical.py,Local file,repro/memory/physical.py
+direct-encoding,Q32,physical.py,Local file,repro/memory/physical.py
+direct-encoding,Q33,physical.py,Local file,repro/memory/physical.py
+distance-eight,Q08,principal_minors.py,Local file,proofs/principal_minors.py
+exchangeable-limits,Q22,check.py,Local file,repro/central/check.py repro/finite/check.py
+exchangeable-obstruction,Q22,fine4.json,Local file,repro/orbit-upper/fine4.json
+exchangeable-obstruction,Q22,independent.py,Local file,repro/orbit-upper/independent.py
+exchangeable-obstruction,Q22,mobius.py,Local file,repro/orbit-upper/mobius.py
+exchangeable-obstruction,Q22,permuted.py,Local file,repro/orbit-upper/permuted.py
+exchangeable-obstruction,Q22,refine.py,Local file,repro/orbit-upper/refine.py
+exchangeable-obstruction,Q22,second.py,Local file,repro/orbit-upper/second.py
+exchangeable-obstruction,Q22,trial.json,Optional output of the search,repro/orbit-upper/refine.py
+exchangeable-obstruction,Q22,verify.py,Local file,repro/basis/verify.py repro/orbit-upper/verify.py
+finite-priors,Q05,check.py,Local file,repro/priors/check.py
+finite-priors,Q05,fine4.json,Local file,repro/orbit-upper/fine4.json repro/priors/fine4.json
+finite-priors,Q05,joint.json,Local file,repro/priors/joint.json
+finite-priors,Q05,second.py,Local file,repro/orbit-upper/second.py repro/priors/second.py
+finite-priors,Q05,small.py,Local file,repro/priors/small.py
+finite-priors,Q14,check.py,Local file,repro/priors/check.py
+finite-priors,Q14,fine4.json,Local file,repro/orbit-upper/fine4.json repro/priors/fine4.json
+finite-priors,Q14,joint.json,Local file,repro/priors/joint.json
+finite-priors,Q14,second.py,Local file,repro/orbit-upper/second.py repro/priors/second.py
+finite-priors,Q14,small.py,Local file,repro/priors/small.py
+first-gap,Q03,check.py,Local file,repro/four-gap/check.py repro/level-two/check.py repro/seventy/check.py repro/three-gap/check.py
+first-gap,Q03,extend.py,Local file,repro/extra-gap/extend.py
+first-gap,Q03,raw.json,Local file,repro/four-gap/raw.json
+first-gap,Q03,raw72.json,Local file,repro/extra-gap/raw72.json repro/tail/raw72.json
+first-gap,Q03,young.py,Local file,repro/four-gap/young.py repro/tail/young.py
+first-gap,Q08,check.py,Local file,repro/four-gap/check.py
+first-gap,Q08,extend.py,Local file,repro/extra-gap/extend.py
+first-gap,Q08,raw.json,Local file,repro/four-gap/raw.json
+first-gap,Q08,raw72.json,Local file,repro/extra-gap/raw72.json repro/tail/raw72.json
+first-gap,Q08,young.py,Local file,repro/four-gap/young.py repro/tail/young.py
+five-excitations,Q01,check.py,Local file,repro/bridge/check.py repro/collective/check.py repro/incidence/check.py repro/memory/check.py
+five-excitations,Q01,edge.py,Local file,repro/bridge/edge.py
+five-excitations,Q01,syndrome_check.py,Local file,repro/bridge/syndrome_check.py
+five-posteriors,K23,check.py,Local file,repro/posteriors/check.py
+five-rounds,F03,verify-farness-bgw.py,Local file,proofs/examples/five-rounds/verify-farness-bgw.py
+five-rounds,F12,verify-farness-bgw.py,Local file,repro/origin-proof/verify-farness-bgw.py
+five-rounds,F13,verify-farness-bgw.py,Local file,repro/origin-proof/verify-farness-bgw.py
+fixed-counts,Q01,check.py,Local file,repro/bridge/check.py repro/collective/check.py repro/incidence/check.py repro/memory/check.py
+fixed-resource,Q07,box.log,Local file,repro/spectator/box.log
+fixed-resource,Q07,box.py,Local file,repro/spectator/box.py
+fixed-resource,Q07,domain.py,Local file,repro/spectator/domain.py
+fixed-resource,Q07,orthobox.log,Local file,repro/spectator/orthobox.log
+fixed-resource,Q07,orthobox.py,Local file,repro/spectator/orthobox.py
+fixed-resource,Q07,orthogonal180.py,Local file,repro/floating/initial/orthogonal180.py repro/physical/orthogonal180.py
+flat-inputs,F12,verify-flat-polarization.py,Local file,repro/origin-proof/verify-flat-polarization.py
+flat-inputs,F12,verify-flat-psm-independent.py,Local file,repro/origin-proof/verify-flat-psm-independent.py
+flat-inputs,F13,verify-flat-polarization.py,Local file,repro/origin-proof/verify-flat-polarization.py
+flat-inputs,F13,verify-flat-psm-independent.py,Local file,repro/origin-proof/verify-flat-psm-independent.py
+flip-block,Q24,check.py,Local file,repro/bell/check.py repro/control/check.py
+forty-tests,Q02,exact.py,Local file,repro/forty/exact.py
+forty-tests,Q02,face_alt.py,Local file,repro/face-audit/face_alt.py
+forty-tests,Q03,exact.py,Local file,repro/forty/exact.py
+forty-tests,Q03,face_alt.py,Local file,repro/face-audit/face_alt.py
+forty-tests,Q04,exact.py,Local file,repro/forty/exact.py
+forty-tests,Q04,face_alt.py,Local file,repro/face-audit/face_alt.py
+forty-tests,Q11,exact.py,Local file,repro/forty/exact.py
+forty-tests,Q11,face_alt.py,Local file,repro/face-audit/face_alt.py
+harmonic-remainder,K16,check.py,Local file,repro/global/check.py repro/raw/check.py
+harmonic-remainder,K19,check.py,Local file,repro/global/check.py
+harmonic-remainder,K20,check.py,Local file,repro/harmonic/check.py repro/logarithm/check.py
+harmonic-tail,K20,check.py,Local file,repro/harmonic/check.py repro/logarithm/check.py
+hidden-tree,F21,check.py,Local file,repro/tree/check.py
+level-four,Q03,marked.py,Local file,repro/tail/marked.py
+level-four,Q03,tail.py,Local file,repro/tail/tail.py
+level-four,Q03,young.py,Local file,repro/four-gap/young.py repro/tail/young.py
+level-four,Q06,marked.py,Local file,repro/tail/marked.py
+level-four,Q06,tail.py,Local file,repro/tail/tail.py
+level-four,Q06,young.py,Local file,repro/tail/young.py
+level-four,Q08,marked.py,Local file,repro/tail/marked.py
+level-four,Q08,tail.py,Local file,repro/tail/tail.py
+level-four,Q08,young.py,Local file,repro/four-gap/young.py repro/tail/young.py
+level-three-gap,Q03,check.py,Local file,repro/four-gap/check.py repro/level-two/check.py repro/seventy/check.py repro/three-gap/check.py
+level-three-gap,Q03,dual.json,Local file,repro/three-gap/dual.json
+level-three-gap,Q03,points.json,Local file,repro/three-gap/points.json
+level-three-gap,Q03,upper.py,Local file,repro/three-gap/upper.py
+level-three-gap,Q06,check.py,Local file,repro/level-two/check.py repro/three-gap/check.py
+level-three-gap,Q06,dual.json,Local file,repro/three-gap/dual.json
+level-three-gap,Q06,points.json,Local file,repro/three-gap/points.json
+level-three-gap,Q06,upper.py,Local file,repro/three-gap/upper.py
+level-two,Q02,check.py,Local file,repro/four-gap/check.py repro/level-two/check.py repro/seventy/check.py
+level-two,Q02,fixed.py,Local file,repro/level-two/fixed.py
+level-two,Q03,check.py,Local file,repro/four-gap/check.py repro/level-two/check.py repro/seventy/check.py repro/three-gap/check.py
+level-two,Q03,fixed.py,Local file,repro/level-two/fixed.py
+level-two,Q04,check.py,Local file,repro/level-two/check.py repro/seventy/check.py
+level-two,Q04,fixed.py,Local file,repro/level-two/fixed.py
+level-two,Q06,check.py,Local file,repro/level-two/check.py repro/three-gap/check.py
+level-two,Q06,fixed.py,Local file,repro/level-two/fixed.py
+level-two,Q11,check.py,Local file,repro/level-two/check.py repro/seventy/check.py
+level-two,Q11,fixed.py,Local file,repro/level-two/fixed.py
+logarithmic-test,K19,check.py,Local file,repro/global/check.py
+logarithmic-test,K20,check.py,Local file,repro/harmonic/check.py repro/logarithm/check.py
+masked-origin,F09,check.py,Local file,proofs/examples/masked-origin/check.py proofs/examples/short-transcripts/check.py proofs/examples/two-addresses/check.py repro/feedback/check.py repro/interactive/check.py repro/quantum/check.py repro/roc/check.py
+masked-origin,F10,check.py,Local file,proofs/examples/masked-origin/check.py proofs/examples/short-transcripts/check.py proofs/examples/two-addresses/check.py repro/interactive/check.py repro/quantum/check.py repro/roc/check.py
+masked-origin,F16,check.py,Local file,proofs/examples/feedback/check.py proofs/examples/quantum-soundness/check.py proofs/examples/short-transcripts/check.py proofs/examples/two-addresses/check.py repro/masked/check.py
+matrix-control,Q24,check.py,Local file,repro/bell/check.py repro/control/check.py
+matrix-control,Q24,projections.py,Local file,proofs/projections.py
+nine-observables,Q02,moe9-certificate-verification.json,Local file,repro/nine-audit/moe9-certificate-verification.json
+nine-observables,Q02,moe9-rational-certificate.json,Local file,repro/nine-audit/moe9-rational-certificate.json repro/nine/moe9-rational-certificate.json
+nine-observables,Q02,moe9-symmetry-blocks.json,Local file,repro/nine-audit/moe9-symmetry-blocks.json repro/nine/moe9-symmetry-blocks.json
+nine-observables,Q02,verify-moe9-blocks-independent.py,Local file,repro/nine-audit/verify-moe9-blocks-independent.py
+nine-observables,Q02,verify-moe9-blocks.py,Local file,repro/nine/verify-moe9-blocks.py
+nine-observables,Q02,verify-moe9-certificate.py,Local file,repro/nine/verify-moe9-certificate.py
+nine-observables,Q02,verify-moe9-independent.py,Local file,repro/nine-audit/verify-moe9-independent.py
+overlap,Q11,verify-clifford-memory.py,Local file,repro/memory-audit/verify-clifford-memory.py
+overlap,Q11,verify-clifford-overlap.py,Local file,repro/memory-audit/verify-clifford-overlap.py
+overlap,Q23,verify-clifford-memory.py,Local file,repro/memory-audit/verify-clifford-memory.py
+overlap,Q23,verify-clifford-overlap.py,Local file,repro/memory-audit/verify-clifford-overlap.py
+overlap,Q26,verify-clifford-memory.py,Local file,repro/memory-audit/verify-clifford-memory.py
+overlap,Q26,verify-clifford-overlap.py,Local file,repro/memory-audit/verify-clifford-overlap.py
+paired-channels,K10,check.py,Local file,repro/paired/check.py
+parallel-pairs,K13,parallel_check.py,Local file,repro/parallel/parallel_check.py
+parity-representation,Q01,check.py,Local file,repro/bridge/check.py repro/collective/check.py repro/incidence/check.py repro/memory/check.py
+parity-representation,Q23,check.py,Local file,proofs/support/check.py repro/incidence/check.py
+parity-representation,Q29,check.py,Local file,repro/incidence/check.py
+partial-transpose,Q25,check.py,Local file,repro/ppt/check.py
+penalty,Q18,moe-penalty-obstruction-certificate.json,Local file,repro/penalty/moe-penalty-obstruction-certificate.json
+penalty,Q18,verify-moe-penalty-obstruction.py,Local file,repro/penalty/verify-moe-penalty-obstruction.py
+phase-frontier,K22,check.py,Local file,repro/frontier/check.py repro/sharpness/check.py
+phase-frontier,K23,check.py,Local file,repro/posteriors/check.py
+phase-test,K21,check.py,Local file,repro/phase/check.py repro/sharpness/check.py
+phase-test,K22,check.py,Local file,repro/frontier/check.py repro/sharpness/check.py
+polynomial-dual,K05,polynomial-dual.cjs,Local file,repro/manuscript-tests/polynomial-dual.cjs
+privacy-cost,F04,check.py,Local file,proofs/examples/quantum-soundness/check.py proofs/examples/random-tapes/check.py proofs/examples/short-transcripts/check.py proofs/examples/two-addresses/check.py repro/sample-cost/check.py
+private-audits,H03,masked.py,Local file,proofs/masked.py
+rational-reflections,Q01,moments.py,Local file,repro/reflection/moments.py
+rational-reflections,Q01,verify_clifford.py,Local file,repro/reflection/verify_clifford.py
+rational-reflections,Q01,verify_gain.py,Local file,repro/reflection/verify_gain.py
+rational-reflections,Q01,verify_physical.py,Local file,repro/reflection/verify_physical.py
+rational-reflections,Q05,moments.py,Local file,repro/reflection/moments.py
+rational-reflections,Q05,verify_clifford.py,Local file,repro/reflection/verify_clifford.py
+rational-reflections,Q05,verify_gain.py,Local file,repro/reflection/verify_gain.py
+rational-reflections,Q05,verify_physical.py,Local file,repro/reflection/verify_physical.py
+rational-reflections,Q33,moments.py,Local file,repro/reflection/moments.py
+rational-reflections,Q33,verify_clifford.py,Local file,repro/reflection/verify_clifford.py
+rational-reflections,Q33,verify_gain.py,Local file,repro/reflection/verify_gain.py
+rational-reflections,Q33,verify_physical.py,Local file,repro/reflection/verify_physical.py
+recurrence,K17,check.py,Local file,repro/barrier/check.py repro/growth/check.py
+reference-marginal,Q04,check.py,Local file,repro/level-two/check.py repro/seventy/check.py
+replica,K20,clone_check.py,Local file,repro/harmonic/clone_check.py
+sample-budgets,F02,check.py,Local file,repro/budgets/check.py repro/quantum/check.py
+sample-budgets,F03,check.py,Local file,repro/budgets/check.py repro/quantum/check.py
+sample-budgets,F07,check.py,Local file,repro/budgets/check.py
+schmidt-rank,Q24,check.py,Local file,repro/bell/check.py repro/control/check.py
+schmidt-rank,Q24,independent.cjs,Local file,repro/control/independent.cjs
+seventy-tests,Q02,K-degree4-exact-dual.json,"Ten instances per archive, K from 41 to 70",repro/seventy/proofs-41-50.zip repro/seventy/proofs-51-60.zip repro/seventy/proofs-61-70.zip
+seventy-tests,Q02,K-level4-reduction.json,"Ten instances per archive, K from 41 to 70",repro/seventy/proofs-41-50.zip repro/seventy/proofs-51-60.zip repro/seventy/proofs-61-70.zip
+seventy-tests,Q02,agreement.py,Local file,repro/seventy/agreement.py
+seventy-tests,Q02,check.py,Local file,repro/four-gap/check.py repro/level-two/check.py repro/seventy/check.py
+seventy-tests,Q02,proofs-41-50.zip,Local file,repro/seventy/proofs-41-50.zip
+seventy-tests,Q02,proofs-51-60.zip,Local file,repro/seventy/proofs-51-60.zip
+seventy-tests,Q02,proofs-61-70.zip,Local file,repro/seventy/proofs-61-70.zip
+seventy-tests,Q02,reserve.py,Local file,proofs/reserve.py
+seventy-tests,Q03,K-degree4-exact-dual.json,"Ten instances per archive, K from 41 to 70",repro/seventy/proofs-41-50.zip repro/seventy/proofs-51-60.zip repro/seventy/proofs-61-70.zip
+seventy-tests,Q03,K-level4-reduction.json,"Ten instances per archive, K from 41 to 70",repro/seventy/proofs-41-50.zip repro/seventy/proofs-51-60.zip repro/seventy/proofs-61-70.zip
+seventy-tests,Q03,agreement.py,Local file,repro/seventy/agreement.py
+seventy-tests,Q03,check.py,Local file,repro/four-gap/check.py repro/level-two/check.py repro/seventy/check.py repro/three-gap/check.py
+seventy-tests,Q03,proofs-41-50.zip,Local file,repro/seventy/proofs-41-50.zip
+seventy-tests,Q03,proofs-51-60.zip,Local file,repro/seventy/proofs-51-60.zip
+seventy-tests,Q03,proofs-61-70.zip,Local file,repro/seventy/proofs-61-70.zip
+seventy-tests,Q03,reserve.py,Local file,proofs/reserve.py
+seventy-tests,Q04,K-degree4-exact-dual.json,"Ten instances per archive, K from 41 to 70",repro/seventy/proofs-41-50.zip repro/seventy/proofs-51-60.zip repro/seventy/proofs-61-70.zip
+seventy-tests,Q04,K-level4-reduction.json,"Ten instances per archive, K from 41 to 70",repro/seventy/proofs-41-50.zip repro/seventy/proofs-51-60.zip repro/seventy/proofs-61-70.zip
+seventy-tests,Q04,agreement.py,Local file,repro/seventy/agreement.py
+seventy-tests,Q04,check.py,Local file,repro/level-two/check.py repro/seventy/check.py
+seventy-tests,Q04,proofs-41-50.zip,Local file,repro/seventy/proofs-41-50.zip
+seventy-tests,Q04,proofs-51-60.zip,Local file,repro/seventy/proofs-51-60.zip
+seventy-tests,Q04,proofs-61-70.zip,Local file,repro/seventy/proofs-61-70.zip
+seventy-tests,Q04,reserve.py,Local file,proofs/reserve.py
+seventy-tests,Q11,K-degree4-exact-dual.json,"Ten instances per archive, K from 41 to 70",repro/seventy/proofs-41-50.zip repro/seventy/proofs-51-60.zip repro/seventy/proofs-61-70.zip
+seventy-tests,Q11,K-level4-reduction.json,"Ten instances per archive, K from 41 to 70",repro/seventy/proofs-41-50.zip repro/seventy/proofs-51-60.zip repro/seventy/proofs-61-70.zip
+seventy-tests,Q11,agreement.py,Local file,repro/seventy/agreement.py
+seventy-tests,Q11,check.py,Local file,repro/level-two/check.py repro/seventy/check.py
+seventy-tests,Q11,proofs-41-50.zip,Local file,repro/seventy/proofs-41-50.zip
+seventy-tests,Q11,proofs-51-60.zip,Local file,repro/seventy/proofs-51-60.zip
+seventy-tests,Q11,proofs-61-70.zip,Local file,repro/seventy/proofs-61-70.zip
+seventy-tests,Q11,reserve.py,Local file,proofs/reserve.py
+shared-controls,Q01,check.py,Local file,repro/bridge/check.py repro/collective/check.py repro/incidence/check.py repro/memory/check.py
+shared-controls,Q01,syndrome_check.py,Local file,repro/bridge/syndrome_check.py
+short-transcripts,F04,check.py,Local file,proofs/examples/quantum-soundness/check.py proofs/examples/random-tapes/check.py proofs/examples/short-transcripts/check.py proofs/examples/two-addresses/check.py repro/sample-cost/check.py
+short-transcripts,F09,check.py,Local file,proofs/examples/masked-origin/check.py proofs/examples/short-transcripts/check.py proofs/examples/two-addresses/check.py repro/feedback/check.py repro/interactive/check.py repro/quantum/check.py repro/roc/check.py
+short-transcripts,F10,check.py,Local file,proofs/examples/masked-origin/check.py proofs/examples/short-transcripts/check.py proofs/examples/two-addresses/check.py repro/interactive/check.py repro/quantum/check.py repro/roc/check.py
+short-transcripts,F11,check.py,Local file,proofs/examples/two-addresses/check.py repro/operator/check.py repro/quantum/check.py
+short-transcripts,F16,check.py,Local file,proofs/examples/feedback/check.py proofs/examples/quantum-soundness/check.py proofs/examples/short-transcripts/check.py proofs/examples/two-addresses/check.py repro/masked/check.py
+single-qubit,A02,verify-qubit-refinement.mjs,Local file,repro/qubit/verify-qubit-refinement.mjs
+sixteen-observables,Q02,npa17-primal-witness.json,Local file,repro/levels-audit/npa17-primal-witness.json
+sixteen-observables,Q02,npa17_author_model_audit.py,Local file,repro/levels-audit/npa17_author_model_audit.py
+sixteen-observables,Q02,npa17_full_reynolds.py,Local file,repro/levels-audit/npa17_full_reynolds.py
+sixteen-observables,Q02,npaK-reduced-exact-dual.json,Integer parameter K from 8 to 16,repro/levels-audit/npa8-reduced-exact-dual.json repro/levels-audit/npa9-reduced-exact-dual.json repro/levels-audit/npa10-reduced-exact-dual.json repro/levels-audit/npa11-reduced-exact-dual.json repro/levels-audit/npa12-reduced-exact-dual.json repro/levels-audit/npa13-reduced-exact-dual.json repro/levels-audit/npa14-reduced-exact-dual.json repro/levels-audit/npa15-reduced-exact-dual.json repro/levels-audit/npa16-reduced-exact-dual.json
+sixteen-observables,Q02,npa_reduced_general.py,Local file,repro/levels-audit/npa_reduced_general.py
+sixteen-observables,Q02,verify-moe8-16-duals-independent.py,Local file,repro/levels-audit/verify-moe8-16-duals-independent.py
+sixteen-observables,Q03,npa17-primal-witness.json,Local file,repro/levels-audit/npa17-primal-witness.json
+sixteen-observables,Q03,npa17_author_model_audit.py,Local file,repro/levels-audit/npa17_author_model_audit.py
+sixteen-observables,Q03,npa17_full_reynolds.py,Local file,repro/levels-audit/npa17_full_reynolds.py
+sixteen-observables,Q03,npaK-reduced-exact-dual.json,Integer parameter K from 8 to 16,repro/levels-audit/npa8-reduced-exact-dual.json repro/levels-audit/npa9-reduced-exact-dual.json repro/levels-audit/npa10-reduced-exact-dual.json repro/levels-audit/npa11-reduced-exact-dual.json repro/levels-audit/npa12-reduced-exact-dual.json repro/levels-audit/npa13-reduced-exact-dual.json repro/levels-audit/npa14-reduced-exact-dual.json repro/levels-audit/npa15-reduced-exact-dual.json repro/levels-audit/npa16-reduced-exact-dual.json
+sixteen-observables,Q03,npa_reduced_general.py,Local file,repro/levels-audit/npa_reduced_general.py
+sixteen-observables,Q03,verify-moe8-16-duals-independent.py,Local file,repro/levels-audit/verify-moe8-16-duals-independent.py
+sixteen-observables,Q06,npa17-primal-witness.json,Local file,repro/levels-audit/npa17-primal-witness.json
+sixteen-observables,Q06,npa17_author_model_audit.py,Local file,repro/levels-audit/npa17_author_model_audit.py
+sixteen-observables,Q06,npa17_full_reynolds.py,Local file,repro/levels-audit/npa17_full_reynolds.py
+sixteen-observables,Q06,npaK-reduced-exact-dual.json,Integer parameter K from 8 to 16,repro/levels-audit/npa8-reduced-exact-dual.json repro/levels-audit/npa9-reduced-exact-dual.json repro/levels-audit/npa10-reduced-exact-dual.json repro/levels-audit/npa11-reduced-exact-dual.json repro/levels-audit/npa12-reduced-exact-dual.json repro/levels-audit/npa13-reduced-exact-dual.json repro/levels-audit/npa14-reduced-exact-dual.json repro/levels-audit/npa15-reduced-exact-dual.json repro/levels-audit/npa16-reduced-exact-dual.json
+sixteen-observables,Q06,npa_reduced_general.py,Local file,repro/levels-audit/npa_reduced_general.py
+sixteen-observables,Q06,verify-moe8-16-duals-independent.py,Local file,repro/levels-audit/verify-moe8-16-duals-independent.py
+slope-mixture,K24,check.py,Local file,repro/continuous/check.py repro/large/check.py
+slope-mixture,K25,check.py,Local file,repro/continuous/check.py repro/large/check.py
+small-leakage,K21,check.py,Local file,repro/phase/check.py repro/sharpness/check.py
+small-leakage,K22,check.py,Local file,repro/frontier/check.py repro/sharpness/check.py
+small-leakage,K23,check.py,Local file,repro/posteriors/check.py
+spectral-stability,Q04,verify-clifford-stability.py,Local file,repro/stability/verify-clifford-stability.py
+spectral-stability,Q11,verify-clifford-stability.py,Local file,repro/stability/verify-clifford-stability.py
+spectral-stability,Q16,verify-clifford-stability.py,Local file,repro/stability/verify-clifford-stability.py
+spectral-stability,Q17,verify-clifford-stability.py,Local file,repro/stability/verify-clifford-stability.py
+spectral-tail,Q22,check.py,Local file,repro/central/check.py repro/finite/check.py
+staged-test,F14,staged-test.cjs,Local file,repro/manuscript-tests/staged-test.cjs
+staged-test,F22,staged-test.cjs,Local file,repro/manuscript-tests/staged-test.cjs
+staged-test,F24,staged-test.cjs,Local file,repro/manuscript-tests/staged-test.cjs
+staged-test,F25,staged-test.cjs,Local file,repro/manuscript-tests/staged-test.cjs
+ternary-obstruction,A03,awptss.py,External citation to the authors’ anonymous search. No local calculation uses it.,COMPARISON.md
+ternary-obstruction,A03,support_search.py,Local file,repro/sharing/support_search.py
+ternary-obstruction,A03,test_controls.py,Local file,proofs/test_controls.py
+ternary-obstruction,A03,wp-ternary-certificate.json,Local file,repro/sharing/wp-ternary-certificate.json
+three-copies,K26,check.py,Local file,repro/triple/check.py
+transfer-moments,Q23,check.py,Local file,proofs/support/check.py repro/incidence/check.py
+transfer-moments,Q23,endpoint.py,Local file,proofs/endpoint.py
+transfer-moments,Q23,nov19-cap-endpoint.json,Local file,repro/sector-transfer/nov19-cap-endpoint.json
+transfer-moments,Q23,nov19-center-independent-extended.py,Local file,repro/sector-transfer/nov19-center-independent-extended.py
+transfer-moments,Q23,nov19-center-independent-large.py,Local file,repro/sector-transfer/nov19-center-independent-large.py
+transfer-moments,Q23,nov19-centeropt-exact-certificate.json,Local file,repro/sector-transfer/nov19-centeropt-exact-certificate.json
+transfer-moments,Q23,nov19-sector-average-check.py,Local file,repro/sector-transfer/nov19-sector-average-check.py
+transfer-moments,Q23,npa41-degree4-exact-dual.json,Local file,repro/single-sos/npa41-degree4-exact-dual.json
+transfer-moments,Q23,verify-moe-degree4-sos.py,Local file,repro/single-sos/verify-moe-degree4-sos.py
+two-addresses,F04,check.py,Local file,proofs/examples/quantum-soundness/check.py proofs/examples/random-tapes/check.py proofs/examples/short-transcripts/check.py proofs/examples/two-addresses/check.py repro/sample-cost/check.py
+two-addresses,F09,check.py,Local file,proofs/examples/masked-origin/check.py proofs/examples/short-transcripts/check.py proofs/examples/two-addresses/check.py repro/feedback/check.py repro/interactive/check.py repro/quantum/check.py repro/roc/check.py
+two-addresses,F10,check.py,Local file,proofs/examples/masked-origin/check.py proofs/examples/short-transcripts/check.py proofs/examples/two-addresses/check.py repro/interactive/check.py repro/quantum/check.py repro/roc/check.py
+two-addresses,F11,check.py,Local file,proofs/examples/two-addresses/check.py repro/operator/check.py repro/quantum/check.py
+two-addresses,F16,check.py,Local file,proofs/examples/feedback/check.py proofs/examples/quantum-soundness/check.py proofs/examples/short-transcripts/check.py proofs/examples/two-addresses/check.py repro/masked/check.py
+two-qubits,Q16,graph-svd.py,Local file,proofs/graph-svd.py
+two-qubits,Q16,graph-theta.py,Local file,proofs/graph-theta.py
+two-qubits,Q16,verify-moe-correlation-bessel.py,Local file,repro/correlation-audit/verify-moe-correlation-bessel.py
+two-qubits,Q16,verify-moe-qubit-padding.py,Local file,repro/correlation-audit/verify-moe-qubit-padding.py
+uniform-transfer,Q05,verify-transfer.py,Local file,repro/uniform/verify-transfer.py

@@ -1,0 +1,76 @@
+{
+  "id": "K14",
+  "title": "Joint processing versus block products",
+  "topic": "Binarization, intrinsic information and processing channels",
+  "category": "Limitation",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "joint-channel",
+    "growing-blocks",
+    "adaptive-class",
+    "parity-test"
+  ],
+  "check_suites": [
+    "manuscript-tests"
+  ],
+  "commands": [
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "adaptive-class.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/adaptive-class.cjs.txt"
+    },
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "growing-blocks.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/growing-blocks.cjs.txt"
+    },
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "joint-channel.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/joint-channel.cjs.txt"
+    },
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "parity-test.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/parity-test.cjs.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Andrey Boris Khesin, Andrew Tung, Karthik Vedula. New Properties of Intrinsic Information and Their Relation to Bound Secrecy. arXiv:2308.09031v2 (2023)",
+      "url": "https://arxiv.org/abs/2308.09031v2"
+    },
+    {
+      "title": "Renato Renner, Stefan Wolf. New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction. EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+      "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    },
+    {
+      "title": "arXiv 2308.09031v2, page 16",
+      "url": "https://arxiv.org/pdf/2308.09031v2#page=16"
+    }
+  ],
+  "scope": "The product obstruction uses $x>1$. Joint processing in the examples works already for $x\\ge1$. The length 26 is a sufficient construction length. The general estimate alone does not make it minimal. The obstruction uses the four-letter XOR source, positive integer block size and retained block outputs without further joint processing.",
+  "dependencies": [
+    "Node.js"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-K14",
+  "collection_id": "CRY-01",
+  "statement": "In the four-letter XOR model ($q=2$), for each $n\\ge26$ there is a fixed pair of stochastic bit rules admitting erasure by a product of thirteen disjoint two-site channels with any remaining sites ignored for every $x\\ge1$ but by no product of one-site channels for $x>1$. More generally, let $t$ be a positive integer with $\\lceil n/t\\rceil\\ge10t+8$. A second construction admits joint erasure for $x\\ge1$ and rules out every product over blocks of size at most $t$ for $x>1$.",
+  "relation_to_prior_work": "We use the Renner–Wolf source as formulated by Khesin, Tung and Vedula to compare product processing and joint processing. The class of partitions available to the eavesdropper is an explicit parameter."
+}

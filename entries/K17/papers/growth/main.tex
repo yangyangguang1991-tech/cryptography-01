@@ -1,0 +1,286 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Sharp leading exponent for a necessary polynomial test and the size of the supports it forces},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{growth-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 073}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\D}{\mathcal D}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\title{Sharp leading exponent for a necessary polynomial test and the size of the supports it forces}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+For the four-letter source we study a test following from noisy revelation of private light signs. We obtain the leading coefficient $1/2$ in the logarithm of the degree required by the test. The proof uses a delayed recurrence whose step size varies with the point of evaluation. For actual positive certificates with fixed conditioning we also show that each side must have doubly exponentially many nonzero light supports. We give output rules of positive unconditional covariance which pass the polynomial test at the matching leading exponent but admit exact conditional erasure. The test is therefore insufficient to decide the source conjecture.
+\end{abstract}
+
+\section*{Relation to prior work}
+Renner and Wolf proposed the four-letter distribution. Khesin, Tung and Vedula developed the binarization questions for this source in Section 7. The hypotheses on the local rules and on the processing of the side information are specified here for each result~\cite{prior1,prior2}.
+
+\section{Setup and statements}
+Use the four-letter source of \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{Khesin, Tung and Vedula, Conjecture 7.1}. Let $x=8a>1$, $z=x-1$, $\rho=1/z$, $r=2/(x+1)$ and $q=(1-r)/2$. Use the notation, noisy refinements and finite-difference lemma of the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K17/papers/degeneration/main.pdf}{companion paper} \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K17/papers/degeneration/main.pdf}{\emph{Where must a dual witness degenerate?}} In particular the coarse record $R$ specifies sets $A,I,J$ of active, Alice-light inactive and Bob-light inactive coordinates, with respective probabilities $r,q,q$, and active signs $h_i$. The contrast vector is $\ell=(1,-1,0,0)/2$. The coefficient $F_S$ contracts the rule $f$ with $\ell$ at the positions in $S$ and with Alice's conditional marginals given $R$ elsewhere. Define $G_S$ for Bob's rule $g$ in the same way. Write, for nonempty subsets of $[n]$,
+\[
+ a_S=q^{|S|}\E F_S^2,\quad b_S=q^{|S|}\E G_S^2,\quad
+ P_f(t)=\sum_S a_S t^{|S|},\quad P_g(t)=\sum_S b_S t^{|S|},\quad P=P_f+P_g .
+\]
+A support of $f$ is a nonempty $S$ with $a_S>0$, and similarly for $g$. An order is the cardinality of a support.
+
+Suppose a positive dual score $\D>0$ exists with weight $w$ and curve $T$ as in the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K17/papers/degeneration/main.pdf}{companion paper}. Assume $w_0=\min w>0$, $\max w=1$, and $m\le (T(s)-T(t))/(s-t)\le M$ for distinct arguments with $m>0$. Set $c=w_0\min(m,1/M)/4$. The constants in the asymptotic estimates below are uniform given a fixed positive lower bound for $c$. No bound on $\operatorname{Lip}(w)$ is used. For $0<u\le1$, $v>0$, the two conditional covariances obey
+\begin{equation}\label{ind}
+ cP_f(u)<\E|D_X(u)|\le\sqrt{P_g(v)[P_f(u+\rho^2/v)-P_f(u)]},
+\end{equation}
+and likewise after exchanging $f,g$ and $X,Y$. Indeed the two midpoint trials in the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K17/papers/degeneration/main.pdf}{companion paper} give the strict inequalities. Neither polynomial can vanish. Adding and applying Cauchy--Schwarz gives
+\begin{equation}\label{rec}
+ P(v)[P(u+\rho^2/v)-P(u)]>c^2 P(u)^2
+ \qquad (0<u\le1,\ v>0).
+\end{equation}
+
+\begin{thm}\label{main}
+As $z\to\infty$, every nonzero polynomial $P$ with nonnegative coefficients and $P(0)=0$ satisfying \eqref{rec} for fixed $0<c\le1$ has
+\[
+ \log_2\frac{\max\supp P}{\min\supp P}\ \ge\ z^2/2-O_c(\log^2 z),\qquad
+ |\supp P|\ \ge\ z^2/4-O_c(\log^2 z).
+\]
+Here $\supp P$ is the set of exponents with positive coefficients. When both directional polynomial inequalities from \eqref{ind} hold, each of $\log_2\deg P_f$ and $\log_2\deg P_g$ is at least $z^2/2-O_c(\log^2 z)$.
+
+For an actual positive score with the above conditioning, put $t=x/(x+1)+2\rho^2$ and define
+\[
+ W_f(t)=\frac{(\sum_S\sqrt{a_S t^{|S|}})^2}{P_f(t)},\qquad
+ W_g(t)=\frac{(\sum_S\sqrt{b_S t^{|S|}})^2}{P_g(t)} .
+\]
+Then $\log_2\log_2\min(W_f(t),W_g(t))\ge z^2/2-O_c(\log^2 z)$. In particular each rule needs at least $2^{2^{z^2/2-O_c(\log^2 z)}}$ nonzero supports.
+\end{thm}
+
+\section{A variable step and a delayed comparison}
+Let $B=\log_2(1/c^2)$, $C=\lceil3/c^2\rceil$, $\epsilon=\rho^2/4$, $\lambda=2-\epsilon$, and
+\[
+ L=C+\left\lceil\log_{3/2}((B+1)/\epsilon)\right\rceil,\quad
+ u_0=\rho\sqrt{2L},\quad v_i=u_{\max(0,i-L)},\qquad u_{i+1}=u_i+\rho^2/v_i .
+\]
+Take $z$ sufficiently large that $u_0<1$ and $\lambda\ge3/2$. Let $N$ be the last index with $u_N\le1$. The schedule has
+\begin{equation}\label{schedule}
+                 z^2/2-O_c(\log^2 z)\le N\le z^2/2 .
+\end{equation}
+Indeed $u_i^2\ge2\rho^2(L+i)$, since each squared increment $u_{i+1}^2-u_i^2$ is at least $2\rho^2$. Moreover
+\[
+ u_i-v_i\le L\rho^2/u_{\max(0,i-2L)},\qquad
+ (u_i-v_i)/v_i\le 2L/(i+1),\qquad \rho^2/v_i^2\le1/(i+1).
+\]
+For the middle bound use $v_i\ge u_{\max(0,i-2L)}$ and $2(L+(i-2L)_+)\ge(i+1)/2$. Expanding the square gives
+\[
+ 1<u_{N+1}^2\le \rho^2\left[2L+2(N+1)+(4L+1)\sum_{i=0}^N\frac1{i+1}\right],
+\]
+which proves \eqref{schedule} since $L=O_c(\log z)$.
+
+Set $b_i=\log_2(P(u_i)/P(u_0))$ and $s_i=b_i-B$. We claim
+\begin{equation}\label{grow}
+ s_C\ge1,\qquad s_{i+1}\ge\lambda s_i \quad(C\le i<N).
+\end{equation}
+For the first $C$ steps, $y_i=2^{s_i}$ satisfies $y_{i+1}>y_i+y_i^2$ and $y_0=c^2$. While $y_i<2$, its reciprocal decreases by at least $1/3$. This gives $s_C\ge1$. In general \eqref{rec} gives
+\[
+                 s_{i+1}> 2s_i-b_{\max(0,i-L)} .
+\]
+For $i<L$ the subtracted term vanishes. For $i\ge L$, induction from $C$ and monotonicity give
+\[
+ b_{i-L}\le(B+1)s_{\max(C,i-L)}
+      \le(B+1)\lambda^{-(L-C)}s_i\le\epsilon s_i .
+\]
+This proves the claim. In particular, for any fixed nonnegative integer $j$,
+\[
+                 s_{N-j}\ge 2^{z^2/2-O_c(\log^2 z)}
+\]
+because $\log_2\lambda=1-O(\rho^2)$.
+
+\paragraph{Orders and their range.}
+Choose $d_i$ as the lower median of the exponents under weights proportional to $[t^k]P(t)\,u_i^k$. These medians are nondecreasing since increasing $u_i$ tilts probability towards the larger exponents. This follows also by comparing each pair of terms across any cut. With $\alpha_i=\log_2(u_{i+1}/u_i)$, the half of the mass above or at $d_i$ at the first point and the half below or at $d_{i+1}$ at the next give
+\begin{equation}\label{median}
+          d_i\alpha_i-1\le s_{i+1}-s_i\le d_{i+1}\alpha_i+1 .
+\end{equation}
+Put $h=\rho^2/(u_iv_i)\in[\rho^2,1/2]$ for $i<N$. Since $v_{i+1}\ge v_i$,
+\[
+ \frac{\alpha_{i+1}}{\alpha_i}\le\frac{\ln(1+h/(1+h))}{\ln(1+h)}
+ \le1-\frac{h}{(1+h)^2}<\lambda-1
+ \qquad (i+1<N).
+\]
+Here the logarithmic difference in the numerator comparison is $-\ln(1-h^2/(1+h)^2)$, at least $h^2/(1+h)^2$. For $s_i\ge4$ and $i\ge C$, if $d_{i+2}\le d_i$ then
+\[
+ (\lambda-1)s_{i+1}\le s_{i+2}-s_{i+1}
+  <(\lambda-1)(s_{i+1}-s_i+1)+1 ,
+\]
+a contradiction. From $C+4$ onward every second step gives a strictly larger exponent, yielding the support count. Also $s_{C+1}\ge d_0\alpha_C$ by \eqref{median}. Consequently
+\[
+ d_N\alpha_{N-1}+1\ge(\lambda-1)s_{N-1}
+ \ge (\lambda-1)\lambda^{N-C-2}s_{C+1}.
+\]
+For large $z$ the last quantity is at least two. Since $\alpha_C\ge\alpha_{N-1}$, the ratio $d_N/d_0$ is at least $\lambda^{N-C-2}/4$. This proves the stated range.
+
+\paragraph{Each individual degree.}
+Let $d_f=\deg P_f$, $a=u_{N-3}$ and $t_0=u_{N-2}$. For $j\ge0$ put $t_{j+1}=t_j+\rho^2/(2^ja)$. The sum of the increments is $2\rho^2/a$, at most $1-t_0$ by the last two steps of the schedule since $L\ge2$. Apply the $Y$ version of \eqref{ind} with $v=2^ja$ and use $P_f(2^ja)\le 2^{jd_f}P(a)$. Thus $l_j=\log_2(P_g(t_j)/P(a))$ satisfies
+\[
+                       l_{j+1}\ge2l_j-B-jd_f.
+\]
+The sequence $l_j$ is bounded above. Divide by $2^{j+1}$ and telescope to obtain $l_0\le B+d_f$. Also $P_f(t_0)\le2^{d_f}P(a)$ because $t_0/a<2$. Therefore
+\[
+       (\lambda-1)s_{N-3}\le\log_2(P(t_0)/P(a))\le B+d_f+1 .
+\]
+Interchanging the two rules proves the second degree bound. Evaluation at $v>1$ is essential to this particular argument.
+
+\section{Counting actual supports}
+We need more information than \eqref{rec} for this part. Write $\eta=x/(x+1)=1-r/2$, $t=\eta+2\rho^2$. For large $z$, $1/2<t\le u_{N-1}$: the last two increments, including the first overshoot of one, total $O(\rho^2)$ since $v_{N-1}$ and $v_N$ tend to one by \eqref{schedule} and $u_i^2\ge2\rho^2(L+i)$. In contrast $1-t$ is asymptotic to $\rho$. Take $P_f(1)\ge P_g(1)$, exchanging names if needed.
+
+\paragraph{A restriction on the inactive positions.}
+For disjoint $S,V$,
+\[
+            \E[\mathbf1_{\{V\subseteq I\}}G_S^2]\le\eta^{|V|}\E G_S^2 .
+\]
+To see this, fix the other positions and consider one coordinate of $V$. On $I,J,A_+,A_-$ the values of $G_S$ are $H,D,(H+D+K)/2,(H+D-K)/2$ for some reals $H,D,K$, by the marginal formulas for Bob. The mean square is
+\[
+ q(H^2+D^2)+r[(H+D)^2+K^2]/4\ \ge\ qH^2/\eta ,
+\]
+by minimising over $D,K$. The contribution of $I$ is $qH^2$. Iterate over $V$.
+
+\paragraph{Two estimates of the same quantity.}
+At full exposure,
+\[
+ D_X(1)=\sum_{\varnothing\ne S\subseteq A}4^{-|S|} h_S G_S
+                 \sum_{V\subseteq I}\sigma_V F_{S\cup V}.
+\]
+First take absolute values term by term. For $U=S\cup V$ with disjoint $S,V$, Cauchy--Schwarz on the record event $S\subseteq A,V\subseteq I$ and the preceding restriction give
+\[
+ 4^{-|S|}\E[\mathbf1_{\{S\subseteq A,V\subseteq I\}}|G_S F_U|]
+ \le \rho^{|S|}\eta^{|V|/2}\sqrt{a_U b_S}.
+\]
+Indeed the two squared factors before multiplication by $4^{-|S|}$ are bounded by $r^{|S|}\eta^{|V|}\E G_S^2$ and $r^{|S|}q^{|V|}\E F_U^2$. For each $U$, sum using Cauchy--Schwarz over $S\subseteq U$ with weights $2^{-|S|}b_S$. The remaining squared sum is at most $(\eta+2\rho^2)^{|U|}$. Thus
+\[
+ \E|D_X(1)|\le\sqrt{P_g(1/2)}\sum_U\sqrt{a_U t^{|U|}}
+                 \le\frac{P(t)}2\sqrt{W_f(t)}.
+\]
+Second, keep the sum over $V$ together for each $S$. The mean square of that sum over the independent signs $\sigma$ is $\sum_{V\subseteq I} F_{S\cup V}^2$. Cauchy--Schwarz with the event $S\subseteq A$ therefore gives
+\[
+ \E|D_X(1)|\le\sum_S \rho^{|S|}
+        \sqrt{b_S\sum_{U\supseteq S}a_U}
+        \le\sqrt{P_f(1)P_g(t)W_g(t)} ,
+\]
+using $t\ge\rho^2$. In this computation the expected second factor before taking the square root is $r^{|S|}\sum_{V\cap S=\varnothing} q^{|V|}\E F_{S\cup V}^2$.
+
+By \eqref{ind} the left side exceeds $cP_f(1)\ge cP(1)/2$. Hence
+\[
+ W_f(t)>c^2[P(1)/P(t)]^2,\qquad W_g(t)>c^2P(1)/(2P(t)).
+\]
+But $\log_2(P(1)/P(t))\ge(\lambda-1)s_{N-1}$. This proves the last part of Theorem~\ref{main}, since each $W$ is at most the number of nonzero supports by Cauchy--Schwarz.
+
+\paragraph{An inclusion requirement.}
+In the finite-difference lemma keep only $S$ with $b_S>0$ in the second factor. At $u=1,v=1/2$ this gives
+\[
+ c^2P_f(1)^2<P_g(1/2)\sum_U a_U
+              \sum_{\varnothing\ne S\subseteq U:\ b_S>0}(2\rho^2)^{|S|}.
+\]
+Thus for some $U$ with $a_U>0$ the inner sum exceeds $c^2P(1)/(2P(1/2))$. In particular doubly exponentially many supports of the other rule must lie inside one support of the larger-energy rule. The orientation here depends on which polynomial is larger at one.
+
+\section{A matching leading exponent for the polynomial test}
+\begin{thm}\label{match}
+For $0<\rho\le1$ there is a polynomial with positive coefficients in every degree from one through $n$ and zero constant coefficient satisfying \eqref{rec} even with $c=1$, where
+\[
+                  \log_2 n\le 1/(2\rho^2)+O(\log(2/\rho)).
+\]
+It can be realised up to scale as both $P_f$ and $P_g$ for a pair with positive unconditional covariance that admits exact erasure.
+\end{thm}
+\begin{proof}
+Write $\alpha=(\ln 2)/(2\rho^2)$, $B_0=4$, $L_0=1+4\rho^2$, and
+\[
+ H(y)=\exp[B_0(\exp(\alpha y)-1)],\quad
+ M_0=B_0\alpha L_0\exp(\alpha L_0),\quad
+ d=\lceil4(1+\alpha L_0+M_0)\rceil.
+\]
+Let $H_d$ be the Taylor polynomial at zero through degree $d$. Every coefficient is positive. For $0\le y\le L_0$,
+\begin{equation}\label{tr}
+                 H_d(y)\ge3H(y)/4,\qquad H'_d(y)\ge3H'(y)/4 .
+\end{equation}
+Indeed the terms of the positive series divided by $H(y)$ give a probability distribution on degrees with mean $yH'/H\le M_0$. For the derivative, indexing by the original degree, the mean is $1+yH''/H'=1+\alpha y+B_0\alpha y e^{\alpha y}$. Markov's inequality proves both claims, with zero immediate.
+
+Take $P_*(t)=t(1+t)H_d(t^2)$, of degree $n=2d+2$. This has the claimed degree bound. Put $w'=u+\rho^2/v$ for $0<u\le1$. When $v\ge u$, convexity and monotonicity of $P_*(v)/v$ give
+\[
+ \frac{P_*(v)[P_*(w')-P_*(u)]}{P_*(u)^2}
+ \ge\frac{\rho^2 P_*'(u)}{uP_*(u)}\ge\frac34 B_0\ln2>1 ,
+\]
+using \eqref{tr} and $H_d\le H$. When $v\le u$, put $y=\min((w')^2,L_0)$. Monotonicity and \eqref{tr}, applied only to the series factor, give
+\begin{equation}\label{large}
+ \frac{P_*(v)P_*(w')}{P_*(u)^2}\ge
+ \frac38\frac{vw'}{u^2}\exp[B_0(e^{\alpha y}-2e^{\alpha u^2}+1)].
+\end{equation}
+Here $(1+v)(1+w')/(1+u)^2\ge1/2$. If $v\ge u/2$, then $y\ge u^2+2\rho^2$ so the bound is at least $3e^{B_0}/16>2$. If $v<u/2$, then $y\ge u^2+4\rho^2$. Put $R_0=u^2/\rho^2$. The right side is at least
+\[
+ \frac{3}{8R_0}\exp[B_0(2\cdot2^{R_0/2}+1)]
+ \ \ge\ 3e^{B_0}B_0\ln2/8>2 ,
+\]
+using $2^{R_0/2}\ge R_0\ln2/2$ and $e^a\ge a$. Subtracting $P_*(v)/P_*(u)\le1$ proves the strict inequality in this range also.
+
+\paragraph{A realisation with positive covariance.}
+Let $\chi=(1,-1,0,0)$, $C_0=(1,1,-1,-1)$ as functions on the four letters. With $p_j=[t^j]P_*(t)$ define
+\[
+ A_S=\sqrt{\frac{p_{|S|}}{\binom n{|S|}q^{|S|}}},\quad
+ F(y)=\sum_{\varnothing\ne S\subseteq[n]} A_S\prod_{j\in S}\chi(y_j).
+\]
+Take
+\[
+ f(y)=1/2+\delta C_0(y_1)+\tau F(y),\quad
+ g(y)=1/2-\delta C_0(y_1)+\tau F(y)
+\]
+with $\delta,\tau>0$ and $\delta+\tau\sum_S A_S\le1/2$. Every coarse marginal annihilates $\chi$ and $\ell$ annihilates $C_0$ and the constant. Hence $F_S=G_S=\tau A_S$ for all nonempty $S$ and $P_f=P_g=\tau^2P_*$. The inequalities comparing only the two endpoints of each chain in \eqref{ind} hold, even if zero supports are discarded, since every nonempty subset occurs. This does not assert the lower bound on the actual absolute covariance. Unconditionally the cross moments involving a light sign vanish by equality of the first two rows and of the first two columns of the source table. The covariance is $\delta^2(x-1)/(x+1)>0$.
+
+Given $R$ the means are equal to $1/2+\delta(\mathbf1_{\{1\in I\}}-\mathbf1_{\{1\in J\}})$, independent of $h$. At $u=0$ the covariance expansion above has only nonempty products $h_S$ with fixed coefficients. Discarding all active signs thus makes the covariance zero, which proves conditional independence of the two output bits. In particular, even with $w=1,T(t)=t$, for which the two expected midpoint costs are exactly $P_f(u)/4,P_g(u)/4$, the polynomial upper bounds can be too large to rule out a positive score. The true score cannot be positive for this pair.
+\end{proof}
+
+\paragraph{Scope.}
+The matching exponent concerns the finite-difference test obtained by eliminating the actual covariances. It does not give a noise threshold for the original erasure problem. In particular $c$ can deteriorate as the noise grows, and a positive score need not exist at all. The elementary \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K17/papers/recurrence/main.pdf}{companion note} \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K17/papers/recurrence/main.pdf}{\emph{A limit of the noisy-revelation recurrence}} gives a separate rational construction. The accompanying script checks the schedule, the two support estimates, the truncation inequalities and the sign and class construction on independent finite examples.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Andrey Boris Khesin, Andrew Tung, Karthik Vedula. \emph{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. \href{https://arxiv.org/abs/2308.09031v2}{arXiv:2308.09031v2 (2023)}. \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{p. 16}.
+\bibitem{prior2} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\end{thebibliography}
+\end{document}

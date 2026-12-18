@@ -1,0 +1,261 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={A finite-transcript obstruction to exact binomial testing with classical or entangled honest provers},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{finite-transcripts-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 057}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{d_{\rm TV}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A finite-transcript obstruction to exact binomial testing with classical or entangled honest provers}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+A protocol for distribution farness with two separated honest provers cannot attain the ordinary binomial testing frontier if the set of possible classical transcripts is finite. The conclusion allows an arbitrary input-independent initial entangled state, including a commuting-operator strategy on one Hilbert space. For fixed sample budget, thresholds and soundness, the number of possible transcripts must grow at least as the double logarithm of the inverse completeness deficit. The proof uses derivatives of adaptive sampling experiments and a vector-valued Fourier estimate. It needs no simulation assumption.
+\end{abstract}
+
+\section*{Relation to prior work}
+The verification problem of Canonne et al. motivates the statistical experiment. The conclusions depend on the access model, the sample budget and the privacy criterion specified in the statement~\cite{prior1}.
+
+\section{Model and conclusion}
+Fix $0\le a<e<1$, $m\ge1$ and $0<s<1$. Put
+\[
+ p=(1+a)/2,\qquad q=(1+e)/2,\qquad
+ P_k=\Pr[\operatorname{Bin}(m,p)=k],\quad
+ Q_k=\Pr[\operatorname{Bin}(m,q)=k].
+\]
+Define the ordinary testing optimum
+\[
+ c_*=\max\left\{\sum_{k=0}^m Q_k b_k:
+          0\le b_k\le1,\quad\sum_{k=0}^m P_k b_k\le s\right\}.
+\]
+The verifier has only independent sample access to the two input distributions on the alphabet $\{A,X,B\}$. The verifier uses at most $m$ calls in total, may choose the sources adaptively and interacts classically with two separated provers. Every observable message, address, ordering or termination signal is part of the classical communication transcript. Let $L$ bound the number of possible complete communication transcripts. Private verifier coins and private sample values are excluded from $L$ unless communicated. The verifier and provers do not initially share randomness or a state.
+
+The first honest prover knows the first distribution and the second knows the second distribution. They use either classical shared randomness or a fixed joint quantum resource independent of both distribution descriptions. The exact quantum assumption is specified below. On pairs at distance at least $e$ their acceptance probability is at least $c$. On pairs at distance at most $a$ the acceptance probability of any allowed strategy is at most $s$. It is enough that soundness cover the honest strategy run with any two fixed alternative distribution descriptions. In particular, if the honest strategy uses entanglement, this condition must cover that strategy with the same entanglement.
+
+\begin{theorem}\label{main}
+In the preceding model $c\le c_*$ and equality is impossible for finite $L$. More quantitatively, for all sufficiently small $\xi=c_*-c>0$,
+\[
+                     L\ge C_{m,a,e,s}\log\log(1/\xi)
+\]
+with $C_{m,a,e,s}>0$ independent of the protocol and of the dimension of its quantum systems.
+\end{theorem}
+Thus an encoding of all complete transcripts by binary strings of length at most $b$ requires $b\ge\log_2\log\log(1/\xi)-O_{m,a,e,s}(1)$. The theorem permits any number of interactions within the transcript bound. It does not assume a fixed upper bound on the prover computation or the description lengths of their instruments.
+
+\section{Local operations and fixed transcripts}
+In the tensor-product model the two parties act on their own Hilbert spaces, including private memories and ancillary systems. The joint initial state, pure or mixed, is independent of both inputs. Local operations can depend on a party's own distribution and local history. For any fixed complete transcript $\tau$, composition along its local history defines a trace-nonincreasing operation at each party. Its effect is a positive contraction obtained by applying the dual operation to the identity. Calling the two effects $A_\tau(U)$ and $B_\tau(V)$ for local descriptions $U,V$, the joint fixed-history weight is
+\[
+                         \varphi(A_\tau(U)B_\tau(V)).
+\]
+Here each effect acts trivially on the other party's space and $\varphi$ is expectation in the initial state. Compositions include any uncommunicated local outcomes by summation. The factorisation is valid in an adaptive interaction because the classical history is fixed before computing the two effects.
+
+For the commuting-operator version take a common Hilbert space $\mathcal H$, commuting unital local operator algebras $\mathcal A,\mathcal B\subseteq\mathcal B(\mathcal H)$ closed under adjoints and bounded monotone limits, and a fixed vector state or normal state $\varphi$. The two parties' local instruments have Kraus operators in their respective algebras, including any enlarged private memories, with normalised sums of effects. One may equally use any model giving the same fixed-history effect factorisation. On each branch the products of the Kraus operators commute across parties, including adjoints. The joint effect is therefore the product of the two positive local effects. Summing uncommunicated outcomes preserves the factorisation, using normality for infinite sums. No tensor-product representation of the two commuting algebras is required. Classical shared random tapes fit the same formula with multiplication operators on a common probability space.
+
+For fixed $\tau$ the weight has a Hilbert-space factorisation
+\begin{equation}\label{factor}
+        \varphi(A_\tau(U) B_\tau(V))
+                 =\langle v_\tau(U),w_\tau(V)\rangle,\qquad
+         \|v_\tau(U)\|,\|w_\tau(V)\|\le1 .
+\end{equation}
+For a vector state use $A_\tau(U)\psi$ and $B_\tau(V)\psi$. In general complete the operator space modulo zero-norm vectors for the positive semidefinite form $\langle R,S\rangle=\varphi(R^*S)$. The images of the effects give the two vectors, whose squared norms are at most one. It is essential that this form be common to every pair of local inputs. Arbitrary input-dependent joint initial states are outside this argument.
+
+\section{Acceptance as a sampling polynomial}
+Pad early stopping to $m$ calls by ignored draws. Hold fixed the two local strategies for descriptions $U,V$. For an actual pair of sampling distributions $H=(H_0,H_1)$ let $F_{U,V}(H)$ denote the resulting acceptance. This is a polynomial of degree $m$ in the six cell probabilities. Indeed, for a fixed verifier tape and a supplied sequence of sample symbols, each possible classical interaction contributes the product of its sample probabilities times its fixed-history weight, provided it is accepted. Equivalently,
+\begin{equation}\label{decompose}
+       F_{U,V}(H)=\sum_{\tau} V_\tau(H)
+                          \langle v_\tau(U),w_\tau(V)\rangle ,
+\end{equation}
+where $V_\tau(H)$ is a verifier-only probability. To compute it, feed the verifier the replies prescribed by $\tau$ and count acceptance only if its resulting messages and the full communication history agree with $\tau$. The verifier can use arbitrary defaults after leaving that history. This formula sums internal oracle schedules inside $V_\tau$ and charges only the original classical transcripts. Write $F$ for a fixed profile polynomial.
+
+For completeness, all possible $F$ as the protocol varies belong to a single finite-dimensional bounded set depending only on $m$. For each of $3^m$ fixed external symbol sequences, sum over the $2^m$ possible source schedules. The coefficient for a sequence and schedule is the probability of acceptance with this schedule under the supplied symbols, between zero and one. The monomial is the product of the $m$ specified cell probabilities. This bounds every coefficient in the fixed representation, even though the number of communication transcripts varies.
+
+Consider the pairs
+\[
+             B_u=\big((u,0,1-u),(1-u,0,u)\big),
+                         \qquad 0<u<1 .
+\]
+In these binary experiments a success means a call returning $A$ from source zero or $B$ from source one. Its probability is $u$ regardless of the history. Thus one can supply independent Bernoulli bits with parameter $u$ and produce the required symbol according to the chosen source. Write $K$ for their total. Given $K=k$ the bit string is uniform on that level, independently of $u$. In particular
+\[
+       F(B_u)=\sum_{k=0}^m \binom mk u^k(1-u)^{m-k} b_k
+\]
+for a single acceptance vector $b$ depending on the profile. Soundness gives $F(B_p)\le s$, whence $F(B_q)\le c_*$. Call a profile optimal if $F(B_q)=c_*$.
+
+Choose a split index $j$ with
+$\Pr_P(K>j)\le s\le\Pr_P(K\ge j)$ and set $\lambda=Q_j/P_j$. For every optimal profile,
+\begin{equation}\label{opt}
+        F(B_p)=s,\qquad b_k=0\ (k<j),\qquad b_k=1\ (k>j).
+\end{equation}
+Indeed all likelihood ratios are positive and strictly increasing, so an optimum exhausts the size constraint and any inversion can be improved by exchanging equal $P$-mass. This proof allows $b_j$ to be zero, one, or strictly between them. In particular the decision is forced outside level $j$ on every bit string, with probability one, because every string has positive probability. Also
+\begin{equation}\label{strict}
+ \left.\frac{d}{du}F(B_u)\right|_{u=p}
+    =m\sum_{k=0}^{m-1}\binom{m-1}{k}p^k(1-p)^{m-1-k}
+                            (b_{k+1}-b_k)>0.
+\end{equation}
+The differences are nonnegative and at least one is positive for $0<s<1$.
+
+\section{Two perturbations and their derivatives}
+For source $i\in\{0,1\}$ let $C_i$ be its correct binary symbol, $C_0=A$ and $C_1=B$, and let $W_i$ denote its other binary symbol. Write $E_{i,x}$ for the unit change in the cell of source $i$ and symbol $x$. Define
+\[
+              \Delta_i=E_{i,X}-E_{i,C_i},
+                \qquad \nabla_i=E_{i,X}-E_{i,W_i}.
+\]
+For a direction $v$ write $\partial_v F(B_u)$ for the corresponding directional derivative of the polynomial at $B_u$.
+
+\begin{lemma}\label{direction}
+For every optimal profile put $d_i=\partial_{\Delta_i}F(B_q)$. There is a constant $\gamma>0$ depending only on $m,p,q,s$ such that
+\[
+                              d_0+d_1\le-\gamma.
+\]
+\end{lemma}
+\begin{proof}
+First we show that
+\begin{equation}\label{change}
+          \partial_{\Delta_i}F(B_q)
+           \le \lambda\,\frac p q\,\partial_{\Delta_i}F(B_p)
+                          \qquad(i=0,1).
+\end{equation}
+Differentiate one sample factor at a time. At a specified call position $\ell$ supply $m-1$ external binary success bits for all other positions. Compare two experiments in which the symbol at $\ell$ is forced to be $X$ or $C_i$, respectively. Use the same remaining external bits in the two experiments, generating each later binary symbol according to the source that execution actually chooses. Let $D_\ell$ be the difference in probabilities of the event that the chosen source at position $\ell$ is $i$ and the verifier accepts, in this order. These probabilities average over all verifier randomness and measurement outcomes. The probability of choosing source $i$ is common because the prefix precedes the forced symbol. As a result
+\[
+            \partial_{\Delta_i}F(B_u)
+                          =\sum_{\ell=1}^m\E_u D_\ell ,
+\]
+where the expectation uses the $m-1$ independent Bernoulli bits of parameter $u$. This is the product rule for the path probabilities, counting occurrences at different positions separately.
+
+Suppose the remaining bits have $k$ successes. On the event that source $i$ is chosen, the correct-symbol experiment coincides with the ordinary binary experiment with success inserted at $\ell$, of total $k+1$. Its joint acceptance and source-$i$ probability is zero if $k+1<j$, and is the full probability of source $i$ if $k+1>j$, by~\eqref{opt}. Thus $D_\ell\ge0$ in the first case and $D_\ell\le0$ in the second. No sign is required at equality. The likelihood ratio for the external bits is
+\[
+ L_k=\left(\frac q p\right)^k
+        \left(\frac{1-q}{1-p}\right)^{m-1-k}
+                   =\frac p q\,\frac{Q_{k+1}}{P_{k+1}} .
+\]
+Consequently $(L_k-\lambda p/q)D_\ell\le0$ in every case. Averaging proves~\eqref{change}, including the endpoint cases $j=0,m$.
+
+For the near pair, move a common small positive mass from symbol $A$ to symbol $X$ in both sources. This preserves distance, even at $a=0$. Moving mass from $B$ to $X$ in both sources does so as well. The corresponding directions are $\Delta_0+\nabla_1$ and $\nabla_0+\Delta_1$. Because $F(B_p)=s$, soundness makes their one-sided derivatives nonpositive. Write
+\[
+          D=\sum_i\partial_{\Delta_i}F(B_p),\qquad
+          W=\sum_i\partial_{\nabla_i}F(B_p).
+\]
+Then $D+W\le0$, whereas
+\[
+          W-D=\left.\frac{d}{du}F(B_u)\right|_{u=p}=b'>0
+\]
+by~\eqref{strict}. The value $b'$ is common to all optimal profiles because the optimal count vector is unique. Thus $D\le-b'/2$. Summing~\eqref{change} proves the claim with $\gamma=\lambda p b'/(2q)$. This argument does not require either individual near derivative along $\Delta_i$ to be nonpositive.
+\end{proof}
+
+
+\paragraph{A uniform near-optimality estimate.}
+There is a constant $\delta>0$ depending only on $m,p,q,s$ such that
+\begin{equation}\label{robust}
+                  F(B_q)\ge c_*-\delta
+                \quad\Longrightarrow\quad d_0+d_1\le-\gamma/2 .
+\end{equation}
+To verify this, take a sequence of counterexamples with $F(B_q)\to c_*$. Pass to a convergent subsequence of the bounded polynomial coefficients, the binary-string acceptance probabilities, and all the finitely many forced-call and source-selection probabilities used above. Their limits obey the same linear identities and probability bounds. In particular in the correct-symbol experiment the joint source-$i$ and acceptance probability is bounded above by both the full source-$i$ probability and the acceptance probability on the ordinary success-inserted string. Its difference from the full source-$i$ probability in absolute value is bounded by the rejection probability on that string. These inequalities give exactly the two signs of $D_\ell$ in the limit. The soundness bound on near inputs passes to the limiting polynomial by pointwise convergence. The proof of Lemma~\ref{direction} therefore applies to the limiting data, contradicting the failure of~\eqref{robust}. This compactness argument uses no closure theorem for quantum correlations.
+
+\section{A matrix of local inputs}
+Choose a small $\tau>0$, put $\epsilon=\sqrt\tau$, and use $z_i=\tau^i$ for $1\le i\le n$. Supply first-prover descriptions $U_i$ and second-prover descriptions $V_j$ given by
+\begin{align*}
+ U_i&=(q-(1-\epsilon)z_i,\ z_i,\ 1-q-\epsilon z_i),\\
+ V_j&=(1-q-\epsilon z_j,\ z_j,\ q-(1-\epsilon)z_j).
+\end{align*}
+The entries are positive for small $\tau$. On every off-diagonal pair, the gap at $A$ is positive, at $B$ negative, and the distance is
+\[
+             e+\epsilon\max(z_i,z_j)-(1-\epsilon)\min(z_i,z_j)\ge e ,
+\]
+as $\min(z_i,z_j)\le\tau\max(z_i,z_j)$. For $t=\max(z_i,z_j)$ the pair equals $B_q+t\Delta_l+O(t\sqrt\tau)$ where $l=0$ for $i<j$ and $l=1$ for $i>j$. The constants here are uniform in $n$.
+
+Use $F_{ij}=F_{U_i,V_j}$, $d_{l,ij}=\partial_{\Delta_l}F_{ij}(B_q)$, and $T_{ij}=d_{0,ij}-d_{1,ij}$. The coefficient bound on the polynomials gives a uniform Taylor estimate
+\[
+  c_*-\xi\le F_{ij}(U_i,V_j)
+         \le F_{ij}(B_q)+t d_{l,ij}+C_m t\sqrt\tau .
+\]
+For each $i,j$, $F_{ij}(B_q)\le c_*$ and $|d_{l,ij}|\le m$ by the forced-call formula. In particular $c\le c_*$ by using the honest strategy on $B_q$ itself.
+
+Fix $\tau$ sufficiently small that $C_m\sqrt\tau\le\gamma/16$ and $(m+C_m)\tau\le\delta/2$. These choices are independent of the communication tree and of $n$. Whenever
+\[
+                   \xi\le\delta/2,\qquad
+                   \xi\le(\gamma/16)\tau^n,
+\]
+the base deficit of each off-diagonal profile is at most $\delta$ and the applicable derivative is at least $-\gamma/8$. By~\eqref{robust} its two derivatives sum to at most $-\gamma/2$. Consequently
+\begin{equation}\label{order}
+              T_{ij}\ge\gamma/4\quad(i<j),\qquad
+              T_{ij}\le-\gamma/4\quad(i>j).
+\end{equation}
+
+\section{A vector-valued Fourier estimate}
+For two lists of vectors $v_1,\ldots,v_n$ and $w_1,\ldots,w_n$ in a common complex Hilbert space, with inner product linear in the second entry, we have
+\begin{equation}\label{hilbert}
+ \left|\sum_{i\ne j}\frac{\langle v_i,w_j\rangle}{j-i}\right|
+     \le\pi\left(\sum_i\|v_i\|^2\right)^{1/2}
+              \left(\sum_j\|w_j\|^2\right)^{1/2}.
+\end{equation}
+Indeed the integral of $\mathrm{i}(x-\pi)\exp(\mathrm{i} kx)$ over $[0,2\pi]$, divided by $2\pi$, equals $1/k$ for nonzero integer $k$ and zero for $k=0$. Use this identity with $k=j-i$ and the inner product of the two vector-valued exponential sums. Apply Cauchy--Schwarz and orthogonality, using $|x-\pi|\le\pi$. Only the span of the finitely many vectors is involved.
+
+Differentiate~\eqref{decompose}. The resulting order matrix has the representation
+\[
+                   T_{ij}=\sum_\tau a_\tau
+                         \langle v_\tau(U_i),w_\tau(V_j)\rangle,
+ \quad a_\tau=(\partial_{\Delta_0}-\partial_{\Delta_1})V_\tau(B_q).
+\]
+The forced-call representation applied to the verifier-only event defining $V_\tau$ gives $|a_\tau|\le2m$. Thus~\eqref{factor} and~\eqref{hilbert} imply
+\[
+                 \left|\sum_{i\ne j}\frac{T_{ij}}{j-i}\right|
+                            \le2m\pi L n .
+\]
+By~\eqref{order} the sum is at least $(\gamma/2)\sum_{k=1}^{n-1}(n-k)/k$. Hence
+\[
+                 L\ge\frac{\gamma}{4m\pi}
+                         \left(\sum_{k=1}^{n-1}\frac1k
+                                             -\frac{n-1}{n}\right).
+\]
+At $\xi=0$ we may take $n$ arbitrarily large, proving nonattainment. For positive sufficiently small $\xi$ take $n=\lfloor\log(\gamma/(16\xi))/\log(1/\tau)\rfloor$. This gives the stated quantitative bound.
+
+\paragraph{Scope.}
+The theorem allows arbitrary quantum memory compatible with the fixed-history effect model and does not require the dimension to remain bounded across protocols. The joint starting state within a protocol is common to all descriptions. The theorem does not apply to quantum communication with the verifier, input-dependent shared entanglement, hidden communication channels between the provers, or honest quantum provers tested against only classical soundness. No assertion about infinite communication trees is made.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,102 @@
+{
+  "id": "F22",
+  "title": "Additional communication in two-stage farness verification",
+  "topic": "Distribution testing, zero knowledge and communication",
+  "category": "Construction",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "two-stage",
+    "comparison",
+    "staged-test",
+    "polynomial-table"
+  ],
+  "check_suites": [
+    "protocol",
+    "comparison",
+    "manuscript-tests"
+  ],
+  "commands": [
+    {
+      "suite": "protocol",
+      "argv": [
+        "verify_protocol.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/protocol/verify_protocol.py.txt"
+    },
+    {
+      "suite": "protocol",
+      "argv": [
+        "verify_subset.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/protocol/verify_subset.py.txt"
+    },
+    {
+      "suite": "comparison",
+      "argv": [
+        "compare.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/comparison/compare.py.txt"
+    },
+    {
+      "suite": "comparison",
+      "argv": [
+        "verify_comparison.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/comparison/verify_comparison.py.txt"
+    },
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "polynomial-table.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/polynomial-table.cjs.txt"
+    },
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "staged-test.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/staged-test.cjs.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. Verification of Statistical Properties: Redefining the Possible. arXiv:2611.26951v1 (2026)",
+      "url": "https://arxiv.org/abs/2611.26951v1"
+    },
+    {
+      "title": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. Verification of Statistical Properties: Redefining the Possible. ECCC TR25-199, revision 2 (2026)",
+      "url": "https://eccc.weizmann.ac.il/report/2025/199/revision/2/download/"
+    },
+    {
+      "title": "Uri Feige, Joe Kilian, Moni Naor. A minimal model for secure computation (extended abstract). STOC 1994, 554–563",
+      "url": "https://doi.org/10.1145/195058.195408"
+    },
+    {
+      "title": "arXiv 2611.26951v1, page 22",
+      "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+    },
+    {
+      "title": "ECCC 2025/199",
+      "url": "https://eccc.weizmann.ac.il/report/2025/199/"
+    }
+  ],
+  "scope": "The comparison is accompanied by a table whose length is exponential in the fixed sample count. The argument uses two stages. It does not give the same overhead for a single simultaneous exchange. Individual simulation is for a specified role. A common simulator is given the role explicitly.",
+  "dependencies": [
+    "Node.js"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-F22",
+  "collection_id": "CRY-01",
+  "statement": "For fixed distance thresholds and errors a two-stage farness test uses $O(1+\\log\\log(4k))$ additional bits after the two transmissions of the sample names. It allows commuting-operator cheating, perfect privacy for each prover with its role specified and statistical simulation of the honest verifier's full view.",
+  "relation_to_prior_work": "The problem and privacy definitions are adapted from Canonne et al. We analyze the communication of a two-stage construction under its stated resource assumptions. Canonne et al., arXiv Theorem 5.7, already cover honest-verifier perfect simulation at disjointness. Private simultaneous messages originate with Feige, Kilian and Naor."
+}

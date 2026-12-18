@@ -1,0 +1,57 @@
+{
+  "id": "L05",
+  "title": "Finite cutoffs for noncommuting or entangled quantum inputs",
+  "topic": "Local state discrimination and simultaneous guesses",
+  "category": "Construction",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "parity-cutoffs"
+  ],
+  "check_suites": [
+    "signals"
+  ],
+  "commands": [
+    {
+      "suite": "signals",
+      "argv": [
+        "verify-cutoff.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/signals/verify-cutoff.py.txt"
+    },
+    {
+      "suite": "signals",
+      "argv": [
+        "verify-joint.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/signals/verify-joint.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Llorenç Escolà-Farràs, Jaròn Has, Maris Ozols, Christian Schaffner, Mehrdad Tahmasbi. Parallel repetition of local simultaneous state discrimination. arXiv:2211.06456v2 (2025)",
+      "url": "https://arxiv.org/abs/2211.06456v2"
+    },
+    {
+      "title": "Christian Majenz, Maris Ozols, Christian Schaffner, Mehrdad Tahmasbi. Local simultaneous state discrimination. Physical Review A 109 (2024), 052217. Preprint, Proposition 3.3",
+      "url": "https://arxiv.org/abs/2111.01209"
+    },
+    {
+      "title": "arXiv 2211.06456v2, page 4",
+      "url": "https://arxiv.org/pdf/2211.06456v2#page=4"
+    }
+  ],
+  "scope": "Full-rank marginals alone do not imply the required joint support. The constant strategy uses the fair prior and only one parity bit.",
+  "dependencies": [
+    "NumPy"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-L05",
+  "collection_id": "CRY-01",
+  "statement": "For two players receiving independent copies of a fair binary source with conditional joint states positive definite on the entire finite local tensor product, collective local measurements and independent shared entanglement eventually give simultaneous parity success exactly $1/2$. Write $\\lambda$ for the smaller joint minimum eigenvalue. It suffices that $(1-\\lambda/4)^n\\le\\sqrt2-1$.",
+  "relation_to_prior_work": "The local discrimination framework follows Majenz et al. and Escolà-Farràs et al. We consider the parity of independent labels when the conditional joint states have full support on the entire local tensor product."
+}

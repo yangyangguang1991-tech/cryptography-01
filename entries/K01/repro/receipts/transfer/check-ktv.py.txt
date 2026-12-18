@@ -1,0 +1,1 @@
+{"verified": true, "direct_ktv_channel_checks": 2500, "modes": {"split": 1756, "pooled": 744}, "paper_witness_zero_rows": {"3/16": {"0": [3], "1": [2]}, "1/4": {"0": [3], "1": [2]}, "1": {"0": [3], "1": [2]}}, "condition": "all positive-mass slices have all 2-by-2 minors zero", "raw_party": "X", "compressed_party": "Y", "private_labels": "remain or go to 0 or 1"}

@@ -1,0 +1,217 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={An explicit counterexample to the anticommuting monogamy bound},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{rational-reflections-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 127}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\I}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\title{An explicit counterexample to the anticommuting monogamy bound}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We disprove the uniform norm inequality in Conjecture 1 of Botteron et al.~\cite{bot}. The channel works on the original ciphertext, sends its outputs before the key is known and uses fixed local measurements. A product of small label states gives probability $17/32$ that both receivers are correct, separately for each bit and each key. For $K\ge218$ one state correction gives at least $17/32+4/(7K)$. The matrices on the labels are real and rational. The argument for the counterexample itself needs only Sections 1--3. The finite correction in Section 4 has a certificate involving four rational moments.
+\end{abstract}
+
+\section{Statement and encoding}
+Let $G_1,\ldots,G_K$ be any pairwise anticommuting Hermitian unitaries on $\mathbb C^d$, $K\ge2$. Each sign $\sigma\in\{1,-1\}$ at key $i$ gives ciphertext $(I+\sigma G_i)/d$. The state has trace one since conjugating by another generator negates $G_i$. In fact the construction works on every state supported in the indicated eigenspace.
+
+\begin{theorem}\label{qmain}
+For every such family there is a channel and two families of binary projective measurements with joint success $p=17/32$ at every $(i,\sigma)$. An alternative channel for $K\ge218$ achieves at least $p+4/(7K)$ pointwise. For every fixed family $\Gamma_1,\ldots,\Gamma_K$ as in the conjecture there is a finite common dimension and one tuple of reflections $(U_i)$ for which
+\[
+ \left\|\sum_i\big[\Gamma_i\otimes(U_i\otimes I+I\otimes U_i)
+              +I\otimes U_i\otimes U_i\big]\right\|_{\rm op}\ge K(4q-1),
+\]
+where $q$ is either applicable guarantee. In particular the proposed upper bound $K+2\sqrt K$ fails for every $K\ge218$.
+\end{theorem}
+
+Use a unit coefficient vector $\eta$ on two label spaces. Bob's labels include $k\in\{0,1\}^K$ and Charlie's include a bit $j$. All remaining local labels are denoted by $b,c$. Write $G^k=G_1^{k_1}\cdots G_K^{k_K}$ in increasing order. The channel is the isometry
+\begin{equation}\label{split}
+ V\phi=\sum_{j,k,b,c}\eta_{jkbc}\ket{k,b}_B\ket{j,c}_C
+            \otimes T_{jk}\phi,\qquad T_{jk}=(-1)^{j|k|}G^k .
+\end{equation}
+Charlie takes the original input register after the controlled word. Labels are mutually orthogonal, so $V^*V=I$. There is no additional Clifford generator, irreducibility assumption or postselection.
+
+\section{The label test}
+Let $P_i$ be a reflection on Bob's labels supported only on transitions $k\mapsto k\oplus e_i$, and let $Q_i$ be a reflection on Charlie's labels supported on $j\mapsto1-j$. On the outputs measure
+\[
+ B_i=(-1)^{\sum_{l>i} k_l}P_i,\qquad C_i=Q_i\otimes G_i .
+\]
+The sign multiplying $P_i$ is constant on each transition. On the abstract label space let $Z_j,Z_{k_i}$ be the corresponding diagonal signs and put
+\[
+       J_i=Z_jP_i,\qquad F_i=Z_{k_i}Q_i,\qquad
+       \Pi_i=\frac{(I+J_i)(I+F_i)}4.
+\]
+The signs anticommute twice, hence $J_i,F_i$ commute and $\Pi_i$ is a projection.
+
+\begin{lemma}\label{pull}
+The two receivers are correct with probability $\ip{\eta,\Pi_i\eta}$ for either input sign. In operator form
+\[
+ V^*B_i V=\ip{\eta,J_i\eta}G_i,\quad
+ V^*C_i V=\ip{\eta,F_i\eta}G_i,\quad
+ V^*B_i C_i V=\ip{\eta,J_iF_i\eta}I .
+\]
+\end{lemma}
+\begin{proof}
+Write $r=\sum_{l>i} k_l$. Moving $G_i$ through the word from the right gives
+$T_{j,k\oplus e_i}^*T_{jk}=(-1)^{j+r}G_i$. Conjugating $G_i$ by $G^k$ gives $(-1)^{|k|-k_i}G_i$, so
+$T_{1-j,k}^*G_iT_{jk}=(-1)^{k_i}G_i$. For the joint transition insert $T_{1-j,k}T_{1-j,k}^*$ in the middle. The sign after Bob's correction is $(-1)^{1-j+k_i}$, precisely the sign of $J_iF_i$ on that transition. These three matrix-element identities give the pullbacks. Expand $(I+\sigma B_i)(I+\sigma C_i)/4$ on a $\sigma$ eigenstate.
+\end{proof}
+
+\paragraph{The identical-tuple condition.}
+Use $G_i=\overline{\Gamma_i}$ in \eqref{split} on half of the normalized maximally entangled vector of dimension $d$. On the other half use $\Gamma_i$. The vector is fixed by $\Gamma_i\otimes\overline{\Gamma_i}$ for each $i$. Lemma~\ref{pull} implies that the expectation of term $i$ in the stated sum, with local measurements $B_i,C_i$, is $4\ip{\eta,\Pi_i\eta}-1$. Set $U_i=B_i\oplus C_i$ on a common direct sum. Embed Bob's output in the first summand and Charlie's in the second. This is the same tuple on both factors, with unitary Hermitian entries. The norm dominates the expectation.
+
+\section{Two rational reflections}
+The centre has labels $(j,b,s)$ with $j,s$ bits and $b\in\{0,1,2\}$. The $i$th leaf has $(k_i,t_i,h_i)$ with $k_i,t_i$ bits and $h_i\in\{0,1,2\}$. Bob holds $b$ and all $(k_i,t_i)$, and Charlie holds $(j,s)$ and all $h_i$. They also have labels $l,r\in\{0,1,2,3\}$ respectively. In the coefficient vector take the product of
+\[
+ u=\frac12\sum_{j,s}\ket{j,s(1+j),s},\quad
+ v=\frac12\sum_{k,t}\ket{k,t,t(1+k)},\quad
+ \Phi=\frac12\sum_{l=0}^3\ket{l,l}.
+\]
+Specifically $\psi=(u\otimes\Phi)\otimes v^{\otimes K}$, with registers reordered as in \eqref{split}. This $\psi$ is the initial choice of $\eta$.
+
+For the queried leaf abbreviate $k_i,t_i,h_i$ by $k,t,h$ and number Bob's index by $x=4b+2t+k$, Charlie's by $y=3(2s+j)+h$. Attach $l$ to $x$ and $r$ to $y$. Define
+\[
+ J=\begin{pmatrix}0&-1&0&0\\1&0&0&0\\0&0&0&-1\\0&0&1&0\end{pmatrix},
+ \qquad
+ A=\begin{pmatrix}2&-1&-1&0\\1&2&0&1\\1&0&2&-1\\0&-1&1&2\end{pmatrix}.
+\]
+Then $JJ^{\mathsf T}=I$, $J^{\mathsf T}=-J$, and $AA^{\mathsf T}=6I$. Use blocks of order four. In the following table give each indicated entry its transpose at the opposite position. Other blocks vanish. Scalar numbers inside a block array multiply $I_4$.
+\[
+\begin{array}{c|c|c|c}
+ &\text{rows}&\text{columns}&\text{block array}\\\hline
+4P&(2,4,8)&(3,5,9)&\begin{pmatrix}2&A&A\\-A^{\mathsf T}&3&-1\\A^{\mathsf T}&1&-3\end{pmatrix}\\[8pt]
+4Q&(1,2,6)&(4,5,9)&\begin{pmatrix}3&-1&-A\\1&-3&A\\A^{\mathsf T}&A^{\mathsf T}&2\end{pmatrix}
+\end{array}
+\]
+The isolated entries, in row, column and block order, are
+\[
+ 4P:\ (0,1,4J),\ (6,11,4I),\ (7,10,4I),\qquad
+ 4Q:\ (0,3,-4J),\ (8,10,4I),\ (7,11,-4I).
+\]
+Multiplying each displayed array by its transpose gives $16I_{12}$. The isolated pairs have the same square after adjoining transposes. Thus $P,Q$ are real symmetric reflections of order 48. Their nonzero blocks flip exactly the indicated bits. Use them at each $i$, leaving other leaves alone.
+
+\paragraph{Local calculation.}
+Use the bilinear form $\ip{D,E}_\Phi=\tr(D^{\mathsf T}E)/4$ for $\Phi$. All spectator factors cancel. For $J_i$ alone, $k$ changes and Charlie's labels stay fixed. This forces $t=0$ in the product state. The case $s=0$ contributes zero by the trace of $J$, and the case $s=1$ contributes $3/4$ after the sign $(-1)^j$. Hence the expectation is $3/16$. For $F_i$ alone, $j$ changes and Bob's labels stay fixed, forcing $s=0$. The only nonzero average comes from $t=1$ and is $3/4$ on that branch, again giving $3/16$ overall.
+
+For the joint term let
+\[
+ x=4s(1+j)+2t+k,\qquad y=3(2s+j)+t(1+k).
+\]
+Use primes for indices evaluated at $(1-j,1-k,s',t')$. For every $j,k$ the matrix
+\[
+ \big[-(-1)^{j+k}\ip{P_{x'x},Q_{y'y}}_\Phi\big]_{s't',st}
+ =\begin{pmatrix}1&0&0&0\\0&1/8&3/8&0\\0&3/8&1/8&0\\0&0&0&1\end{pmatrix}
+\]
+is in binary branch order. The endpoint at $00$ uses the opposite skew blocks, the other endpoint uses the scalar swaps, the middle diagonals use $2/16$, and the cross entries use $\tr(A^{\mathsf T}A)/64=3/8$. Its entry sum divided by four is $3/4$. Thus
+\[
+                   \ip{\psi,\Pi_i\psi}
+     =\tfrac14(1+3/16+3/16+3/4)=17/32 .
+\]
+In particular $K(4p-1)=9K/8>K+2\sqrt K$ for every $K>256$. At $\lambda=130$, Definition 5 of~\cite{bot} uses $K=260$ on dimension $2^{130}$. An explicit family in that dimension is given by $Z^{\otimes(a-1)}\otimes T\otimes I^{\otimes(130-a)}$ for $a=1,\ldots,130$, $T\in\{X,Y\}$ and the usual Pauli matrices. Any two differ by one anticommuting factor. The construction also applies directly to the specified generators of~\cite{bot}. This already disproves the conjecture. The constant success gap over $1/2$ also excludes weak security for that encryption family. This statement does not apply to other constructions of uncloneable encryption.
+
+\section{A short finite correction}
+Treat $u\otimes\Phi$ as a single centre $u_0$ and write $\Pi$ for the projection with one leaf. Let $D=(I\otimes\bra v)\Pi(I\otimes\ket v)$ act on the centre, and suppress its tensor identity on one leaf. Set
+\[
+ d_0=(\Pi-pI)(u_0\otimes v),\qquad z=\tfrac74(I+4D)d_0 .
+\]
+We use the identities
+\[
+ Du_0=pu_0,\qquad
+ \big(\ip{d_0,D^j d_0}\big)_{j=0}^3
+ =\left(\tfrac{255}{1024},\tfrac{655}{32768},
+           \tfrac{13043}{4194304},\tfrac{174593}{268435456}\right).
+\]
+
+\paragraph{Reproduction by integer sums.}
+Use the unnormalized indicators $e=4u_0$, $f=2v$ and $L=(4I+4J_i)(4I+4F_i)=64\Pi$ on one centre and one leaf. The matrix $M=(I\otimes f^{\mathsf T})L(I\otimes f)=256D$ is the sum of the sixteen blocks $L_{\alpha,\beta}$ with $\alpha,\beta\in\supp f$. Put $w=(L-34I)(e\otimes f)=512d_0$. Multiplication gives $Me=136e$. For the moments start with $w_0=w$, and at each leaf index $\alpha$ replace its centre column by $w_{j+1}(\alpha)=M w_j(\alpha)$. The four scalar sums $\sum_\alpha w(\alpha)^{\mathsf T}w_j(\alpha)$ divided by $512^2\,256^j$ are the four displayed fractions. The short programs \texttt{moments.py} and \texttt{verify\_gain.py} implement exactly these finite sums. This calculation does not require a matrix whose dimension depends on $K$.
+
+Since $(I\otimes\bra v)z=0$, the vectors $z_i$ obtained by placing $z$ at the centre and leaf $i$, with all other leaves in $v$, are mutually orthogonal and perpendicular to $\psi$. Write
+\[
+ x=\ip{d_0,z}=\tfrac{18865}{32768},\quad
+ t=\|z\|^2=\tfrac{5891907}{4194304},\quad
+ y=\ip{z,Dz}=\tfrac{45439121}{268435456}.
+\]
+Use the normalization of $\xi=\psi+K^{-1}\sum_i z_i$ as the coefficient vector in \eqref{split}. Terms between distinct $z_i,z_j$ vanish for every single tested leaf since at least one of these leaves is untouched. Terms between $\psi,z_i$ survive only for that leaf. The tested leaf on $z_i$ itself contributes at least $x^2/p$, by Cauchy--Schwarz for the projection $\Pi$. Other leaves give $y$ each. Consequently, with $S=\sum_i\Pi_i$,
+\[
+ \frac{\ip{\xi,S\xi}}{\|\xi\|^2}
+ \ge Kp+\frac{K(2x+y-pt)+x^2/p-y}{K+t}.
+\]
+Subtracting $4/7$ from the fraction and multiplying by $K+t$ gives
+\[
+ \frac{9809714499}{31943819264}
+   +(K-218)\frac{5647277}{1879048192}>0
+ \qquad (K\ge218).
+\]
+Permutation symmetry gives the mean for every individual key in the label calculation. Both plaintexts have that value by Lemma~\ref{pull}. Finally $(K/32+4/7)^2-K/4$ has positive coefficients $281/12544,379/1792,1/1024$ in ascending powers of $K-218$. This proves Theorem~\ref{qmain}.
+
+\paragraph{Audit and limits.}
+Our earlier \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/complementary-labels/main.pdf}{CRY-01-Q01} and \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/papers/direct-encoding/main.pdf}{CRY-01-Q01} drafts supplied the complementary labels and a direct word encoding. Here the factor $(-1)^{j|k|}$ removes the extra spin generator, and the order-four blocks replace complex phases and square roots. The principal counterexample is independent of the larger finite-size certificates in \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q07/papers/cubic-measurement/main.pdf}{CRY-01-Q07}. Those drafts reach $K=179$ with other measurements. The least violating $K$ and the optimal limit are separate problems. The program \texttt{verify\_clifford.py} checks both reflections, all parity signs and all local matrix elements in exact arithmetic. The direct ciphertext checker \texttt{verify\_physical.py} independently applies the output measurements to the encoded signed eigenbasis at $K=2,3$. These examples supplement the uniform proof.
+
+\paragraph{Related results.} The Pauli framework of Botteron, Designolle and Fawzi~\cite{pa} places the pairwise anticommuting case in a wider class of encodings.
+
+\begin{thebibliography}{9}
+\bibitem{bot} P. Botteron, A. Broadbent, E. Culf, I. Nechita, C. Pellegrini and D. Rochette.
+\emph{Towards Unconditional Uncloneable Encryption}.
+\href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/}{Quantum 10, 2157 (2026)}, especially Definitions 3--5, Conjecture 1 and Eq.~(12).
+\bibitem{pa} P. Botteron, S. Designolle and O. Fawzi.
+\emph{Pauli Encodings \& Unclonable Encryption}.
+\href{https://arxiv.org/abs/2607.28602v2}{arXiv:2607.28602v2}. Related work on the moment relaxations.
+\end{thebibliography}
+\end{document}

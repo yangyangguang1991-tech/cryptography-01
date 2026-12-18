@@ -1,0 +1,84 @@
+{
+  "id": "Q16",
+  "title": "Bessel inequalities and graph relaxations for two qubits",
+  "topic": "Quantum guessing, encryption and moment bounds",
+  "category": "Limitation",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "two-qubits",
+    "spectral-stability"
+  ],
+  "check_suites": [
+    "matrix",
+    "stability",
+    "correlation-audit"
+  ],
+  "commands": [
+    {
+      "suite": "matrix",
+      "argv": [
+        "verify-correlations.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/matrix/verify-correlations.py.txt"
+    },
+    {
+      "suite": "stability",
+      "argv": [
+        "verify-clifford-stability.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/stability/verify-clifford-stability.py.txt"
+    },
+    {
+      "suite": "correlation-audit",
+      "argv": [
+        "verify-moe-correlation-bessel.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/correlation-audit/verify-moe-correlation-bessel.py.txt"
+    },
+    {
+      "suite": "correlation-audit",
+      "argv": [
+        "verify-moe-qubit-padding.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/correlation-audit/verify-moe-qubit-padding.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. Towards Unconditional Uncloneable Encryption. Quantum 10, 2157 (2026)",
+      "url": "https://doi.org/10.22331/q-2026-07-08-2157"
+    },
+    {
+      "title": "Zhen-Peng Xu, René Schwonnek, Andreas Winter. Bounding the joint numerical range of Pauli strings by graph parameters. arXiv:2308.00753v2 (2024)",
+      "url": "https://arxiv.org/abs/2308.00753v2"
+    },
+    {
+      "title": "Stephanie Wehner, Andreas Winter. Higher entropic uncertainty relations for anti-commuting observables. arXiv:0710.1185v2",
+      "url": "https://arxiv.org/abs/0710.1185v2"
+    },
+    {
+      "title": "Botteron et al., Quantum 10, 2157, page 12",
+      "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    }
+  ],
+  "scope": "A counterexample using dimension three on one side cannot contradict a two-qubit result. Bounds for the graph relaxation, physical Bessel sum and density overlap concern three different optimizations.",
+  "dependencies": [
+    "NumPy"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-Q16",
+  "collection_id": "CRY-01",
+  "statement": "For two qubit receivers the maximum physical Bessel sum is three. The graph optimum $18/5$ and the reduced graph upper certificate $81/25$ both exceed this physical value. The uniform game in the two-qubit class attains $p_K$.",
+  "relation_to_prior_work": "The comparison is with the Clifford monogamy inequality proposed by Botteron et al. We specify the measurement dimensions and use a separate real representation for the two-qubit estimates. Wehner and Winter give the uncertainty bound for anticommuting observables. Xu, Schwonnek and Winter study Pauli numerical ranges via graph parameters.",
+  "additional_checks": [
+    "S010",
+    "S011"
+  ]
+}

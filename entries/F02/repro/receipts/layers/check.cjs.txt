@@ -1,0 +1,1 @@
+{"pairs":87380,"masks":17472,"orbits":12288,"krawtchouk":94720,"mixed":20,"large":6651,"nonzero":12}

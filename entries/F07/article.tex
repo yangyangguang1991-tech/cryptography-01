@@ -1,0 +1,81 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Joint costs of near-zero privacy error and correctness},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{F07-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-F07}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.055}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Joint costs of near-zero privacy error\\ and correctness}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+For $k\ge2$ and fixed $0\le a<e<1$, let $L=1+\log(1/\delta)$ and $H=1+\log(1/\eta)$ for correctness and honest simulation errors. Take $0<\delta\le\delta_0<1/2$ for fixed $\delta_0$, and $H=\infty$ at $\eta=0$. Count $B=\max(s,T)$ for verifier and simulator worst-case draw caps $s,T$. With two isolated classical provers who know their respective laws, the optimal common sample order is $L+\min\{H,k^{2/3}L^{1/3}\}$ for general inputs. The flat case, with each law uniform on an unknown support, replaces the last term by $\sqrt{kL}$.
+\end{abstract}
+
+\section{Mathematical setting}
+In the distribution farness problem, the two sources are probability distributions $P,Q$ on a finite alphabet. Total variation is $\frac12\sum_x|P(x)-Q(x)|$. The promise separates a close case from a far case. The honest verifier accesses the distributions by sampling. A simulated full view includes the private randomness and sample record available to the verifier as well as the messages. Sample budgets and the adversary model are part of the statement.
+
+\section{Argument}
+The comparison involves three costs. The basic decision costs order $L$. Reducing statistical leakage by repetition adds a logarithmic term. A separate sample-based simulation can instead pay the finite alphabet term. Balancing the two upper routes gives the minimum. In the perfect case set $H=+\infty$ and use the finite branch. At $e=1$ the separate disjoint construction has order $L$ and exact simulation.
+
+\section{Scope and limitations}
+The result counts the larger of the verifier and simulator worst-case sample caps. The proof fixes the two distance thresholds and an upper bound below one half on the correctness error. Time and communication can increase.
+
+\ifnum\value{page}=1\relax\newpage\fi
+\section{Relation to prior work}
+Canonne et al. supply the verification problem. Diakonikolas et al., Theorem 1.2, give the high-confidence sample order for ordinary closeness testing. We keep correctness and full-view simulation errors separate in a two-prover protocol~\cite{prior1,prior2}.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2,cry3,cry4}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Joint dependence on simulation and decision errors}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F07/papers/confidence-costs/main.pdf}{CRY-01-F07}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{Compiling a bounded sampling verifier by private reference tables}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F07/papers/reference-tables/main.pdf}{CRY-01-F07}, \emph{Cryptography, Volume I}.
+\bibitem{cry3} Yang-Guang Yang. \emph{Separate sample budgets for honest verification and malicious-verifier simulation of statistical distance}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F07/papers/sample-budgets/main.pdf}{CRY-01-F07}, \emph{Cryptography, Volume I}.
+\bibitem{cry4} Yang-Guang Yang. \emph{Polynomial communication for private verification of distribution farness with entangled soundness}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F07/papers/polynomial-table/main.pdf}{CRY-01-F07}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}.
+\bibitem{prior2} Ilias Diakonikolas, Themis Gouleakis, Daniel M. Kane, John Peebles, Eric Price. \emph{Optimal Testing of Discrete Distributions with High Probability}. \href{https://arxiv.org/abs/2009.06540v1}{arXiv:2009.06540v1, Theorem 1.2}.
+\end{thebibliography}
+\end{document}

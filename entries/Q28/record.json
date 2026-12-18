@@ -1,0 +1,92 @@
+{
+  "id": "Q28",
+  "title": "Optimality of 17/32 for a fixed pair of complementary sources",
+  "topic": "Quantum guessing, encryption and moment bounds",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "complementary-labels",
+    "exact-optimum",
+    "rigidity"
+  ],
+  "check_suites": [
+    "basis",
+    "optimality"
+  ],
+  "commands": [
+    {
+      "suite": "basis",
+      "argv": [
+        "verify.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/basis/verify.py.txt"
+    },
+    {
+      "suite": "optimality",
+      "argv": [
+        "verify_optimality.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/optimality/verify_optimality.py.txt"
+    },
+    {
+      "suite": "optimality",
+      "argv": [
+        "verify_rigidity.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/optimality/verify_rigidity.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. Towards Unconditional Uncloneable Encryption. Quantum 10, 2157 (2026)",
+      "url": "https://doi.org/10.22331/q-2026-07-08-2157"
+    },
+    {
+      "title": "Botteron et al., Quantum 10, 2157, page 12",
+      "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    },
+    {
+      "title": "Pierre Botteron. The Anticommuting Candidate for Unclonable Encryption Is Insecure. arXiv:2612.27196v1 (2026)",
+      "url": "https://arxiv.org/abs/2612.27196v1"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 3.1",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=7"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 4.1",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=8"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 4.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=9"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Proposition 5.1 and Theorem 5.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=10"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Appendix A",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=16"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Appendix B.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=18"
+    }
+  ],
+  "scope": "The helper sources are fixed. Modifying their state or allowing a different cross-register construction changes the feasible set. This value is not an unrestricted upper bound on the original encryption game.",
+  "dependencies": [
+    "NumPy"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-Q28",
+  "collection_id": "CRY-01",
+  "statement": "Fix the two complementary helper sources of the construction. Even with arbitrary additional input-independent shared entanglement, the optimum joint success for this fixed problem is $17/32$.",
+  "relation_to_prior_work": "The objective is that of the game studied by Botteron et al. The optimization fixes the pair of helper sources. Its conclusion is specific to that pair. The $17/32$ achievement also appears in Botteron's Theorem 3.1. See the comparison of the local tables with his Appendix A. The upper bound here fixes both helper sources and allows additional input-independent entanglement."
+}

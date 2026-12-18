@@ -1,0 +1,55 @@
+{
+  "id": "R03",
+  "title": "A covariance criterion for positive two-way key rates",
+  "topic": "Secret-key rates, source models and quantum side information",
+  "category": "Reduction",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "positive-rectangles"
+  ],
+  "check_suites": [
+    "tangent"
+  ],
+  "commands": [
+    {
+      "suite": "tangent",
+      "argv": [
+        "tangent-checks.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/tangent/tangent-checks.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Amin Gohari, Onur Günlü, Gerhard Kramer. Coding for Positive Rate in the Source Model Key Agreement Problem. arXiv:1709.05174v7 (2020)",
+      "url": "https://arxiv.org/abs/1709.05174v7"
+    },
+    {
+      "title": "Jef Pauwels, Nicolas Gisin, Renato Renner. Bipartite Bound Information Exists. arXiv:2607.25838v2 (2026)",
+      "url": "https://arxiv.org/abs/2607.25838v2"
+    },
+    {
+      "title": "Ueli Maurer, Stefan Wolf. Unconditionally Secure Key Agreement and the Intrinsic Conditional Information. IEEE Transactions on Information Theory 45 (1999), 499–514",
+      "url": "https://crypto.ethz.ch/publications/MauWol99a.html"
+    },
+    {
+      "title": "arXiv 1709.05174, page 9",
+      "url": "https://arxiv.org/pdf/1709.05174#page=9"
+    },
+    {
+      "title": "arXiv 2607.25838v2, page 14",
+      "url": "https://arxiv.org/pdf/2607.25838v2#page=14"
+    }
+  ],
+  "scope": "The blocklength is existential. A finite negative search cannot decide zero rate in general. For a fixed rational rectangle the real-score test is a rational symmetric-matrix sign test.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-R03",
+  "collection_id": "CRY-01",
+  "statement": "A finite memoryless classical source has positive two-way rate exactly when some finite power has a positive-mass rectangle and local signs $h,k$ with $4\\operatorname{Cov}(h,k)>\\operatorname{Var}(\\mathbb E[h+k\\mid Z])$ after conditioning. Allowing nonnegative acceptance weights and real scores gives the same existence test.",
+  "relation_to_prior_work": "Gohari, Günlü and Kramer, Theorem 4, already give a rectangular characterization of positivity. The statement here reformulates the finite-block criterion in terms of conditional covariance and compares it with a weighted test."
+}

@@ -1,0 +1,514 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={A Clifford--Two-Qubit Correlation Inequality and Sharp Anticommuting MoE Bounds for All Binary Qubit Measurements},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{two-qubits-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 168}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\title{A Clifford--Two-Qubit Correlation Inequality and Sharp Anticommuting MoE Bounds for All Binary Qubit Measurements}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We prove a Clifford correlation inequality in the two-qubit real representation. An exact deficit identity yields the sharp joint guessing bound for binary qubit measurements and a quantitative disagreement estimate under the stated hypotheses.
+\end{abstract}
+
+\setlength{\emergencystretch}{3em}
+
+\section{Statement and scope}
+Let $\Gamma_1,\ldots,\Gamma_K$ be Hermitian reflections on Alice's
+finite-dimensional Hilbert space satisfying
+$\Gamma_i\Gamma_j=-\Gamma_j\Gamma_i$ for $i\ne j$.
+Bob and Charlie each have one qubit. Write $\sigma_x=X,\sigma_y=Y,\sigma_z=Z$.
+For a shared state $\rho$, define the real correlation arrays
+\[
+ F_B(i,a)=\tr\rho(\Gamma_i\otimes\sigma_a\otimes I),\qquad
+ F_C(i,a)=\tr\rho(\Gamma_i\otimes I\otimes\sigma_a),\qquad
+ T(a,b)=\tr\rho(I\otimes\sigma_a\otimes\sigma_b).
+\]
+\begin{theorem}\label{corr}
+For every $K\geq1$ and every such state and Clifford family,
+\[
+ \|F_B\|_F^2+\|F_C\|_F^2+\|T\|_F^2\leq3.
+\]
+The constant is sharp. The proof does not require a bound on Alice's
+dimension or an optimization over a finite list of $K$ values.
+\end{theorem}
+
+\begin{corollary}\label{moe}
+Suppose each of Bob's and Charlie's $K$ binary measurements is a
+traceless qubit reflection, written $B_i=b_i\cdot\sigma$ and
+$C_i=c_i\cdot\sigma$ for unit vectors $b_i,c_i\in\mathbb R^3$.
+Then the anticommuting monogamy-of-entanglement game has exact value
+\[
+ \omega_K^{\rm traceless\ qubit}
+ =\frac12+\frac1{2\sqrt K}.
+\]
+\end{corollary}
+This initial corollary concerns traceless reflections. Theorem~\ref{allqubit}
+below extends its exact value to all binary qubit POVMs, including
+deterministic outputs. Larger receiver Hilbert spaces remain outside
+the hypotheses of this result.
+The correlation theorem itself allows arbitrary states, including mixed
+states and arbitrary entanglement.
+
+\section{A real Bessel inequality}
+Complex inner products are conjugate-linear in the first argument.
+\begin{lemma}\label{bessel}
+For any complex vectors $u,v$ in Alice's Hilbert space,
+\[
+ (\Rea\langle u,v\rangle)^2+
+ \sum_{i=1}^K(\Ima\langle u,\Gamma_i v\rangle)^2
+ \leq \|u\|^2\|v\|^2.
+\]
+\end{lemma}
+\begin{proof}
+Regard the complex Hilbert space as a real one with inner product
+$\Rea\langle\cdot,\cdot\rangle$. The vectors
+\[
+ u,\quad i\Gamma_1u,\quad\ldots,\quad i\Gamma_Ku
+\]
+are mutually orthogonal and have common norm $\|u\|$.
+Indeed $\langle u,\Gamma_i u\rangle$ is real by Hermiticity, and
+$\Gamma_i\Gamma_j$ is anti-Hermitian when $i\ne j$, so
+$\Rea\langle \Gamma_i u,\Gamma_j u\rangle=0$.
+The real inner product of $i\Gamma_i u$ with $v$ equals
+$\Ima\langle u,\Gamma_i v\rangle$.
+Apply Bessel's inequality after dividing these vectors by $\|u\|$.
+If $u=0$, the assertion is immediate.
+\end{proof}
+
+\section{The two-qubit real form}
+Let
+\[
+ \Phi^\pm=\frac{|00\rangle\pm|11\rangle}{\sqrt2},\qquad
+ \Psi^\pm=\frac{|01\rangle\pm|10\rangle}{\sqrt2}.
+\]
+Use the orthonormal magic basis
+\[
+ \mathcal M=(i\Phi^+,\Phi^-,\Psi^+,i\Psi^-)
+\]
+of Bob and Charlie's joint four-dimensional space. In this basis the
+antiunitary $(Y\otimes Y)$ followed by computational-basis complex
+conjugation acts as ordinary complex conjugation.
+It changes the sign of each of the six local Pauli operators
+\[
+ \sigma_a\otimes I,\qquad I\otimes\sigma_a
+\]
+and fixes each of the nine two-body products
+$\sigma_a\otimes\sigma_b$. Consequently, in the magic basis the six
+local operators, denoted $L_\ell$, are purely imaginary antisymmetric
+Hermitian matrices. They span that six-dimensional real space.
+The nine products, denoted $Q_m$, are real symmetric traceless
+matrices and span that nine-dimensional real space.
+Unitary change of basis preserves their trace inner products:
+\[
+ \tr(L_\ell L_{\ell'})=4\delta_{\ell\ell'},\qquad
+ \tr(Q_mQ_{m'})=4\delta_{mm'}.
+\]
+Together with $I$, these are an orthogonal real basis of all Hermitian
+$4$ by $4$ matrices. These are standard magic-basis facts, also
+verified directly by the attached exact program.
+
+\section{An exact deficit identity}
+Write an arbitrary, possibly unnormalized, pure state in the magic basis:
+\[
+ |\psi\rangle=\sum_{b=1}^4 |u_b\rangle\otimes|b\rangle,\qquad
+ N=\langle\psi|\psi\rangle=\sum_b\|u_b\|^2.
+\]
+All expectations in this section are unnormalized quadratic forms
+$\langle\psi|O|\psi\rangle$. Put
+\[
+ R_{bc}=\Rea\langle u_b,u_c\rangle.
+\]
+The real symmetric part of the reduced $BC$ matrix has the same entries
+as $R$ (transposition does not affect its real part), with trace $N$.
+Orthogonality and completeness of the real symmetric Pauli basis give
+\begin{equation}\label{Tidentity}
+ \sum_{m=1}^9\langle I\otimes Q_m\rangle_\psi^2
+   =4\tr(R^2)-N^2.
+\end{equation}
+For each fixed $i$, the purely imaginary antisymmetric part of the
+Hermitian matrix with entries $\langle u_b,\Gamma_i u_c\rangle$
+has squared Hilbert--Schmidt norm
+$2\sum_{b<c}(\Ima\langle u_b,\Gamma_i u_c\rangle)^2$.
+The local Pauli basis therefore gives
+\begin{equation}\label{Fidentity}
+ \sum_{\ell=1}^6\langle\Gamma_i\otimes L_\ell\rangle_\psi^2
+  =8\sum_{b<c}(\Ima\langle u_b,\Gamma_i u_c\rangle)^2.
+\end{equation}
+Using the transpose rather than the matrix itself in the trace pairing
+only changes the signs of these imaginary-part coefficients; the
+squared identity is unchanged.
+
+Let $\mathcal S(\psi)$ denote the sum on the left of Theorem~\ref{corr},
+using the unnormalized expectations. Equations~\eqref{Tidentity}
+and~\eqref{Fidentity} yield the exact homogeneous identity
+\[
+\begin{split}
+ 3N^2-\mathcal S(\psi)
+ =8\sum_{b<c}\bigg[
+    \|u_b\|^2\|u_c\|^2
+    -(\Rea\langle u_b,u_c\rangle)^2
+    -\sum_i(\Ima\langle u_b,\Gamma_i u_c\rangle)^2
+  \bigg].
+\end{split}
+\]
+Every bracket is nonnegative by Lemma~\ref{bessel}. Setting $N=1$
+proves Theorem~\ref{corr} for pure states. A mixed state is a convex
+combination of pure states, and a sum of squares of linear
+expectations is convex. This proves the mixed-state case.
+
+Sharpness follows, for example, from a product of any Alice state
+with a Bell state on $BC$. The local Pauli expectations of a Bell state
+vanish, while the sum of its nine two-body squared correlations is $3$.
+This sharpness example for the correlation theorem is distinct from
+the MoE attaining strategy below.
+
+\section{The MoE consequence}
+For the physical game polynomial
+\[
+ H=\sum_{i=1}^K
+  \big(\Gamma_i\otimes B_i\otimes I+
+       \Gamma_i\otimes I\otimes C_i+
+       I\otimes B_i\otimes C_i\big),
+ \qquad \omega=\frac14+\frac{\langle H\rangle}{4K},
+\]
+the Bloch matrices $b,c$, whose rows are $b_i,c_i$, have Frobenius
+norm $\sqrt K$. Set $t=\|T\|_{\rm op}\leq1$. The last inequality
+holds because every real bilinear form $x^{\mathsf T}Ty$ with unit
+$x,y$ is the expectation of a Hermitian reflection.
+Cauchy--Schwarz and Theorem~\ref{corr} give
+\[
+\begin{split}
+ \langle H\rangle
+ &\leq \sqrt K(\|F_B\|_F+\|F_C\|_F)+Kt\\
+ &\leq \sqrt{2K(3-\|T\|_F^2)}+Kt\\
+ &\leq \sqrt{2K(3-t^2)}+Kt
+ \leq 2\sqrt K+K.
+\end{split}
+\]
+For the last step, the function of $t\in[0,1]$ has derivative
+\[
+ K-\frac{\sqrt{2K}\,t}{\sqrt{3-t^2}}\geq K-\sqrt K\geq0.
+\]
+For attainability, take $B_i=C_i=Z$ for all $i$, prepare $BC$ in
+$|00\rangle$, and take Alice in a top eigenstate of $\sum_i\Gamma_i$.
+For $K\geq2$ the sum squares to $KI$ and is traceless, hence has a
+$+\sqrt K$ eigenstate. For $K=1$ choose the common receiver sign
+according to an available eigenvalue of $\Gamma_1$.
+This proves Corollary~\ref{moe} for every $K\geq1$.
+
+\section{A uniform disagreement penalty in this model}
+The same correlation theorem gives a quantitative strengthening.
+\begin{corollary}\label{penalty}
+For the traceless qubit measurements of Corollary~\ref{moe},
+\[
+ (K+2\sqrt K)I-H\ \succeq\
+ \left(1-\frac1{\sqrt K}\right)
+ \sum_i\bigl(I-I_A\otimes B_i\otimes C_i\bigr).
+\]
+For $K>1$, every optimal strategy in this model has zero receiver
+disagreement for every key. More generally,
+\[
+ \Pr[B\ne C]\leq
+ \frac{2(\omega_K^{\rm traceless\ qubit}-\omega)}{1-1/\sqrt K}.
+\]
+No optimality of this stability coefficient is claimed.
+\end{corollary}
+\begin{proof}
+Set $z=K^{-1}\sum_i\langle B_iC_i\rangle$, so $|z|\leq t\leq1$.
+Keeping the actual correlation term instead of replacing it by $Kt$
+in the preceding argument gives
+\[
+ \langle H\rangle\leq Kz+\sqrt{2K(3-z^2)}
+ \leq Kz+\sqrt K(3-z)
+ =K+2\sqrt K-(K-\sqrt K)(1-z).
+\]
+The scalar square-root inequality follows from
+$(3-z)^2-(6-2z^2)=3(1-z)^2\geq0$ and $3-z>0$.
+This estimate holds for every state, proving the operator inequality.
+Finally $\Pr[B\ne C]=(1-z)/2$ and the winning deficit is the
+operator deficit divided by $4K$. For $K>1$ the coefficient is positive;
+zero average disagreement is then zero for each key.
+\end{proof}
+
+\section{Extension to all binary qubit measurements}
+\begin{theorem}\label{allqubit}
+For every $K\geq1$, arbitrary binary POVMs on Bob's and Charlie's
+qubits, and arbitrary shared states with finite-dimensional Clifford
+Alice, the exact MoE value is
+\[
+ \omega_K^{\rm qubit}=\frac12+\frac1{2\sqrt K}.
+\]
+\end{theorem}
+\begin{proof}
+A binary POVM corresponds to a Hermitian contraction. With the state
+and all other observables fixed, the objective is linear in one such
+contraction. Its maximum is attained at a Hermitian reflection:
+diagonalize the Hermitian coefficient of the linear functional and
+choose each eigenvalue to be $+1$ or $-1$ according to its sign.
+Replacing the finitely many observables one at a time never decreases
+the objective. Every qubit reflection is either traceless or $\pm I$.
+
+If $C_i=sI$, $s\in\{+1,-1\}$, replacing $B_i$ by $sI$ increases
+the corresponding summand of $H$ in operator order, since the difference is
+\[
+ (I+2s\Gamma_i)-\bigl(\Gamma_i B_i+s\Gamma_i+sB_i\bigr)
+  =(I+s\Gamma_i)(I-sB_i)\succeq0.
+\]
+The positive factors commute because they act on different parties.
+The same argument holds with Bob and Charlie exchanged. Thus every
+key may be assumed to have either matching deterministic outputs or
+two traceless reflections. Let their counts be $m$ and $n$, with
+$m+n=K$. The cases $m=0$ and $n=0$ follow respectively from
+Corollary~\ref{moe} and the Clifford identity
+$(\sum_i s_i\Gamma_i)^2=KI$.
+
+Assume henceforth $m,n>0$. Put
+\[
+ G=\frac1{\sqrt m}\sum_{i\text{ deterministic}}s_i\Gamma_i,
+ \quad X=\sum_{i\text{ active}}\Gamma_i(B_i+C_i),
+ \quad Y=\sum_{i\text{ active}}\Gamma_i(B_i-C_i),
+ \]
+\[ Z=\sum_{i\text{ active}}B_iC_i,
+ \quad D=nI-Z\succeq0.
+\]
+Tensor identity factors are suppressed. Then $G^2=I$, $GX=-XG$,
+$GD=DG$, and $H=mI+2\sqrt m\,G+X+Z$.
+Corollary~\ref{penalty}, applied to the $n$ active directions, implies
+\begin{equation}\label{basepositive}
+ P=2\sqrt n\,I+\frac D{\sqrt n}-X\succeq0.
+\end{equation}
+
+First suppose $4m\leq(n-1)^2$. Choose $r\geq0$ with
+$\cosh r=\sqrt{K/n}$ and $\sinh r=\sqrt{m/n}$, and set
+$S=\exp(-rG/2)$. Anticommutation gives $SXS=X$, while $D$ commutes
+with $S$. Congruencing~\eqref{basepositive} yields
+\[
+ SPS=2\sqrt K\,I-2\sqrt m\,G-X
+        +D\,\frac{\sqrt K\,I-\sqrt m\,G}{n}\succeq0.
+\]
+The coefficient multiplying $D$ is at most $I$, because
+\[
+ \frac{\sqrt K+\sqrt m}{n}\leq1
+ \quad\Longleftrightarrow\quad 2\sqrt m\leq n-1.
+\]
+Adding the remaining positive, commuting multiple of $D$ proves
+$2\sqrt m\,G+X\preceq2\sqrt K\,I+D$, as required.
+
+For the complementary regime we use an inequality valid in arbitrary
+receiver dimensions. Direct expansion gives
+\begin{equation}\label{squareidentity}
+ X^2-Y^2=4nI-4D.
+\end{equation}
+Indeed, the commutator contributions to both squares are identical,
+because Bob's operators commute with Charlie's operators. For the
+Hermitian operators $T_i=\Gamma_i(B_i-C_i)$,
+\[
+ \sum_iT_i^2=2D,\qquad
+ n\sum_iT_i^2-Y^2=\sum_{i<j}(T_i-T_j)^2\succeq0.
+\]
+Together with~\eqref{squareidentity}, this gives
+$X^2\preceq4nI+(2n-4)D$. Set $c=\max\{2n-4,0\}$ and
+$R=2\sqrt m\,G+X$. Then
+\[
+ R^2=4mI+X^2\preceq4KI+cD.
+\]
+Operator monotonicity of the positive square root, followed by the
+scalar tangent bound applied by functional calculus to $D$, gives
+\[
+ R\preceq|R|\preceq\sqrt{4KI+cD}
+  \preceq2\sqrt K\,I+\frac{c}{4\sqrt K}D.
+\]
+If $n\leq2$, this proves the desired bound immediately. Otherwise,
+the complementary hypothesis $4m>(n-1)^2$ implies
+\[
+ 4K>(n+1)^2>(n-2)^2,
+\]
+so $c=2n-4<4\sqrt K$. Again
+$R\preceq2\sqrt K\,I+D$. In both regimes it follows that
+\[
+ H=mI+R+Z\preceq(K+2\sqrt K)I.
+\]
+The aligned strategy from Corollary~\ref{moe} attains the bound.
+\end{proof}
+
+The two-regime argument covers every possible number and placement
+of deterministic qubit measurements. In particular, no numerical
+enumeration of their patterns is used in the theorem. The square
+estimate in its second regime does not assume qubit receivers; the
+first regime crucially uses the two-qubit correlation theorem.
+If both receiver measurement algebras admit common direct-sum
+decompositions into blocks of dimension at most two, the same value
+also follows by applying the theorem to each pair of blocks and
+averaging. General matrix algebras do not have such decompositions.
+
+\section{Arbitrary key probabilities}
+The same mechanism also covers a nonuniform key distribution.
+\begin{corollary}\label{weighted}
+Let $p_i\geq0$, $\sum_i p_i=1$, be the key probabilities. With two
+qubit receivers and arbitrary binary POVMs, the exact value is
+\[
+ \omega_p^{\rm qubit}=\frac12+\frac12\sqrt{\sum_i p_i^2}.
+\]
+\end{corollary}
+\begin{proof}
+Discard zero-probability keys. The reflection reduction preserves or increases the score for the fixed state. The deterministic-key reduction preserves operator order after multiplication by $p_i$.
+Write $A$ for the active keys and $E$ for deterministic keys, and put
+\[
+ w=\sum_{i\in A}p_i,\qquad s=\sum_{i\in A}p_i^2,\qquad
+ m=\sum_{i\in E}p_i^2,\qquad q=s+m.
+\]
+If $A$ is empty the claim is the Clifford norm identity. Otherwise
+define $X,Y,Z$ as before but with active summands weighted by $p_i$,
+and set $D=wI-Z$. The weighted Bloch arrays have Frobenius norm
+$\sqrt{s}$. For $z=\langle Z\rangle/w$, the correlation theorem gives
+\[
+ \langle X\rangle\leq\sqrt{2s(3-z^2)}
+   \leq\sqrt{s}(3-z).
+\]
+Thus $2\sqrt{s}I+(\sqrt{s}/w)D-X\succeq0$.
+If $m=0$, the bound follows since $\sqrt{s}\leq w$.
+For $m>0$, let $G=m^{-1/2}\sum_{i\in E}p_i s_i\Gamma_i$.
+Congruencing by $\exp(-rG/2)$, with
+$\cosh r=\sqrt{q/s}$ and $\sinh r=\sqrt{m/s}$, gives
+\[
+ 2\sqrt q I-2\sqrt m G-X
+   +D\frac{\sqrt q I-\sqrt m G}{w}\succeq0.
+\]
+If $w>2\sqrt q$, the coefficient of $D$ is at most $I$, because
+$\sqrt q+\sqrt m\leq2\sqrt q<w$. This proves the desired bound.
+
+In the remaining case $w\leq2\sqrt q$, put
+$D_2=\sum_{i\in A}p_i^2(I-B_iC_i)\succeq0$ and
+$T_i=\Gamma_i(B_i-C_i)$. Direct expansion and weighted Cauchy give
+\[
+ X^2-Y^2=4sI-4D_2,\qquad
+ w\sum_{i\in A}p_iT_i^2-Y^2
+   =\sum_{i<j\in A}p_ip_j(T_i-T_j)^2\succeq0.
+\]
+Since $\sum p_iT_i^2=2D$, this implies $X^2\preceq4sI+2wD$.
+For $R=2\sqrt m G+X$, therefore,
+\[
+ R\preceq\sqrt{4qI+2wD}
+    \preceq2\sqrt q I+\frac{w}{2\sqrt q}D
+    \preceq2\sqrt q I+D.
+\]
+Adding the deterministic scalar term $1-w$ and $Z=wI-D$ proves
+the weighted game-operator bound $1+2\sqrt q$. The aligned strategy
+with Alice in an appropriate eigenstate of $\sum_i p_i\Gamma_i$
+attains it. For a single nonzero key choose its receiver sign to match
+an available eigenvalue.
+\end{proof}
+
+These are exact MoE values, where the shared state is optimized freely.
+They also give upper bounds through the usual cloning-to-MoE reduction,
+but no equality for a separate cloning game with a fixed Alice marginal
+is asserted here.
+
+\section{Verification, earlier relaxations, and remaining work}
+The standard-library program \texttt{verify-moe-correlation-bessel.py}
+uses Gaussian integers throughout. Its unitary change of basis is
+implemented as $U_0^\dagger O U_0/2$, with exact even-integer divisions.
+It verifies all 256 basis inner products, the real/imaginary symmetry
+classes, the Clifford relations, both component identities and the
+homogeneous deficit identity on 96 unnormalized Gaussian-integer
+states for $K=1,\ldots,8$. It also verifies two equality examples and
+13,844 real Gram entries for the Bessel vectors. Zero state columns
+are included. These are independent implementation diagnostics; the
+proof for all $K$ is the analytic argument above.
+
+The additional standard-library program
+\texttt{verify-moe-qubit-padding.py} independently normalizes
+noncommutative words using only the Clifford relations, cross-party
+commutation, and reflection squares. It checks the square-difference
+identity, the Cauchy sum-of-squares identity, the external-field
+anticommutator and square, both deterministic signs, a rational
+congruence instance, and the weighted square and Cauchy identities.
+It also checks the uniform proof's two-region coverage on one
+million integer pairs. These finite checks are diagnostics for the
+analytic identities and parameter argument, not a substitute for them.
+
+\section{The two graph certificates}
+A graph with one vertex per correlation has an edge whenever the two observables anticommute. Define its relaxation as the maximum sum of entries of a real positive semidefinite matrix of trace one with zeros on edges. To see why this bounds the sum $L$ of squared expectations, purify the state to $\psi$. In the real inner product take the Gram matrix of $\langle O\rangle O\psi$ for the listed reflections $O$. Its trace is $L$, its edge entries vanish and its entry sum is at least $L^2$ by projection of the vector sum onto $\psi$. Divide by $L$ when nonzero. A positive semidefinite matrix $tI-J+E$, with $J$ all ones and $E$ symmetric supported on edges, proves an upper bound $t$ by the trace pairing.
+
+The six columns of $(F_B,F_C)$ span at most six directions. After a real orthogonal rotation in the generator index, all other rows vanish. Such rotations preserve the Clifford relations by bilinearity. Zero padding if $K<6$ only extends a feasible matrix by zero rows and columns, so extra physical generators are unnecessary. Write $B_{ia}=\Gamma_i\sigma_a^B$, $C_{ia}=\Gamma_i\sigma_a^C$, $D_{ab}=\sigma_a^B\sigma_b^C$ in this paragraph. We use $6\cdot 6+9=45$ vertices. In the same receiver family an edge means exactly one coordinate agrees. Between the two receiver families it means unequal generator indices. Between a receiver and $D$ it means unequal axes at that receiver. Within $D$ exactly one coordinate must agree. These rules follow by counting anticommuting factors.
+
+For $t=18/5$ the edge weights in the preceding order (same generator first, then same axis within a receiver family) are $6/5,12/5,6/5,3/2,3/2$. On the first 36 vertices use the primal matrix $(5I+A)/180$ with $A$ the adjacency of distinct commuting pairs, and extend by zeros. Each of the first 36 has 13 such neighbors there, so the trace is one and the objective is $18/5$.
+
+Alternatively diagonalize $F_B$ by singular value decomposition using the generator rows and Bob's axes. In the orthogonal complement of the first three rows diagonalize the remaining rows of $F_C$ using only that complement and Charlie's axes. Neither rotation spoils the diagonal form of $F_B$. Axis changes preserve both Pauli anticommutation and the Frobenius norm of $T$. If necessary perform the row rotations on zero-padded arrays by first appending zero rows beyond the original $K$. To justify them as physical changes one may extend $\Gamma_i$ to $\Gamma_i\otimes Z$ with a fresh qubit in its positive $Z$ eigenstate and add $I\otimes X$ as a new generator with zero correlations. Repeat until there are at least six generators.
+
+Keep, in order, $B_{ii},C_{ia},C_{3+a,a},D_{ia}$ with indices in $\{1,2,3\}$ in lexicographic order within each group. Act by simultaneous permutations of the first three rows and Bob's axes, and independently of the next three rows and Charlie's axes. Order the resulting edge orbits by their least lexicographic pair of vertex numbers. At $t=81/25$ the weights on these orbits in units of $1/10000$ are
+\[
+\begin{gathered}
+13808,10794,16192,8832,23552,27617,\\
+13808,13808,16192,24288,8096.
+\end{gathered}
+\]
+For all three rational matrices the local programs \texttt{graph-theta.py} and \texttt{graph-svd.py} implement the finite positivity test. At each step take the leading pivot $p$ and the rest of its column $v$. If $p=0$ require $v=0$ and delete the row and column. Otherwise require $p>0$ and replace the remaining block $U$ by $U-vv^T/p$. Completing the square proves this criterion recursively, including singular cases. The reduced dual has 24 strictly positive pivots. Thus $81/25$ is an upper certificate only. Inserting this constant in place of three in the earlier Cauchy estimate gives $1/2+\sqrt7/(5\sqrt K)$ as an upper bound for traceless reflections, since the scalar maximum is again at $t=\|T\|_{\rm op}=1$. The real-form proof supplies the sharper physical value.
+
+Theorem~\ref{allqubit} covers $\pm I$ and arbitrary binary qubit measurements. It places no bound on the unrestricted game. No priority claim is made.
+
+\paragraph{Related results.} The magic basis is due to Hill and Wootters~\cite{HW}. The anticommuting encoding is analyzed in a general Pauli framework by Botteron, Designolle and Fawzi~\cite{BDF}.
+
+\begin{thebibliography}{9}
+\bibitem{HW}
+S. Hill and W. K. Wootters,
+\emph{Entanglement of a Pair of Quantum Bits}, 1997.
+\url{https://arxiv.org/abs/quant-ph/9703041}.
+The magic basis and its local-unitary real form are established background.
+\bibitem{BDF}
+P. Botteron, S. Designolle, O. Fawzi,
+\emph{Pauli Encodings \& Unclonable Encryption}, 2026.
+\url{https://arxiv.org/html/2607.28602v2}.
+Section 5.4 states the unrestricted general-$K$ target.
+\end{thebibliography}
+\end{document}

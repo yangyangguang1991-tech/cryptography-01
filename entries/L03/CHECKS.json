@@ -1,0 +1,39 @@
+{
+  "identifier": "CRY-01-L03",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C117",
+      "argv": [
+        "verify-orbits.py"
+      ],
+      "suite": "orbit",
+      "extended": false,
+      "output": "repro/receipts/orbit/verify-orbits.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:28Z",
+      "end": "2026-12-18T20:59:32Z",
+      "code": 0,
+      "seconds": 3.687,
+      "program_sha256": "e99e43d51c7657f41f0706bb6a2c7da5a5d6712cd8f1ea84320ec152230442c3",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "04435ecaca43702a0df712442a42842e9e9301bec949acd16144fa185501f40c",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/orbit/verify-orbits.py.txt",
+      "replay_sha256": "378b066ee15d7c1a1f8054f2e81d8338445bcb68414a4fc2beebf05e51676634",
+      "published_log_sha256": "378b066ee15d7c1a1f8054f2e81d8338445bcb68414a4fc2beebf05e51676634"
+    }
+  ],
+  "supplementary": []
+}

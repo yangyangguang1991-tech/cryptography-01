@@ -1,0 +1,334 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Which three-dimensional spaces of rules admit a common erasing channel on the four-letter source?},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{common-subspaces-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 021}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{cor}[thm]{Corollary}
+\title{Which three-dimensional spaces of rules admit a common erasing channel on the four-letter source?}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We investigate when one stochastic map of the eavesdropper's labels can erase every rule in a three-dimensional subspace. Conditional means reduce the problem to constraints on the heavy and light components of the four-letter source.
+\end{abstract}
+
+\section*{Relation to prior work}
+Renner and Wolf proposed the four-letter distribution. Khesin, Tung and Vedula developed the binarization questions for this source in Section 7. The hypotheses on the local rules and on the processing of the side information are specified here for each result~\cite{prior1,prior2}.
+
+\section*{Setting and notation}
+Use the source of \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{Khesin, Tung and Vedula, Conjecture 7.1}, with $x=8a$. Its unnormalised masses and labels are
+\[
+ \begin{array}{c|cccc}
+ X\backslash Y&0&1&2&3\\\hline
+ 0&1(0)&1(1)&x[02]&x[03]\\
+ 1&1(1)&1(0)&x[12]&x[13]\\
+ 2&x[20]&x[21]&2(0)&0\\
+ 3&x[30]&x[31]&0&2(1)
+ \end{array}
+\]
+All copies are independent. For a linear space $U$ of functions of Bob's word containing the constants, a \emph{common channel} is a single stochastic map from Eve's labels to an output $W$ which makes every pair of bits independent given $W$, for all Alice rules and all Bob rules in $U$. The rules give the probabilities of one, with independent private randomness.
+This quantifier is stronger than the one in Conjecture 7.1. Excluding common channels leaves open the possibility of a different channel for each pair.
+
+\begin{thm}\label{kt75sub}
+Write $L_d=\{h\in\mathbb R^4:d\cdot h=0\}$ with $d\ne0$ and $\sum_i d_i=0$.
+A common channel for $L_d$ at one letter exists for some finite $x$ if and only if
+\[
+                   d_0d_1<0\qquad\text{or}\qquad d_2d_3<0. \tag{1}
+\]
+If $d_0d_1<0$, $d_2d_3\ge0$ and $(d_2,d_3)\ne(0,0)$, normalise so $d_2+d_3=1$, interchanging light letters simultaneously on both sides if necessary so $d_0>0$. Put
+\[
+ \kappa=1+1/d_0,\qquad s=d_3,\quad t=d_2,\qquad
+ B=(\kappa-1)\max(s,t).
+\]
+Then the least admissible $x$ equals
+\[
+ \begin{cases}
+  (B+\sqrt{B^2+8\kappa})/2, &st>0,\\
+  \max\{\kappa-1,\sqrt{2\kappa}\},&st=0 .
+ \end{cases} \tag{2}
+\]
+For $d_2d_3<0$ we give an explicit finite upper bound.
+\end{thm}
+
+\begin{thm}\label{kt75tensor}
+For any spaces $U_i$ on one letter containing the constants, and any fixed $x$, a common channel for $\bigotimes_{i=1}^n U_i$ exists if and only if one exists separately for every $U_i$ at this $x$.
+Necessity holds even when Eve uses an arbitrary joint stochastic map. A product of one-letter channels gives sufficiency.
+\end{thm}
+
+\paragraph{Conditional means.}
+The common-channel requirement is equivalent to
+\[
+          \mathbb E[h(Y^n)\mid X^n,W]=\mathbb E[h(Y^n)\mid W]
+                           \qquad(h\in U). \tag{3}
+\]
+Indeed any such $h$ can be scaled and translated into a bit rule in $U$, and Alice may test every individual word. It suffices to check a basis of $U$, so the exceptional null set need not depend on $h$.
+If $U=L_d$, choose a basis $1,h_1,h_2$ and use the points $v_j=(h_1(j),h_2(j))$. At any output the weighted means of $v_j$ must be the same on all nonempty rows. The points satisfy $\sum_jd_jv_j=0$.
+
+\begin{proof}[Proof of Theorem~\ref{kt75tensor}]
+Given (3) separately on each coordinate, take independent channels and report their whole output tuple. Conditional on it the coordinates are independent, so (3) holds first for products of basis functions and then for their span.
+Conversely test only functions of one coordinate and Alice's indicators on that coordinate. Averaging over the independent remaining label words gives a one-letter stochastic channel with the required joint laws. This averaging is independent of the rules.
+\end{proof}
+
+\section*{Existence and the obstruction}
+Use mass allocations to outputs. A fraction of a shared label must be the same on all three of its cells. Each bracketed cell can supply up to mass $x$ in total. Any unused bracketed mass can be sent separately.
+
+\paragraph{Opposite signs on the heavy coefficients.}
+Let $d_2d_3<0$ and write $v_3=\lambda v_2+\alpha v_0+\beta v_1$ with $\lambda>0$, $\lambda+\alpha+\beta=1$.
+Merge the two shared labels. Choose $r>0$ with $\lambda r\ge2\max(\alpha,\beta)$.
+In each light row add mass $2/r$ in column two. In row two add mass $r$ in each light column. In row three add masses $\lambda r-2\alpha,\lambda r-2\beta$ in the two light columns respectively.
+The common mean is
+\[
+                \frac{r(v_0+v_1)/2+v_2}{1+r}.
+\]
+In particular $x\ge\max(2/r,r,\lambda r-2\alpha,\lambda r-2\beta)$ suffices.
+
+\paragraph{Remaining geometries.}
+Suppose $d_2d_3\ge0$. If $d_2=d_3=0$, then $d_0d_1<0$ and $v_0=v_1$. Keep the shared labels separate. At the output with heavy letter $j$ use one unit in column $j$ of each light row and one unit in each light column of row $j$. The mean is $(v_0+v_j)/2$, so $x=1$ works. This exceptional case is outside the normalisation in (2).
+
+In all other cases scale $d$ so $d_2+d_3=1$. Thus $d_2,d_3\ge0$.
+Choose $v_2=(0,s)$ and $v_3=(0,-t)$ with $s=d_3,t=d_2$.
+Choose $v_0,v_1$ on the horizontal axis with first coordinates satisfying $d_0v_0+d_1v_1=0$ and not both zero. These points have affine span two, as $d_0+d_1=-1$.
+No output can contain positive mass from both shared labels. The two heavy rows would have vertical coordinates of opposite weak signs, at least one strictly nonzero.
+At any output using a single shared label, each light row starts with one of the two light points and can be supplemented only with points on the vertical axis.
+If $d_0d_1\ge0$, the two light points have first coordinates of opposite weak signs, at least one nonzero. They can never give a common first coordinate. This proves impossibility, including when one of the coefficients vanishes.
+
+\section*{Exact costs for separated shared labels}
+Assume now $d_0d_1<0$ and $d_2+d_3=1$ with $d_2,d_3\ge0$. Choose
+\[
+           v_0=(\kappa,0),\quad v_1=(1,0),\quad
+           v_2=(0,s),\quad v_3=(0,-t).
+\]
+The two light letters can be swapped simultaneously without changing any shared labels. Normalise each output using a shared label by dividing by its fraction of that label. Thus its initial light rows have mass one each and the initial heavy row has mass two. For each shared label these fractions sum to one. The same calculations for arbitrary output spaces use densities with respect to the output law and integrate against the conditional output law of the shared label.
+
+\paragraph{A nonzero heavy ordinate.}
+Let $h$ be the heavy letter of the shared label at the output, with vertical coordinate $y_h\ne0$. Let $\bar h$ be the other heavy letter.
+Write $(u,y)$ for the common mean. The light row starting with $v_1$ forces $0<u\le1$ and $y/y_h\le1-u$. In the heavy row the original proportion is $y/y_h$, and the supplements have first coordinate at least one. Hence $u\ge1-y/y_h$, proving equality. In particular $u<1$.
+Consequently the only possible costs on the three initial rows are
+\[
+\begin{array}{l|l}
+ \text{initial point}&\text{added masses by column}\\\hline
+ v_1 & h:\ 1/u-1\\
+ v_0 & \bar h:\ (\kappa-1)|y_h|,\qquad
+        h:\ \kappa/u-1-(\kappa-1)|y_h|\\
+ v_h & 1:\ 2u/(1-u).
+\end{array} \tag{4}
+\]
+For the second line the initial proportion is $u/\kappa$ and $|y_h-y_{\bar h}|=1$.
+These costs are nonnegative. Rows with no initial mass cannot relax the constraints on these three rows.
+
+First suppose $s,t>0$. The function $u\mapsto 1/u$ and the function $u\mapsto 2u/(1-u)$ are convex.
+For the label with $|y_h|=\min(s,t)$, averaging the $v_0$ cost in column $h$ and the heavy-row cost in column one therefore gives, for the same average $\bar u$,
+\[
+     x\ge\kappa/\bar u-1-(\kappa-1)\min(s,t),
+     \qquad x\ge 2\bar u/(1-\bar u).
+\]
+Substitution of $\bar u\le x/(x+2)$ gives $x\ge B+2\kappa/x$.
+
+For sufficiency use the two unsplit shared labels separately in (4) with $u=x/(x+2)$.
+For a fixed heavy column $h$ one light row spends $\kappa/u-1-(\kappa-1)|y_h|$.
+The other spends $1/u-1+(\kappa-1)|y_{\bar h}|$, including its contribution from the other output.
+The first cost exceeds the second by $(\kappa-1)(1/u-1)$. Thus all cell budgets are respected precisely as needed when $x\ge B+2\kappa/x$.
+
+\paragraph{A zero heavy ordinate.}
+Now one heavy letter $h$ has $y_h=0$ and the other has ordinate of absolute value one.
+For $h$ the common ordinate must vanish. The light rows can use only column $h$. The row starting with $v_0$ needs $\kappa/u-1\ge\kappa-1$, so $x\ge\kappa-1$.
+For the other label, (4) and the same averaging argument give $x\ge2\kappa/x$.
+For sufficiency use $u=x/(x+2)$ on the nonzero label.
+On the zero label use $u_0=\kappa/(x+1)\le1$. Add masses $\kappa/u_0-1$ and $1/u_0-1$ in column $h$ on the rows starting with $v_0$ and $v_1$ respectively.
+In the latter row the other label adds $\kappa-1$ in this column. Their sum is at most $\kappa/u_0-1$.
+The heavy row of the zero label can use mass $2u_0/(\kappa+1-2u_0)$ in each light column.
+This is at most $x$, since
+\[
+              (\kappa+1)x^2-(\kappa-1)x-2\kappa\ge0
+\]
+for $x\ge\sqrt{2\kappa}$ and $\kappa>1$.
+The light-column and heavy-column budgets of the nonzero label follow directly from (4). This completes both the classification and (2).
+\hfill$\square$
+
+\paragraph{Scope.}
+For example every tensor product of
+$\mathrm{span}\{1,(\kappa,1,0,0),(0,0,1,-1)\}$
+with fixed $\kappa>1$ has the same exact common-channel threshold
+\[
+             \frac{\kappa-1+\sqrt{(\kappa-1)^2+32\kappa}}4 .
+\]
+It tends to infinity with $\kappa$. This divergence concerns a single channel required to work for an entire space. The different order of quantifiers prevents using it as a lower bound in Conjecture 7.1.
+The case $d_2=d_3=0$ is understood separately throughout.
+
+\paragraph{Checks.}
+The accompanying \texttt{common-subspaces.cjs} constructs the mass tables with exact rational arithmetic. It checks the common means on the three generating functions and the private-cell budgets in 211 one-letter instances. It also checks all nine products of generators on a two-letter example built from two different types of spaces. The code appears below the document as comments.
+
+\section*{An output-rank obstruction for arbitrary joint channels}
+For any processing of Eve's word, let $T_w$ be the conditional joint
+mass table of $X^n,Y^n$ at an output $w$ of positive probability.
+Call labels $0,1$ shared and the other eight labels private.
+If a label word containing $k$ shared positions has positive posterior
+mass, then $T_w$ contains a weighted permutation submatrix of order
+$2^k$. In particular $\operatorname{rank}T_w\ge 2^k$.
+
+To prove this, fix the row and column on all the private positions
+to the unique corresponding letters. On the remaining positions there
+is at least one supported word of entirely shared labels.
+We proceed by induction on their number $k$. The case $k=0$ requires
+only a positive entry. If the entirely shared word is unique, restrict
+to rows and columns using only $0,1$ at every remaining position.
+The labels there are exactly the bitwise exclusive-or of the row and
+column. Thus each row has precisely one positive entry and they lie in
+distinct columns. If at least two entirely shared words are supported,
+choose a position at which they differ. Restrict that position on both
+sides to $2,3$. The cross blocks vanish and the two diagonal blocks
+respectively force labels $0,1$. Each diagonal block retains a supported
+entirely shared word on the remaining $k-1$ positions. Apply induction
+in each block and take the union of the selected rows and columns.
+
+Averaging over the actual labels and $W$ gives
+\[
+ \mathbb E\log_2\operatorname{rank} T_W\ \ge\ \frac{n}{1+x},
+\]
+since each position is shared with probability $1/(1+x)$. The same
+argument holds almost surely using conditional masses for a general
+output space. This restricts attempts to simplify the full joint table.
+The two binary functions can still have a rank-one output table after
+their local processing.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Andrey Boris Khesin, Andrew Tung, Karthik Vedula. \emph{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. \href{https://arxiv.org/abs/2308.09031v2}{arXiv:2308.09031v2 (2023)}. \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{p. 16}.
+\bibitem{prior2} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\end{thebibliography}
+\end{document}
+% SS "use strict"
+% SS function ok(v){if(!v)throw Error("failed")}
+% SS const gcd=(a,b)=>b?gcd(b,a%b):a<0n?-a:a
+% SS class Q{
+% SS  constructor(a,b=1n){
+% SS   if(a instanceof Q)return a
+% SS   a=BigInt(a);b=BigInt(b);ok(b!==0n)
+% SS   let d=gcd(a,b);if(b<0n)d=-d
+% SS   this.a=a/d;this.b=b/d
+% SS  }
+% SS  plus(q){q=new Q(q);return new Q(this.a*q.b+q.a*this.b,this.b*q.b)}
+% SS  times(q){q=new Q(q);return new Q(this.a*q.a,this.b*q.b)}
+% SS  minus(q){return this.plus(new Q(q).times(-1))}
+% SS  div(q){q=new Q(q);return new Q(this.a*q.b,this.b*q.a)}
+% SS  eq(q){return this.minus(q).a===0n}
+% SS }
+% SS const q=(a,b=1n)=>new Q(a,b)
+% SS const P=(s=4)=>Array.from({length:s},()=>Array.from({length:s},()=>q(0)))
+% SS function raw(x){
+% SS  let a=P()
+% SS  for(let i=0;i<4;i++)for(let j=0;j<4;j++)
+% SS   a[i][j]=(i<2)!==(j<2)?q(x):q(i<2?1:i===j?2:0)
+% SS  return a
+% SS }
+% SS function independent(M,H){
+% SS  let sum=row=>row.reduce((a,b)=>a.plus(b),q(0))
+% SS  for(let h of H){
+% SS   let p=M.map(row=>sum(row.map((v,j)=>v.times(h[j])))),d=M.map(sum)
+% SS   for(let i=1;i<M.length;i++)
+% SS    ok(p[i].times(d[0]).eq(p[0].times(d[i])))
+% SS  }
+% SS }
+% SS function check(x,G,H){
+% SS  let a=raw(x)
+% SS  for(let M of G){
+% SS   independent(M,H)
+% SS   for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+% SS    ok(M[i][j].a>=0n);a[i][j]=a[i][j].minus(M[i][j])
+% SS    ok(a[i][j].a>=0n)
+% SS    if((i<2)===(j<2))ok(a[i][j].a===0n||a[i][j].eq(i<2?1:i===j?2:0))
+% SS   }
+% SS  }
+% SS  for(let i=0;i<4;i++)for(let j=0;j<4;j++)
+% SS   if((i<2)===(j<2))ok(a[i][j].a===0n)
+% SS  return {G,H}
+% SS }
+% SS function pure(k,s,t,x,edge=false){
+% SS  let G=[]
+% SS  for(let h=0;h<2;h++){
+% SS   let M=P(),v=h?t:s
+% SS   let u=q(x).div(q(x).plus(2))
+% SS   if(edge&&!v)u=q(k).div(q(x).plus(1))
+% SS   M[h][0]=M[1-h][1]=q(1);M[2+h][2+h]=q(2)
+% SS   let vOpp=q((k-1)*v,s+t)
+% SS   M[h][3-h]=vOpp
+% SS   M[h][2+h]=q(k).div(u).minus(1).minus(vOpp)
+% SS   M[1-h][2+h]=q(1).div(u).minus(1)
+% SS   if(edge&&!v)M[2+h][0]=M[2+h][1]=u.times(2).div(q(k+1).minus(u.times(2)))
+% SS   else M[2+h][1]=u.times(2).div(q(1).minus(u))
+% SS   G.push(M)
+% SS  }
+% SS  return check(x,G,[[k,1,0,0],[0,0,s,-t],[1,1,1,1]])
+% SS }
+% SS function merged(l,a,b,r){
+% SS  let M=raw(0)
+% SS  M[0][2]=M[1][2]=q(2,r)
+% SS  M[2][0]=M[2][1]=q(r)
+% SS  M[3][0]=q(l*r-2*a);M[3][1]=q(l*r-2*b)
+% SS  ok(l+a+b===1)
+% SS  return check(Math.max(2,r,l*r-2*a,l*r-2*b),[M],
+% SS    [[1,0,0,a],[0,1,0,b],[0,0,1,l]])
+% SS }
+% SS let samples=0
+% SS for(let k=3;k<=30;k++){
+% SS  pure(k,k-2,1,k);pure(k,1,k-2,k);samples+=2
+% SS }
+% SS pure(2,0,1,2,true);pure(2,1,0,2,true);samples+=2
+% SS for(let k=4;k<=30;k++){
+% SS  pure(k,0,1,k-1,true);pure(k,1,0,k-1,true);samples+=2
+% SS }
+% SS for(let l=1;l<=9;l++)for(let a=-5;a<=5;a++){
+% SS  let b=1-l-a
+% SS  merged(l,a,b,1+2*Math.max(a,b,0));samples++
+% SS }
+% SS let A=pure(2,9,1,q(5,2)),B=merged(3,-4,2,2)
+% SS const tensor=(u,v,op)=>u.flatMap(a=>v.map(b=>op(a,b)))
+% SS let H=tensor(A.H,B.H,(u,v)=>tensor(u,v,(a,b)=>a*b))
+% SS for(let U of A.G)for(let V of B.G){
+% SS  let W=tensor(U,V,(u,v)=>tensor(u,v,(a,b)=>a.times(b)))
+% SS  independent(W,H)
+% SS }
+% SS console.log({samples,productRules:H.length})

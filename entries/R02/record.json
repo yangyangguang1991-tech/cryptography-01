@@ -1,0 +1,59 @@
+{
+  "id": "R02",
+  "title": "Closed form for intrinsic information of Latin-square sources",
+  "topic": "Secret-key rates, source models and quantum side information",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "latin-sources"
+  ],
+  "check_suites": [
+    "latin"
+  ],
+  "commands": [
+    {
+      "suite": "latin",
+      "argv": [
+        "verify-entropy.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/latin/verify-entropy.py.txt"
+    },
+    {
+      "suite": "latin",
+      "argv": [
+        "verify-latin.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/latin/verify-latin.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Jef Pauwels, Nicolas Gisin, Renato Renner. Bipartite Bound Information Exists. arXiv:2607.25838v2 (2026)",
+      "url": "https://arxiv.org/abs/2607.25838v2"
+    },
+    {
+      "title": "Renato Renner, Stefan Wolf. New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction. EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+      "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    },
+    {
+      "title": "Ueli Maurer, Stefan Wolf. Unconditionally Secure Key Agreement and the Intrinsic Conditional Information. IEEE Transactions on Information Theory 45 (1999), 499–514",
+      "url": "https://crypto.ethz.ch/publications/MauWol99a.html"
+    },
+    {
+      "title": "arXiv 2607.25838v2, page 14",
+      "url": "https://arxiv.org/pdf/2607.25838v2#page=14"
+    }
+  ],
+  "scope": "For four letters at $x\\ge1$ the answer is $1/[2(1+x)]$. This is a key-rate upper bound. Its strict positivity cannot decide distillability.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-R02",
+  "collection_id": "CRY-01",
+  "statement": "For order $q$ put $t=x/(1+x)$. Intrinsic information in bits equals $(1-t)\\log_2(q)/2+f(t)$, where $f(t)=1-h_2(t)$ for $t\\le1/2$ and zero thereafter.",
+  "relation_to_prior_work": "Renner and Wolf introduced the four-letter example. We use the bound-information setting studied by Pauwels, Gisin and Renner. The quantity evaluated for the Latin-square family is intrinsic information, an upper bound on distillable key. Intrinsic information is due to Maurer and Wolf."
+}

@@ -1,0 +1,62 @@
+{
+  "identifier": "CRY-01-K12",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C083",
+      "argv": [
+        "common-subspaces.cjs"
+      ],
+      "suite": "manuscript-tests",
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/common-subspaces.cjs.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T21:00:20Z",
+      "end": "2026-12-18T21:00:21Z",
+      "code": 0,
+      "seconds": 1.391,
+      "program_sha256": "afc7e1b154ad2189ed50394843d4ea7537194c0e24b51d7151b60765b139d43e",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "65dc538e7e7140cfb21aa9315463ea22726715d91e83dae131b8f7d009d7455d",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/manuscript-tests/common-subspaces.cjs.txt",
+      "replay_sha256": "65dc538e7e7140cfb21aa9315463ea22726715d91e83dae131b8f7d009d7455d",
+      "published_log_sha256": "65dc538e7e7140cfb21aa9315463ea22726715d91e83dae131b8f7d009d7455d"
+    },
+    {
+      "id": "C084",
+      "argv": [
+        "uniform-approximation.cjs"
+      ],
+      "suite": "manuscript-tests",
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/uniform-approximation.cjs.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:34Z",
+      "end": "2026-12-18T20:59:36Z",
+      "code": 0,
+      "seconds": 2.015,
+      "program_sha256": "3e3044b6f16c58db561f88e5dfa9d96043f4e504891a366772bc2a5eee808917",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "616dc8a3fef2d2b9bc019064724f6927c91da06761ddb860499f21ca699e7e59",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/manuscript-tests/uniform-approximation.cjs.txt",
+      "replay_sha256": "616dc8a3fef2d2b9bc019064724f6927c91da06761ddb860499f21ca699e7e59",
+      "published_log_sha256": "616dc8a3fef2d2b9bc019064724f6927c91da06761ddb860499f21ca699e7e59"
+    }
+  ],
+  "supplementary": []
+}

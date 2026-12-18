@@ -1,0 +1,226 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Exact linear feasibility for equal bit rules and an unrestricted lower bound on the noise threshold},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{unrestricted-tests-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 173}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.024}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\title{Exact linear feasibility for equal bit rules and an unrestricted lower bound on the noise threshold}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+For identical binary rules we give a linear feasibility criterion for erasure at any fixed blocklength. A rational one-letter obstruction implies that a noise parameter sufficient for every pair of rules must exceed $1.04006703$ at every positive blocklength.
+\end{abstract}
+
+\section*{Relation to prior work}
+Renner and Wolf proposed the four-letter distribution. Khesin, Tung and Vedula developed the binarization questions for this source in Section 7. The hypotheses on the local rules and on the processing of the side information are specified here for each result~\cite{prior1,prior2}.
+
+\section*{Setting and notation}
+For the source of \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{Khesin, Tung and Vedula, Conjecture 7.1} use $x=8a$. The unnormalised masses and Eve labels are
+\[
+ \begin{array}{c|cccc}
+ X\backslash Y&0&1&2&3\\\hline
+ 0&1(0)&1(1)&x[02]&x[03]\\
+ 1&1(1)&1(0)&x[12]&x[13]\\
+ 2&x[20]&x[21]&2(0)&0\\
+ 3&x[30]&x[31]&0&2(1)
+ \end{array}
+\]
+The two parties have $n$ independent samples and use independent private coins. Eve has an arbitrary joint stochastic map from the word of labels to her output. Erasure means independence of the bits conditional on this output. Let $x_n$ denote the least noise parameter at which every pair of stochastic bit rules of length $n$ admits erasure. The existence of these finite endpoints at fixed $n$ is established in the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K04/papers/uniform-threshold/main.pdf}{fixed-blocklength threshold theorem}. The following lower bound in fact does not rely on their existence.
+
+\begin{thm}\label{h74lower}
+For every $n\ge1$ all source parameters admitting erasure for every pair of stochastic bit rules satisfy
+\[
+               x\ge \frac{2390404248}{2298317492}
+                      > 1.04006703 .
+\]
+The obstruction already occurs at length one with identical stochastic rules.
+\end{thm}
+
+\section*{A symmetric linear programme at any length}
+Use the same real-valued function $F$ on both words, with a common nonconstant affine rescaling into $[0,1]$ giving the probability of one. The sign of any conditional covariance is unchanged by this rescaling. The bit covariance is the covariance of these probabilities by independent local randomness.
+
+Write $p_z$ for the mass of a label word, dropping zero masses. Define
+\[
+ a_z=\tfrac12\mathbb E[F(X^n)+F(Y^n)\mid z],\qquad
+ u_z(s)=\mathbb E[(F(X^n)-s)(F(Y^n)-s)\mid z]
+       =(s-a_z)^2+\sigma_z .
+\]
+Let $I$ contain the labels with $\sigma_i>0$ and $J$ those with $\sigma_j\le0$. For $i\in I,j\in J$ put $\tau_j=-\sigma_j$ and
+\[
+ r_{ij}=\max_{s\in\mathbb R}\frac{-u_j(s)}{u_i(s)} .
+\]
+This is the nonnegative root of
+\[
+ \sigma_i r^2+\bigl(\sigma_i-\tau_j+(a_i-a_j)^2\bigr)r-\tau_j=0.
+\]
+Indeed $r u_i+u_j$ has minimum $r\sigma_i-\tau_j+\frac r{1+r}(a_i-a_j)^2$, and the ratio maximum is attained. Zero $\tau_j$ gives zero capacity.
+
+\begin{thm}\label{h74transport}
+If $\mathrm{Cov}(F(X^n),F(Y^n))\ge0$, erasure is equivalent to the following linear feasibility problem with nonnegative variables $b_{ij}$:
+\[
+ \sum_i b_{ij}\le p_j\quad(j\in J),\qquad
+ \sum_j r_{ij}b_{ij}\ge p_i\quad(i\in I). \tag{1}
+\]
+For arbitrary sign of the unconditional covariance the linear conditions are necessary. The statement applies to any finite symmetric source whose label law is equivariant under exchange of the parties.
+\end{thm}
+\begin{proof}
+At any erasing output, let $s$ be the midpoint of the two conditional means of $F$. Then the conditional mean of $(F(X^n)-s)(F(Y^n)-s)$ is the covariance minus one quarter of the squared difference of the means, hence nonpositive. With $m_z$ denoting label masses assigned to this output we have
+\[
+ \sum_{i\in I}m_i u_i(s)\le \sum_{j\in J}m_j(-u_j(s))_+ .
+\]
+Distribute the capacities on the right to meet all demands on the left. If $j$ pays amount $v$ toward $i$ use $v/(-u_j(s))$ units of $j$'s mass, with positive payments only for $-u_j(s)>0$. The resulting coverage of $i$ in (1) is at least $v/u_i(s)$. Summing over the outputs proves necessity.
+
+For sufficiency, transposing all cells of a given label word produces another label word of the same mass with the same $u_z$. Pair each such orbit before implementing the allocations. Equivalently, for any desired fraction of an original label take that fraction from the symmetrised conditional law, realised by randomising each pair of transposed labels with equal weights. This leaves the masses and quadratics unchanged, and every label now has equal means on the two sides.
+
+Reduce any surplus in (1) until the demand constraints are equalities. For each positive $b_{ij}$ group that mass of $j$ with $r_{ij}b_{ij}$ mass of $i$. At a maximising $s$ the total quadratic of the group vanishes. Since the two group means coincide, the conditional covariance is the minimum of its normalised quadratic and is therefore nonpositive. Any unused mass of $J$ can be left in its own group with nonpositive covariance.
+
+When the full covariance is zero, forgetting all labels gives erasure. If positive, let $M$ be the total bit table and $M_k$ the unnormalised table of group $k$. Each $\det M_k\le0$, and there is a finite $\lambda_k\ge0$ with $\det(M_k+\lambda_kM)=0$ by continuity and the positive leading coefficient. From group $j$ output $k$ with probability $(\mathbf1_{k=j}+\lambda_k)/(1+\sum_l\lambda_l)$. All resulting tables are singular, as needed.
+\end{proof}
+
+One convenient equivalent formulation of (1) is the family of inequalities, for all $\lambda_i\ge0$,
+\[
+              \sum_i\lambda_i p_i\le
+                 \sum_j p_j\max_i\{\lambda_i r_{ij}\}. \tag{2}
+\]
+The empty maximum is taken to be zero. The forward implication follows by multiplying the constraints. Conversely the compact convex downward closure in the nonnegative orthant of attainable coverages has this support function on the nonnegative orthant. A separating functional against a nonnegative target may be taken nonnegative by replacing negative coordinates by zero, using downward closure.
+
+\section*{A rational one-letter certificate}
+Take $F=(c+b,c-b,1,-1)$ with $c=453/1000$, $b=245/1000$, using $(1+F)/2$ as the bit probability. The two shared labels have unnormalised quadratics
+\[
+ U_e(s)=2\bigl[(c-s)^2+(e-s)^2+e b^2\bigr],
+ \qquad e=+1,-1
+\]
+respectively. Their minima $(c-e)^2+2e b^2$ are positive. A private cell with heavy sign $h$ and light sign $l$ has negative quadratic
+\[
+                 N_{h,l}(s)=(h-s)(s-c-lb)
+\]
+in the sense that its quadratic is $-N_{h,l}$. There are two cells of mass $x$ for each sign pair.
+
+For
+\[
+ W_+=1000000000,\qquad W_-=1390404248,\qquad
+ (K_{h,l})_{h,l=-1,+1}=
+ \begin{pmatrix}
+   250359651&497160405\\
+   353076401&48562289
+ \end{pmatrix},
+\]
+we have $K_{h,l}U_e(s)-W_e N_{h,l}(s)>0$ for all real $s$. Here is a short integer check. Write $z=453+245l$ and substitute $s=y/1000$. After multiplication by $10^6$ the polynomial has coefficients
+\[
+ A=4K+W,\; B=-4K(453+1000e)-W(1000h+z),\;
+ D=2K(453^2+1000^2+e\,245^2)+1000Whz.
+\]
+Here $A>0$, and the least of the eight values $4AD-B^2$ is $1038955607279024$.
+
+At an erasing output, let $p,q$ be transition probabilities from the shared labels. Let $m_{h,l}$ denote the combined mass assigned from the two private cells of that type. At the midpoint $s$ used above,
+\[
+          p U_+(s)+q U_-(s)\le\sum_{h,l}m_{h,l}N_{h,l}(s).
+\]
+Multiply by $\max_e W_e/U_e(s)$. By the eight inequalities this gives $pW_++qW_-\le\sum_{h,l}m_{h,l}K_{h,l}$. Summing over the outputs yields
+\[
+               2390404248\le 2x\sum_{h,l}K_{h,l}=2298317492\,x .
+\]
+Extra samples can be ignored by the honest rules. Averaging a proposed longer Eve map over the extra independent labels then gives a one-letter map, proving Theorem~\ref{h74lower}.
+
+\paragraph{Exact threshold for this pair.}
+For completeness let $\rho_{e,h,l}=\max_s N_{h,l}(s)/U_e(s)$. The least parameter for this particular pair is exactly
+\[
+ \max_{\lambda\ge0}
+ \frac{1+\lambda}
+ {2\sum_{h,l}\max\{\rho_{+,h,l},\lambda\rho_{-,h,l}\}},
+ \tag{3}
+\]
+including the limit at infinity. This follows from (2) with the shared masses absorbed into their unnormalised quadratics. The maximum reduces to zero, infinity, and the four ratio breakpoints, since each interval gives a ratio of affine functions. To justify sufficiency at the endpoint, the unconditional covariance before rescaling is $(2+(1-x)c^2)/(4(1+x))$. It vanishes at $1+2/c^2$, at which erasure by forgetting is possible, so (3) cannot exceed that value. Up to it Theorem~\ref{h74transport} applies. For larger $x$ the one-letter erasure extends by leaving extra private mass separate. Formula (3) concerns a particular pair and does not determine $x_1$.
+\paragraph{A matching rational upper certificate for (3).}
+In particular (3) lies strictly above $1.04006703$ and is at most $1.04006704$. To verify the upper end, give each private type total mass $M=208013408$ in units of $10^{-8}$. Here are the allocations to the two unit shared demands. The last column is a strict lower bound on $\rho_{e,h,l}$ in units $10^{-10}$.
+\[
+ \begin{array}{cccrr}
+ h&l&e&\text{mass in units of }10^{-8}&\text{capacity in units of }10^{-10}\\\hline
+ -&-&-&M&1800624893\\
+ -&+&-&174917916&3575653662\\
+ -&+&+&33095492&4971604042\\
+ +&-&+&M&3530764003\\
+ +&+&+&M&485622885
+ \end{array}
+\]
+For each row, use the last column as $K$ and $10^{10}$ as $W$ in the preceding quadratic coefficients. In all five cases $4AD-B^2<0$, proving the indicated strict lower bounds. The two coverages exceed one by at least $7417373736\cdot10^{-18}$ and $6218572968\cdot10^{-18}$ in order $-,+$. The embedded script uses integer arithmetic for all the certificate checks. Extract lines beginning with \texttt{\% LP } and remove that five-character prefix before running under Node.js.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Andrey Boris Khesin, Andrew Tung, Karthik Vedula. \emph{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. \href{https://arxiv.org/abs/2308.09031v2}{arXiv:2308.09031v2 (2023)}. \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{p. 16}.
+\bibitem{prior2} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\end{thebibliography}
+\end{document}
+% LP "use strict"
+% LP const ok=(v,s)=>{if(!v)throw Error(s)}
+% LP const signs=[-1n,1n]
+% LP function delta(h,l,e,K,W){
+% LP  let z=453n+245n*l,A=4n*K+W,B=-4n*K*(453n+1000n*e)-W*(1000n*h+z)
+% LP  let D=2n*K*(453n**2n+1000n**2n+e*245n**2n)+1000n*W*h*z
+% LP  return 4n*A*D-B*B
+% LP }
+% LP const ks=[250359651n,497160405n,353076401n,48562289n],ds=[]
+% LP let i=0
+% LP for(let h of signs)for(let l of signs){
+% LP  for(let e of signs)ds.push(delta(h,l,e,ks[i],e===1n?1000000000n:1390404248n))
+% LP  i++
+% LP }
+% LP const minimum=ds.reduce((x,y)=>x<y?x:y)
+% LP ok(minimum===1038955607279024n,"minimum")
+% LP const num=2390404248n,den=2n*ks.reduce((x,y)=>x+y)
+% LP ok(den===2298317492n&&num*100000000n>den*104006703n,"lower")
+% LP const M=208013408n,W=10000000000n
+% LP // Each list entry gives heavy sign, light sign, shared sign,
+% LP // private allocation in units 10^-8 and capacity bound in units 10^-10.
+% LP let plan=[[-1,-1,-1,M,1800624893n],[-1,1,-1,174917916n,3575653662n],
+% LP  [-1,1,1,33095492n,4971604042n],[1,-1,1,M,3530764003n],[1,1,1,M,485622885n]]
+% LP let caps=[0n,0n],used=[0n,0n,0n,0n]
+% LP for(let [h,l,e,m,k] of plan){
+% LP  ok(delta(BigInt(h),BigInt(l),BigInt(e),k,W)<0n,"capacity lower bound")
+% LP  used[(h+1)+(l+1)/2]+=m;caps[(e+1)/2]+=m*k
+% LP }
+% LP ok(used.every(m=>m<=M)&&caps.every(v=>v>=W*100000000n),"allocation")
+% LP console.log(JSON.stringify({minimum:String(minimum),lower:num+"/"+den,upper:"1.04006704",margins:caps.map(v=>String(v-W*100000000n))}))

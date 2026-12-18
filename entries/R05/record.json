@@ -1,0 +1,102 @@
+{
+  "id": "R05",
+  "title": "Minimum size of a positive-rate witness at high noise",
+  "topic": "Secret-key rates, source models and quantum side information",
+  "category": "Bounds",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "word-filters",
+    "positive-rectangles"
+  ],
+  "check_suites": [
+    "two-copy",
+    "compress",
+    "books",
+    "five",
+    "affine"
+  ],
+  "commands": [
+    {
+      "suite": "two-copy",
+      "argv": [
+        "verify-symmetric-two.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/two-copy/verify-symmetric-two.py.txt"
+    },
+    {
+      "suite": "compress",
+      "argv": [
+        "compression-checks.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/compress/compression-checks.py.txt"
+    },
+    {
+      "suite": "compress",
+      "argv": [
+        "complement-checks.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/compress/complement-checks.py.txt"
+    },
+    {
+      "suite": "books",
+      "argv": [
+        "verify-books.py"
+      ],
+      "extended": true,
+      "output": "repro/receipts/books/verify-books.py.txt"
+    },
+    {
+      "suite": "five",
+      "argv": [
+        "verify-five.py"
+      ],
+      "extended": true,
+      "output": "repro/receipts/five/verify-five.py.txt"
+    },
+    {
+      "suite": "affine",
+      "argv": [
+        "verify-affine.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/affine/verify-affine.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Jef Pauwels, Nicolas Gisin, Renato Renner. Bipartite Bound Information Exists. arXiv:2607.25838v2 (2026)",
+      "url": "https://arxiv.org/abs/2607.25838v2"
+    },
+    {
+      "title": "Amin Gohari, Onur Günlü, Gerhard Kramer. Coding for Positive Rate in the Source Model Key Agreement Problem. arXiv:1709.05174v7 (2020)",
+      "url": "https://arxiv.org/abs/1709.05174v7"
+    },
+    {
+      "title": "Renato Renner, Stefan Wolf. New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction. EUROCRYPT 2003, LNCS 2656, 562–577, Section 5",
+      "url": "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+    },
+    {
+      "title": "arXiv 2607.25838v2, page 14",
+      "url": "https://arxiv.org/pdf/2607.25838v2#page=14"
+    },
+    {
+      "title": "arXiv 1709.05174, page 9",
+      "url": "https://arxiv.org/pdf/1709.05174#page=9"
+    }
+  ],
+  "scope": "Both deterministic sides of a prospective witness must use at least six words and at least three copies under these exclusions. Neither a three-copy witness nor the same five-word exclusion for every weighted presentation follows. The case enumeration is included with its orbit data and verification code.",
+  "dependencies": [
+    "NumPy"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-R05",
+  "collection_id": "CRY-01",
+  "statement": "For the uniform fourteen-cell critical source consider a witness with disjoint deterministic lists on one side and nonnegative filters on the other. We exclude such witnesses at one and two copies, and at arbitrary length when the two lists on the specified side contain at most five words in total.",
+  "relation_to_prior_work": "Renner and Wolf introduced the four-letter example. We use the positivity framework of Gohari, Günlü and Kramer in the four-letter setting studied by Pauwels, Gisin and Renner. Exclusion of bounded supports leaves larger supports to be analyzed."
+}

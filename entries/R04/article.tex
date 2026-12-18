@@ -1,0 +1,81 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Reducing the high-noise zero-rate question to a uniform 14-cell source},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{R04-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-R04}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-1.7ex plus -1ex minus -.2ex}{0.8ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Reducing the high-noise zero-rate question\\ to a uniform 14-cell source}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\linespread{0.954}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+Write $S_q(x)$ for the unrestricted two-way rate. For $0\le x\le y$, $(1+y)S_q(y)\le(1+x)S_q(x)$. In the four-letter model zero rate for every $x\ge\sqrt2$ is equivalent to zero rate on a single uniform fourteen-cell source.
+\end{abstract}
+
+\section{Mathematical setting}
+In the basic source each side has $q$ light and $q$ heavy letters. A light pair has weight one and a shared Eve label from a Latin square. A matched heavy pair of index $j$ has weight $q$ and the same label $j$. Other heavy pairs are absent. Each ordered light-heavy or heavy-light pair has weight $x$ and its own Eve label. Divide by $2q^2(1+x)$. For four letters the light indices are $0,1$, the heavy letters $2,3$, the Latin square is XOR and $x=8a$. Intrinsic information minimizes $I(X;Y\mid W)$ over channels from Eve's record $Z$ to $W$.
+
+\section{Argument}
+With public probability $(1+x)/(1+y)$ use a sample at $x$. Otherwise publicly generate a uniformly selected cross cell. The mixture has the law at $y$, and the selector can be generated from Eve's record because cross cells are known to her. Typical sampling yields the rate bound. Thus $S_q(y)>0$ implies $S_q(x)>0$. The converse can fail even for $q=1$, since $x=0$ gives a common private fair bit whereas $y=1$ gives independent observations. It suffices to test $x=\sqrt q$. Keep light symbols always and heavy symbols independently with probability $1/\sqrt q$ on each side. On joint acceptance all nonzero cells have equal mass. Reversing the roles of the acceptance factors recovers the critical distribution. Both accepted branches have positive probability. At $q=2$ there are $3q^2+q=14$ cells.
+
+For a fixed block and disjoint local output sets, count matched pairs with Eve word $z$ as $m_0(z),m_1(z)$ and total crossed counts as $c_{01},c_{10}$. The condition to exclude is $\sum_z\sqrt{m_0(z)m_1(z)}>\sqrt{c_{01}c_{10}}$. The common factor cancels.
+
+\section{Scope and limitations}
+The reduction preserves the quantifier over all finite blocklengths. Monotonicity gives an initial interval of positivity. It does not by itself decide membership at a boundary or the uniform source's rate.
+
+\section{Relation to prior work}
+Renner and Wolf introduced the four-letter example. The four-letter setting follows Pauwels, Gisin and Renner. The proposed reduction preserves the unrestricted zero-rate question and leaves the value at the critical source undecided. Pauwels, Gisin and Renner, Appendix H, give the positive-rate regime below the transition~\cite{prior1,prior2}.
+
+\paragraph{Supporting manuscript.} See~\cite{cry1} for details and the scope of the argument.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{From positive rate to finite rectangles}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/R04/papers/positive-rectangles/main.pdf}{CRY-01-R04}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Jef Pauwels, Nicolas Gisin, Renato Renner. \emph{Bipartite Bound Information Exists}. \href{https://arxiv.org/abs/2607.25838v2}{arXiv:2607.25838v2 (2026)}. \href{https://arxiv.org/pdf/2607.25838v2\#page=14}{p. 14}.
+\bibitem{prior2} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1596 @@
+{
+  "verifier": "Independent pair-Fraction arithmetic and all-principal-minors PSD test",
+  "coefficients": "npa_reduced_general.evaluate_exact(K, split_swap=True)",
+  "coefficient_module_sha256": "d0ce24773d9461fa6bc434d9b7aa4f8ee2b0bb697ea55ae2d6b85f248a9214d0",
+  "number_certificates": 9,
+  "number_trace_constraints": 171,
+  "number_principal_minors": 684,
+  "scope": "Exact upper bounds for K=8,...,16. Small-block congruences need only be necessary conditions; no complete representation decomposition is needed for the upper-bound implication.",
+  "reports": [
+    {
+      "K": 8,
+      "certificate_sha256": "f0a81a934a2000d0882f71bc2c16e84c8983095fac7b01aa0c4a7e8117443eae",
+      "objective_upper_bound": [
+        "8",
+        "2"
+      ],
+      "exact_trace_constraints_checked": 19,
+      "trace_constraints": [
+        [
+          "8",
+          "2"
+        ],
+        [
+          "-16",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-8",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "principal_minors_checked": 76,
+      "dual_block_ranks": [
+        3,
+        3,
+        4,
+        4,
+        1,
+        2,
+        1,
+        1
+      ],
+      "positivity": [
+        {
+          "block": 0,
+          "size": 4,
+          "principal_minors_checked": 15,
+          "positive_minors": 13,
+          "zero_minors": 2,
+          "rank": 3,
+          "passed": true
+        },
+        {
+          "block": 1,
+          "size": 3,
+          "principal_minors_checked": 7,
+          "positive_minors": 7,
+          "zero_minors": 0,
+          "rank": 3,
+          "passed": true
+        },
+        {
+          "block": 2,
+          "size": 5,
+          "principal_minors_checked": 31,
+          "positive_minors": 29,
+          "zero_minors": 2,
+          "rank": 4,
+          "passed": true
+        },
+        {
+          "block": 3,
+          "size": 4,
+          "principal_minors_checked": 15,
+          "positive_minors": 15,
+          "zero_minors": 0,
+          "rank": 4,
+          "passed": true
+        },
+        {
+          "block": 4,
+          "size": 1,
+          "principal_minors_checked": 1,
+          "positive_minors": 1,
+          "zero_minors": 0,
+          "rank": 1,
+          "passed": true
+        },
+        {
+          "block": 5,
+          "size": 2,
+          "principal_minors_checked": 3,
+          "positive_minors": 3,
+          "zero_minors": 0,
+          "rank": 2,
+          "passed": true
+        },
+        {
+          "block": 6,
+          "size": 2,
+          "principal_minors_checked": 3,
+          "positive_minors": 2,
+          "zero_minors": 1,
+          "rank": 1,
+          "passed": true
+        },
+        {
+          "block": 7,
+          "size": 1,
+          "principal_minors_checked": 1,
+          "positive_minors": 1,
+          "zero_minors": 0,
+          "rank": 1,
+          "passed": true
+        }
+      ],
+      "imported_generator_or_original_field": false,
+      "floating_point_used": false,
+      "status": "All principal minors nonnegative and all trace identities exact.",
+      "elapsed_seconds": 0.55
+    },
+    {
+      "K": 9,
+      "certificate_sha256": "6edb5632057a3895b9b43fd5ea46ba88ac193ec07238669961633437d619592b",
+      "objective_upper_bound": [
+        "15",
+        "0"
+      ],
+      "exact_trace_constraints_checked": 19,
+      "trace_constraints": [
+        [
+          "15",
+          "0"
+        ],
+        [
+          "-18",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-9",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "principal_minors_checked": 76,
+      "dual_block_ranks": [
+        3,
+        3,
+        4,
+        4,
+        1,
+        2,
+        1,
+        1
+      ],
+      "positivity": [
+        {
+          "block": 0,
+          "size": 4,
+          "principal_minors_checked": 15,
+          "positive_minors": 13,
+          "zero_minors": 2,
+          "rank": 3,
+          "passed": true
+        },
+        {
+          "block": 1,
+          "size": 3,
+          "principal_minors_checked": 7,
+          "positive_minors": 7,
+          "zero_minors": 0,
+          "rank": 3,
+          "passed": true
+        },
+        {
+          "block": 2,
+          "size": 5,
+          "principal_minors_checked": 31,
+          "positive_minors": 29,
+          "zero_minors": 2,
+          "rank": 4,
+          "passed": true
+        },
+        {
+          "block": 3,
+          "size": 4,
+          "principal_minors_checked": 15,
+          "positive_minors": 15,
+          "zero_minors": 0,
+          "rank": 4,
+          "passed": true
+        },
+        {
+          "block": 4,
+          "size": 1,
+          "principal_minors_checked": 1,
+          "positive_minors": 1,
+          "zero_minors": 0,
+          "rank": 1,
+          "passed": true
+        },
+        {
+          "block": 5,
+          "size": 2,
+          "principal_minors_checked": 3,
+          "positive_minors": 3,
+          "zero_minors": 0,
+          "rank": 2,
+          "passed": true
+        },
+        {
+          "block": 6,
+          "size": 2,
+          "principal_minors_checked": 3,
+          "positive_minors": 2,
+          "zero_minors": 1,
+          "rank": 1,
+          "passed": true
+        },
+        {
+          "block": 7,
+          "size": 1,
+          "principal_minors_checked": 1,
+          "positive_minors": 1,
+          "zero_minors": 0,
+          "rank": 1,
+          "passed": true
+        }
+      ],
+      "imported_generator_or_original_field": false,
+      "floating_point_used": false,
+      "status": "All principal minors nonnegative and all trace identities exact.",
+      "elapsed_seconds": 0.211
+    },
+    {
+      "K": 10,
+      "certificate_sha256": "59d67c8bf021e5a1179ad33583ee1b4fc91e0a16a50b3a78c461787cb364e27d",
+      "objective_upper_bound": [
+        "10",
+        "2"
+      ],
+      "exact_trace_constraints_checked": 19,
+      "trace_constraints": [
+        [
+          "10",
+          "2"
+        ],
+        [
+          "-20",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-10",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "principal_minors_checked": 76,
+      "dual_block_ranks": [
+        3,
+        3,
+        4,
+        4,
+        1,
+        2,
+        1,
+        1
+      ],
+      "positivity": [
+        {
+          "block": 0,
+          "size": 4,
+          "principal_minors_checked": 15,
+          "positive_minors": 13,
+          "zero_minors": 2,
+          "rank": 3,
+          "passed": true
+        },
+        {
+          "block": 1,
+          "size": 3,
+          "principal_minors_checked": 7,
+          "positive_minors": 7,
+          "zero_minors": 0,
+          "rank": 3,
+          "passed": true
+        },
+        {
+          "block": 2,
+          "size": 5,
+          "principal_minors_checked": 31,
+          "positive_minors": 29,
+          "zero_minors": 2,
+          "rank": 4,
+          "passed": true
+        },
+        {
+          "block": 3,
+          "size": 4,
+          "principal_minors_checked": 15,
+          "positive_minors": 15,
+          "zero_minors": 0,
+          "rank": 4,
+          "passed": true
+        },
+        {
+          "block": 4,
+          "size": 1,
+          "principal_minors_checked": 1,
+          "positive_minors": 1,
+          "zero_minors": 0,
+          "rank": 1,
+          "passed": true
+        },
+        {
+          "block": 5,
+          "size": 2,
+          "principal_minors_checked": 3,
+          "positive_minors": 3,
+          "zero_minors": 0,
+          "rank": 2,
+          "passed": true
+        },
+        {
+          "block": 6,
+          "size": 2,
+          "principal_minors_checked": 3,
+          "positive_minors": 2,
+          "zero_minors": 1,
+          "rank": 1,
+          "passed": true
+        },
+        {
+          "block": 7,
+          "size": 1,
+          "principal_minors_checked": 1,
+          "positive_minors": 1,
+          "zero_minors": 0,
+          "rank": 1,
+          "passed": true
+        }
+      ],
+      "imported_generator_or_original_field": false,
+      "floating_point_used": false,
+      "status": "All principal minors nonnegative and all trace identities exact.",
+      "elapsed_seconds": 0.503
+    },
+    {
+      "K": 11,
+      "certificate_sha256": "864f8b08f8520fb6b86e8b5572200475b1673b7b3dde6d015cd7897f9b47d766",
+      "objective_upper_bound": [
+        "11",
+        "2"
+      ],
+      "exact_trace_constraints_checked": 19,
+      "trace_constraints": [
+        [
+          "11",
+          "2"
+        ],
+        [
+          "-22",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-11",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "principal_minors_checked": 76,
+      "dual_block_ranks": [
+        3,
+        3,
+        4,
+        4,
+        1,
+        2,
+        1,
+        1
+      ],
+      "positivity": [
+        {
+          "block": 0,
+          "size": 4,
+          "principal_minors_checked": 15,
+          "positive_minors": 13,
+          "zero_minors": 2,
+          "rank": 3,
+          "passed": true
+        },
+        {
+          "block": 1,
+          "size": 3,
+          "principal_minors_checked": 7,
+          "positive_minors": 7,
+          "zero_minors": 0,
+          "rank": 3,
+          "passed": true
+        },
+        {
+          "block": 2,
+          "size": 5,
+          "principal_minors_checked": 31,
+          "positive_minors": 29,
+          "zero_minors": 2,
+          "rank": 4,
+          "passed": true
+        },
+        {
+          "block": 3,
+          "size": 4,
+          "principal_minors_checked": 15,
+          "positive_minors": 15,
+          "zero_minors": 0,
+          "rank": 4,
+          "passed": true
+        },
+        {
+          "block": 4,
+          "size": 1,
+          "principal_minors_checked": 1,
+          "positive_minors": 1,
+          "zero_minors": 0,
+          "rank": 1,
+          "passed": true
+        },
+        {
+          "block": 5,
+          "size": 2,
+          "principal_minors_checked": 3,
+          "positive_minors": 3,
+          "zero_minors": 0,
+          "rank": 2,
+          "passed": true
+        },
+        {
+          "block": 6,
+          "size": 2,
+          "principal_minors_checked": 3,
+          "positive_minors": 2,
+          "zero_minors": 1,
+          "rank": 1,
+          "passed": true
+        },
+        {
+          "block": 7,
+          "size": 1,
+          "principal_minors_checked": 1,
+          "positive_minors": 1,
+          "zero_minors": 0,
+          "rank": 1,
+          "passed": true
+        }
+      ],
+      "imported_generator_or_original_field": false,
+      "floating_point_used": false,
+      "status": "All principal minors nonnegative and all trace identities exact.",
+      "elapsed_seconds": 0.987
+    },
+    {
+      "K": 12,
+      "certificate_sha256": "be473d45f5fc808d0c99ed7e99552f9857a9a9d32ea8278a849b82129374da51",
+      "objective_upper_bound": [
+        "12",
+        "2"
+      ],
+      "exact_trace_constraints_checked": 19,
+      "trace_constraints": [
+        [
+          "12",
+          "2"
+        ],
+        [
+          "-24",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-12",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "principal_minors_checked": 76,
+      "dual_block_ranks": [
+        3,
+        3,
+        4,
+        4,
+        1,
+        2,
+        1,
+        1
+      ],
+      "positivity": [
+        {
+          "block": 0,
+          "size": 4,
+          "principal_minors_checked": 15,
+          "positive_minors": 13,
+          "zero_minors": 2,
+          "rank": 3,
+          "passed": true
+        },
+        {
+          "block": 1,
+          "size": 3,
+          "principal_minors_checked": 7,
+          "positive_minors": 7,
+          "zero_minors": 0,
+          "rank": 3,
+          "passed": true
+        },
+        {
+          "block": 2,
+          "size": 5,
+          "principal_minors_checked": 31,
+          "positive_minors": 29,
+          "zero_minors": 2,
+          "rank": 4,
+          "passed": true
+        },
+        {
+          "block": 3,
+          "size": 4,
+          "principal_minors_checked": 15,
+          "positive_minors": 15,
+          "zero_minors": 0,
+          "rank": 4,
+          "passed": true
+        },
+        {
+          "block": 4,
+          "size": 1,
+          "principal_minors_checked": 1,
+          "positive_minors": 1,
+          "zero_minors": 0,
+          "rank": 1,
+          "passed": true
+        },
+        {
+          "block": 5,
+          "size": 2,
+          "principal_minors_checked": 3,
+          "positive_minors": 3,
+          "zero_minors": 0,
+          "rank": 2,
+          "passed": true
+        },
+        {
+          "block": 6,
+          "size": 2,
+          "principal_minors_checked": 3,
+          "positive_minors": 2,
+          "zero_minors": 1,
+          "rank": 1,
+          "passed": true
+        },
+        {
+          "block": 7,
+          "size": 1,
+          "principal_minors_checked": 1,
+          "positive_minors": 1,
+          "zero_minors": 0,
+          "rank": 1,
+          "passed": true
+        }
+      ],
+      "imported_generator_or_original_field": false,
+      "floating_point_used": false,
+      "status": "All principal minors nonnegative and all trace identities exact.",
+      "elapsed_seconds": 0.79
+    },
+    {
+      "K": 13,
+      "certificate_sha256": "3ef1c70f0cfb3da8cd9d76dfe1e84902ea308e42252389d9e37a79b45c37f0d2",
+      "objective_upper_bound": [
+        "13",
+        "2"
+      ],
+      "exact_trace_constraints_checked": 19,
+      "trace_constraints": [
+        [
+          "13",
+          "2"
+        ],
+        [
+          "-26",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-13",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "principal_minors_checked": 76,
+      "dual_block_ranks": [
+        3,
+        3,
+        4,
+        4,
+        1,
+        2,
+        1,
+        1
+      ],
+      "positivity": [
+        {
+          "block": 0,
+          "size": 4,
+          "principal_minors_checked": 15,
+          "positive_minors": 13,
+          "zero_minors": 2,
+          "rank": 3,
+          "passed": true
+        },
+        {
+          "block": 1,
+          "size": 3,
+          "principal_minors_checked": 7,
+          "positive_minors": 7,
+          "zero_minors": 0,
+          "rank": 3,
+          "passed": true
+        },
+        {
+          "block": 2,
+          "size": 5,
+          "principal_minors_checked": 31,
+          "positive_minors": 29,
+          "zero_minors": 2,
+          "rank": 4,
+          "passed": true
+        },
+        {
+          "block": 3,
+          "size": 4,
+          "principal_minors_checked": 15,
+          "positive_minors": 15,
+          "zero_minors": 0,
+          "rank": 4,
+          "passed": true
+        },
+        {
+          "block": 4,
+          "size": 1,
+          "principal_minors_checked": 1,
+          "positive_minors": 1,
+          "zero_minors": 0,
+          "rank": 1,
+          "passed": true
+        },
+        {
+          "block": 5,
+          "size": 2,
+          "principal_minors_checked": 3,
+          "positive_minors": 3,
+          "zero_minors": 0,
+          "rank": 2,
+          "passed": true
+        },
+        {
+          "block": 6,
+          "size": 2,
+          "principal_minors_checked": 3,
+          "positive_minors": 2,
+          "zero_minors": 1,
+          "rank": 1,
+          "passed": true
+        },
+        {
+          "block": 7,
+          "size": 1,
+          "principal_minors_checked": 1,
+          "positive_minors": 1,
+          "zero_minors": 0,
+          "rank": 1,
+          "passed": true
+        }
+      ],
+      "imported_generator_or_original_field": false,
+      "floating_point_used": false,
+      "status": "All principal minors nonnegative and all trace identities exact.",
+      "elapsed_seconds": 0.454
+    },
+    {
+      "K": 14,
+      "certificate_sha256": "ea68d9e30d4d7bfa6041daf42b8a0a0e2548c3dbdfab1816463b5c803ba7f9bf",
+      "objective_upper_bound": [
+        "14",
+        "2"
+      ],
+      "exact_trace_constraints_checked": 19,
+      "trace_constraints": [
+        [
+          "14",
+          "2"
+        ],
+        [
+          "-28",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-14",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "principal_minors_checked": 76,
+      "dual_block_ranks": [
+        3,
+        3,
+        4,
+        4,
+        1,
+        2,
+        1,
+        1
+      ],
+      "positivity": [
+        {
+          "block": 0,
+          "size": 4,
+          "principal_minors_checked": 15,
+          "positive_minors": 13,
+          "zero_minors": 2,
+          "rank": 3,
+          "passed": true
+        },
+        {
+          "block": 1,
+          "size": 3,
+          "principal_minors_checked": 7,
+          "positive_minors": 7,
+          "zero_minors": 0,
+          "rank": 3,
+          "passed": true
+        },
+        {
+          "block": 2,
+          "size": 5,
+          "principal_minors_checked": 31,
+          "positive_minors": 29,
+          "zero_minors": 2,
+          "rank": 4,
+          "passed": true
+        },
+        {
+          "block": 3,
+          "size": 4,
+          "principal_minors_checked": 15,
+          "positive_minors": 15,
+          "zero_minors": 0,
+          "rank": 4,
+          "passed": true
+        },
+        {
+          "block": 4,
+          "size": 1,
+          "principal_minors_checked": 1,
+          "positive_minors": 1,
+          "zero_minors": 0,
+          "rank": 1,
+          "passed": true
+        },
+        {
+          "block": 5,
+          "size": 2,
+          "principal_minors_checked": 3,
+          "positive_minors": 3,
+          "zero_minors": 0,
+          "rank": 2,
+          "passed": true
+        },
+        {
+          "block": 6,
+          "size": 2,
+          "principal_minors_checked": 3,
+          "positive_minors": 2,
+          "zero_minors": 1,
+          "rank": 1,
+          "passed": true
+        },
+        {
+          "block": 7,
+          "size": 1,
+          "principal_minors_checked": 1,
+          "positive_minors": 1,
+          "zero_minors": 0,
+          "rank": 1,
+          "passed": true
+        }
+      ],
+      "imported_generator_or_original_field": false,
+      "floating_point_used": false,
+      "status": "All principal minors nonnegative and all trace identities exact.",
+      "elapsed_seconds": 0.625
+    },
+    {
+      "K": 15,
+      "certificate_sha256": "f346df0c8d84c87a5722badd27136acab69b59a4a059cdcc883871a7ff4d3f4f",
+      "objective_upper_bound": [
+        "15",
+        "2"
+      ],
+      "exact_trace_constraints_checked": 19,
+      "trace_constraints": [
+        [
+          "15",
+          "2"
+        ],
+        [
+          "-30",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-15",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "principal_minors_checked": 76,
+      "dual_block_ranks": [
+        3,
+        3,
+        4,
+        4,
+        1,
+        2,
+        1,
+        1
+      ],
+      "positivity": [
+        {
+          "block": 0,
+          "size": 4,
+          "principal_minors_checked": 15,
+          "positive_minors": 13,
+          "zero_minors": 2,
+          "rank": 3,
+          "passed": true
+        },
+        {
+          "block": 1,
+          "size": 3,
+          "principal_minors_checked": 7,
+          "positive_minors": 7,
+          "zero_minors": 0,
+          "rank": 3,
+          "passed": true
+        },
+        {
+          "block": 2,
+          "size": 5,
+          "principal_minors_checked": 31,
+          "positive_minors": 29,
+          "zero_minors": 2,
+          "rank": 4,
+          "passed": true
+        },
+        {
+          "block": 3,
+          "size": 4,
+          "principal_minors_checked": 15,
+          "positive_minors": 15,
+          "zero_minors": 0,
+          "rank": 4,
+          "passed": true
+        },
+        {
+          "block": 4,
+          "size": 1,
+          "principal_minors_checked": 1,
+          "positive_minors": 1,
+          "zero_minors": 0,
+          "rank": 1,
+          "passed": true
+        },
+        {
+          "block": 5,
+          "size": 2,
+          "principal_minors_checked": 3,
+          "positive_minors": 3,
+          "zero_minors": 0,
+          "rank": 2,
+          "passed": true
+        },
+        {
+          "block": 6,
+          "size": 2,
+          "principal_minors_checked": 3,
+          "positive_minors": 2,
+          "zero_minors": 1,
+          "rank": 1,
+          "passed": true
+        },
+        {
+          "block": 7,
+          "size": 1,
+          "principal_minors_checked": 1,
+          "positive_minors": 1,
+          "zero_minors": 0,
+          "rank": 1,
+          "passed": true
+        }
+      ],
+      "imported_generator_or_original_field": false,
+      "floating_point_used": false,
+      "status": "All principal minors nonnegative and all trace identities exact.",
+      "elapsed_seconds": 0.615
+    },
+    {
+      "K": 16,
+      "certificate_sha256": "d9207b18c0f3429cf2439832d4daf98420f3ecb647aca511dd78c6b8658e7c44",
+      "objective_upper_bound": [
+        "24",
+        "0"
+      ],
+      "exact_trace_constraints_checked": 19,
+      "trace_constraints": [
+        [
+          "24",
+          "0"
+        ],
+        [
+          "-32",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-16",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "principal_minors_checked": 76,
+      "dual_block_ranks": [
+        3,
+        3,
+        4,
+        4,
+        1,
+        2,
+        1,
+        1
+      ],
+      "positivity": [
+        {
+          "block": 0,
+          "size": 4,
+          "principal_minors_checked": 15,
+          "positive_minors": 13,
+          "zero_minors": 2,
+          "rank": 3,
+          "passed": true
+        },
+        {
+          "block": 1,
+          "size": 3,
+          "principal_minors_checked": 7,
+          "positive_minors": 7,
+          "zero_minors": 0,
+          "rank": 3,
+          "passed": true
+        },
+        {
+          "block": 2,
+          "size": 5,
+          "principal_minors_checked": 31,
+          "positive_minors": 29,
+          "zero_minors": 2,
+          "rank": 4,
+          "passed": true
+        },
+        {
+          "block": 3,
+          "size": 4,
+          "principal_minors_checked": 15,
+          "positive_minors": 15,
+          "zero_minors": 0,
+          "rank": 4,
+          "passed": true
+        },
+        {
+          "block": 4,
+          "size": 1,
+          "principal_minors_checked": 1,
+          "positive_minors": 1,
+          "zero_minors": 0,
+          "rank": 1,
+          "passed": true
+        },
+        {
+          "block": 5,
+          "size": 2,
+          "principal_minors_checked": 3,
+          "positive_minors": 3,
+          "zero_minors": 0,
+          "rank": 2,
+          "passed": true
+        },
+        {
+          "block": 6,
+          "size": 2,
+          "principal_minors_checked": 3,
+          "positive_minors": 2,
+          "zero_minors": 1,
+          "rank": 1,
+          "passed": true
+        },
+        {
+          "block": 7,
+          "size": 1,
+          "principal_minors_checked": 1,
+          "positive_minors": 1,
+          "zero_minors": 0,
+          "rank": 1,
+          "passed": true
+        }
+      ],
+      "imported_generator_or_original_field": false,
+      "floating_point_used": false,
+      "status": "All principal minors nonnegative and all trace identities exact.",
+      "elapsed_seconds": 0.35
+    }
+  ],
+  "all_passed": true
+}

@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite CRY-01-F12 in Cryptography, Volume I. Cite the underlying papers separately."
+type: dataset
+title: "CRY-01-F12 — Constant-round protocols for arbitrary tolerance and error"
+version: "1.0.0"
+authors:
+  - family-names: "Yang"
+    given-names: "Yang-Guang"
+    orcid: "https://orcid.org/0000-0001-9236-7544"
+license:
+  - CC-BY-4.0
+  - MIT
+abstract: "A concentration estimate and a binary relative-entropy converse give matching sample orders as the distance gap varies. The individual simulator is given the observed prover role."
+url: "https://github.com/yangyangguang1991-tech/cryptography-01/tree/main/entries/F12"

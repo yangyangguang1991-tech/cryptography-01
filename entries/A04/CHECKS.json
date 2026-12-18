@@ -1,0 +1,177 @@
+{
+  "identifier": "CRY-01-A04",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C004",
+      "argv": [
+        "verify-erasure.py"
+      ],
+      "suite": "seven",
+      "extended": false,
+      "output": "repro/receipts/seven/verify-erasure.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:06Z",
+      "end": "2026-12-18T20:59:09Z",
+      "code": 0,
+      "seconds": 3.829,
+      "program_sha256": "12f5ab8eb0cf3d0ea3d18802fe76f63da7cbe5b726f196f8ae66bcad5007c250",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "048384afdcf3492f5598ea898ec69dee87582de5ec069f37b07bd8cc20f56aac",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/seven/verify-erasure.py.txt",
+      "replay_sha256": "cb6cb7665cddf98488d8cb47800500c4abe7ef49857ca9711cda10213c276575",
+      "published_log_sha256": "cb6cb7665cddf98488d8cb47800500c4abe7ef49857ca9711cda10213c276575"
+    },
+    {
+      "id": "C005",
+      "argv": [
+        "verify-envelope.py"
+      ],
+      "suite": "seven",
+      "extended": false,
+      "output": "repro/receipts/seven/verify-envelope.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:57:44Z",
+      "end": "2026-12-18T20:57:53Z",
+      "code": 0,
+      "seconds": 8.609,
+      "program_sha256": "a88611d1697a3c07a72adca5917ab8d35338d7f339761823f35886ae200b1b6e",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "b8f3016147ab26500933228671abd131f2c96954ba6839d35becc038f07df021",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/seven/verify-envelope.py.txt",
+      "replay_sha256": "18dde8c996a4a968eadabf10a3945571ab9ae8d38b1c4b4069a40e628e11dd45",
+      "published_log_sha256": "18dde8c996a4a968eadabf10a3945571ab9ae8d38b1c4b4069a40e628e11dd45"
+    },
+    {
+      "id": "C006",
+      "argv": [
+        "verify-reflection.py"
+      ],
+      "suite": "seven",
+      "extended": false,
+      "output": "repro/receipts/seven/verify-reflection.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:38Z",
+      "end": "2026-12-18T20:59:41Z",
+      "code": 0,
+      "seconds": 2.547,
+      "program_sha256": "e5874c99d754e0bb392102f3fdaf427fdf7d8337f5c4c6c418d44bab0cd322d9",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "1556a703f88caa31901f7a3cc583731518d52a2448d5f51df86be678308542f6",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/seven/verify-reflection.py.txt",
+      "replay_sha256": "c9b05abd267fc6abbf541d5fbbb0adcb4f7ded259489e65ddca1ea382601d1ad",
+      "published_log_sha256": "c9b05abd267fc6abbf541d5fbbb0adcb4f7ded259489e65ddca1ea382601d1ad"
+    },
+    {
+      "id": "C007",
+      "argv": [
+        "verify-erasure-eight.py"
+      ],
+      "suite": "eight",
+      "extended": false,
+      "output": "repro/receipts/eight/verify-erasure-eight.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:39:57Z",
+      "end": "2026-12-18T20:42:36Z",
+      "code": 0,
+      "seconds": 159.062,
+      "program_sha256": "9bc6afeff8e81d9d9d1c915e9e6d5d329eb855fffd2617e75b7110172ae554c0",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "1d60ea5492c6dfd84cc994975823bf0ffa28677648d9fdbf2c9a5b553eb377ef",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/eight/verify-erasure-eight.py.txt",
+      "replay_sha256": "6bc59c8f1bebea405ac0ef98b970f653708201c9712254227a452a5e7ae9c3df",
+      "published_log_sha256": "6bc59c8f1bebea405ac0ef98b970f653708201c9712254227a452a5e7ae9c3df"
+    },
+    {
+      "id": "C008",
+      "argv": [
+        "verify-faces.py"
+      ],
+      "suite": "eight",
+      "extended": false,
+      "output": "repro/receipts/eight/verify-faces.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:51:23Z",
+      "end": "2026-12-18T20:51:56Z",
+      "code": 0,
+      "seconds": 33.36,
+      "program_sha256": "f99a73704e8edcce3453483c00cb4d1d2840b023acb047ec77c2cda6218e8178",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "ea43cae1756a207765cfba482a1f948b0607a128f3017f69f1db2e9d938dedf8",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/eight/verify-faces.py.txt",
+      "replay_sha256": "4ba5e5bc705eb4f325a5f87335194d2d43d571e70d2ca2a3578f5c280d759e67",
+      "published_log_sha256": "4ba5e5bc705eb4f325a5f87335194d2d43d571e70d2ca2a3578f5c280d759e67"
+    },
+    {
+      "id": "C009",
+      "argv": [
+        "crossings.py"
+      ],
+      "suite": "crossings",
+      "extended": false,
+      "output": "repro/receipts/crossings/crossings.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:47Z",
+      "end": "2026-12-18T20:59:49Z",
+      "code": 0,
+      "seconds": 1.484,
+      "program_sha256": "035a62bf7f1aea50ba2d1bcf1af8f3aab081294f1342c4e6b6777348dedb8094",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "063e0fb2eedbd099f7990394bdf0b95f38351681f9dfa8755d6d7abb2ba135c2",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/crossings/crossings.py.txt",
+      "replay_sha256": "34faa7cc46e59fe35171637bd28fb352716d80010a08c02f76f818e7ea4fd66d",
+      "published_log_sha256": "34faa7cc46e59fe35171637bd28fb352716d80010a08c02f76f818e7ea4fd66d"
+    },
+    {
+      "id": "C010",
+      "argv": [
+        "verify-ties.py"
+      ],
+      "suite": "eight",
+      "extended": false,
+      "output": "repro/receipts/eight/verify-ties.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:53:08Z",
+      "end": "2026-12-18T20:53:32Z",
+      "code": 0,
+      "seconds": 23.531,
+      "program_sha256": "d3bd826ca1ecab2ce3197723bed29d24e4fd5c713244a258014d5c24b8278a99",
+      "generated": [],
+      "compared": [],
+      "raw_log_sha256": "2cb6230e502b3104b648af854eae0c2bc668ed83902b569b94cfdd40bcc1b03d",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/eight/verify-ties.py.txt",
+      "replay_sha256": "76e03ad2250bf02e7ceafc5d545a84e978ab4d237ff8bdb59131a449a4c258e9",
+      "published_log_sha256": "76e03ad2250bf02e7ceafc5d545a84e978ab4d237ff8bdb59131a449a4c258e9"
+    }
+  ],
+  "supplementary": []
+}

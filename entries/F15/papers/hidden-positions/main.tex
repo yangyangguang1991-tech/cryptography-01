@@ -1,0 +1,221 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Hidden sample positions in one-round farness verification with a bounded surplus of simulator draws},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{hidden-positions-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 078}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\Prb}{\mathbb P}
+\title{Hidden sample positions in one-round farness verification with a bounded surplus of simulator draws}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We compare a symmetric binary experiment with an erasure experiment for the two-prover farness problem. Conditioning on a disjoint input prior bounds mismatched simulation records without a sample-count loss. When the sample positions are hidden, analytic interpolation transfers the simulator's unnormalised answer law to the erasure experiment. The transfer applies to both answer marginals separately and yields a nonsignalling strategy. It incurs a factor exponential in the number of extra simulator draws. The separate sparse-support argument in \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F15/papers/hidden-surplus/main.pdf}{\texttt{hidden-surplus.tex}} covers a fixed verifier budget and any simulator budget of order $o(\sqrt N)$.
+\end{abstract}
+
+\section{Statement}
+Use the sampling model of Canonne et al.~\cite{cpsty}. Write $0\le a<e<1$ for the near and far total variation thresholds. Arthur uses $m$ sample calls in total before sending a pair of classical questions $Q=(Q_1,Q_2)$ and receiving the simultaneous answers $Y=(Y_1,Y_2)$. His oracle choices may depend on previous samples. His full view includes all samples and private coins. Each answer alphabet is finite, with malformed answers mapped to a default symbol. We work with finite private tapes, without a size bound. The honest joint answer law at any fixed input depends only on $Q$, and each marginal depends only on its own question. A nonsignalling strategy is any joint kernel with these two marginal restrictions. Completeness is at least $c$ on every far input. A single simulator has full-view error at most $\eta$ in total variation on every far input and uses at most $m_s$ sample calls.
+For the hidden-position statement we assume $m_s\le m+r$ with $r\ge0$. The parameter $m$ counts actual calls. For a variable count bounded by $m$, padding the real and simulated views with fresh samples is possible, but all padded calls in the simulator must then be charged.
+
+Let $k=2N$, let $m\le N$, and put
+\[
+ \pi=\prod_{i=0}^{m-1}(1-i/N),\quad
+ b_s=\binom{m_s}{2}/N,\quad
+ D=\frac{4\eta+b_s}{\pi},
+\]
+\[
+ M=(1+e)^r,\quad
+ B=\sqrt{2MD/\pi},\quad
+ \omega=m\left(\frac1{2\sqrt N}+\frac1N\right).
+\]
+For a nonintegral surplus use an integer upper bound. The pair indices below refer to the first coordinate of a symbol in $[N]\times\{-1,1\}$.
+
+\begin{theorem}\label{thm}
+Suppose $a\ge e^2$. Some near input admits a nonsignalling strategy with acceptance at least
+\[
+                    c-(1-\pi)-\omega-D-27B .
+\]
+If the set of sampled pair indices is determined by each individual question, then without a restriction on the surplus there is a strategy on some near input with acceptance at least
+\[
+                    c-(1-\pi)-\omega-10\sqrt D .
+\]
+\end{theorem}
+In particular if $m,m_s=o(\sqrt N)$ and
+$(1+e)^r(\eta+m_s^2/N)=o(1)$, the first bound tends to $c$ up to a vanishing loss. The second bound only needs $\eta=o(1)$ in addition to those two sample bounds.
+
+\section{Signed samples and a common simulator record}
+For $t\in[-1,1]^N$ consider the distributions
+\[
+ p_t(j,z)=\frac{1+zt_j}{2N},\qquad
+ q_t(j,z)=\frac{1-zt_j}{2N}.
+\]
+Their distance is $N^{-1}\sum_j|t_j|$. In the far experiment $T_j$ are independent uniform signs times $e$. In the preliminary near experiment $Z_j$ are independent, taking values $\pm1$ with probability $e^2/2$ each and zero otherwise. Under either prior a call returns a uniform pair index $j$ and a signed value $u=z$ on a $p$ call, $u=-z$ on a $q$ call. Given input $t$ and index $j$, the probability of a particular $u$ is $(1+ut_j)/2$. Thus a signed stream can be drawn before deciding which oracle to call.
+
+Write $S$ for Arthur's tape and signed stream. A clean $S$ has distinct indices, with set $J=J(S)$. Its probability is $\pi$. Conditional on being clean, $S$ has the same law $\lambda$ under both priors. Given $S=s$, multiply the prior on each sampled coordinate $j$ by $1+u_j t_j$ and leave the other coordinates unchanged. This gives the product posterior in both experiments. Write $\E_{T|s}$ and $\E_{Z|s}$ for these expectations. Write $q(s)$ for the question pair and $f_q(T)$ for the honest answer probability vector on far input $T$ at $q$. All expressions involving $f$ below also apply with $q$ replaced by one question and $f$ by its corresponding answer marginal.
+
+Parse a simulated view to $(s,y)$ by the same deterministic procedure as for the real view, using a fixed default on invalid strings. A reported clean position is matched if an actual simulator call used its index and its signed value. For the moment consider only records with distinct actual call indices. A key point is that the joint law of the simulator's tape, actual calls, and reported output, restricted to these records, is identical under every prior of independent fair signs times a fixed magnitude $v\in[e,1]$. Indeed every fresh index has an independent fair signed value after averaging the prior. This remains true under adaptive calling and stopping, by multiplying the probabilities along each record.
+
+Use $v=1$. Under this disjoint prior a real reported signed value always equals the latent sign at its index. Given an actual simulator record with distinct indices and a clean report with a mismatch, choose the first unmatched position. Its latent sign contradicts its reported value with conditional probability at least $1/2$. The probability is one for an opposite signed call and $1/2$ for an absent index. Averaging the simulation guarantee jointly with the latent input bounds the probability of any reported contradiction by $\eta$. Thus the mass of distinct-call records with a clean mismatched report is at most $2\eta$, equally under $v=e$. This argument also holds at $a=e^2$ and does not require any visible markers in the far experiment. The probability of a collision in the actual simulator calls is at most $b_s$.
+
+\section{A positive unnormalised law}
+Retain simulated records with distinct calls, a clean report $s$, and all positions matched. For each such record $w$ let $b_w$ be its unconditional probability under the far prior. For $\lambda(s)>0$ and answer $y$ put
+\[
+ h_{s,y}(x)=\frac{1}{\pi\lambda(s)}
+   \sum_{\substack{w\ {\rm retained}\\{\rm reporting}\ (s,y)}} b_w
+        \prod_{j\in I(w)\setminus J(s)}(1+u_j(w)x_j),
+ \qquad p_{s,y}=h_{s,y}(0),
+\]
+where $I(w)$ is the set of actual simulator call indices. Reported records of zero real probability can be omitted. With the hidden input included, the conditional likelihood for a retained record is the product over its actual calls. Its factors on $J$ are exactly the real posterior factors. Hence $h$ is the density of the retained law with respect to the real clean $(s,T)$ measure of total mass $\pi$ and counting measure on the answers. In particular it is independent of the coordinates in $J$ and is nonnegative throughout $[-1,1]^N$. For $x\in\{-e,e\}^N$,
+\begin{equation}\label{prod}
+ 0\le h_{s,y}(x)\le M p_{s,y},\qquad
+ \E_{T|s}h_{s,y}(T)=p_{s,y},\qquad
+ \E_{s\sim\lambda}\sum_y p_{s,y}\le1/\pi .
+\end{equation}
+Every retained product uses at most $r$ extra calls, which proves the first assertion. The others follow by independence and summing the retained mass.
+
+Before deleting records the joint real and simulated laws have $\ell_1$ difference at most $2\eta$. On clean reports the deleted mass is at most $2\eta+b_s$. Therefore
+\begin{equation}\label{err}
+ \E_{s\sim\lambda}\E_{T|s}\|f_{q(s)}(T)-h_s(T)\|_1\le D .
+\end{equation}
+All these properties apply to marginals obtained by summing answer coordinates. In particular there is no division by a possibly small simulated conditional probability.
+
+Put $P_s=\E_{T|s} f_{q(s)}(T)$ and
+$B_{T_J,q(s)}=\E_{T_{J^c}} f_{q(s)}(T)$, where the latter expectation is over the independent far prior outside $J$. Integrating out $T_{J^c}$ in~\eqref{err} approximates $B$ by $p_s$, and a further expectation approximates $P_s$ by $p_s$. Thus
+\begin{equation}\label{zeta}
+ \zeta=\E_{s,T|s}\TV(B_{T_J,q(s)},P_s)\le D .
+\end{equation}
+In particular $\zeta\le 4\eta+o(1)$, if $m,m_s=o(\sqrt N)$ and $\eta\le1$. Equation~\eqref{zeta} needs no upper bound on $r$.
+
+\section{A common isometry and analytic transfer}
+For a complex function $g$ on $\{-e,e\}^N$, let $Ug$ be its unique multilinear extension, evaluated on $\{-1,0,1\}^N$. Apply this map entrywise to vectors. For every clean $s$,
+\begin{equation}\label{iso}
+             \E_{Z|s}|Ug(Z)|^2=\E_{T|s}|g(T)|^2 .
+\end{equation}
+Indeed the unconditioned one-coordinate moments of orders zero through three agree, being $1,0,e^2,0$. Under both posteriors the density multiplier is either $1$ or $1+u_j t_j$. The squared modulus of a multilinear polynomial has degree at most two per variable. Independence now proves the identity. The same calculation preserves expectations. In particular $Uh_s(Z)=h_s(Z)$ by multilinearity. The map $U$ does not in general take other nonnegative functions to nonnegative functions.
+
+In the rest of this section sample $(s,Z)$ from $\lambda(s)\Prb(Z\mid s)$ and set $q=q(s)$. Draw $s'$ independently of $s$ conditional on $(q,Z)$, from the same conditional law. The argument holds for the question pair and, separately, for either single question. In each application $s'$ is sampled using only the corresponding question and $Z$.
+
+\begin{lemma}\label{analytic}
+For this coupling,
+\[
+           \E\|h_s(Z)-h_{s'}(Z)\|_1\le 8B .
+\]
+\end{lemma}
+\begin{proof}
+For each answer $y$ put $p_y=p_{s,y}+p_{s',y}$ and let $\sigma_y$ be the sign of $h_{s,y}(Z)-h_{s',y}(Z)$. Omit terms with $p_y=0$, which vanish identically. With $0^z=0$ for $\Re z>0$, use the scalar analytic function
+\[
+ G(z)=\E\sum_y \sigma_y p_y^{\,1-z}
+ \left[ U(h_{s,y}^{\,z})(Z)-U(h_{s',y}^{\,z})(Z)\right] .
+\]
+The power is taken before multilinear extension. At $z=1$ this function equals the desired expected $\ell_1$ distance. All sums are finite, so $G(z)/(1+z)$ is bounded on each closed strip $1/2\le\Re z\le R$, $R>1$.
+
+On the left boundary, if $u,v\ge0$ then
+\[
+             |u^z-v^z|\le2|z|\,|\sqrt u-\sqrt v|.
+\]
+This follows by integrating the derivative of $w^{2z}$ between the two nonnegative square roots. Subtract the same vector $U(f_q^{\,z})(Z)$ from both terms. For the first difference the expected squared Euclidean norm is at most $4|z|^2 D$ by~\eqref{iso},~\eqref{err} and $(\sqrt u-\sqrt v)^2\le|u-v|$. The second difference satisfies the identical bound because $(s',Z)$ has the same law as $(s,Z)$ and the questions coincide. By Cauchy--Schwarz over both the answers and this coupling, and $\E\sum_y p_y\le2/\pi$,
+\[
+       |G(z)/(1+z)|\le 4\sqrt{2D/\pi}
+                 \qquad(\Re z=1/2).
+\]
+
+On the right boundary, bound $p_y^{1-R}$ for the first term by $p_{s,y}^{1-R}$, dropping a zero term if $p_{s,y}=0$. For fixed $s$ the isometry gives
+\[
+ \E_{Z|s}|U(h_{s,y}^{\,z})(Z)|
+ \le \left(\E_{T|s}h_{s,y}(T)^{2R}\right)^{1/2}
+ \le M^{R-1/2} p_{s,y}^{R},
+\]
+where the last inequality uses both the upper bound and the mean in~\eqref{prod}. Sum over $y$, average over $s$ and apply the same estimate to $s'$. We get
+\[
+       |G(z)/(1+z)|\le 2 M^{R-1/2}/\pi
+                 \qquad(\Re z=R).
+\]
+Hadamard's three-lines theorem at $z=1$ yields
+\[
+ G(1)\le 2\left(4\sqrt{2D/\pi}\right)^{(R-1)/(R-1/2)}
+                 \left(2M^{R-1/2}/\pi\right)^{1/(2R-1)} .
+\]
+Let $R\to\infty$ to obtain $8\sqrt{2MD/\pi}$. Zero left boundary bound follows also by taking a positive upper bound and then decreasing it to zero.
+\end{proof}
+
+\paragraph{Normalisation.}
+Write $H_s=\sum_y h_{s,y}$ and $p_s^{\rm tot}=\sum_y p_{s,y}$. Using~\eqref{iso} and~\eqref{prod} for each fixed $s$ gives
+\[
+ \E_{Z|s}|H_s(Z)-1|
+ \le\sqrt{(M p_s^{\rm tot}+1)\E_{T|s}|H_s(T)-1|}.
+\]
+Averaging by Cauchy--Schwarz and applying~\eqref{err} bounds this by $B$ in expectation over $s$. Take the nonnegative vector $\bar h(q,Z)=\E[h_{s'}(Z)\mid q,Z]$. Normalise it to a probability vector $K(q,Z)$, choosing any fixed probability vector at zero mass. The normalisation costs exactly the absolute mass error in $\ell_1$, at most $B$ on average. Lemma~\ref{analytic} and Jensen's inequality now give
+\begin{equation}\label{normalized}
+             \E\|K(q,Z)-h_s(Z)\|_1\le9B .
+\end{equation}
+In contrast to normalising a squared extension of $\sqrt{f_q}$, the target here has a direct mass estimate and is pointwise nonnegative.
+
+\section{Strategies and acceptance}
+For hidden positions apply~\eqref{normalized} first to the joint answer law, then separately to both marginals. Write $K$ for the joint predictor and $K_i(Q_i,Z)$ for the two individual predictors. Denote by $K^{(i)}$ the actual marginals of $K$. Since the unnormalised targets for these three applications are consistent by summation,
+\[
+         \E\TV(K^{(i)},K_i)\le 9B\qquad (i=1,2).
+\]
+For each pair of questions couple each $K^{(i)}$ to $K_i$ maximally. Draw a pair from $K$ and apply the corresponding conditional transition separately to each component. The new joint law has exactly the desired individual marginals and is within total variation $\sum_i\TV(K^{(i)},K_i)$ of $K$. On unsupported question pairs use the product of the chosen marginals, assigning default marginals to unsupported individual questions. This is a nonsignalling strategy for every fixed $Z$.
+
+Arthur's acceptance rule for tape and stream $s$ is a function of answers taking values in $[0,1]$. In the clean far experiment replacing $f$ by $h$ changes its expectation by at most $D$. The expectation with $h$ agrees exactly in the clean preliminary near experiment, since $\E_{T|s}h_s(T)=\E_{Z|s}h_s(Z)=p_s$. Replacing $h_s(Z)$ by the corrected strategy costs at most $9B+18B$. Dropping the contribution of unclean streams therefore gives acceptance at least $c-(1-\pi)-D-27B$ before clipping.
+
+\paragraph{Public positions.}
+If each question determines $J$, the predictor $B_{T_J,q}$ from~\eqref{zeta} is well defined using that question and $T$. For the joint question or for either individual question use the corresponding marginal of $P_s$ and $B$. The expected squared Euclidean distance from $\sqrt{P_s}$ to $\sqrt{B_{T_J,q}}$ is at most $2D$. By~\eqref{iso} the predictor $U(\sqrt{B_{\cdot,q}})(Z)$ has the same bound, since $U$ preserves constants. The conditional mean of $\sqrt{P_s}$ given $(q,Z)$ has no larger squared error. This mean is nonnegative with norm $h\le1$. Normalising to a unit vector increases its conditional squared error from $1-h^2$ to $2(1-h)\le2(1-h^2)$. Squaring its coordinates gives a probability vector with expected total variation distance at most $2\sqrt D$ from $P_s$, by Cauchy--Schwarz. In this argument $P_s$ is always the far ideal law, averaged over the far posterior at fixed $s$. As the law of clean $s$ is common, its average acceptance is exactly the clean far acceptance. Applying the same marginal correction costs at most another $8\sqrt D$ in total. This proves the public bound before clipping.
+
+\paragraph{Clipping.}
+If $Z$ has more than $\lfloor aN\rfloor$ nonzero coordinates, replace the excess by zero in a fixed order. Denote the result by $Z'$. The distance of the clipped pair is at most $a$. The expected number of changed indices is at most $\sqrt N/2+1$, by the variance of a binomial count and $e^2\le a$. For each latent $Z$, use the strategy constructed with that $Z$ also on the clipped input. The same index stream and coins couple the verifiers until a changed coordinate is sampled, so the mean acceptance loss is at most $\omega$. Soundness quantifies over all strategies on each input, allowing this choice for each fixed $Z$. Averaging gives one near input and strategy with the required acceptance. This proves Theorem~\ref{thm}.
+
+\paragraph{Scope of the surplus factor.}
+The right boundary estimate uses genuine positivity of the simulator decomposition, including its exact first moment. The pointwise envelope $M$ can occur for a single answer recording $r$ extra signed samples at distinct indices. The corresponding likelihood ratio is a product of $r$ factors $1+u_j T_j$ and reaches $(1+e)^r$. This shows that this envelope alone cannot give a uniform bound in $r$. It does not establish that a surplus loss is necessary for the problem itself.
+
+\begin{thebibliography}{9}
+\bibitem{cpsty} C. L. Canonne, S. Polgar, A. V. Singh, S. A. Thyagarajan and J. Q. Yang.
+\href{https://arxiv.org/pdf/2611.26951v1}{Verification of Statistical Properties: Redefining the Possible}. arXiv:2611.26951v1, 20 November 2026.
+\end{thebibliography}
+\end{document}

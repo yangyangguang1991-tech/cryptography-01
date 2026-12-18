@@ -1,0 +1,71 @@
+{
+  "id": "Q26",
+  "title": "Finite classical memory for Haar-distributed keys",
+  "topic": "Quantum guessing, encryption and moment bounds",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "haar-memory",
+    "overlap"
+  ],
+  "check_suites": [
+    "haar",
+    "memory-audit"
+  ],
+  "commands": [
+    {
+      "suite": "haar",
+      "argv": [
+        "verify-haar.py",
+        "--write",
+        "checked.json"
+      ],
+      "extended": false,
+      "output": "repro/receipts/haar/verify-haar.py.txt"
+    },
+    {
+      "suite": "haar",
+      "argv": [
+        "verify-twirl.py",
+        "--write",
+        "actual.json"
+      ],
+      "extended": false,
+      "output": "repro/receipts/haar/verify-twirl.py.txt"
+    },
+    {
+      "suite": "memory-audit",
+      "argv": [
+        "verify-clifford-overlap.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/memory-audit/verify-clifford-overlap.py.txt"
+    },
+    {
+      "suite": "memory-audit",
+      "argv": [
+        "verify-clifford-memory.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/memory-audit/verify-clifford-memory.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Archishna Bhattacharyya, Anne Broadbent, Eric Culf. The uncloneable bit exists. arXiv:2603.08916v3 (2026)",
+      "url": "https://arxiv.org/abs/2603.08916v3"
+    }
+  ],
+  "scope": "The restriction is classical outcome count, not preserved quantum memory. A discrete subgroup comparison at the second moment need not persist at higher moments. Zeros pad shorter rank lists. For $d=2$ and $L=1$ the only rank is two, with bias zero by tracelessness.",
+  "dependencies": [
+    "NumPy"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-Q26",
+  "collection_id": "CRY-01",
+  "statement": "For a Haar-random conjugate of a balanced traceless reflection $D$ in even dimension $d$, suppose one complete receiver marginal is measure-and-prepare with at most $L$ outcomes, where $L\\ge1$ is an integer. The optimal joint bias is $\\max_{r_1+\\cdots+r_L=d}\\sum_j A_{r_j}/d$ over nonnegative integer ranks, with $A_r=\\mathbb E_U|\\operatorname{Tr}(P_r UDU^\\dagger)|$ for any rank-$r$ orthogonal projection $P_r$.",
+  "relation_to_prior_work": "The Haar-random encoding is compared with the uncloneable-bit construction of Bhattacharyya, Broadbent and Culf. The memory restriction is part of the optimization."
+}

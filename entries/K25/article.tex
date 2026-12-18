@@ -1,0 +1,91 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Multicopy exponent and matching bounds for a fixed mixture},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{K25-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-K25}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.055}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Multicopy exponent and matching\\ bounds for a fixed mixture}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+For all $n\ge1$ and $\tau=x/\sqrt2>0$, $C_n\ge(1+1/(4\tau^2))^{n/2}$. Equality is claimed from $\tau_0$ to $\exp(2)/2-\exp(-2)/8$, where $\sqrt{1+4\tau_0^2}\arctan(2\tau_0)=1$. The slope mixture covers the final segment from $\sqrt{153}/8$ to the upper endpoint.
+\end{abstract}
+
+\section{Mathematical setting}
+In the basic source each side has $q$ light and $q$ heavy letters. A light pair has weight one and a shared Eve label from a Latin square. A matched heavy pair of index $j$ has weight $q$ and the same label $j$. Other heavy pairs are absent. Each ordered light-heavy or heavy-light pair has weight $x$ and its own Eve label. Divide by $2q^2(1+x)$. For four letters the light indices are $0,1$, the heavy letters $2,3$, the Latin square is XOR and $x=8a$. Intrinsic information minimizes $I(X;Y\mid W)$ over channels from Eve's record $Z$ to $W$.
+
+In the four-letter XOR table, scale each heavy row and each heavy column by $1/\sqrt2$. The light block now has unit entries, the heavy block is the identity and the mixed entries equal $\tau=x/\sqrt2$. Let $P$ be this matrix and $M_z$ its restriction to cells with label $z$. Write $D(u,v)=\sum_z |u^\top M_zv|$. The number $C_n$ is the infimum of $c$ over mixtures of entrywise nonnegative matrices $L$ of rank at most one with $\int L\,d\mu=P^{\otimes n}$ such that
+\[
+ \int |(\otimes_i u_i)^\top L(\otimes_i v_i)|\,d\mu
+ \le c\prod_{i=1}^n D(u_i,v_i)
+\]
+for all real four-vectors $u_i,v_i$, including tests with a zero right side. The rank condition separates the two parties' words. A summand may correlate sites within either word.
+
+\section{Argument}
+The local continuous-mixtures proof derives the tensor lower bound. Zero-budget tests force constant light slices. Averaging those slices removes possible negative coefficients before the remaining tensor factors are multiplied. This works even if a summand correlates coordinates on one side. On the specified interval the one-copy matching construction can be multiplied, giving the reverse inequality. The defining left side for $\tau_0$ is strictly increasing from zero. Its root is about $0.45571$. The one-copy substitution checks the normalization.
+
+\section{Scope and limitations}
+The interval claim is separate from the global lower bound. The exact-score replay covers 6,889 ordered score pairs at each of nine masses (62,001 comparisons) and boundary tests. It cannot imply multiplicativity at arbitrary mass.
+
+\section{Computational evidence}
+The replay compares $83^2$ ordered pairs of score vectors at nine masses, giving $62{,}001$ comparisons. A finite replay checks the specified inequalities, with the passage to the asymptotic statement given separately.
+
+\ifnum\value{page}=1\relax\newpage\fi
+\section{Relation to prior work}
+Renner and Wolf introduced the four-letter candidate. We work with the four-letter table of Khesin, Tung and Vedula. The product-score comparison is a restricted optimization over rank-one mixtures~\cite{prior1,prior2}.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2,cry3,cry4}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Sharp absolute-moment comparison for real product scores in a range containing the phase threshold}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K25/papers/sharp-comparison/main.pdf}{CRY-01-K25}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{An optimal continuous mixture for one-copy absolute moments at small cross-cell mass}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K25/papers/continuous-mixtures/main.pdf}{CRY-01-K25}, \emph{Cryptography, Volume I}.
+\bibitem{cry3} Yang-Guang Yang. \emph{A mixture of slopes extends the exact product-score interval for the four-letter source}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K25/papers/slope-mixture/main.pdf}{CRY-01-K25}, \emph{Cryptography, Volume I}.
+\bibitem{cry4} Yang-Guang Yang. \emph{The exact one-copy comparison at large mass by two coupled families of slopes}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K25/papers/large-mass/main.pdf}{CRY-01-K25}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Andrey Boris Khesin, Andrew Tung, Karthik Vedula. \emph{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}. \href{https://arxiv.org/abs/2308.09031v2}{arXiv:2308.09031v2 (2023)}. \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{p. 16}.
+\bibitem{prior2} Renato Renner, Stefan Wolf. \emph{New Bounds in Secret-Key Agreement: The Gap Between Formation and Secrecy Extraction}. \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15}{EUROCRYPT 2003, LNCS 2656, 562--577, Section 5}.
+\end{thebibliography}
+\end{document}

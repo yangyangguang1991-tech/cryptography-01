@@ -1,0 +1,245 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={The exact level-two threshold for anticommuting encodings},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{level-two-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 089}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{tr}}
+\title{The exact level-two threshold for anticommuting encodings}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We prove that the word-length-two moment relaxation is tight against the Clifford score precisely for $1\le K\le16$. A strict gap already occurs at $K=17$, where both values round to $0.6213$. We certify the limiting level-two optimum to nine decimal places. Our certificates use quadratic fields, integer positive definiteness tests and a second direct verification of the $868$-word moment matrix at the first gap. The separation concerns the relaxation and gives no physical strategy violating the conjectured score.
+\end{abstract}
+
+\section*{Relation to prior work}
+Botteron et al. prove the noiseless bound for $2\le K\le7$ in \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=17}{Section 4.2} and give the first-level value in \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=21}{Theorem 9}. Botteron, Designolle and Fawzi report numerical comparisons through $K=17$ at level two and $K=40$ at level three in \href{https://arxiv.org/pdf/2607.28602v2\#page=24}{their analysis of Pauli encodings}. The moment method builds on the hierarchy of Navascués, Pironio and Acín~\cite{prior1}.
+
+\section{Statement and comparison}
+Take the scenario algebra and moment convention of Botteron, Designolle and Fawzi~\cite[Definitions 5.11--5.12]{bdf}. The $b_i,c_i$ are Hermitian involutions for $i\in[K]$, with
+\[
+           b_i c_j=(-1)^{\ind_{\{i\ne j\}}}c_j b_i .
+\]
+Impose every induced identity through degree four on a normalized moment functional $L$ respecting adjoints, with positive semidefinite matrix
+$\mathcal M_{u,v}=L(u^*v)$ on the reduced words of length at most two. Define
+\[
+ \omega_2(K)=\max_L\left[\frac14+\frac1{4K}
+      \sum_{i=1}^K L(b_i+c_i+b_ic_i)\right],
+ \qquad p_K=\frac{1+1/\sqrt K}{2}.
+\]
+Averaging over relabelling, exchange of the families and complex conjugation preserves feasibility and the objective. The resulting moments are real. Each has absolute value at most one, being up to sign an entry of a positive matrix with unit diagonal. In particular the maximum exists. Restricting an averaged functional to fewer labels preserves its score by symmetry and its positivity by taking principal submatrices. Thus $\omega_2(K)$ is nonincreasing.
+
+\begin{thm}\label{result}
+For positive integers $K$,
+\[
+ \omega_2(K)=p_K\quad (K\le16),\qquad
+ \omega_2(K)>p_K\quad (K\ge17).
+\]
+Moreover
+\begin{align*}
+ 0.621288389342&\le\omega_2(17)<0.621288389869,\\
+ 0.579982990556&\le\lim_{K\to\infty}\omega_2(K)<0.579982991141 .
+\end{align*}
+\end{thm}
+
+In their numerical discussion Botteron et al.~\cite[Sec.~4.3, pp.~21--22]{bb} write that the \textquotedblleft point of divergence is $K=18$\textquotedblright. Both the level-two and conjectured values for $K=17$ are printed as $0.6213$. The later study~\cite[Sec.~5.4.3, p.~24]{bdf} reports numerical agreement through $17$ and a numerical limit of $0.579982991$. Theorem~\ref{result} confirms the latter rounding and explains the former. Since $0.6212678<p_{17}<0.6212679$, the strict gap exceeds $0.0000204$ but both numbers round to the same four decimal places. We use the defining operator relations throughout, without relying on any printed parametrization of individual matrix entries. Physical optimality at and above $17$ requires separate arguments.
+
+\section*{The first level and the physical normalization}
+For $K\ge2$ use the same averaging at degree two. Write $u=L(b_i)=L(c_i)$, $t=L(b_ic_i)$ and $a=L(b_ib_j)=L(c_ic_j)$ for $i\ne j$. The off-diagonal cross moments vanish by anticommutation and real adjoint symmetry. In the letter block the two diagonal blocks are $(1-a)I+a{\bf1}{\bf1}^{\mathsf T}$ and the cross block is $tI$. Taking the Schur complement of the empty word and splitting into the two family signs and the constant and zero-sum label spaces gives exactly
+\[
+ 1-a\ge |t|,\qquad 1+(K-1)a-t\ge0,\qquad
+ 1+(K-1)a+t\ge2Ku^2 .
+\]
+These exhaust the constraints since the only degree-two identifications are the given ones. We have $|t|\le1$. The score is $(1+2u+t)/4$. It suffices to maximize over $t\ge0$, since increasing a negative $t$ to zero with $a=1$ permits at least as large a value of $u$. At fixed $0\le t\le1$ take $a=1-t$ and
+\[
+ u(t)=\sqrt{[K-(K-2)t]/(2K)} .
+\]
+The remaining inequality reads $K(1-t)\ge0$. The concave function $2u(t)+t$ has derivative $1-(K-2)/(2\sqrt K)$ at $t=1$. Thus its maximum occurs at one for $2\le K\le7$. For $K\ge8$ moving slightly to the left strictly increases the objective. This derives the first threshold directly from the moment constraints.
+
+For any physical monogamy strategy dilate the two binary observables on separate enlarged spaces to reflections $B_i,C_i$ by using diagonal blocks $B_i,-B_i$ and off-diagonal $\sqrt{I-B_i^2}$ for a contraction, and likewise for Charlie. With $b_i=\Gamma_i B_i,c_i=\Gamma_i C_i$ the relations hold and the joint winning effect is $(I+b_i+c_i+b_ic_i)/4$. Every word level is therefore an upper bound. The encryption game maps into this model by applying the channel to half a maximally entangled pair and measuring the transposed generators on the other half. Their zero traces ensure uniform signs. Conversely, to attain the benchmark in encryption measure $D=\sum_i\Gamma_i/\sqrt K$ before disclosure and send its sign to both receivers. Indeed $D^2=I$ and $\tr(\Gamma_iD)/d=1/\sqrt K$ by anticommutation. This gives $p_K$ for either plaintext at every key. At $K=1$ one measures the sole generator, assuming it is traceless when using the normalized ciphertext convention. The monogamy game also has value one by choosing any eigenstate and its known sign.
+
+\section{Building the certificate matrices}
+Use positive indices for $b$ and negative indices for $c$. Move all $b$ letters to the left in stable order, counting a minus sign for each crossed pair of unequal labels. Within each family cancel adjacent equal letters by a stack. The crossing parity is unchanged by any adjacent cancellation, and the signed reduction respects each permitted interchange. Relabel absolute values in order of first occurrence. To obtain a moment coordinate, do this for the original word, its reversal, and their two family exchanges. Keep the lexicographically least tuple and its sign. If it occurs with both signs set the moment to zero. The rule respects the relations, relabelling, adjoints and exchange because each operation permutes the four forms or multiplies every sign by the required common sign. Write $x$ for the surviving coordinates in increasing order, with $x_0=1$ for the empty word. There are $10,17,19$ coordinates for $K=2,3,\ge4$ respectively. Write $o^{\mathsf T}x=1+L(b_1)+L(c_1)+L(b_1c_1)$ for four times the score.
+
+We use the complete blocks from~\cite{barrier}. Start with reduced words through length two up to relabelling, retaining both families. For $d=0,1,2$, mark $d$ distinct occupied labels in every possible order. Rename them $1,\ldots,d$, and name the other labels by order of appearance from $d+1$ onward. The resulting distinct seeds in lexicographic order form lists of sizes $7,9,6$. Pad unused slots to give two slots on each side. For a tuple $a$ of $d$ distinct marked labels let $V_u(a)$ sum the basis vectors of word $u$ over ordered choices of the $2-d$ remaining distinct labels outside $a$. Use the unnormalized sum, also counting padded slots. When $K\ge2d$ put
+\[
+ \Delta_d(a)=2^{-d/2}\prod_{i=1}^d
+          (\ind_{\{a_i=i\}}-\ind_{\{a_i=d+i\}}),\qquad
+ V_u=\sum_a\Delta_d(a)V_u(a).
+\]
+For $K=2$ omit $d=2$. For $K=3,d=2$ use $\Delta_2=1$ on $(1,2),(2,3),(3,1)$ and $-1$ on the reversed pairs. In every case $B_d(x)_{u,v}=V_u^{\mathsf T}\mathcal M V_v$ is a necessary positive semidefinite block. We use only this implication for $K<4$.
+
+The matrix construction fixes left slots $1,2$ and names the right slots by a partial matching to the left slots, using fresh names $3,4$ for unmatched right slots in their respective positions. Equalities between two marks are allowed only at identical positions. Let $s$ count the matched marks and $r$ count distinct labels among the four slots minus $2d-s$. Each matching contributes the indicated signed moment of $u^*v$ times
+\[
+               (-1)^{d-s}(K-2d+s)_r,
+        \qquad (a)_r=a(a-1)\cdots(a-r+1).
+\]
+Indeed for fixed equalities of the marks there are $2^d$ orientations cancelling the normalization and $2d-s$ labels already prescribed. The remaining labels have the stated number of completions, zero when insufficient. This applies at $K=2,3$ for $d=0,1$. For the exceptional triangle the script sums over both actual ordered pairs instead.
+
+\paragraph{\texorpdfstring{Sufficiency for $K\ge4$.}{Sufficiency for K >= 4.}}
+On ordered distinct $d$-tuples let $\mathcal H_d$ be the arrays whose sum over each coordinate vanishes for every fixed choice of the others. At order zero take the scalars. The vectors $\sum_a f(a)V_u(a)$ with $f\in\mathcal H_d$ over all seeds and orders span the word space. Indeed the orthogonal complement of $\mathcal H_d$ is spanned by pullbacks from fewer coordinates by taking adjoints of the sum maps. Applying this successively to the coefficients of each word pattern proves spanning up to positive padding multiplicities.
+
+For two seeds the pairing of $V_u(a),V_v(b)$ depends only on the partial matching of the marked tuples, since the unmarked slots are summed over the full complements. Inclusion-exclusion writes it as a linear combination of indicators that specified equalities hold. On contraction with zero-sum arrays only full matchings survive, since any omitted coordinate can be summed out. Thus different orders are orthogonal for the form. At equal order the surviving expression is a linear combination of coordinate permutation pairings with coefficients depending on the two seeds. At order two the two coordinate permutations of $\Delta_2$ are orthonormal by disjoint support and belong to $\mathcal H_2$. Testing all seeds on their span amounts to repeating the block rows and columns with swapped marks. The same two permutation matrices act on each pair of ordered tuples associated with an unordered label pair. Hence the expression retaining full matchings is positive on the entire array space and on its zero-sum subspace. Orders zero and one follow identically with the identity permutation alone. This proves sufficiency.
+
+\paragraph{The limit.}
+Divide $B_d$ by $(K-d)_{2-d}^2$ and take coefficientwise limits. The resulting $B_d^\infty$ uses weight $(-1)^{d-s}$ when $r=4-2d$ and zero otherwise. Thus no equality involving a private slot survives. Every subsequential limit of optimal moment vectors passes these tests and has $|x_j|\le1$ by compactness. Conversely passing them implies positivity of every finite word matrix for the same assignment. For a set $T$ of at most two labels, define $R_T$ on coordinate vectors by sending a word missing any label of $T$ to zero and otherwise sending it to the seed marking $T$ in increasing order. Then
+\[
+       \mathcal M=\sum_{T\subseteq[K],\, |T|\le2}
+                      R_T^{\mathsf T} B^\infty_{|T|} R_T .
+\]
+Indeed for a pair with shared labels $S$ let $m(U)$ be its signed entry with only the labels of $U\subseteq S$ left in common. The summand for $T\subseteq S$ contributes
+$\sum_{U\subseteq T}(-1)^{|T|-|U|}m(U)$. Summing yields $m(S)$. This also proves that the infinite optimization gives the fixed-level limit.
+
+\section{Proof by exact certificates}
+All the data for the following calculations are embedded in \texttt{check.py}. Running \texttt{python -B check.py} in Python 3.10 or later requires only the standard library. The verifier uses integer and rational operations.
+
+\paragraph{\texorpdfstring{Lower bound for every $K$.}{Lower bound for every K.}}
+Represent both $b_i,c_i$ by the same Clifford generator $\Gamma_i$. Concretely on the basis $e_S$ indexed by subsets of $[K]$, set
+\[
+   \Gamma_i e_S=(-1)^{|\{j\in S:j<i\}|} e_{S\triangle\{i\}} .
+\]
+These are anticommuting Hermitian involutions for distinct labels. For $D=K^{-1/2}\sum_i\Gamma_i$, use the density matrix $(I+D)/2^K$, positive since $D^2=I$ and of trace one. A word with nonempty odd support has zero normalized trace since it changes the subset. Consequently the moment of any word under this density is the sign of sorting the absolute labels times $1,1/\sqrt K,0$ according as the number of labels of odd multiplicity is zero, one, or greater. Denote the vector by $v$. Its score is $p_K$. At $K=1$ the moment bounds already prove optimality.
+
+\paragraph{\texorpdfstring{Equality certificates for $2\le K\le16$.}{Equality certificates for 2 <=  K <= 16.}}
+For each block let $p$ index the seed $(1,\ldots,d)$, empty for $d=0$. Define
+\[
+ h=B_d(v)_{pp},\qquad
+ U_i=e_i-\frac{B_d(v)_{ip}}h e_p\quad(i\ne p),\qquad
+ C_d(x)=h^{-1}U^{\mathsf T}B_d(x)U
+\]
+where the $U_i$ are columns. The verifier checks $h>0$ and $C_d(v)=0$ exactly. For each $K$ it constructs symmetric positive definite $Y_d$ of orders $6,8,5$ (only $6,8$ for $K=2$) and checks coefficient by coefficient that
+\begin{equation}\label{eqcert}
+     o^{\mathsf T}x+\sum_d\tr(Y_d C_d(x))=(2+2/\sqrt K)x_0 .
+\end{equation}
+Thus the score of any feasible moment functional is at most $p_K$.
+
+To reproduce the $Y_d$, take the integer lists in \texttt{DUALS} divided by $10^{10}$, in block order and lower triangular row order within each block. Compute a correction to these entries by solving the equations for the nonconstant coefficients of \eqref{eqcert}. The coefficient column of an off-diagonal entry includes a factor two. Use Gauss--Jordan elimination over $\mathbb Q(\sqrt K)$, choosing the first remaining column with a nonzero pivot and setting free corrections to zero. The constant and all other coefficients are then checked anew. The verifier handles square $K$ in the rational field and otherwise represents $a+b\sqrt K$ by rational pairs. It compares signs by rational squaring when the terms have opposite signs. Every pivot in successive Schur complements of the resulting $Y_d$ is strictly positive.
+
+\paragraph{Strict separation.}
+The table gives the numerator $N$ over $4s$ for the eight vectors in \texttt{PRIMALS}, whose nonconstant coordinates have denominator $s=10^{12}$. The anchor zero in the script denotes infinity.
+\[
+\begin{array}{c|c|r}
+ \text{anchor}&K&N\\\hline
+17&17&2485153557368\\
+18&18&2472937993547\\
+19&19&2463028036691\\
+21&20,21&2447553559140\\
+23&22,23&2435175103269\\
+27&24,\ldots,27&2416107469543\\
+39&28,\ldots,39&2383693238306\\
+\infty&40,\ldots&2319931962224
+\end{array}
+\]
+All $24$ integer blocks after multiplication by $s$ pass the following positive definiteness test. With preceding pivot $h=1$ initially, check the leading entry $p>0$, let $z$ be the rest of its column and $A$ the trailing square. Replace the matrix by $(pA-zz^{\mathsf T})/h$ with exact division and update $h$ to $p$. Each step preserves positivity equivalence by the Schur complement. For each row with first covered integer $l$, the inequalities $N>2s$ and $l(N-2s)^2>4s^2$ are verified. Hence its score exceeds $p_l$ and therefore $p_K$ on the indicated interval by restriction or by the infinite construction.
+
+\paragraph{\texorpdfstring{Upper bounds at $17$ and infinity.}{Upper bounds at 17 and infinity.}}
+Use $B_d$ at $17$ or $B_d^\infty$ at infinity and let $h_d>0$ be the coefficient of $x_0$ in the entry $(p,p)$ for the same pivot as above. The lists \texttt{FACTORS} give three lower triangular integer matrices $F_d$ in row order at each parameter. Form the coefficients $y$ by
+\[
+ y^{\mathsf T}x=o^{\mathsf T}x+
+       \sum_d\frac{\tr(F_d^{\mathsf T}F_d B_d(x))}{10^{30}h_d}.
+\]
+Positivity and the moment bounds give a score at most $(y_0+\sum_{j>0}|y_j|)/4$. For the limit apply the argument to a convergent subsequence of finite optimizers. Direct rational comparisons give respectively values less than $0.621288389869$ and $0.579982991141$. With the primal table this completes the proof of Theorem~\ref{result}.
+
+The proposals came from numerical projections onto affine spaces and positive cones for the equality certificates, and a log-determinant barrier for the gap and interval certificates. No floating-point operation is used in acceptance.
+
+\section{A direct check on all 868 words at \texorpdfstring{\(K=17\)}{K = 17}}
+
+The standalone verifier \texttt{fixed.py} uses a second positivity test. With
+\(s=10^{12}\), it constructs every entry of the integer matrix
+\[
+                  M_{u,v}=s\,L(u^*v).
+\]
+The rows comprise the empty word, the \(34\) letters, the \(2\cdot17\cdot16\)
+ordered pairs of distinct letters in the same family, and the \(17^2\)
+words \(b_i c_j\). The verifier applies adjacent cancellations and signed
+interchanges directly. It also checks every single defining rewrite in every
+word of length at most four up to relabelling, together with the adjoint
+and family exchange identities. Four abstract labels suffice for those checks.
+
+Let \(H\) be the subgroup of label permutations fixing \(1\) and \(2\)
+pointwise, and let \(C\) have as columns the indicator vectors of its
+word orbits. There are \(31\) orbits. The empty word gives one, the two
+families of single letters give three each, the two families of same-family
+pairs give seven each, and the mixed pairs give ten.
+For any real \(\eta\), the matrix \(M-\eta I\) is positive definite
+if and only if \(C^{\mathsf T}(M-\eta I)C\) is positive definite.
+Indeed, \(M\) commutes with every label permutation. If \(M-\eta I\)
+has a nonpositive eigenvalue, choose an eigenvector and a nonzero
+coordinate. A label permutation moves that coordinate to a word using
+only \(1,2\), since each row uses at most two labels. Averaging the
+permuted eigenvector over \(H\) preserves this coordinate and produces
+a nonzero eigenvector in the column space of \(C\). This proves the
+nontrivial direction.
+
+Running \texttt{python -B fixed.py} verifies positivity of the compressed
+matrix at \(\eta=489\) by integer elimination with exact division.
+The shift in each diagonal entry is \(489\) times the orbit size.
+Thus the normalized full moment matrix has least eigenvalue greater
+than \(489/s\). The objective numerator over \(4s\) is
+\(N=2485153557368\), and
+\[
+           17(N-2s)^2-4s^2=1357561856029540486208>0 .
+\]
+As \(N>2s\), this proves the strict level-two separation directly.
+
+
+\section*{Comparison for the noiseless game}
+C. Conway, \emph{Exact Operator-Valued NPA Bounds and the 3-dB Unheralded Loss Cliff for Pauli Unclonable Encryption, with Typicality-Sliced Shortened-Hamming Thresholds for Noisy Certified Deletion}, 13 December 2026, Theorem 1(1), p.~8, DOI 10.5281/zenodo.25157931 (record 10.5281/zenodo.25157930).
+At zero noise the sign condition on the second square is $K-2\le 2\sqrt K$.
+For integer $K\ge2$ this is $2\le K\le7$. The author credits an earlier noiseless identity.
+This argument does not supply the interval from eight to seventy or the three level thresholds. The cutoff of a relaxation is distinct from a cutoff for physical strategies.
+\begin{thebibliography}{9}
+\bibitem{bb} P. Botteron, A. Broadbent, E. Culf, I. Nechita, C. Pellegrini and D. Rochette.
+\href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=21}{Towards Unconditional Uncloneable Encryption}, \emph{Quantum} 10, 2157 (2026), Sec.~4.3, pp.~21--22.
+\bibitem{bdf} P. Botteron, S. Designolle and O. Fawzi.
+\href{https://arxiv.org/pdf/2607.28602v2\#page=21}{Pauli Encodings \& Unclonable Encryption}, Definitions 5.11--5.12 and
+\href{https://arxiv.org/pdf/2607.28602v2\#page=24}{Sec.~5.4.3}.
+\bibitem{barrier} Yang-Guang Yang. \emph{Integer certificates for a strict level-three gap in anticommuting encodings from 41 labels onward}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q03/papers/level-three-gap/main.pdf}{CRY-01-Q03}.
+\bibitem{prior1} Miguel Navascués, Stefano Pironio, Antonio Acín. \emph{A convergent hierarchy of semidefinite programs characterizing the set of quantum correlations}. \href{https://arxiv.org/abs/0803.4290}{arXiv:0803.4290 (2008)}.
+\end{thebibliography}
+\end{document}

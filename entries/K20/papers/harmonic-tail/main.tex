@@ -1,0 +1,363 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={One-sided optimization and a posterior tail bound for the harmonic test},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{harmonic-tail-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 076}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cC}{\mathcal C}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\title{One-sided optimization and a posterior tail bound for the harmonic test}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We optimize a harmonic test on the four-letter source over all positive scores of one party. The minimum is a maximum over a single nonnegative function of Eve's labels. This dual is supermultiplicative on independent blocks and can be strictly so. The test holds when just one score is a product, including at the endpoint $x=1$. We also give a sufficient condition for general scores in terms of the oscillation of one score and the upper tail of the opposite raw posterior. The argument uses a one-sided refinement of a partial-transpose estimate. These tests do not settle general erasure.
+\end{abstract}
+
+Our source model is the four-letter example of \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf\#page=15}{Renner and Wolf, Section 5}, as studied in \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{Khesin, Tung and Vedula, Section 7}.
+
+\section{The test and its one-sided dual}
+For the four-letter source in Conjecture 7.1 of Khesin, Tung and Vedula~\cite{ktv}, let $x=8a\ge1$ be finite and divide the following masses by $8(x+1)$. Parenthesized labels are shared, and each bracketed label reveals its cell.
+\[
+\begin{array}{c|cccc}
+ X\backslash Y&0&1&2&3\\\hline
+ 0&1(0)&1(1)&x[02]&x[03]\\
+ 1&1(1)&1(0)&x[12]&x[13]\\
+ 2&x[20]&x[21]&2(0)&0\\
+ 3&x[30]&x[31]&0&2(1)
+\end{array}
+\quad c=\frac1{x+1},\qquad\nu=1-c,\qquad\lambda=\nu-c .
+\]
+Letters $0,1$ are light, and $2,3$ heavy. On any number $n\ge1$ of independent copies write $X,Y,Z$ for the words. Use arbitrary strictly positive real scores $F(X),G(Y)$. Put
+\[
+ \alpha=\E[F\mid Z],\quad\beta=\E[G\mid Z],\quad\gamma=\E[FG\mid Z],
+  \quad S=(\alpha+\beta)/2,
+\]
+\[
+ \HH(F,G)=\E[S^2/\gamma],\quad \cC(F)=\inf_{G>0}\HH(F,G).
+\]
+For any real $h=h(Z)$, completing the square gives
+\begin{equation}\label{square}
+ \HH(F,G)=\E[(F+G)h-FGh^2]+\E[(S-\gamma h)^2/\gamma].
+\end{equation}
+The first expectation is maximized at $h=S/\gamma$. The identity holds also with independent coins for $h$. If Eve processes $Z$ to erase the conditional covariance, taking $h$ equal to the reciprocal of the processed conditional mean of $F$ gives $\HH(F,G)\ge1$. Nonconstant affine conversions to binary probabilities preserve erasure with independent local coins. This harmonic test is a necessary condition, and passing it alone does not prove erasure.
+
+\begin{thm}\label{dual}
+The infimum defining $\cC(F)$ is attained by a unique positive $G_*$. Moreover
+\begin{equation}\label{eqdual}
+ \cC(F)=\max\left\{\E Fh:\ h=h(Z)\ge0,\quad
+             \E[h-Fh^2\mid Y=y]\ge0\text{ for every }y\right\}.
+\end{equation}
+The maximizing $h_*$ is unique, strictly positive, and has equality in all the conditional constraints. For all $G>0$ one has
+\[
+                 \HH(F,G)-\cC(F)=\E[(S-\gamma h_*)^2/\gamma].
+\]
+\end{thm}
+\begin{proof}
+For fixed $F$ the first term in \eqref{square} is affine in $G$, so the supremum defining $\HH$ is convex. For every $y$ at least one all-private word with $Y=y$ has positive probability. Its contribution is a positive multiple of
+$(F(X)/G(y)+2+G(y)/F(X))/4$, strictly convex and tending to infinity at both ends. All other individual contributions are nonnegative convex functions by the same square identity on each label. This proves strict convexity, compactness of sublevel sets in the positive orthant, and attainment.
+
+Use a star for quantities evaluated at $G_*$. Differentiation in $G(y)$ gives the derivative
+$\Pr(Y=y)\E[h_*-Fh_*^2\mid Y=y]$ with $h_*=S_*/\gamma_*$. It vanishes by interior optimality. Every feasible $h$ gives $\HH(F,G)\ge\E Fh$ by \eqref{square}. At $G_*,h_*$ equality holds. Strict positivity of $\gamma_*$ in the residual square gives uniqueness. The same identity at arbitrary $G$ and this $h_*$ proves the last claim.
+\end{proof}
+
+\section{Products, perturbations and fixed coordinates}
+\begin{thm}\label{product}
+For independent disjoint blocks and positive block scores $F_i$,
+\[
+                   \cC\left(\prod_i F_i\right)\ge\prod_i \cC(F_i).
+\]
+In particular if $F$ is a product of positive one-letter scores, then $\HH(F,G)\ge1$ for every positive $G$, with strict inequality for nonconstant $F$. The statement with the parties interchanged also holds.
+\end{thm}
+\begin{proof}
+Take the product of the optimal dual functions from Theorem~\ref{dual}. Conditional on the full $Y$ the blocks are independent, so its conditional first moment equals the conditional moment of its square times $\prod_i F_i$. Its objective is the product of the objectives. This argument places no factorization restriction on $G$.
+
+At one site the logarithmic inequality~\cite[Theorem 1]{log} gives
+$\E\log(S^2/\gamma)\ge0$ for all positive scores. By Jensen it implies $\cC(F)\ge1$. If equality holds, the minimizing $G_*$ must have $S_*^2/\gamma_*=1$ on every label by strict concavity of $\log$. On private labels this forces equality of the scores. Thus $F$ is constant on each class, say $u,v$, and $G_*$ has the reversed constants. On shared labels the ratio is $(u+v)^2/(4uv)$, forcing $u=v$. Symmetry gives the other direction.
+\end{proof}
+
+For $x\ge\sqrt2$, the stronger one-site erasure against the whole opposite letter from~\cite{oneside} also suffices for the product case. Tensoring those channels makes the conditional expectation of the product score independent of the opposite word for each fixed output of Eve. The harmonic argument covers $1\le x<\sqrt2$ as well.
+
+\paragraph{Strict supermultiplicativity.}
+Suppose $F_1$ varies within some class at one site, and $F_2$ is a nonconstant score at a second site. Equality in Theorem~\ref{product} would make $h_{1,*}h_{2,*}$ the unique optimum. Put $a_i=1/F_i$, $b_i=1/G_{i,*}$. On an all-private pair the formula $h_*=S_*/\gamma_*$ then requires
+\[
+  \frac{1}{G_*(y_1,y_2)}
+      = b_1(y_1)b_2(y_2)
+        -\frac12(a_1(x_1)-b_1(y_1))(a_2(x_2)-b_2(y_2)).
+\]
+At a fixed $y_1$ opposite the varying class one may change $x_1$ within that class. Thus $a_2=b_2$ on every private cell. This forces class constants $u,v$ for $F_2$ and the reverse for $G_{2,*}$. The conditional constraints in \eqref{eqdual} are already equalities on each private cell. On both shared labels the maximizing function equals $(u+v)/(2uv)$. Conditional on any light $Y_2$, all shared contributions have $F_2=u$ and this same value of $h$. Equality of that conditional constraint requires $h=1/u$, hence $u=v$, a contradiction.
+
+For a rational example, at $x=640/207$ the score $F=(24/13,2/13,1,1)$ has minimizer $G_*=(12/11,12/11,6/11,6/11)$. Indeed the two shared values of $h_*$ are $10/9$ and every private value equals $(1/F+1/G_*)/2$. Substitution gives all four conditional equalities in \eqref{eqdual}, proving optimality by the square identity. Taking two copies gives a strict instance of the product bound.
+
+\begin{cor}\label{perturb}
+If $0<lF\le F'\le LF$, then $\cC(F')\ge(l/L)\cC(F)$. For a single-site score $f$ define
+\[
+ d(f)=1+\frac\lambda4\left(
+   \sqrt{\E_{\rm light}f\,\E_{\rm light}(1/f)}
+  +\sqrt{\E_{\rm heavy}f\,\E_{\rm heavy}(1/f)}-2\right),
+\]
+where each expectation is uniform on its two letters. If
+$F(X)=\exp(W(X))\prod_i f_i(X_i)$, then
+\[
+         \HH(F,G)\ge \exp(\min W-\max W)\prod_i d(f_i)
+                \quad\text{for every }G>0 .
+\]
+\end{cor}
+\begin{proof}
+Use $h_*/L$ for $F'$ in \eqref{eqdual}. To see $\cC(f)\ge d(f)$ decompose the source into the $x=1$ source of weight $2c$ and the uniform private cells of weight $\lambda$. The posteriors at any given label do not change. On a private orientation with independent letters, the expectation of the ratio is at least
+$(1+\sqrt{\E f\,\E(1/f)})/2$ by minimizing over the opposite score at each letter. Average over the two orientations and apply Theorem~\ref{product} at $x=1$.
+\end{proof}
+
+For example, at fixed $x>1$ take $f=(1+s,1-s,1,1)$ with $0<s<1$. Then $d(f)>1$. Interactions $W$ of total range at most $n\log d(f)$ may be added to the logarithm of the product without losing the harmonic inequality, even when they involve all $n$ letters.
+
+\paragraph{Conditioning on private letters.}
+For any fixed set of coordinates $J$ with nonempty complement, conditioning on private labels throughout $J$ gives
+\[
+       \cC(F)\ge\nu^{|J|}\E_{X_J}\cC(F(X_J,\cdot)).
+\]
+Indeed the omitted terms in $\HH$ are nonnegative, and each private branch fixes both local subwords while leaving the remaining source unchanged. The conditional $X_J$ is uniform. If $F$ factors after fixing those letters, Theorem~\ref{product} applies inside this average.
+
+\section{A posterior tail criterion for general scores}
+For the rest of this paper suppose $x>1$. Normalize both scores by dividing them by $\E F$, which preserves $\HH$, and retain the same notation. Write $f=F-1$, $g=G-1$ and $\epsilon=\|f\|_\infty$.
+
+Use Eve's record $R$ from~\cite{ppt}. Mark each shared site active, and mark each private site active independently with probability $1/x$. An inactive site reports which party is light. An active site reports a sign $h$, positive on shared label 0 and negative on shared label 1, or the heavy sign on private cells, with 2 positive and 3 negative. Each inactive orientation has probability $q=\lambda/2$, and each active sign has probability $c$. Inactive pairs are conditionally independent uniform letters in their classes. The joint table at an active sign is
+\[
+ m_hm_h^{\mathsf T}+\tfrac h4\ell\ell^{\mathsf T},
+ \qquad m_h=(1,1,1+h,1-h)^{\mathsf T}/4,\qquad
+ \ell=(1,-1,0,0)^{\mathsf T}/2.
+\]
+Put
+\[
+ A=\E[f\mid R],\qquad B=\E[g\mid R],\qquad
+ D_R=\E[fg\mid R]-AB,\qquad a=\|A\|_2,\quad b=\|B\|_2 .
+\]
+Since the residual term in the active table averages to zero independently across sites,
+\begin{equation}\label{means}
+                  r:=\E fg=\E AB,\qquad \E A=0 .
+\end{equation}
+
+\begin{thm}\label{main}
+Put
+\[
+  \delta=\min\left(\frac1x,\frac{x-1}{2x}\right),\qquad
+       T_M=\left(\E[\beta^2\ind_{\{\beta>M\}}]\right)^{1/2}.
+\]
+If $a=0$, then $\HH(F,G)\ge1$. Otherwise it suffices for $\HH(F,G)\ge1$ that for some $M\ge1$
+\begin{equation}\label{tail}
+              \epsilon\left(17M+10\,T_M/a\right)\le\delta .
+\end{equation}
+In particular when $\beta\le M$ the radius $\epsilon\le\delta/(17M)$ works at every length. There is no lower bound on $G$ beyond strict positivity and no requirement that $G$ be close to constant.
+\end{thm}
+
+The conditions concern the common normalization $\E F=1$. An almost sure bound on $\beta$ here is equivalent to the same bound on $G$ since every $y$ occurs at an all-private label. The tail alternative in \eqref{tail} allows individual entries of $G$ above $M$.
+
+\subsection*{A one-sided contrast estimate}
+Let $f_J(R_{-J})$ denote the contraction of $f$ with $\ell$ at sites in $J$ and with its single-site marginals given $R$ elsewhere. Define $g_J$ analogously on Bob's side. Put
+\[
+       \omega=\frac\nu2-\frac{c^2}{8\nu},
+       \qquad d^2=\sum_{\varnothing\ne J\subseteq[n]}
+                    \omega^{|J|}\E g_J^2 .
+\]
+In particular $\omega>q$ and $\omega\ge c/4$.
+
+\begin{lemma}\label{contrast}
+For $\epsilon\le1/4$ and $\Delta=\gamma-S$,
+\begin{align}
+ \E\Delta^2
+ &\ge \|(A+B)/2+AB\|_2^2+(1/2-\epsilon)^2 d^2,\label{lower}\\
+                         \|D_R\|_2&\le\epsilon d.\label{upper}
+\end{align}
+\end{lemma}
+\begin{proof}
+We give the one-sided change to the partial-transpose estimate of~\cite{ppt}. Identify one-site probability tables with real vectors indexed by $(i,j)$. Write $T_z$ for the conditional table given the raw label, and $V_r$ for the product of the marginal tables given the one-site record. Define
+\[
+      M_0=\E_z T_z T_z^{\mathsf T},\qquad
+      N=\E_r V_r V_r^{\mathsf T},\qquad
+      (\Gamma M)_{ij,kl}=M_{il,kj}.
+\]
+Let $l=(1,1,0,0)^{\mathsf T}/2$ and $e_h$ the indicator vector of the heavy letter of sign $h$. On a real test table $T$ denote
+\begin{align*}
+ P&=l^{\mathsf T}Tl,\quad Q_h=e_h^{\mathsf T}Te_h,\quad
+ H=\ell^{\mathsf T}T\ell,\qquad
+ R_h=l^{\mathsf T}Te_h,\quad S_h=e_h^{\mathsf T}Tl,\\
+ R'_h&=\ell^{\mathsf T}Te_h,\qquad S'_h=e_h^{\mathsf T}T\ell,\qquad
+ W_h=(R_h+S_h-P-Q_h)/2 .
+\end{align*}
+For quadratic forms, mixed terms refer to symmetric matrices and $h$ is averaged as a fair sign. Put $M=\Gamma M_0$. Directly,
+\begin{align*}
+ M_0&=\tfrac c4\E_h(P+Q_h+hH)^2+
+  \tfrac\nu2\E_h(R_h^2+S_h^2+{R'_h}^2+{S'_h}^2),\\
+ N&=q[(\E_h R_h)^2+(\E_h S_h)^2]+\tfrac c8\E_h(P+Q_h+R_h+S_h)^2.
+\end{align*}
+Since $\Gamma(PQ_h)=R_h S_h$, $\Gamma(HQ_h)=R'_hS'_h$, and squares of product forms are fixed, subtraction gives
+\begin{align*}
+ M-N={}&\tfrac c4 H^2+q(\Var_h R_h+\Var_h S_h)+\tfrac c2\E_h W_h^2
+       +\Gamma\left(\tfrac c4\E_h(R_h-S_h)^2\right)\\
+    &+\E_h\left[\tfrac\nu2\left(R'_h+\tfrac{ch}{2\nu} S'_h\right)^2+
+                              \omega {S'_h}^2\right].
+\end{align*}
+Also $M\succeq0$ since its only mixed terms in the expansion from $M_0$ are
+$\tfrac c2\E_h(R_h S_h+h R'_h S'_h)$, dominated by the corresponding squares with coefficient $\nu/2$.
+
+Thus $M-N_+$ is a positive semidefinite form plus the partial transpose of another such form, where
+$N_+=N+\omega\E_h {S'_h}^2$. We have $\Gamma N_+=N_+\succeq0$ and $\Gamma M=M_0\succeq0$. Telescoping the difference of tensor powers proves
+\[
+    w^{\mathsf T}M_0^{\otimes n}w=w^{\mathsf T} M^{\otimes n}w
+            \ge w^{\mathsf T} N_+^{\otimes n}w,\qquad
+       w=(F-1/2)\otimes(G-1/2).
+\]
+Indeed transposing Bob's \emph{whole word} leaves evaluation at a product across the two parties unchanged. On summands with a partially transposed difference term it removes that transpose and turns all other factors into $M_0$ or $N_+$, giving a nonnegative value.
+
+The left side equals $\E(\Delta+1/4)^2$. On the right the all-$N$ term is $\E(1/4+(A+B)/2+AB)^2$. These two random variables inside the squares have equal means by \eqref{means}. A term choosing the added squares on a nonempty set $J$ fixes Alice's letters there to heavy values and contracts Bob's letters against $\ell$. Its Alice factor before squaring is at least $1/2-\epsilon$, and its Bob factor equals $g_J$. Expansion therefore gives \eqref{lower}.
+
+For \eqref{upper} let $I$ be the active sites. Expanding the actual tables gives
+\[
+      D_R=\sum_{\varnothing\ne J\subseteq I}
+                4^{-|J|}\left(\prod_{i\in J}h_i\right)f_Jg_J .
+\]
+In Alice's conditional marginal the functions $\sqrt2(1,-1,0,0)$ at active positions are normalized and centered. Their products are orthonormal. The corresponding coefficients of $f$ are $2^{-|J|/2} f_J$, whence
+$\sum_{J\subseteq I}2^{-|J|}f_J^2\le\epsilon^2$. By Cauchy--Schwarz
+\[
+    \E D_R^2\le\epsilon^2\E\sum_{\varnothing\ne J\subseteq I}8^{-|J|}g_J^2
+         =\epsilon^2\sum_{J\ne\varnothing}(c/4)^{|J|}\E g_J^2
+         \le\epsilon^2d^2 .
+\]
+We used independence from the record on $J$ and activity probability $2c$ there.
+\end{proof}
+
+\subsection*{Randomization and the proof}
+\begin{lemma}\label{erasure}
+For any mean-zero real function $U(R)$,
+\[
+             \E\Var(U\mid Z)\ge\delta \E U^2 .
+\]
+\end{lemma}
+\begin{proof}
+At one site take the three orthogonal mean-zero directions consisting of the inactive orientation sign (zero if active), the active sign (zero if inactive), and the indicator of inactivity minus $\lambda$. Their images under conditional expectation given $Z$ are orthogonal, with squared norm ratios respectively
+\[
+                    \lambda/\nu,\qquad 1/(2\nu),\qquad\lambda/(2\nu).
+\]
+Indeed on a private label the first two images are the orientation sign times $\lambda/\nu$ and the heavy sign times $c/\nu$. On shared labels they are zero and the observed sign. The third image is $(\lambda/\nu)\ind_{\rm private}-\lambda$. Tensoring the orthogonal bases, every nonconstant squared norm ratio is at most $1-\delta$, proving the claim by total variance.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By \eqref{square} at $h=1$ we have
+\begin{equation}\label{risk}
+                 \HH(F,G)-1=\E[\Delta^2/\gamma]-r.
+\end{equation}
+In particular $a=0$ suffices by \eqref{means}. Suppose $a>0$, \eqref{tail} holds and $\HH(F,G)<1$. Since $\delta\le1/3$, we have $r>0$ and $\epsilon\le1/51<0.02$. We have
+$(1-\epsilon)\beta\le\gamma\le(1+\epsilon)\beta$.
+On $\beta>M\ge1$ the bounds $\gamma-S\le(1/2+\epsilon)\beta$ and
+$S-\gamma\le(1+\epsilon)/2$ give $|\Delta|\le\beta$. Splitting at $M$ yields
+\[
+         \E\Delta^2\le1.02M ab+T_M^2 .
+\]
+Here we used \eqref{risk} and $r\le ab$. On the other hand \eqref{lower} and the triangle inequality give
+\[
+        (1/2-\epsilon)\sqrt{b^2+d^2}
+                  \le a/2+\|\Delta\|_2 .
+\]
+Indeed $\|(1/2+A)B\|_2\ge(1/2-\epsilon)b$, and only the first component of the direct sum is shifted by $A/2$. Consequently $D=\sqrt{b^2+d^2}/a$ satisfies
+\[
+       0.48D\le 0.5+\sqrt{1.02MD}+T_M/a
+           \le 0.5+0.22D+1.16M+T_M/a .
+\]
+Here $4(0.22)(1.16)>1.02$. Using $M\ge1$ gives
+\[
+                       D\le6.4M+4T_M/a .
+\]
+
+Now evaluate \eqref{square} at the randomized choice $h=1-A(R)$. Conditional on $Z$ the residual satisfies
+\begin{align*}
+   \E[(S-\gamma h)^2/\gamma\mid Z]
+      &\ge \frac{S^2}{\gamma}
+             \frac{\Var(h\mid Z)}{\E[h^2\mid Z]}
+       \ \ge\ \tfrac{92}{100}\Var(A\mid Z).
+\end{align*}
+The first inequality follows by minimizing $\E[(S-t h)^2\mid Z]$ over a real scalar $t$. The second uses
+$S^2/\gamma\ge\alpha\beta/\gamma\ge(1-\epsilon)/(1+\epsilon)$ and
+$h^2\le(1+\epsilon)^2$. Thus Lemma~\ref{erasure} gives an average residual at least $0.92\delta a^2$ since $0.98/1.02^3>0.92$.
+
+Using $\E[FG\mid R]=(1+A)(1+B)+D_R$ and $\E D_R=0$, the other term in \eqref{square} satisfies
+\begin{align*}
+ \E[(F+G)h-FGh^2]-1
+   &=\E\big[A^2 B-A^3(1+B)+(2A-A^2)D_R\big]\\
+   &\ge -\epsilon a^2-\epsilon(1+\epsilon)ab
+                   -\epsilon(2+\epsilon)ad\\
+   &\ge -\epsilon a^2(1+2.28D).
+\end{align*}
+The bounds follow by Cauchy--Schwarz, $|A|\le\epsilon$, \eqref{upper}, and $1.02^2+2.02^2<2.28^2$. Finally
+\[
+      \epsilon(1+2.28D)
+      \le\epsilon(15.592M+9.12T_M/a)\le0.92\delta .
+\]
+The two terms together give $\HH(F,G)\ge1$, the desired contradiction.
+\end{proof}
+
+\paragraph{An obstruction to removing tail control by the same estimate.}
+Fix $x>1$ and use the all-2 word indicator $I_Y$ on $n$ sites. Set $G=1+3^n I_Y$ and $F=1+\epsilon C(X_1)$ with fixed $0<\epsilon<1/4$ and class sign $C=(1,1,-1,-1)$. Then $\E G\to1$, but
+\[
+    \E(\beta-1)^2=\left[9(\nu/4+c/8)\right]^n\longrightarrow\infty .
+\]
+Indeed the posterior for a single 2 equals one on the private cells with that letter and one half on shared label zero. Here $a=\epsilon\sqrt{\lambda}>0$. For fixed $M$, $T_M$ diverges. Also $|\Delta|\le(1/2+\epsilon)\beta+(1+\epsilon)/2$ and $\beta\ge1$ give $\E[\Delta^2/\gamma]=O(1)$, whereas
+$\Delta\ge(1/2-\epsilon)\beta-(1+\epsilon)/2$ implies $\E\Delta^2\to\infty$. Thus a dimension-free passage from this weighted square to an unweighted one cannot follow just from a bound on $\E G$. These scores pass the test by Theorem~\ref{product}. They illustrate a limitation of the proof.
+
+\paragraph{Scope and checks.}
+Theorem~\ref{main} applies to two scores of unrestricted algebraic form, subject to the displayed numerical condition. It leaves open the unrestricted harmonic inequality and the original erasure conjecture. The accompanying \texttt{check.py} uses exact arithmetic for finite tests of the one-sided contrast estimate, the residual identity, the tail bounds and product comparisons. Run \texttt{python -B check.py}. No general conclusion relies on numerical approximation.
+
+\begin{thebibliography}{9}
+\bibitem{ktv} A. B. Khesin, A. Tung and K. Vedula.
+\href{https://arxiv.org/pdf/2308.09031v2\#page=16}{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}, Conjecture 7.1.
+\bibitem{log} Yang-Guang Yang. \emph{A logarithmic inequality at one site and its limits for the four-letter source}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K19/papers/logarithmic-test/main.pdf}{CRY-01-K19}.
+\bibitem{ppt} Yang-Guang Yang. \emph{A partial-transpose proof of covariance domination for all powers of a four-letter source}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K16/papers/covariance/main.pdf}{CRY-01-K16}.
+\bibitem{oneside} Yang-Guang Yang. \emph{The sharp universal one-letter threshold against the full opposite letter}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K01/papers/one-letter/main.pdf}{CRY-01-K01}.
+\end{thebibliography}
+\end{document}

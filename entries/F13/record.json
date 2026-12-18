@@ -1,0 +1,83 @@
+{
+  "id": "F13",
+  "title": "A general transformation for malicious-verifier perfect zero knowledge",
+  "topic": "Distribution testing, zero knowledge and communication",
+  "category": "Construction",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "reference-tables",
+    "both-privacy",
+    "five-rounds",
+    "flat-inputs"
+  ],
+  "check_suites": [
+    "tables",
+    "origin-proof"
+  ],
+  "commands": [
+    {
+      "suite": "tables",
+      "argv": [
+        "circuit.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/tables/circuit.py.txt"
+    },
+    {
+      "suite": "tables",
+      "argv": [
+        "reference.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/tables/reference.py.txt"
+    },
+    {
+      "suite": "origin-proof",
+      "argv": [
+        "verify-farness-bgw.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/origin-proof/verify-farness-bgw.py.txt"
+    },
+    {
+      "suite": "origin-proof",
+      "argv": [
+        "verify-flat-polarization.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/origin-proof/verify-flat-polarization.py.txt"
+    },
+    {
+      "suite": "origin-proof",
+      "argv": [
+        "verify-flat-psm-independent.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/origin-proof/verify-flat-psm-independent.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. Verification of Statistical Properties: Redefining the Possible. arXiv:2611.26951v1 (2026)",
+      "url": "https://arxiv.org/abs/2611.26951v1"
+    },
+    {
+      "title": "Uri Feige, Joe Kilian, Moni Naor. A minimal model for secure computation (extended abstract). STOC 1994, 554–563",
+      "url": "https://doi.org/10.1145/195058.195408"
+    },
+    {
+      "title": "arXiv 2611.26951v1, page 22",
+      "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+    }
+  ],
+  "scope": "The finite bounds must be effective. Exact simulation means zero statistical distance. The compilation permits increased sample, communication and computational costs. The first opening of each pair has a uniform masked vector. The partner is then fixed by the XOR constraint. Both masks need not remain independent.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-F13",
+  "collection_id": "CRY-01",
+  "statement": "The conversion uses effective access to the bounded classical verifier, enough to enumerate its finite decision tree. Each isolated prover can evaluate cumulative masses of its own law and sample exactly. On rational grids finite enumeration supplies the bounded verifier's game value. Reference samples and delayed masking give exact simulation at increased resource cost. The relevant finite game values must be approximable effectively. The simulation guarantee covers the specified bounded classical deviations.",
+  "relation_to_prior_work": "Canonne et al., Open Problem 2, motivate the stronger simulation requirement. Feige, Kilian and Naor introduced private simultaneous messages. The conversion assumes effective access to the bounded verifier."
+}

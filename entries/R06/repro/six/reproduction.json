@@ -1,0 +1,9 @@
+{
+  "toolchain": "Zig 0.13.0 C++17, -O3",
+  "result": "Full JSON equality",
+  "counts": [
+    8008,
+    74974368
+  ],
+  "source_sha256": "8b505f05533d1f96fdc9f05cd64d544abdd4079b5835354811b5935a13956c32"
+}

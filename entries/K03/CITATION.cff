@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite CRY-01-K03 in Cryptography, Volume I. Cite the underlying papers separately."
+type: dataset
+title: "CRY-01-K03 — Three interpretations of KTV Conjecture 7.11"
+version: "1.0.0"
+authors:
+  - family-names: "Yang"
+    given-names: "Yang-Guang"
+    orcid: "https://orcid.org/0000-0001-9236-7544"
+license:
+  - CC-BY-4.0
+  - MIT
+abstract: "Three readings of a line-transformation conjecture differ in their requirements on coefficients and intermediate steps. A real linear realization can fail to preserve probabilities."
+url: "https://github.com/yangyangguang1991-tech/cryptography-01/tree/main/entries/K03"

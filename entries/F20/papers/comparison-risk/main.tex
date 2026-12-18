@@ -1,0 +1,177 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Optimal testing risk for two coordinate priors},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{comparison-risk-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 025}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\title{Optimal testing risk for two coordinate priors}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We derive the likelihood ratio and optimal Bayes risk for two specified coordinate priors under a fixed query budget. We analyze the disjoint endpoint, the sparse regime and weak signals, retaining the distinction between this testing experiment and a general minimax problem.
+\end{abstract}
+
+\section*{Relation to prior work}
+The sampling problem of Canonne et al. motivates the experiment. We compute Bayes risk for a particular pair of priors and do not identify it with unrestricted minimax risk~\cite{prior1}.
+
+\section{Experiment and exact likelihood}
+Fix $m\ge1$, $0<\alpha,a\le1$ and an integer budget $S\ge0$. The two hypotheses A and B have prior probability $1/2$. Independently choose and retain fair signs $z_i$ for $1\le i\le m$. Two ports have signs $b=+1,-1$. Each returns its own head symbol with probability $1-\alpha$, and otherwise returns $(i,u,v)$, where $u,v=\pm1$, with unconditional probability
+\[
+ \frac{\alpha}{4m}(1+baz_iw),\qquad
+ w=u\text{ under A},\quad w=v\text{ under B}.
+\]
+Conditional on the latent variables all draws are fresh. Write $R_S$ for minimum Bayes error using at most $S$ adaptive queries. All logs in this paper are natural.
+
+Replace a head by a common mark and both signs by $(bu,bv)$. Conditional on the hidden signs and hypothesis the standardized law no longer depends on the port. From $S$ standardized records and its independent coins one can simulate any algorithm, reconstructing the original answers using each chosen port. Conversely always querying one port gives the full standardized experiment. This proves equality including early stopping. It is essential that one does not redraw $z_i$ at each call.
+
+Let $T\sim{\rm Bin}(S,\alpha)$ count core records and condition on their box counts $(r_i)$, multinomial with uniform cells given $T$. Relative to independent fair columns the conditional densities are $A=\prod_i L_{r_i}(U_i)$ and $B=\prod_i L_{r_i}(V_i)$, with
+\[
+ L_r(u)=\tfrac12\left(\prod_{j=1}^r(1+au_j)+\prod_{j=1}^r(1-au_j)\right).
+\]
+Indeed averaging over each $z_i$ gives a factor and the remaining column is fair. Pointwise minimization gives $2R_S=\E_0\min(A,B)$, including the random counts. This formula also describes an attaining rule.
+
+\section{Disjoint endpoint and the sparse transition}
+When $a=1$, a nonempty active column must be constant. Its density on this event is $2^{r-1}$. On the common support the two likelihoods agree. Under either hypothesis the conditional probability of that support is $2^{J-T}$ where $J$ counts occupied boxes. Thus
+\[
+ R_S=\tfrac12\E 2^{J-T}.
+\]
+In particular, to compute it start with weight one at $J=0$ and repeat $S$ times. From state $j$ multiply the weight staying at $j$ by $1-\alpha+\alpha j/(2m)$ and that going to $j+1$ by $\alpha(m-j)/m$. Half the sum is the answer. The two multipliers respectively account for a head or repeat with survival probability $1/2$, and a fresh box.
+
+As $m\to\infty$, for fixed $a$ and $\alpha S/\sqrt m\to c\in(0,\infty)$, $T/\sqrt m\to c$ in probability by the binomial variance. Given $t$ balls with this scaling the probability of a triple is at most $\binom t3/m^2$. If $D_2$ counts doubletons, selecting ordered boxes and disjoint pairs gives
+\[
+ \E[(D_2)_j\mid T=t]=\frac{(m)_j(t)_{2j}}{2^j m^{2j}}(1-j/m)^{t-2j}
+ \longrightarrow(c^2/2)^j,
+\]
+where subscripts denote falling factorials. The factorial moment criterion gives a Poisson limit, also after unconditioning since every deterministic sequence with the scaling has the same limit. Singletons have no signal. In a doubleton the two products of signs are independent, with means $(a^2,0)$ under A and reversed under B. Given the products the other signs have identical laws. Under A the counts of $(+,-)$ and $(-,+)$ therefore converge by Poisson thinning to independent $N_\pm$ of means $c^2(1\pm a^2)/8$. The likelihood test compares these counts and randomizes ties. Discrete convergence and tightness give
+\[
+ R_S\to\Pr(N_+<N_-)+\tfrac12\Pr(N_+=N_-).
+\]
+At $a=1$ this is $e^{-c^2/4}/2$.
+
+\section{Weak signals at arbitrary occupancy}
+Suppose $m\to\infty$, $a\to0$, $\alpha Sa^2/\sqrt m\to c\in(0,\infty)$. Then $R_S\to\Phi(-c/2)$, with $\Phi$ the standard normal distribution function.
+
+First fix $t$ with $ta^2/\sqrt m\to c$. For fair signs set $Y_r=L_r-1$. Expanding in orthogonal monomials leaves all nonempty even subsets $J$ with coefficient $a^{|J|}$. Hence $\E Y_r=0$ and $\E Y_r^2=\sum_{\ell\ge1}a^{4\ell}\binom r{2\ell}$. For a homogeneous polynomial of degree $d$ the fourth norm is at most $3^{d/2}$ times the second norm. To see this, multiply Fourier coefficients by $3^{-|J|/2}$ with operator $T_0$. In the induction on variables write $f=g+\epsilon h$. The fourth moment after applying $T_0$ is the expectation of $G^4+2G^2H^2+H^4/9$ for $G=T_0g,H=T_0h$. Cauchy--Schwarz and induction bound it by $(\|g\|_2^2+\|h\|_2^2)^2$. Rescale a homogeneous input.
+
+For $a^2 r\le1/4$, $r\ge2$, summing the norms using $\binom rj\le r^j/j!$ gives $\|Y_r\|_4\le C a^2r$ and $|\E Y_r^2-a^4\binom r2|\le C a^8r^4$. For $r<2$ the variable vanishes. With $\lambda=t/m$, multinomial factorial moments give
+\[
+ \E\sum_i a^8 r_i^4\ind_{r_i\ge2}\le Cm a^8(\lambda^2+\lambda^3+\lambda^4)
+ =O(a^4+a^2/\sqrt m+1/m)=o(1).
+\]
+Thus the estimates apply simultaneously with high probability and the sum of conditional fourth moments tends to zero in probability. The indicators of coincident sample pairs are pairwise independent, even when sharing one index. Their sum $Q$ has mean $\binom t2/m$ and variance at most that mean. Hence $a^4Q\to c^2/2$ in probability.
+
+Condition on any sequence of occupancies satisfying the two limits. Lyapunov's theorem gives $\sum Y_{r_i}\Rightarrow N(0,c^2/2)$. The sum of squares converges in probability to $c^2/2$ by the fourth moment bound, which also gives $\max |Y_{r_i}|\to0$. The cubic remainder in the summed logarithm is bounded with high probability by $C\max|Y_{r_i}|\sum Y_{r_i}^2$. Thus the fair-reference log likelihoods converge jointly to independent $N(-c^2/4,c^2/2)$ variables. Every subsequence admits a further subsequence satisfying the occupancy limits almost surely, so conditioning can be removed. The same argument applies to $T$ since $\Var(Ta^2/\sqrt m)\le\alpha Sa^4/m=o(1)$. The likelihood of A is nonnegative with expectation one, as is its limiting lognormal variable. Truncation therefore gives uniform integrability and permits changing measure. Exponential tilting shifts the first normal mean by $c^2/2$. Under A the difference tends to $N(c^2/2,c^2)$, and under B its negative. The limiting tie probability is zero, proving the assertion.
+
+\section{Moderate deviations}
+Allow $a$ to vary. Set $\lambda=\alpha S/m,\ x=a^2,\ z=\lambda x$. If $z\to0$ and $I_0=mz^2\to\infty$, then
+\[
+ -\log R_S\sim m\lambda^2(1-\sqrt{1-a^4})/4.
+\]
+Poissonize the total with mean $S$ and reveal it. Independent boxes have Poisson core counts with mean $\lambda$. Heads and ordering are ancillary. For the one-box laws $p,q$ let $H=\sum\sqrt{pq}$ and use the tilt $\sqrt{pq}/H$ on the common support. With $D$ the sum of log likelihood ratios,
+$2R_{\rm P}=H^m\E\exp(-|D|/2)$. Swapping the columns centers each summand. The inequality
+$\sqrt{uv}\log^2(u/v)\le C(\sqrt u-\sqrt v)^2$
+follows by taking the ratio as a continuous function of $u/v$ with finite endpoint limits. Thus $\Var D\le Cm(1-H)/H$ and Jensen gives
+$0\le-\log(2R_{\rm P})+m\log H\le C\sqrt{m(1-H)/H}$.
+
+For $a$ bounded away from zero, $\lambda\to0$. Only doubletons contribute at order $\lambda^2$, and their affinity is $(1+\sqrt{1-a^4})/2$. For $a\to0$ consider the one-column $Y$ with the Poisson count. Put $y=xz$. Expanding powers of $L$ by independent latent signs $\sigma_h$ gives
+\[
+ \E L^j=\E_\sigma\exp\left(\lambda\left[\tfrac12\sum_{\epsilon=\pm1}
+ \prod_{h=1}^j(1+a\sigma_h\epsilon)-1\right]\right).
+\]
+For $j=2,3$ this gives $\cosh z,(e^{3z}+3e^{-z})/4$. For $j=4$ grouping by the number of positive signs yields
+\[
+ \E Y^4=(e^{6z}+3e^{-2z})e^y/8+e^{-y}/2-e^{3z}+3e^z-3
+ =O(z^4+z^2y+y^2)=o(z^2).
+\]
+The linear coefficient in $y$ is $O(z^2)$ and the pure $z$ terms below degree four cancel. Also $\E Y^2=\cosh z-1$. Since $\sqrt{1+Y}=1+Y/2+O(Y^2)$ on $Y\ge-1$, the remainder has second norm $o(z)$. The two columns are conditionally independent and centered after subtraction of one. Thus $1-H=\E(\sqrt{1+Y}-\sqrt{1+Y'})^2/2\sim z^2/8$. Both cases yield $1-H\sim\lambda^2(1-\sqrt{1-a^4})/4$ by subsequences. Now $m(1-H)\asymp I_0$, so the Jensen error is lower order.
+
+Since $I_0/S=\alpha xz\to0$, use Poisson means $(1\pm\varepsilon)S$ with $\varepsilon=(I_0/S)^{1/4}$. Chernoff bounds put the wrong-side tails at $\exp(-\omega(I_0))$. Monotonicity gives $R_{{\rm P},+}\le R_S+\Pr_+(N<S)/2$ and $R_{{\rm P},-}\ge\Pr_-(N\le S)R_S$. Both Poisson exponents are equivalent, proving the fixed-budget formula.
+
+\section{Dense fixed budgets}
+Let $m\to\infty$, fix $\alpha,a$ and suppose $s_m=S/m\to s\in(0,\infty)$. Let $h_j=\E_0\sqrt{L_j}$,
+\[
+ F(z)=e^{(1-\alpha)z}\sum_{j\ge0}h_j^2(\alpha z)^j/j!,
+ \qquad H_S=S!m^{-S}[z^S]F(z)^m .
+\]
+$H_S$ is the affinity. Assign each head an independent uniform box. The two fair columns give a factor $h_j^2$ per box with $j$ core draws. The exponential generating function counts interleavings of the heads and draws. Let $\mu(r)=rF'(r)/F(r)$ and choose $\mu(r_m)=s_m$. Put $\sigma_m^2=r_m\mu'(r_m)$ and $I(t)=t-t\log t-\log F(r)+t\log r$ where $\mu(r)=t$. Then
+\[
+ H_S\sim\sqrt{s_m/\sigma_m^2}\,e^{-mI(s_m)},\qquad
+ -\log(2R_S)=mI(s_m)+\tfrac12\log m+O(1)\quad(0<a<1).
+\]
+At $a=1$ one has $2R_S=H_S$ exactly and $F(z)=e^{(1-\alpha)z}(2e^{\alpha z/2}-1)$.
+
+Indeed the tilted count law $\Pr_r(J=j)=[z^j]F(z)\, r^j/F(r)$ has positive mass on every nonnegative integer and $r\mu'(r)=\Var_r J>0$. The mean increases from zero to infinity by unbounded support. The radii stay in a positive compact interval. On that interval exponential moments are uniformly bounded and masses at zero and one are bounded below. Fourier inversion for a sum of $m$ counts gives probability asymptotic to $(2\pi m\sigma_m^2)^{-1/2}$ at $S$ and a uniform $O(m^{-1/2})$ point bound for $m-1$ counts. In detail, outside a fixed neighborhood of zero on one period the characteristic function has modulus bounded below one by the two masses. Inside, its centered logarithm is $-\sigma_m^2 t^2/2+O(|t|^3)$ uniformly. Rescale by $\sqrt m$ and dominate by a Gaussian. Substitution in the coefficient formula and Stirling give the first assertion.
+
+Use independent tilted boxes with count law as above and conditional marks weighted by their geometric mean likelihood. Conditioning the total on $S$ cancels the radius factors, so $2R_S/H_S=\E[e^{-|D|/2}\mid\sum J_i=S]$. For $0<a<1$ the number $N$ of boxes with exactly two core draws is binomial before conditioning with parameter bounded away from zero. After conditioning, $N<cm$ still has exponentially small probability for some $c>0$. Given all head and core counts, log ratios are independent symmetric variables. Each doubleton contributes $dW$ where $d=\log((1+a^2)/(1-a^2))$ and $W$ has positive masses at $-1,0,1$. For the remaining sum $D_0$, the conditional second moment given the total is $O(m)$. Indeed the marginal count probabilities increase by at most a constant by the two local bounds above, a box contributes at most $J\log((1+a)/(1-a))$ in modulus, and cross terms vanish. With probability at least $1/2$ one has $N\ge cm$ and $|D_0|\le C\sqrt m$. Given the counts and $D_0$, the same Fourier argument gives a point probability of order $m^{-1/2}$ for $\sum W$ at the integer nearest $-D_0/d$, and a global upper bound $O(m^{-1/2})$ whenever $N\ge cm$. The nearest point gives the lower bound, while $\sup_x\sum_{j\in\mathbb Z}e^{-|x+dj|/2}<\infty$ gives the upper bound. This proves the second assertion.
+
+\section{Interpretation for distribution testing}
+With $k\ge4m+2$ letters, write $e_1=1-\alpha$ and $e_2=e_1+\alpha a$. The head masses and core differences give distance $e_2$ under either hypothesis. Flip the second sign on the negative port only. This preserves its distribution in A and makes the cores identical in B, reducing the distance to $e_1$. In a model allowing this verifier transformation, a prover with the transformed input can undo the flip on its description. Completeness and soundness errors at most $\delta$ therefore separate the acceptance probabilities by at least $1-2\delta$. If a single simulator on the true inputs reproduces this bit within total variation $\zeta$ under both priors using at most $S$ draws, it is a test with error at most $\delta+\zeta$. Consequently $R_S\le\delta+\zeta$. No minimax sufficiency claim follows from this necessary condition.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}.
+\end{thebibliography}
+\end{document}

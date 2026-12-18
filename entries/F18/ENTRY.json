@@ -1,0 +1,98 @@
+{
+  "id": "F18",
+  "title": "Exponential advantage of joint answers and the critical window",
+  "field": "Distribution testing, zero knowledge and communication",
+  "classification": "Construction",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "For a nonmonotone acceptance set in independent classical tests, separate success and coordinated failure can both be exponentially small. With fixed free-coordinate probability $0<\\alpha<1$ and equiprobable forced signs, the transition for the maximum coordinated success over all acceptance sets of size $2^{m-r}$ occurs near $r=\\alpha m$.",
+  "status": "Failure refers to missing a joint acceptance set. It does not mean the union of single-test rejections. Coordinatewise increasing rewards have a different product law. For $m=6r$ and $\\alpha=1/3$, require equality within $r$ disjoint pairs. The correct size holds, yet the coordinated value is $(7/9)^r$ since a pair fails precisely on opposite forced signs.",
+  "focus": "Condition on the free coordinates. A fixed accepted word matches the remaining forced signs with the probability of one forced pattern. Counting the covered patterns gives the converse, and random accepted sets yield the opposite side of the transition.",
+  "start_page": 2,
+  "start_heading": "What single-test acceptance probabilities determine in classical parallel verification",
+  "primary": "papers/parallel-outcomes/main.pdf",
+  "reading_copy": "F18.pdf",
+  "pages": 5,
+  "papers": [
+    {
+      "path": "papers/parallel-outcomes/main.pdf",
+      "title": "What single-test acceptance probabilities determine in classical parallel verification",
+      "start": 2,
+      "end": 5,
+      "document": "parallel-outcomes"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/parallel-outcomes/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay",
+    "python -B verify.py --supplementary"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/2611.26951v1#page=22",
+    "https://arxiv.org/abs/2611.26951v1",
+    "https://arxiv.org/abs/1104.1140v2",
+    "https://doi.org/10.1007/BF02762891"
+  ],
+  "associated_identifiers": [
+    "F17"
+  ],
+  "source_sha256": "a81ce5bb2511b75983efeeca33eca7e1da49dff6a5702f80cfe24188ab642ba9",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-F18",
+  "scope": "Failure refers to missing a joint acceptance set. It does not mean the union of single-test rejections. Coordinatewise increasing rewards have a different product law. For $m=6r$ and $\\alpha=1/3$, require equality within $r$ disjoint pairs. The correct size holds, yet the coordinated value is $(7/9)^r$ since a pair fails precisely on opposite forced signs.",
+  "article_pages": 1,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "The comparison uses the independent-test setting of Molina and Watrous and the random-set perspective of Artstein. Canonne et al. motivate the verification question. Here one classical prover coordinates responses to a nonmonotone reward.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F18/papers/parallel-outcomes/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "F18.pdf",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/parallel-outcomes/main.pdf",
+    "papers/parallel-outcomes/main.tex",
+    "proofs/example.py",
+    "proofs/independent.json",
+    "proofs/independent.py",
+    "reader.html",
+    "record.json",
+    "repro/payoffs/codes.json",
+    "repro/payoffs/repetition.json",
+    "repro/payoffs/verify-codes.py",
+    "repro/payoffs/verify-repetition.py",
+    "repro/receipts/S028-recalculation.txt",
+    "repro/receipts/payoffs/verify-codes.py.txt",
+    "repro/receipts/payoffs/verify-repetition.py.txt",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "The transition describes a maximum over acceptance sets of fixed cardinality. The disjoint-pair example can fall below it. The finite dual-word sum bounds failure from above and has minimum nonzero weight 51.",
+  "checks": "CHECKS.json",
+  "read_sha256": "604f8e1b8519ab724cff18fd05e94635ba303b7df81385796fc2e45dcc27ac24",
+  "article_source_sha256": "5085930bf661e201414e64949538f8ab9285289af281e380656d9ce4b94b572f",
+  "article_pdf_sha256": "f749b63203183cf45221100c80d354fb97ae99ab441752f502b165897363699c",
+  "build_report": "BUILD-REPORT.json"
+}

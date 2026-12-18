@@ -1,0 +1,1 @@
+constants exact, 5 quadratures, 20 matrix cases. Max raw gap 4.000000000000013

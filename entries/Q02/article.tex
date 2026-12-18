@@ -1,0 +1,92 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Unrestricted physical success probabilities for finitely many keys},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{Q02-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-Q02}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Unrestricted physical success probabilities\\ for finitely many keys}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+For a uniformly chosen key, the optimal physical probability of joint success is $p_K=(1+1/\sqrt K)/2$ for $1\le K\le70$. We give an attaining strategy and verify matching upper bounds by finite moment certificates.
+\end{abstract}
+
+\section{Mathematical setting}
+For the base game let $\Gamma_1,\ldots,\Gamma_K$ be pairwise anticommuting Hermitian involutions on a $d$-dimensional space. They are traceless by conjugation when $K\ge2$. For a one-key encoding we require $\operatorname{Tr}\Gamma_1=0$. A uniform sign $b$ is encoded as $(I+b\Gamma_i)/d$. Before the key $i$ is disclosed, a channel distributes two registers. After learning it, both noncommunicating receivers must output $b$. With uniform keys the reference probability is $p_K=(1+1/\sqrt K)/2$. With prior $\pi$ it is $(1+\|\pi\|_2)/2$. A relaxation can give an upper bound without giving a realizable strategy.
+
+\section{Argument}
+For $K\ge2$ a top eigenstate of $\sum_i\Gamma_i$ and two constant answers attain the benchmark in monogamy. In encryption, measure $\sum_i\Gamma_i/\sqrt K$ before disclosure and distribute its sign. Both reductions are proved in \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q02/papers/level-two/main.pdf}{the level-two analysis}. For one key measure the sole generator, taken traceless for normalized ciphertexts. The moment certificates give the reverse inequality. The third-level certificate covers 8 through 40 and the fourth-level check reconstructs the dual products for each of 41 through 70. For each of those thirty instances the reconstruction tests 715,082 terms, 3,099 identities and 610 strict rows. These are finite algebraic checks. Applying the moment representation to every physical strategy is the mathematical upper-bound step.
+
+Conway's public manuscript of 13 December 2026, Theorem 1(1) on page 8, gives the sign condition $(K-2)(1-2\gamma)\le2\sqrt K$. With zero noise it becomes $K^2-8K+4\le0$ for $K\ge2$. Hence the integer range is two through seven. Conway credits Botteron et al. for the earlier noiseless argument. Its displayed identity does not establish 8 through 70.
+
+\section{Scope and limitations}
+The fourth-level gap at 71 marks the end of this proof of physical equality. It supplies no physical violation at 71. Our level-four proof stops at 70. The comparison below accounts for the subsequent degree-five certificate. The trivial one-key case is treated separately.
+
+\section{Computational evidence}
+For the upper bound use the third-level data through 40 and the three local dual archives for 41 to 70. The endpoint has its own verification command. The lower bound is analytic.
+
+\section{Relation to prior work}
+Botteron et al., Section 4.2 and Theorem 9, already prove the noiseless bound through seven keys. Conway's Theorem 1(1) explicitly extends their identity to noise. Botteron, Designolle and Fawzi report third-level numerical checks through forty. The claims for larger key counts rely on exact finite certificates~\cite{prior1,prior2,prior3,prior4}.
+
+Botteron~\cite{bot2026}, Theorem 4.1 and Appendix B.2, gives equality through 76 keys, with degree-five squares for 71 through 76. Our fourth-level proof ends at 70. Combining the two bounds with the construction in \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q01/article.pdf}{CRY-01-Q01} leaves 77 through 178 undecided by this comparison.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2,cry3,cry4,cry5,cry6}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{An Exact Sum-of-Squares Proof for the Eight-Observable Anticommuting Monogamy-of-Entanglement Game}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q02/papers/eight-observables/main.pdf}{CRY-01-Q02}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{An Exact Rational Certificate for the Nine-Observable Anticommuting Monogamy-of-Entanglement Game}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q02/papers/nine-observables/main.pdf}{CRY-01-Q02}, \emph{Cryptography, Volume I}.
+\bibitem{cry3} Yang-Guang Yang. \emph{Exact Certificates Through Sixteen Observables and a Strict Level-Two NPA Gap at Seventeen}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q02/papers/sixteen-observables/main.pdf}{CRY-01-Q02}, \emph{Cryptography, Volume I}.
+\bibitem{cry4} Yang-Guang Yang. \emph{Exact monogamy values through forty anticommuting tests via a level-three certificate}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q02/papers/forty-tests/main.pdf}{CRY-01-Q02}, \emph{Cryptography, Volume I}.
+\bibitem{cry5} Yang-Guang Yang. \emph{A length-four certificate and recovery of both sign registers for seventy anticommuting tests}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q02/papers/seventy-tests/main.pdf}{CRY-01-Q02}, \emph{Cryptography, Volume I}.
+\bibitem{cry6} Yang-Guang Yang. \emph{The exact level-two threshold for anticommuting encodings}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q02/papers/level-two/main.pdf}{CRY-01-Q02}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. \emph{Towards Unconditional Uncloneable Encryption}. \href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}. \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=12}{p. 12}, \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=17}{Section 4.2}, \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=21}{Theorem 9}.
+\bibitem{prior2} Pierre Botteron, Sébastien Designolle, Omar Fawzi. \emph{Pauli Encodings \& Unclonable Encryption}. \href{https://arxiv.org/abs/2607.28602v2}{arXiv:2607.28602v2 (2026)}. \href{https://arxiv.org/pdf/2607.28602v2\#page=24}{p. 24}, \href{https://arxiv.org/pdf/2607.28602v2\#page=22}{Proposition 5.14}.
+\bibitem{prior3} Clayton Conway. \emph{Exact Operator-Valued NPA Bounds and the 3-dB Unheralded Loss Cliff for Pauli Unclonable Encryption, with Typicality-Sliced Shortened-Hamming Thresholds for Noisy Certified Deletion}. \href{https://doi.org/10.5281/zenodo.25157931}{Zenodo, version 1.0.0 (2026), Theorem 1(1)}. \href{https://doi.org/10.5281/zenodo.25157930}{Concept record}.
+\bibitem{prior4} Miguel Navascués, Stefano Pironio, Antonio Acín. \emph{A convergent hierarchy of semidefinite programs characterizing the set of quantum correlations}. \href{https://arxiv.org/abs/0803.4290}{arXiv:0803.4290 (2008)}.
+\bibitem{bot2026} Pierre Botteron. \emph{The Anticommuting Candidate for Unclonable Encryption Is Insecure}. \href{https://arxiv.org/abs/2612.27196v1}{arXiv:2612.27196v1 (2026)}.
+\end{thebibliography}
+\end{document}

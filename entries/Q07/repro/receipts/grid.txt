@@ -1,0 +1,4 @@
+Exact nodal reconstruction 25921 nodes 40000 coefficients
+Maximum index 4 4 2 3
+Ceiling in units of 10^-15 537312762906904
+PASS old-state exclusion at K=179

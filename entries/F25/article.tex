@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Linear question length for Hamming balls of fixed radius},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{F25-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-F25}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{Linear question length\\ for Hamming balls of fixed radius}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+For all Hamming balls of fixed radius on $m$-bit words, normalized column games can preserve the exact value for every prior with question length $\Theta(m)$ per party at fixed answer length. At radius one, the minimum column dimension $d$ is four for $m=2,3$, and $5\le d\le7$ for $m\ge4$.
+\end{abstract}
+
+\section{Argument}
+Use the bounded Helly witness for an empty intersection of equal-radius Hamming balls due to Alon, Jin and Sudakov. Select a matrix avoiding the bad affine dependencies on each witness. The dimension bound is fixed with the radius, while the extension degree of the field supplies the necessary number of bits. The attached construction specializes the witness count and relations for radius one.
+
+For three bits, use a constant first coordinate followed by the membership bits for the balls centered at $0,1,2$. The eight triples form a permutation of the binary cube. Each ball becomes an affine plane and every soluble system of their equations over an extension field has a binary solution by elimination. The square of centers forces four columns to be independent. Here $d$ counts columns' coordinates over $\mathbb F_{2^a}$. A question has $ad$ bits per party.
+
+\section{Scope and limitations}
+The matrix may be chosen separately for each length. This is a nonuniform statement with constants depending on the radius. For $m\ge4$ at radius one the exact minimum is left undetermined.
+
+\section{Relation to prior work}
+The Helly theorem for Hamming balls is due to Alon, Jin and Sudakov. We use it as an input to the fixed-radius encoding argument~\cite{prior1}.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Compressing a hidden subset test without changing its value}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F25/papers/affine-games/main.pdf}{CRY-01-F25}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{Two exchanges for private verification of distribution farness}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F25/papers/staged-test/main.pdf}{CRY-01-F25}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Noga Alon, Zhihan Jin, Benny Sudakov. \emph{The Helly number of Hamming balls and related problems}. \href{https://arxiv.org/abs/2405.10275v2}{arXiv:2405.10275v2 (2024)}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1 @@
+-121/100 < expectation < -6/5 nonzero coefficients 87

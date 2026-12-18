@@ -1,0 +1,179 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Equality conditions, real measurements and biased branches for complementary helper states},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{rigidity-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 133}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{thm}{Theorem}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{Equality conditions, real measurements and biased branches for complementary helper states}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+We derive necessary conditions for equality in a complementary-source guessing problem and examine the role of auxiliary entanglement. The analysis distinguishes real measurements without a shared auxiliary system from measurements assisted by a shared pair.
+\end{abstract}
+
+\section*{Relation to prior work}
+The objective is that of the game studied by Botteron et al. The optimization fixes the pair of helper sources. Its conclusion is specific to that pair~\cite{prior1}.
+
+This supplement uses the sectors, row order and moment expansion of \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q28/papers/exact-optimum/main.pdf}{\emph{Exact optimality for complementary helper states with arbitrary shared entanglement}}. In Sections 1--2 the two sources $U,V$ are fixed and the parties have only their own labels. Arbitrary independent local ancillas can be absorbed in the binary effects. The six-by-six contractions $M,N$ then have scalar complex entries.
+
+\section{Necessary conditions for equality without shared ancillas}
+Use $A=M_{10,10}$, $B=N_{01,01}$, $x=M_{01,01}$, $y=N_{10,10}$, where the two scalar blocks are identified with their single entries. The weights in order $00,01,10,11$ are $(1,1/2,1/2,1/2)$. In the scalar case the budget of an ordered pair $(h,\ell)$ is
+\[
+ C_{h\ell}=\frac{w_h+w_\ell}{2}
+             \left(\|M_{h\ell}\|_F^2+\|N_{h\ell}\|_F^2\right).
+\]
+\begin{thm}
+If $p=17/32$, the two contractions $M,N$ are unitary. Their $00$ blocks coincide and are both $\mathrm i$ or both $-\mathrm i$. Sectors $00$ and $11$ are separately invariant under both matrices. On the middle sectors, $|x|=|y|=1/2$, and both $A$ and $B$ have singular values $1,1/2$ and diagonal entries $3/4,-3/4$ in that order.
+\end{thm}
+\begin{proof}
+All bounds in the budget argument must be saturated. Since every row and column weight is strictly positive, each row and column has squared norm one. Thus the contractions are unitary.
+
+For two distinct sectors charge both directions of their joint terms together. If $m,n$ are the Frobenius norms of the corresponding two blocks taken together for $M,N$ respectively, then Cauchy--Schwarz gives a contribution at most
+$\sqrt{d_M d_N}\, mn$, using the multiplicities in the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q28/papers/exact-optimum/main.pdf}{companion paper}. For one sector equal to $00$ the coefficient $\sqrt{d_M d_N}$ is at most $\sqrt2<3/2=w_h+w_\ell$. Hence the budget strictly exceeds the contribution unless $m=n=0$. This isolates $00$. Its two entries $\alpha,\beta$ are unimodular, and its contribution is $\Re(-\alpha\beta+\alpha\bar\beta)=2\Im\alpha\,\Im\beta$. Equality with its budget of two proves the asserted phase condition.
+
+\newpage
+For a middle diagonal pair the estimate used there follows directly from
+\[
+ D_y=\begin{pmatrix}1&y\\-\bar y&-1\end{pmatrix},\qquad
+ \Re\Tr(D_y^* A)=
+ 1+|y|^2+\tfrac12\|A\|_F^2-\tfrac12\|D_y-A\|_F^2 .
+\]
+As $D_y$ has singular values $1+|y|$ and $1-|y|$, its distance in Frobenius norm to the contractions is $|y|$. The unique closest contraction is obtained by clipping the top singular value to one. In singular-vector coordinates the first diagonal entry alone must incur squared distance at least $|y|^2$, with equality only at one when $y\ne0$. All other entries must agree with the target. When $y=0$ simply $A=D_y$. Consequently
+\[
+ A=\operatorname{diag}(1,-1)\left[
+   (1-|y|/2)I+\tfrac12\begin{pmatrix}0&y\\ \bar y&0\end{pmatrix}\right].
+\]
+The same assertion holds for $B,x$.
+
+For distinct nonzero sectors $h,\ell$ both multiplicities are one. Saturation forces $m=n$ in the preceding Cauchy--Schwarz argument. Thus summing the off-diagonal squared norms incident to $01$ gives the same number for $M$ and $N$. By unitarity, after division by two these numbers are
+\[
+               1-|x|^2=2-\|B\|_F^2=2|x|-|x|^2 .
+\]
+Thus $|x|=1/2$. The same calculation at $10$ gives $|y|=1/2$.
+
+Finally the expansion uses only the off-diagonal entries of each of the two-by-two blocks $M_{10,11},M_{11,10}$, since $j$ flips. Every unused entry carries a strictly positive squared-norm cost, so both of these blocks have zero diagonal. But $M_{10,11}M_{10,11}^*\preceq I-AA^*$, which has rank one and a spanning vector with both entries nonzero, by the displayed formula for $A$. Each column of $M_{10,11}$ must belong to that range. Its zero diagonal forces the whole block to vanish. The reverse block follows from $I-A^*A$. Similarly the two blocks of $N$ between $01$ and $11$ vanish, using $B$ and the flip of $k$. Equality of the paired Frobenius norms now forces the remaining couplings to $11$ to vanish.
+\end{proof}
+
+\section{A gap for real measurements without shared auxiliary systems}
+If both $M,N$ are real, the $00$ diagonal term is zero for every choice of the two entries. Replace $w_{00}$ by $\sqrt2-1/2$, leaving the other weights unchanged. For distinct sectors the scalar estimate above still works since $w_h+w_\ell\ge\sqrt{d_M d_N}$. The diagonal estimates at the three other sectors are unchanged. Hence
+\[
+ 8(4p-1)\le 7-2(3/2-\sqrt2)+2=6+2\sqrt2,
+ \qquad p\le\frac{7+\sqrt2}{16}<\frac{17}{32}.
+\]
+This bound also holds for a mixture of real strategies using shared classical randomness, by averaging.
+
+\newpage
+\section{One shared pair suffices for realification}
+With an extra shared pair of real qubits one can realize $17/32$ with real local measurements. For each original complex reflection $P=P_{\rm r}+\mathrm i P_{\rm i}$ use
+\[
+ P'=P_{\rm r}\otimes I+P_{\rm i}\otimes J,\qquad
+ J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}
+\]
+and similarly for $Q$. This real matrix representation preserves multiplication and takes adjoints to transposes, so the new matrices are real symmetric reflections. Share $(\ket{00}-\ket{11})/\sqrt2$. The one-sided expectations of $J$ vanish and that of $J\otimes J$ is $-1$. On the two real source vectors all three original expectations are therefore exactly reproduced. The absence of a shared auxiliary state matters in the preceding real upper bound. This realification is for the two-source guessing measurements. The original ciphertexts can contain complex entries.
+
+\section{Nonuniform branch probabilities}
+Allow arbitrary auxiliary entanglement again. For probability vectors $u=(u_0,u_1)$ and $v=(v_0,v_1)$ prepare
+\[
+ U_u=\frac1{\sqrt2}\sum_{j=0}^1\ket j
+   \big(\sqrt{u_0}\ket{0,j}+\sqrt{u_1}\ket{1+j,2+j}\big),\qquad
+ V_v=\frac1{\sqrt2}\sum_{k=0}^1\ket{x_k}
+   \big(\sqrt{v_0}\ket{k,0}+\sqrt{v_1}\ket{2+k,1+k}\big).
+\]
+Write $\gamma_{st}=4u_s v_t$. In the expansion of $8(4p-1)$ every joint term between sectors $h,\ell$ gains a factor $\sqrt{\gamma_h\gamma_\ell}$, and a single term in a sector gains the factor for that sector. Change each row or column price $w_h$ to $\gamma_h w_h$. The two Cauchy--Schwarz inequalities for each ordered pair are unchanged after scaling the two costs separately. In detail, for $X=X_j$ and $Y=Y_j$ the first is
+\[
+ \sqrt{\gamma_h\gamma_\ell}|\varphi(XY)|
+ \le \frac{\gamma_h w_h}{d_M}\varphi(XX^*)
+   +\frac{\gamma_\ell w_\ell}{d_N}\varphi(Y^*Y) .
+\]
+Use the other order for the second. Zero weights require no division. The middle diagonal estimates are multiplied by $\gamma_{01}$ and $\gamma_{10}$ respectively. The budgets and the two additive terms give
+\[
+ 8(4p-1)\le 2\gamma_{00}+\tfrac52(\gamma_{01}+\gamma_{10})+2\gamma_{11},
+ \qquad p\le \frac12+\frac{u_0v_1+u_1v_0}{16}.
+\]
+Thus the $17/32$ bound holds whenever $(2u_0-1)(2v_0-1)\ge0$, with a strict improvement whenever the product is positive. This argument alone leaves opposite nonzero biases open.
+
+\newpage
+\section{All branch biases without a shared auxiliary state}
+For scalar contractions $M,N$ a stronger estimate holds, including opposite biases:
+\begin{equation}\label{allbias}
+                 p\le\frac12+\frac{\sqrt{u_0u_1 v_0v_1}}{8}
+                   \le\frac{17}{32}.
+\end{equation}
+This also covers private ancillas and shared classical randomness. A nonzero bias on either source makes the last comparison strict.
+
+\begin{proof}
+Let $\ell_*$ be the lighter of sectors $01$ and $10$ in the weights $\gamma_\ell$, breaking ties arbitrarily. Write $h_*$ for the other middle sector. Put
+\[
+ r_h=\sqrt{w_h\gamma_h},\qquad
+ s_h=\begin{cases}
+ (1-r_{\ell_*}/r_h)_+&r_h>0,\\
+ 0&r_h=0.
+ \end{cases}
+\]
+Consider the unnormalized vector obtained by multiplying the source amplitudes in each sector $h$ by $s_h$. Its squared norm is $\sum_h\gamma_h s_h^2/4$. If $\ell_*=01$, the expectation of $T$ in this vector is zero. Indeed only sector $01$ contributes to that single moment and $s_{01}=0$. To see that this persists under rescaling, matching the unchanged Bob label forces $s=s'=0$ and $t=t'$ in the original branch notation, and the two $k$ signs cancel in sector $00$. If $\ell_*=10$, the expectation of $J$ is zero by the corresponding argument. Since $J,T$ are commuting Hermitian contractions, $J+T+JT\preceq I+2T$ and $J+T+JT\preceq I+2J$ by positivity of $(I-J)(I+T)$ and $(I-T)(I+J)$. Consequently this unnormalized vector contributes at most $2\sum_h\gamma_h s_h^2$ to the scaled expression $8(4p-1)$.
+
+Subtract that quadratic form from the original one. The remaining diagonal terms carry factors $\gamma_h(1-s_h^2)$. The remaining terms between distinct sectors $h,\ell$ have factor $\sqrt{\gamma_h\gamma_\ell}(1-s_h s_\ell)$. Use the scalar budgets with prices $r_h^2(1-s_h^2)$. Indeed the map $r\mapsto(r-r_{\ell_*})_+$ is 1-Lipschitz, so
+\[
+ |r_hs_h-r_\ell s_\ell|\le|r_h-r_\ell|\quad\Longrightarrow\quad
+ r_h^2(1-s_h^2)+r_\ell^2(1-s_\ell^2)\ge2r_h r_\ell(1-s_hs_\ell).
+\]
+The last quantity dominates $\sqrt{d_M d_N\gamma_h\gamma_\ell}(1-s_hs_\ell)$ by the multiplicity table. Thus the paired scalar estimate of Section 1 pays for every off-diagonal term. The diagonal estimates from the \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/Q28/papers/exact-optimum/main.pdf}{companion paper} scale directly. Adding back the subtracted part gives
+\[
+ 8(4p-1)\le 2\sum_h\gamma_h+
+ \tfrac12\big(\gamma_{\ell_*}+\gamma_{h_*}(1-s_{h_*}^2)\big)
+ =8+\sqrt{\gamma_{\ell_*}\gamma_{h_*}}.
+\]
+Here $\gamma_{h_*}s_{h_*}^2=(\sqrt{\gamma_{h_*}}-\sqrt{\gamma_{\ell_*}})^2$ since the two middle prices are equal before scaling. This proves \eqref{allbias}.
+\end{proof}
+The scalar estimates require charging each row and column together. With a nontracial auxiliary state, the two orders of an operator product need separate charges. The preceding argument does not settle that case for opposite biases.
+\begin{thebibliography}{99}
+\small
+\bibitem{prior1} Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. \emph{Towards Unconditional Uncloneable Encryption}. \href{https://doi.org/10.22331/q-2026-07-08-2157}{Quantum 10, 2157 (2026)}. \href{https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/\#page=12}{p. 12}.
+\end{thebibliography}
+\end{document}

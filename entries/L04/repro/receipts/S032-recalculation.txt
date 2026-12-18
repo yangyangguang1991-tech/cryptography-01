@@ -1,0 +1,1 @@
+{"entry": "L04", "example": [{"components": 2, "copies": 1, "success": "1/2"}, {"components": 4, "copies": 2, "success": "1/2"}, {"components": 8, "copies": 3, "success": "1/2"}, {"components": 16, "copies": 4, "success": "1/2"}, {"components": 32, "copies": 5, "success": "1/2"}], "verified": true}

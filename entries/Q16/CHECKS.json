@@ -1,0 +1,151 @@
+{
+  "identifier": "CRY-01-Q16",
+  "version": "1.0.0",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "node": "24.12.0",
+    "platform": "Windows",
+    "isolation": "Shared installed runtimes with a dedicated Python environment. User site, bytecode and optimization disabled. Fresh private working directory for every distinct command. No job uses an earlier run in place of execution."
+  },
+  "scope": "One replay per distinct argument vector. The replay_output path records this edition. Fixed input and reference files are preserved when needed by a proof. Computational checks have the scope described in REPRODUCE.md.",
+  "commands": [
+    {
+      "id": "C153",
+      "argv": [
+        "verify-clifford-stability.py"
+      ],
+      "suite": "stability",
+      "extended": false,
+      "output": "repro/receipts/stability/verify-clifford-stability.py.txt",
+      "published_reports": {
+        "clifford-stability-verification.json": "10b7ec036ad9650bf37b3057372bde5b046fe2eeda0352aefe6f95b27df4ea3b"
+      },
+      "status": "PASS",
+      "utc": "2026-12-18T20:57:38Z",
+      "end": "2026-12-18T20:57:48Z",
+      "code": 0,
+      "seconds": 9.953,
+      "program_sha256": "2378ec36a888e8ac2915ac87d3079c7e3f1dec62776850fc220ca95dfd46b425",
+      "generated": [
+        "clifford-stability-verification.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "e8c1fae32de91fc5a1982a40bdfe67a6adee48cf28a8043fbdc0170009d4fded",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/stability/verify-clifford-stability.py.txt",
+      "replay_sha256": "9e1b1bc1a939626cbe88d29b86ca823d65169aea305289f8523927a58bf97173",
+      "published_log_sha256": "9e1b1bc1a939626cbe88d29b86ca823d65169aea305289f8523927a58bf97173"
+    },
+    {
+      "id": "C177",
+      "argv": [
+        "verify-correlations.py"
+      ],
+      "suite": "matrix",
+      "extended": false,
+      "output": "repro/receipts/matrix/verify-correlations.py.txt",
+      "published_reports": {},
+      "status": "PASS",
+      "utc": "2026-12-18T20:58:31Z",
+      "end": "2026-12-18T20:58:40Z",
+      "code": 0,
+      "seconds": 9.266,
+      "program_sha256": "303fb008fb88e94590aa5c0a55397376f9629ad28cbf0f4353fbb9331753bba3",
+      "generated": [
+        "correlation-checks.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "735a68b219cfa5df55dec263873f9ee0087325f57984548efa09e79771953c72",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/matrix/verify-correlations.py.txt",
+      "replay_sha256": "6b5c7e9c786db3017e8719b804d943fe10347d19112ab25aaadad869784dd444",
+      "published_log_sha256": "6b5c7e9c786db3017e8719b804d943fe10347d19112ab25aaadad869784dd444"
+    },
+    {
+      "id": "C178",
+      "argv": [
+        "verify-moe-correlation-bessel.py"
+      ],
+      "suite": "correlation-audit",
+      "extended": false,
+      "output": "repro/receipts/correlation-audit/verify-moe-correlation-bessel.py.txt",
+      "published_reports": {
+        "moe-correlation-bessel-verification.json": "f3159e9141c5f5694821f78ca6802db7faabe11c0d6c21d8d0fcbaba1511c61e"
+      },
+      "status": "PASS",
+      "utc": "2026-12-18T20:53:15Z",
+      "end": "2026-12-18T20:53:43Z",
+      "code": 0,
+      "seconds": 28.5,
+      "program_sha256": "3594913b92673a3369fd78b4c1c223cf51ca15ed314eeb39450c893763dcb347",
+      "generated": [
+        "moe-correlation-bessel-verification.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "676ab171c8efbefe9716fa1e6302702aff78e87ae19f736a74fd9cbf0b9939b9",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/correlation-audit/verify-moe-correlation-bessel.py.txt",
+      "replay_sha256": "f3159e9141c5f5694821f78ca6802db7faabe11c0d6c21d8d0fcbaba1511c61e",
+      "published_log_sha256": "f3159e9141c5f5694821f78ca6802db7faabe11c0d6c21d8d0fcbaba1511c61e"
+    },
+    {
+      "id": "C179",
+      "argv": [
+        "verify-moe-qubit-padding.py"
+      ],
+      "suite": "correlation-audit",
+      "extended": false,
+      "output": "repro/receipts/correlation-audit/verify-moe-qubit-padding.py.txt",
+      "published_reports": {
+        "moe-qubit-padding-verification.json": "b52783e598279ce3ad4fd00fac8e4157419b85554e9fba78dd52abe5ee227504"
+      },
+      "status": "PASS",
+      "utc": "2026-12-18T20:59:26Z",
+      "end": "2026-12-18T20:59:29Z",
+      "code": 0,
+      "seconds": 3.25,
+      "program_sha256": "4af8878ddd088fdd512e57f4385c656c7fe3ca3aeeb211200b652cf9f3fdab44",
+      "generated": [
+        "moe-qubit-padding-verification.json"
+      ],
+      "compared": [],
+      "raw_log_sha256": "2339913baa437c88bd3343222189eafac258904a9d14fdd2c3dab02dffc5227a",
+      "temporary_paths_normalized": false,
+      "replay_output": "repro/receipts/correlation-audit/verify-moe-qubit-padding.py.txt",
+      "replay_sha256": "8c1586e3ad1240f0012d687604d55a44cbabd79b46199047e174a6bf4528ff3e",
+      "published_log_sha256": "8c1586e3ad1240f0012d687604d55a44cbabd79b46199047e174a6bf4528ff3e"
+    }
+  ],
+  "supplementary": [
+    {
+      "id": "Q16",
+      "check_id": "S010",
+      "command": "proofs/graph-svd.py",
+      "source": "ef7161235ef547404536d2da7838948dc4a229d1973fc8ccb54315fd98e7f20f",
+      "passed": true,
+      "code": 0,
+      "start": "2026-12-18T20:14:06Z",
+      "end": "2026-12-18T20:14:09Z",
+      "output": "repro/receipts/Q16-graph-svd.txt",
+      "log_sha256": "d0f2dea7cf8b9df4974402dbe46717fba83d93d3f3f824ef21737c7cb2d75b01",
+      "replay_output": "repro/receipts/Q16-graph-svd.txt",
+      "replay_sha256": "d0f2dea7cf8b9df4974402dbe46717fba83d93d3f3f824ef21737c7cb2d75b01"
+    },
+    {
+      "id": "Q16",
+      "check_id": "S011",
+      "command": "proofs/graph-theta.py",
+      "source": "7821a4855ed1f08b9012156546fb283d31ff95b50bcb0049d6ba519ede0b504b",
+      "passed": true,
+      "code": 0,
+      "start": "2026-12-18T20:14:02Z",
+      "end": "2026-12-18T20:14:06Z",
+      "output": "repro/receipts/Q16-graph-theta.txt",
+      "log_sha256": "d438722a49b0a0f9a6320668275f78d01bb6e73a13de5337aa4dc1f92ae37682",
+      "replay_output": "repro/receipts/Q16-graph-theta.txt",
+      "replay_sha256": "d438722a49b0a0f9a6320668275f78d01bb6e73a13de5337aa4dc1f92ae37682"
+    }
+  ]
+}

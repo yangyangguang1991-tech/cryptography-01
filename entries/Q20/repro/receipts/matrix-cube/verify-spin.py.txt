@@ -1,0 +1,1 @@
+{"verified": true, "weighted_star_vertices": 2032, "axis_vertex_types": 404, "rational_dense_frame_vertices": 336, "projection": {"quadratures": 32, "worst_scaled_deviation": 0.004692852, "right_angles": [{"m": 32, "scaled_error": 0.128733511}, {"m": 64, "scaled_error": 0.126848924}, {"m": 256, "scaled_error": 0.125458881}, {"m": 1024, "scaled_error": 0.125114511}]}}

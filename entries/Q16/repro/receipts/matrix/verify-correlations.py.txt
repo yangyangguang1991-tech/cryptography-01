@@ -1,0 +1,1 @@
+{'random_seed': 261211, 'operator_identities': 144, 'compressed_nuclear_bounds': 144, 'referee_axes': [3, 4, 5, 6], 'receiver_dimensions': [2, 3], 'tolerance': 2e-10}

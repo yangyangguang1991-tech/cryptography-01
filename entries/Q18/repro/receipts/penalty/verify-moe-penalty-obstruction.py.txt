@@ -1,0 +1,1 @@
+{"status": "PASS", "Gershgorin_rows": 40, "exact_excess_lower_bound": "1/25", "approx_excess": 0.0415293930626278, "approx_X": 4.969034292224865, "approx_Z": 3.8078286267610078, "original_conjecture_gap_lower_approx": 0.6952730360137062}

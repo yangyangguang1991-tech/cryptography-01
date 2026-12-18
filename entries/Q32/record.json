@@ -1,0 +1,121 @@
+{
+  "id": "Q32",
+  "title": "Direct Clifford encoding and storage for coherent branches",
+  "topic": "Quantum guessing, encryption and moment bounds",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "direct-encoding",
+    "complementary-labels",
+    "boolean-layers"
+  ],
+  "check_suites": [
+    "collective",
+    "basis",
+    "memory"
+  ],
+  "commands": [
+    {
+      "suite": "collective",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/collective/check.py.txt"
+    },
+    {
+      "suite": "collective",
+      "argv": [
+        "enhanced.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/collective/enhanced.py.txt"
+    },
+    {
+      "suite": "basis",
+      "argv": [
+        "verify.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/basis/verify.py.txt"
+    },
+    {
+      "suite": "memory",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/memory/check.py.txt"
+    },
+    {
+      "suite": "memory",
+      "argv": [
+        "physical.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/memory/physical.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. Towards Unconditional Uncloneable Encryption. Quantum 10, 2157 (2026)",
+      "url": "https://doi.org/10.22331/q-2026-07-08-2157"
+    },
+    {
+      "title": "Pierre Botteron, Sébastien Designolle, Omar Fawzi. Pauli Encodings & Unclonable Encryption. arXiv:2607.28602v2 (2026)",
+      "url": "https://arxiv.org/abs/2607.28602v2"
+    },
+    {
+      "title": "Botteron et al., Quantum 10, 2157, page 12",
+      "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    },
+    {
+      "title": "arXiv 2607.28602v2, page 24",
+      "url": "https://arxiv.org/pdf/2607.28602v2#page=24"
+    },
+    {
+      "title": "Pierre Botteron. The Anticommuting Candidate for Unclonable Encryption Is Insecure. arXiv:2612.27196v1 (2026)",
+      "url": "https://arxiv.org/abs/2612.27196v1"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 3.1",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=7"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 4.1",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=8"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 4.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=9"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Proposition 5.1 and Theorem 5.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=10"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Appendix A",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=16"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Appendix B.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=18"
+    }
+  ],
+  "scope": "At $x=1/2$ the limiting expression is exactly $17/32$. The finite-key strict gain may tend to zero. This is a storage curve for the fixed representation and decoder, counted on full-rank spin input.",
+  "dependencies": [
+    "NumPy"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-Q32",
+  "collection_id": "CRY-01",
+  "statement": "In the designated coherent-branch encoding a separate shift register is unnecessary. Write $b\\ge1,c\\ge1/2$ for base-two log support-dimension budgets per key. Take the largest $x\\in[0,1/2]$ satisfying $1+H_2(x)\\le b$ and $1/2+x+H_2(x)\\le c$. For these budgets the optimal limiting score in this encoding is $1/2+(\\sqrt{1+32x(1-x)}-1)/64$.",
+  "relation_to_prior_work": "The encoding and moment framework follows Botteron and coauthors. The storage analysis restricts the admissible branch states and counts the specified local registers. The local data agree with Botteron's Appendix A as detailed in the complementary-labels paper. The memory statement here measures the actual supports in the specified encoding. Equivalence of the tables alone supplies no dimension converse.",
+  "additional_check": "S043",
+  "additional_checks": [
+    "S043"
+  ]
+}

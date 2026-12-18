@@ -1,0 +1,279 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={A logarithmic inequality at one site and its limits for the four-letter source},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{logarithmic-test-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 093}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\title{A logarithmic inequality at one site and its limits for the four-letter source}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+For the four-letter source we prove a logarithmic inequality for every pair of strictly positive scores at one site, including the endpoint $x=1$. The resulting harmonic inequality holds for products of positive single-site scores of arbitrary length. The logarithmic version fails even on products. More generally, for every fixed finite $x\ge1$ and every exponent $0<p<1$, the fractional-moment strengthening fails on explicit positive scores. In that construction the first moment tends to one. The harmonic question for unrestricted positive scores remains open here.
+\end{abstract}
+
+Our source model is the four-letter example of \href{https://crypto.ethz.ch/publications/files/RenWol03.pdf\#page=15}{Renner and Wolf, Section 5}, as studied in \href{https://arxiv.org/pdf/2308.09031v2\#page=16}{Khesin, Tung and Vedula, Section 7}.
+
+\section{Model and test}
+Use the source of Khesin, Tung and Vedula~\cite{ktv} with $x=8a$ finite, $x\ge1$. Divide the masses by $8(x+1)$. The two labels in parentheses are shared, and each bracketed label reveals its cell.
+\[
+\begin{array}{c|cccc}
+ X\backslash Y&0&1&2&3\\\hline
+ 0&1(0)&1(1)&x[02]&x[03]\\
+ 1&1(1)&1(0)&x[12]&x[13]\\
+ 2&x[20]&x[21]&2(0)&0\\
+ 3&x[30]&x[31]&0&2(1)
+\end{array}
+\qquad c=\frac1{x+1},\qquad\nu=1-c,\qquad\lambda=\nu-c .
+\]
+Call letters $0,1$ light and $2,3$ heavy. On a finite number of independent sites, $X,Y,Z$ denote words, with $Z$ the raw labels. For arbitrary strictly positive real scores $F(X),G(Y)$ put
+\[
+ \alpha=\E[F\mid Z],\qquad\beta=\E[G\mid Z],\qquad\gamma=\E[FG\mid Z],
+ \qquad S=\frac{\alpha+\beta}{2},\qquad H=\frac{S^2}{\gamma}.
+\]
+The harmonic question of~\cite{harm} asks whether $\E H\ge1$. This is a necessary condition for erasing the covariance of the two scores by a processing of $Z$. Indeed
+\[
+      1-\E H=\E\min_{h\in\R}\E[(1-hF)(1-hG)\mid Z] .
+\]
+At an erasing output one may evaluate the quadratic at the reciprocal conditional mean of $F$, giving expected value zero. This uses only the Markov property of the processing. Converting the scores to binary probabilities by nonconstant affine changes and using independent local coins preserves the covariance-erasure question. Passing this test alone does not establish erasure.
+
+\begin{thm}\label{one}
+At one site, $\E\log H\ge0$ for every $x\ge1$ and every pair of strictly positive scores.
+\end{thm}
+
+\section{Proof of the logarithmic inequality}
+The following elementary bound isolates the effect of the shared signs. All logarithms are natural.
+\begin{lemma}\label{scalar}
+For $k=69/100$, $p,q>0$, $0\le u,v<1$, and $\sigma\in\{-1,1\}$, put
+\[
+ A(p,u)=\frac{(1+p)\sqrt{(1+p)^2-p^2u^2}}{\sqrt p\,(1-u^2)^{1/4}}.
+\]
+Then
+\begin{equation}\label{bound}
+ \frac{A(p,u)A(q,v)}{8[1+pq(1+\sigma uv)]}\ge(1+k uv)^{-\sigma}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first record the three diagonal bounds, for $\sigma=0,1,-1$:
+\begin{equation}\label{diag}
+     A(p,u)^2(1+k u^2)^\sigma\ge 8[1+p^2(1+\sigma u^2)] .
+\end{equation}
+An exact small polynomial certificate is given below. To reduce the full inequality to these bounds, write $P=pq$, $w=uv$, and let $B$ be the left side of \eqref{bound} times $(1+kw)^\sigma$. By the zero-sign bound and Cauchy--Schwarz,
+\[
+   B\ge\frac{(1+P)(1+kw)^\sigma}{1+P(1+\sigma w)}.
+\]
+Thus if $B<1$ we have $w>0$. For $\sigma=1$ this requires $P>k/(1-k)$, and for $\sigma=-1$ it requires $P<k/(1-k)$.
+
+If $B<1$ somewhere, it attains a minimum below one in the interior. Indeed $A(p,u)^2/[8(1+p^2)]$ tends to infinity uniformly in $u$ as $p$ tends to zero or infinity. This follows on writing $y=\sqrt{1-u^2}$ and using
+\[
+      A(p,u)^2=\frac{(1+p)^2}{p}
+           \left(\frac{1+2p}{y}+p^2y\right)
+       \ge 2(1+p)^2\sqrt{1+2p}
+\]
+for large $p$, and the first summand for small $p$. For bounded $p$ bounded away from zero the same divergence holds as $u\to1$. The lower bound on $B$ above without the two factors $A/\sqrt{8(1+p^2)}$ and $A/\sqrt{8(1+q^2)}$ is at least $1/[2(1+k)]$, which proves compactness of the relevant sublevel sets away from these boundaries.
+
+At an interior minimum set $t=p/(1+p)$ and $L=t^2u^2/(1-t^2u^2)$. The derivatives of $\log A$ with respect to $\log p,\log u$ are respectively
+\begin{align*}
+ r&=2t-\tfrac12-(1-t)L
+     =\frac{P(1+\sigma w)}{1+P(1+\sigma w)},\\
+ g&=\frac{u^2}{2(1-u^2)}-L
+     =\sigma w\left[\frac P{1+P(1+\sigma w)}
+                          -\frac{k}{1+kw}\right].
+\end{align*}
+The final equalities follow from stationarity of $\log B$, so the same $r,g$ occur for $(q,v)$. For $\sigma=1$ we have $g>0$ from $P>k/(1-k)$. For $\sigma=-1$, if $g\le0$, then $t^2(2-u^2)\ge1$ and likewise for $(q,v)$. Hence both $p,q>1+\sqrt2$, contradicting $P<k/(1-k)$.
+
+For fixed $r$ we have $t=(r+1/2+L)/(2+L)$. Define $D=t^2(1+L)-L=\frac{t^2(1-u^2)}{1-t^2u^2}>0$. Then
+\[
+ g=L\left(\frac1{2D}-1\right),\qquad
+ \frac{dD}{dL}=(1-t)\left[\frac{2t(1+L)}{2+L}-(1+t)\right]<0 .
+\]
+Thus where $g>0$ it increases strictly with $L$. The common derivatives force equal $L$, then equal $t$, and hence $p=q$, $u=v$. This contradicts the corresponding diagonal bound.
+
+\paragraph{Exact certificate for \eqref{diag}.}
+Set $z=p/(1+p)$, $y=\sqrt{1-u^2}$ and
+\[
+ U=1-z^2+z^2 y^2,\quad W=169-69y^2,\qquad
+ V_\sigma=(1-z)^2+z^2(1+\sigma-\sigma y^2).
+\]
+Clearing the positive denominators gives the following polynomials on $[0,1]^2$:
+\[
+ P_0=100U-800z(1-z)yV_0,\quad
+ P_+=WU-800z(1-z)yV_+,\quad
+ P_-=100U-8Wz(1-z)yV_- .
+\]
+All have bidegree at most $(4,5)$. For $P=\sum a_{ij}z^iy^j$, use the coefficients
+\[
+   b_{rs}=\sum_{i\le r,\ j\le s} a_{ij}
+       \frac{\binom ri\binom sj}{\binom4i\binom5j}
+\]
+in the product Bernstein basis of degrees $4,5$. This formula follows by expanding each monomial in that basis. Nonnegative coefficients imply nonnegativity since the basis functions are nonnegative.
+
+For a completely specified finite verification, split the squares with the following addresses at both midpoints. The root address is $\varnothing$. Append the digit $i+2j$ for the child in half $i$ of the $y$ interval and half $j$ of the $z$ interval, numbering the lower half zero.
+\[
+\begin{array}{c|l|r}
+ &\text{addresses to split}&\text{terminal squares}\\\hline
+ P_0&\varnothing,2,3&10\\
+ P_+&\varnothing,2,23,3,32,321,3211,31,312,33,330,3300&37\\
+ P_-&\varnothing,1,13,133,1331&16
+\end{array}
+\]
+On every terminal square the thirty coefficients are nonnegative. This check needs only the following recurrence applied along each axis. For a coefficient list $b_0,\ldots,b_d$, take the first and last entries, then replace the list by the adjacent averages $(b_i+b_{i+1})/2$ until the list has length one, including that entry. The first entries in order and the last entries in reverse order give the two restricted coefficient lists by the Bernstein subdivision formula. The accompanying \texttt{check.py} performs all $1890$ terminal coefficient checks with exact fractions and verifies the address lists.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{one}]
+At $x>1$ the source is a mixture of the $x=1$ source with weight $2c$ and extra uniform private cells. The conditional law given any label is unchanged and the private cells have $H\ge1$ by the arithmetic--geometric mean inequality. It suffices to use $x=1$.
+
+Write the two light values of $F$ as $\mu(1\pm u)$, and those of $G$ as $\nu_0(1\pm v)$, using $u,v\in[0,1)$ and allowing either order. For a shared label let $e,f$ be the two scores at its common heavy letter. Choose $\sigma$ so the light product average at this label is $\mu\nu_0(1+\sigma uv)$. The two labels use opposite signs. On this shared label
+\[
+     H_{\rm sh}=\frac{(\mu+\nu_0+e+f)^2}{8[\mu\nu_0(1+\sigma uv)+ef]} .
+\]
+Group the four private labels with the same heavy letter with that shared label. The shared mass is $1/4$, and each private mass is $1/16$. The exponential of four times this group's contribution to $\E\log H$ equals
+\[
+ H_{\rm sh}\left(\prod_{\rm private\ in\ group}H\right)^{1/4}
+  = H_{\rm sh}
+     \frac{\sqrt{[(\mu+f)^2-\mu^2 u^2][(\nu_0+e)^2-\nu_0^2 v^2]}}
+          {4\sqrt{\mu\nu_0 e f}\,[(1-u^2)(1-v^2)]^{1/4}} .
+\]
+Bound $(\mu+\nu_0+e+f)^2$ below by $4(\mu+f)(\nu_0+e)$. Setting $p=\mu/f$, $q=\nu_0/e$ in Lemma~\ref{scalar} gives a lower bound $(1+kuv)^{-\sigma}$ for the last display. The two bounds multiply to one, proving the theorem. The two actual group factors can have product strictly greater than one. For $\mu=\nu_0=e=f=1$ and $u=v=1/2$, the shared factors are $8/9$ and $8/7$, each private geometric mean is $15/(8\sqrt3)$, and the total product is $25/21$.
+\end{proof}
+
+\section{Positive products and a failed tensorization}
+\begin{thm}\label{prod}
+For arbitrary length $n$ and positive single-site factors $F_i,G_i$, set
+$F=\prod_i F_i(X_i)$ and $G=\prod_i G_i(Y_i)$. Then $\E H\ge1$. At every fixed finite $x\ge1$ there are such products with $\E\log H<0$.
+\end{thm}
+\begin{proof}
+For one site put
+\[
+      l_i=\E\frac{\alpha_i\beta_i}{\gamma_i},\qquad
+      m_i=\sqrt{\E\frac{\alpha_i^2}{\gamma_i}\,
+                       \E\frac{\beta_i^2}{\gamma_i}},
+\]
+where the moments refer to the two local factors. Cauchy--Schwarz gives $m_i\ge l_i$. Minimizing $\E H$ for a single pair of scores over independent positive rescalings gives $(l_i+m_i)/2$ by minimizing the sum of a term linear in the scale ratio and one linear in its reciprocal. Theorem~\ref{one} and Jensen's inequality apply to every rescaling, so $(l_i+m_i)/2\ge1$. The moments factor across sites. Thus
+\[
+        \E H\ \ge\ \frac{\prod_i l_i+\prod_i m_i}{2}
+                    \ \ge\ \prod_i\frac{l_i+m_i}{2}\ \ge\ 1 .
+\]
+The middle inequality follows inductively from
+$(ab+AB)/2-(a+A)(b+B)/4=(A-a)(B-b)/4$ for $0\le a\le A$, $0\le b\le B$. This argument also works for products of independent blocks whenever each block passes the harmonic test at every positive rescaling.
+
+For the negative claim let every factor on both sides equal $(1,1,s,s)$ with $s>1$. At one site $\alpha_i\beta_i/\gamma_i$ equals $r=(1+s)^2/[2(1+s^2)]<1$ on shared labels and one on private labels. The variable $d_i=\tfrac12\log(\alpha_i/\beta_i)$ has mean zero and second moment $\nu(\log s)^2/4$. Consequently
+\[
+ \E\log H = nc\log r+2\E\log\cosh\left(\sum_i d_i\right)
+           \le nc\log r+\sqrt{n\nu}\log s .
+\]
+Here we used $\log\cosh z\le|z|$ and Cauchy--Schwarz. This bound is negative for all sufficiently large $n$. For example, $s=3$, $x=1$, $n=512$ suffice by $\log(4/5)\le-1/5$ and $\log3<2$.
+\end{proof}
+
+\paragraph{Entropy formulation.}
+For clarity about which stronger property fails, let $P$ denote the law on the supported cells and $D(\cdot\|P)$ relative entropy. For any finite source, the assertion $\E\log H\ge0$ for every positive $F,G$ is equivalent to the following. For each probability $\mu$ on $\operatorname{supp}P$ with $\mu_Z=P_Z$, there exist probabilities $\pi,\xi$ supported on the cells with
+\[
+  \pi_X=\mu_X,\qquad \xi_Y=\mu_Y,\qquad
+  (\pi_Z+\xi_Z)/2=P_Z,\qquad
+  D(\pi\|P)+D(\xi\|P)\le D(\mu\|P).
+\]
+Indeed for $F=\exp u$, $G=\exp v$, the conditional log-sum variational formula writes $\E\log\gamma$ as the supremum of
+$\mu_X u+\mu_Y v-D(\mu\|P)$ over $\mu_Z=P_Z$, where $\mu_X u$ denotes integration. The same formula, with a fair choice between the two scores, writes $2\E\log S$ as the supremum of
+$\pi_Xu+\xi_Yv-D(\pi\|P)-D(\xi\|P)$ over nonnegative measures with $\pi_Z+\xi_Z=2P_Z$, using $D(\pi\|P)=\sum\pi\log(\pi/P)$ even before normalization. Both minimum entropy costs at prescribed marginals are closed convex functions by compactness and convexity, with value $+\infty$ for infeasible marginals. Comparing the suprema in every direction is equivalent by finite-dimensional convex duality to comparing these costs in reverse order. At the prescribed marginals of a probability $\mu$ both measures automatically have mass one. Theorem~\ref{prod} therefore rules out tensorization of this entropy property.
+
+\section{Every smaller positive exponent fails}
+\begin{thm}\label{fraction}
+Fix any finite $x\ge1$. There is a sequence of positive word scores with $\E H\to1$ and, simultaneously for every $0<p<1$,
+\[
+                         \lim\E H^p<1 .
+\]
+\end{thm}
+\begin{proof}
+Write $C=(1,1,-1,-1)$. Let $k$ tend to infinity through odd integers and use $n$ independent blocks of length $k$, where $\theta=\nu^k$ and $n\theta^2\to\infty$, for example $n=\lceil\theta^{-3}\rceil$. In block $j$ let $P_j$ and $Q_j$ be the products of Alice's and Bob's class signs respectively. Fix $a>0$, set $t=a/\sqrt{n\theta}$ and take
+\[
+             2F-1=\prod_{j=1}^n(1+tP_j),\qquad
+             2G-1=\prod_{j=1}^n(1+tQ_j).
+\]
+We use sufficiently large $k$ so that $0<t<1$. These are shifted products over blocks.
+
+The block product $D_j=P_jQ_j$ is known to Eve and has mean $-\lambda^k$. At a shared site the individual class signs are fair conditional on the label. On an all-private block Eve sees both parities and they are opposite since $k$ is odd. Thus $U_j=\E[P_j\mid Z]=-\E[Q_j\mid Z]$ takes values $\pm1$ with probability $\theta/2$ each and zero otherwise. Define
+\[
+      A=\prod_j(1+tU_j),\qquad B=\prod_j(1-tU_j),\qquad
+      D=\prod_j(1+t^2 D_j).
+\]
+By independence of the blocks,
+\[
+       S=(2+A+B)/4,\qquad \gamma=(1+A+B+D)/4 .
+\]
+In particular $\gamma\ge1/4$. Since $nt^4=a^4/(n\theta^2)\to0$,
+\[
+    \log D=t^2\sum_jD_j+O(nt^4)\longrightarrow0
+             \quad\text{in probability}.
+\]
+The mean of the leading term is $-a^2(\lambda/\nu)^k\to0$ and its variance is at most $nt^4$.
+
+The characteristic function of $t\sum_j U_j$ at $s$ is
+$[1-\theta+\theta\cos(st)]^n\to e^{-a^2s^2/2}$. Also $t^2\sum_jU_j^2\to a^2$ in probability by the variance bound $nt^4\theta\to0$. Expanding $\log(1\pm tU_j)$ has total remainder bounded by a constant times $t^3\sum_jU_j^2$, which tends to zero in probability. Hence for a standard normal variable $N$,
+\[
+       (S,\gamma)\ \Longrightarrow\ (L,L),\qquad
+       L=\tfrac12+\tfrac12 e^{-a^2/2}\cosh(aN).
+\]
+Therefore $H$ converges in distribution to $L$. We have $H\le4S^2$ and
+\[
+          \E A^4=\E B^4=(1+6\theta t^2+\theta t^4)^n\le e^{7a^2}.
+\]
+The second moments of $H$ are uniformly bounded, so its moments of every order in $(0,1]$ converge to the corresponding moments of $L$. The limit is nonconstant and has mean one. Strict concavity gives $\E L^p<1$ whenever $0<p<1$.
+\end{proof}
+
+\paragraph{Scope and verification.}
+The last two theorems concern strengthenings of the harmonic inequality. They give no counterexample to the first-moment inequality or to Conjecture 7.1. Run \texttt{python -B check.py} for the exact Bernstein certificates and finite checks of the conditional formulas. The limiting argument uses the proof above.
+
+\begin{thebibliography}{9}
+\bibitem{ktv} A. B. Khesin, A. Tung and K. Vedula.
+\href{https://arxiv.org/pdf/2308.09031v2\#page=16}{New Properties of Intrinsic Information and Their Relation to Bound Secrecy}, Conjecture 7.1.
+\bibitem{harm} Yang-Guang Yang. \emph{A sharp tensor remainder and a harmonic test for the four-letter source}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K16/papers/harmonic-remainder/main.pdf}{CRY-01-K16}.
+\end{thebibliography}
+\end{document}

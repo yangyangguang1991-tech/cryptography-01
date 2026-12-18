@@ -1,0 +1,63 @@
+{
+  "id": "F17",
+  "title": "Single-prover parallel repetition and arbitrary rewards",
+  "topic": "Distribution testing, zero knowledge and communication",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "parallel-outcomes"
+  ],
+  "check_suites": [
+    "payoffs"
+  ],
+  "commands": [
+    {
+      "suite": "payoffs",
+      "argv": [
+        "verify-repetition.py",
+        "--write",
+        "replay.json"
+      ],
+      "extended": false,
+      "output": "repro/receipts/payoffs/verify-repetition.py.txt"
+    },
+    {
+      "suite": "payoffs",
+      "argv": [
+        "verify-codes.py",
+        "--write",
+        "computed.json"
+      ],
+      "extended": false,
+      "output": "repro/receipts/payoffs/verify-codes.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. Verification of Statistical Properties: Redefining the Possible. arXiv:2611.26951v1 (2026)",
+      "url": "https://arxiv.org/abs/2611.26951v1"
+    },
+    {
+      "title": "Abel Molina, John Watrous. Hedging bets with correlated quantum strategies. arXiv:1104.1140v2 (2011)",
+      "url": "https://arxiv.org/abs/1104.1140v2"
+    },
+    {
+      "title": "Zvi Artstein. Distributions of random sets and random selections. Israel Journal of Mathematics 46 (1983), 313–324",
+      "url": "https://doi.org/10.1007/BF02762891"
+    },
+    {
+      "title": "arXiv 2611.26951v1, page 22",
+      "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+    }
+  ],
+  "scope": "Independence of verifier experiments and the single-prover model matter. General rewards require the full set comparison. This argument does not solve multiprover parallel repetition.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-F17",
+  "collection_id": "CRY-01",
+  "statement": "One classical prover answers independent finite tests in parallel. For any coordinatewise nondecreasing reward the optimum is obtained by independent optimal play. For general rewards the stated inclusions hold for every collection of independent tests with the given acceptance intervals. Both bounds are sharp across such collections.",
+  "relation_to_prior_work": "Molina and Watrous study hedging in independently administered tests. Artstein gives the random-selection criterion. We use a single classical prover and ask which outcome laws and payoffs follow from individual acceptance intervals. Canonne et al. motivate the verification setting."
+}

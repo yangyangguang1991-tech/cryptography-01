@@ -1,0 +1,117 @@
+{
+  "id": "K21",
+  "title": "One-copy constants for complex phase tests",
+  "field": "Binarization, intrinsic information and processing channels",
+  "classification": "Scoped result",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "For one copy of the four-letter XOR source and arbitrary complex local functions $U,V$, the sharp factor comparing $|\\mathbb E[\\overline U V]|$ to $\\mathbb E|\\mathbb E[UV\\mid Z]|$ is $\\max(1,\\sqrt2/x)$ for $x>0$.",
+  "status": "Erasing a specific pair of bits with probability scores $F,G$ implies the factor-one inequality for $U=a+bF$ and $V=c+dG$ with complex coefficients. At $x=1$ the choice $U=V=(1,0,\\mathrm i/\\sqrt2,0)$ has ratio $\\sqrt2$, by cancellation on the shared labels. Its three noncollinear values preclude such an affine representation. The general sharp factor does not decide binary erasure. The multicopy result requires the stated restrictions on slices.",
+  "focus": "The absolute value is applied after summation within each flag. The two sharp branches meet at x equal to the square root of two. The one-site extremal test does not supply tensorization on two unrestricted complex words.",
+  "start_page": 3,
+  "start_heading": "The exact one-copy complex phase test for the four-letter source and extensions to nonproduct scores",
+  "primary": "papers/phase-test/main.pdf",
+  "reading_copy": "K21.pdf",
+  "pages": 20,
+  "papers": [
+    {
+      "path": "papers/phase-test/main.pdf",
+      "title": "The exact one-copy complex phase test for the four-letter source and extensions to nonproduct scores",
+      "start": 3,
+      "end": 7,
+      "document": "phase-test"
+    },
+    {
+      "path": "papers/complex-phases/main.pdf",
+      "title": "Complex phases as a test for conditional independence and a bound on classical secret-bit protocols",
+      "start": 8,
+      "end": 14,
+      "document": "complex-phases"
+    },
+    {
+      "path": "papers/small-leakage/main.pdf",
+      "title": "The sharp small-leakage constant for the complex phase test",
+      "start": 15,
+      "end": 20,
+      "document": "small-leakage"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/phase-test/main.tex",
+    "papers/complex-phases/main.tex",
+    "papers/small-leakage/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/2308.09031v2#page=16",
+    "https://arxiv.org/abs/2308.09031v2",
+    "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15",
+    "https://arxiv.org/abs/2607.25838v2",
+    "https://arxiv.org/abs/2612.06566v1"
+  ],
+  "associated_identifiers": [
+    "K22",
+    "K23"
+  ],
+  "source_sha256": "46b2f3b83a71df4c2873d5fd5feccad39d3c6b244b6e525038a77c92caf8e9e2",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-K21",
+  "scope": "Erasing a specific pair of bits with probability scores $F,G$ implies the factor-one inequality for $U=a+bF$ and $V=c+dG$ with complex coefficients. At $x=1$ the choice $U=V=(1,0,\\mathrm i/\\sqrt2,0)$ has ratio $\\sqrt2$, by cancellation on the shared labels. Its three noncollinear values preclude such an affine representation. The general sharp factor does not decide binary erasure. The multicopy result requires the stated restrictions on slices.",
+  "article_pages": 2,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "The source is due to Renner and Wolf and analyzed by Khesin, Tung and Vedula. We compare one-copy phase bounds with the secrecy criteria of Pauwels, Gisin and Renner and of Mishra and Senthilkumar.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K01/papers/one-letter/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K20/papers/harmonic-tail/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K21/papers/complex-phases/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K21/papers/phase-test/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K21/papers/small-leakage/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "K21.pdf",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/complex-phases/main.pdf",
+    "papers/complex-phases/main.tex",
+    "papers/phase-test/main.pdf",
+    "papers/phase-test/main.tex",
+    "papers/small-leakage/main.pdf",
+    "papers/small-leakage/main.tex",
+    "reader.html",
+    "record.json",
+    "repro/phase/check.py",
+    "repro/receipts/phase/check.py.txt",
+    "repro/receipts/sharpness/check.py.txt",
+    "repro/sharpness/check.py",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "Conjugation occurs on one side of the numerator only. The complex-valued test can annihilate the shared term. The dimension reduction here applies to one letter.",
+  "checks": "CHECKS.json",
+  "read_sha256": "a3a71459204000527afd60b669be40a9928040fc9d8de9716cef18d7cc5d6ddb",
+  "article_source_sha256": "f078f5fde60f7db8eb5e5229c5868b36b080eee2ab3b68cbe0a5cfce114fb97f",
+  "article_pdf_sha256": "bbf740d3f39aa5569296f616a74337b31c12ad516671012d02a41dc23cefe17f",
+  "build_report": "BUILD-REPORT.json"
+}

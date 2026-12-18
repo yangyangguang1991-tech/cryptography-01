@@ -1,0 +1,92 @@
+{
+  "id": "K26",
+  "title": "A strict advantage of three-copy mixtures over products",
+  "field": "Binarization, intrinsic information and processing channels",
+  "classification": "Limitation",
+  "version": "1.0.0",
+  "edition": "First edition",
+  "statement": "For $0<l\\le147000/228391$ put $\\tau=l/(1+\\sqrt{1+l^2}\\arctan l)$. A three-copy mixture has $C_3<C_1^3$, giving strict savings for every $n\\ge3$.",
+  "status": "This proof gives no two-copy strict inequality. It concerns the decomposition functional and leaves the all-blocklength binary source conjecture unresolved.",
+  "focus": "The signed change has zero matrix integral. On matching triples the odd length cancels both diagonals. The grid from index 237 through 294 supplies 58 interval bounds. The strict gain extends by the product construction for longer words.",
+  "start_page": 3,
+  "start_heading": "A strict three-copy improvement over the best one-copy mixture for absolute conditional products",
+  "primary": "papers/three-copies/main.pdf",
+  "reading_copy": "K26.pdf",
+  "pages": 8,
+  "papers": [
+    {
+      "path": "papers/three-copies/main.pdf",
+      "title": "A strict three-copy improvement over the best one-copy mixture for absolute conditional products",
+      "start": 3,
+      "end": 8,
+      "document": "three-copies"
+    }
+  ],
+  "tex_sources": [
+    "article.tex",
+    "papers/three-copies/main.tex"
+  ],
+  "commands": [
+    "python -B verify.py --replay"
+  ],
+  "references": [
+    "https://arxiv.org/pdf/2308.09031v2#page=16",
+    "https://arxiv.org/abs/2308.09031v2",
+    "https://crypto.ethz.ch/publications/files/RenWol03.pdf#page=15"
+  ],
+  "associated_identifiers": [],
+  "source_sha256": "b4b47a50a2babe76ff039fb2347c1809528bfa74eaeec64fe818b44dc003fd70",
+  "project": "Information and Computation: Classical and Quantum",
+  "collection": "Cryptography, Volume I",
+  "collection_id": "CRY-01",
+  "global_id": "CRY-01-K26",
+  "scope": "This proof gives no two-copy strict inequality. It concerns the decomposition functional and leaves the all-blocklength binary source conjecture unresolved.",
+  "article_pages": 2,
+  "article": "article.pdf",
+  "article_source": "article.tex",
+  "relation_to_prior_work": "The source is due to Renner and Wolf. Khesin, Tung and Vedula study its binarizations. The comparison distinguishes a joint mixture on three copies from products of one-copy mixtures.",
+  "collection_references": [
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K24/papers/continuous-mixtures/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K25/article.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K25/papers/sharp-comparison/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K25/papers/slope-mixture/main.pdf",
+    "https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/K26/papers/three-copies/main.pdf"
+  ],
+  "supporting_files": [
+    ".gitattributes",
+    ".gitignore",
+    "BUILD-REPORT.json",
+    "BUILD.md",
+    "CHECKS.json",
+    "CITATION.cff",
+    "EVIDENCE.md",
+    "K26.pdf",
+    "LICENSE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/MIT.txt",
+    "README.md",
+    "REFERENCES.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "RIGHTS.md",
+    "THIRD_PARTY.md",
+    "article.pdf",
+    "article.tex",
+    "papers/three-copies/main.pdf",
+    "papers/three-copies/main.tex",
+    "reader.html",
+    "record.json",
+    "repro/receipts/triple/check.py.txt",
+    "repro/receipts/triple/independent.py.txt",
+    "repro/triple/check.py",
+    "repro/triple/independent.py",
+    "requirements.txt",
+    "verify.py"
+  ],
+  "review_note": "Measures may have continuous support. The explicit strict saving at three copies extends by concatenation to every greater length. It leaves the two-copy question untouched.",
+  "checks": "CHECKS.json",
+  "read_sha256": "1a1b1cef83b1bdab747b37cd48a00087b23bd0e79a272d8fd5777d665b3a4c0c",
+  "article_source_sha256": "6bbbb663c7ee17def259cd72b492ee6ec46539bc582f89831d371cf760d8013b",
+  "article_pdf_sha256": "89861c5b543ffb00add39959a9da4894e8a09045a6909aa2e95c1defe508a897",
+  "build_report": "BUILD-REPORT.json"
+}

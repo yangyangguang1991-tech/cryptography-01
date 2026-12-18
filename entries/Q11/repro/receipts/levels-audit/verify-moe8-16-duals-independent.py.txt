@@ -1,0 +1,10 @@
+K= 8  exact upper bound K+2sqrt(K); ranks= [3, 3, 4, 4, 1, 2, 1, 1] ; principal minors= 76
+K= 9  exact upper bound K+2sqrt(K); ranks= [3, 3, 4, 4, 1, 2, 1, 1] ; principal minors= 76
+K= 10  exact upper bound K+2sqrt(K); ranks= [3, 3, 4, 4, 1, 2, 1, 1] ; principal minors= 76
+K= 11  exact upper bound K+2sqrt(K); ranks= [3, 3, 4, 4, 1, 2, 1, 1] ; principal minors= 76
+K= 12  exact upper bound K+2sqrt(K); ranks= [3, 3, 4, 4, 1, 2, 1, 1] ; principal minors= 76
+K= 13  exact upper bound K+2sqrt(K); ranks= [3, 3, 4, 4, 1, 2, 1, 1] ; principal minors= 76
+K= 14  exact upper bound K+2sqrt(K); ranks= [3, 3, 4, 4, 1, 2, 1, 1] ; principal minors= 76
+K= 15  exact upper bound K+2sqrt(K); ranks= [3, 3, 4, 4, 1, 2, 1, 1] ; principal minors= 76
+K= 16  exact upper bound K+2sqrt(K); ranks= [3, 3, 4, 4, 1, 2, 1, 1] ; principal minors= 76
+Wrote checks/levels-audit/moe8-16-duals-independent-verification.json

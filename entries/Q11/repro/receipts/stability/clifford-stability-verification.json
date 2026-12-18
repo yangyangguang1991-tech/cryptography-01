@@ -1,0 +1,182 @@
+{
+  "status": "PASS",
+  "arithmetic": "Gaussian integers and Fraction only",
+  "Clifford_relation_entries": 3560,
+  "spectral_states": 64,
+  "near_maximum_stability_cases": 64,
+  "sharp_equality_examples": [
+    {
+      "K": 3,
+      "lambda_max": "1/2",
+      "S": "3/2"
+    },
+    {
+      "K": 3,
+      "lambda_max": "4/5",
+      "S": "33/25"
+    },
+    {
+      "K": 3,
+      "lambda_max": "7/10",
+      "S": "71/50"
+    },
+    {
+      "K": 4,
+      "lambda_max": "1/2",
+      "S": "3/2"
+    },
+    {
+      "K": 4,
+      "lambda_max": "4/5",
+      "S": "33/25"
+    },
+    {
+      "K": 4,
+      "lambda_max": "7/10",
+      "S": "71/50"
+    },
+    {
+      "K": 5,
+      "lambda_max": "1/2",
+      "S": "3/2"
+    },
+    {
+      "K": 5,
+      "lambda_max": "4/5",
+      "S": "33/25"
+    },
+    {
+      "K": 5,
+      "lambda_max": "7/10",
+      "S": "71/50"
+    },
+    {
+      "K": 6,
+      "lambda_max": "1/2",
+      "S": "3/2"
+    },
+    {
+      "K": 6,
+      "lambda_max": "4/5",
+      "S": "33/25"
+    },
+    {
+      "K": 6,
+      "lambda_max": "7/10",
+      "S": "71/50"
+    },
+    {
+      "K": 7,
+      "lambda_max": "1/2",
+      "S": "3/2"
+    },
+    {
+      "K": 7,
+      "lambda_max": "4/5",
+      "S": "33/25"
+    },
+    {
+      "K": 7,
+      "lambda_max": "7/10",
+      "S": "71/50"
+    },
+    {
+      "K": 8,
+      "lambda_max": "1/2",
+      "S": "3/2"
+    },
+    {
+      "K": 8,
+      "lambda_max": "4/5",
+      "S": "33/25"
+    },
+    {
+      "K": 8,
+      "lambda_max": "7/10",
+      "S": "71/50"
+    },
+    {
+      "K": 9,
+      "lambda_max": "1/2",
+      "S": "3/2"
+    },
+    {
+      "K": 9,
+      "lambda_max": "4/5",
+      "S": "33/25"
+    },
+    {
+      "K": 9,
+      "lambda_max": "7/10",
+      "S": "71/50"
+    },
+    {
+      "K": 10,
+      "lambda_max": "1/2",
+      "S": "3/2"
+    },
+    {
+      "K": 10,
+      "lambda_max": "4/5",
+      "S": "33/25"
+    },
+    {
+      "K": 10,
+      "lambda_max": "7/10",
+      "S": "71/50"
+    }
+  ],
+  "qutrit_barrier": {
+    "rank": 3,
+    "K": 5,
+    "biases": [
+      "5/6",
+      "5/6",
+      "5/6",
+      "5/6",
+      "2/3"
+    ],
+    "squared_bias_sum": "29/9",
+    "uniform_single_receiver_success": "9/10",
+    "characteristic_polynomials": [
+      [
+        "1",
+        "1/6",
+        "-1/9",
+        "-1/54",
+        "0"
+      ],
+      [
+        "1",
+        "1/6",
+        "-1/9",
+        "-1/54",
+        "0"
+      ],
+      [
+        "1",
+        "1/6",
+        "-1/9",
+        "-1/54",
+        "0"
+      ],
+      [
+        "1",
+        "1/6",
+        "-1/9",
+        "-1/54",
+        "0"
+      ],
+      [
+        "1",
+        "0",
+        "-1/9",
+        "0",
+        "0"
+      ]
+    ],
+    "not_a_tripartite_MoE_counterexample": true
+  },
+  "scope": "Finite diagnostics; universal inequalities are established by the accompanying analytic proof",
+  "checker_sha256": "2378ec36a888e8ac2915ac87d3079c7e3f1dec62776850fc220ca95dfd46b425"
+}

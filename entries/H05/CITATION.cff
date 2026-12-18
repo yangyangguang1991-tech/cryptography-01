@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite CRY-01-H05 in Cryptography, Volume I. Cite the underlying papers separately."
+type: dataset
+title: "CRY-01-H05 — Exact simulation of full views from finite statistical experiments"
+version: "1.0.0"
+authors:
+  - family-names: "Yang"
+    given-names: "Yang-Guang"
+    orcid: "https://orcid.org/0000-0001-9236-7544"
+license:
+  - CC-BY-4.0
+  - MIT
+abstract: "Exact sequential simulation depends on directed support inclusion. A deterministic call cap additionally requires a nonzero common submeasure for every observable letter."
+url: "https://github.com/yangyangguang1991-tech/cryptography-01/tree/main/entries/H05"

@@ -1,0 +1,1 @@
+{"verified": true, "coherent_second": "1/2", "projected_second": "1", "score": "(3 sqrt(2) - 2)/4", "physical_bound": "73189883/131250000"}

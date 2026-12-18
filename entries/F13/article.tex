@@ -1,0 +1,81 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={A general transformation for malicious-verifier perfect zero knowledge},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{F13-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01-F13}}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]\linespread{1.055}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+
+\title{A general transformation\\ for malicious-verifier perfect zero knowledge}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+The conversion uses effective access to the bounded classical verifier, enough to enumerate its finite decision tree. Each isolated prover can evaluate cumulative masses of its own law and sample exactly. On rational grids finite enumeration supplies the bounded verifier's game value. Reference samples and delayed masking give exact simulation at increased resource cost. The relevant finite game values must be approximable effectively. The simulation guarantee covers the specified bounded classical deviations.
+\end{abstract}
+
+\section{Mathematical setting}
+In the distribution farness problem, the two sources are probability distributions $P,Q$ on a finite alphabet. Total variation is $\frac12\sum_x|P(x)-Q(x)|$. The promise separates a close case from a far case. The honest verifier accesses the distributions by sampling. A simulated full view includes the private randomness and sample record available to the verifier as well as the messages. Sample budgets and the adversary model are part of the statement.
+
+\section{Argument}
+A finite strategy table turns the bounded verifier into an acceptance function on a finite grid. The attached construction couples changes in input laws, encodes the finite computation and checks the joint distributions seen by the honest verifier and each isolated prover. Its replay tests local finite identities. For each pair the first masked vector revealed is uniform conditional on the information then available. When its partner is needed the simulator completes the prescribed XOR. Once both commitments are fixed, no independence between the two residual masks is assumed.
+
+\section{Scope and limitations}
+The finite bounds must be effective. Exact simulation means zero statistical distance. The compilation permits increased sample, communication and computational costs.
+
+\ifnum\value{page}=1\relax\newpage\fi
+\section{Relation to prior work}
+Canonne et al., Open Problem 2, motivate the stronger simulation requirement. Feige, Kilian and Naor introduced private simultaneous messages. The conversion assumes effective access to the bounded verifier~\cite{prior1,prior2}.
+
+\paragraph{Supporting manuscripts.} The detailed arguments and related results appear in~\cite{cry1,cry2,cry3,cry4}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cry1} Yang-Guang Yang. \emph{Compiling a bounded sampling verifier by private reference tables}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F13/papers/reference-tables/main.pdf}{CRY-01-F13}, \emph{Cryptography, Volume I}.
+\bibitem{cry2} Yang-Guang Yang. \emph{General Tolerant Farness Verification with Both Verifier and Prover Privacy}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F13/papers/both-privacy/main.pdf}{CRY-01-F13}, \emph{Cryptography, Volume I}.
+\bibitem{cry3} Yang-Guang Yang. \emph{Five-Round Honest-Verifier Statistical Zero Knowledge for General Tolerant Farness Verification}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F13/papers/five-rounds/main.pdf}{CRY-01-F13}, \emph{Cryptography, Volume I}.
+\bibitem{cry4} Yang-Guang Yang. \emph{One-Round Statistical Zero Knowledge for Farness of Flat Distributions}. \href{https://github.com/yangyangguang1991-tech/cryptography-01/blob/main/entries/F13/papers/flat-inputs/main.pdf}{CRY-01-F13}, \emph{Cryptography, Volume I}.
+\bibitem{prior1} Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. \emph{Verification of Statistical Properties: Redefining the Possible}. \href{https://arxiv.org/abs/2611.26951v1}{arXiv:2611.26951v1 (2026)}. \href{https://arxiv.org/pdf/2611.26951v1\#page=22}{p. 22}, \href{https://arxiv.org/pdf/2611.26951v1\#page=11}{Open Problem 2}.
+\bibitem{prior2} Uri Feige, Joe Kilian, Moni Naor. \emph{A minimal model for secure computation (extended abstract)}. \href{https://doi.org/10.1145/195058.195408}{STOC 1994, 554--563}.
+\end{thebibliography}
+\end{document}

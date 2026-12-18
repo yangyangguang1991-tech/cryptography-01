@@ -1,0 +1,254 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Two exchanges for private verification of distribution farness},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{staged-test-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 156}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Two exchanges for private verification of distribution farness}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+Two classical provers receive separate distributions. A verifier with sample access tests whether their total variation distance is at least $\epsilon_2$ or at most $\epsilon_1$. For any fixed positive gap and fixed positive errors we give two simultaneous question-and-answer exchanges, constant sample complexity, $O(\log k)$ total communication, honest-verifier statistical zero knowledge and perfect single-prover privacy. The answers cost $O(\log\log k\,\log\log\log k)$ bits as $k\to\infty$. Soundness also holds against entangled provers. The key step is a two-prover table game with an exact value for every conditional distribution of the hidden labels. A Fourier calculation bounds arbitrary cheating strategies without assuming that either prover formed a comparison correctly. The tables grow exponentially with the sample count.
+\end{abstract}
+
+\section{Model and result}
+We use Definitions 1.4, 1.6 and 1.7 of Canonne, Polgar, Singh, Thyagarajan and Yang \cite{CPSTY}, and address their Open Problem 4 in the arXiv version (Open Problem 3 in \cite{ECCC}). Merlin knows $p$, Nimue knows $q$, and both share a read-only uniform random tape independent of their inputs. Arthur has independent sample access to $p,q$ on $[k]$ and private random coins. The classical provers communicate only with Arthur. Each exchange below consists of a simultaneous question to each prover followed by their separate answers. Counting the two deliveries and their replies individually still gives a constant number of rounds.
+
+\begin{theorem}
+Fix $0\le\epsilon_1<\epsilon_2\le1$ and $0<\delta,\eta\le1$. Write $\gamma=\epsilon_2-\epsilon_1$, $\xi=\min\{1/4,\delta/4,\eta/4\}$ and
+\[
+             n=\left\lceil32\gamma^{-2}\ln(1/\xi)\right\rceil .
+\]
+There is a two-exchange protocol using $n$ samples from each distribution. For $\TV(p,q)\ge\epsilon_2$ it accepts with probability at least $1-\delta$, and for $\TV(p,q)\le\epsilon_1$ any provers, even sharing finite-dimensional entanglement, are accepted with probability at most $\delta$. Arthur's entire honest view on far instances can be simulated to distance at most $\eta$ with the same samples. Each honest prover has an exact simulator with its own input and sample access. For fixed parameters the communication is $O(\log(2k))$ and Arthur runs in polynomial time in $k$.
+\end{theorem}
+
+\newpage
+\section{A table game with an exact value}
+Let $V$ be a nonempty finite set of predictions, $b$ a hidden variable of any finite law, and $D_b\subseteq V$ the predictions deemed correct. Put $G=\F_2^h$. Draw $T\in G^V$ and $Z\in G$ independently and uniformly. For $r\in D_b$ put $S_r=T_r+Z$. Fill all remaining entries of $S$ independently and uniformly. Send $T$ to one player and $S$ to the other. For their answers $f(T),g(S)\in G$ the test is $f(T)+g(S)=Z$.
+
+\begin{lemma}\label{table}
+The maximum success probability for classical strategies, and also for finite-dimensional entangled strategies, equals
+\[
+       |G|^{-1}+(1-|G|^{-1})\max_{r\in V}\Pr(r\in D_b).
+\]
+\end{lemma}
+\begin{proof}
+For a lower bound both players read the same best entry. For the upper bound fix all independent strategy coins. For nonzero $a\in G$ put $F(T)=(-1)^{a\cdot f(T)}$ and $H(S)=(-1)^{a\cdot g(S)}$. Expand in the characters $(-1)^{\sum_r\alpha_r\cdot T_r}$ of the table group, using uniform probability normalisation. On each incorrect entry the two inputs are independent uniform values, so both corresponding frequencies must vanish. On a correct entry the two frequencies must coincide by averaging over $T_r$. Averaging over $Z$ forces their sum over entries to be $a$. Thus
+\[
+ \E F(T) H(S)(-1)^{a\cdot Z}=
+ \sum_{\alpha:\sum_r\alpha_r=a}
+  \widehat F(\alpha)\widehat H(\alpha)
+           \Pr\{\supp\alpha\subseteq D_b\}.
+\]
+All supports in this sum are nonempty. Each probability is bounded by the best single prediction success. By Cauchy--Schwarz and Parseval the sum of the absolute coefficient products is at most one. Expand the indicator of equality as the average over $a\in G$, using one for the trivial character. This proves the bound. A convex combination cannot increase the optimum.
+
+For entangled players purify their state to $|\psi\rangle$. For a nonzero character $a$, replace the two sign functions by
+\[
+ F(T)=\sum_y(-1)^{a\cdot y}E_y^T,\qquad
+ H(S)=\sum_y(-1)^{a\cdot y}D_y^S ,
+\]
+where $E^T,D^S$ are their answer measurements. These are Hermitian contractions because each is the difference of two positive operators summing to identity. Take the Fourier transforms of the vector-valued functions $(F(T)\otimes I)|\psi\rangle$ and $(I\otimes H(S))|\psi\rangle$. The correlation expansion now has inner products in place of coefficient products. Each sum of squared Fourier norms is at most one by Parseval. Cauchy--Schwarz gives the identical bound, attained by the classical strategy.
+\end{proof}
+The same lemma holds conditional on auxiliary data fixed before the tables are sampled. In that case the maximum uses the conditional law of $b$. The inputs to the two players must still be generated by the displayed experiment for that conditional law.
+
+\section{Hidden labels and quantisation}
+Arthur independently draws $X_i^0\sim p$, $X_i^1\sim q$ and a fair label $b_i$, for $1\le i\le n$. Put $x_i=X_i^{b_i}$, $x=(x_i)$ and $b=(b_i)$. In the first exchange he sends only $x$ to each prover. All samples, including the unused samples, remain in his view. Write
+\[
+          \theta=(2+\epsilon_1+\epsilon_2)/4,\qquad
+          D_b=\{r\in\F_2^n:|\{i:r_i=b_i\}|\ge n\theta\}.
+\]
+
+\newpage
+The mode prediction for one sample guesses the larger of $p(x_i)$ and $q(x_i)$ and has success probability $(1+\TV(p,q))/2$. Conditional on $x$, the hidden bits are independent. To maximise conditional probability of meeting the threshold, choose a mode separately on each coordinate. Indeed changing a coordinate to its mode increases the success parameter of one independent Bernoulli and cannot decrease an increasing event. Consequently on a near instance
+\begin{equation}\label{near}
+        \E_x\max_r\Pr(r\in D_b\mid x)
+        \le \exp(-n\gamma^2/8)\le\xi
+\end{equation}
+by the usual independent bounded-variable tail inequality, since the unconditional mode successes are independent and the gap to $\theta$ is at least $\gamma/4$.
+
+For honest predictions take a fixed rational $\rho$ with $\gamma/32\le\rho\le\gamma/16$ and define
+\[
+ Q(u)=
+ \begin{cases}
+  0,& u<\rho/k,\\
+  1+\lfloor \log_{1+\rho}(uk/\rho)\rfloor,&u\ge\rho/k .
+ \end{cases}
+\]
+Let $r_i=1$ if $Q(p(x_i))<Q(q(x_i))$ and $0$ otherwise. Only ties can lose to the mode. Ties below the cutoff lose at most $\rho/2$ in total, by summing $|p(j)-q(j)|/2$ over those symbols. For ties in a positive bin this sum is at most $\rho\sum_j\min(p(j),q(j))/2\le\rho/2$. The success gap above $\theta$ on far instances is thus at least $\gamma/4-\rho\ge\gamma/8$. Independence gives
+\begin{equation}\label{far}
+              \Pr(r\notin D_b)\le\exp(-n\gamma^2/32)\le\xi .
+\end{equation}
+In the protocol, neither prover needs to know this joint prediction. All threshold comparisons can use fixed public parameters. As usual, for noncomputable real promise constants one may first choose rational inner thresholds with strict slack, or hardwire the finitely many required integer cutoffs for fixed parameters.
+
+\section{First answers: a masked comparison}
+Take $d$ bits sufficient for the largest bin value, let $L$ be the least power of two at least $d+1$, and put $s=\lceil\log_2(nL/\xi)\rceil$. The provers share a uniform mask $w\in\F_2^n$. Their goal is to let Arthur reconstruct $j=r+w$ without revealing any other comparison data. The following procedure is independent across coordinates.
+
+For the coordinate under consideration, write $P,Q'$ for the $d$-bit bin indices held by Merlin and Nimue, with bits ordered from most significant to least. At position $a=1,\ldots,d$ use keys
+\[
+              P_{\le a},\qquad Q'_{<a}\,(1-Q'_a).
+\]
+At position $d+1$ use the complete strings $P,Q'$. Extra slots use two distinct dummy keys. There is exactly one slot of equal keys, namely the first difference or the complete-string slot on equality.
+
+\newpage
+At each slot assign every possible key an independent shared pair consisting of a uniform $s$-bit tag and a fair pad bit. Merlin sends the tag of his key and its pad bit added modulo two to $w_i+g_a$, with $g_a=1-P_a$ for the $d$ ordinary slots and zero for the other slots. Nimue sends her tag and pad bit unmodified. Reorder the slots on both lists by the same fresh uniform XOR shift of their $\log_2 L$-bit addresses. All random tables and shifts here are independent across slots or coordinates as applicable.
+
+Arthur requires a unique equal-tag slot for each coordinate and reads the sum of the two sent bits there as $j_i$. If this test fails he records a failure flag, uses $j=0$ and continues with the same message pattern, rejecting at the end. Reject malformed answers with the same convention. On honest messages a false tag match occurs anywhere with probability at most $n(L-1)2^{-s}\le\xi$. Absent such a collision the read vector is exactly $r+w$.
+
+\paragraph{Distribution of the first answers.}
+The equal-key location after the shift is uniform. Its common tag is uniform and its two bits are uniform subject to their sum being $r_i+w_i$. All pairs in all remaining slots are independent uniform strings, including coincidences by chance. This follows because different keys in a slot have independent entries, and pad bits hide every nonmatching payload even conditional on $w$. Averaging over $w$ makes the true pair of bits independent fair bits. Thus Arthur can simulate the first answers exactly, conditional on all his original samples and coins. He chooses one uniform location in each coordinate, puts a common random tag there, and samples all other tags and all bits independently.
+
+\section{Second exchange: opening one intersection}
+Use Lemma~\ref{table} with $V=\F_2^n$, $h=\lceil\log_2(1/\xi)\rceil$ and the actual $D_b$. Arthur draws the game tables and token after the first answers. Independently draw $u\in V$ uniformly and set $v=u+j$. Send $(u,T)$ to Merlin and $(v,S)$ to Nimue. Each prover individually receives a uniform pair, even given the entire shared tape, the sample questions and the first exchange. The possible dependence of the two questions on each other is part of Arthur's private-coin interaction.
+
+The provers share a fresh matrix of independent uniform pads $R_{a,c}\in G$ for $a,c\in V$. Merlin returns a row and Nimue a column,
+\[
+        U_c=T_{u+c+w}+R_{u,c}\quad(c\in V),\qquad
+        W_a=S_{a+v+w}+R_{a,v}\quad(a\in V).
+\]
+Arthur accepts exactly when all message formats and the first test pass and $U_v+W_u=Z$. No decision is sent back. The two pad lists intersect only at $(u,v)$. On honest, collision-free first answers we have $u+v+w=r$, so the sum at this intersection equals $T_r+S_r$.
+
+\newpage
+\section{Completeness, soundness and privacy}
+\paragraph{Completeness.}
+On a far instance, except with probability at most $2\xi$, there is no collision and $r\in D_b$ by \eqref{far}. At the intersection the secret token is then recovered with certainty.
+
+\paragraph{Soundness.}
+Condition only on the sent samples $x$, the first answers and the split addresses $u,v$ before sampling the game tables. The order of the independent address randomisation and the table experiment may be interchanged. Given $x$, the first answers and the post-measurement state are independent of the hidden labels, since no question has yet used them except through $x$. The random split preserves this conditional independence. In particular we have not conditioned on the unused samples or Arthur's original private labels.
+
+If the first test fails the protocol rejects. Otherwise, allow both provers to know both addresses for the purpose of upper bounding their success. Selecting entry $v$ on the first answer list of the second exchange and entry $u$ on the other gives local measurements for the table game. A malformed list can be replaced by a fixed answer for this upper bound. The residual joint state, even if entangled and dependent on the first exchange, is independent of the fresh tables and token. Lemma~\ref{table} and \eqref{near} bound the acceptance probability by $2^{-h}+\xi\le2\xi$. This proof does not use a commitment or a consistency assumption on either first answer.
+
+\paragraph{Simulation of Arthur's view.}
+The simulator samples the complete original verifier randomness, the original samples from both distributions, the first answers by their exact distribution above, the addresses, and the two tables exactly as Arthur would. To complete the view, draw independent uniform entries of $U,W$ except at the intersection, where one entry is uniform and the other fixed so that $U_v+W_u=Z$. Apply Arthur's actual decision rule, including the failure flag.
+
+For a collision-free honest first transcript with $r\in D_b$, this is exactly the conditional distribution of the second answers. Indeed every nonintersection pad appears once, and the shared pad at the intersection is uniform. This conclusion continues to hold given Arthur's tables and the first transcript. On the exceptional event we charge distance one. Coupling at the original samples, coins and first answers proves statistical distance at most $2\xi$ on every far instance. The simulator uses exactly $n$ samples of each type.
+
+\paragraph{Individual prover privacy.}
+Given its own distribution, an honest prover's simulator draws the sent samples by sampling fair labels and one sample of each type per coordinate. It draws the shared tape with its actual law, computes its own first answers, draws an independent uniform address and uniform table and computes its own final list. For Nimue, $u+j$ is uniform even conditional on the shared tape and the first answers. Also $S$ is uniform conditional on $b$, because correct entries are independent uniform values shifted by a common independent token, and other entries are fresh. Thus each local distribution is exact. These statements concern individual views. No simulator for the union of the two provers' views is claimed.
+
+\newpage
+\section{Costs and limits}
+The questions and answers together have length at most
+\[
+  2n\lceil\log_2 k\rceil+
+  2nL(s+1)+2n+4\cdot 2^n h
+\]
+bits on honest encodings, with fixed-length channels and the failure convention on other encodings. Each column of the quantised comparison has $O_\gamma(\log (2k))$ different bin values, so $d=O_\gamma(1+\log\log(2k))$. The total answer length is $2nL(s+1)+2\cdot2^n h$, which for fixed parameters is $O(\log\log k\,\log\log\log k)$ as $k\to\infty$. Thus the leading alphabet dependence comes from sending the sample indices. All masks, tags, address shifts and verifier game coins use finite strings of unbiased bits.
+
+Arthur takes time polynomial in $k$ for fixed promise and error parameters. The dependence on $n$ is large. The second questions contain $2^n$ entries per table, and a direct implementation of the shared pad array uses $4^n$ entries. This protocol trades that dependence for two simultaneous exchanges and a short soundness proof. It gives a constant sample count for each fixed positive $\eta$. It does not give perfect simulation for Arthur, malicious-verifier zero knowledge, or a bound uniform in $n$ that is polynomial in all the accuracy parameters.
+
+\paragraph{Winning independent table tests together.}
+For independent copies of the table experiment with respective groups $G_i$, let $b_i$ be the best single-label hit probability in copy $i$. Even allowing joint processing on each side, the maximum chance of passing every check is
+\[
+ \prod_i\big[|G_i|^{-1}+(1-|G_i|^{-1})b_i\big].
+\]
+Indeed, expand the indicator in the characters of the product group. For any answer character tuple $(a_i)$ the same orthogonality computation as for one copy forces matching question frequencies in each copy, summing within copy $i$ to $a_i$. A nonzero $a_i$ forces a nonempty support there. The joint multiplier is a product by independence of the hidden sets, bounded by $\prod_{i:a_i\ne0} b_i$. The two vector-valued transforms on the full question space still have squared norms summing to at most one, also for commuting measurements by applying both local contractions to the same state. Summing the resulting bounds over the answer characters gives the formula. Reading a best label in each coordinate attains it. This concerns independently generated games with no side information about their hidden sets.
+
+\paragraph{Small independent checks.}
+A verifier included in the source checks all $512^2$ pairs of nine-bit bin indices, all 256 deterministic response pairs for a one-bit table game with hidden label probabilities $3/5,2/5$ and exact guessing, and 128 settings of the masked row and column. In the game the best value is $64/80=4/5$, as predicted by Lemma~\ref{table}. The general bounds use the proofs above. To run the checks, extract the lines beginning with \texttt{\% JS } after the end of the document, remove the five-character prefix, save them as \texttt{staged-test.cjs} and run \texttt{node staged-test.cjs}.
+
+\begin{thebibliography}{9}
+\bibitem{CPSTY} C. L. Canonne, S. Polgar, A. V. Singh, S. A. Thyagarajan and J. Q. Yang.
+\href{https://arxiv.org/pdf/2611.26951v1}{Verification of Statistical Properties: Redefining the Possible}. arXiv:2611.26951v1, 20 November 2026. Definitions 1.4, 1.6, 1.7, Theorem 5.2 and Open Problem 4.
+\bibitem{ECCC} The same authors, \href{https://eccc.weizmann.ac.il/report/2025/199/revision/2/download/}{ECCC TR25-199, revision 2}. Section 5.2.1, Open Problem 3.
+\end{thebibliography}
+\end{document}
+% JS 
+% JS function verifyComparison(d){
+% JS  let n=1<<d,ct=0
+% JS  for(let p=0;p<n;p++)for(let q=0;q<n;q++){
+% JS    let match=[]
+% JS    for(let j=1;j<=d;j++){
+% JS        let x=p>>(d-j),y=(q>>(d-j))^1
+% JS        if(x===y)match.push(1-(x&1))
+% JS    }
+% JS    if(p===q)match.push(0)
+% JS    if(match.length!==1||match[0]!==Number(p<q))throw Error("comparator")
+% JS    ct++
+% JS  }
+% JS  return ct
+% JS }
+% JS function verifyFourier(t=1){
+% JS  // One hidden bit. Each query is a table of two bits.
+% JS  // Enumerate all local response functions and the two possible labels.
+% JS  let best=0,ct=0
+% JS  for(let f=0;f<16;f++)for(let g=0;g<16;g++){
+% JS    let w=0
+% JS    for(let b=0;b<=1;b++)for(let T=0;T<4;T++)for(let U=0;U<=1;U++)for(let rnd=0;rnd<=1;rnd++){
+% JS       let S=((U^((T>>b)&1))<<b)|(rnd<<(1-b))
+% JS       if((((f>>T)^(g>>S))&1)===U)w+=b===0?3:2
+% JS    }
+% JS    if(w>64)throw Error("soundness")
+% JS    best=Math.max(w,best);ct++
+% JS  }
+% JS  if(best!==64)throw Error("not tight")
+% JS  return {strategies:ct,best,total:80}
+% JS }
+% JS function verifyIntersection(){
+% JS  let ct=0
+% JS  for(let w=0;w<2;w++)for(let a=0;a<2;a++)for(let b=0;b<2;b++)for(let T=0;T<4;T++)for(let S=0;S<4;S++){
+% JS   let hist=Array(16).fill(0)
+% JS   for(let p=0;p<16;p++){
+% JS     let vec=0
+% JS     for(let j=0;j<2;j++)vec+=(((T>>(a^j^w))^(p>>(2*a+j)))&1)<<j
+% JS     for(let i=0;i<2;i++)vec+=(((S>>(i^b^w))^(p>>(2*i+b)))&1)<<(2+i)
+% JS     hist[vec]++
+% JS   }
+% JS   for(let s=0;s<16;s++){
+% JS     let good=(((s>>b)^(s>>(2+a))^((T^S)>>(a^b^w)))&1)===0
+% JS     if(hist[s]!==2*Number(good))throw Error("wrong masking")
+% JS   }
+% JS   ct++
+% JS  }
+% JS  return ct
+% JS }
+% JS console.log(verifyComparison(9),verifyFourier(),verifyIntersection())
+% JS

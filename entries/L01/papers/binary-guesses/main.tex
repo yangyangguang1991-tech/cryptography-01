@@ -1,0 +1,271 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[left=24mm,right=24mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered,colorlinks]{hyperref}
+\definecolor{iccqlink}{HTML}{005565}
+\definecolor{iccqink}{HTML}{213951}
+\hypersetup{pdfauthor={Yang-Guang Yang},pdftitle={Binary local simultaneous state discrimination for any number of players},pdflang={en-US},
+  pdfsubject={Cryptography, Volume I},allcolors=iccqlink}
+\renewcommand*{\HyperDestNameFilter}[1]{binary-guesses-#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Cryptography, Volume I}
+\fancyhead[R]{\small\textsc{CRY-01}\enspace$\cdot$\enspace Technical paper 009}
+\fancyfoot[L]{\footnotesize Yang-Guang Yang}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\footnotesize v1.0.0\enspace$\cdot$\enspace CC BY 4.0}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus 1pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\allowdisplaybreaks[1]
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries\color{iccqink}\@title\par}
+    \vspace{8pt}
+    {\large\@author\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-2.5ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalsize\bfseries}}
+\makeatother
+\renewenvironment{abstract}{\begin{quotation}\small\noindent\textbf{Abstract.}\enspace\ignorespaces}
+  {\par\end{quotation}}
+\newtheorem{theorem}{Theorem}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\cl}{\mathrm{c}}\newcommand{\ns}{\mathrm{ns}}\newcommand{\qu}{\mathrm{q}}
+\newcommand{\E}{\mathbb{E}}\newcommand{\Prb}{\mathbb P}
+\title{Binary local simultaneous state discrimination for any number of players}
+\author{\href{https://orcid.org/0000-0001-9236-7544}{Yang-Guang Yang}}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+A referee distributes classical observations of a hidden bit to an arbitrary finite number of separated players. They win if everyone guesses the bit. We prove that a shared classical threshold simultaneously attains the two upper bounds on the probabilities of unanimous answers set by the players' marginal distributions. This answers the arbitrary-player question in Section~1.2 of Escolà-Farràs et al.\ \cite{EF} and allows arbitrary finite observation alphabets. We also give an exact minimum-cut formula, a sharp bound for recovery of the parity of independent secrets, and an exact value when each marginal may vary by a prescribed amount. For additive noise we solve parity decoding at every block length. We prove finite-time equality with a prior guess for connected noisy sources and for full-rank joint quantum inputs, including entangled signals. For fair secrets the worst cutoff scales as the inverse smallest eigenvalue.
+\end{abstract}
+
+\section*{Relation to prior work}
+Majenz et al., Proposition 3.3, prove equality for two players with binary questions and a binary label. Escolà-Farràs et al., Theorem C.6, prove the corresponding result for three players with binary observations. We examine equality for one common binary label with arbitrary finite question sets and player count~\cite{MOST,EF}. The cut algorithm applies the flow and cut theorem of Ford and Fulkerson~\cite{extlit1}.
+
+\section{The binary guessing problem}
+Let $m\ge1$. The referee draws $(S,A_1,\dots,A_m)$ from any distribution on
+$\{0,1\}\times\mathcal A_1\times\cdots\times\mathcal A_m$, with finite $\mathcal A_j$.
+Player $j$ sees only $A_j$ and outputs $B_j\in\{0,1\}$. The winning event is $B_1=\cdots=B_m=S$.
+Any pre-shared resource is independent of the referee's draw. Write $\omega_\cl,\omega_\qu,\omega_\ns$ for optimal success with local classical strategies, shared entanglement, and no-signalling correlations respectively. Majenz et al.\ treated the two-player binary-input case \cite{MOST}. Theorem~C.6 of \cite{EF} covers three players with binary observations, and its authors explicitly ask about all numbers of players.
+\begin{theorem}\label{t:main}
+For every such source, $\omega_\cl=\omega_\qu=\omega_\ns$. In fact, for each no-signalling box one local random strategy dominates both unanimous output probabilities at every input tuple.
+\end{theorem}
+\begin{proof}
+Let $p_j(a_j)$ be the probability that player $j$ outputs one. No-signalling makes it a function of $a_j$ alone. At any $a=(a_1,\dots,a_m)$,
+\[
+ Q(1^m\mid a)\le \min_jp_j(a_j),\qquad Q(0^m\mid a)\le 1-\max_jp_j(a_j).
+\]
+Share a uniform $U$ in $[0,1]$ and let player $j$ output $\mathbf 1\{U\le p_j(a_j)\}$.
+The common initial intervals give the first bound with equality, and their complementary final intervals give the second with equality. Average over the source. Fixing a threshold with success at least its average gives a deterministic strategy. The inclusions of the three strategy classes give equality of the values.
+\end{proof}
+Pointwise domination here is by the single \emph{random} strategy. The fixed threshold is chosen for the given source. This is the binary \href{https://doi.org/10.1016/S0167-6687(02)00134-8}{comonotone coupling}; only the one-player marginal conditions enter the proof.
+\newpage
+\section{Exact optimization and a second proof}
+For each positive-mass atom $e=(s,a)$ let $w_e$ be its probability. Vertices carrying opposite labels conflict if their tuples share at least one coordinate, meaning $a_j=a'_j$ for some $j$. This defines a bipartite graph. A deterministic strategy's winning atoms form an independent set. Conversely, on an independent set every observation used by a given player has a consistent required answer. Assign those answers and extend arbitrarily elsewhere. Thus the classical optimum is the maximum independent-set weight.
+\begin{theorem}\label{t:cut}
+Let $M$ be the maximum total weight assignable to conflict edges, with the sum at each vertex $e$ at most $w_e$. Then
+\[
+                  \omega_\cl=\omega_\qu=\omega_\ns=1-M .
+\]
+For $N$ positive atoms the value can be computed by a network with at most $mN$ intermediate arcs and $N$ endpoint arcs.
+\end{theorem}
+\begin{proof}
+Use a source, the one-atoms, an intermediate vertex for each observed pair $(j,a_j)$, the zero-atoms, and a sink, in that order. Give each endpoint arc capacity $w_e$. Connect each one-atom to its observation vertices and each such vertex to every compatible zero-atom, with capacity $2$. The total mass is one. A minimum cut crosses only endpoint arcs. These cut endpoints cover all conflicts. Conversely, removing the endpoint arcs for any cover disconnects the source and sink, so a minimum cut costs at most that cover's weight. Flow decomposition identifies the maximum flow with $M$, including when a conflict shares several coordinates. The complement of a minimum cover gives a deterministic strategy of value $1-M$.
+
+For a direct no-signalling upper certificate let $z_e=Q(s^m\mid a)$. On every conflict edge $ef$ we have $z_e+z_f\le1$. Indeed, the shared observer must give opposite answers at the same local observation. For a maximizing flow decomposition $\lambda$, put $r_e=w_e-\sum_{f}\lambda_{ef}\ge0$. Then
+\[
+   \sum_e w_e z_e
+     =\sum_{ef}\lambda_{ef}(z_e+z_f)+\sum_e r_e z_e
+     \le M+(1-2M)=1-M .
+\]
+Thus the flow alone certifies the upper bound for every no-signalling strategy, independently of the threshold proof.
+\end{proof}
+For rational atom weights a flow and a cut of the same value give exact finite certificates. The time bound refers to an explicitly listed source distribution. The multipartite hypergraph games in \cite[Sec.~VI]{MOST} allow the hidden label to specify an entire hyperedge. Their complexity result covers growing secret alphabets.
+\paragraph{An ambiguity decomposition.}
+The same flow decomposes the source into balanced pairs of opposite labels with identical input for at least one player, and remaining single atoms. Each edge of weight $\lambda$ represents a pair of total mass $2\lambda$. The total mass of remaining atoms is $d=1-2M=2\omega_\cl-1$.
+\newpage
+\section{Guessing the parity of independent secrets}
+Let blocks $i=1,\dots,n$ be independent binary sources for the same $m$ players. There is no restriction on the joint distribution of the observations within each block. Each player may use their whole local list of observations at once; the new target is the single bit $\bigoplus_i S_i$. Write $d_i=2\omega_i-1$ for each block's optimal simultaneous bias.
+\begin{corollary}\label{c:xor}
+The optimal parity guessing probability satisfies
+\[
+                    2\omega_\oplus-1\le\prod_{i=1}^n d_i .
+\]
+This is sharp as a function of the individual biases.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{t:main} it suffices to consider deterministic local answers. Independently decompose each block using the decomposition above. Conditional on the selected components, suppose at least one is a balanced pair. Select such a block and fix the realized atoms in every other block. The player identified by the pair has identical local data in two equiprobable worlds with opposite target parity. Their correctness, hence collective success, has probability at most $1/2$. The event that every selected component is a remaining atom has probability $\prod_i d_i$ and success at most one.
+
+For sharpness use independent uniform $S_i$ and give all players the same $Y_i=S_i\oplus E_i$, with independent noise $\Prb(E_i=1)=(1-d_i)/2$. Even a single player has individual bias $d_i$ in block $i$. All players answering $\bigoplus_iY_i$ gives simultaneous bias $\prod_i d_i$.
+\end{proof}
+\paragraph{A consequence for quantum sources with a product split.}
+Suppose the referee holds $A_LA_R$ and the receivers hold $B_1B_2$ and $C_1C_2$. The source is
+$\sigma_{A_LB_1}\otimes\tau_{A_RC_1}\otimes\eta_{B_2C_2}$. Any of the three factors may be entangled. For a publicly announced key the referee measures a product of two Hermitian reflections $L\otimes R$. Each receiver may use an arbitrary joint measurement on their registers. The optimal joint probability of guessing the outcome is exactly
+\[
+                 \frac{1+\left|\operatorname{Tr}[\rho_{A_LA_R}(L\otimes R)]\right|}{2}.
+\]
+Indeed, after tracing out the referee, measuring $L,R$ separately and keeping their product has the same conditional states as measuring $L\otimes R$. The signs $U,V$ are independent. Give $U$ to the first receiver and $V$ to the second. Conditioned on these inputs, their local conditional states can be prepared separately, and $\eta$ is a fixed independent shared resource. This is a classical-input game. View $U$ as a bit observed only by the first receiver and $V$ as a bit observed only by the second. Their individual simultaneous biases are $|\E U|,|\E V|$. Corollary~\ref{c:xor} bounds the product guessing bias by $|\E U\,\E V|$, attained by both receivers answering the more likely product.
+\par\medskip
+The parity task has two possible target values for every $n$. For the task of guessing the whole hidden string, \cite[Thm.~4.3]{EF} gives instances with a strict no-signalling advantage. Quantum observations distributed by an arbitrary referee also require a separate argument.
+\newpage
+\section{Quantifying departures from marginal independence}
+For a conditional box let $p_j(a)=\Prb(B_j=1\mid a)$. Allow $p_j(a)$ to vary by at most $\varepsilon\in[0,1]$ over tuples with $a_j$ fixed, for each player. Write $\omega_\varepsilon$ for the optimum under just these single-player constraints. On each conflict edge set $d_{ef}=1$ if the entire observation tuple is the same, and set $d_{ef}=1-\varepsilon$ otherwise.
+\begin{theorem}\label{t:robust}
+For every source,
+\[
+ 1-\omega_\varepsilon=
+ \min_{\substack{u_e\ge0\\u_e+u_f\ge d_{ef}}}\ \sum_e w_eu_e
+ =
+ \max_{\substack{\lambda_{ef}\ge0\\\sum_{f:\,ef\text{ edge}}\lambda_{ef}\le w_e}}
+ \ \sum_{ef} d_{ef}\lambda_{ef}.
+\]
+In particular $\omega_\varepsilon\le\omega_0+\varepsilon(1-\omega_0)$, with equality whenever the secret is determined by the full tuple.
+\end{theorem}
+\begin{proof}
+Put $t_e=1-u_e$ for desired conditional winning probabilities and set $t_{s,a}=0$ at missing atoms. For identical tuples the two unanimous events are disjoint. For different tuples sharing an observation, their opposite success probabilities sum to at most $1+\varepsilon$ by that observer's marginal bound. These give the covering constraints. Truncating $u_e$ to one preserves feasibility.
+
+Conversely, put $h_j(x)=\max_{a:\,a_j=x}t_{1,a}$ and
+$p_j(a)=\max\{t_{1,a},h_j(a_j)-\varepsilon\}$. The constraints give $p_j(a)\le 1-t_{0,a}$, including at tuples with a missing atom. The values at fixed $a_j$ lie between $\max(0,h_j(a_j)-\varepsilon)$ and $h_j(a_j)$. Thresholding these $p_j(a)$ with a single uniform variable constructs a conditional box in the relaxed class and attains both required lower bounds on every tuple. Finite linear programming duality proves the second equality. Using a maximizing zero-variation matching shows $1-\omega_\varepsilon\ge(1-\varepsilon)M$. If the secret is determined by the tuple, every conflict has weight factor $1-\varepsilon$.
+\end{proof}
+The largest additive improvement over the classical value is $\varepsilon/2$. It is attained by the xor of two independent uniform observed bits. More generally the formula is piecewise linear. For example let the joint mass tables for the two labels, indexed by the two binary observations, be
+\[
+ 8W_0=\begin{pmatrix}0&1\\1&2\end{pmatrix},\qquad
+ 8W_1=\begin{pmatrix}1&1\\1&1\end{pmatrix}.
+\]
+In units of $1/8$, a matching of size four can use at most two identical-tuple edges, and a matching of size three can use three. Both are attainable. Integrality of bipartite flow with integer capacities gives
+$\omega_\varepsilon=1-\max(4-2\varepsilon,3)/8$.
+
+\newpage
+\section{An exact value at every repetition for additive signals}
+A symmetry of the joint distribution that fixes the binary target can reduce the size of the local alphabets. Suppose a finite group acts on each player's observations and preserves the joint law when applied simultaneously. Average any no-signalling strategy over a shared uniform group element. Its success is preserved and each one-player marginal is constant on local orbits. The threshold in Theorem~\ref{t:main} now uses only these orbits. Conversely, the original players can compute their own orbit labels. The original game and the orbit game therefore have the same value.
+\begin{theorem}\label{t:add}
+Let $S_1,\ldots,S_n$ be independent fair bits and $A_{ji}=S_i+N_{ji}$ over $\mathbb F_2$. Suppose the entire noise array is independent of the secrets. Set $N_i=(N_{1i},\ldots,N_{mi})$. Even if the noises are correlated between players or across repetitions, the value for guessing $\sum_i S_i$ is
+\[
+       \omega_{\oplus,n}=\max\{1/2,\,\|\mathcal L(N_1+\cdots+N_n)\|_\infty\}.
+\]
+\end{theorem}
+\begin{proof}
+Adding any even-parity bit string to the secrets preserves their joint law and the target. It translates every local record by that string. The two local orbits are exactly the parity classes. Each player can therefore use a deterministic function of their own observed parity. If any player uses a constant, the success is at most $1/2$, attained by a common constant. Otherwise each player answers their observed parity plus a fixed bit $e_j$. Everyone is correct exactly when the accumulated noise equals $e=(e_1,\ldots,e_m)$. Choosing a mode gives the formula.
+\end{proof}
+The same argument applies to any distribution of $(T,A_1,\ldots,A_m)$ invariant under common translations in the kernel of a nonzero binary linear form $\ell$. The value is the larger of the prior mode of $T$ and the largest mass of $(\ell(A_j)+T)_j$.
+
+With independent noise across blocks, the accumulated noise law is a convolution. For iid noise $\nu$, let $H$ be the span of its support differences. If $\dim H=0$, success is one. If $\dim H=1$, its two masses $q,1-q$ give $\omega_{\oplus,n}=(1+|1-2q|^n)/2$. For $\dim H\ge2$, success is exactly $1/2$ for all sufficiently large $n$. Indeed, translation to a support containing zero makes all nontrivial Fourier coefficients on $H$ strictly less than one in modulus, and the maximum mass tends to $1/|H|<1/2$.
+
+For two independent binary symmetric channels of crossover probability $q$ per player per block this specializes to
+\[
+       \max\left\{\tfrac12,\tfrac14(1+|1-2q|^n)^2\right\}.
+\]
+At $q=1/10$ the values at $n=1,2,3$ are $81/100$, $1681/2500$ and $35721/62500$. Every $n\ge4$ has value exactly $1/2$.
+\newpage
+\section{Finite-time equality for general noisy sources}
+For a finite classical source, join local observations $(j,a_j)$ whenever they occur together in a positive-mass tuple. Each player knows the connected component $C$ of their observation. Write the secret as a sign $S$ and put $\mu_c=\E[S\mid C=c]$. Assume here that, in every component, both signs occur with positive probability at each individual observation. Let $m\ge2$.
+\begin{theorem}\label{t:plateau}
+For independent identically distributed copies there is a computable finite $n_0$ such that for every $n\ge n_0$,
+\[
+                   \omega_{\oplus,n}=\bigl(1+(\E|\mu_C|)^n\bigr)/2 .
+\]
+\end{theorem}
+\begin{proof}
+Given $C=c$, let $P_{j,c}$ be conditional expectation onto player $j$'s observation in the $L^2$ space of the whole tuple. The ranges intersect in the constants by connectivity. The average of these orthogonal projections has norm at most $1-\gamma$ on the mean-zero space for some $\gamma>0$ common to all the finitely many components. Given a component string, the local projections are tensor products. On each nonconstant tensor sector choose one centered coordinate. Each product projection is bounded by its projection in that coordinate tensored with identities. Averaging retains the gap $\gamma$ on the centered product space. This is related to the tensorization of maximal correlation \cite{W}.
+
+All expectations below condition on the component string. Reduce to deterministic sign outputs $f_j$, put $h=m^{-1}\sum_j f_j$, let $D$ denote disagreement, and set $q=(1-|\E h|)/2$. With $g=h-\E h$, Cauchy--Schwarz gives
+\[
+ \operatorname{Var}h=m^{-1}\sum_j\langle P_jg,f_j-\E h\rangle
+ \le \sqrt{(1-\gamma)\operatorname{Var}(h)[1-(\E h)^2]}.
+\]
+It follows that $\Prb(D)\ge1-\E[h^2]\ge2\gamma q$. Let $r$ be the largest absolute local posterior mean of $S$ in any component. By assumption $r<1$. The product target $T$ has absolute posterior mean at most $r^n$ at each local record. Comparing each response to the constant $\operatorname{sign}(\E h)$ gives $\E[Th]\le|\E T|+2r^nq$. On disagreement $|h|\le1-2/m$, so
+\[
+        2\Prb(\text{all correct})-1
+           \le\E[Th]-(2/m)\Prb(D)\le |\E T|+2(r^n-2\gamma/m)q .
+\]
+Whenever $r^n\le2\gamma/m$, everyone can attain $|\E T|$ by the same conditional constant. The component string is known to each player. Averaging its optimal bias $\prod_i|\mu_{c_i}|$ proves the result.
+\end{proof}
+For connected sources with fair secrets the eventual value is exactly one half. More generally, suppose that each component either determines the sign or satisfies the two-sign hypothesis at every local symbol. Write $a$ for the probability of a component of the second kind. If $a=0$ success is certain. Otherwise let $b_j$ be the optimal bias for $j$ copies conditioned individually on the second kind, with $b_0=1$. Every player knows the indices of the first kind and their signs. Conditional on these indices and components, the deleted observations are independent of the remaining source and can be generated by shared randomness. Multiplying answers by the known product accounts for the deleted signs in either direction. Thus the exact bias is $\sum_{j=0}^n\binom nj a^j(1-a)^{n-j} b_j$. For $j\ge n_0$ the theorem gives $b_j=(\E[|\mu_C|\mid\text{second kind}])^j$ using the cutoff for that conditional source. The finitely many smaller values follow from the cut formula.
+\newpage
+\section{Noncommuting quantum signals}
+Suppose two of the receivers have conditional joint input $\rho_{1,s}\otimes\rho_{2,s}$ for a sign $s$. At each of these receivers the two conditional density operators have the same finite-dimensional support. They may fail to commute. Blocks are iid, and all receivers may use arbitrary collective local measurements and independently pre-shared entanglement. If the prior probability of a positive sign is $\pi$, then, for every sufficiently large finite $n$ and all larger $n$,
+\[
+                       \omega_{\oplus,n}=(1+|2\pi-1|^n)/2 .
+\]
+To see this, put $\sigma=(\rho_++\rho_-)/2$ for either receiver and diagonalize $\sigma^{-1/2}(\rho_+-\rho_-)\sigma^{-1/2}/2$ on the common support, with eigenpairs $(h_x,|x\rangle)$. Equal support gives $|h_x|<1$. Writing $v_x=\sqrt\sigma |x\rangle$, we have
+$\rho_s=\sum_x(1+sh_x)v_xv_x^*$. A strictly positive distribution over classical letters followed by a fixed local preparation of $v_x/\|v_x\|$ produces the required signal. Such common preparation representations also appear in quantum reverse tests \cite{M}. Reveal the two independent conditional letters to their respective receivers. Their classical experiment has full support for an interior prior and upper-bounds every original strategy by Theorem~\ref{t:main}. Theorem~\ref{t:plateau} gives the claimed upper bound, and a common prior guess attains it.
+
+A noncommuting example has its first exact half at four copies. Let $U,V$ be the pure-state projectors on $|0\rangle$ and $(7|0\rangle+24|1\rangle)/25$. Give each receiver the conditional signal $(9U+V)/10$ or $(U+9V)/10$, independently given a fair bit. Revealing the preparation letters gives the preceding $q=1/10$ upper bound. Measuring the reflection $(U-V)/(24/25)$ gives conditional means $\pm96/125$. Local parity decoding therefore achieves $(1+(96/125)^n)^2/4>1/2$ at $n=1,2,3$. At every $n\ge4$ the upper bound is exactly $1/2$.
+
+\paragraph{Why finite dimension is needed.}
+Even commuting conditional states with the same countable support need not
+reach the fair-prior plateau. Given a fair sign, let each of two receivers
+independently observe a positive integer $k$ with mass $2^{-k}$ and a copy
+of the sign flipped with probability $2^{-k^2}$. All atoms have positive
+mass for each sign. For $n$ copies choose $k=n+2$. A receiver reports
+negative only when every level equals $k$ and the observed product is negative.
+The level event has probability $t=2^{-kn}$ and the conditional parity
+error is $\delta=(1-(1-2^{1-k^2})^n)/2\le n2^{-k^2}<t/4$, since
+$4n<2^{2n+4}$. Given the true product, the two error patterns are
+independent. Hence their joint success is
+\[
+ \tfrac12\big[(1-t\delta)^2+t^2(1-\delta)^2\big]>\tfrac12 .
+\]
+Indeed $(1-\delta)^2+\delta^2\ge1/2>2\delta/t$.
+Thus common support alone does not yield a finite plateau.
+
+\paragraph{Different supports.}
+Equal support matters. For two distinct nonorthogonal pure signals, each receiver can identify either sign without error with positive probability, using a third inconclusive outcome. Answer positive by default, switching only upon conclusive identification of a negative parity of the entire string. For conditionally independent signals this wins for every positive parity and sometimes for negative parity, giving success strictly above $1/2$ at every finite length for a fair prior.
+
+\section{Full-rank joint quantum inputs}
+The receivers' two signals may themselves be entangled. Let $\rho_0,\rho_1$ be density operators on a common finite tensor product $\mathcal B\otimes\mathcal C$, both strictly positive on that product. Unused local dimensions may be deleted. Write $\lambda=\min_s\lambda_{\min}(\rho_s)>0$.
+\begin{theorem}\label{t:switch}
+Conditional on a bit $s$, give each receiver an independently flipped copy of $s$ with crossover probability $q=\lambda/8$. From these two local bits and a fixed shared resource independent of the bit and flips, the receivers can prepare $\rho_s$ exactly without communication. Consequently, for iid fair secrets the optimal probability of unanimous parity recovery is exactly $1/2$ whenever $(1-\lambda/4)^n\le\sqrt2-1$. The result allows arbitrary collective local measurements, extra independent entanglement and any additional receivers. For any fixed prior $\pi$ the eventual value is $(1+|2\pi-1|^n)/2$.
+\end{theorem}
+\begin{proof}
+Put $a=1-q$, $b=q$. Share two independent states $\tau_0^{B_0 C_0}\otimes\tau_1^{B_1 C_1}$ and on local inputs $x,y$ retain $B_x,C_y$. On equal labels the retained state is $\tau_x$. On unequal labels the outputs belong to independent seeds and have a product state. Averaging the labels, the equations to solve are
+\[
+ \rho_s=a^2\tau_s+b^2\tau_{1-s}+abR,\qquad
+ R=\tau_0^B\otimes\tau_1^C+\tau_1^B\otimes\tau_0^C.
+\]
+The required marginals are $u_s^J=(a\rho_s^J-b\rho_{1-s}^J)/(a-b)$ for $J=B,C$. They have unit trace and are positive because $\rho_s^J\succeq\lambda I$, $\rho_{1-s}^J\preceq I$ and $a\lambda>b$. Define $R$ using these marginals and set
+\[
+ \tau_s=\frac{a^2\rho_s-b^2\rho_{1-s}-ab(a^2-b^2)R}{a^4-b^4}.
+\]
+These solve the displayed equations with $R$ fixed. Their traces are one. Their actual marginals equal $u_s^J$ by uniqueness of the same two-by-two system after partial trace, using $a u_s^J+b u_{1-s}^J=\rho_s^J$ and $R^J=u_0^J+u_1^J$. Since $R\preceq2I$, the numerator is bounded below by $(a^2\lambda-b^2-2ab(a^2-b^2))I\succeq(\lambda/2)I$. Here $a\ge7/8$, $b^2\le\lambda/64$ and $2ab(a^2-b^2)\le\lambda/4$. Both seeds are therefore valid states.
+
+Select fresh seeds in each copy. Every original measurement strategy on this pair can subsequently be implemented from the local bits and the shared resources. For a fair prior apply Theorem~\ref{t:add} to the two binary symmetric channels. With any interior prior the classical source has full support, so Theorem~\ref{t:plateau} applies. All receivers can attain the bound by giving the same prior guess. The endpoint priors are deterministic.
+\end{proof}
+\paragraph{Order of the worst cutoff.}
+The worst threshold as a function of $\lambda$ alone is $\Theta(1/\lambda)$ as $\lambda\downarrow0$. For the lower bound send diagonal signals $X_j=S+N_j$ over $\mathbb F_2$, with mass $1-3\lambda$ on noise $00$ and mass $\lambda$ on each of the other pairs, $0<\lambda<1/4$. Both states have smallest eigenvalue $\lambda$. All three nontrivial Fourier coefficients are $1-4\lambda$. By Theorem~\ref{t:add} the value is $\max\{1/2,[1+3(1-4\lambda)^n]/4\}$, giving the first exact half at $\lceil\log 3/[-\log(1-4\lambda)]\rceil$.
+
+\newpage \paragraph{Entangled inputs with first cutoff four.}
+Take $q=1/10$ and use as seeds the projectors onto $(7|00\rangle+|11\rangle)/\sqrt{50}$ and $(|00\rangle+7|11\rangle)/\sqrt{50}$. Both output states are full rank by the positive cross term. Their $00,11$ diagonals exchange and their equal off-diagonal entries are nonzero, so they do not commute. Both partial transposes have eigenvalue $-3541/125000$ on $(|01\rangle-|10\rangle)/\sqrt2$, proving entanglement. Measuring in the computational basis yields local signs with correlation $u=96/125$ with the true sign and cross correlation $v=20441/31250$ with one another. Local parity decoding wins with probability $(1+2u^n+v^n)/4>1/2$ for $n=1,2,3$. The simulating classical labels give an upper bound of $1/2$ at every $n\ge4$.
+
+A common support need not be a tensor product. Give both receivers the same classical bit $S+N$ with crossover probability $0<b<1/2$. The two states are positive on the same span of $|00\rangle,|11\rangle$ and have full-rank local marginals. Guessing the common observed parity succeeds with probability $(1+(1-2b)^n)/2>1/2$ for every finite $n$.
+
+\begin{thebibliography}{4}\small
+\bibitem{EF} L. Escolà-Farràs, J. Has, M. Ozols, C. Schaffner and M. Tahmasbi,
+\emph{Parallel repetition of local simultaneous state discrimination}, Quantum 9, 1706 (2025).
+\href{https://doi.org/10.22331/q-2025-04-15-1706}{Published article}. \href{https://arxiv.org/pdf/2211.06456v2#page=4}{Open question, p.~4}.
+\bibitem{MOST} C. Majenz, M. Ozols, C. Schaffner and M. Tahmasbi,
+\emph{Local simultaneous state discrimination}, Phys. Rev. A 109, 052217 (2024).
+\href{https://doi.org/10.1103/PhysRevA.109.052217}{Published article}. \href{https://arxiv.org/abs/2111.01209}{Preprint}.
+\bibitem{W} H. S. Witsenhausen, \emph{On sequences of pairs of dependent random variables}, SIAM J. Appl. Math. 28, 100--113 (1975). \href{https://doi.org/10.1137/0128010}{Published article}.
+\bibitem{M} K. Matsumoto, \emph{A new quantum version of $f$-divergence} (2013). \href{https://arxiv.org/abs/1311.4722}{Preprint}.
+\bibitem{extlit1} L. R. Ford, Jr., D. R. Fulkerson. \emph{Maximal Flow Through a Network}. \href{https://doi.org/10.4153/CJM-1956-045-5}{Canadian Journal of Mathematics 8 (1956), 399--404}.
+\end{thebibliography}
+\end{document}

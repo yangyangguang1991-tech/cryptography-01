@@ -1,0 +1,51 @@
+{
+  "id": "F20",
+  "title": "Optimal risk for a fixed comparison prior",
+  "topic": "Distribution testing, zero knowledge and communication",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "comparison-risk"
+  ],
+  "check_suites": [
+    "risk"
+  ],
+  "commands": [
+    {
+      "suite": "risk",
+      "argv": [
+        "endpoint.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/risk/endpoint.py.txt"
+    },
+    {
+      "suite": "risk",
+      "argv": [
+        "dense.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/risk/dense.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Clément Canonne, Sam Polgar, Aditya Vikram Singh, Sri Aravindan Thyagarajan, Joy Qiping Yang. Verification of Statistical Properties: Redefining the Possible. arXiv:2611.26951v1 (2026)",
+      "url": "https://arxiv.org/abs/2611.26951v1"
+    },
+    {
+      "title": "arXiv 2611.26951v1, page 22",
+      "url": "https://arxiv.org/pdf/2611.26951v1#page=22"
+    }
+  ],
+  "scope": "The proof specifies a fixed equal-prior experiment with retained independent signs. The risk is for this experiment only. The finite calculations test its formulas. No unrestricted minimax or priority claim is made.",
+  "dependencies": [],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-F20",
+  "collection_id": "CRY-01",
+  "statement": "For two explicitly specified coordinate priors, the optimal Bayes error with a hard budget of $S$ adaptive queries equals one half of the expected minimum of two likelihoods under the fair reference law. The hypotheses have equal prior, and each hidden sign is drawn once and retained. At $a=1$ the two ports have disjoint supports conditional on the signs, yet the hypotheses can have overlapping observation laws. At this endpoint the error is $\\frac12\\mathbb E[2^{J-T}]$, where $T$ counts core records and $J$ counts occupied boxes.",
+  "relation_to_prior_work": "The sampling problem of Canonne et al. motivates the experiment. We compute Bayes risk for a particular pair of priors and do not identify it with unrestricted minimax risk."
+}

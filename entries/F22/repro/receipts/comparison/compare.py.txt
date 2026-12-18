@@ -1,0 +1,10 @@
+inactive difference ranks 8177
+n 1 bits and coins (22, 41) trials 4 observed errors real/simulated [0, 0]
+n 2 bits and coins (110, 159) trials 16 observed errors real/simulated [0, 1]
+n 3 bits and coins (110, 159) trials 64 observed errors real/simulated [3, 2]
+n 4 bits and coins (478, 571) trials 256 observed errors real/simulated [13, 19]
+n 7 bits and coins (478, 571) trials 201 observed errors real/simulated [18, 10]
+n 8 bits and coins (1214, 1359) trials 201 observed errors real/simulated [16, 18]
+n 31 bits and coins (3454, 3677) trials 201 observed errors real/simulated [15, 17]
+n 63 bits and coins (7934, 8267) trials 201 observed errors real/simulated [11, 19]
+PASS

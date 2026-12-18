@@ -1,0 +1,10 @@
+230 row batches; 4 processes
+completed 6 blocks, 1633 cells, 186.8 seconds
+completed 12 blocks, 2562 cells, 307.7 seconds
+completed 18 blocks, 3094 cells, 414.0 seconds
+completed 24 blocks, 3452 cells, 806.5 seconds
+completed 30 blocks, 3738 cells, 1225.5 seconds
+completed 36 blocks, 10155 cells, 1381.6 seconds
+completed 42 blocks, 16647 cells, 1430.5 seconds
+completed 48 blocks, 23179 cells, 1450.5 seconds
+PASS fresh polynomial expansion for every cell.

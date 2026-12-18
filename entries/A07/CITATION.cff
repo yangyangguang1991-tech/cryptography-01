@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite CRY-01-A07 in Cryptography, Volume I. Cite the underlying papers separately."
+type: dataset
+title: "CRY-01-A07 — Critical perturbations of Gaussian stability for majority"
+version: "1.0.0"
+authors:
+  - family-names: "Yang"
+    given-names: "Yang-Guang"
+    orcid: "https://orcid.org/0000-0001-9236-7544"
+license:
+  - CC-BY-4.0
+  - MIT
+abstract: "We compare majority spectra in several correlation regimes and give a sufficient neighborhood for independent erasures under the stated balance assumption. The neighborhood is not claimed sharp."
+url: "https://github.com/yangyangguang1991-tech/cryptography-01/tree/main/entries/A07"

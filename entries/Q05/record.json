@@ -1,0 +1,191 @@
+{
+  "id": "Q05",
+  "title": "Limiting values in general dimension and finite priors",
+  "topic": "Quantum guessing, encryption and moment bounds",
+  "category": "Bounds",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "uniform-transfer",
+    "finite-priors",
+    "complementary-labels",
+    "rational-reflections"
+  ],
+  "check_suites": [
+    "analytic-limit",
+    "uniform",
+    "priors",
+    "reflection",
+    "basis",
+    "orbit-upper"
+  ],
+  "commands": [
+    {
+      "suite": "analytic-limit",
+      "argv": [
+        "verify-limit.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/analytic-limit/verify-limit.py.txt"
+    },
+    {
+      "suite": "analytic-limit",
+      "argv": [
+        "verify-upper.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/analytic-limit/verify-upper.py.txt"
+    },
+    {
+      "suite": "uniform",
+      "argv": [
+        "verify-transfer.py",
+        "--source",
+        ".",
+        "--certificate",
+        "v5438575l1-dual.json",
+        "--reference",
+        "v5438575l1-audit.json"
+      ],
+      "extended": false,
+      "output": "repro/receipts/uniform/verify-transfer.py.txt"
+    },
+    {
+      "suite": "priors",
+      "argv": [
+        "check.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/priors/check.py.txt"
+    },
+    {
+      "suite": "reflection",
+      "argv": [
+        "verify_clifford.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/reflection/verify_clifford.py.txt"
+    },
+    {
+      "suite": "reflection",
+      "argv": [
+        "verify_gain.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/reflection/verify_gain.py.txt"
+    },
+    {
+      "suite": "reflection",
+      "argv": [
+        "verify_physical.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/reflection/verify_physical.py.txt"
+    },
+    {
+      "suite": "basis",
+      "argv": [
+        "verify.py"
+      ],
+      "extended": false,
+      "output": "repro/receipts/basis/verify.py.txt"
+    },
+    {
+      "suite": "orbit-upper",
+      "argv": [
+        "verify.py",
+        "fine4.json"
+      ],
+      "extended": true,
+      "output": "repro/receipts/orbit-upper/verify.py.txt"
+    },
+    {
+      "suite": "orbit-upper",
+      "argv": [
+        "independent.py",
+        "fine4.json"
+      ],
+      "extended": true,
+      "output": "repro/receipts/orbit-upper/independent.py.txt"
+    },
+    {
+      "suite": "orbit-upper",
+      "argv": [
+        "permuted.py",
+        "fine4.json"
+      ],
+      "extended": true,
+      "output": "repro/receipts/orbit-upper/permuted.py.txt"
+    },
+    {
+      "suite": "orbit-upper",
+      "argv": [
+        "second.py",
+        "fine4.json"
+      ],
+      "extended": true,
+      "output": "repro/receipts/orbit-upper/second.py.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. Towards Unconditional Uncloneable Encryption. Quantum 10, 2157 (2026)",
+      "url": "https://doi.org/10.22331/q-2026-07-08-2157"
+    },
+    {
+      "title": "Pierre Botteron, Sébastien Designolle, Omar Fawzi. Pauli Encodings & Unclonable Encryption. arXiv:2607.28602v2 (2026)",
+      "url": "https://arxiv.org/abs/2607.28602v2"
+    },
+    {
+      "title": "Botteron et al., Quantum 10, 2157, page 12",
+      "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    },
+    {
+      "title": "arXiv 2607.28602v2, page 24",
+      "url": "https://arxiv.org/pdf/2607.28602v2#page=24"
+    },
+    {
+      "title": "Pierre Botteron. The Anticommuting Candidate for Unclonable Encryption Is Insecure. arXiv:2612.27196v1 (2026)",
+      "url": "https://arxiv.org/abs/2612.27196v1"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 3.1",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=7"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 4.1",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=8"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Theorem 4.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=9"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Proposition 5.1 and Theorem 5.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=10"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Appendix A",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=16"
+    },
+    {
+      "title": "The Anticommuting Candidate for Unclonable Encryption Is Insecure, Appendix B.2",
+      "url": "https://arxiv.org/pdf/2612.27196v1#page=18"
+    }
+  ],
+  "scope": "The limit is bounded, with no claim of attaining either upper estimate. The nonuniform statement alone gives the weaker limiting constant for diffuse priors. The transfer script and the originating dual are separate from the physical construction. The classical-flag extension requires conditional fairness and the original ciphertext at each supported key, sign and flag.",
+  "dependencies": [
+    "NumPy"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-Q05",
+  "collection_id": "CRY-01",
+  "statement": "Our certificate places the limit of the nonincreasing uniform values in $[17/32,0.543857349]$. Botteron gives the stronger strict upper bound $0.5437938734$ on the limit. The same limit holds along every sequence of priors with largest atom tending to zero. A different estimate for arbitrary priors gives $\\omega(\\pi)\\le0.543858479+1.96\\max_i\\pi_i$.",
+  "relation_to_prior_work": "Botteron et al. determine the first-level bound. Botteron, Designolle and Fawzi analyze its limit and higher relaxations. Here physical strategies and asymptotic estimates for diffuse priors have separate roles. Botteron, Proposition 5.1 and Theorem 5.2, gives the stronger uniform-limit upper bound $0.5437938734$ (strict). The diffuse-prior limit theorem here transfers this improvement to the same limit. It supplies no replacement intercept for the finite-prior estimate. The complementary-labels paper compares the local reflections from Appendix A.",
+  "additional_check": "S038",
+  "additional_checks": [
+    "S038"
+  ]
+}

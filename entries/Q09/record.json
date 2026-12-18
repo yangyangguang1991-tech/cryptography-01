@@ -1,0 +1,50 @@
+{
+  "id": "Q09",
+  "title": "Arbitrary-rank Clifford directions on one side",
+  "topic": "Quantum guessing, encryption and moment bounds",
+  "category": "Scoped result",
+  "version": "1.0.0",
+  "note": "article.pdf",
+  "technical_papers": [
+    "clifford-directions",
+    "arbitrary-rank"
+  ],
+  "check_suites": [
+    "manuscript-tests"
+  ],
+  "commands": [
+    {
+      "suite": "manuscript-tests",
+      "argv": [
+        "clifford-directions.cjs"
+      ],
+      "extended": false,
+      "output": "repro/receipts/manuscript-tests/clifford-directions.cjs.txt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pierre Botteron, Anne Broadbent, Eric Culf, Ion Nechita, Clément Pellegrini, Denis Rochette. Towards Unconditional Uncloneable Encryption. Quantum 10, 2157 (2026)",
+      "url": "https://doi.org/10.22331/q-2026-07-08-2157"
+    },
+    {
+      "title": "Stephanie Wehner, Andreas Winter. Higher entropic uncertainty relations for anti-commuting observables. arXiv:0710.1185v2",
+      "url": "https://arxiv.org/abs/0710.1185v2"
+    },
+    {
+      "title": "Botteron et al., Quantum 10, 2157, page 12",
+      "url": "https://quantum-journal.org/papers/q-2026-07-08-2157/pdf/#page=12"
+    }
+  ],
+  "scope": "The common decomposition is an assumption. General higher-dimensional reflections need not have that representation. Weighted variants require the additional hypotheses in the proof.",
+  "dependencies": [
+    "Node.js"
+  ],
+  "proof_guide": "EVIDENCE.md",
+  "reproduction_role": "See the proof and the local command guide for the role of each test",
+  "referee": "REVIEW.md",
+  "global_id": "CRY-01-Q09",
+  "collection_id": "CRY-01",
+  "statement": "If one receiver's measurements admit common blocks of Clifford directions and constant answers, the uniform optimum over this class equals $p_K$ for every $K$. The Clifford rank may grow with $K$.",
+  "relation_to_prior_work": "The underlying conjecture is due to Botteron et al. The additional Clifford-direction restriction at one receiver is essential in the proof. Wehner and Winter give the uncertainty bound for anticommuting observables."
+}
